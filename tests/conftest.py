@@ -24,6 +24,7 @@ from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
 
@@ -202,6 +203,32 @@ def cut(request: pytest.FixtureRequest) -> Callable[..., Version]:
         return held
 
     return look_up
+
+
+@pytest.fixture(scope="module")
+def cut_build(cut: Callable[..., Version]) -> Version:
+    """The build this module's values were cut from."""
+    return cut()
+
+
+@pytest.fixture(scope="module")
+def cut_source(cut: Callable[..., Version]) -> Source:
+    """The cut build as a subject's `Source`."""
+    return Source.for_version(cut())
+
+
+@pytest.fixture
+def tmp_build(tmp_path: Path) -> Callable[..., Version]:
+    """Makes a throwaway build: ``tmp_build(Section=rows, ...)`` writes each section as JSON."""
+
+    def make(**sections: object) -> Version:
+        directory = tmp_path / "1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, payload in sections.items():
+            directory.joinpath(f"{name}.json").write_text(json.dumps(payload), encoding="utf-8")
+        return Version("1.00", tmp_path)
+
+    return make
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

@@ -6,8 +6,6 @@ then the repositories on 1.22.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
@@ -131,13 +129,8 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
     }
 
 
-@pytest.fixture(scope="module")
-def v122(cut: Callable[..., Version]) -> Version:
-    return cut()
-
-
-def test_the_running_event(v122: Version) -> None:
-    [running] = RunningEventFacts.load(v122).as_list
+def test_the_running_event(cut_build: Version) -> None:
+    [running] = RunningEventFacts.load(cut_build).as_list
     assert running.server_keys == ["CropFun"]
     assert running.names["Event_Game_Name"] == "Singed_Cards"
     assert running.names["Event_EndedSentence"] == running.names["Event_EndedSentence2"]
@@ -146,14 +139,14 @@ def test_the_running_event(v122: Version) -> None:
     ]
 
 
-def test_the_lineup_names_its_upgrades(v122: Version) -> None:
-    lineup = EventShopLineupRepo.load(v122).as_list
+def test_the_lineup_names_its_upgrades(cut_build: Version) -> None:
+    lineup = EventShopLineupRepo.load(cut_build).as_list
     assert [one.upgrade_index for one in lineup[:4]] == [10, 7, 53, 30]
     assert lineup[0].upgrade == "Storage Chest"
 
 
-def test_the_live_minigame_alone_carries_odds(v122: Version) -> None:
-    prizes = EventMinigamePrizeFacts.load(v122).as_list
+def test_the_live_minigame_alone_carries_odds(cut_build: Version) -> None:
+    prizes = EventMinigamePrizeFacts.load(cut_build).as_list
     live = [one for one in prizes if one.live]
     assert {one.minigame for one in live} == {4}
     assert all(one.chance is not None for one in live)

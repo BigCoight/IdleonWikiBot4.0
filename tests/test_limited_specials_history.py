@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -229,13 +229,8 @@ def test_a_manifest_the_list_holds_dates_its_build(tmp_path: Path) -> None:
     assert published_module.published(unlisted, listing) is None
 
 
-@pytest.fixture(scope="module")
-def v122(cut: Callable[..., Version]) -> Version:
-    return cut()
-
-
-def test_the_history_holds_every_period_of_both_series(v122: Version) -> None:
-    specials = LimitedSpecialsHistoryRepo.load(v122)
+def test_the_history_holds_every_period_of_both_series(cut_build: Version) -> None:
+    specials = LimitedSpecialsHistoryRepo.load(cut_build)
     firsts = [one.first for one in specials.as_list]
     assert len(firsts) == 44
     assert firsts[:2] == ["2022-07-12", "2022-09-15"]

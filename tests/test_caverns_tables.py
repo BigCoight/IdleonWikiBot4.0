@@ -7,9 +7,7 @@ row's shape are checked on small literal sections.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -34,20 +32,6 @@ from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockR
 from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
 
 BuildVersion = Callable[..., Version]
-
-
-@pytest.fixture
-def build(tmp_path: Path) -> BuildVersion:
-    def make(**sections: object) -> Version:
-        directory = tmp_path / "1.00"
-        directory.mkdir(parents=True, exist_ok=True)
-        for name, payload in sections.items():
-            directory.joinpath(f"{name}.json").write_text(
-                json.dumps(payload), encoding="utf-8"
-            )
-        return Version("1.00", tmp_path)
-
-    return make
 
 
 @pytest.fixture(scope="module")
@@ -167,44 +151,44 @@ class TestOnTheGame:
 
 
 class TestRules:
-    def test_a_foe_past_the_names_has_no_name(self, build: BuildVersion) -> None:
+    def test_a_foe_past_the_names_has_no_name(self, tmp_build: BuildVersion) -> None:
         # The game computes that foe's name (`;]_BORED_GAMER_` and a number).
         # Publishing the last name again would give two waves one foe.
-        version = build(HolesInfo=holes(e33=["A"], e34=["a", "b"]))
+        version = tmp_build(HolesInfo=holes(e33=["A"], e34=["a", "b"]))
         enemies = BraveryEnemyRepo.load(version).as_list
         assert [raw(one.name) if one.name else None for one in enemies] == ["A", None]
 
-    def test_a_gambit_note_of_no_is_no_note(self, build: BuildVersion) -> None:
-        version = build(HolesInfo=holes(e71=["1|0|no|Text", "2|1|A_note|Text"]))
+    def test_a_gambit_note_of_no_is_no_note(self, tmp_build: BuildVersion) -> None:
+        version = tmp_build(HolesInfo=holes(e71=["1|0|no|Text", "2|1|A_note|Text"]))
         bonuses = GambitBonusRepo.load(version).as_list
         assert bonuses[0].note is None
         assert raw(bonuses[1].note) == "A_note"
         assert bonuses[1].grows_with_points is True
 
     def test_a_harp_string_without_its_label_is_refused(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # Split anywhere else, part of the strum's effect lands in the level bonus.
-        version = build(HolesInfo=holes(e45=["No_label_here"], e47=["1"]))
+        version = tmp_build(HolesInfo=holes(e45=["No_label_here"], e47=["1"]))
         assert len(HarpStringRepo.load(version)) == 0
         assert any("LV_bonus" in problem for problem in version.warnings)
 
     def test_a_justice_case_of_the_wrong_width_is_refused(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # Fields are read by position: a missing one moves every later field.
-        version = build(HolesInfo=holes(e62=["0|text|c1|h1|c"], e63=["Timmy"]))
+        version = tmp_build(HolesInfo=holes(e62=["0|text|c1|h1|c"], e63=["Timmy"]))
         assert len(JusticeCaseRepo.load(version)) == 0
         assert any("5 fields" in problem for problem in version.warnings)
 
-    def test_a_short_holes_info_is_refused(self, build: BuildVersion) -> None:
+    def test_a_short_holes_info_is_refused(self, tmp_build: BuildVersion) -> None:
         # Reading whatever sits at the index now would publish another table.
-        version = build(HolesInfo=[[] for _ in range(20)])
+        version = tmp_build(HolesInfo=[[] for _ in range(20)])
         assert len(WellSedimentRepo.load(version)) == 0
         assert any("layout may have changed" in problem for problem in version.warnings)
 
-    def test_monument_blocks_are_eight_and_ten(self, build: BuildVersion) -> None:
-        version = build(
+    def test_monument_blocks_are_eight_and_ten(self, tmp_build: BuildVersion) -> None:
+        version = tmp_build(
             HolesInfo=holes(
                 e30=["1", "80"],
                 e31=[f"u{n}" for n in range(10)],

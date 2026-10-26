@@ -17,11 +17,6 @@ from idleonwikibot.subjects.islands import Islands
 from idleonwikibot.subjects.sailing import SailingShips
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
-    return result
-
-
 def test_the_new_pages_are_listed_once() -> None:
     assert data_pages.declared().count(Gallery) == 1
     assert data_pages.declared().count(Islands) == 1

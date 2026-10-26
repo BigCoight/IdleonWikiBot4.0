@@ -20,11 +20,6 @@ from idleonwikibot.subjects.salt_lick import SaltLick
 from idleonwikibot.subjects.worship import Worship
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
-    return result
-
-
 def test_trapping_is_declared_once() -> None:
     assert data_pages.declared().count(trapping.Trapping) == 1
 

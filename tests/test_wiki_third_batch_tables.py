@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
@@ -16,11 +15,6 @@ from idleonwikibot.subjects import (
 from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.mechanics import Mechanics
 from idleonwikibot.subjects.research import Research
-
-
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
-    return result
 
 
 def test_constellations(cut: Callable[..., Version]) -> None:

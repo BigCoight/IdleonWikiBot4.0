@@ -8,11 +8,7 @@ map has somebody else's monster.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
-from pathlib import Path
-
-import pytest
 
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.version import Version
@@ -20,21 +16,7 @@ from idleonwikibot.repos.version import Version
 BuildVersion = Callable[..., Version]
 
 
-@pytest.fixture
-def build(tmp_path: Path) -> BuildVersion:
-    def make(**sections: object) -> Version:
-        directory = tmp_path / "1.00"
-        directory.mkdir(parents=True, exist_ok=True)
-        for name, payload in sections.items():
-            directory.joinpath(f"{name}.json").write_text(
-                json.dumps(payload), encoding="utf-8"
-            )
-        return Version("1.00", tmp_path)
-
-    return make
-
-
-def maps(build: BuildVersion, **extra: object) -> MapRepo:
+def maps(tmp_build: BuildVersion, **extra: object) -> MapRepo:
     sections: dict[str, object] = {
         "MapName": ["GrasslandaTown", "GrasslandsA"],
         "MapDispName": ["Blunder_Hills", "Spore_Meadows"],
@@ -48,12 +30,12 @@ def maps(build: BuildVersion, **extra: object) -> MapRepo:
         "SceneTransitions": [[[1, "GrasslandsA"]], [[0, "GrasslandaTown"]]],
         "SceneNPCnodes": [["Na"], ["Na"]],
     }
-    repo: MapRepo = MapRepo.load(build(**{**sections, **extra}))
+    repo: MapRepo = MapRepo.load(tmp_build(**{**sections, **extra}))
     return repo
 
 
-def test_all_four_tables_land_on_one_map(build: BuildVersion) -> None:
-    one = maps(build).require("GrasslandsA")
+def test_all_four_tables_land_on_one_map(tmp_build: BuildVersion) -> None:
+    one = maps(tmp_build).require("GrasslandsA")
     assert one.name == "Spore Meadows"
     assert one.enemy == "mushG"
     assert one.portal_requirements == [21]
@@ -64,30 +46,30 @@ def test_all_four_tables_land_on_one_map(build: BuildVersion) -> None:
 
 
 def test_the_row_is_keyed_by_the_map_and_not_by_its_position(
-    build: BuildVersion,
+    tmp_build: BuildVersion,
 ) -> None:
     # The whole point of the merge. Three repositories keyed these by index, so
     # a reader had to hold a fourth table to know which map `1` was.
-    repo = maps(build)
+    repo = maps(tmp_build)
     assert sorted(repo.by_key) == ["GrasslandaTown", "GrasslandsA"]
     assert repo.require("GrasslandsA").id == 1
 
 
 def test_a_town_carries_no_monster_rather_than_the_game_s_word_for_none(
-    build: BuildVersion,
+    tmp_build: BuildVersion,
 ) -> None:
     # `MapAFKtarget` says `Nothing` on a town. Publishing that puts the string
     # "Nothing" on a page where a monster's name goes.
-    assert maps(build).require("GrasslandaTown").enemy == ""
+    assert maps(tmp_build).require("GrasslandaTown").enemy == ""
 
 
 def test_a_map_past_the_end_of_the_monster_table_is_reported(
-    build: BuildVersion,
+    tmp_build: BuildVersion,
 ) -> None:
     # The tables are the same length on every build this reads, so one that is
     # not means the shared index this repository rests on has moved. Filling in
     # an empty monster silently would hide that.
-    version = build(
+    version = tmp_build(
         MapName=["GrasslandaTown", "GrasslandsA"],
         MapDispName=["Blunder_Hills", "Spore_Meadows"],
         MapAFKtarget=["Nothing"],
@@ -102,13 +84,13 @@ def test_a_map_past_the_end_of_the_monster_table_is_reported(
 
 
 def test_the_padding_slots_keep_their_place_and_stay_out_of_the_keyed_view(
-    build: BuildVersion,
+    tmp_build: BuildVersion,
 ) -> None:
     # 161 of the game's 327 slots are padding named `Z`. Keyed they collide and
     # one real map arbitrarily wins; dropped from the ordered view, every later
     # map moves one place and the index every other table joins on is wrong.
     repo = maps(
-        build,
+        tmp_build,
         MapName=["GrasslandaTown", "Z", "GrasslandsA"],
         MapDispName=["Blunder_Hills", "Z", "Spore_Meadows"],
         MapAFKtarget=["Nothing", "Nothing", "mushG"],

@@ -8,11 +8,7 @@ where a number belongs.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
-from pathlib import Path
-
-import pytest
 
 from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
@@ -26,20 +22,6 @@ from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
 
 BuildVersion = Callable[..., Version]
-
-
-@pytest.fixture
-def build(tmp_path: Path) -> BuildVersion:
-    def make(**sections: object) -> Version:
-        directory = tmp_path / "1.00"
-        directory.mkdir(parents=True, exist_ok=True)
-        for name, payload in sections.items():
-            directory.joinpath(f"{name}.json").write_text(
-                json.dumps(payload), encoding="utf-8"
-            )
-        return Version("1.00", tmp_path)
-
-    return make
 
 
 def pool(*, fish: list[str], efficiency: list[str]) -> list[list[str]]:
@@ -81,26 +63,26 @@ class TestColumnsAreInherited:
         assert GrimoireUpgrade.columns["cost_type"] == 3
 
     def test_the_tooltip_marker_is_not_part_of_the_name(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # The game appends one character to the name of an upgrade whose tile
         # shows a tooltip. Leaving it in would put it in the key and in every
         # export; dropping it silently would lose a fact about the tile.
         row = ["Bigger_Damage_製", "8", "1.0", "0", "500", "1", "0", "0", "0", "d", "_"]
-        version = build(UpgradeVault=[row])
+        version = tmp_build(UpgradeVault=[row])
         vault = VaultUpgradeRepo.load(version)
         assert "Bigger Damage" in vault.by_key
         assert vault.require("Bigger Damage").has_tooltip
 
 
 class TestTheGamesBlank:
-    def test_f_is_a_price_from_the_curve(self, build: BuildVersion) -> None:
+    def test_f_is_a_price_from_the_curve(self, tmp_build: BuildVersion) -> None:
         # `f` is the game's own: the bundle ships
         # "4th_Bucket! 1 2 3000 f Adds_yet_another_bucket_at_the_Well!" as one
         # string, and 81 of the 107 buildings carry it. `BuildCost` charges the
         # flat price only where the column is "1", so `f` is "not flat" -- a
         # number read from it would publish the curve's rows as flat prices.
-        version = build(
+        version = tmp_build(
             HolesBuildings=[
                 ["4th_Bucket!", "1", "2", "3000", "f", "Adds one"],
                 ["2nd_Bucket!", "1", "0", "130", "1", "Adds another"],
@@ -113,11 +95,11 @@ class TestTheGamesBlank:
         assert buildings.require("2nd Bucket!").flat_cost == 130
 
     def test_a_building_with_no_position_keeps_its_row(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # The section holds one more building than the order does, so zipping
         # the two drops the odd one out without saying so.
-        version = build(
+        version = tmp_build(
             HolesBuildings=[
                 ["First", "1", "2", "3", "1", "d"],
                 ["Second", "1", "2", "3", "1", "d"],
@@ -129,11 +111,11 @@ class TestTheGamesBlank:
         assert buildings.require("Second").position is None
         assert any("no position" in problem for problem in version.warnings)
 
-    def test_the_order_lists_rows_by_position(self, build: BuildVersion) -> None:
+    def test_the_order_lists_rows_by_position(self, tmp_build: BuildVersion) -> None:
         # `BuildCost(t)` reads `HolesBuildings[HolesInfo[40][t]]`: entry t is
         # the row shown at t. Reading entry `row` as the row's own position
         # gives every building another building's place.
-        version = build(
+        version = tmp_build(
             HolesBuildings=[
                 ["First", "1", "2", "3", "1", "d"],
                 ["Second", "1", "2", "3", "1", "d"],
@@ -147,12 +129,12 @@ class TestTheGamesBlank:
 
 class TestFishPools:
     def test_a_pool_is_keyed_by_slot_because_the_fish_repeats(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # `FishEquinox` lists Fish13 in all four slots and `MotherlodeFISH`
         # lists Fish14 in all four of its, differing only in what each slot
         # requires, so keying on the fish loses six of the twenty rows.
-        version = build(
+        version = tmp_build(
             FishPools={"FishEquinox": pool(fish=["F13"] * 4, efficiency=["1", "2", "3"])}
         )
         pools = FishingPoolRepo.load(version)
@@ -160,11 +142,11 @@ class TestFishPools:
         assert not version.warnings
 
     def test_the_first_fish_of_a_pool_needs_no_efficiency(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # The efficiency list is one shorter than the other five. Zipping short
         # instead would drop the last fish of every pool.
-        version = build(
+        version = tmp_build(
             FishPools={"FishSmall": pool(fish=["A", "B", "C"], efficiency=["50", "200"])}
         )
         entries = FishingPoolRepo.load(version).as_list
@@ -173,33 +155,33 @@ class TestFishPools:
 
 class TestGods:
     def test_the_bonus_pointer_is_kept_not_followed(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # Following each row's bonusIndex into another row and copying that
         # row's three bonus fields over the god's own publishes three fields
         # from somewhere else with no record of where.
         row = ["A", "major", "passive", "1", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "1", "5"]
         other = ["B", "other major", "other passive", "9", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "0", "5"]
-        version = build(GodsInfo=[row, other])
+        version = tmp_build(GodsInfo=[row, other])
         god = DivinityGodRepo.load(version).require("A")
         assert str(god.major_bonus) == "major"
         assert god.bonus_index == 1
 
     def test_a_pointer_that_leads_nowhere_is_reported(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         row = ["A", "m", "p", "1", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "9", "5"]
-        version = build(GodsInfo=[row])
+        version = tmp_build(GodsInfo=[row])
         DivinityGodRepo.load(version)
         assert any("has not got" in problem for problem in version.warnings)
 
 
 class TestConstellations:
-    def test_the_world_comes_from_the_map_index(self, build: BuildVersion) -> None:
+    def test_the_world_comes_from_the_map_index(self, tmp_build: BuildVersion) -> None:
         # Naming these from a running row count corrected by hand -- 1 + n
         # - 12, - 23, - 34, - 44, - 54 -- is a table of row positions written as
         # arithmetic, and it skips the letter F.
-        version = build(
+        version = tmp_build(
             StarQuests=[
                 ["10", "1", "2", "3", "4", "5", "6", "do a thing", "1"],
                 ["60", "1", "2", "3", "4", "5", "6", "do another", "1"],
@@ -209,9 +191,9 @@ class TestConstellations:
         assert sorted(StarChartConstellationRepo.load(version).by_key) == ["A1", "B1", "B2"]
 
     def test_the_blank_rows_stay_ordered_and_leave_the_keys_alone(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
-        version = build(
+        version = tmp_build(
             StarQuests=[
                 ["10", "1", "2", "3", "4", "5", "6", "do a thing", "1"],
                 ["_"] * 8,
@@ -222,10 +204,10 @@ class TestConstellations:
 
 
 class TestWeeklyBoss:
-    def test_a_task_index_past_the_end_is_reported(self, build: BuildVersion) -> None:
+    def test_a_task_index_past_the_end_is_reported(self, tmp_build: BuildVersion) -> None:
         # The three columns are indices into WeeklyTASK. Publishing a link to a
         # task that is not there says the boss sets a task nobody can read.
-        version = build(
+        version = tmp_build(
             WeeklyBOSS=[["Lazlo", "0", "1", "99", "200", "2.6", "440", "90", "0"]],
             WeeklyTASK=[["a", "1", "1", "1"], ["b", "1", "1", "1"]],
         )

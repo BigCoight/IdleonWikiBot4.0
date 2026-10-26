@@ -10,11 +10,7 @@ Each test below pins one of those, and four pin the failure the reading avoids.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
-from pathlib import Path
-
-import pytest
 
 from idleonwikibot.repos.bonusmap.card_bonus_repo import CardBonusRepo
 from idleonwikibot.repos.bonusmap.card_set_bonus_repo import CardSetBonusRepo
@@ -27,69 +23,55 @@ from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 BuildVersion = Callable[..., Version]
 
 
-@pytest.fixture
-def build(tmp_path: Path) -> BuildVersion:
-    def make(**sections: object) -> Version:
-        directory = tmp_path / "1.00"
-        directory.mkdir(parents=True, exist_ok=True)
-        for name, payload in sections.items():
-            directory.joinpath(f"{name}.json").write_text(
-                json.dumps(payload), encoding="utf-8"
-            )
-        return Version("1.00", tmp_path)
-
-    return make
-
-
 class TestBonusMaps:
     def test_the_id_is_the_games_own_not_the_position(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # `IDforCardBonus` starts at 1 and `IDforCardSETbonus` at 0. Numbering
         # the entries by their place in the table instead of reading the key
         # would shift every card bonus by one, and every card in the game points
         # at these by number.
-        version = build(IDforCardBonus={"1": "+{_Base_HP", "2": "+{_Base_LUK"})
+        version = tmp_build(IDforCardBonus={"1": "+{_Base_HP", "2": "+{_Base_LUK"})
         bonuses = CardBonusRepo.load(version)
         assert [entry.id for entry in bonuses.as_list] == [1, 2]
         assert bonuses.require("1").bonus == "+{ Base HP"
 
     def test_ids_are_ordered_as_numbers_not_as_text(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # The section arrives as a JSON object, so its keys are strings. Sorting
         # them as strings puts "10" before "2" and publishes the ordered view in
         # an order the game never uses.
-        version = build(
+        version = tmp_build(
             IDforETCbonus={"2": "%_DROP_RATE", "10": "%_CRIT", "1": "%_SPEED"}
         )
         assert [entry.id for entry in EtcBonusRepo.load(version).as_list] == [1, 2, 10]
 
     def test_a_non_numeric_id_is_reported_and_the_rest_kept(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # No card can point at a non-numeric slot, so inventing a position for
         # it would file a real bonus under an id the game never uses. One bad
         # key must not lose the other entries either.
-        version = build(IDforCardSETbonus={"0": "{%_All_Food_Effect", "x": "junk"})
+        version = tmp_build(IDforCardSETbonus={"0": "{%_All_Food_Effect", "x": "junk"})
         assert len(CardSetBonusRepo.load(version).as_list) == 1
         assert any("'x'" in problem for problem in version.warnings)
 
     def test_the_substitution_placeholder_is_left_alone(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # `{` marks where the game substitutes a computed number that depends on
         # the card's star level -- which this table does not carry. Filling it in
         # here would be inventing the value.
-        version = build(IDforCardBonus={"1": "+{_Base_HP"})
+        version = tmp_build(IDforCardBonus={"1": "+{_Base_HP"})
         assert "{" in CardBonusRepo.load(version).require("1").bonus
 
 
 class TestSlabItemSort:
     def test_order_is_the_position_and_the_name_is_the_key(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
-        version = build(SlabItemSort=["Copper", "Iron", "Gold"])
+        version = tmp_build(SlabItemSort=["Copper", "Iron", "Gold"])
         slab = SlabItemOrderRepo.load(version)
         assert slab.require("Iron").order == 1
         assert [entry.internal_name for entry in slab.as_list] == [
@@ -99,44 +81,44 @@ class TestSlabItemSort:
         ]
 
     def test_a_repeat_is_reported_rather_than_absorbed(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # A guard written `if contains(line[0])` tests the item's first
         # *character* -- so it asks whether any item beginning
         # with "C" had been seen. It never mattered because the list has no
         # repeats; if the game introduces one, it should be visible.
-        version = build(SlabItemSort=["Copper", "Copper"])
+        version = tmp_build(SlabItemSort=["Copper", "Copper"])
         slab = SlabItemOrderRepo.load(version)
         assert (len(slab.as_list), len(slab.by_key)) == (2, 1)
         assert any("duplicate key 'Copper'" in problem for problem in version.warnings)
 
 
 class TestArenaBonus:
-    def test_the_games_capitals_are_kept(self, build: BuildVersion) -> None:
+    def test_the_games_capitals_are_kept(self, tmp_build: BuildVersion) -> None:
         # `.title()` capitalises the first *character* of every word, so
         # `UNLOCKS_3RD_MOB` comes out
         # `Unlocks 3Rd Mob`. Casing is presentation and belongs to the renderer.
-        version = build(LabMainBonusDESC=["UNLOCKS_3RD_MOB|BATTLE_SLOT"])
+        version = tmp_build(LabMainBonusDESC=["UNLOCKS_3RD_MOB|BATTLE_SLOT"])
         assert (
             BreedingArenaBonusRepo.load(version).require("0").description
             == "UNLOCKS 3RD MOB BATTLE SLOT"
         )
 
-    def test_rank_is_the_key_not_the_description(self, build: BuildVersion) -> None:
+    def test_rank_is_the_key_not_the_description(self, tmp_build: BuildVersion) -> None:
         # Two ranks can describe the same bonus at different sizes, and the rank
         # is what the game indexes by.
-        version = build(LabMainBonusDESC=["+25%_LIBRARY", "+25%_LIBRARY"])
+        version = tmp_build(LabMainBonusDESC=["+25%_LIBRARY", "+25%_LIBRARY"])
         assert len(BreedingArenaBonusRepo.load(version).by_key) == 2
 
 
 class TestDungeonTraits:
     def test_sets_are_cut_in_order_from_consecutive_counts(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # The section is one flat list; the nine sets are the game's UI. Cutting
         # from counts rather than from written-down slice boundaries means a set
         # that grows by one needs a single number changed, not every later pair.
-        version = build(
+        version = tmp_build(
             TraitDescriptions=[f"trait{n}" for n in range(28)]
         )
         sets = DungeonTraitRepo.load(version)
@@ -145,12 +127,12 @@ class TestDungeonTraits:
         assert sets.require("Endothelium Traits").traits[-1] == "trait27"
 
     def test_a_section_that_no_longer_matches_is_refused(
-        self, build: BuildVersion
+        self, tmp_build: BuildVersion
     ) -> None:
         # A trait added to the game shifts every set after it. Publishing nine
         # sets whose contents have all moved by one is the silent failure here,
         # so nothing is published at all until the override is corrected.
-        version = build(TraitDescriptions=[f"trait{n}" for n in range(29)])
+        version = tmp_build(TraitDescriptions=[f"trait{n}" for n in range(29)])
         sets = DungeonTraitRepo.load(version)
         assert not sets.as_list
         assert any("29" in problem for problem in version.warnings)

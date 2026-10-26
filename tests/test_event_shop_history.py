@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
 from pathlib import Path
-
-import pytest
 
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import capture
@@ -42,15 +39,10 @@ def test_a_build_with_no_lineup_has_no_edition() -> None:
     assert edition({**FACTS, "event_screen": {"lineup": []}}, NINJA_INFO) is None
 
 
-@pytest.fixture(scope="module")
-def v122(cut: Callable[..., Version]) -> Version:
-    return cut()
-
-
-def test_the_history_holds_both_series_twelve_editions(v122: Version) -> None:
+def test_the_history_holds_both_series_twelve_editions(cut_build: Version) -> None:
     # The old series' last edition, Summer Break 2025, runs on into 1.00 with
     # the same key and lineup: one edition, dated by its first build.
-    history = EventShopHistoryRepo.load(v122)
+    history = EventShopHistoryRepo.load(cut_build)
     builds = {one.build for row in history.as_list for one in row.editions}
     assert builds == {
         "O2.12b", "O2.24", "O2.28", "O2.34b", "O2.38",
@@ -58,8 +50,8 @@ def test_the_history_holds_both_series_twelve_editions(v122: Version) -> None:
     }
 
 
-def test_a_returning_upgrade_is_one_row_with_every_event(v122: Version) -> None:
-    history = EventShopHistoryRepo.load(v122)
+def test_a_returning_upgrade_is_one_row_with_every_event(cut_build: Version) -> None:
+    history = EventShopHistoryRepo.load(cut_build)
     storage = history.require("10")
     assert [(one.build, one.event, one.price) for one in storage.editions] == [
         ("O2.28", "ValOn", 10),
@@ -69,19 +61,19 @@ def test_a_returning_upgrade_is_one_row_with_every_event(v122: Version) -> None:
     ]
 
 
-def test_a_renamed_upgrade_keeps_its_old_name_in_its_old_edition(v122: Version) -> None:
+def test_a_renamed_upgrade_keeps_its_old_name_in_its_old_edition(cut_build: Version) -> None:
     # Index 17 is Extra_Page to 1.07 and Another_Page from 1.09a, the same
     # upgrade: keyed by name, it would be two rows.
-    page = EventShopHistoryRepo.load(v122).require("17")
+    page = EventShopHistoryRepo.load(cut_build).require("17")
     assert [(one.build, str(one.name), one.price) for one in page.editions] == [
         ("O2.38", "Extra Page", 22),
         ("1.13", "Another Page", 50),
     ]
 
 
-def test_an_editions_name_is_the_first_its_run_states(v122: Version) -> None:
+def test_an_editions_name_is_the_first_its_run_states(cut_build: Version) -> None:
     # 1.09 states no event name; 1.09a, selling the same lineup, names it.
-    tome = EventShopHistoryRepo.load(v122).require("2")
+    tome = EventShopHistoryRepo.load(cut_build).require("2")
     names = {one.build: one.event_name for one in tome.editions}
     assert str(names["1.09"]) == "Pots o Gold"
 
@@ -108,10 +100,10 @@ def test_a_capture_is_filed_with_its_edition(tmp_path: Path) -> None:
     assert record is not None and record["event"] == "CropFun"
 
 
-def test_every_edition_is_named_as_the_wiki_names_it(v122: Version) -> None:
+def test_every_edition_is_named_as_the_wiki_names_it(cut_build: Version) -> None:
     # The server key and the build label are internal names; the wiki shows
     # the edition (`Summer Break 2025`), from event_editions.toml.
-    history = EventShopHistoryRepo.load(v122)
+    history = EventShopHistoryRepo.load(cut_build)
     named = {one.event: one.edition for row in history.as_list for one in row.editions}
     assert named["SummerFRlessgo"] == "Summer Break 2025"
     assert named["WintoOn"] == "Giftmas 2024"

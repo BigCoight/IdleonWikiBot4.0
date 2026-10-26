@@ -7,27 +7,20 @@ which the game's formulas reproduce.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
 from typing import Any
 
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.breeding import Breeding
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 from idleonwikibot.subjects.dungeons import Dungeons
 from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 
 
-@pytest.fixture(scope="module")
-def source(cut: Callable[..., Version]) -> Source:
-    return Source.for_version(cut())
-
-
-def test_a_worlds_mobs_unlock_one_after_another(source: Source) -> None:
-    found = mobs(source)
+def test_a_worlds_mobs_unlock_one_after_another(cut_source: Source) -> None:
+    found = mobs(cut_source)
     assert len(found) == 68
     assert (found[0]["name"], found[0].get("from")) == ("Green Mushroom", None)
     assert found[1]["from"] == "Green Mushroom"
@@ -35,16 +28,16 @@ def test_a_worlds_mobs_unlock_one_after_another(source: Source) -> None:
     assert worlds == sorted(worlds) and set(worlds) == {1, 2, 3, 4}
 
 
-def test_upgrades_open_and_cost_as_the_game_says(source: Source) -> None:
-    rows = {one["index"]: one for one in upgrades(source)}
+def test_upgrades_open_and_cost_as_the_game_says(cut_source: Source) -> None:
+    rows = {one["index"]: one for one in upgrades(cut_source)}
     # Slot n opens at 5n + 5 * max(0, n - 6): 30 for the seventh, 40 for the eighth.
     assert [rows[at]["unlock"] for at in (1, 2, 7, 8, 12)] == [1, 5, 30, 40, 80]
     assert round(rows[1]["dna"]) == 4636
     assert rows[12]["mealCost"] == pytest.approx(4.59859e141, rel=1e-5)
 
 
-def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
-    rows = {one["index"]: one for one in upgrades(source)}
+def test_an_upgrades_formula_fills_its_text(cut_source: Source) -> None:
+    rows = {one["index"]: one for one in upgrades(cut_source)}
     assert rows[6]["effect"] == "+{6 per level}% Mob Damage"
     assert rows[11]["effect"] == "{ceil(12 × level^0.698)}% Chance"
     egg = rows[5]
@@ -53,8 +46,8 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
     assert egg["achievement"]["atMax"] == pytest.approx(3.85)
 
 
-def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
-    tables = json.loads(Breeding(source, source.version.version).page().text)["_tables"]
+def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(cut_source: Source) -> None:
+    tables = json.loads(Breeding(cut_source, cut_source.version.version).page().text)["_tables"]
     # Module:Breeding draws a tab per world; the data holds no layout.
     assert "tabs" not in tables["mobs"] and "columns" not in tables["mobs"]
     squirrel = expanded(tables["mobs"])[1]
@@ -69,8 +62,8 @@ def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(source:
     assert egg["achievement_after"] == "x with the Gilded Shells achievement: Max "
 
 
-def test_superbits_sit_in_pages_of_24_rows_of_6(source: Source) -> None:
-    found = superbits(source)
+def test_superbits_sit_in_pages_of_24_rows_of_6(cut_source: Source) -> None:
+    found = superbits(cut_source)
     # 72 rows, the last three placeholders priced 2e150: 24, 24 and 21 drawn.
     assert len(found) == 69
     zero, twenty_fifth = found[0], found[24]
@@ -79,12 +72,12 @@ def test_superbits_sit_in_pages_of_24_rows_of_6(source: Source) -> None:
 
 
 def test_a_superbits_running_total_is_cut() -> None:
-    assert superbit_text("x1.03₣ per Achievement you've unlocked (}).   Total bonus: x{₣") == \
+    assert superbit_text("x1.03₣ per Achievement you've unlocked (}).   Total bonus: x{₣") ==\
         "x1.03₣ per Achievement you've unlocked ."
 
 
-def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
-    found: list[dict[str, Any]] = palette(source)
+def test_palette_rows_alternate_seven_and_eight(cut_source: Source) -> None:
+    found: list[dict[str, Any]] = palette(cut_source)
     assert len(found) == 37
     by_row: dict[int, int] = {}
     for one in found:
@@ -96,18 +89,18 @@ def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
     assert neon["levelUpScale"] == pytest.approx(1.25)
 
 
-def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
-    rows = expanded(json.loads(Dungeons(source, source.version.version).page().text)["_tables"]["ranks"])
+def test_dungeon_ranks_run_to_the_last_icon(cut_source: Source) -> None:
+    rows = expanded(json.loads(Dungeons(cut_source, cut_source.version.version).page().text)["_tables"]["ranks"])
     icons = [one["icon"] for row in rows for one in row["icons"]]
     # Ten to a row from rank 0, which has none; ranks 72 to 79 share rank 71's picture.
     assert (icons[0], icons[1], icons[90], icons[75]) == (None, "Dung Rank1", "Dung Rank90", "Dung Rank71")
     assert [one["tens"] for one in rows] == [str(tens) for tens in range(0, 91, 10)]
 
 
-def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
+def test_dungeon_passives_reach_their_most_level(cut_source: Source) -> None:
     # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
     # (`dungeon_passive_caps`); at the most level the values are the screen's.
-    rows = expanded(json.loads(Dungeons(source, source.version.version).page().text)["_tables"]["passives"])
+    rows = expanded(json.loads(Dungeons(cut_source, cut_source.version.version).page().text)["_tables"]["passives"])
     dungeon = [one for one in rows if one["source"] == "Dungeon"]
     flurbo = [one for one in rows if one["source"] == "Flurbo"]
     assert (dungeon[0]["max_level"], flurbo[0]["max_level"]) == (100, 50)
