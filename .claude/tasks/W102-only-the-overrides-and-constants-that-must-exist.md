@@ -1,0 +1,32 @@
+# Task W102 — Only the overrides and constants that must exist
+
+**Model:** Opus · **Effort:** high · **Size:** L
+
+GOAL: every override row and every typed value in the package exists only because it must: the game does not hold it, or it is the wiki's or the bot's own choice, named once with its reason. Everything the game holds is read from it.
+
+RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-code.md), [`context/review/register.md`](../context/review/register.md) (section 2 and 3), [`standards/merge_review.md`](../standards/merge_review.md). The maintainer, 2026-10-27: "I want all overrides and constants only there if they must be there."
+
+Measured on `main` after W100 (2026-10-27):
+
+- `overrides/tables/constants.toml`: 370 declared module-level numbers in `subjects/` and `repos/`: 209 game claims (typed, with a check), 101 bot parameters, 57 pending, 3 wiki choices.
+- 2,052 named UPPER_CASE module constants across the package (repos 434, facts 406, subjects 237, core/wiki 212, core/tools 137, core/extract 135, core/store 105, …): the guard sees only those in `subjects/` and `repos/`.
+- 3,118 inline numeric literals other than 0, 1, -1, 2 and 100, in 710 of 1,894 files (facts 751, models 562, subjects 455, repos 401, core 1,000+). Some are code anchors (an index in the game's code a fact matches), some are game values the guard never sees.
+- 142 override files: 105 checked against each build, 39 not checkable (the wiki's choices, layout, places, the version list, the NPC knowledge). The register's O3 rows (talent names, gem shop, enemy pages, 128 of 188 stat names found in the game's text) were not dropped row by row.
+
+What to do:
+
+- **The guard covers everything.** Extend `core/tools/checks/constants_scan.py` from module-level numbers in `subjects/` and `repos/` to every layer (`core/`, `facts/`, `models/`) and to inline literals in a value position (an argument, a comparison, a return, an arithmetic operand). A code anchor (a literal a shape matches in the game's code) is its own kind. Report the count per kind before changing anything.
+- **Each value takes one of four forms**, in this order of preference: read from the game (a shape, `run_rule`, a section); a game claim with its check, only where no read is possible, with why; a named bot parameter or wiki choice in one place per system, with its reason; a code anchor. "Pending" ends at zero.
+- **Game claims become reads where the game holds them.** A claim with a check is still a typed number; each of the 209 is read if it can be.
+- **Every override row is read, ruled or kept with its reason.** The O3 rows dropped where they equal the game's text; each `NOT CHECKABLE` file confirmed as the wiki's or the bot's choice; each checked file's rows compared with what the game now holds.
+- One world (or area) per commit; every commit proven with `output-compare`. A read that would change a page is listed, not applied, for the maintainer.
+
+READ: `idleonwikibot/core/tools/checks/constants_scan.py`; `idleonwikibot/overrides/tables/constants.toml`; the override folders' READMEs; `idleonwikibot/facts/shapes/`; `idleonwikibot/core/logic/run_rule.py`.
+
+TOUCH: `idleonwikibot/**`, `tests/**`.
+
+NOT: moves and splits (W101, merged first).
+
+OPEN QUESTIONS: none; a value whose kind is unclear goes to the master with its evidence.
+
+DONE WHEN: the extended guard runs in the tests and lists no pending value; the override READMEs and `constants.toml` hold only reads' fallbacks, claims with their reasons, and named choices; each world's commit names its `output-compare`; `.claude/logs/W102.md` is written; the ready message is sent in the form `standards/merge_review.md` gives.
