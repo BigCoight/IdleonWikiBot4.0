@@ -48,6 +48,7 @@ from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load, maps_per_world
 from idleonwikibot.repos.places import place_of
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
 )
@@ -160,12 +161,9 @@ def _named(system: System, row: dict[str, Any], key: str, slot: int | None = Non
 
 #: Vials are rows of the bubble repository. The game draws a vial as its item
 #: inside a bottle, and a list layers the same files from ``vial``, the item.
-VIAL_CAULDRON = "Vials"
-
-
-def _vial_item(source: Source, row: dict[str, Any]) -> str | None:
-    """The item a vial row holds, by its shown name; None for any other row."""
-    if row.get("cauldron") != VIAL_CAULDRON:
+def _vial_item(source: Source, row: dict[str, Any], vials: str | None) -> str | None:
+    """The item a vial row holds, by its shown name; None for any other row (``vials`` is their group)."""
+    if vials is None or row.get("cauldron") != vials:
         return None
     for need in row.get("requirements") or []:
         if need.get("kind") == "Item":
@@ -312,6 +310,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     rows = _rows(source, {one.repository for one in feeds})
     pictures = PictureIndex.for_version(source.version)
     places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
+    groups = source.repo(AlchemyBubbleRepo).groups()
+    vials = groups[VIALS] if len(groups) > VIALS else None
     drawn: dict[_Bonus, dict[str, Any]] = {}
     fills: dict[str, dict[tuple[int, ...], Any]] = {}
     for bonus in feeds:
@@ -391,7 +391,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["amount"] = amount
         if picture.file:
             entry["picture"] = picture.file
-        vial = _vial_item(source, row)
+        vial = _vial_item(source, row, vials)
         if vial:
             entry["vial"] = vial
         drawn[bonus] = entry

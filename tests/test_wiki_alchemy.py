@@ -16,7 +16,7 @@ def test_the_page_is_listed_once() -> None:
 
 def test_draws_each_cauldron(cut: Callable[..., Version]) -> None:
     page = alchemy._payload(Source.for_version(build := cut()), build.version)
-    assert list(page["cauldrons"]) == list(alchemy.CAULDRONS)
+    assert list(page["cauldrons"]) == ["Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Cauldron"]
     power = page["cauldrons"]["Power Cauldron"]
     assert power[0]["number"] == 1
     # A crop is named by its id (the game's FarmCrop picture), a liquid by its number.
@@ -71,3 +71,15 @@ def test_a_scaling_with_no_notation_has_no_curve() -> None:
     # does not write; the mark stays for the page to say it cannot fill.
     assert scaling_curve("add", 1, 2) is None
     assert scaling_curve("intervalAdd", 1, 5) is None
+
+
+def test_the_cauldrons_are_named_from_the_screen_and_the_file() -> None:
+    from idleonwikibot.repos.world2.alchemy_bubble_repo import cauldron_names
+
+    said: list[str] = []
+    drawn = {"1": "QUICC_CAULDRON", "0": "POWER_CAULDRON", "2": "HIGH-IQ_CAULDRON", "3": "NEW_CAULDRON"}
+    assert cauldron_names(drawn, said.append) == [
+        "Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "New Cauldron", "Vials", "Liquid Shop"]
+    assert said == []
+    assert cauldron_names({"0": "POWER_CAULDRON"}, said.append)[:1] == ["Power Cauldron"]
+    assert said == ["cauldrons.toml spells 'HIGH-IQ_CAULDRON', which the cauldron screen no longer draws"]

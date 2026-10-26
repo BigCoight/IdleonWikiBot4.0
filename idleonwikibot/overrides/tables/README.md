@@ -6,7 +6,7 @@ A file here claims the game ships no data for this, so a person wrote it down; t
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
-| `cauldrons.toml` | The six alchemy cauldrons, in the order `AlchemyDescription` lists them. | `repos/item/item_usage_repo.py`, `repos/world2/alchemy_bubble_repo.py` | no | CHECKED BY: `AlchemyBubbleRepo` on every run: the names against the groups of `AlchemyDescription`. |
+| `cauldrons.toml` | The alchemy groups' names the cauldron screen does not give as the wiki writes them. | `repos/world2/alchemy_bubble_repo.py` | no | CHECKED BY: `AlchemyBubbleRepo` on every run: the names against the groups of `AlchemyDescription`, and each spelling against a name the `cauldron_names` code fact reads. |
 | `colosseums.toml` | The six colosseums, in the order `ColosseumInfo` and `ColosseumWaves` list them. | `core/wiki/source.py`, `repos/misc/colosseum_repo.py`, `subjects/enemy.py` | no | CHECKED BY: `ColosseumRepo` on every run: the names against the rows of `ColosseumInfo` and `ColosseumWaves`. |
 | `companion_groups.toml` | What the companion screen calls its groups. | `repos/misc/companion_pool_repo.py` | no | CHECKED BY: `CompanionPoolRepo`: the width of the pools against the section. The glyph pictures cannot be read at run time. |
 | `constants.toml` | Every module-level number, range and number list in `subjects/` and `repos/`. | `core/tools/checks/constants_scan.py` | no | CHECKED BY: `tests/test_constants_guard.py`: every typed number is declared, and each game claim's `check` refuses a build that contradicts it. |
