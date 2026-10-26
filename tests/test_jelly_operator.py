@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos.published import published

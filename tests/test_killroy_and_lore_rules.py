@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
 from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read

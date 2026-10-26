@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import anvil

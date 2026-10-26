@@ -10,7 +10,8 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, expanded
+from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonus_ballot import BonusBallot

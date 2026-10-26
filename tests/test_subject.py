@@ -17,14 +17,8 @@ import pytest
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.part import Part, UnknownField, said, shown_name
-from idleonwikibot.core.wiki.subject import (
-    Board,
-    LevelBox,
-    Subject,
-    Table,
-    discover,
-    expanded,
-)
+from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table, discover
+from idleonwikibot.core.wiki.subject_values import expanded
 
 ROWS = [
     {"name": "Kinesis", "level": 0, "text": "Gives_1_Divinity", "odds": [0.01, 0.5], "costs": [1.0, 49.0],

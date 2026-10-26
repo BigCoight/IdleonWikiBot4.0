@@ -45,7 +45,8 @@ from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table, value_name
+from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject_values import value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models.types import GameText, spaced
 from idleonwikibot.models.world7.jelly_rules import JellyRules

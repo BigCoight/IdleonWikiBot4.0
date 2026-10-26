@@ -6,7 +6,7 @@ import json
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     skilling,
