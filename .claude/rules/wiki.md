@@ -16,3 +16,4 @@ paths:
 - Amounts go through `{{Numdisplay}}`, probabilities through `{{Chancedisplay}}`; no render may show `<BAD NUMBER>` or `1 in INF`.
 - Pictures: link the wiki's existing file; upload only what is missing, under the wiki's naming.
 - Nothing on the wiki names a task, a decision or an assistant.
+- A Cargo table is rebuilt in place: never `createReplacement`, never a staging (`__NEXT`) table.

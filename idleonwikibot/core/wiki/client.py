@@ -137,6 +137,10 @@ class Wiki(FileCalls, SandboxCalls):
         post: bool = False,
         upload: tuple[str, bytes] | None = None,
     ) -> dict[str, Any]:
+        if data.get("action") == "cargorecreatetables" and "createReplacement" in data:
+            # Cargo reads any value of the parameter, "0" included, as yes: a staging table
+            # is built beside the live one and waits for a switch nobody makes.
+            raise Refused("a Cargo table is rebuilt in place: createReplacement is never sent")
         payload = {**data, "format": "json"}
         # Writes and renders are paced across every process (core/wiki/pacing.py): the wiki's one server.
         pace(str(data.get("action", "")))

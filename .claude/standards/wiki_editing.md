@@ -219,6 +219,7 @@ cap.
 - **A module page is re-parsed by Cargo.** A `{{XStore}}` written in a Lua
   comment is taken as a call and stores a blank row. In module comments, name a
   store template without braces.
+- **A table is rebuilt in place, never through a staging table.** `cargorecreatetables` is sent with its `template` only: `createReplacement` in any form (`0` included, which Cargo reads as yes) builds a `__NEXT` replacement that waits for a manual switch; the client refuses the parameter. On `Special:RecreateCargoData`, leave "create a replacement table" unticked.
 - Build a new table **beside** the old one, never in its place. Before an old
   table empties, find every reader: search for `tables=X`, `tables = 'X'` and
   `cargo.query('X'`, then count the transclusions of each hit. Point them at the
