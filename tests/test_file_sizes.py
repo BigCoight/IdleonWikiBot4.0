@@ -45,7 +45,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/extract/maps.py": 471,
     "idleonwikibot/core/extract/mbs_pass.py": 571,
     "idleonwikibot/core/extract/mbs_types.py": 430,
-    "idleonwikibot/core/extract/rolls.py": 956,
     "idleonwikibot/core/extract/writes.py": 414,
     "idleonwikibot/core/logic/annotate.py": 404,
     "idleonwikibot/core/logic/dispatch.py": 663,

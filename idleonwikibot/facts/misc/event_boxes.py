@@ -46,7 +46,8 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.nodes import operator
-from idleonwikibot.core.extract.rolls import RollReader, tested_statements
+from idleonwikibot.core.extract.rolls.reader import RollReader
+from idleonwikibot.core.extract.rolls.tested import tested_statements
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import canonical_of, read_wanted
