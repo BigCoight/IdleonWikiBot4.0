@@ -1858,5 +1858,9 @@
  {
   "file": "Template_Slab_styles.css",
   "title": "Template:Slab/styles.css"
+ },
+ {
+  "file": "Module_Values.lua",
+  "title": "Module:Values"
  }
 ]
