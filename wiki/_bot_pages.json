@@ -3114,6 +3114,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Alchemy/sandbox",
+  "revid": 106784,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Anvil/doc",
   "revid": 103470,
   "summary": "What this module is, and where its help is",
@@ -3126,6 +3132,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Arcade/sandbox",
+  "revid": 106785,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Area/sandbox",
+  "revid": 106786,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:AtomCollider/doc",
   "revid": 103347,
   "summary": "What this module is, and where its help is",
@@ -3135,6 +3153,12 @@
   "title": "Module:Beanstalk/doc",
   "revid": 103452,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bestiary/sandbox",
+  "revid": 106787,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -3156,15 +3180,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:BonusBallot/sandbox",
+  "revid": 106788,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Bonuses/sandbox",
-  "revid": 103810,
-  "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
+  "revid": 106789,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
   "title": "Module:Bosses/doc",
   "revid": 103687,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bosses/sandbox",
+  "revid": 106790,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -3192,6 +3228,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Bubba/sandbox",
+  "revid": 106791,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Button/doc",
   "revid": 103359,
   "summary": "What this module is, and where its help is",
@@ -3201,6 +3243,12 @@
   "title": "Module:CardPack/doc",
   "revid": 103467,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CardTable/sandbox",
+  "revid": 106792,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -4608,6 +4656,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Companion/sandbox",
+  "revid": 106794,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Construction/doc",
   "revid": 103461,
   "summary": "What this module is, and where its help is",
@@ -4638,6 +4692,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CoralReef/sandbox",
+  "revid": 106795,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Divinity/doc",
   "revid": 103449,
   "summary": "What this module is, and where its help is",
@@ -4665,6 +4725,12 @@
   "title": "Module:Dungeons/doc",
   "revid": 103455,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Enemy/sandbox",
+  "revid": 106797,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -4716,6 +4782,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Forging/sandbox",
+  "revid": 106799,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:FriendBonuses",
   "revid": 103949,
   "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
@@ -4758,6 +4830,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Gemshop/sandbox",
+  "revid": 106801,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Grimoire/doc",
   "revid": 103383,
   "summary": "What this module is, and where its help is",
@@ -4767,6 +4845,12 @@
   "title": "Module:Guilds/doc",
   "revid": 103476,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Guilds/sandbox",
+  "revid": 106802,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -5616,6 +5700,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Item/sandbox",
+  "revid": 106803,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemBox/sandbox",
   "revid": 105282,
   "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
@@ -5628,9 +5718,33 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemExtras/sandbox",
+  "revid": 106805,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRecipe/sandbox",
+  "revid": 106806,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemRecipeTable/sandbox",
   "revid": 105330,
   "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRows/sandbox",
+  "revid": 106807,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemSource/sandbox",
+  "revid": 106808,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -5640,9 +5754,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemTable/sandbox",
+  "revid": 106810,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemUsedIn/sandbox",
   "revid": 103786,
   "summary": "Draft: ItemUsedInRow calls on the item page drawn as cards after the game's",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemUses/sandbox",
+  "revid": 106811,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -5790,6 +5916,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Minehead/sandbox",
+  "revid": 106813,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Minigames/doc",
   "revid": 103398,
   "summary": "What this module is, and where its help is",
@@ -5802,6 +5934,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:MultiMeritocracy/sandbox",
+  "revid": 106814,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:NPC/sandbox",
   "revid": 104301,
   "summary": "Sandbox: draft module and data for review",
@@ -5811,6 +5949,12 @@
   "title": "Module:NPC/sandbox/data.json",
   "revid": 104302,
   "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:NPCDialogue/sandbox",
+  "revid": 106816,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -5916,6 +6060,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Quest/sandbox",
+  "revid": 106817,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:RandomEvents/doc",
   "revid": 103413,
   "summary": "What this module is, and where its help is",
@@ -5928,9 +6078,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Research/sandbox",
+  "revid": 106818,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:RoyalArmory/doc",
   "revid": 103657,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RoyalArmory/sandbox",
+  "revid": 106819,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -5952,9 +6114,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SaltLick/sandbox",
+  "revid": 106820,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SetBonuses/doc",
   "revid": 103446,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SetBonuses/sandbox",
+  "revid": 106821,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -6018,6 +6192,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Spelunking/sandbox",
+  "revid": 106823,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:StarSigns/doc",
   "revid": 103693,
   "summary": "What this module is, and where its help is",
@@ -6030,9 +6210,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Summoning/sandbox",
+  "revid": 106824,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SushiStation/doc",
   "revid": 103663,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/sandbox",
+  "revid": 106825,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -6150,6 +6342,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Values",
+  "revid": 106841,
+  "summary": "New module: shared argument and number helpers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Values/sandbox",
+  "revid": 106829,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Vendors",
   "revid": 104032,
   "summary": "Vendors: a section per shop with a picker, from the game's data",
@@ -6174,9 +6378,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:WeeklyBattles/sandbox",
+  "revid": 106830,
+  "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:WindWalker/doc",
   "revid": 103491,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WindWalker/sandbox",
+  "revid": 106831,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
@@ -6201,6 +6417,12 @@
   "title": "Module:Worship/doc",
   "revid": 103494,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worship/sandbox",
+  "revid": 106832,
+  "summary": "Draft for comparison (sandbox)",
   "how": "created by the bot"
  },
  {
