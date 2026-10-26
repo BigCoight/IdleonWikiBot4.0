@@ -238,7 +238,7 @@ def drop_row(drop: Drop, source: Source) -> dict[str, Any] | None:
     elif drop.kind is DropKind.Card:
         row.update(item=str(drop.item), name=source.card_name(str(drop.item)))
     elif drop.kind is DropKind.Talent:
-        row.update(name=source.talent_at(drop_rows._talent_index(int(drop.quantity))))
+        row.update(name=source.talent_at(drop_rows.talent_index(int(drop.quantity))))
     elif drop.kind is DropKind.Recipe:
         tab = int(str(drop.item).removeprefix("SmithingRecipes") or 0)
         row.update(tab=tab, name=source.recipe_at(tab, int(drop.quantity)))
