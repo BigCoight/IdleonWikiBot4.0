@@ -41,6 +41,7 @@ from tree_sitter import Node
 from idleonwikibot.core.bonuses.vocabulary import DNSM_NAMES
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.nodes import walk
 
 #: A literal argument: a string, a number, or None where the argument is computed.
 Argument = str | int | float | None
@@ -170,13 +171,6 @@ def _save_indexes(node: Node, source: bytes) -> tuple[Argument, ...]:
     return tuple(found)
 
 
-def _walk(node: Node) -> Iterator[Node]:
-    stack = [node]
-    while stack:
-        one = stack.pop()
-        yield one
-        stack.extend(reversed(one.children))
-
 
 def _is_written(node: Node) -> bool:
     """Whether ``node`` is the target of an assignment."""
@@ -195,7 +189,7 @@ def _is_written(node: Node) -> bool:
 def _aliases(root: Node, source: bytes) -> frozenset[str]:
     """The locals the code binds to the ``DNSM`` table."""
     names: set[str] = set()
-    for node in _walk(root):
+    for node in walk(root):
         if node.type == "variable_declarator":
             target, value = node.child_by_field_name("name"), node.child_by_field_name("value")
         elif node.type == "assignment_expression":
@@ -264,11 +258,11 @@ def term_nodes(root: Node, source: bytes) -> Iterator[tuple[Term, Node]]:
     """Every place a term is read in the parsed rule, in source order."""
     aliases = _aliases(root, source)
     written: set[str] = set()
-    for node in _walk(root):
+    for node in walk(root):
         found = _table_field(node, source, aliases)
         if found is not None and _is_written(node):
             written.add(found[0])
-    for node in _walk(root):
+    for node in walk(root):
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
             arguments = node.child_by_field_name("arguments")
@@ -294,7 +288,7 @@ def code_percent(code: str) -> frozenset[Term]:
     source = code.encode()
     root = parse(source).root_node
     places: dict[Term, set[bool]] = {}
-    for node in _walk(root):
+    for node in walk(root):
         if node.type != "call_expression":
             continue
         function = node.child_by_field_name("function")
@@ -309,7 +303,7 @@ def code_percent(code: str) -> frozenset[Term]:
                     tuple(_literal(one, source) for one in arguments.named_children))
         places.setdefault(term, set()).add(_in_percent(node, source))
     aliases = _aliases(root, source)
-    for node in _walk(root):
+    for node in walk(root):
         found = _table_field(node, source, aliases)
         if found is None or _is_written(node):
             continue

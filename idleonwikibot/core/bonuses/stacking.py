@@ -54,12 +54,12 @@ from idleonwikibot.core.bonuses.terms import (
     _aliases,
     _is_written,
     _table_field,
-    _walk,
     term_nodes,
 )
 from idleonwikibot.core.bonuses.vocabulary import RANGES, ROUNDING, STOPS
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.nodes import walk as walk_tree
 
 
 @dataclass(frozen=True, slots=True)
@@ -310,7 +310,7 @@ def _returns_a_value(root: Node) -> bool:
     """Whether the rule's function returns something other than a constant: a
     rule that returns ``1`` (or nothing) sets values, and what it stores is its
     effect, not a side effect of computing a stat."""
-    found = [node for node in _walk(root) if node.type == "return_statement"]
+    found = [node for node in walk_tree(root) if node.type == "return_statement"]
     if not found:
         return False
     value = found[-1].named_children[0] if found[-1].named_children else None
@@ -430,7 +430,7 @@ def field_stacking(code: str, field: str) -> set[Stacking]:
     root = parse(source).root_node
     walk = _Walk(source, root)
     found: set[Stacking] = set()
-    for node in _walk(root):
+    for node in walk_tree(root):
         hit = _table_field(node, source, walk.names.tables)
         if hit is not None and hit[0] == field and not _is_written(node):
             found |= {Stacking("added") if one.kind == "whole" else one for one in walk.place(node)}

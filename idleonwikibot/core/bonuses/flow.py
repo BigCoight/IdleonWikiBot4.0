@@ -16,9 +16,10 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from idleonwikibot.core.bonuses.terms import _table_field, _walk
+from idleonwikibot.core.bonuses.terms import _table_field
 from idleonwikibot.core.bonuses.vocabulary import FUNCTIONS, LOOPS
 from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.nodes import walk
 
 
 def _property(node: Node, source: bytes) -> str:
@@ -47,7 +48,7 @@ def _field_locals(root: Node, source: bytes,
     it runs in only on some paths, and the ``DNSM`` field it assigns ("" for
     any other value)."""
     held: dict[str, list[tuple[int, tuple[int, int] | None, str]]] = {}
-    for node in _walk(root):
+    for node in walk(root):
         if node.type == "variable_declarator":
             target, value = node.child_by_field_name("name"), node.child_by_field_name("value")
         elif node.type == "assignment_expression":
@@ -82,7 +83,7 @@ def _pushes(root: Node, source: bytes, tables: frozenset[str]) -> dict[tuple[int
     a test or the other), which entry a value becomes would be guessed, so each
     is named as the whole list."""
     found: dict[str, list[Node]] = {}
-    for node in _walk(root):
+    for node in walk(root):
         function = node.child_by_field_name("function") if node.type == "call_expression" else None
         arguments = node.child_by_field_name("arguments")
         if function is None or arguments is None or _property(function, source) != "push" \
@@ -238,7 +239,7 @@ def _write_index(root: Node, source: bytes,
     where the assignment ends, and the part of the rule it runs in only on some
     paths (None where it always runs)."""
     found: dict[str, list[tuple[int, tuple[int, int] | None]]] = {}
-    for node in _walk(root):
+    for node in walk(root):
         if node.type == "variable_declarator":
             target = node.child_by_field_name("name")
         elif node.type == "assignment_expression":

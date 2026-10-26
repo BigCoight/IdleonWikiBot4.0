@@ -26,7 +26,6 @@ Each scene's body is walked on the syntax tree in the code's order.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 from typing import cast
 
 from tree_sitter import Node, Tree
@@ -66,21 +65,13 @@ def scene_nodes(root: Node) -> list[tuple[int, Node]]:
     return found
 
 
-def in_order(node: Node) -> Iterator[Node]:
-    """Every node under ``node``, in the code's order."""
-    stack = [node]
-    while stack:
-        one = stack.pop()
-        yield one
-        stack.extend(reversed(one.children))
-
 
 #: The only nodes a scene's readers act on.
 ACTS = "[(call_expression) (assignment_expression)] @act"
 
 
 def acts_in_order(node: Node) -> list[Node]:
-    """Every call and assignment under ``node``, in the order :func:`in_order`
+    """Every call and assignment under ``node``, in the order :func:`~idleonwikibot.core.extract.nodes.walk`
     meets them (an enclosing one first), found by a query and kept for the pass."""
     return remembered(
         ("acts", node.start_byte, node.end_byte),
