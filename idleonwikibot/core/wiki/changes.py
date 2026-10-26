@@ -33,13 +33,8 @@ import json
 import re
 from pathlib import Path
 
-from idleonwikibot.core.diff.changelog import (
-    ABSENT,
-    FieldLine,
-    Page,
-    PatchPages,
-    RowLine,
-)
+from idleonwikibot.core.diff.changelog.common import ABSENT
+from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template

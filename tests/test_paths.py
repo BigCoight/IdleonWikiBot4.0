@@ -70,7 +70,7 @@ def test_the_changelog_page_is_written_beside_that_builds_other_output(
     by construction -- with two roots the page can be written somewhere the
     export is not, and a report nobody finds accumulates nothing.
     """
-    from idleonwikibot.core.diff.changelog import PatchPages
+    from idleonwikibot.core.diff.changelog.pages import PatchPages
     from idleonwikibot.core.store.report import Changelog, write_markdown
 
     # A stand-in rather than a real Changelog: `write_markdown` reads the new

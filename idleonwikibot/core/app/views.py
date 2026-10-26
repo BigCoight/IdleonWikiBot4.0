@@ -25,7 +25,7 @@ from idleonwikibot.core.app.crossref import (
 )
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.diff.assets import AssetChange, AssetDiff, diff_assets
-from idleonwikibot.core.diff.changelog import Page, PatchPages
+from idleonwikibot.core.diff.changelog.pages import Page, PatchPages
 from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.diff.whole import MarkedRow

@@ -51,7 +51,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.diff.assets import AssetDiff
-from idleonwikibot.core.diff.changelog import PatchPages
+from idleonwikibot.core.diff.changelog.pages import PatchPages
 from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.store.entry import Artefact

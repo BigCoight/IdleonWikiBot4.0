@@ -5,7 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.core.diff.changelog import ABSENT, FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.changelog.common import ABSENT
+from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.wiki import changelog_page as cp
 

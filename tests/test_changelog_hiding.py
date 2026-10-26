@@ -15,7 +15,13 @@ from typing import Any
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.core.diff import changelog, changelog_render
+from idleonwikibot.core.diff import changelog_render
+from idleonwikibot.core.diff.changelog.common import ABSENT
+from idleonwikibot.core.diff.changelog.one_sided import _fields_of
+from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, RowLine
+from idleonwikibot.core.diff.changelog.rows import _collapsed, _new_fields
+from idleonwikibot.core.diff.changelog.values import _inside, _value_lines
+from idleonwikibot.core.diff.changelog.within import _Within, _worth_printing
 from idleonwikibot.core.diff.presentation import (
     RowStyle,
     _descendants,
@@ -147,7 +153,7 @@ def _sources_shown() -> RowStyle:
 
 
 def _lines(style: RowStyle, body: dict[str, Any]) -> tuple[list[Any], int]:
-    return changelog._new_fields(body, style, limit=None)
+    return _new_fields(body, style, limit=None)
 
 
 def test_a_new_row_leaves_out_the_held_models_hidden_fields() -> None:
@@ -184,7 +190,7 @@ def test_the_wiki_page_does_not_count_what_it_leaves_out() -> None:
     # The count is bookkeeping, and the party it is for is us. A reader of a
     # published patch note told "3 more field(s)" learns that three things
     # exist which they are not being shown, and can do nothing with it.
-    row = changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)
+    row = RowLine(kind="added", title="Copper", key="Copper", hidden=3)
     assert "more field(s)" not in changes._row(row)
 
 
@@ -193,11 +199,11 @@ def test_the_count_still_reaches_the_readers_it_was_written_for() -> None:
     # does any good: the terminal, the markdown and the app all print it, and
     # the app says outright that the model left it out. Losing all three would
     # be losing the guarantee.
-    page = changelog.Page(
+    page = Page(
         kind="data",
         slug="ItemSourceRepo",
         title="Source",
-        rows=[changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)],
+        rows=[RowLine(kind="added", title="Copper", key="Copper", hidden=3)],
     )
     assert "3 more field(s), not shown here" in changelog_render.render_page(page)
     assert any(
@@ -235,7 +241,7 @@ def test_what_a_one_sided_row_bothers_to_say(value: Any, printed: bool) -> None:
     # *is*, and a value the game left at nothing is not part of what it is. A
     # new nametag was eight lines of `strength: 0` before its two real bonuses.
     # A string is a value somebody wrote, `"0"` included.
-    assert changelog._worth_printing(value) is printed
+    assert _worth_printing(value) is printed
 
 
 def test_a_field_that_really_moved_to_zero_is_still_a_change() -> None:
@@ -244,7 +250,7 @@ def test_a_field_that_really_moved_to_zero_is_still_a_change() -> None:
     # other side reaches `_worth_printing` at all.
     style = _sources_shown()
     del style
-    lines = changelog._value_lines("Weapon power", 50, 0, limit=None)
+    lines = _value_lines("Weapon power", 50, 0, limit=None)
     assert [(one.before, one.after) for one in lines] == [("50", "0")]
 
 
@@ -268,11 +274,11 @@ def test_a_false_flag_does_not_take_a_line_on_a_new_row() -> None:
 def test_a_container_line_does_not_print_what_its_own_children_repeat() -> None:
     # The fault the maintainer's page showed: `Sources [0]` printed the whole
     # object as JSON and then every field of it printed again underneath.
-    line = changelog.FieldLine(
+    line = FieldLine(
         label="Sources [0]",
         before="--",
         after='{"kind": "Drop"}',
-        inside=(changelog.FieldLine(label="Kind", before="--", after="Drop"),),
+        inside=(FieldLine(label="Kind", before="--", after="Drop"),),
     )
     drawn = changes._field(line, 1)
     assert '{"kind": "Drop"}' not in drawn
@@ -305,7 +311,7 @@ def test_a_container_inside_a_field_is_opened_too() -> None:
     # way of saying it.
     style = _sources_shown()
     del style
-    lines = changelog._fields_of(
+    lines = _fields_of(
         {"layers": {"Drawing": {"id": 3, "kind": "MbsInteractiveLayer"}}},
         gone=False,
         limit=None,
@@ -317,7 +323,7 @@ def test_a_container_inside_a_field_is_opened_too() -> None:
 
 
 def test_a_list_of_objects_inside_a_field_opens_into_its_elements() -> None:
-    lines = changelog._fields_of(
+    lines = _fields_of(
         {"drops": [{"item": "COIN", "chance": 1e-07}]}, gone=False, limit=None
     )
     (drops,) = lines
@@ -333,7 +339,7 @@ def test_a_list_of_objects_inside_a_field_opens_into_its_elements() -> None:
 
 def test_a_list_of_scalars_inside_a_field_is_not_opened_twice() -> None:
     # `_numbered` has already written it on the line itself.
-    lines = changelog._fields_of({"chances": [1, 2]}, gone=False, limit=None)
+    lines = _fields_of({"chances": [1, 2]}, gone=False, limit=None)
     (chances,) = lines
     assert chances.after == "1) 1 \u00b7 2) 2"
     assert chances.inside == ()
@@ -382,7 +388,7 @@ def test_a_sentence_says_what_it_is_about_so_a_page_can_draw_it() -> None:
     )
     assert said.shown == "Coral5"
     assert said.kind is SubjectKind.Item
-    line = changelog.FieldLine(
+    line = FieldLine(
         label="Drops [0]", before="--", after=said.said, subject=(None, said)
     )
     assert "{{ItemDisplay|Coral5}}" in changes._field(line, 1)
@@ -391,7 +397,7 @@ def test_a_sentence_says_what_it_is_about_so_a_page_can_draw_it() -> None:
 def test_each_side_is_drawn_from_its_own_subject() -> None:
     # A drop whose item moved names a different thing either side of the arrow,
     # and drawing one of them twice would report a change that did not happen.
-    line = changelog.FieldLine(
+    line = FieldLine(
         label="Drops [4]",
         before="Carrotman Mask (0.001)",
         after="Fudd Hat (0.001)",
@@ -438,7 +444,7 @@ def test_a_container_whose_fields_are_all_hidden_is_dropped_not_dumped() -> None
     # back the thing the opening exists to remove. The row's count still reports
     # the fields.
     style = style_of_model(_AllHidden, "All hidden")
-    lines, hidden = changelog._new_fields(
+    lines, hidden = _new_fields(
         {"name": "A row", "held": [{"secret": "engine", "other": "noise"}]},
         style,
         limit=None,
@@ -470,7 +476,7 @@ def test_a_lifted_block_is_written_on_the_row() -> None:
     # `Details` is a heading this project put between the reader and every
     # field under it. The block is what the row is.
     style = style_of_model(_Rowed, "Rowed")
-    lines, _ = changelog._new_fields(
+    lines, _ = _new_fields(
         {"name": "Verminous", "details": {"speed": 4, "defence": 1}, "other": "kept"},
         style,
         limit=None,
@@ -484,10 +490,10 @@ def test_a_lifted_block_that_moved_is_written_on_the_row_too() -> None:
     # lines. Without it the block is a heading of its own on one side and not
     # on the other.
     style = style_of_model(_Rowed, "Rowed")
-    lines = changelog._inside(
+    lines = _inside(
         {"details": {"speed": 3, "defence": 1}, "other": "same"},
         {"details": {"speed": 4, "defence": 1}, "other": "same"},
-        within=changelog._Within(style),
+        within=_Within(style),
     )
     assert [one.label for one in lines] == ["Speed"]
 
@@ -512,8 +518,8 @@ def test_a_wrapper_holding_one_thing_is_written_as_the_thing() -> None:
     # page said `Drops` and then `Drops` again with nothing in between. 3.0
     # unwrapped exactly this by hand -- "Remove the Drop: Drop: [] iteration".
     style = style_of_model(_Wrapper, "Wrapper")
-    (line,) = changelog._collapsed(
-        changelog._new_fields(
+    (line,) = _collapsed(
+        _new_fields(
             {"name": "Verminous", "drops": {"drops": ["a", "b"]}}, style, limit=None
         )[0]
     )
@@ -524,12 +530,12 @@ def test_a_wrapper_holding_one_thing_is_written_as_the_thing() -> None:
 
 
 def test_a_wrapper_whose_child_is_named_keeps_both_names() -> None:
-    (line,) = changelog._collapsed(
-        (changelog.FieldLine(
+    (line,) = _collapsed(
+        (FieldLine(
             label="Grants",
-            before=changelog.ABSENT,
-            after=changelog.ABSENT,
-            inside=(changelog.FieldLine(label="1", before="", after="one"),),
+            before=ABSENT,
+            after=ABSENT,
+            inside=(FieldLine(label="1", before="", after="one"),),
         ),)
     )
     assert line.label == "Grants 1"
@@ -559,7 +565,7 @@ def test_a_nested_field_that_repeats_the_heading_is_not_written() -> None:
     # equal to the heading says what the reader has just read whatever it is
     # called.
     style = style_of_model(_Headed, "Headed")
-    lines, _ = changelog._new_fields(
+    lines, _ = _new_fields(
         {"name": "Verminous", "held": {"name": "Verminous", "other": "kept"}},
         style,
         limit=None,
@@ -574,7 +580,7 @@ def test_a_heading_field_holding_a_list_does_not_crash_the_page() -> None:
     # over 1.19 -> 1.20a raised `unhashable type: 'list'` on one, killing the
     # whole run over a value it was about to discard.
     style = style_of_model(_Headed, "Headed")
-    lines, _ = changelog._new_fields(
+    lines, _ = _new_fields(
         {"name": ["Verminous", "Verminous Jr"], "held": {"other": "kept"}},
         style,
         limit=None,
@@ -589,7 +595,7 @@ def test_an_internal_name_is_never_written() -> None:
     # carries it; where it is nested, the same object carries the name a reader
     # knows -- `GrasslandaTown` under a heading that says Blunder Hills tells
     # them nothing they can act on.
-    lines = changelog._fields_of(
+    lines = _fields_of(
         {"internalName": "GrasslandaTown", "name": "Blunder Hills"},
         gone=False,
         limit=None,
@@ -625,7 +631,7 @@ def test_money_is_drawn_by_its_amount_and_not_by_a_name() -> None:
     assert said.argument == "69"
     assert said.kind is SubjectKind.Coins
 
-    line = changelog.FieldLine(
+    line = FieldLine(
         label="Drops [0]", before="--", after=said.said, subject=(None, said)
     )
     assert said.odds == " (0.5)" and said.chance == "0.5"
@@ -687,12 +693,12 @@ def test_a_changed_row_with_nothing_left_to_show_is_not_listed() -> None:
     # fault `_new_fields` was written to end, arriving from the other side. On
     # 1.19 -> 1.20 it was 14 rows: eleven tome lines whose interface position
     # moved, an enemy's navigation, and a portal's scene id from both sides.
-    page = changelog.Page(
+    page = Page(
         kind="data",
         slug="EnemyRepo",
         title="Enemy",
         rows=[
-            changelog.RowLine(
+            RowLine(
                 kind="changed", title="Sovereign Emperor", key="Boss6C", hidden=1
             )
         ],
@@ -704,11 +710,11 @@ def test_a_row_that_arrived_keeps_its_heading_whatever_else_it_has() -> None:
     # That it exists at all is the news. `RoyalMaps` arrived on 1.19 -> 1.20
     # with every field it has either hidden or empty, and a page saying a game
     # attribute is new has said the whole of what happened.
-    page = changelog.Page(
+    page = Page(
         kind="data",
         slug="GameAttributeRepo",
         title="Game Attribute",
-        rows=[changelog.RowLine(kind="added", title="", key="RoyalMaps", hidden=1)],
+        rows=[RowLine(kind="added", title="", key="RoyalMaps", hidden=1)],
     )
     assert "RoyalMaps" in changes.page_text(page)
 

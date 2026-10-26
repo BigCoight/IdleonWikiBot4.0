@@ -27,8 +27,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.diff import changelog, changelog_render
+from idleonwikibot.core.diff import changelog_render
 from idleonwikibot.core.diff.assets import AssetDiff, diff_assets
+from idleonwikibot.core.diff.changelog.common import VALUE_LIMIT
+from idleonwikibot.core.diff.changelog.pages import PatchPages
+from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
@@ -210,9 +213,9 @@ class Changelog:
 
     def pages(
         self,
-        value_limit: int | None = changelog.VALUE_LIMIT,
+        value_limit: int | None = VALUE_LIMIT,
         names: Names = UNRESOLVED,
-    ) -> changelog.PatchPages:
+    ) -> PatchPages:
         """This patch split into a page per repository and per logic function.
 
         Built from the comparisons that were actually made, so a capture that
@@ -227,7 +230,7 @@ class Changelog:
         """
         data = self.result(Artefact.DATA)
         logic = self.result(Artefact.RULES)
-        return changelog.build(
+        return build(
             data if isinstance(data, ExportDiff) else None,
             logic if isinstance(logic, LogicDiff) else None,
             self.old.label,
@@ -360,7 +363,7 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
         )
     except MissingArtefact as error:
         return _absent(Artefact.DATA, title, error)
-    pages = changelog.build(result, None, old.label, new.label)
+    pages = build(result, None, old.label, new.label)
     body = "\n\n".join(
         [
             f"{len(pages.data)} of {pages.repositories} repositories changed",

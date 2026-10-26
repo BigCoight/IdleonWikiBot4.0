@@ -5,7 +5,20 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from idleonwikibot.core.diff import changelog, changelog_render
+from idleonwikibot.core.diff import changelog_render
+from idleonwikibot.core.diff.changelog.data_pages import _reported_elsewhere, data_pages
+from idleonwikibot.core.diff.changelog.logic_pages import logic_pages
+from idleonwikibot.core.diff.changelog.pages import (
+    EditLine,
+    FieldLine,
+    Page,
+    PageNote,
+    PatchPages,
+    RowLine,
+    RuleLine,
+)
+from idleonwikibot.core.diff.changelog.patch import build
+from idleonwikibot.core.diff.changelog.rows import _row_lines
 from idleonwikibot.core.diff.data import MISSING, ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import diff_rules
 from idleonwikibot.core.diff.presentation import (
@@ -41,13 +54,13 @@ def test_a_row_is_named_and_still_identified() -> None:
         cards({"A0": {"displayName": "Green Mushroom Card", "x1": 5}}),
         cards({"A0": {"displayName": "Green Mushroom Card", "x1": 6}}),
     )
-    page = changelog.data_pages(diff)[0]
+    page = data_pages(diff)[0]
     assert page.rows[0].heading == "Green Mushroom Card  (A0)"
 
 
 def test_a_row_with_no_name_is_shown_under_its_id_alone() -> None:
     diff = diff_keyed(cards({"A0": {"x1": 5}}), cards({"A0": {"x1": 6}}))
-    assert changelog.data_pages(diff)[0].rows[0].heading == "A0"
+    assert data_pages(diff)[0].rows[0].heading == "A0"
 
 
 def test_rows_keep_the_games_order_and_not_the_alphabet() -> None:
@@ -55,7 +68,7 @@ def test_rows_keep_the_games_order_and_not_the_alphabet() -> None:
     # order. The export is already in the order the game keeps its rows.
     before = {key: {"x1": 1} for key in ("A0", "A1", "A2", "A10", "A11")}
     after = {key: {"x1": 2} for key in before}
-    page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
+    page = data_pages(diff_keyed(cards(before), cards(after)))[0]
     assert [row.key for row in page.rows] == ["A0", "A1", "A2", "A10", "A11"]
 
 
@@ -148,7 +161,7 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
         cards({"A0": {"cost": 1, "internal": 1}}),
         cards({"A0": {"cost": 2, "internal": 2}}),
     )
-    rows = changelog._row_lines(diff.touched[0], style)
+    rows = _row_lines(diff.touched[0], style)
     assert [one.label for one in rows[0].fields] == ["Price"]
     assert rows[0].hidden == 1
 
@@ -196,7 +209,7 @@ def test_rows_that_differ_only_in_shape_are_counted_on_the_summary() -> None:
     diff = diff_keyed(
         cards(rows), cards({key: {**row, "frames": None} for key, row in rows.items()})
     )
-    page = changelog.data_pages(diff)[0]
+    page = data_pages(diff)[0]
     assert page.shape_only == 5
     assert "only in fields these two captures did not both have" in page.summary
 
@@ -206,7 +219,7 @@ def test_the_shape_count_is_over_the_patch_and_not_over_one_page() -> None:
     diff = diff_keyed(
         cards(rows), cards({key: {**row, "frames": None} for key, row in rows.items()})
     )
-    page = changelog.data_pages(diff, limit=3)[0]
+    page = data_pages(diff, limit=3)[0]
     assert len(page.rows) == 3
     assert page.more == 7
     assert page.shape_only == 10
@@ -220,7 +233,7 @@ def test_a_repository_present_on_one_side_only_lists_its_rows() -> None:
     # The largest event in a patch was its least informative line: the name of
     # the repository and nothing else.
     diff = diff_keyed({}, cards({"A0": {"x1": 1}, "A1": {"x1": 2}}), "1.19", "1.20")
-    page = changelog.data_pages(diff)[0]
+    page = data_pages(diff)[0]
     assert page.state == "added"
     assert [row.key for row in page.rows] == ["A0", "A1"]
     assert page.summary == "added whole, 2 rows"
@@ -228,7 +241,7 @@ def test_a_repository_present_on_one_side_only_lists_its_rows() -> None:
 
 def test_a_new_function_gets_a_page_naming_its_rules() -> None:
     diff = diff_rules({}, {"RoyalG.A": "return 1", "RoyalG.B": "return 2"})
-    page = next(one for one in changelog.logic_pages(diff) if one.slug == "RoyalG")
+    page = next(one for one in logic_pages(diff) if one.slug == "RoyalG")
     assert page.state == "added"
     assert [rule.name for rule in page.rules] == ["A", "B"]
 
@@ -236,9 +249,9 @@ def test_a_new_function_gets_a_page_naming_its_rules() -> None:
 def test_a_rule_with_no_before_and_after_is_listed_rather_than_given_a_heading() -> None:
     # Sixty-three empty headings is what a new function looked like.
     diff = diff_rules({}, {"RoyalG.A": "return 1"})
-    page = next(one for one in changelog.logic_pages(diff) if one.slug == "RoyalG")
+    page = next(one for one in logic_pages(diff) if one.slug == "RoyalG")
     text = changelog_render.page_markdown(
-        page, changelog.build(None, diff, "1.19", "1.20")
+        page, build(None, diff, "1.19", "1.20")
     )
     assert "**New rules (1):** `A`" in text
     assert "### `A`" not in text
@@ -257,14 +270,14 @@ def test_the_page_carries_no_format_of_its_own() -> None:
         cards({"A0": {"displayName": "Green Mushroom Card", "x1": 5}}),
         cards({"A0": {"displayName": "Green Mushroom Card", "x1": 6}}),
     )
-    page = changelog.data_pages(diff)[0]
+    page = data_pages(diff)[0]
     assert "|" not in page.rows[0].heading
     assert all("<" not in one.label for one in page.rows[0].fields)
 
 
 def test_the_same_page_renders_as_text_and_as_markdown() -> None:
     diff = diff_keyed(cards({"A0": {"x1": 5}}), cards({"A0": {"x1": 6}}))
-    pages = changelog.build(diff, None, "1.19", "1.20")
+    pages = build(diff, None, "1.19", "1.20")
     page = pages.data[0]
     text = changelog_render.render_page(page)
     markdown = changelog_render.page_markdown(page, pages)
@@ -274,13 +287,13 @@ def test_the_same_page_renders_as_text_and_as_markdown() -> None:
 
 def test_a_value_holding_a_pipe_does_not_break_the_table() -> None:
     diff = diff_keyed(cards({"A0": {"x1": "a|b"}}), cards({"A0": {"x1": "c"}}))
-    pages = changelog.build(diff, None, "1.19", "1.20")
+    pages = build(diff, None, "1.19", "1.20")
     assert "a\\|b" in changelog_render.page_markdown(pages.data[0], pages)
 
 
 def test_the_index_links_to_the_page_it_lists() -> None:
     diff = diff_keyed(cards({"A0": {"x1": 5}}), cards({"A0": {"x1": 6}}))
-    pages = changelog.build(diff, None, "1.19", "1.20")
+    pages = build(diff, None, "1.19", "1.20")
     lines = changelog_render.index_markdown(pages, "data", "changelog")
     assert any("(changelog/data/CardRepo.md)" in line for line in lines)
 
@@ -288,7 +301,7 @@ def test_the_index_links_to_the_page_it_lists() -> None:
 def test_a_comparison_that_could_not_be_made_contributes_no_pages() -> None:
     # A page exists exactly when something changed, so an empty one would be a
     # claim that nothing did -- which is not the same answer as "could not ask".
-    pages = changelog.build(None, None, "1.19", "1.20")
+    pages = build(None, None, "1.19", "1.20")
     assert pages.pages == []
     assert pages.find("data", "CardRepo") is None
 
@@ -305,7 +318,7 @@ def test_a_new_row_says_what_it_is() -> None:
         cards({}),
         cards({"Z27": {"displayName": "Verminous", "monster": "fm_rat", "order": 29}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert row.kind == "added"
     assert row.heading == "Verminous  (Z27)"
     # In the model's own declaration order, the same as a changed row -- and
@@ -332,7 +345,7 @@ def test_a_new_rows_empty_slots_are_left_out() -> None:
             }
         }),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert [one.label for one in row.fields] == ["Effect"]
 
 
@@ -340,7 +353,7 @@ def test_a_removed_row_says_what_it_was() -> None:
     diff = diff_keyed(
         cards({"Z27": {"displayName": "Verminous", "effect": "+{ Base HP"}}), cards({})
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert row.kind == "removed"
     assert [(one.before, one.after) for one in row.fields] == [("+{ Base HP", "--")]
 
@@ -351,7 +364,7 @@ def test_a_new_row_does_not_repeat_the_name_in_its_own_heading() -> None:
     # under it says the same words twice. The same fault as a container line
     # printing the JSON its children then repeat, one level up.
     diff = diff_keyed(cards({}), cards({"Z27": {"displayName": "Verminous"}}))
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert row.heading == "Verminous  (Z27)"
     assert [one.label for one in row.fields] == []
     # Shown, not hidden: it is one line above, so nothing is owed a count.
@@ -366,18 +379,18 @@ def test_a_changed_name_is_still_a_change() -> None:
         cards({"Z27": {"displayName": "Verminous"}}),
         cards({"Z27": {"displayName": "Vermin"}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert [(one.label, one.before, one.after) for one in row.fields] == [
         ("Display name", "Verminous", "Vermin")
     ]
 
 
-def _listed(before: list[str], after: list[str]) -> changelog.RowLine:
+def _listed(before: list[str], after: list[str]) -> RowLine:
     """One row of a model that really does hold a list, so the label is real."""
     diff = diff_keyed(
         cards({"A0": {"elements": before}}), cards({"A0": {"elements": after}})
     )
-    (row,) = changelog._row_lines(diff.touched[0], style_of_model(_Listed, "Listed"))
+    (row,) = _row_lines(diff.touched[0], style_of_model(_Listed, "Listed"))
     return row
 
 
@@ -427,7 +440,7 @@ def test_a_nested_object_names_the_field_that_moved() -> None:
         cards({"A0": {"cardData": card}}),
         cards({"A0": {"cardData": {**card, "displayName": "Green Mushroom Card"}}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     assert [(one.label, one.before, one.after) for one in row.fields] == [
         ("Card data → Display name", "Green Mushroom", "Green Mushroom Card")
     ]
@@ -478,7 +491,7 @@ def test_a_value_is_not_opened_past_the_depth_limit() -> None:
         cards({"A0": {"cardData": deep}}),
         cards({"A0": {"cardData": {"a": [{"b": {"c": "now"}}]}}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     (one,) = row.fields
     # cardData -> A -> [0] -> B is the fourth segment, and its value is
     # printed as it stands rather than opened a fifth time.
@@ -496,7 +509,7 @@ def test_a_field_inside_a_value_sits_under_the_value() -> None:
         cards({"A0": {"cardData": {"x1": 1, "displayName": "was"}, "effect": "a"}}),
         cards({"A0": {"cardData": {"x1": 2, "displayName": "now"}, "effect": "b"}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     effect, card = row.fields
     # A field of the row itself, not of one of its values. It keeps the place
     # the model's declaration order gives it.
@@ -512,7 +525,7 @@ def test_pages_group_under_the_category_the_repository_declares() -> None:
         {"Cards/CardRepo": {"A0": {"x1": 1}}, "Item/ItemRepo": {"B0": {"x1": 1}}},
         {"Cards/CardRepo": {"A0": {"x1": 2}}, "Item/ItemRepo": {"B0": {"x1": 2}}},
     )
-    pages = changelog.build(diff, None, "1.19", "1.20")
+    pages = build(diff, None, "1.19", "1.20")
     assert [
         (where, [one.title for one in group]) for where, group in pages.by_category
     ] == [("Cards", ["Card"]), ("Items", ["Item"])]
@@ -524,7 +537,7 @@ def test_the_terminal_rendering_does_not_print_what_is_inside_an_element() -> No
     # come out the same as the one before it or nobody can diff two reports.
     drop = {"item": "Coral5", "chance": 2e-09}
     row = _listed([], [drop])  # type: ignore[list-item]
-    page = changelog.Page(kind="data", slug="X", title="X", rows=[row], changed=1)
+    page = Page(kind="data", slug="X", title="X", rows=[row], changed=1)
     text = changelog_render.render_page(page)
     assert "Elements 1" in text
     assert "Coral5" in text  # inside the cut value, not as its own line
@@ -540,7 +553,7 @@ def test_a_long_value_is_cut_around_the_change_and_not_from_the_start() -> None:
         cards({"A0": {"effect": head + "before the end"}}),
         cards({"A0": {"effect": head + "after the end"}}),
     )
-    (row,) = changelog.data_pages(diff)[0].rows
+    (row,) = data_pages(diff)[0].rows
     (one,) = row.fields
     assert one.before != one.after
     assert one.before.startswith("…") and one.after.startswith("…")
@@ -556,7 +569,7 @@ def test_a_row_keyed_by_a_number_is_headed_by_its_name() -> None:
         cards({"225": {"name": "Castle Convene", "cost": 1}}),
         cards({"225": {"name": "Castle Convene", "cost": 2}}),
     )
-    (row,) = changelog._row_lines(diff.touched[0], style)
+    (row,) = _row_lines(diff.touched[0], style)
     # The number stays: the game's own logic refers to it, and a rule reading
     # `Talent(1, 225)` has to stay findable from the changelog.
     assert row.heading == "Castle Convene  (225)"
@@ -652,7 +665,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
 # the third renderer: the app's own template
 
 
-def _rendered(page: changelog.Page) -> str:
+def _rendered(page: Page) -> str:
     """One page through the app's template, with the app's own environment.
 
     The page structure carries no format of its own, so it has three readers and
@@ -663,7 +676,7 @@ def _rendered(page: changelog.Page) -> str:
     from idleonwikibot.core.app.server import _env
 
     class _Context:
-        def __init__(self, page: changelog.Page) -> None:
+        def __init__(self, page: Page) -> None:
             self.page = page
             self.old_label = "1.19"
             self.new_label = "1.20"
@@ -681,7 +694,7 @@ def test_the_app_renders_a_new_row_and_a_note() -> None:
         "Z27": {"displayName": "Verminous", "effect": "+{% Masterclass Drops"},
     }
     after["A0"] = {**before["A0"], "effect": "+{ More Base HP"}
-    page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
+    page = data_pages(diff_keyed(cards(before), cards(after)))[0]
     html = _rendered(page)
     # New and changed are different news, so they are two columns: a row the
     # patch added is under `New` and the one that moved is under `Changed`.
@@ -692,13 +705,13 @@ def test_the_app_renders_a_new_row_and_a_note() -> None:
 
 
 def test_the_app_gives_a_note_the_whole_row() -> None:
-    row = changelog.RowLine(
+    row = RowLine(
         kind="changed",
         title="",
         key="A0",
-        fields=(changelog.FieldLine("7 more of 87 elements changed", "", "", note=True),),
+        fields=(FieldLine("7 more of 87 elements changed", "", "", note=True),),
     )
-    page = changelog.Page(kind="data", slug="CardRepo", title="Card", rows=[row])
+    page = Page(kind="data", slug="CardRepo", title="Card", rows=[row])
     html = _rendered(page)
     assert '<span class="change-note dim">7 more of 87 elements changed</span>' in html
 
@@ -706,16 +719,16 @@ def test_the_app_gives_a_note_the_whole_row() -> None:
 def test_a_branch_prints_its_reads_as_sub_bullets_and_no_maths_line() -> None:
     # A branch has no one-line maths to print: the body is three reads and
     # printing it beside the sentence puts the wall straight back.
-    page = changelog.Page(
+    page = Page(
         kind="logic",
         slug="DungeonCalc",
         title="DungeonCalc",
         rules=[
-            changelog.RuleLine(
+            RuleLine(
                 kind="changed",
                 name="ArcadeCost",
                 edits=(
-                    changelog.EditLine(
+                    EditLine(
                         kind="added",
                         reading="a branch for `t >= 70`, reading:",
                         maths="else if t >= 70 then round(...)",
@@ -725,7 +738,7 @@ def test_a_branch_prints_its_reads_as_sub_bullets_and_no_maths_line() -> None:
             )
         ],
     )
-    written = changelog_render.page_markdown(page, changelog.PatchPages("1.19", "1.20", logic=[page]))
+    written = changelog_render.page_markdown(page, PatchPages("1.19", "1.20", logic=[page]))
     section = written.split("### `ArcadeCost`", 1)[1]
     assert "- **Added** a branch for `t >= 70`, reading:" in section
     assert '  - `StampBonus("GoldBallz")`' in section
@@ -754,7 +767,7 @@ def test_rows_that_all_shift_one_field_are_said_once() -> None:
     # `SlabItemOrderRepo` reported that as 1,514 changed rows -- this project's
     # oldest comparison lesson one level down, where the value is the position.
     repo = _order_diff({f"row{i}": i for i in range(12)})
-    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    (page,) = data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     (note,) = page.notes
     assert note.rows == 12
     assert "12 rows changed only in `Order`" in note.text
@@ -768,7 +781,7 @@ def test_a_row_that_changed_for_another_reason_is_still_listed() -> None:
     repo = _order_diff(
         {f"row{i}": i for i in range(12)}, extra={"real": "Bell"}
     )
-    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    (page,) = data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     (note,) = page.notes
     assert note.rows == 12
     assert [row.key for row in page.rows] == ["real"]
@@ -778,7 +791,7 @@ def test_a_shift_too_small_to_be_a_wall_is_left_listed() -> None:
     # Nine rows of one sentence is a page a reader can still read; the eleven
     # `TomeLineRepo` had is where it starts being a wall.
     repo = _order_diff({f"row{i}": i for i in range(9)})
-    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    (page,) = data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     assert page.notes == ()
     assert len(page.rows) == 9
 
@@ -792,16 +805,16 @@ def test_a_field_another_comparison_answers_is_counted_and_pointed_at() -> None:
     style = style_of_model(_Sized, "Sized")
     assert style.reported_by == {"size": "somewhere better"}
     rows = [
-        changelog.RowLine(kind="changed", title="", key=f"a{i}",
-                          fields=(changelog.FieldLine("Size", "1", "2"),))
+        RowLine(kind="changed", title="", key=f"a{i}",
+                          fields=(FieldLine("Size", "1", "2"),))
         for i in range(3)
     ] + [
-        changelog.RowLine(kind="changed", title="", key="real", fields=(
-            changelog.FieldLine("Size", "1", "2"),
-            changelog.FieldLine("Name", "B", "Bee"),
+        RowLine(kind="changed", title="", key="real", fields=(
+            FieldLine("Size", "1", "2"),
+            FieldLine("Name", "B", "Bee"),
         ))
     ]
-    found = changelog._reported_elsewhere(rows, style)
+    found = _reported_elsewhere(rows, style)
     assert found is not None
     note, covered = found
     assert note.rows == 3
@@ -814,10 +827,10 @@ def test_a_field_another_comparison_answers_is_counted_and_pointed_at() -> None:
 
 def test_a_repository_that_defers_nothing_gets_no_note() -> None:
     rows = [
-        changelog.RowLine(kind="changed", title="", key="a",
-                          fields=(changelog.FieldLine("Size", "1", "2"),))
+        RowLine(kind="changed", title="", key="a",
+                          fields=(FieldLine("Size", "1", "2"),))
     ]
-    assert changelog._reported_elsewhere(rows, style_for("Nothing")) is None
+    assert _reported_elsewhere(rows, style_for("Nothing")) is None
 
 
 class _Sized(Model):
@@ -837,16 +850,16 @@ def test_a_row_is_drawn_with_the_template_for_its_own_namespace() -> None:
     # scans rather than reads. Which template is read off the repository's own
     # declaration and never guessed from a name: 52 ids are in both of the
     # game's namespaces and mean different things in each.
-    item = changelog.RowLine(kind="added", title="Lucky Candle", key="Quest111")
+    item = RowLine(kind="added", title="Lucky Candle", key="Quest111")
     assert "{{ItemDisplay|Lucky Candle}}" in changes._row(item, names=NameSource.ITEM)
-    monster = changelog.RowLine(kind="added", title="Ancientfish", key="w7b9")
+    monster = RowLine(kind="added", title="Ancientfish", key="w7b9")
     assert "{{MonsterDisplay|Ancientfish}}" in changes._row(
         monster, names=NameSource.MONSTER
     )
 
 
 def test_a_row_in_neither_namespace_is_left_as_its_name() -> None:
-    row = changelog.RowLine(kind="added", title="Blunder Hills", key="GrasslandaTown")
+    row = RowLine(kind="added", title="Blunder Hills", key="GrasslandaTown")
     drawn = changes._row(row, names=None)
     assert "Display" not in drawn
     assert "Blunder Hills" in drawn
@@ -856,7 +869,7 @@ def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
     # The heading falls back to the internal name, and the wiki files no
     # picture under `EquipmentHats141`. A template call there is a red link
     # with nothing behind it.
-    row = changelog.RowLine(kind="added", title="", key="EquipmentHats141")
+    row = RowLine(kind="added", title="", key="EquipmentHats141")
     drawn = changes._row(row, names=NameSource.ITEM)
     assert "ItemDisplay" not in drawn
     assert "EquipmentHats141" in drawn
@@ -890,13 +903,13 @@ def test_a_collapse_note_is_not_written_on_a_page() -> None:
     # sentence about rows this page does not list -- the same rule the hidden
     # count already goes by -- and it reaches the terminal, the markdown and
     # the app, where those rows are shown.
-    page = changelog.Page(
+    page = Page(
         kind="data",
         slug="ItemSourceRepo",
         title="Source",
         category="Item/Sources",
         rows=[],
-        notes=(changelog.PageNote(text="**1528 rows changed only in Order.**", rows=1528),),
+        notes=(PageNote(text="**1528 rows changed only in Order.**", rows=1528),),
     )
     drawn = changes.page_text(page)
     assert "1528" not in drawn
@@ -911,12 +924,12 @@ def test_a_repository_whose_every_change_is_hidden_gets_no_page() -> None:
         {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": []}}},
         {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": [{"name": "x"}]}}},
     )
-    assert changelog.data_pages(diff) == []
+    assert data_pages(diff) == []
 
 
 def test_a_repository_that_arrived_whole_keeps_its_page() -> None:
     # That it exists at all is the news, and a heading carries that on its own
     # even where every field it holds is one the model hides.
     diff = diff_keyed({}, cards({"A0": {"displayName": "Green Mushroom Card"}}))
-    (page,) = changelog.data_pages(diff)
+    (page,) = data_pages(diff)
     assert page.state == "added"

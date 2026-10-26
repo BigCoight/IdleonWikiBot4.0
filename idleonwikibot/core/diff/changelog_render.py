@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from html import escape
 
-from idleonwikibot.core.diff.changelog import Page, PatchPages
+from idleonwikibot.core.diff.changelog.pages import Page, PatchPages
 from idleonwikibot.core.diff.whole import (
     ADDED,
     CHANGED,

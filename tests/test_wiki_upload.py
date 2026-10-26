@@ -16,8 +16,15 @@ import pytest
 
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.cli.common import api_for
-from idleonwikibot.core.diff import changelog, presentation
-from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff import presentation
+from idleonwikibot.core.diff.changelog.pages import (
+    FieldLine,
+    Page,
+    PageNote,
+    PatchPages,
+    RowLine,
+)
+from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
 from idleonwikibot.core.wiki import (
@@ -741,8 +748,8 @@ class TestAPageIsNotAScreen:
         long = "A description the game ships that runs well past seventy characters "
         long += "and then keeps going for a while yet."
         diff = _one_field_changed("description", "short", long)
-        whole = changelog.build(diff, None, "1.19", "1.20", value_limit=None)
-        cut = changelog.build(diff, None, "1.19", "1.20")
+        whole = build(diff, None, "1.19", "1.20", value_limit=None)
+        cut = build(diff, None, "1.19", "1.20")
         assert "…" not in changes.page_text(whole.data[0])
         assert long in changes.page_text(whole.data[0])
         assert "…" in changes.page_text(cut.data[0])
@@ -759,7 +766,7 @@ class TestAPageIsNotAScreen:
             {"components": [{"item": "Coral5", "quantity": 2, "kind": "Item"}]},
         )
         text = changes.page_text(
-            changelog.build(diff, None, "1.19", "1.20", value_limit=None).data[0]
+            build(diff, None, "1.19", "1.20", value_limit=None).data[0]
         )
         assert '{"item"' not in text
         # The side a new value has nothing on is left blank rather than struck
@@ -776,7 +783,7 @@ class TestAPageIsNotAScreen:
             slug="SlabItemOrderRepo",
             title="Slab Item Sort",
             rows=[RowLine(kind="added", title="Fudd Hat", key="EquipmentHats141")],
-            notes=(changelog.PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
+            notes=(PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
         )
         text = changes.page_text(page)
         assert "303" not in text

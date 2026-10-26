@@ -53,14 +53,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.diff.changelog import (
-    ABSENT,
-    PATH,
-    FieldLine,
-    Page,
-    PatchPages,
-    RowLine,
-)
+from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
+from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.diff.presentation import style_for, words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names

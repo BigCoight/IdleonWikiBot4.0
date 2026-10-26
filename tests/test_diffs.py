@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.diff import changelog
 from idleonwikibot.core.diff.assets import diff_assets
 from idleonwikibot.core.diff.canonical import normalise, unbracketed
+from idleonwikibot.core.diff.changelog.logic_pages import logic_pages
 from idleonwikibot.core.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from idleonwikibot.core.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
 from idleonwikibot.core.diff.whole import marked, runs
@@ -527,7 +527,7 @@ def test_a_rule_that_was_rewritten_is_still_shown_whole_and_says_why() -> None:
     assert rows[0].text == "if x:"
     assert not any(span.changed for row in rows[:2] for span in row.spans)
     assert any(span.changed for row in rows[2:] for span in row.spans)
-    page = changelog.logic_pages(result)[0]
+    page = logic_pages(result)[0]
     assert page.rules[0].edits == ()
     assert page.rules[0].why == NOT_ISOLATED
     assert page.rules[0].rule == rows
@@ -613,7 +613,7 @@ def test_the_same_term_added_in_two_places_is_one_finding_that_counts_them() -> 
     # thing. `read()` no longer carries it: two sources for one number is how
     # `9 times` came to sit above a rule holding three branches.
     assert edit.read() == "Royal(9), multiplicative"
-    (line,) = changelog.logic_pages(result)[0].rules
+    (line,) = logic_pages(result)[0].rules
     assert [one.places for one in line.edits] == [2]
     assert line.edits[0].said == "Royal(9), multiplicative, in 2 places"
 
@@ -628,7 +628,7 @@ def test_a_count_the_marking_cannot_confirm_is_not_printed() -> None:
         {"Fn.R": "return Comp(4) * Other(2)"},
         {"Fn.R": "return Comp(4) * Royal(9) * Other(2)"},
     )
-    (line,) = changelog.logic_pages(result)[0].rules
+    (line,) = logic_pages(result)[0].rules
     assert [one.places for one in line.edits] == [1]
     assert line.edits[0].said == "Royal(9), multiplicative"
 
@@ -761,7 +761,7 @@ def test_a_repeat_count_is_as_many_marks_as_the_rule_shows() -> None:
         },
     )
     (change,) = result.changed
-    (line,) = changelog.logic_pages(result)[0].rules
+    (line,) = logic_pages(result)[0].rules
 
     assert line.edits[0].places == 2
     assert len(runs(line.rule)) == 2
