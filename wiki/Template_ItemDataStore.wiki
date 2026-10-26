@@ -31,7 +31,7 @@ an apostrophe cannot be escaped: it ends the string and the query fails rather
 than missing. No two names share a key.
 
 === Picture ===
-The wiki file the item's picture is, with its extension (<code>Halloween Pumpkin.png</code>).
+The wiki file the item's picture is, (<code>Halloween Pumpkin.png</code>).
 Empty where the file is <code>Name</code> followed by <code>.png</code>, which is
 the picture an item box draws when this is empty.
 

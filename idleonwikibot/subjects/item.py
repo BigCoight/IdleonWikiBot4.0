@@ -79,6 +79,8 @@ def item_data(source: Source, version: str) -> DataPage:
     held by several items (`Strung Jewels` on 23 ids, `Marvelous Obol Stack` on 6)
     or an item the game gives no name (its name is its id) is a placeholder: the
     sprite match for such a row belongs to no page, so it carries no picture.
+    Only a `.png` is published: the item box draws pictures as `.png`, and the
+    one item matched to a `.gif` (`Coins`) has no page.
 
     **Empty fields are left out of the row.** Every item carries the seven
     fields its kind shares with every other, and beyond that the blocks differ
@@ -99,7 +101,7 @@ def item_data(source: Source, version: str) -> DataPage:
             "nameKey": name_key(name),
         }
         picture = pictures.of(SpecificItemRepo.__name__, key).file
-        if picture and picture != f"{name}.png" and uses[name] == 1 and name != key:
+        if picture.endswith(".png") and picture != f"{name}.png" and uses[name] == 1 and name != key:
             row["picture"] = picture
         if one.slab_order is not None:
             row["slabOrder"] = int(one.slab_order)
