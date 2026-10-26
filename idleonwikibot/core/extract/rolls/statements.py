@@ -15,6 +15,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
+from idleonwikibot.core.extract.pushed import flattened
 from idleonwikibot.core.extract.rolls.common import (
     DRAW,
     GRANTS,
@@ -23,7 +24,6 @@ from idleonwikibot.core.extract.rolls.common import (
     SPAWN,
     Path,
     _Assignment,
-    _flattened,
     _Pending,
     _rounded,
 )
@@ -282,7 +282,7 @@ class _Statements(_Conditions):
         """
         condition = unwrapped(condition)
         if condition.type == "sequence_expression":
-            *prelude, last = _flattened(condition)
+            *prelude, last = flattened(condition)
             return self._run([*prelude, _Pending(last, yes, no)], path)
         found: list[Path] = []
         for forked, holds in self._cases(condition, path):

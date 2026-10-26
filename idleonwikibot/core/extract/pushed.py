@@ -201,16 +201,16 @@ def siblings(call: Node) -> list[Node]:
     while top.parent is not None and top.parent.type == "sequence_expression":
         top = top.parent
     if top is not item:
-        return _flattened(top)
+        return flattened(top)
     parent = item.parent
     return list(parent.named_children) if parent is not None else [item]
 
 
-def _flattened(sequence: Node) -> list[Node]:
+def flattened(sequence: Node) -> list[Node]:
     found: list[Node] = []
     for child in sequence.named_children:
         if unwrapped(child).type == "sequence_expression":
-            found += _flattened(unwrapped(child))
+            found += flattened(unwrapped(child))
         else:
             found.append(child)
     return found

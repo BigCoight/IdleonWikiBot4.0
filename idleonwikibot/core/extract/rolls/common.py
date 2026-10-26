@@ -86,17 +86,6 @@ class _Pending:
         self.named_children: list[Node] = []
 
 
-def _flattened(sequence: Node) -> list[Node]:
-    """A comma sequence's elements, however the parser nested them."""
-    found: list[Node] = []
-    for child in sequence.named_children:
-        if unwrapped(child).type == "sequence_expression":
-            found += _flattened(unwrapped(child))
-        else:
-            found.append(child)
-    return found
-
-
 class _Assignment:
     """An assignment the reader makes up for one side of a chosen value.
 
