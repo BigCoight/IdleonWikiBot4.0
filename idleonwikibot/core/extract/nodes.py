@@ -60,3 +60,11 @@ def walk(node: Node) -> Iterator[Node]:
     yield node
     for child in node.children:
         yield from walk(child)
+
+
+def conjoined(node: Node) -> list[Node]:
+    """The tests an ``&&`` chain joins, each on its own and out of its parentheses."""
+    node = unwrapped(node)
+    if node.type == "binary_expression" and operator(node) == "&&":
+        return conjoined(field(node, "left")) + conjoined(field(node, "right"))
+    return [node]

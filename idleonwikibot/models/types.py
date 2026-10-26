@@ -207,15 +207,17 @@ class GameText(str):
         return text
 
 
-def spaced(text: object) -> str:
+def spaced(text: object, joined: bool = False) -> str:
     """The game's text with its underscores made spaces, and nothing else.
 
     Pipes and edge spaces are kept, and a :class:`GameText` is read from its
     shipped form, so ``str(text)`` (which :func:`despace` also strips and
     de-pipes) is the wrong call where the text is placed on a page as it is.
+    ``joined`` reads the game's lines as one: each pipe a space, each run of
+    spaces one, none at either end.
     """
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
+    raw = (text.raw if isinstance(text, GameText) else str(text)).replace("_", " ")
+    return " ".join(raw.replace("|", " ").split()) if joined else raw
 
 
 class TwoForms:

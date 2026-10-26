@@ -17,8 +17,6 @@ the pushes onto the lab's bonuses and the reads of ``EmporiumBonus``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
@@ -26,9 +24,15 @@ from idleonwikibot.core.extract.code_literals import unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.guards import guards
 from idleonwikibot.core.logic.canonical import Canon
-from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.anchors import (
+    Literal,
+    Name,
+    canonical_of,
+    occurrences,
+    read_wanted,
+)
 from idleonwikibot.facts.shapes.holes import Code, Int
-from idleonwikibot.facts.shapes.links import climb, read_on
+from idleonwikibot.facts.shapes.links import climb
 from idleonwikibot.models.base import Model
 
 COUNT = Int(0, 10**6)
@@ -41,9 +45,6 @@ LOOP = ("$bound > $_", {"bound": COUNT})
 LOW = ("$low <= $read", {"low": COUNT, "read": Code()})
 HIGH = ("$high >= $read", {"high": COUNT, "read": Code()})
 
-
-def _on(wanted: tuple[str, dict[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
-    return read_on(wanted[0], node if isinstance(node, Canon) else canonical_of(node), wanted[1])
 
 
 def _around(node: Node, kinds: tuple[str, ...]) -> Node | None:
@@ -65,7 +66,7 @@ def read_emporium_unlocks(root: Node, source: bytes) -> Record:
         argument = climb(one, frozenset({"member_expression", "subscript_expression", "binary_expression"}))
         held = argument.parent
         call = held.parent if held is not None and held.type == "arguments" else None
-        push = _on(PUSH, call) if call is not None else None
+        push = read_wanted(PUSH, call) if call is not None else None
         if call is not None and push is not None:
             lab += _pushes(call, push["row"], push["step"], source)
     sets: list[Record] = []
@@ -74,11 +75,11 @@ def read_emporium_unlocks(root: Node, source: bytes) -> Record:
         test = _around(one, ("binary_expression",))
         if test is None:
             continue
-        if (owned := _on(OWNED, test)) is not None:
+        if (owned := read_wanted(OWNED, test)) is not None:
             found = _set(test, owned["upgrade"])
             if found is not None:
                 sets.append(found)
-        elif (missing := _on(NOT_OWNED, test)) is not None:
+        elif (missing := read_wanted(NOT_OWNED, test)) is not None:
             ranged = _range(test, missing["upgrade"])
             if ranged is not None and ranged not in ranges:
                 ranges.append(ranged)
@@ -91,14 +92,14 @@ def _pushes(node: Node, row: int, step: str, source: bytes) -> list[Record]:
     """Each upgrade the loop around the push tests, with the row it adds."""
     owned = next(
         (found for one in guards(node, source) if one.node is not None
-         and (found := _on(OWNED_IN_LOOP, one.node)) is not None and found["step"] == step),
+         and (found := read_wanted(OWNED_IN_LOOP, one.node)) is not None and found["step"] == step),
         None,
     )
     loop = node.parent
     while loop is not None and loop.type != "for_statement":
         loop = loop.parent
     condition = loop.child_by_field_name("condition") if loop is not None else None
-    bound = _on(LOOP, condition) if condition is not None else None
+    bound = read_wanted(LOOP, condition) if condition is not None else None
     # The loop counts with its own variable (``i = t++``): only its bound is read.
     if owned is None or bound is None:
         return []
@@ -140,23 +141,14 @@ def _range(node: Node, upgrade: int) -> Record | None:
     """``lo <= x && hi >= x && 1 != EmporiumBonus(n)``: the bounds tested beside the upgrade."""
     chain = node.parent
     while chain is not None and chain.type == "binary_expression" and nodes.operator(chain) == "&&":
-        parts = _conjoined(chain)
-        low = next((found for part in parts if (found := _on(LOW, part)) is not None), None)
-        high = next((found for part in parts if (found := _on(HIGH, part)) is not None), None)
+        parts = nodes.conjoined(chain)
+        low = next((found for part in parts if (found := read_wanted(LOW, part)) is not None), None)
+        high = next((found for part in parts if (found := read_wanted(HIGH, part)) is not None), None)
         if low is not None and high is not None and low["read"] == high["read"]:
             return {"upgrade": upgrade, "from": low["low"], "to": high["high"]}
         chain = chain.parent
     return None
 
-
-def _conjoined(node: Node) -> list[Node]:
-    if node.type == "parenthesized_expression" and node.named_children:
-        return _conjoined(node.named_children[-1])
-    if node.type == "binary_expression" and nodes.operator(node) == "&&":
-        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-        if left is not None and right is not None:
-            return _conjoined(left) + _conjoined(right)
-    return [node]
 
 
 class EmporiumUnlocksRecord(Model):
