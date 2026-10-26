@@ -38,6 +38,9 @@ SEEDED = ("logic", "images", "pictures.json", "sources.json")
 #: to. A restructure moves and edits code, so these differ on an identical output.
 CODE_KEYS = frozenset({"framework", "overrides", "hashes", "modules", "repository_modules"})
 
+#: Each build step's output, kept beside a side's export.
+STEPS = "_steps.txt"
+
 #: Where the outputs are kept by default.
 SCRATCH = MAIN_CHECKOUT / "generated" / "compare"
 
@@ -84,15 +87,15 @@ def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = Fals
     _git(MAIN_CHECKOUT, "worktree", "add", "--detach", str(tree), sha)
     try:
         _seed(tree / "generated", version)
-        if facts:
-            _run(tree, "extract", "--version", version, "--facts-only")
-        _run(tree, "export", "--version", version, "--no-typescript", "--no-cache")
-        _run(tree, "wiki-data", "--version", version)
+        said = [_run(tree, "extract", "--version", version, "--facts-only")] if facts else []
+        said.append(_run(tree, "export", "--version", version, "--no-typescript", "--no-cache", strict=True))
+        said.append(_run(tree, "wiki-data", "--version", version))
         exported = tree / "generated" / "exported" / version
         if out.exists():
             shutil.rmtree(out)
         for name in COMPARED:
             shutil.copytree(exported / name, out / name)
+        (out / STEPS).write_text("\n\n".join(said), encoding="utf-8")
     finally:
         _discard(tree)
     return out
@@ -154,11 +157,18 @@ def _seed(generated: Path, version: str) -> None:
             shutil.copy2(held, target)
 
 
-def _run(tree: Path, *command: str) -> None:
+def _run(tree: Path, *command: str, strict: bool = False) -> str:
+    """Run one step in ``tree`` and give its output. A step may exit 1 for what it reports (a refused
+    page, a fact that failed), which the kept output says; ``strict`` refuses that too.
+
+    Raises:
+        RuntimeError: When the step fails.
+    """
     done = subprocess.run([sys.executable, "-m", "idleonwikibot", *command], cwd=tree,
                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
-    if done.returncode not in (0, 1) or (command[0] == "export" and done.returncode):
+    if done.returncode not in ((0,) if strict else (0, 1)):
         raise RuntimeError(f"{' '.join(command)} exited {done.returncode}:\n{done.stdout[-4000:]}{done.stderr[-4000:]}")
+    return f"$ {' '.join(command)}  (exit {done.returncode})\n{done.stdout[-20000:]}{done.stderr[-4000:]}"
 
 
 def _git(checkout: Path, *command: str, check: bool = True) -> str:
