@@ -29,10 +29,7 @@ local T = require('Module:GameTable')
 local Area = require('Module:Area')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     local out = {}
@@ -67,13 +64,6 @@ end
 -- The NPCNotes column each infobox field reads its override from.
 local OVERRIDE = { World = 'World', MapLocation = 'MapLocation', NPCType = 'NPCType' }
 
--- The number Worlds titles each world's section with.
-local WORLD_NUMBER = {
-    ['Blunder Hills'] = 1, ['Yum-Yum Desert'] = 2, ['Frostbite Tundra'] = 3,
-    ['Hyperion Nebula'] = 4, ["Smolderin' Plateau"] = 5, ['Spirited Valley'] = 6,
-    ['Shimmerfin Deep'] = 7,
-}
-
 --- The editor's override for one field, or nil. An apostrophe cannot reach a
 --- Cargo query, so the name is matched with LIKE, `_` standing for it.
 local function override(name, field)
@@ -102,7 +92,7 @@ end
 function p.world(frame)
     local value, mark = shown(frame)
     if value == '' then return '' end
-    local n = WORLD_NUMBER[value]
+    local n = Area.worldNumber(value)
     return string.format('[[Worlds#World %s - %s|%s]]', n or '?', value, value) .. mark
 end
 

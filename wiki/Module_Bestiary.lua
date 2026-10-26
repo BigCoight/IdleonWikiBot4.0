@@ -23,23 +23,26 @@ local data = mw.loadJsonData('Module:Enemy/data.json')
 
 local p = {}
 
+--- The header picture of each world's box, by world number: the wiki's file names.
+local HEADERS = { 'BH_header.png', 'YYD_header.png', 'FT_header.png', 'HN_header.png', 'SP_header.png',
+    'SV_header.png', 'SD_header.png' }
+
 --- The boxes, in the page's order. `category` or `area` selects the monsters;
 --- `order = 'array'` keeps the data's order where the game gives no chain.
 --- `caption` is the comparison table's caption; a box without one has no table.
-local BOXES = {
-    { key = 'World 1', header = 'BH_header.png', category = 'Blunder Hills', caption = 'Blunder Hills Enemies' },
-    { key = 'World 2', header = 'YYD_header.png', category = 'Yum Yum Desert', caption = 'Yum Yum Desert Enemies' },
-    { key = 'World 3', header = 'FT_header.png', category = 'Frostbite Tundra', caption = 'Frostbite Tundra Enemies' },
-    { key = 'World 4', header = 'HN_header.png', category = 'Hyperion Nebula', caption = 'Hyperion Nebula Enemies' },
-    { key = 'World 5', header = 'SP_header.png', category = "Smolderin' Plateau",
-        caption = "Smolderin' Plateau Enemies" },
-    { key = 'World 6', header = 'SV_header.png', category = 'Spirited Valley', caption = 'Spirited Valley Enemies' },
-    { key = 'World 7', header = 'SD_header.png', category = 'Shimmerfin Deep', caption = 'Shimmerfin Deep Enemies' },
+local BOXES = {}
+for number, header in ipairs(HEADERS) do
+    local name = Area.worldName(number)
+    BOXES[number] = { key = 'World ' .. number, header = header, category = name, caption = name .. ' Enemies' }
+end
+for _, spec in ipairs({
     { key = 'Boss', header = 'Boss_header.png', category = 'Bosses', caption = 'Boss Enemies' },
     { key = 'Events', header = 'Events_header.png', category = 'Event', order = 'array', caption = 'Event Enemies' },
     { key = 'Dungeon', header = 'Dungeon_header.png', dungeon = true },
     { key = 'The Rift', header = 'The Rift_header.png', area = 'The Rift', order = 'array' },
-}
+}) do
+    BOXES[#BOXES + 1] = spec
+end
 
 --- The Dungeon box: names as the wiki spells them, in the page's rows. The game
 --- gives neither the order nor the rows, and Dungeon Frog and Blue Gigafrog are
