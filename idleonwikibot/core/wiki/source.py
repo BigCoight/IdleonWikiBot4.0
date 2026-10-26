@@ -95,7 +95,9 @@ class Source:
     def titles(self) -> dict[str, str]:
         """``namespace:id`` to the wiki's title where it is not the game's name (``core.wiki.name_rules``)."""
         if self._titles is None:
-            self._titles = name_rules.titles(self.repo(ItemDetailRepo).as_list)
+            names = self.repo(DisplayNameRepo)
+            monsters = (str(row.display_name) for key, row in names.items() if key.startswith(f"{NameSource.MONSTER.value}:"))
+            self._titles = name_rules.titles(self.repo(ItemDetailRepo).as_list, monsters)
         return self._titles
 
     def named(self, source: NameSource, internal: str) -> str:

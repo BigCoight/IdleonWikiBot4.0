@@ -10,6 +10,10 @@ version of an item and gives it the same name (``Fish1D`` is ``Goldfish``, as ``
 is). Where exactly one ordinary item and exactly one dungeon copy hold a name, the copy
 takes the suffix and the ordinary item keeps the plain name. A name two dungeon items
 hold (``Eclectic Ordeal I``) or three (``Wooden Spear``) is left to ``[wiki_names]``.
+
+**An item a monster shares its name with takes the word for its type**, where the wiki
+has one (:data:`TYPE_WORDS`): the ``Snowman`` hat is ``Snowman (Hat)``, the monster's page
+keeping ``Snowman``.
 """
 
 from __future__ import annotations
@@ -28,6 +32,9 @@ DUNGEON_KEY = "Dung"
 
 #: What a dungeon copy's title adds to the game's name.
 DUNGEON_SUFFIX = "(Dungeon)"
+
+#: The wiki's word for an item type, where an item of it shares a monster's name.
+TYPE_WORDS = {"Premium Helmet": "Hat"}
 
 
 def is_dungeon_copy(detail: ItemDetail) -> bool:
@@ -48,6 +55,16 @@ def dungeon_copies(details: Iterable[ItemDetail]) -> dict[str, str]:
             for name, (ordinary, copies) in held.items() if len(ordinary) == 1 and len(copies) == 1}
 
 
-def titles(details: Iterable[ItemDetail]) -> dict[str, str]:
-    """``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``."""
-    return {**dungeon_copies(details), **wiki_names()}
+def typed_items(details: Iterable[ItemDetail], monsters: Iterable[str]) -> dict[str, str]:
+    """``item:<id>`` to ``<name> (<word>)``, for each item of a type in :data:`TYPE_WORDS` a monster's name matches."""
+    held = set(monsters)
+    return {f"item:{one.internal_name}": f"{one.display_name} ({TYPE_WORDS[str(one.type)]})"
+            for one in details if str(one.type) in TYPE_WORDS and str(one.display_name or "") in held}
+
+
+def titles(details: Iterable[ItemDetail], monsters: Iterable[str] = ()) -> dict[str, str]:
+    """``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``.
+
+    ``monsters`` are the names the game gives its monsters."""
+    held = list(details)
+    return {**dungeon_copies(held), **typed_items(held, monsters), **wiki_names()}

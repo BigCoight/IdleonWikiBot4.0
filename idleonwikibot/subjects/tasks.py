@@ -20,6 +20,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_title
@@ -175,25 +176,19 @@ def unlocks(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-#: The wiki's file of each picture the merit shop draws, by the game's picture
-#: id (TaskShopDesc column 10). An item's own picture is its name's.
-SHOP_FILES = {
-    "TaskSa1": "Blunder Hills Merit Shop 1", "TaskSa2": "Blunder Hills Merit Shop 2",
-    "TaskSa3": "Desert Merit Shop 3", "TaskSa4": "Desert Merit Shop 5",
-    "TaskSb1": "Desert Merit Shop 4", "TaskSb2": "Desert Merit Shop 2", "TaskSb3": "Desert Merit Shop 1",
-    "TaskSb4": "Blunder Hills Merit Shop 5", "TaskSb5": "Blunder Hills Merit Shop 3",
-    "TaskSbb1": "Blunder Hills Merit Shop 4", "TaskSbb2": "Desert Merit Shop 8",
-    "TaskSbd1": "Hyperion Merit Shop 2", "TaskSbd2": "Hyperion Merit Shop 1", "TaskSbd3": "Hyperion Merit Shop 5",
-    "TaskSbd4": "Hyperion Merit Shop 3", "TaskSbd5": "Hyperion Merit Shop 4", "TaskSbd6": "Hyperion Merit Shop 6",
-    "TaskSc1": "Frostbite Merit Shop 1", "TaskSc2": "Frostbite Merit Shop 2", "TaskSc3": "Frostbite Merit Shop 3",
-    "TaskSc4": "Frostbite Merit Shop 5", "TaskSc5": "Frostbite Merit Shop 4", "TaskSc6": "Frostbite Merit Shop 6",
-    "TaskSe1": "Smoulderin Merit Shop 2", "TaskSe2": "Smoulderin Merit Shop 3", "TaskSe3": "Smoulderin Merit Shop 5",
-    "TaskSe4": "Smoulderin Merit Shop 4", "TaskSe5": "Smoulderin Merit Shop 7",
+#: The wiki's own art for the merit shop pictures whose wiki file is not the game sprite's
+#: bytes, by the game's picture id (TaskShopDesc column 10). Every other picture is the file
+#: `asset_files.toml` finds for the sprite, and an item's own picture is its name's.
+WIKI_ART = {
     "TaskSz1": "Spirited Merit Shop 2", "TaskSz2": "Spirited Merit Shop 3", "TaskSz3": "Spirited Merit Shop 4",
     "TaskSz4": "Spirited Merit Shop 5",
-    "Tasksy1": "Shimmerfin Merit Shop 1", "Tasksy2": "Shimmerfin Merit Shop 2", "Tasksy3": "Shimmerfin Merit Shop 3",
-    "Tasksy4": "Shimmerfin Merit Shop 4", "Tasksy5": "Shimmerfin Merit Shop 5",
 }
+
+
+def _shop_picture(reward: str) -> str | None:
+    """The wiki file (without ``.png``) of the picture the merit shop draws for ``reward``."""
+    found = asset_file(f"assets/data/{reward}.png")
+    return found.removesuffix(".png") if found else WIKI_ART.get(reward)
 
 #: A note is named by the world's page, the task (or ``Merit Shop``) and the
 #: tier (1 for a daily task, the purchase's place in the shop).
@@ -306,7 +301,7 @@ class Tasks(Subject):
                 needs = one["requiredTask"]
                 out.append({
                     "world": world["world"], "number": one["position"] + 1,
-                    "image": one["rewardName"] or (SHOP_FILES.get(one["reward"]) if one["reward"] else None),
+                    "image": one["rewardName"] or (_shop_picture(one["reward"]) if one["reward"] else None),
                     "text": one["text"], "fills": " / ".join(one["fills"]),
                     "per": {"kind": "add", "per": one["bonusPerPurchase"]},
                     "required_tier": one["requiredTier"] if needs else None,
