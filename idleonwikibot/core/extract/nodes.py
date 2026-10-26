@@ -68,6 +68,15 @@ def walk(node: Node) -> Iterator[Node]:
         stack.extend(reversed(one.children))
 
 
+def every_node(node: Node) -> Iterator[Node]:
+    """The node and every node under it, for a search that needs each once and no order."""
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        yield current
+        stack.extend(current.children)
+
+
 def conjoined(node: Node) -> list[Node]:
     """The tests an ``&&`` chain joins, each on its own and out of its parentheses."""
     node = unwrapped(node)

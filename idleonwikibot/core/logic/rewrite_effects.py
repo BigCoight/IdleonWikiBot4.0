@@ -14,10 +14,11 @@ as a statement; these render what it wrote as a value and meant as one.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.nodes import every_node
 from idleonwikibot.core.logic.blocks import _split_top
 from idleonwikibot.core.logic.rewrite_base import NodeRenderer, _indent, _span, _unwrap
 
@@ -238,7 +239,7 @@ class Effects(NodeRenderer):
         end = min(
             (
                 one.start_byte
-                for one in _walk(self._root)
+                for one in every_node(self._root)
                 if one.start_byte > node.end_byte and _writes_name(one, name, self.text)
             ),
             default=self._root.end_byte,
@@ -247,14 +248,14 @@ class Effects(NodeRenderer):
         writes = (
             [
                 one.start_byte
-                for one in _walk(loop)
+                for one in every_node(loop)
                 if _writes_name(one, name, self.text) and one.start_byte != node.start_byte
             ]
             if loop is not None
             else []
         )
         scope = self._scope_of(place, name)
-        for one in _walk(self._root):
+        for one in every_node(self._root):
             if one.type != "identifier" or one == place or self.text(one) != name:
                 continue
             if _engine_member(one, self.text) or self._scope_of(one, name) != scope:
@@ -441,13 +442,6 @@ _ENGINE_MEMBERS = frozenset({"gameAttributes", "getGameAttribute"})
 #: The statements whose body runs more than once.
 _LOOPS = frozenset({"for_statement", "for_in_statement", "while_statement", "do_statement"})
 
-
-def _walk(node: Node) -> Iterator[Node]:
-    stack = [node]
-    while stack:
-        current = stack.pop()
-        yield current
-        stack.extend(current.children)
 
 
 def _writes_name(node: Node, name: str, text: Callable[[Node], str]) -> bool:

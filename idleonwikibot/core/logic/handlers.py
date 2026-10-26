@@ -29,7 +29,6 @@ line and other code reads.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -43,6 +42,7 @@ from idleonwikibot.core.extract.locate import (
     find_module_aliases,
     find_property_definitions,
 )
+from idleonwikibot.core.extract.nodes import every_node
 from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.logic.dispatch import HANDLER, MARKER, returns_a_value
 from idleonwikibot.core.logic.report import RENAME, Decipherer
@@ -272,7 +272,7 @@ def drawing_context(handler: Handler, source: bytes) -> str | None:
     if not handler.parameters:
         return None
     first = handler.parameters[0]
-    for node in _walk(handler.body):
+    for node in every_node(handler.body):
         if node.type != "member_expression":
             continue
         owner = node.child_by_field_name("object")
@@ -288,7 +288,7 @@ def tables_read(body: Node, source: bytes) -> list[str]:
     """Every table column this body reads, directly or through a field set from it."""
     reads: set[str] = set()
     aliases: list[tuple[str, int, str, list[str]]] = []
-    for node in _walk(body):
+    for node in every_node(body):
         section = _section(node, source)
         if section is None:
             continue
@@ -299,7 +299,7 @@ def tables_read(body: Node, source: bytes) -> list[str]:
             aliases.append((alias, top.end_byte, section, indexes))
     for alias, start, section, indexes in aliases:
         end = _next_write(body, alias, start, source)
-        for node in _walk(body):
+        for node in every_node(body):
             if not start <= node.start_byte < end or node.type != "subscript_expression":
                 continue
             owner = node.child_by_field_name("object")
@@ -374,7 +374,7 @@ def _next_write(body: Node, alias: str, start: int, source: bytes) -> int:
     """Where the alias is next written after ``start``, or the body's end."""
     writes = [
         node.start_byte
-        for node in _walk(body)
+        for node in every_node(body)
         if node.type == "assignment_expression"
         and node.start_byte > start
         and (left := node.child_by_field_name("left")) is not None
@@ -383,13 +383,6 @@ def _next_write(body: Node, alias: str, start: int, source: bytes) -> int:
     ]
     return min(writes, default=body.end_byte)
 
-
-def _walk(node: Node) -> Iterator[Node]:
-    stack = [node]
-    while stack:
-        current = stack.pop()
-        yield current
-        stack.extend(current.children)
 
 
 def write_handlers(records: dict[str, HandlerRecord], destination: Path) -> Path:
