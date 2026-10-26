@@ -22,6 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
+from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
@@ -174,11 +175,6 @@ def unlocks(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-#: The Tasks page of each world, by the game's world number. Its merit picture
-#: is "<name> Merit.png", and its notes name it.
-WORLDS = ("Blunder Hills", "Yum Yum Desert", "Frostbite Tundra", "Hyperion Nebula", "Smolderin' Plateau",
-          "Spirited Valley", "Shimmerfin Deep")
-
 #: The wiki's file of each picture the merit shop draws, by the game's picture
 #: id (TaskShopDesc column 10). An item's own picture is its name's.
 SHOP_FILES = {
@@ -205,7 +201,7 @@ NOTES = Notes(page="Data:Tasks Notes", template="TasksNote", keys=("world_name",
 
 
 def _merit(world: int) -> str:
-    return f"[[File:{WORLDS[world]} Merit.png|20px|link=]] "
+    return f"[[File:{world_title(world + 1)} Merit.png|20px|link=]] "
 
 
 class Tasks(Subject):
@@ -292,14 +288,14 @@ class Tasks(Subject):
              "tier_shown": str(tier["tier"]), "text": task["text"], "threshold": tier["threshold"],
              "word": tier["word"], "points": tier["points"], "merits": tier["merits"],
              "merit_before": "<br>" + _merit(world["world"]),
-             "world_name": WORLDS[world["world"]], "list": task["name"], "row": tier["tier"]}
+             "world_name": world_title(world["world"] + 1), "list": task["name"], "row": tier["tier"]}
             for world in world_tasks(self.source) for task in world["tasks"] for tier in task["tiers"]
         ]
 
     def daily_rows(self) -> list[dict[str, Any]]:
         return [
             {"world": world["world"], "name": daily["name"], "text": daily["text"], "threshold": daily["threshold"],
-             "points": daily["points"], "world_name": WORLDS[world["world"]], "list": daily["name"], "row": 1}
+             "points": daily["points"], "world_name": world_title(world["world"] + 1), "list": daily["name"], "row": 1}
             for world in world_tasks(self.source) for daily in world["dailies"]
         ]
 
@@ -316,7 +312,7 @@ class Tasks(Subject):
                     "required_tier": one["requiredTier"] if needs else None,
                     "needs_before": f"<br><small>''Requires [[#{needs}|{needs}]] tier " if needs else None,
                     "cost": one["cost"], "merit": _merit(world["world"]), "max_purchases": one["maxPurchases"],
-                    "world_name": WORLDS[world["world"]], "list": "Merit Shop", "row": one["position"] + 1,
+                    "world_name": world_title(world["world"] + 1), "list": "Merit Shop", "row": one["position"] + 1,
                     "recipes": one["recipes"],
                 })
         return out

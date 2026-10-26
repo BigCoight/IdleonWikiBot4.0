@@ -33,21 +33,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
+from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
+from idleonwikibot.repos.places import world_names
 from idleonwikibot.repos.version import Version
 
 #: The file the bot uploads for each world's map, by world counted from 1. New
 #: names: the wiki's older ``<World> World Map.png`` files, which the world
 #: articles' infoboxes show, are left as they are (the maintainer's choice).
-FILES = {
-    1: "Blunder Hills Area Map.png",
-    2: "Yum Yum Desert Area Map.png",
-    3: "Frostbite Tundra Area Map.png",
-    4: "Hyperion Nebula Area Map.png",
-    5: "Smolderin' Plateau Area Map.png",
-    6: "Spirited Valley Area Map.png",
-    7: "Shimmerfin Deep Area Map.png",
-}
+FILES = {world: f"{world_title(world)} Area Map.png" for world in range(1, len(world_names()) + 1)}
 
 #: Each world's map's anchor on the Worlds page: the name of the wiki's older
 #: map file, which the page's jump links have always used.

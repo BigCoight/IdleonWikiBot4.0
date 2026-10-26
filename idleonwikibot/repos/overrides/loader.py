@@ -101,6 +101,7 @@ FOLDER_OF: dict[str, str] = {
     "talent_pictures": "wiki",
     "table_pictures": "wiki",
     "world_feature_pictures": "wiki",
+    "world_titles": "wiki",
     "glyphs": "wiki",
     "number_templates": "wiki",
     "source_names": "wiki",

@@ -1,0 +1,16 @@
+# NOT CHECKABLE: the titles of the wiki's own pages and files for a world; a claim about the wiki, not the game.
+#
+# The title the wiki files a world's pages and pictures under, where it is not the world's name.
+#
+# A world's name is `layout/places.toml`'s, and every label the bot writes
+# reads it. A page or file the wiki titled before that spelling keeps its title
+# here until the wiki moves it: the world's Tasks subpage (`Tasks/<title>`),
+# its merit icon (`<title> Merit.png`), its area map (`<title> Area Map.png`),
+# and the key its notes carry on `Data:Tasks Notes`. A world with no line is
+# filed under its name.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+[[world]]
+number = 2
+title = "Yum Yum Desert"
