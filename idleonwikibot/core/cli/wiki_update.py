@@ -60,6 +60,7 @@ from idleonwikibot.core.wiki import (
     update_checks,
     update_plan,
 )
+from idleonwikibot.core.wiki import readers as reader_pages
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
 
@@ -314,6 +315,7 @@ def _item_names(wiki: Wiki) -> dict[str, str]:
 def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
     filled = data_tables.filled_by_data_page()
     system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0"))
+    lookups = reader_pages.Lookups(wiki)
     readers: dict[str, list[str]] = {}
     # The readers each page's changed rows reach, worked out once: rendered before the send,
     # and the only ones purged after it.
@@ -325,7 +327,7 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
     for at, one in enumerate(sending, start=1):
         title = one.page.title
         started = time.monotonic()
-        readers[title] = update_checks.readers_of(wiki, title, filled.get(title, set()))
+        readers[title] = reader_pages.readers_of(wiki, title, filled.get(title, set()), lookups)
         listed = time.monotonic()
         reached[title] = _readers_to_check(wiki, one, readers[title], system, scan_all)
         chosen = time.monotonic()

@@ -102,7 +102,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/wiki/picture_index.py": 424,
     "idleonwikibot/core/wiki/rule_formula.py": 576,
     "idleonwikibot/core/wiki/subject.py": 699,
-    "idleonwikibot/core/wiki/update_checks.py": 428,
     "idleonwikibot/core/wiki/update_day.py": 542,
     "idleonwikibot/core/wiki/upload.py": 503,
     "idleonwikibot/facts/dungeons/frog_cauldron.py": 425,

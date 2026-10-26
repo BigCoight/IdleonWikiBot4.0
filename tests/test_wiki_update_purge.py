@@ -33,7 +33,7 @@ class _Wiki:
 def test_a_send_purges_only_the_pages_its_changed_rows_reach(monkeypatch) -> None:
     every = [f"Item {n}" for n in range(3000)]
     monkeypatch.setattr(wiki_update.data_tables, "filled_by_data_page", lambda: {})
-    monkeypatch.setattr(wiki_update.update_checks, "readers_of", lambda wiki, title, filled: every)
+    monkeypatch.setattr(wiki_update.reader_pages, "readers_of", lambda wiki, title, filled, lookups=None: every)
     monkeypatch.setattr(wiki_update, "_readers_to_check", lambda wiki, entry, readers, system, scan_all: ["Item 7"])
     monkeypatch.setattr(wiki_update.update_checks, "would_break", lambda wiki, page, checked: {})
     monkeypatch.setattr(wiki_update.update_checks, "scan", lambda wiki, checked: {})
@@ -43,3 +43,24 @@ def test_a_send_purges_only_the_pages_its_changed_rows_reach(monkeypatch) -> Non
     assert wiki_update.send_pages(wiki, [entry], "1.24", scan_all=False) == 0
     assert wiki.saved == ["Module:ItemSource/data.json"]
     assert wiki.purged == ["Item 7"]
+
+
+def test_readers_are_walked_once_per_run() -> None:
+    from idleonwikibot.core.wiki import readers
+
+    class Counting:
+        def __init__(self) -> None:
+            self.asked: list[str] = []
+            self.pages = {"Module:A/data.json": ["Template:Box"], "Module:B/data.json": ["Template:Box"],
+                          "Template:Box": [f"Item {n}" for n in range(50)]}
+
+        def embedded_in(self, title: str, namespace: str | None = None) -> list[str]:
+            self.asked.append(title)
+            return self.pages.get(title, [])
+
+    wiki = Counting()
+    lookups = readers.Lookups(wiki)
+    first = readers.readers_of(wiki, "Module:A/data.json", (), lookups)
+    second = readers.readers_of(wiki, "Module:B/data.json", (), lookups)
+    assert first == second and len(first) == 50
+    assert wiki.asked.count("Template:Box") == 1

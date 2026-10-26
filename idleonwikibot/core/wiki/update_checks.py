@@ -24,10 +24,6 @@ from dataclasses import dataclass
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.data_page import DataPage
 
-#: The namespaces a reader can pass through on its way to an article. Everything
-#: else (Help, User, Talk) is a page about the data, not a use of it.
-CARRIERS = ("Module", "Template", "Data")
-
 #: What a render must not hold. A Lua error and an `#ifexpr` error both
 #: print `class="error"`; the number templates print the other two.
 SIGNS = {
@@ -63,50 +59,6 @@ def _retried[T](call: Callable[[], T]) -> T:
                 raise
             time.sleep(PAUSE * attempt)
     raise AssertionError("unreachable")
-
-
-def _queries(text: str, table: str) -> bool:
-    """Whether a module or template's text queries this Cargo table."""
-    return bool(
-        re.search(
-            rf"(?:tables?\s*=|cargo\.query\()\s*['\"]?[^\n|}}]{{0,120}}?\b{re.escape(table)}\b",
-            text,
-        )
-    )
-
-
-def _namespace(title: str) -> str:
-    return title.split(":", 1)[0] if ":" in title else ""
-
-
-def readers_of(wiki: Wiki, data_title: str, tables: Collection[str]) -> list[str]:
-    """The articles that show a data page's rows, sorted.
-
-    Args:
-        wiki: A client; reading only.
-        data_title: The ``Module:X/data.json`` page.
-        tables: The Cargo tables it fills; a carrier that queries one is
-            followed as if it had loaded the data.
-    """
-    queue = [data_title]
-    for table in sorted(tables):
-        for title in wiki.search_text(table, "10|828"):
-            text = wiki.read(title)
-            if text and _queries(text, table):
-                queue.append(title)
-    seen = set(queue)
-    articles: set[str] = set()
-    while queue:
-        for title in wiki.embedded_in(queue.pop()):
-            if title in seen:
-                continue
-            seen.add(title)
-            space = _namespace(title)
-            if space in CARRIERS:
-                queue.append(title)
-            elif space == "":
-                articles.add(title)
-    return sorted(articles)
 
 
 def problems(html: str) -> list[str]:

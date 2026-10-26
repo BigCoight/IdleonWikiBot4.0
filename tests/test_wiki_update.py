@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.wiki import update_checks
+from idleonwikibot.core.wiki import readers, update_checks
 from idleonwikibot.core.wiki.client import Revision, WikiError
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.update_plan import State, classify
@@ -120,10 +120,10 @@ class TestRender:
         assert update_checks.problems("<p>12 K</p>") == []
 
     def test_a_query_of_a_table_is_found_in_wikitext_and_lua(self) -> None:
-        assert update_checks._queries("{{#cargo_query:tables=Sushi|fields=a}}", "Sushi")
-        assert update_checks._queries("cargo.query('Sushi', {})", "Sushi")
-        assert update_checks._queries("tables = 'SushiUpgrades, Sushi'", "Sushi")
-        assert not update_checks._queries("see the Sushi page", "Sushi")
+        assert readers._queries("{{#cargo_query:tables=Sushi|fields=a}}", "Sushi")
+        assert readers._queries("cargo.query('Sushi', {})", "Sushi")
+        assert readers._queries("tables = 'SushiUpgrades, Sushi'", "Sushi")
+        assert not readers._queries("see the Sushi page", "Sushi")
 
     def test_the_sample_keeps_every_system_article_and_a_few_of_the_rest(self) -> None:
         pages = [f"Item {n}" for n in range(400)]
