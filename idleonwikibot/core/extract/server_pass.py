@@ -89,7 +89,7 @@ def server_pass(
                 entries=len(days),
             )
         )
-    boards = leaderboards.read_lines(root / leaderboards.HISTORY)
+    boards = read_lines(root / leaderboards.HISTORY)
     if boards:
         (destination / f"{LEADERBOARD_SECTION}.json").write_text(
             json.dumps(
