@@ -50,7 +50,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/logic/highlight.py": 439,
     "idleonwikibot/core/logic/layout.py": 629,
     "idleonwikibot/core/logic/rewrite_effects.py": 473,
-    "idleonwikibot/core/logic/rewrite_expressions.py": 514,
     "idleonwikibot/core/logic/rewrite_statements.py": 454,
     "idleonwikibot/core/logic/run_rule.py": 528,
     "idleonwikibot/core/logic/simplify_hoists.py": 465,
