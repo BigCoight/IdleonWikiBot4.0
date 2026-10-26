@@ -99,17 +99,18 @@ def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = Fals
 
 
 def _discard(tree: Path) -> None:
-    """Remove a side's worktree: its tracked files restored, then everything the build wrote cleared.
+    """Remove a side's worktree: its folder deleted, then its registration pruned.
 
-    Only the worktree this module made is touched, so clearing what git does not track is safe there.
+    Only a worktree this module made is passed here, so deleting what git does not track is safe.
+
+    Raises:
+        RuntimeError: When the folder could not be deleted (a process still holds it).
     """
-    if not (tree / ".git").exists():
-        shutil.rmtree(tree, ignore_errors=True)
-        return
     _git(MAIN_CHECKOUT, "worktree", "unlock", str(tree), check=False)
-    _git(tree, "checkout", "--", ".")
-    _git(tree, "clean", "-fdxq")
-    _git(MAIN_CHECKOUT, "worktree", "remove", str(tree))
+    shutil.rmtree(tree, ignore_errors=True)
+    if tree.exists():
+        raise RuntimeError(f"{tree} could not be deleted; close what holds it and run again")
+    _git(MAIN_CHECKOUT, "worktree", "prune")
 
 
 def compare(before: Path, after: Path) -> Difference:
