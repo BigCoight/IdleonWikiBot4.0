@@ -128,7 +128,7 @@ function p.upgrades(frame)
                     ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }),
                 -- An upgrade with one level is bought once: its increment is never used.
                 cost = costs(one, "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
-                    ("<br>'''Increment:''' " .. T.figure(one.costExponent) .. 'x'))),
+                    ("<br>'''Increment:''' " .. T.amount(one.costExponent) .. 'x'))),
                 max = one.maxLevel and T.amount(one.maxLevel) or '&mdash;',
             } }
         end

@@ -119,7 +119,7 @@ function p.shop(frame)
             rows[#rows + 1] = { key = key, cells = {
                 image = SHOP_FILES[one.index + 1] and ('[[File:' .. SHOP_FILES[one.index + 1] .. '.png|link=]]') or '',
                 name = T.name(one.name), text = T.text(one.text),
-                cost = table.concat(costs, '<br>') .. '<br>×' .. figure(one.growth) .. ' each purchase',
+                cost = table.concat(costs, '<br>') .. '<br>×' .. T.amount(one.growth) .. ' each purchase',
             } }
         end
     end
@@ -266,7 +266,7 @@ function p.sigils(frame)
         local costs, bonuses = {}, {}
         for at, cost in ipairs(one.costs) do
             costs[#costs + 1] = SIGIL_LEVELS[at] .. ': ' .. T.amount(cost)
-            bonuses[#bonuses + 1] = figure(one.bonuses[at])
+            bonuses[#bonuses + 1] = T.amount(one.bonuses[at])
         end
         rows[#rows + 1] = { key = name, cells = {
             name = '{{Icons|' .. name .. ' Alchemy Sigil|text=' .. name .. '}}',
@@ -378,7 +378,7 @@ local function cards(wanted)
             x1 = figure(one.x1), x2 = figure(one.x2), func = one.func or '' }
         -- The most the bonus counts for where the game reads it; a reduction it shares with its vial says so.
         if one.cap then
-            values.notes = 'Counts up to ' .. figure(one.cap) .. '%' .. (one.capSharedWithVial and ', with its vial' or '')
+            values.notes = 'Counts up to ' .. T.amount(one.cap) .. '%' .. (one.capSharedWithVial and ', with its vial' or '')
         end
         local types, costs = {}, {}
         for at, need in ipairs(one.materials) do

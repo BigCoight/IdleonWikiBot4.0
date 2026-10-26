@@ -233,7 +233,7 @@ function p.upgrades(frame)
                 return T.costs({ formula = one.costFormula, unit = 'x Jade Coin', today = today,
                     note = 'Before discounts.' })
             end)("'''Base Cost:''' " .. T.amount(one.costBase) .. "<br>'''Increment:''' " ..
-                T.figure(one.costExponent) .. 'x'),
+                T.amount(one.costExponent) .. 'x'),
         } }
     end
     flush()
@@ -256,7 +256,7 @@ local function unlocks(one)
         lines[#lines + 1] = 'Adds to the Jewel Spinner: ' .. mw.text.listToText(names)
     end
     if one.msaPerTenWaves then
-        lines[#lines + 1] = 'The MSA bonus: +' .. T.figure(one.msaPerTenWaves) .. '% per 10 total waves'
+        lines[#lines + 1] = 'The MSA bonus: +' .. T.amount(one.msaPerTenWaves) .. '% per 10 total waves'
             .. (one.msaWavesFrom and (' past ' .. one.msaWavesFrom) or '')
     end
     if #lines == 0 then return '' end
@@ -430,7 +430,7 @@ function p.symbols(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Sneaking', 'symbols')) do
         rows[#rows + 1] = { key = one.name, cells = {
-            item = icon(one.name), bonus = T.figure(one.chance) .. 'x Base Chance',
+            item = icon(one.name), bonus = T.amount(one.chance) .. 'x Base Chance',
         } }
     end
     return T.draw(frame, { name = 'symbols', notes = reader(),

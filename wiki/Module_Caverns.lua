@@ -1111,7 +1111,7 @@ local function chance_said(expression)
     local one_in = whole:match('^1/(%d+)$')
     if one_in then return '1 in ' .. one_in end
     local number = tonumber(whole)
-    if number then return T.figure(number * 100) .. '%' end
+    if number then return T.amount(number * 100) .. '%' end
     return 'a chance of ' .. said_expression(whole)
 end
 

@@ -189,7 +189,7 @@ function p.market(frame)
             local cost = "'''Base Cost:''' " .. T.amount(one.cost)
             if market == 'day' then cost = cost .. ' {{Icons|FarmCrop' .. string.format('%d', one.cropId) .. '|20}}' end
             lines[#lines + 1] = cost
-            if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. figure(one.costExponent) .. 'x/Lvl' end
+            if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. T.amount(one.costExponent) .. 'x/Lvl' end
             -- Typed a level, its costs from the bot's formula, before the Emperor's and
             -- the Exotic Market's cuts. The Day Market's crop changes with the level,
             -- so it shows the next level's count only.
