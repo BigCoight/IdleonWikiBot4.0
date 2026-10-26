@@ -154,7 +154,8 @@ def _readers(stem: str, sources: dict[str, str]) -> tuple[str, ...]:
     quoted = rf"""["']{re.escape(stem)}["']"""
     asked = re.compile(rf"""(?:load|path_of)\(\s*{quoted}|["']{re.escape(stem)}\.toml["']"""
                        rf"""|^\s*\w+(?:\s*:\s*[^=\n]+)?\s*=\s*{quoted}\s*$""", re.MULTILINE)
-    return tuple(sorted(path.removeprefix("idleonwikibot/") for path, text in sources.items() if asked.search(text)))
+    return tuple(sorted(path.removeprefix("idleonwikibot/") for path, text in sources.items()
+                        if stem in text and asked.search(text)))
 
 
 if __name__ == "__main__":
