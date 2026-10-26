@@ -77,12 +77,8 @@ from idleonwikibot.core.store.update_report import (
     load_report,
     write_report,
 )
-from idleonwikibot.core.wiki import (
-    changelog_page,
-    changelog_store,
-    changes,
-    picture_index,
-)
+from idleonwikibot.core.wiki import changelog_store, changes, picture_index
+from idleonwikibot.core.wiki.changelog_page.page import held_written, write
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
@@ -533,7 +529,7 @@ def held_back(build: Build) -> list[str]:
     if report is not None:
         reasons += [f"fact refused: {name}" for name in sorted(report.refused_facts)]
         reasons += [f"repository failed: {name}" for name in sorted(report.failed_repositories)]
-    reasons += [f"repository held: {name} ({why})" for name, why in sorted(changelog_page.held_written(build.changes).items())]
+    reasons += [f"repository held: {name} ({why})" for name, why in sorted(held_written(build.changes).items())]
     return reasons
 
 
@@ -674,4 +670,4 @@ def _wiki_pages(
         built = changelog_store.draw(stored, pictures)
     except ValueError:
         return root, []
-    return root, [changelog_page.write(root, built)]
+    return root, [write(root, built)]

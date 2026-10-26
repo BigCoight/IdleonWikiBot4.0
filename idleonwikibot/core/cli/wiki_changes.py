@@ -28,13 +28,25 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, DATA_LIMIT, REDERIVED, Changelog
 from idleonwikibot.core.store.report import _data as report_data
-from idleonwikibot.core.wiki import (
-    changelog_history,
-    changelog_page,
-    changelog_store,
-    changes,
-    handover,
+from idleonwikibot.core.wiki import changelog_history, changelog_store, changes, handover
+from idleonwikibot.core.wiki.changelog_page.page import write
+from idleonwikibot.core.wiki.changelog_page.rows import units_of
+from idleonwikibot.core.wiki.changelog_page.titles import (
+    MODULE,
+    PART_ROWS,
+    SPLIT_AT,
+    area_text,
+    area_title,
+    data_title,
+    page_text,
+    page_title,
+    rendered_size,
+    split,
+    unit_text,
+    unit_title,
+    write_builds,
 )
+from idleonwikibot.core.wiki.changelog_page.titles import builds as changelog_page_builds
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
@@ -210,7 +222,7 @@ def _draw(
     """Draw one build's page from its stored change into the build's changelog tree.
 
     With ``wiki``, the page's render is measured (nothing saved) and a page past
-    :data:`changelog_page.SPLIT_AT` is split by area.
+    :data:`SPLIT_AT` is split by area.
     """
     root = folder_of(exported_root / stored.new, Tree.CHANGES)
     # **Cleared before writing, not swept afterwards.** The tree is named for
@@ -221,19 +233,19 @@ def _draw(
     cleared = changes.empty(root)
     changes.write_pair(root, stored.old, stored.new, stored.mode)
     built = changelog_store.draw(stored, _pictures_for(stored.new, order, exported_root))
-    path = changelog_page.write(root, built)
+    path = write(root, built)
     print(f"{stored.old} -> {stored.new}: {built.tables} tables -> {path}")
     if wiki is not None:
         data = path.read_text(encoding="utf-8")
-        size = changelog_page.rendered_size(wiki, stored.new, data)
+        size = rendered_size(wiki, stored.new, data)
         # A page too large for Lua's memory renders an error of a few bytes: it
         # splits as one too large for the include cap does (1.00's 1.6 MB data).
         failed = "scribunto-error" in wiki.rendered_with(
-            changelog_page.page_title(stored.new), changelog_page.page_text(stored.new),
-            changelog_page.data_title(stored.new), data, "json",
+            page_title(stored.new), page_text(stored.new),
+            data_title(stored.new), data, "json",
         )
         print(f"  renders {size:,} bytes post-expand" + (", with a Lua error" if failed else ""))
-        if size > changelog_page.SPLIT_AT or failed:
+        if size > SPLIT_AT or failed:
             _split(stored.new, built.page, path.read_text(encoding="utf-8"), root, wiki)
     print(f"  compared using {stored.mode}")
     if cleared:
@@ -258,34 +270,34 @@ def _build_order(archive: Archive) -> list[ArchivedVersion]:
 
 def _split(build: str, page: dict[str, Any], data: str, root: Path, wiki: Wiki) -> None:
     """Split a build page past the cap: by area; an area still past it by system; a
-    system still past it in parts of :data:`changelog_page.PART_ROWS` rows. Each page
+    system still past it in parts of :data:`PART_ROWS` rows. Each page
     is measured, nothing saved, and one still past the cap is named."""
-    cap = changelog_page.SPLIT_AT
+    cap = SPLIT_AT
     areas = [area["name"] for area in page["areas"]]
     # Measured as the module this checkout sends will draw them.
-    local = handover.FOLDER / handover.filename_for(f"Module:{changelog_page.MODULE}")
+    local = handover.FOLDER / handover.filename_for(f"Module:{MODULE}")
     draft = local.read_text(encoding="utf-8") if local.is_file() else ""
     units: dict[str, dict[str, int]] = {}
     for area in page["areas"]:
         name = area["name"]
-        title = changelog_page.area_title(build, name)
-        if changelog_page.rendered_size(wiki, build, data, title, changelog_page.area_text(build, name), draft) <= cap:
+        title = area_title(build, name)
+        if rendered_size(wiki, build, data, title, area_text(build, name), draft) <= cap:
             continue
         units[name] = {}
-        for unit, longest in changelog_page.units_of(area):
-            title = changelog_page.unit_title(build, name, unit)
-            whole = changelog_page.rendered_size(wiki, build, data, title, changelog_page.unit_text(build, name, unit), draft)
-            parts = 1 if whole <= cap else -(-longest // changelog_page.PART_ROWS)
+        for unit, longest in units_of(area):
+            title = unit_title(build, name, unit)
+            whole = rendered_size(wiki, build, data, title, unit_text(build, name, unit), draft)
+            parts = 1 if whole <= cap else -(-longest // PART_ROWS)
             units[name][unit] = parts
             for k in range(1, parts + 1) if parts > 1 else ():
-                one = changelog_page.rendered_size(
-                    wiki, build, data, changelog_page.unit_title(build, name, unit, k),
-                    changelog_page.unit_text(build, name, unit, part=k), draft,
+                one = rendered_size(
+                    wiki, build, data, unit_title(build, name, unit, k),
+                    unit_text(build, name, unit, part=k), draft,
                 )
                 if one > cap:
-                    print(f"  STILL OVER {changelog_page.unit_title(build, name, unit, k)}: renders {one:,} bytes")
+                    print(f"  STILL OVER {unit_title(build, name, unit, k)}: renders {one:,} bytes")
         print(f"  SPLIT {name} by system: {', '.join(f'{u} ({p} parts)' if p > 1 else u for u, p in units[name].items())}")
-    changelog_page.split(root, areas, units)
+    split(root, areas, units)
     print(f"  SPLIT by area: past {cap:,} bytes, drawn as {len(areas)} area pages")
 
 
@@ -295,7 +307,7 @@ def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.
     everything = _build_order(archive)
     order = [one.label for one in everything]
     dates = {one.label: pacific_day(published(one.entry)) for one in everything}
-    listed = changelog_page.write_builds(root, changelog_page.builds(args.exported_root, order, dates))
+    listed = write_builds(root, changelog_page_builds(args.exported_root, order, dates))
     print(f"  builds: {listed}")
     names = _names_for(new.label, args.sections_root)
     history, first = changelog_history.from_archive(archive, args.exported_root, new, names, order)
@@ -332,7 +344,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     root = _draw(stored, order, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
-    print(f"  {changelog_page.data_title(new.label)} and {changelog_page.page_title(new.label)}")
+    print(f"  {data_title(new.label)} and {page_title(new.label)}")
     return 0
 
 

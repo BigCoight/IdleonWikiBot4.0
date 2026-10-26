@@ -27,15 +27,8 @@ from idleonwikibot.core.diff.changelog.pages import (
 from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
-from idleonwikibot.core.wiki import (
-    changelog_page,
-    changes,
-    client,
-    handover,
-    omit,
-    trees,
-    upload,
-)
+from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
+from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE, data_title
 
 VERSION = "1.20d"
 
@@ -285,7 +278,7 @@ def changelog_written(tmp_path: Path) -> Path:
     """A written changelog tree, as `wiki-changes` leaves one."""
     root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
     root.mkdir(parents=True)
-    (root / changelog_page.DATA_FILE).write_text(
+    (root / DATA_FILE).write_text(
         json.dumps({"old": "1.20b", "new": VERSION, "areas": []}), encoding="utf-8"
     )
     changes.write_pair(root, "1.20b", VERSION, "at the time")
@@ -471,7 +464,7 @@ class TestTheHubPage:
         # never needs an edit.
         assert changes.hub_text("1.23") == "{{#invoke:Changelog|build|1.23}}\n"
         assert changes.hub_title("1.23") == "Changelog/1.23"
-        assert changelog_page.data_title("1.23") == "Module:Changelog/1.23/data.json"
+        assert data_title("1.23") == "Module:Changelog/1.23/data.json"
 
     def test_it_is_written_once_and_never_edited(self) -> None:
         # A hub that exists says what this one would say. Editing it could only

@@ -30,7 +30,9 @@ from idleonwikibot.core.cli.resolve import (
 )
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
-from idleonwikibot.core.wiki import changelog_history, changelog_page, changes, upload
+from idleonwikibot.core.wiki import changelog_history, changes, upload
+from idleonwikibot.core.wiki.changelog_page.page import written
+from idleonwikibot.core.wiki.changelog_page.titles import data_title
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.trees import Tree, root_of, title_of
 
@@ -135,7 +137,7 @@ def _written_pages(
     if tree is Tree.CHANGES:
         return [
             (title, text)
-            for title, text in changelog_page.written(root / tree.value, version)
+            for title, text in written(root / tree.value, version)
             + changelog_history.written(root / tree.value / changelog_history.FOLDER)
             if not only or only in title
         ]
@@ -318,7 +320,7 @@ def _planned(
         WikiError: When the wiki does not answer.
     """
     hub = changes.hub_title(label) if tree is Tree.CHANGES else ""
-    data = changelog_page.data_title(label) if tree is Tree.CHANGES else ""
+    data = data_title(label) if tree is Tree.CHANGES else ""
     run = upload.Run()
     omitted = upload.omitted_pages(root)
     # Every JSON page (the build's data page, the History's slices and index)

@@ -41,7 +41,6 @@ from idleonwikibot.core.store.update_report import UpdateReport, load_report, pr
 from idleonwikibot.core.wiki import (
     animation_files,
     bonus_notes_check,
-    changelog_page,
     data_pages,
     files,
     files_client,
@@ -50,6 +49,7 @@ from idleonwikibot.core.wiki import (
     update_day,
     update_plan,
 )
+from idleonwikibot.core.wiki.changelog_page.page import held_written
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
@@ -146,7 +146,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     sections_of = {name: one for name, one in sections_of.items() if one}
     names = {s for one in sections_of.values() for s in one}
     found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
-    found.held = changelog_page.held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
+    found.held = held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
     found.refused_reads, found.new_account_reads = update_day.refused_reads(problems_at(args.exported_root / found.label))
 
 
