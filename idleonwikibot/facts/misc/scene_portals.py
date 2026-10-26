@@ -44,7 +44,7 @@ from idleonwikibot.core.extract.facts import (
     Record,
     remembered,
 )
-from idleonwikibot.core.extract.scene_code import _scene_bodies
+from idleonwikibot.core.extract.scene_code.common import _scene_bodies
 from idleonwikibot.models.base import Model
 
 #: The actor type a portal is.

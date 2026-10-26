@@ -22,7 +22,7 @@ from idleonwikibot.core.extract.maps import Map, read_map
 from idleonwikibot.core.extract.mbs_resources import Catalogue, read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.extract.scene_code import (
+from idleonwikibot.core.extract.scene_code.animations import (
     find_scene_animations,
     find_scene_platforms,
 )

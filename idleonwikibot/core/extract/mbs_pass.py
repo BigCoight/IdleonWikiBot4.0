@@ -35,14 +35,16 @@ from idleonwikibot.core.extract.mbs_resources import Catalogue, Entry, read_cata
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import SectionResult
-from idleonwikibot.core.extract.scene_code import (
+from idleonwikibot.core.extract.scene_code.animations import (
+    find_scene_animations,
+    find_scene_platforms,
+)
+from idleonwikibot.core.extract.scene_code.arrangement import find_scene_arrangement
+from idleonwikibot.core.extract.scene_code.backgrounds import find_map_backgrounds
+from idleonwikibot.core.extract.scene_code.creations import find_scene_creations
+from idleonwikibot.core.extract.scene_code.growth import (
     find_actor_animation_growth,
     find_actor_growth,
-    find_map_backgrounds,
-    find_scene_animations,
-    find_scene_arrangement,
-    find_scene_creations,
-    find_scene_platforms,
 )
 from idleonwikibot.core.extract.scenes import read_scenes
 

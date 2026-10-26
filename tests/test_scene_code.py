@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.scene_code import (
-    Arrangement,
-    Creation,
-    find_actor_animation_growth,
-    find_actor_growth,
-    find_map_backgrounds,
-    find_portal_pictures,
+from idleonwikibot.core.extract.scene_code.animations import (
     find_scene_animations,
-    find_scene_arrangement,
-    find_scene_creations,
     find_scene_platforms,
 )
+from idleonwikibot.core.extract.scene_code.arrangement import (
+    Arrangement,
+    find_scene_arrangement,
+)
+from idleonwikibot.core.extract.scene_code.backgrounds import find_map_backgrounds
+from idleonwikibot.core.extract.scene_code.creations import Creation, find_scene_creations
+from idleonwikibot.core.extract.scene_code.growth import (
+    find_actor_animation_growth,
+    find_actor_growth,
+)
+from idleonwikibot.core.extract.scene_code.portals import find_portal_pictures
 
 
 def bundle(*bodies: str) -> bytes:

@@ -10,7 +10,7 @@ from __future__ import annotations
 from PIL import Image
 
 from idleonwikibot.core.extract.maps import Actor, Map
-from idleonwikibot.core.extract.scene_code import Arrangement
+from idleonwikibot.core.extract.scene_code.arrangement import Arrangement
 from idleonwikibot.core.tools.scenes.map_picture import (
     _middle_camera,
     _on_layer,

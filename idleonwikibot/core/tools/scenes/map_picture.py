@@ -139,21 +139,20 @@ from idleonwikibot.core.extract.mbs_resources import (
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import load_section
-from idleonwikibot.core.extract.scene_code import (
-    EVENT,
-    Creation,
-    Event,
-    Gate,
-    find_actor_animation_growth,
-    find_actor_growth,
-    find_event,
-    find_map_backgrounds,
-    find_portal_pictures,
+from idleonwikibot.core.extract.scene_code.animations import (
     find_scene_animations,
-    find_scene_arrangement,
-    find_scene_creations,
     find_scene_platforms,
 )
+from idleonwikibot.core.extract.scene_code.arrangement import find_scene_arrangement
+from idleonwikibot.core.extract.scene_code.backgrounds import find_map_backgrounds
+from idleonwikibot.core.extract.scene_code.creations import Creation, find_scene_creations
+from idleonwikibot.core.extract.scene_code.events import Event, find_event
+from idleonwikibot.core.extract.scene_code.growth import (
+    find_actor_animation_growth,
+    find_actor_growth,
+)
+from idleonwikibot.core.extract.scene_code.portals import find_portal_pictures
+from idleonwikibot.core.extract.scene_code.questions import EVENT, Gate
 from idleonwikibot.core.save.state import load_save
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.store.archive import Archive
