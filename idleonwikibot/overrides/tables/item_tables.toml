@@ -147,9 +147,9 @@ EXP = "Experience"
 # items still share a name.
 "item:EquipmentHats145" = "Witch Hat (Halloween 2026)"
 
-# An ITEM SHARING A MONSTER'S NAME takes the word for its type, by rule
-# (`core.wiki.name_rules.TYPE_WORDS`): a Premium Helmet is `(Hat)`, as the
-# Halloween Pumpkin and Snowman hats are.
+# A HAT SHARING A MONSTER'S NAME takes its type by rule
+# (`core.wiki.name_rules.TYPED`): `Halloween Pumpkin (Premium Helmet)`,
+# `Snowman (Premium Helmet)`.
 
 # `Wooden Spear` is the ninth collision of this shape and takes no entry.
 # The dungeon side is three items -- `DungWeaponSword1`, `DungWeaponWand1`,

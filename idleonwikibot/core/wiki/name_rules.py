@@ -11,8 +11,8 @@ is). Where exactly one ordinary item and exactly one dungeon copy hold a name, t
 takes the suffix and the ordinary item keeps the plain name. A name two dungeon items
 hold (``Eclectic Ordeal I``) or three (``Wooden Spear``) is left to ``[wiki_names]``.
 
-**An item a monster shares its name with takes the word for its type**, where the wiki
-has one (:data:`TYPE_WORDS`): the ``Snowman`` hat is ``Snowman (Hat)``, the monster's page
+**A hat a monster shares its name with takes its type**, as the game writes it
+(:data:`TYPED`): the ``Snowman`` hat is ``Snowman (Premium Helmet)``, the monster's page
 keeping ``Snowman``.
 """
 
@@ -33,8 +33,8 @@ DUNGEON_KEY = "Dung"
 #: What a dungeon copy's title adds to the game's name.
 DUNGEON_SUFFIX = "(Dungeon)"
 
-#: The wiki's word for an item type, where an item of it shares a monster's name.
-TYPE_WORDS = {"Premium Helmet": "Hat"}
+#: The item types whose item takes its type where it shares a monster's name.
+TYPED = frozenset({"Premium Helmet"})
 
 
 def is_dungeon_copy(detail: ItemDetail) -> bool:
@@ -56,10 +56,10 @@ def dungeon_copies(details: Iterable[ItemDetail]) -> dict[str, str]:
 
 
 def typed_items(details: Iterable[ItemDetail], monsters: Iterable[str]) -> dict[str, str]:
-    """``item:<id>`` to ``<name> (<word>)``, for each item of a type in :data:`TYPE_WORDS` a monster's name matches."""
+    """``item:<id>`` to ``<name> (<type>)``, for each item of a type in :data:`TYPED` a monster's name matches."""
     held = set(monsters)
-    return {f"item:{one.internal_name}": f"{one.display_name} ({TYPE_WORDS[str(one.type)]})"
-            for one in details if str(one.type) in TYPE_WORDS and str(one.display_name or "") in held}
+    return {f"item:{one.internal_name}": f"{one.display_name} ({one.type})"
+            for one in details if str(one.type) in TYPED and str(one.display_name or "") in held}
 
 
 def titles(details: Iterable[ItemDetail], monsters: Iterable[str] = ()) -> dict[str, str]:

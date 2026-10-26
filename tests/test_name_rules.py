@@ -41,7 +41,7 @@ def test_every_built_copy_is_titled_and_the_wiki_stands_over_a_rule(newest: Call
         assert titles[key] in (title, wiki_names().get(key))
 
 
-def test_a_hat_sharing_a_monster_s_name_takes_its_type_word() -> None:
+def test_a_hat_sharing_a_monster_s_name_takes_its_type() -> None:
     held = [_item("EquipmentHats43", "Snowman", kind="Premium Helmet"),
             _item("EquipmentHats1", "Plain Hat", kind="Premium Helmet"), _item("Bug9", "Scarab", kind="Bug")]
-    assert name_rules.typed_items(held, ["Snowman", "Scarab"]) == {"item:EquipmentHats43": "Snowman (Hat)"}
+    assert name_rules.typed_items(held, ["Snowman", "Scarab"]) == {"item:EquipmentHats43": "Snowman (Premium Helmet)"}
