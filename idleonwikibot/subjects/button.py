@@ -6,7 +6,7 @@ and the bonus it raises, all run from the game's own rules.
 
 **A requirement is published as the Button's panel shows it**: the panel draws
 it through ``CommaNotation`` or ``NotateNumber``, which both round, so
-104,217.09 Tachyons is shown, and published, as 104,217.
+104,217.09 Tachyons is js_round, and published, as 104,217.
 
 The table draws each press, its task with the requirement filled in, and the
 bonus it adds; an article keeps a hundred presses with ``from=`` and ``to=``.
@@ -14,10 +14,10 @@ bonus it adds; an article keeps a hundred presses with ``from=`` and ``to=``.
 
 from __future__ import annotations
 
-import math
 import re
 from typing import Any
 
+from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
@@ -35,11 +35,6 @@ def label(text: object) -> str:
     return " ".join(GLYPHS.sub("", spaced(text)).replace("@", " ").split())
 
 
-def shown(value: float) -> float:
-    """The requirement as the panel rounds it (JavaScript's ``Math.round``)."""
-    return float(math.floor(value + 0.5))
-
-
 def _tasks(source: Source) -> list[dict[str, Any]]:
     return [{"text": spaced(one.description)} for one in source.repo(ButtonTaskRepo).as_list]
 
@@ -50,7 +45,7 @@ def _bonuses(source: Source) -> list[dict[str, Any]]:
 
 def _presses(source: Source) -> list[dict[str, Any]]:
     return [
-        {"press": one.press, "task": one.task, "requirement": shown(one.requirement), "bonus": one.bonus}
+        {"press": one.press, "task": one.task, "requirement": js_round(one.requirement), "bonus": one.bonus}
         for one in source.repo(ButtonPressRepo).as_list
     ]
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable
 from typing import Any
@@ -116,3 +117,10 @@ def _js_str(value: Any) -> str:
 # A collector is a shim standing in for an engine method such as
 # `addNewMonster(name, def)`. It receives the evaluated arguments.
 Collector = Callable[..., Any]
+
+
+def js_round(value: float) -> float:
+    """JavaScript's ``Math.round``: half up, ``-2.5`` to ``-2``, where Python's ``round``
+    takes a half to the even number."""
+    return float(math.floor(value + 0.5))
+

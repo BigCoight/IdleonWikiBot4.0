@@ -47,7 +47,12 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN
-from idleonwikibot.core.extract.evaluate_values import js_truthy, parse_number, unescape
+from idleonwikibot.core.extract.evaluate_values import (
+    js_round,
+    js_truthy,
+    parse_number,
+    unescape,
+)
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic import new_account
 
@@ -111,11 +116,6 @@ def player_states(whats: Mapping[str, str]) -> dict[str, PlayerState]:
     return {term: PlayerState(what) for term, what in whats.items()}
 
 
-def _round(value: float) -> float:
-    """JavaScript's ``Math.round``: half up, ``-2.5`` to ``-2``."""
-    return float(math.floor(value + 0.5))
-
-
 def _pow(base: Any, exponent: Any) -> float:
     """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
     try:
@@ -134,7 +134,7 @@ MATH: dict[str, Callable[..., float]] = {
     "pow": _pow,
     "floor": lambda value: float(math.floor(float(value))),
     "ceil": lambda value: float(math.ceil(float(value))),
-    "round": lambda value: _round(float(value)),
+    "round": lambda value: js_round(float(value)),
     "max": lambda *values: max(float(one) for one in values),
     "min": lambda *values: min(float(one) for one in values),
     "log": _log,
