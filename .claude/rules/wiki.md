@@ -1,0 +1,18 @@
+---
+paths:
+  - "idleonwikibot/core/wiki/**"
+  - "wiki/**"
+  - "docs/publishing-to-the-wiki.md"
+---
+
+# The wiki: reading and writing idleon.wiki
+
+**Seam:** all wiki I/O goes through `core/wiki/client.py` (`revisions`, `rendered_with`, `edit`, `upload`, `purge`), `sandbox_write.py` (`wiki-sandbox --write`), `handover.py`, `maintenance.py` (`wiki-purge`, `wiki-check`) and `files.py` (`wiki-files`). The full rules are `.claude/standards/wiki_editing.md`.
+
+**Check:** `action=parse` of every changed page with no `class="error"`; a dry run listing every page and its diff before any send.
+
+- No wiki write, purge or upload without the maintainer's go for that change, shown with its diff first.
+- Edits are built on the live page and revision-guarded; other editors fix modules live.
+- Amounts go through `{{Numdisplay}}`, probabilities through `{{Chancedisplay}}`; no render may show `<BAD NUMBER>` or `1 in INF`.
+- Pictures: link the wiki's existing file; upload only what is missing, under the wiki's naming.
+- Nothing on the wiki names a task, a decision or an assistant.
