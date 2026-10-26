@@ -35,7 +35,7 @@ from pathlib import Path
 
 from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
-from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template
 from idleonwikibot.repos import overrides

@@ -21,16 +21,14 @@ from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.changelog.rows import _row_lines
 from idleonwikibot.core.diff.data import MISSING, ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import diff_rules
-from idleonwikibot.core.diff.presentation import (
+from idleonwikibot.core.diff.presentation.model_style import (
     _descendants,
     _exported_key,
-    internal,
     style_for,
     style_of_model,
     styles,
-    title_of,
-    words,
 )
+from idleonwikibot.core.diff.presentation.words import internal, title_of, words
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import DisplayText, Numeric

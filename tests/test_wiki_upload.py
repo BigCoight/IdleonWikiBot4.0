@@ -16,7 +16,6 @@ import pytest
 
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.cli.common import api_for
-from idleonwikibot.core.diff import presentation
 from idleonwikibot.core.diff.changelog.pages import (
     FieldLine,
     Page,
@@ -26,6 +25,7 @@ from idleonwikibot.core.diff.changelog.pages import (
 )
 from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
 from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
 from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE, data_title
@@ -839,7 +839,7 @@ class TestWhichRowsShareAHeading:
     def test_the_item_model_declares_its_type_as_the_kind(self) -> None:
         # The declaration is the whole mechanism, and a model losing it would
         # only show up as a page quietly ungrouping.
-        style = presentation.style_for("SpecificItemRepo")
+        style = style_for("SpecificItemRepo")
         assert style.kind_field == "Type"
         assert style.kind_of({"Type": "Pendant"}) == "Pendant"
         assert style.kind_of({"Type": None}) == ""
@@ -897,7 +897,7 @@ class TestWhatAPageIsCalled:
             ("ItemUsageRepo", "Item Usage"),
         ):
             assert changes.page_name(repository) == heading
-            assert presentation.style_for(repository).title == heading
+            assert style_for(repository).title == heading
 
     def test_a_repository_this_build_no_longer_has_still_gets_a_name(self) -> None:
         # An archived export names repositories this build has moved past, and

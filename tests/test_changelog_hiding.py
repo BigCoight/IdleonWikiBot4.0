@@ -22,14 +22,13 @@ from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, RowLine
 from idleonwikibot.core.diff.changelog.rows import _collapsed, _new_fields
 from idleonwikibot.core.diff.changelog.values import _inside, _value_lines
 from idleonwikibot.core.diff.changelog.within import _Within, _worth_printing
-from idleonwikibot.core.diff.presentation import (
-    RowStyle,
+from idleonwikibot.core.diff.presentation.model_style import (
     _descendants,
     _held_models,
-    internal,
     style_of_model,
-    unconfirmed,
 )
+from idleonwikibot.core.diff.presentation.row_style import RowStyle
+from idleonwikibot.core.diff.presentation.words import internal, unconfirmed
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model

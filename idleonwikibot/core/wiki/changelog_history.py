@@ -41,7 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Names
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion

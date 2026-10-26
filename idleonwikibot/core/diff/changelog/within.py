@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.diff.changelog.common import NOTHING
-from idleonwikibot.core.diff.presentation import RowStyle
+from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names, SubjectKind
 
 

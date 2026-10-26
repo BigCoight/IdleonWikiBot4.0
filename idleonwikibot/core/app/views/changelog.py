@@ -12,7 +12,7 @@ from idleonwikibot.core.app.views.common import (
 from idleonwikibot.core.app.views.comparison import kept_comparison
 from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.changelog.pages import Page, PatchPages
-from idleonwikibot.core.diff.presentation import words
+from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.whole import MarkedRow
 from idleonwikibot.core.logic.highlight import Destination, Kind, classify, cut, to_app
 from idleonwikibot.core.store.archive import Archive

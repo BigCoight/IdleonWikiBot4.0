@@ -16,7 +16,7 @@ from idleonwikibot.core.diff.changelog.within import (
     _worth_printing,
 )
 from idleonwikibot.core.diff.data import RepoDiff
-from idleonwikibot.core.diff.presentation import RowStyle
+from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 
 

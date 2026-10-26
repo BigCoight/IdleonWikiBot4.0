@@ -6,7 +6,8 @@ from idleonwikibot.core.diff.changelog.common import PAGE_LIMIT, VALUE_LIMIT
 from idleonwikibot.core.diff.changelog.pages import Page, PageNote, RowLine
 from idleonwikibot.core.diff.changelog.rows import _row_lines
 from idleonwikibot.core.diff.data import ExportDiff
-from idleonwikibot.core.diff.presentation import RowStyle, style_for
+from idleonwikibot.core.diff.presentation.model_style import style_for
+from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 
 #: Rows one shift must cover before it is said once rather than listed. Eleven

@@ -22,7 +22,7 @@ from idleonwikibot.core.diff.changelog.within import (
     _worth_printing,
 )
 from idleonwikibot.core.diff.data import MISSING
-from idleonwikibot.core.diff.presentation import words
+from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.subjects import said_of
 
 

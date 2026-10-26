@@ -9,7 +9,7 @@ from typing import Any
 
 from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
-from idleonwikibot.core.diff.presentation import words
+from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.changelog_page.marking import marking

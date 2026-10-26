@@ -7,7 +7,7 @@ from typing import Any
 
 from idleonwikibot.core.diff.changelog.pages import Page, RowLine
 from idleonwikibot.core.diff.data import RepoDiff
-from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.cells import Cells, _curve, _fields, filled
