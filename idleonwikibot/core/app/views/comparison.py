@@ -16,7 +16,8 @@ from idleonwikibot.core.app.views.rederiving import (
 from idleonwikibot.core.diff.assets import AssetDiff, diff_assets
 from idleonwikibot.core.diff.changelog.pages import PatchPages
 from idleonwikibot.core.diff.sections import SectionDiff
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog, build_changelog
 

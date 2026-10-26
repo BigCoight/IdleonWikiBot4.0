@@ -37,7 +37,7 @@ from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.logic.rules import RuleRecord
-from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import read_or_rederive
 from idleonwikibot.core.tools.scenes import map_diff

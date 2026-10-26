@@ -14,7 +14,8 @@ import pytest
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.canonical import Canon
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.offer import Where, body_tree, hole_offers, offers, snake

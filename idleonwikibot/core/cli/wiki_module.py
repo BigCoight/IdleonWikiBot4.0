@@ -21,7 +21,8 @@ from pathlib import Path
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.cli.wiki_preview import find_subject
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki.module_layout import layouts, lua, module_doc, module_source
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version

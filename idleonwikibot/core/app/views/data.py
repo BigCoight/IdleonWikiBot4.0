@@ -12,7 +12,8 @@ from idleonwikibot.core.app.views.common import (
     picker_versions,
     resolve_label,
 )
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import by_name

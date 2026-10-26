@@ -18,7 +18,8 @@ from idleonwikibot.core.sprites import animate
 from idleonwikibot.core.sprites.audit import Audit, Verdict, audit, choose
 from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, PictureSource, picture_source
 from idleonwikibot.core.store.sprites.find import Sheet, find_sheets
@@ -406,7 +407,7 @@ def _folder(root: Path, sheet: Sheet) -> Path:
     Both go through :func:`sprites.grouping.sprite_folder`, which is the only
     copy of the rule.
     """
-    from idleonwikibot.core.store.archive import ENEMY_CATEGORY, SPRITES
+    from idleonwikibot.core.store.archived_version import ENEMY_CATEGORY, SPRITES
 
     folder = sprite_folder(sheet.monster, sheet.world, sheet.companion)
     return root / ENEMY_CATEGORY / SPRITES / folder

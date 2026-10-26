@@ -39,7 +39,8 @@ from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_b
 from idleonwikibot.core.logic.handler_pages import write_handler_export
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.event_shop import Unfiled, unfiled

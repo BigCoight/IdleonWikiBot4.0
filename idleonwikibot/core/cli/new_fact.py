@@ -13,7 +13,8 @@ from idleonwikibot.core.cli.common import add_archive_root, fail
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.tools import new_fact
 from idleonwikibot.paths import REPO_ROOT
 

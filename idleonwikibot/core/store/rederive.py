@@ -50,7 +50,8 @@ from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.rederived_build import BUILDING, beside, swap_in

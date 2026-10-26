@@ -28,7 +28,8 @@ from idleonwikibot.core.cli.resolve import (
     resolve,
     sections_for,
 )
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
 from idleonwikibot.core.wiki import changelog_history, changes, upload
 from idleonwikibot.core.wiki.changelog_page.page import written

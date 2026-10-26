@@ -17,7 +17,8 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import pacific_day, published
 from idleonwikibot.core.store.rederive import (

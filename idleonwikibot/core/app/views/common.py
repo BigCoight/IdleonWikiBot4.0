@@ -10,7 +10,8 @@ from idleonwikibot.core.app.crossref import repositories_by_section
 from idleonwikibot.core.diff.assets import AssetChange
 from idleonwikibot.core.logic.highlight import Destination
 from idleonwikibot.core.logic.rules import RuleRecord
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 
 

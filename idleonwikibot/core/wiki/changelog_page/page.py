@@ -13,7 +13,7 @@ from idleonwikibot.core.diff.changelog.pages import PatchPages
 from idleonwikibot.core.diff.data import ExportDiff
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
-from idleonwikibot.core.store.archive import ArchivedVersion
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay

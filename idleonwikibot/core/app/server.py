@@ -61,7 +61,8 @@ from idleonwikibot.core.app.update_routes import UpdateRoutes
 from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
 from idleonwikibot.core.store import update_checklist
-from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
+from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 
 TEMPLATES_ROOT = paths.TEMPLATES_ROOT
 

@@ -12,7 +12,8 @@ from idleonwikibot.core.app.views.common import (
     resolve_label,
 )
 from idleonwikibot.core.naming.verdicts import BAND_MEANING
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 
 # ----------------------------------------------------------------------

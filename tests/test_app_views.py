@@ -36,7 +36,8 @@ from idleonwikibot.core.app.views.review import _review_row
 from idleonwikibot.core.app.views.rules import rule_browser_context
 from idleonwikibot.core.app.views.versions import releases, version_choices
 from idleonwikibot.core.diff.presentation import words
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.release import format_version, renderer_version

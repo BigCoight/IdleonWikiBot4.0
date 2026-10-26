@@ -9,7 +9,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of
 from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.fills import Fills

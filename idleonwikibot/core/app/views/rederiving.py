@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.rederive import SECONDS_PER_BUILD, needs_rederiving
 from idleonwikibot.core.store.rederived_cache import read_pair
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED

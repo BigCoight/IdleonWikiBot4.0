@@ -23,7 +23,8 @@ import pytest
 
 from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store import rederived_cache as cache
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import behind, needs_rederiving, rederive
 from idleonwikibot.core.store.rederived_cache import (

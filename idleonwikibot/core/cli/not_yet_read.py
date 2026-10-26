@@ -26,7 +26,8 @@ from idleonwikibot.core.cli.resolve import bundle_for
 from idleonwikibot.core.coverage import not_yet_read
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 
 #: What a run reports, in order.
 STAGES = ("reading the bundle", "tracing the facts and building every repository")

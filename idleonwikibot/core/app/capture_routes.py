@@ -21,7 +21,8 @@ from idleonwikibot.core.app.render import text as _text
 from idleonwikibot.core.app.views.common import picker_versions, resolve_label
 from idleonwikibot.core.app.views.review import record_decision
 from idleonwikibot.core.app.work_routes import WorkRoutes
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 
 

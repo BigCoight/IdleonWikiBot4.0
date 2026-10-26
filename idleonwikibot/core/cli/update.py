@@ -39,7 +39,8 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.extract.source import GameNotFound
-from idleonwikibot.core.store.archive import Archive, LabelConflict
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archive_edits import LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
 from idleonwikibot.core.store.naming import CannotName
 from idleonwikibot.core.store.steps import Outcome, render

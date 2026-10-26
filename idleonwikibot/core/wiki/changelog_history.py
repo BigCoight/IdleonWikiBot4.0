@@ -43,7 +43,8 @@ from typing import Any
 
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.diff.subjects import Names
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay

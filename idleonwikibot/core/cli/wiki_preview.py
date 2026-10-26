@@ -51,7 +51,8 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.cli.wiki_update import log_in, send_pages
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import data_pages, update_checks, update_plan
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source

@@ -39,7 +39,8 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.blobs import CACHE_ROOT
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.fingerprint import code_digest

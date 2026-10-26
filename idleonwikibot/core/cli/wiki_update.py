@@ -51,7 +51,7 @@ from idleonwikibot.core.cli.wiki_data import (
     report_run,
     write_local,
 )
-from idleonwikibot.core.store.archive import MissingArtefact
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import (
     data_pages,
     data_tables,
