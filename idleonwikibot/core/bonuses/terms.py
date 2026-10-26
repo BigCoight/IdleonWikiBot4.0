@@ -38,11 +38,9 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.bonuses.vocabulary import DNSM_NAMES
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
-
-#: The two names the game reads its totals table by. They are one object.
-DNSM_NAMES = frozenset({"DNSM", "DummyNumbersStatManager"})
 
 #: A literal argument: a string, a number, or None where the argument is computed.
 Argument = str | int | float | None

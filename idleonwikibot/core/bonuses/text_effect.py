@@ -44,6 +44,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 
+from idleonwikibot.core.bonuses.vocabulary import FORMS, FOUR, MULTIPLIES
 from idleonwikibot.models.misc.stat_bonus import StatBonus
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.models.world5.sailing_artifact import SailingArtifact
@@ -58,14 +59,9 @@ SCALED = "scaled by the character"
 RAW_MULTIPLIER = re.compile(r"(?<!1\.)\{\s?x")
 PERCENT_KINDS = frozenset({"percent", "percent group"})
 SAYS_ALL_STATS = re.compile(r"\ball stats?\b", re.IGNORECASE)
-#: The stats "All Stats" names, as `stat_names.toml` names them.
-FOUR = ("STR", "AGI", "WIS", "LUK")
 SAYS_ALL_CHARACTERS = re.compile(r"\bworks? on all char(?:acter)?s\b", re.IGNORECASE)
 #: The flow's term for a talent read at the playing character's own level.
 OWN_TALENT = "GetTalentNumber("
-#: How an artifact form's text says it multiplies the main bonus; form ``n`` (Ancient is 2) multiplies by ``n``.
-MULTIPLIES = "The artifact's main bonus is"
-FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude")
 
 
 @dataclass(frozen=True, slots=True)

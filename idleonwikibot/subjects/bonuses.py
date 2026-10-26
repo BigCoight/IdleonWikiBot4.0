@@ -46,11 +46,12 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load, maps_per_world
-from idleonwikibot.repos.places import place_of
+from idleonwikibot.repos.places import place_of, world_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
+    upgrade_key,
 )
 
 
@@ -188,11 +189,10 @@ class _Fill:
     marks: dict[str, str]
 
 
-#: The fill repositories the systems' own pages read, joined as those pages join
-#: them (`subjects/windwalker.py`, `legend_talents.py`, `minehead.py`,
-#: `sushi_station.py`, `caverns/workshop.py`).
+#: The fill repositories the systems' own pages read, each joined by the key its
+#: repository publishes (`caverns/workshop.py` joins the fountain's the same way).
 FILLS: dict[str, _Fill] = {
-    "FountainUpgradeRepo": _Fill(FountainUpgradeFillRepo, lambda one: (int(one.water), int(one.index)),
+    "FountainUpgradeRepo": _Fill(FountainUpgradeFillRepo, upgrade_key,
                                  lambda row, at: (int(row.get("group", 0)), int(row.get("index", 0))),
                                  {"dollarCurve": "curve"}),
 }
@@ -539,17 +539,13 @@ def _groups(
     return out
 
 
-#: A monument reward's half level and a measurement's, from the game's
-#: ``250 + level`` (``MonumentROGbonuses``) and ``100 + level``
-#: (``MeasurementBaseBonus``).
-MONUMENT_HALF = 250
-MEASUREMENT_HALF = 100
-#: A god's passive is half grown at this divinity level (``60 + level``).
-DIVINITY_HALF = 60
+def _listing() -> dict[str, Any]:
+    """``bonus_systems.toml``'s ``[list]``: the wiki's words and pictures for what the game leaves to a code."""
+    return dict(load("bonus_systems")["list"])
 
 
 def place_label(place: StatBonusPlace) -> str:
-    """What a list calls a place: "dungeons", "The Cove (Cavern 18)", "World 3"."""
+    """What a list calls a place: "dungeons", "The Cove (Cavern 18)", "Frostbite Tundra" (one world, `places.toml`)."""
     if place.kind == "dungeon":
         return "dungeons" if place.start is None else f"dungeon {place.start}"
     if place.kind == "cavern":
@@ -561,12 +557,8 @@ def place_label(place: StatBonusPlace) -> str:
     per_world = maps_per_world()
     if end is not None and start % per_world == 0 and end % per_world == 0:
         first, last = start // per_world + 1, end // per_world
-        return f"World {first}" if first == last else f"Worlds {first}\u2013{last}"
+        return world_names()[first - 1] if first == last <= len(world_names()) else f"Worlds {first}\u2013{last}"
     return f"maps {start}\u2013{end - 1}" if end is not None else f"maps from {start}"
-
-
-#: What a list says of a target: "only against bosses".
-TARGET_WORDS = {"boss": "bosses", "worship": "worship mobs", "bug nest": "bug nests"}
 
 
 def place_icon(place: StatBonusPlace) -> str:
@@ -574,7 +566,7 @@ def place_icon(place: StatBonusPlace) -> str:
     start, end = place.start or 0, place.end
     per_world = maps_per_world()
     if place.kind == "maps" and end is not None and end - start == per_world and start % per_world == 0:
-        return f"Quest Icon World{start // per_world + 1}"
+        return str(_listing()["world_icon"]).format(n=start // per_world + 1)
     return ""
 
 
@@ -673,7 +665,8 @@ def _stat_list(
     places = _place_entries(stat, grants, bonuses, names, by_rule)
     if places:
         out["places"] = places
-    aimed = {names[_identity(one)]: TARGET_WORDS.get(one.target, one.target) for one in grants if one.target}
+    targets = _listing()["targets"]
+    aimed = {names[_identity(one)]: targets.get(one.target, one.target) for one in grants if one.target}
     if stores:
         raised: dict[str, list[str]] = defaultdict(list)
         for one in stores:
@@ -703,7 +696,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         grants = [one for one in viewed.grants if one.target == view.target]
         held = next((one.includes for one in viewed.targets if one.id == view.target), [])
         listed = _stat_list(viewed, grants, held, bonuses, names, by_rule)
-        listed["only"] = TARGET_WORDS.get(view.target, view.target)
+        listed["only"] = _listing()["targets"].get(view.target, view.target)
         listed.pop("targets", None)
         # A place says something of a view only where the view's own rows count
         # there; its named stats are read for every hit, not for this target's.
@@ -720,11 +713,6 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     }
 
 
-#: The game's vial bottle and the overlay drawn over the item in it.
-VIAL_BOTTLE = "assets/data/aVials1.png"
-VIAL_OVERLAY = "assets/data/aVialsOverlay1.png"
-
-
 class Bonuses(Subject):
     """``Module:Bonuses/data.json``'s keys as they stand: Module:Bonuses reads them by
     name, and the page has no tables."""
@@ -733,5 +721,6 @@ class Bonuses(Subject):
         found = _payload(self.source, self.version)
         found.pop("_generated", None)
         # A vial is drawn as the game draws it: its bottle, the item, the bottle's overlay.
-        found["vial"] = {"bottle": asset_file(VIAL_BOTTLE) or "", "overlay": asset_file(VIAL_OVERLAY) or ""}
+        drawn = _listing()
+        found["vial"] = {"bottle": asset_file(drawn["vial_bottle"]) or "", "overlay": asset_file(drawn["vial_overlay"]) or ""}
         return found

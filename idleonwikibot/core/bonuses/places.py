@@ -42,21 +42,10 @@ from dataclasses import dataclass, field
 from tree_sitter import Node
 
 from idleonwikibot.core.bonuses.terms import Term, term_nodes
+from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, MIRRORED, NEGATED
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.repos.overrides import load
-
-#: Comparisons a guard is made of, and each one's negation and mirror.
-_NEGATED = {"==": "!=", "!=": "==", "===": "!==", "!==": "===",
-            "<": ">=", ">=": "<", ">": "<=", "<=": ">"}
-_MIRRORED = {"==": "==", "!=": "!=", "===": "===", "!==": "!==",
-             "<": ">", ">": "<", "<=": ">=", ">=": "<="}
-
-#: The map the Caverns are on. A cavern guard implies it.
-HOLE_MAP = 216
-
-#: Calls a guard reads to name a place; they are not bonuses of the stat.
-GUARD_CALLS = frozenset({"Dungon"})
 
 
 @dataclass(frozen=True, slots=True, order=True)
@@ -210,16 +199,16 @@ def _atoms(node: Node, source: bytes, negated: bool) -> list[Atom]:
         return []
     if (op == "&&" and not negated) or (op == "||" and negated):
         return _atoms(left, source, negated) + _atoms(right, source, negated)
-    if op not in _NEGATED:
+    if op not in NEGATED:
         return []
     subject, value = _subject(left, source), _number(right, source)
     if subject is None or value is None:
-        subject, value, op = _subject(right, source), _number(left, source), _MIRRORED[op]
+        subject, value, op = _subject(right, source), _number(left, source), MIRRORED[op]
     if subject is None or value is None:
         return []
     op = op.replace("===", "==").replace("!==", "!=")
     if negated:
-        op = _NEGATED[op]
+        op = NEGATED[op]
     return [Atom(subject, op, value)]
 
 

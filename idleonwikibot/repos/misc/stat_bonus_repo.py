@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.places import (
-    GUARD_CALLS,
     RulePlaces,
     cavern_names,
     rule_places,
@@ -23,6 +22,7 @@ from idleonwikibot.core.bonuses.resolve import (
 )
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
+from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
 from idleonwikibot.facts.misc.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.misc.stat_bonus import (

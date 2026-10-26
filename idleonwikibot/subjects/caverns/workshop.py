@@ -29,6 +29,7 @@ from idleonwikibot.repos.world5.hole.cosmo_upgrade_repo import CosmoUpgradeRepo
 from idleonwikibot.repos.world5.hole.cove_upgrade_repo import CoveUpgradeRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
+    upgrade_key,
 )
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
@@ -150,7 +151,7 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
     ``$`` stands for where the screen computes it from the upgrade's own
     level (`FountainUpgradeFillRepo`).
     """
-    fills = {(int(one.water), int(one.index)): one for one in source.repo(FountainUpgradeFillRepo).as_list}
+    fills = {upgrade_key(one): one for one in source.repo(FountainUpgradeFillRepo).as_list}
     groups: list[list[FountainUpgrade]] = [[], [], []]
     for upgrade in source.repo(FountainUpgradeRepo).as_list:
         assert isinstance(upgrade, FountainUpgrade)

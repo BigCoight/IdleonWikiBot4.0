@@ -108,6 +108,18 @@
 "Trap" = ["Tools", "Tools"]
 "Worship Skull" = ["Tools", "Tools"]
 
+# How a list writes what the game leaves to a code or a picture: the target a
+# bonus counts against ("only against bosses"), the file a single world's
+# places are pictured by ({n} the world's number), and the vial bottle and its
+# overlay a vial's item is drawn in (the game draws them per vial level; a list
+# shows level 1's).
+
+[list]
+targets = { boss = "bosses", worship = "worship mobs", "bug nest" = "bug nests" }
+world_icon = "Quest Icon World{n}"
+vial_bottle = "assets/data/aVials1.png"
+vial_overlay = "assets/data/aVialsOverlay1.png"
+
 [[system]]
 repository = "ItemRepo"
 page = ""

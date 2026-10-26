@@ -1652,17 +1652,8 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 key = "idleonwikibot.subjects.bonus_ballot:FIRST_OFFERED"
 kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:DIVINITY_HALF"
-kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:MEASUREMENT_HALF"
-kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:MONUMENT_HALF"
-kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.boss:CYCLES"

@@ -57,16 +57,9 @@ from idleonwikibot.core.bonuses.terms import (
     _walk,
     term_nodes,
 )
+from idleonwikibot.core.bonuses.vocabulary import RANGES, ROUNDING, STOPS
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
-
-#: Calls that change a value's rounding, not how it stacks.
-ROUNDING = ("floor", "round", "ceil", "asNumber")
-#: Calls whose result moves with each argument: a roll between two bounds.
-RANGES = ("randomInt",)
-#: Where a walk stops: the statement that holds the expression.
-STOPS = ("statement_block", "program", "function_expression", "function_declaration",
-         "expression_statement", "return_statement")
 
 
 @dataclass(frozen=True, slots=True)

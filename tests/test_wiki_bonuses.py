@@ -143,7 +143,7 @@ def test_a_place_is_called_what_a_player_calls_it() -> None:
         "The Cove (Cavern 18)")
     assert place_label(StatBonusPlace(id="map 43", kind="map", start=43, name="The_Royal_Castle")) == (
         "The Royal Castle")
-    assert place_label(StatBonusPlace(id="maps 100-150", kind="maps", start=100, end=150)) == "World 3"
+    assert place_label(StatBonusPlace(id="maps 100-150", kind="maps", start=100, end=150)) == "Frostbite Tundra"
     assert place_label(StatBonusPlace(id="maps 0-300", kind="maps", start=0, end=300)) == "Worlds 1\u20136"
 
 
@@ -190,7 +190,7 @@ def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_noth
 
 def test_a_place_carries_its_kind_and_a_single_worlds_icon(page: dict[str, Any]) -> None:
     worlds = {one["label"]: one for one in page["stats"]["Kill Per Kill"]["places"]}
-    assert worlds["World 3"]["kind"] == "maps" and worlds["World 3"]["icon"] == "Quest Icon World3"
+    assert worlds["Frostbite Tundra"]["kind"] == "maps" and worlds["Frostbite Tundra"]["icon"] == "Quest Icon World3"
     assert "icon" not in worlds["Worlds 1–6"]
     # A view keeps only the places its own rows count in.
     assert all(one["bonuses"] for one in page["stats"]["Boss Damage"].get("places", []))
