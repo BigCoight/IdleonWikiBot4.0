@@ -25,7 +25,6 @@ SOURCES = ("idleonwikibot", "tests")
 #: Files over the limit, with their length. Only ever shrinks.
 EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/app/publish.py": 446,
-    "idleonwikibot/core/app/server.py": 887,
     "idleonwikibot/core/bonuses/places.py": 427,
     "idleonwikibot/core/bonuses/resolve.py": 464,
     "idleonwikibot/core/bonuses/stacking.py": 408,

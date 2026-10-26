@@ -29,9 +29,8 @@ def _get_routes() -> set[str]:
     those are not addresses a reader navigates to. A route added to the chain
     arrives here whatever it is called.
     """
-    route = _function("_route")
     found = {"/"}  # `if not parts`, which no comparison names
-    for node in ast.walk(route):
+    for node in (one for name in ("_route", "_route_work") for one in ast.walk(_function(name))):
         if not isinstance(node, ast.Compare):
             continue
         left = node.left

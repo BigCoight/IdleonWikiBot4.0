@@ -58,7 +58,7 @@ MAY_REDERIVE = {
     "core/store/sprites.py",
     "core/store/update.py",
     "core/cli/changelog.py",
-    "core/cli/wiki.py",
+    "core/cli/wiki_changes.py",
 }
 
 #: The three calls that can put the pipeline over an archived bundle.
