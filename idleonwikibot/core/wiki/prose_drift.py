@@ -26,6 +26,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from enum import StrEnum
 
+from idleonwikibot.core.diff.whole import flatten
 from idleonwikibot.core.wiki import parse
 from idleonwikibot.core.wiki.prose import UNWRITTEN
 from idleonwikibot.core.wiki.scrape import Outcome, Read
@@ -126,18 +127,13 @@ def classify(wiki: str, ours: str) -> Change:
         return Change.ADDED
     if not wiki.strip():
         return Change.REMOVED
-    if _flat(wiki) == _flat(ours):
+    if flatten(wiki) == flatten(ours):
         return Change.WHITESPACE
-    if _flat(parse.without_template_names(wiki)) == _flat(
+    if flatten(parse.without_template_names(wiki)) == flatten(
         parse.without_template_names(ours)
     ):
         return Change.TEMPLATE
     return Change.REWRITTEN
-
-
-def _flat(text: str) -> str:
-    """The text with every run of whitespace collapsed to one space."""
-    return " ".join(text.split())
 
 
 def differences_for(read: Read, ours_notes: str, ours_quests: dict[str, str]) -> list[
