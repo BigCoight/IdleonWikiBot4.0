@@ -7,7 +7,7 @@ is written from data, never by hand, so it follows the game from build to build.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import (
@@ -18,16 +18,9 @@ from idleonwikibot.core.bonuses.text_effect import (
     SCALED,
     Mismatch,
 )
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.world4.kill_time import KillTime
 from idleonwikibot.repos.overrides import load
-
-
-def listed(names: Iterable[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    items = list(names)
-    if len(items) < 2:  # noqa: PLR2004 -- one name stands alone
-        return "".join(items)
-    return ", ".join(items[:-1]) + " and " + items[-1]
 
 
 def mismatch_note(found: Mismatch) -> str:
@@ -115,3 +108,9 @@ def fill_note(shows: str | None, doubled_by: str | None = None) -> str | None:
     if doubled_by:
         return doubled_note(doubled_by)
     return readout_note(shows) if shows else None
+
+
+def noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
+    """``row`` with the fill's generated note (:func:`fill_note`) as ``dollarNote`` where it has one."""
+    note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
+    return {**row, "dollarNote": note} if note else row

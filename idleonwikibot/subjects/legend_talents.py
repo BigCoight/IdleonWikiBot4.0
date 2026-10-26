@@ -26,7 +26,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
-from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
@@ -45,14 +45,8 @@ def _dollar(fill: LegendTalentFill | None) -> dict[str, Any]:
     if fill is None:
         return {}
     drawn = fitted_curve(fill.curve)
-    return _noted({"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}, fill)
+    return noted({"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}, fill)
 
-
-
-def _noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
-    """``row`` with the fill's generated note (:func:`core.wiki.effect_notes.fill_note`) where it has one."""
-    note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
-    return {**row, "dollarNote": note} if note else row
 
 
 #: The Research Grid's column letters, as its page labels a square.

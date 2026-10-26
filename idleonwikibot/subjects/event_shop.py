@@ -21,6 +21,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.repos.misc.event_shop_history_repo import EventShopHistoryRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 
@@ -70,11 +71,6 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
 def _earlier(upgrade: dict[str, Any]) -> list[dict[str, Any]]:
     """The editions that sold the upgrade at another price, by price."""
     by_price: dict[Any, list[str]] = {}
@@ -83,7 +79,7 @@ def _earlier(upgrade: dict[str, Any]) -> list[dict[str, Any]]:
             editions = by_price.setdefault(one["price"], [])
             if not editions or editions[-1] != one["edition"]:
                 editions.append(one["edition"])
-    return [{"price": price, "editions": _listed(editions)} for price, editions in by_price.items()]
+    return [{"price": price, "editions": listed(editions)} for price, editions in by_price.items()]
 
 
 def _sources(upgrade: dict[str, Any]) -> list[dict[str, Any]]:

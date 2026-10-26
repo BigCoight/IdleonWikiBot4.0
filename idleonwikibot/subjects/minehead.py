@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
@@ -136,13 +137,6 @@ def _without_readout(text: str) -> str:
     return re.sub(r"\s*Based on your current [^@]*?\$x? Damage", "", text)
 
 
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    if len(items) <= 1:
-        return items[0] if items else ""
-    return ", ".join(items[:-1]) + " and " + items[-1]
-
-
 class Minehead(Subject):
     """Mr Minehead's upgrades and opponents."""
 
@@ -205,4 +199,4 @@ class Minehead(Subject):
         lowers = [f"''{one['name']}'' ({one['system']})" for one in _lowers(self.source)]
         if not lowers:
             return None
-        return f"Depth charges for a new account; {_listed(lowers)} each remove one."
+        return f"Depth charges for a new account; {listed(lowers)} each remove one."

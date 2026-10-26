@@ -22,6 +22,7 @@ from typing import Any
 from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world4.lab_rotation import LabRotation as Rule
 from idleonwikibot.repos.published import published
@@ -46,11 +47,6 @@ def swapped(rule: Rule, index: int) -> tuple[int, str] | None:
     if rule.bling_from <= index <= rule.bling_to:
         return shown, "withoutBling"
     return None
-
-
-def _listed(names: list[str]) -> str:
-    """``a, b and c``."""
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def _rows(rule: Rule, names: list[str], slots: list[list[int]]) -> list[dict[str, Any]]:
@@ -99,7 +95,7 @@ class LabRotation(Subject):
             "rerollAttempts": found.reroll_attempts, "bling": said(bling[0].name), "blingText": text,
             "blingNote": (
                 f"The game's text says {said(bling[0].name)} adds new jewels; the code also lets chip slot 2"
-                f" show {_listed(reached)} only with it bought, and shows the chip {found.swap_by} places"
+                f" show {listed(reached)} only with it bought, and shows the chip {found.swap_by} places"
                 " earlier in the list without it."
             ) if reached else None,
         }

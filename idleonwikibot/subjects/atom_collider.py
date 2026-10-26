@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import ATOM_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
@@ -109,11 +110,6 @@ def _atoms(source: Source) -> list[dict[str, Any]]:
     return atoms
 
 
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
 class AtomCollider(Subject):
     """The atoms, in the collider's order, and the rules that open and cap them."""
 
@@ -145,7 +141,7 @@ class AtomCollider(Subject):
             feature = opened["feature"]
             link = f"[[{LINKS[feature]}|{feature}]]" if feature in LINKS else f"[[{feature}]]"
             named.append(f"{link} ({opened['name']})" if opened.get("name") else link)
-        heading = ("The atoms below open one at a time, in this order, one for each of: " + _listed(named)
+        heading = ("The atoms below open one at a time, in this order, one for each of: " + listed(named)
                    if named else "")
         cap = _cap(self.source)
         out = []

@@ -29,14 +29,13 @@ the same bytes.**
 
 from __future__ import annotations
 
-import io
 from collections.abc import Sequence
 from dataclasses import dataclass
 
 from PIL import Image, ImageDraw, ImageFont
 
 from idleonwikibot.core.wiki import world_maps
-from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
 from idleonwikibot.core.wiki.world_maps import Picture
 
 
@@ -135,10 +134,10 @@ def sign_at(x: int, y: int) -> tuple[int, int]:
 
 def background(chart: Chart, images: ImageIndex) -> Picture:
     """The chart's background with its title: the picture a module draws on."""
-    picture = _open(images, chart.background)
-    picture.alpha_composite(_open(images, chart.title), sign_at(*TITLE_AT))
+    picture = open_picture(images, chart.background)
+    picture.alpha_composite(open_picture(images, chart.title), sign_at(*TITLE_AT))
     return Picture(
-        f"{chart.name} Star Chart Background.png", _png(picture),
+        f"{chart.name} Star Chart Background.png", png_bytes(picture),
         (chart.background, chart.title), "as the star chart screen draws the tab before its signs",
         CHART_SOURCE,
     )
@@ -146,14 +145,14 @@ def background(chart: Chart, images: ImageIndex) -> Picture:
 
 def chart_picture(chart: Chart, signs: Sequence[Sign], images: ImageIndex) -> Picture:
     """The chart with every sign unlocked and labelled: the generated form."""
-    picture = _open(images, chart.background)
-    picture.alpha_composite(_open(images, chart.title), sign_at(*TITLE_AT))
+    picture = open_picture(images, chart.background)
+    picture.alpha_composite(open_picture(images, chart.title), sign_at(*TITLE_AT))
     used = [chart.background, chart.title]
     for sign in sorted(signs, key=lambda one: one.row):
         if not chart.holds(sign.row):
             continue
         key = chart.icon(sign.row)
-        icon = _open(images, key)
+        icon = open_picture(images, key)
         x, y = sign_at(sign.x, sign.y)
         picture.alpha_composite(icon, (x, y))
         if key not in used:
@@ -161,7 +160,7 @@ def chart_picture(chart: Chart, signs: Sequence[Sign], images: ImageIndex) -> Pi
         if sign.label:
             _label(picture, sign.label, x + icon.width // 2, y + icon.height + GAP)
     return Picture(
-        f"{chart.name} Star Chart.png", _png(picture), tuple(used),
+        f"{chart.name} Star Chart.png", png_bytes(picture), tuple(used),
         "as the star chart screen draws the tab with every sign unlocked, each labelled with the wiki's number",
         CHART_SOURCE,
     )
@@ -179,7 +178,7 @@ def icons(images: ImageIndex) -> list[Picture]:
 
 def frame(row: int, images: ImageIndex, done: bool = True) -> Image.Image:
     """A constellation's picture: frame 2i, or 2i + 1 once done."""
-    sheet = _open(images, FRAMES)
+    sheet = open_picture(images, FRAMES)
     index = 2 * row + (1 if done else 0)
     x, y = (index % ACROSS) * FRAME, (index // ACROSS) * FRAME
     return sheet.crop((x, y, x + FRAME, y + FRAME))
@@ -189,7 +188,7 @@ def frames(constellations: Sequence[Constellation], images: ImageIndex) -> list[
     """Each constellation's own picture, done."""
     return [
         Picture(
-            f"Constellation {one.label}.png", _png(frame(one.row, images)), (FRAMES,),
+            f"Constellation {one.label}.png", png_bytes(frame(one.row, images)), (FRAMES,),
             f"frame {2 * one.row + 1} of the StarSign animation, the constellation once done",
             "cut from the StarSign animation's frames",
         )
@@ -202,15 +201,15 @@ def world_picture(
 ) -> Picture:
     """A world's map with each constellation at its map's node: the generated form."""
     background = world_maps.BACKGROUND.format(world)
-    picture = _open(images, background)
+    picture = open_picture(images, background)
     for layer, at in world_maps.LAYERS.get(world, ()):
-        picture.alpha_composite(_open(images, layer), (at[0] - world_maps.BACKGROUND_AT[0],
+        picture.alpha_composite(open_picture(images, layer), (at[0] - world_maps.BACKGROUND_AT[0],
                                                        at[1] - world_maps.BACKGROUND_AT[1]))
     for one in constellations:
         picture.alpha_composite(frame(one.row, images), (one.x - FRAME // 2, one.y - FRAME // 2))
         _label(picture, one.label, one.x, one.y + FRAME // 2 + GAP)
     return Picture(
-        name, _png(picture), (background, FRAMES),
+        name, png_bytes(picture), (background, FRAMES),
         "the world map with each constellation's picture at its map's node, named as the game names it",
         "generated from the world map's picture and the StarSign animation's frames",
     )
@@ -228,14 +227,3 @@ def _bytes(images: ImageIndex, key: str) -> bytes:
         raise FileNotFoundError(f"{key} is not in the images export {images.root}")
     return (images.root / images.written[key]).read_bytes()
 
-
-def _open(images: ImageIndex, key: str) -> Image.Image:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return Image.open(images.root / images.written[key]).convert("RGBA")
-
-
-def _png(picture: Image.Image) -> bytes:
-    out = io.BytesIO()
-    picture.save(out, format="PNG")
-    return out.getvalue()

@@ -27,15 +27,12 @@ time, the machine or the order of a dictionary.
 
 from __future__ import annotations
 
-import io
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image
-
-from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
 from idleonwikibot.repos.version import Version
 
@@ -151,11 +148,11 @@ def worlds(images: ImageIndex) -> list[Picture]:
         if not layers:
             out.append(Picture(name, _bytes(images, key), (key,), "the game's own picture"))
             continue
-        picture = _open(images, key)
+        picture = open_picture(images, key)
         for layer, at in layers:
-            picture.alpha_composite(_open(images, layer), _onto(at))
+            picture.alpha_composite(open_picture(images, layer), _onto(at))
         used = (key, *(layer for layer, _ in layers))
-        out.append(Picture(name, _png(picture), used, "composed as the world map screen draws it"))
+        out.append(Picture(name, png_bytes(picture), used, "composed as the world map screen draws it"))
     return out
 
 
@@ -165,13 +162,13 @@ def glyphs(images: ImageIndex, box_of: Mapping[str, Box]) -> list[Picture]:
     Raises:
         FileNotFoundError: If the export lacks the font's picture.
     """
-    font = _open(images, FONT)
+    font = open_picture(images, FONT)
     out: list[Picture] = []
     for glyph in (AREA, TOWN):
         x, y, width, height = box_of[glyph.character]
         cut = font.crop((x, y, x + width, y + height))
         how = f"the character {glyph.character} of the font the world map writes its nodes in"
-        out.append(Picture(glyph.file, _png(cut), (FONT,), how))
+        out.append(Picture(glyph.file, png_bytes(cut), (FONT,), how))
     return out
 
 
@@ -207,18 +204,7 @@ def _bytes(images: ImageIndex, key: str) -> bytes:
     return (images.root / images.written[key]).read_bytes()
 
 
-def _open(images: ImageIndex, key: str) -> Image.Image:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return Image.open(images.root / images.written[key]).convert("RGBA")
-
-
 def _onto(at: tuple[int, int]) -> tuple[int, int]:
     """A point in the screen's coordinates, on the picture."""
     return at[0] - BACKGROUND_AT[0], at[1] - BACKGROUND_AT[1]
 
-
-def _png(picture: Image.Image) -> bytes:
-    out = io.BytesIO()
-    picture.save(out, format="PNG")
-    return out.getvalue()

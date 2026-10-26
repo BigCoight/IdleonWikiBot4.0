@@ -45,6 +45,7 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.core.store.rederive import CannotRederive, rederive
+from idleonwikibot.core.text import file_stem
 from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
 from idleonwikibot.repos.places import key_of
 
@@ -485,17 +486,12 @@ def _names(found: list[Sheet]) -> dict[str, str]:
     }
     return {
         sheet.path: (
-            f"{sheet.display_name} ({_stem(sheet.path)})"
+            f"{sheet.display_name} ({file_stem(sheet.path)})"
             if (sheet.world, sheet.display_name) in shared
             else sheet.display_name
         )
         for sheet in found
     }
-
-
-def _stem(path: str) -> str:
-    """``assets/graphics/1x/sprite-2-63.png`` -> ``sprite-2-63``."""
-    return path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
 
 def _grid_for(
@@ -513,7 +509,7 @@ def _grid_for(
     available where the file is read, so this is the first place the check can
     happen.
     """
-    stem = _stem(sheet.path)
+    stem = file_stem(sheet.path)
     written = overrides.get((sheet.monster, stem)) or overrides.get((sheet.monster, ""))
     if written is not None:
         columns, rows = written

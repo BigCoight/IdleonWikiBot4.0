@@ -19,11 +19,14 @@ from __future__ import annotations
 
 import fnmatch
 import hashlib
+import io
 import json
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
+
+from PIL import Image
 
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.files_client import bare_file
@@ -274,3 +277,17 @@ def _file_name(path: str) -> str:
     """A path's last part as the wiki names a file: spaces, first letter upper."""
     name = path.rsplit("/", 1)[-1].replace("_", " ")
     return name[:1].upper() + name[1:]
+
+
+def open_picture(images: ImageIndex, key: str) -> Image.Image:
+    """An exported picture by its asset path, as RGBA."""
+    if key not in images.written:
+        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
+    return Image.open(images.root / images.written[key]).convert("RGBA")
+
+
+def png_bytes(picture: Image.Image, optimize: bool = False) -> bytes:
+    """A picture as PNG bytes."""
+    out = io.BytesIO()
+    picture.save(out, format="PNG", optimize=optimize)
+    return out.getvalue()
