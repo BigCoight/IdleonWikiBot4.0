@@ -274,3 +274,13 @@ class TestUploadRefusals:
         wiki.upload("SailProg3.png", b"picture", "test", text="Source line")
         assert wiki.sent[0]["text"] == "Source line"
         assert "ignorewarnings" not in wiki.sent[0]
+
+
+def test_a_subpage_of_a_module_sandbox_is_a_sandbox() -> None:
+    from idleonwikibot.core.wiki.sandbox_client import MODULE_NAMESPACE, is_sandbox
+
+    assert is_sandbox("Module:Caverns/sandbox/data.json", MODULE_NAMESPACE, "Bot")
+    assert is_sandbox("Module:GameTable/sandbox/Tabs", MODULE_NAMESPACE, "Bot")
+    assert is_sandbox("Module:Caverns/sandbox", MODULE_NAMESPACE, "Bot")
+    assert not is_sandbox("Module:Caverns/data.json", MODULE_NAMESPACE, "Bot")
+    assert not is_sandbox("Module:Sandboxes/data.json", MODULE_NAMESPACE, "Bot")

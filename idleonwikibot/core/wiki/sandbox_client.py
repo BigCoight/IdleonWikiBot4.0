@@ -180,8 +180,9 @@ def is_sandbox(title: str, namespace: Any, account: str) -> bool:
     """Whether a normalised title is a sandbox the bot may ever delete.
 
     A subpage of ``User:<account>/sandbox/`` (the root itself excluded), or a
-    ``Module:`` or ``Template:`` page ending ``/sandbox`` or ``/test``. The
-    maintainer's own pages are not sandboxes, whatever they are called.
+    ``Module:`` or ``Template:`` page ending ``/sandbox`` or ``/test``, or a
+    subpage of one (``Module:<Name>/sandbox/data.json``). The maintainer's own
+    pages are not sandboxes, whatever they are called.
     """
     if title in {f"User:{account}{one}" for one in PROTECTED}:
         return False
@@ -189,7 +190,9 @@ def is_sandbox(title: str, namespace: Any, account: str) -> bool:
         prefix = f"User:{account}/sandbox/"
         return title.startswith(prefix) and len(title) > len(prefix)
     if namespace in (MODULE_NAMESPACE, TEMPLATE_NAMESPACE):
-        return title.endswith(SANDBOX_SUFFIXES) and "/" in title
+        return title.endswith(SANDBOX_SUFFIXES) and "/" in title or any(
+            f"{suffix}/" in title for suffix in SANDBOX_SUFFIXES
+        )
     return False
 
 
