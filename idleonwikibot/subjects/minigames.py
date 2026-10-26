@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -80,11 +81,6 @@ def ordinal(n: int) -> str:
     return f"{n}{suffix}"
 
 
-def _figure(value: float) -> str:
-    """A number as the prose writes it: whole where it is whole."""
-    return f"{value:.10g}"
-
-
 class Minigames(Subject):
     """The Hoops and Darts minigames' upgrades, and how Darts plays."""
 
@@ -127,7 +123,7 @@ class Minigames(Subject):
         lines = []
         for one in _darts(self.source)["streaks"]:
             lives = float(one["lives"])
-            paid = [f"+{_figure(lives)} {'life' if lives == 1 else 'lives'}", f"+{_figure(float(one['points']))} points"]
+            paid = [f"+{figure(lives)} {'life' if lives == 1 else 'lives'}", f"+{figure(float(one['points']))} points"]
             paid += [f"the {{{{ItemDisplay|{item}}}}} trophy" for item in one["items"]]
             lines.append(f"* Every {ordinal(int(one['every']))} bullseye in a row: {listed(paid)}.")
         return "\n".join(lines) + "\n* A run that is a multiple of more than one of these is paid each."
@@ -151,5 +147,5 @@ class Minigames(Subject):
     def wind_intro(self, _rows: object) -> str:
         play = _darts(self.source)
         return (f"The wind changes after every {ordinal(int(play['windEvery']))} scoring hit. While it blows, a change "
-                f"brings new wind {_figure(float(play['newWindChance']) * 100)}% of the time and calm otherwise; "
+                f"brings new wind {figure(float(play['newWindChance']) * 100)}% of the time and calm otherwise; "
                 "a calm always gives way to new wind.")

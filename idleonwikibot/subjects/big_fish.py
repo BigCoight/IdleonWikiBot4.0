@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world7.big_fish_bonus import BigFishBonus
@@ -22,11 +23,6 @@ from idleonwikibot.repos.world7.big_fish_bonus_repo import BigFishBonusRepo
 
 #: The level at which a piece of advice gives half its max, as its repository row holds it.
 HALF = BigFishBonus.HALF
-
-
-def _plain(value: float) -> str:
-    """A number as the written-out curve has it: whole where it is whole."""
-    return f"{int(value)}" if value == int(value) else f"{value:.14g}"
 
 
 def _advice(source: Source) -> list[dict[str, Any]]:
@@ -51,10 +47,10 @@ class BigFish(Subject):
         out = []
         for one in _advice(self.source):
             curve = one.get("curve")
-            half, most = _plain(HALF), float(one["max"])
+            half, most = figure(HALF, 14), float(one["max"])
             out.append({
                 "name": one["name"], "text": one["text"], "fill": "curve" if curve else "text", "curve": curve,
-                "bonus_text": None if curve else f"{{{_plain(most)} × level ÷ ({half} + level)}}",
-                "multi_text": None if curve else f"{{1 + {_plain(most / 100)} × level ÷ ({half} + level)}}",
+                "bonus_text": None if curve else f"{{{figure(most, 14)} × level ÷ ({half} + level)}}",
+                "multi_text": None if curve else f"{{1 + {figure(most / 100, 14)} × level ÷ ({half} + level)}}",
             })
         return out

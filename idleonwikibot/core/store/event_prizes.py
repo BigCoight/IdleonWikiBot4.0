@@ -18,6 +18,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from idleonwikibot.core.extract.facts import Fact, FactNotFound
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
 from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.repos.misc.event_box_facts import outcomes_of
@@ -56,7 +57,7 @@ def value(facts: dict[str, Any], monsters: set[str]) -> dict[str, Any]:
                     "tier": one.tier,
                     "chance": float(one.chance) if one.chance is not None else None,
                     "items": [
-                        {"item": item.item, "quantity": _number(item.quantity)} for item in one.items
+                        {"item": item.item, "quantity": whole_or_float(item.quantity)} for item in one.items
                     ],
                 }
             )
@@ -98,7 +99,3 @@ def of_sections(directory: Path) -> dict[str, Any]:
     )
     return value(facts, monsters)
 
-
-def _number(value: object) -> int | float:
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number

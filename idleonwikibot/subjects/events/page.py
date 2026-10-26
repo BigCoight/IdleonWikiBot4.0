@@ -36,6 +36,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
+from idleonwikibot.core.wiki.numbers import figure, whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
 from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
@@ -125,11 +126,6 @@ def _item(name: str) -> str:
     return "{{ItemDisplay|" + name + "}}"
 
 
-def _figure(value: float) -> str:
-    """A number as Lua writes it."""
-    return f"{value:.14g}"
-
-
 def _amount_text(value: float) -> str:
     """An amount in running text, as {{Numdisplay}} draws it."""
     return "{{Numdisplay|" + f"{value:.10f}".rstrip("0").rstrip(".") + "}}"
@@ -187,9 +183,9 @@ def counts(band: dict[str, Any]) -> str:
 
 def _formula(stat: dict[str, Any]) -> str:
     """``floor(add + mul x level^power)`` as a page writes it, the level being the character's."""
-    text = f"level<sup>{_figure(stat['power'])}</sup>"
+    text = f"level<sup>{figure(stat['power'], 14)}</sup>"
     if stat.get("mul") and stat["mul"] != 1:
-        text = f"{_figure(stat['mul'])} &times; {text}"
+        text = f"{figure(stat['mul'], 14)} &times; {text}"
     if stat.get("add") and stat["add"] != 0:
         text = f"{_amount_text(stat['add'])} + {text}"
     return f"&lfloor;{text}&rfloor;"
@@ -506,12 +502,12 @@ def _minigame(
                 "shown": one.chance_shown,
                 "ribbons": list(one.ribbons),
                 "currencies": [
-                    {"slot": slot, "quantity": _number(one.account_slots[slot])}
+                    {"slot": slot, "quantity": whole_or_float(one.account_slots[slot])}
                     for slot in shown
                     if slot in one.account_slots
                 ],
                 "items": [
-                    {"id": item.item, "name": names.item_name(item.item), "quantity": _number(item.quantity)}
+                    {"id": item.item, "name": names.item_name(item.item), "quantity": whole_or_float(item.quantity)}
                     for item in one.items
                 ],
             }
@@ -559,7 +555,3 @@ def _chance(shown: str | None, chance: float | None) -> float:
         raise EditionRefused("a tier with neither odds shown nor a chance")
     return float(chance)
 
-
-def _number(value: object) -> int | float:
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number

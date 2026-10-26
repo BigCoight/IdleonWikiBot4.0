@@ -25,6 +25,7 @@ from typing import Any
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
@@ -57,7 +58,7 @@ CALCULATOR_FIELDS = ("textArr1", "form1", "x1", "x2", "textArr2", "form2", "y1",
 
 def _figure(value: float | None) -> str | None:
     """A number as a calculator box takes it, to ten significant figures."""
-    return None if value is None else f"{value:.10g}"
+    return None if value is None else figure(value)
 
 
 def _boxes(source: Source) -> list[dict[str, Any]]:

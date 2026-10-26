@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
@@ -116,11 +117,11 @@ class Bubba(Subject):
                     row["dollar"] = "discount"
                 elif at == 1:
                     row["dollar"] = "pats"
-                    row["pats"] = f"{{log₂(level) + min(level, {float(found['patsCap']):.10g}), rounded up}}"  # type: ignore[arg-type]
+                    row["pats"] = f"{{log₂(level) + min(level, {figure(float(found['patsCap']))}), rounded up}}"  # type: ignore[arg-type]
                 elif at == 5:
                     row["dollar"] = "happiness"
-                    row["happiness_most"] = f") + {float(found['happinessMost']):.10g} × "  # type: ignore[arg-type]
-                    row["happiness_half"] = f" ÷ ({float(found['happinessHalf']):.10g} + "  # type: ignore[arg-type]
+                    row["happiness_most"] = f") + {figure(float(found['happinessMost']))} × "  # type: ignore[arg-type]
+                    row["happiness_half"] = f" ÷ ({figure(float(found['happinessHalf']))} + "  # type: ignore[arg-type]
             out.append(row)
         return out
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -73,7 +74,7 @@ class Orion(Subject):
         out = []
         for key, one in self.source.repo(OrionUpgradeRepo).items():
             at = int(key)
-            restart = f"{{{float(fills.restart_base):.10g}^(resets + 1)}}" if fills and fills.restart_base else None
+            restart = f"{{{figure(float(fills.restart_base))}^(resets + 1)}}" if fills and fills.restart_base else None
             out.append({
                 "name": spaced(one.name), "text": spaced(one.description), "unlock": one.unlock,
                 "fill_per_level": fills.per_level[at] if fills and at < len(fills.per_level) else None,

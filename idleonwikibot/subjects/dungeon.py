@@ -25,6 +25,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure as written
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
@@ -113,7 +114,7 @@ def goal(text: str) -> str:
 
 def figure(value: float | None) -> str | None:
     """A number as the boxes write it, to ten significant figures."""
-    return None if value is None else f"{value:.10g}"
+    return None if value is None else written(value)
 
 
 class Dungeon(Subject):

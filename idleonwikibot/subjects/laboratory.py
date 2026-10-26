@@ -28,6 +28,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki import lab_board
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
@@ -162,7 +163,7 @@ def both(text: str, value: float, with_node: float) -> str:
     said_ = re.sub(r"1\.([{}])x", lambda _: f"({1 + value / 100:.2f}x/{1 + with_node / 100:.2f}x)",
                    _without_totals(text))
     return re.sub(r"([{}])([x%]?)",
-                  lambda found: f"({value:.10g}{found.group(2)}/{with_node:.10g}{found.group(2)})", said_)
+                  lambda found: f"({figure(value)}{found.group(2)}/{figure(with_node)}{found.group(2)})", said_)
 
 
 

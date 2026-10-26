@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
@@ -94,11 +95,6 @@ ARCANE_CRYSTAL_FORMULA = check(
 CURVES = ("decay", "decayMulti", "intervalAdd")
 
 
-def _plain(value: float) -> str:
-    """A number as the curves write it: whole where it is whole."""
-    return f"{int(value)}" if value == int(value) else f"{value:.14g}"
-
-
 class Classes(Subject):
     """The family bonuses, their breakpoints, the Arcane Cultist's crystal and the master class tasks."""
 
@@ -116,7 +112,7 @@ class Classes(Subject):
                 "curve_kind": "curve" if curved else "text",
                 "curve": {"kind": one["form"], "x1": one["x1"], "x2": one["x2"], "offset": -(one["from"] or 0)}
                 if curved else None,
-                "curve_text": None if curved else f"({_plain(one['x1'])}/{_plain(one['x2'])} {one['form']})",
+                "curve_text": None if curved else f"({figure(one['x1'], 14)}/{figure(one['x2'], 14)} {one['form']})",
             })
         return out
 

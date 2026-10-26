@@ -37,6 +37,7 @@ from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import check, folded, geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.game_math import GAME_MATH
@@ -207,10 +208,6 @@ def coral_file(at: int) -> str:
     return asset_file(f"assets/data/ReefA{at}.png") or (f"{CORAL_NAMES[at]}.png" if at in CORAL_NAMES else "")
 
 
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
-
-
 def _without_saved(text: str) -> str:
     """The game's text without the player's running totals.
 
@@ -315,7 +312,7 @@ class CoralReef(Subject):
             out.append({
                 "number": one["index"] + 1, "effect_text": _without_saved(one["text"]), "curve": one.get("curve"),
                 "unlock_kind": unlock, "unlock_cost": one.get("unlockCost"), "unlock_level": one.get("unlockLevel"),
-                "unlock_after": (f" Divinity PTS ({_figure(100 * chance)}% chance)"
+                "unlock_after": (f" Divinity PTS ({figure(100 * chance)}% chance)"
                                  if unlock == "cost" and chance is not None else None),
                 "cost": one.get("cost"), "cost_growth": one.get("costGrowth"), "cost_formula": one.get("costFormula"),
                 "withCompanion": one.get("withCompanion"),
@@ -330,8 +327,8 @@ class CoralReef(Subject):
             out.append({
                 "number": one["index"] + 1, "currency": one["currency"], "cost": one["cost"],
                 "text": one["text"], "curve": one["curve"],
-                "first_line": f"+{_figure(raised)} Max LV for {one['shrine']}" if raised else one["shrine"],
-                "bonus_after": (f" per {one['shrine']} LV above Lv.{_figure(one['bonusFrom'])}" if raised else None),
+                "first_line": f"+{figure(raised)} Max LV for {one['shrine']}" if raised else one["shrine"],
+                "bonus_after": (f" per {one['shrine']} LV above Lv.{figure(one['bonusFrom'])}" if raised else None),
             })
         return out
 

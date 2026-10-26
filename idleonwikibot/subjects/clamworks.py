@@ -24,6 +24,7 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, folded, number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.rules import GameRule
@@ -96,7 +97,7 @@ def _shown(fill: ClamworksFill) -> dict[str, Any] | str | None:
 def _class_exp(per: float, above: float, won: int) -> str:
     """The class EXP multiplier with ``won`` promotions, to two decimals as the promotions screen shows it."""
     multi = 1 + max(0.0, per * (won - above)) / 100
-    return f"{math.floor(multi * 100 + 0.5) / 100:.10g}"
+    return f"{figure(math.floor(multi * 100 + 0.5) / 100)}"
 
 
 class Clamworks(Subject):

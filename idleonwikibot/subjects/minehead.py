@@ -20,6 +20,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -170,7 +171,7 @@ class Minehead(Subject):
                 "cost_formula": (minehead_cost_formula(source, at, float(one.cost_exponent), mine_cost, int(one.max_level))
                                  if mine_cost is not None and one.max_level != 1 else None),
                 "cost_max": one.max_level if one.max_level <= 998 else None,
-                "cost_note": f"Before discounts, at the server's mine cost of {mine_cost:.14g}." if mine_cost else None,
+                "cost_note": f"Before discounts, at the server's mine cost of {figure(mine_cost, 14)}." if mine_cost else None,
                 "research": rules.research_level(at) if rules else None,
             })
         return out

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -104,28 +105,24 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def _figure(value: Any) -> str:
-    return f"{float(value):.10g}"
-
-
 def _dollar(index: int, rule: dict[str, Any] | None) -> dict[str, Any]:
     """The ``$`` of the upgrades the screen fills from a rule of its own, by the game's index."""
     if rule is None:
         return {}
     if index == 3:
         return {"dollar": "amount", "dollar_after": f" (each Prisma Bubble found makes the next "
-                                                    f"{_figure(rule['prismaGrowth'])}x rarer)"}
+                                                    f"{figure(rule['prismaGrowth'])}x rarer)"}
     if index == 7:
         return {"dollar": "per", "dollar_after": f" (at most the {rule['tenteyecleTalent'] or 'talent'} talent's chance)"}
     if index == 13:
-        return {"dollar": "per", "dollar_before": f"{_figure(rule['chargeStart'])} − ",
-                "dollar_after": f" (counted to {_figure(rule['chargeBonusCap'])}, at least "
-                                f"{_figure(rule['chargeFloor'])} kills)"}
+        return {"dollar": "per", "dollar_before": f"{figure(rule['chargeStart'])} − ",
+                "dollar_after": f" (counted to {figure(rule['chargeBonusCap'])}, at least "
+                                f"{figure(rule['chargeFloor'])} kills)"}
     if index == 40:
-        return {"dollar": "hundredths", "dollar_before": f"({_figure(rule['cosmosBase'])} + ", "dollar_after": ")"}
+        return {"dollar": "hundredths", "dollar_before": f"({figure(rule['cosmosBase'])} + ", "dollar_after": ")"}
     if index == 45:
-        return {"dollar": "hundredths", "dollar_before": f"({_figure(rule['prismaMultBase'])} + ",
-                "dollar_after": f", at most {_figure(rule['prismaMultCap'])})"}
+        return {"dollar": "hundredths", "dollar_before": f"({figure(rule['prismaMultBase'])} + ",
+                "dollar_after": f", at most {figure(rule['prismaMultCap'])})"}
     if index == 58:
         return {"dollar": "per"}
     return {}

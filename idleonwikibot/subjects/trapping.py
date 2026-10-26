@@ -17,6 +17,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -72,7 +73,7 @@ MULTIPLIERS = (("qty", "Qty"), ("xp", "EXP"), ("shiny", "Shiny"))
 def time(minutes: float) -> str:
     """A tier's length as the page writes it."""
     def round2(value: float) -> str:
-        return f"{math.floor(value * 100 + 0.5) / 100:.10g}"
+        return f"{figure(math.floor(value * 100 + 0.5) / 100)}"
 
     if minutes >= DAYS_FROM:
         return f"{round2(minutes / DAY)} Days"

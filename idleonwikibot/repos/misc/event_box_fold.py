@@ -31,6 +31,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.models.misc.event_box_table import (
     BoxAmount,
@@ -208,8 +209,8 @@ def _row(box: str, group: list[_Leaf], ordinary: list[Span]) -> BoxRow | None:
 
 def _amount(outcome: EventBoxOutcome) -> BoxAmount:
     if outcome.quantity_low is not None:
-        return BoxAmount(low=_number(outcome.quantity_low), high=_number(outcome.quantity_high))
-    return BoxAmount(quantity=_number(outcome.quantity) if outcome.quantity is not None else 1)
+        return BoxAmount(low=whole_or_float(outcome.quantity_low), high=whole_or_float(outcome.quantity_high))
+    return BoxAmount(quantity=whole_or_float(outcome.quantity) if outcome.quantity is not None else 1)
 
 
 def _merged(bands: list[tuple[list[Span], BoxAmount]]) -> list[tuple[list[Span], BoxAmount]]:
@@ -268,7 +269,3 @@ def _items(outcome: EventBoxOutcome) -> list[str]:
         return [one for one in members if one not in outcome.family_except]
     raise BoxRefused(f"{outcome.box} leaf {outcome.index}: no item")
 
-
-def _number(value: object) -> int | float:
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number

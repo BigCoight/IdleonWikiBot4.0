@@ -20,6 +20,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop
@@ -32,10 +33,6 @@ EXAMPLE_BARS = (4, 100, 1_000, 1_000_000, 100_000_000)
 
 #: The rule's numbers an article writes in a sentence (``{{#invoke:Forging|value|exponent}}``).
 VALUES = ("moreThanBars", "fewestBars", "exponent", "perLevel", "maxLevel", "maxBonus")
-
-
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
 
 
 def _chance(chance: float) -> dict[str, Any]:
@@ -75,14 +72,14 @@ class Forging(Subject):
     def multiplier_rows(self) -> list[dict[str, Any]]:
         rule = self._rule()
         return [{"levels": str(one["fromLevel"]) if one["fromLevel"] == one["toLevel"]
-                 else f"{one['fromLevel']}&ndash;{one['toLevel']}", "multiplier": _figure(one["multiplier"])}
+                 else f"{one['fromLevel']}&ndash;{one['toLevel']}", "multiplier": figure(one["multiplier"])}
                 for one in (rule["multipliers"] if rule else [])]
 
     def chance_rows(self) -> list[dict[str, Any]]:
         rule = self._rule()
         if not rule:
             return []
-        rows = [{"key": str(one["bars"]), "row_kind": "example", "bars_text": _figure(one["bars"]),
+        rows = [{"key": str(one["bars"]), "row_kind": "example", "bars_text": figure(one["bars"]),
                  "cells": [_chance(cell["chance"]) for cell in one["chances"]]} for one in rule["examples"]]
         rows.append({"key": "certain", "row_kind": "certain", "bars_text": "Certain from",
                      "cells": [{"kind": "bars", "text": None, "bars": one["bars"]} for roll in rule["rolls"] for one in roll["certain"]]})
@@ -97,7 +94,7 @@ class Forging(Subject):
             tabs = roll["tabs"]
             named = f"Tab {tabs[0]}" if len(tabs) == 1 else f"Tabs {tabs[0]}&ndash;{tabs[-1]}"
             head.append(f'! colspan="{len(roll["certain"])}" | {named}')
-            under += [f"! &times;{{{{Numdisplay|{_figure(one['multiplier'])}}}}}" for one in roll["certain"]]
+            under += [f"! &times;{{{{Numdisplay|{figure(one['multiplier'])}}}}}" for one in roll["certain"]]
         return ["\n".join(head), "\n".join(under)]
 
     def card_values(self) -> dict[str, Any]:

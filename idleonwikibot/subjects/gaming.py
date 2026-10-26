@@ -51,8 +51,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import curve_text, figure, fitted_curve, per_level
+from idleonwikibot.core.wiki.curves import curve_text, fitted_curve, per_level
 from idleonwikibot.core.wiki.max_levels import max_level
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.types import spaced

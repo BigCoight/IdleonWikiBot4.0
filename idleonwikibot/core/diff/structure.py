@@ -54,6 +54,7 @@ from idleonwikibot.core.diff.reading import (
     Reference,
 )
 from idleonwikibot.core.logic.tokens import _render, _tokens
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
@@ -567,11 +568,11 @@ class _Reader:
             return None
         one, constant, switch = shape
         if one and op == "*":
-            said = f"`{_text(switch)}`, a factor of ×{_number(1 + constant)} when on"
+            said = f"`{_text(switch)}`, a factor of ×{figure(1 + constant)} when on"
             return said + _stated(switch, 1 + constant)
         if not one and op in ("+", "-"):
             verb = "adding" if op == "+" else "taking away"
-            return f"`{_text(switch)}`, {verb} {_number(constant)} when on" + _stated(switch, None)
+            return f"`{_text(switch)}`, {verb} {figure(constant)} when on" + _stated(switch, None)
         return None
 
     def replaced(self, a: Node, b: Node, where: str, root: bool) -> TermEdit:
@@ -602,19 +603,19 @@ class _Reader:
         (one_old, c_old, x_old), (one_new, c_new, x_new) = was, now
         if one_old != one_new or _key(x_old) != _key(x_new):
             return found
-        constant = reading.retuned(_number(c_old), _number(c_new))
+        constant = reading.retuned(figure(c_old), figure(c_new))
         if constant is None:
             return found
         switch = self.switch(x_new)
         if one_new and switch and op in ("*", "/"):
             before, after = 1 + c_old, 1 + c_new
-            said = f"{constant}: the factor is ×{_number(before)} → ×{_number(after)} when `{_text(x_new)}` is on"
+            said = f"{constant}: the factor is ×{figure(before)} → ×{figure(after)} when `{_text(x_new)}` is on"
         elif switch and not one_new:
             before, after = c_old, c_new
-            said = f"{constant}: it adds {_number(c_old)} → {_number(c_new)} when `{_text(x_new)}` is on"
+            said = f"{constant}: it adds {figure(c_old)} → {figure(c_new)} when `{_text(x_new)}` is on"
         else:
             before, after = c_old, c_new
-            said = f"{constant}: the rate is {_number(c_old)} → {_number(c_new)} per unit of `{_text(x_new)}`"
+            said = f"{constant}: the rate is {figure(c_old)} → {figure(c_new)} per unit of `{_text(x_new)}`"
         said += self.verdict(before, after, sign)
         said += _stated(x_new, 1 + c_new if one_new and switch else None)
         return [self.told("retuned", found[0].before, found[0].after, said + _in(where))]
@@ -811,10 +812,6 @@ def _scaled(node: Node) -> tuple[bool, float, Node] | None:
 
 def _is_number(node: Node, value: float) -> bool:
     return isinstance(node, Number) and float(node.text) == value
-
-
-def _number(value: float) -> str:
-    return f"{value:.10g}"
 
 
 def _rule_name(ref: Reference) -> str:

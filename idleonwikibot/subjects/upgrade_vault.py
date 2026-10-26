@@ -26,6 +26,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -77,17 +78,13 @@ def _without_saved(line: str) -> str:
     return "" if re.search(r"[$~&]", line) else line
 
 
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
-
-
 def _extras(one: VaultUpgrade) -> str | None:
     """The bonus past the plain amount per level: more per level past some levels,
     and a multiplier every so many levels."""
-    parts = [f"+{_figure(more)} more per level past level {_figure(past)}" for more, past in one.extra_levels or []]
+    parts = [f"+{figure(more)} more per level past level {figure(past)}" for more, past in one.extra_levels or []]
     if one.every_levels:
         every, divisor = one.every_levels
-        parts.append(f"times (1 + {_figure(1 / divisor)} for every {_figure(every)} levels)")
+        parts.append(f"times (1 + {figure(1 / divisor)} for every {figure(every)} levels)")
     return ", ".join(parts) or None
 
 

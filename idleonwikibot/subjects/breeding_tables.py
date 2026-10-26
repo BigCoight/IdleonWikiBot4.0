@@ -24,7 +24,8 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import figure, per_level
+from idleonwikibot.core.wiki.curves import per_level
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import BREEDING_COST

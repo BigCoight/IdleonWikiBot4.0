@@ -53,6 +53,7 @@ from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import (
     Part,
     Reader,
@@ -586,7 +587,7 @@ def _lua_text(value: Any) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, float):
-        return f"{value:.14g}"
+        return f"{figure(value, 14)}"
     return str(value)
 
 

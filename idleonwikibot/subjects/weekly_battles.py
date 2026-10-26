@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
@@ -132,10 +133,10 @@ class WeeklyBattles(Subject):
         out = []
         for one in self.source.repo(WeeklyBossActionRepo).as_list:
             kind = one.action_type.value
-            pow_ = "POW" if one.scaling == 1 else f"POW^{float(one.scaling):.10g}"
+            pow_ = "POW" if one.scaling == 1 else f"POW^{figure(float(one.scaling))}"
             out.append({
                 "type": kind, "type_caption": CAPTIONS.get(kind, kind), "text": spaced(one.description),
-                "amount": f"{{{float(one.max):.10g} × {pow_}}}" if one.max is not None else None,
+                "amount": f"{{{figure(float(one.max))} × {pow_}}}" if one.max is not None else None,
             })
         return out
 

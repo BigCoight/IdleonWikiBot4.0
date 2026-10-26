@@ -43,6 +43,7 @@ from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.effect_notes import noted
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
@@ -74,11 +75,6 @@ FRAMES = 60
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
 
 
-def number(value: float) -> str:
-    """A value as a mark is filled with it: whole where whole, ten digits at most."""
-    return f"{value:.10g}"
-
-
 def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
     """The upgrades whose ``$`` the screen fills from their own level, for the levels table.
 
@@ -91,17 +87,17 @@ def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
     """
     return {
         rules.viruses_upgrade: (
-            f"{number(rules.viruses_base)} + {{per}}",
-            lambda total: number(rules.viruses_base + total),
+            f"{figure(rules.viruses_base)} + {{per}}",
+            lambda total: figure(rules.viruses_base + total),
         ),
-        rules.level_damage_upgrade: ("1 + {per}", lambda total: number(1 + total)),
+        rules.level_damage_upgrade: ("1 + {per}", lambda total: figure(1 + total)),
         rules.steroid_upgrade: (
-            f"({number(1 + rules.steroid_base / 100)} + {{per100}})",
+            f"({figure(1 + rules.steroid_base / 100)} + {{per100}})",
             lambda total: multiplier(1 + (rules.steroid_base + total) / 100),
         ),
         rules.discount_upgrade: (
             "100 × (1 − 1 / (1 + {per100}))",
-            lambda total: number(round(10000 * (1 - 1 / (1 + total / 100))) / 100),
+            lambda total: figure(round(10000 * (1 - 1 / (1 + total / 100))) / 100),
         ),
     }
 
@@ -183,7 +179,7 @@ def _upgrade(
             cost = rules.price(position, base, growth, level - 1)
             paid += cost
             bonus = per * level
-            marks = {"{": number(bonus), "}": multiplier(1 + bonus / 100)}
+            marks = {"{": figure(bonus), "}": multiplier(1 + bonus / 100)}
             if fill is not None:
                 marks["$"] = fill[1](bonus)
             entry: dict[str, Any] = {"level": level, "marks": marks, "cost": price(cost), "costTotal": price(paid)}
@@ -248,7 +244,7 @@ def cell_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
                 "attackEvery": round(float(cell.attack_frames) / FRAMES, 4),
                 "dps": round(float(cell.damage) * FRAMES / float(cell.attack_frames), 4),
                 "passive": None if passive in ("", "None") else passive,
-                "special": spaced(cell.special).replace("{", number(rules.organelle_speed)) or None,
+                "special": spaced(cell.special).replace("{", figure(rules.organelle_speed)) or None,
             }
         )
     return rows

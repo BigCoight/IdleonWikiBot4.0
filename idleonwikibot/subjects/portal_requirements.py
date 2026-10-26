@@ -34,6 +34,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
@@ -138,10 +139,6 @@ KINDS = (
 )
 
 
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
-
-
 class PortalRequirements(Subject):
     """Every area's portal requirements, through the page's own row templates."""
 
@@ -161,8 +158,8 @@ class PortalRequirements(Subject):
                 out.append({
                     "map": one["map"], "world": one["world"], "kind": kind, "kind_title": title, "area": one["name"],
                     "targets": [{"target": target} for target in one["targets"]], "skillname": skill,
-                    "mob_amount": _figure(one["amount"]) if skill is None and one["amount"] is not None else None,
-                    "reqs": [_figure(way["kills"]) for way in one["exits"]],
+                    "mob_amount": figure(one["amount"]) if skill is None and one["amount"] is not None else None,
+                    "reqs": [figure(way["kills"]) for way in one["exits"]],
                     "leads": [way["to"] or "NULL" for way in one["exits"]],
                     "characters": next((way["characters"] for way in one["exits"] if "characters" in way), None),
                     "characters_to": next((way["to"] for way in one["exits"] if "characters" in way), None)

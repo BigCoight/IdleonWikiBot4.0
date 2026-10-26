@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 
@@ -50,17 +51,13 @@ def use_table(
         if row.quantity_computed is not None:
             entry["computed"] = True
         elif row.quantity_low is not None:
-            entry["low"], entry["high"] = _number(row.quantity_low), _number(row.quantity_high)
+            entry["low"], entry["high"] = whole_or_float(row.quantity_low), whole_or_float(row.quantity_high)
         else:
-            entry["quantity"] = _number(row.quantity if row.quantity is not None else 1)
+            entry["quantity"] = whole_or_float(row.quantity if row.quantity is not None else 1)
         if row.times is not None:
-            entry["times"] = _number(row.times)
+            entry["times"] = whole_or_float(row.times)
         elif row.times_low is not None and row.times_high is not None:
-            entry["timesLow"], entry["timesHigh"] = _number(row.times_low), _number(row.times_high)
+            entry["timesLow"], entry["timesHigh"] = whole_or_float(row.times_low), whole_or_float(row.times_high)
         out.append(entry)
     return {"item": names.item_name(item), "itemId": item, "rows": out}
 
-
-def _number(value: object) -> int | float:
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number

@@ -23,6 +23,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.types import spaced
@@ -124,7 +125,7 @@ def prayer_range(text: str, value: float | None, most: float) -> str | None:
     """From level 1 to the prayer's highest level; none where the text has no value to fill."""
     if "{" not in text or value is None:
         return None
-    return f"{value:.10g} - {value * max(1, 1 + (most - 1) / 10):.10g}"
+    return f"{figure(value)} - {figure(value * max(1, 1 + (most - 1) / 10))}"
 
 
 class Worship(Subject):
