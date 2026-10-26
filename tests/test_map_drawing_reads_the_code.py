@@ -11,13 +11,13 @@ from PIL import Image
 
 from idleonwikibot.core.extract.maps import Actor, Map
 from idleonwikibot.core.extract.scene_code.arrangement import Arrangement
-from idleonwikibot.core.tools.scenes.map_picture import (
+from idleonwikibot.core.tools.scenes.map_picture.backdrops import (
     _middle_camera,
-    _on_layer,
     _rounded,
     _slid,
-    _turned,
 )
+from idleonwikibot.core.tools.scenes.map_picture.paste import _turned
+from idleonwikibot.core.tools.scenes.map_picture.render import _on_layer
 
 
 def actor(instance: int, order: int, layer: int = 4, **fields: object) -> Actor:

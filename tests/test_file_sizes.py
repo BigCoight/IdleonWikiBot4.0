@@ -86,7 +86,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/tools/saves/save_slots.py": 592,
     "idleonwikibot/core/tools/saves/save_spans.py": 424,
     "idleonwikibot/core/tools/scenes/map_diff.py": 493,
-    "idleonwikibot/core/tools/scenes/map_picture.py": 1467,
     "idleonwikibot/core/wiki/changelog_history.py": 484,
     "idleonwikibot/core/wiki/changelog_page.py": 927,
     "idleonwikibot/core/wiki/changes.py": 570,

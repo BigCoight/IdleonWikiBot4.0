@@ -46,7 +46,7 @@ from idleonwikibot import paths
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
-from idleonwikibot.core.tools.scenes.map_picture import draw_maps
+from idleonwikibot.core.tools.scenes.map_picture.loading import draw_maps
 
 #: Where the page and its pictures go.
 REPORT = paths.REPORTS_ROOT / "maps-changed.md"
