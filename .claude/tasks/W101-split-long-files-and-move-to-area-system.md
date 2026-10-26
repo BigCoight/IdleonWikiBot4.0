@@ -9,6 +9,7 @@ RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-
 - L2-L4: split the core library's largest files, classes over 300 lines and functions over 60, by what their parts do, before the move (`core/` is not moved).
 - E2: a subject declares its place, checked against what it reads.
 - E1, E3: the move, one area per commit, in the register's order; repositories declared in `facts/` move to their places; every key naming a moved path rewritten (`constants.toml`, `_reads.json`, `port_map.toml`, `renamed.toml`).
+- **A split is also a constants pass.** When a file is split, every literal in it is classified before it moves: a read from the game (a shape or `run_rule`), a game claim in `constants.toml` with a check, or a named bot parameter in its system's one constants place. No literal moves to a new file unclassified; the classifications are listed in the commit body and your Hardcoded log. Output stays identical: a read that would change a value is reported, not applied.
 - L5, L6: the repository, model, subject and test files over 400 lines split in their new places; the exception list shrinks with each split.
 - Each restructure is its own commit, proven by identical output: the newest build's export and every `wiki-data` page's JSON byte-for-byte equal before and after (write both to a scratch folder on `main` before you start, compare after each commit, name the compare in the commit body).
 

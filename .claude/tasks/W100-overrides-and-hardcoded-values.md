@@ -10,6 +10,7 @@ RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-
 - O3: per the ruling, rows equal to the game's text dropped, the rest kept with evidence; cauldrons through a shape. List each file's outcome at merge.
 - O4: `repos/overrides.py` (1,549 lines) split into one loader per override kind.
 - H1, H2: the bonus system's typed values and the 79 pending constants, each read from the game or a repository, or centralised in one named place with its reason. The bonus system first.
+- Beyond the register's list: every literal in a file you touch that is a game value (a count, index, list, label, name or rate) and is not in `constants.toml`. `constants.toml`'s guard covers named module constants (373, 79 still pending); an inline literal escapes it. Each one becomes a read, a game claim with a check, or a named bot parameter, the same way. Record each in your Hardcoded log.
 - H3 (Python), H4, H6, H7: world names from `places.toml`, game names from the game, the `850px` breakpoint and the hex colours each defined once.
 - Each restructure is its own commit, proven by identical output: the newest build's export and every `wiki-data` page's JSON byte-for-byte equal before and after (write both to a scratch folder on `main` before you start, compare after each commit, name the compare in the commit body).
 
