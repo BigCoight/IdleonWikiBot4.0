@@ -19,7 +19,7 @@ renderer_version = 8
 [tool.ruff]
 line-length = 90
 target-version = "py313"
-# .claude/scratch holds one-off audit scripts, kept for their record, not shipped.
+# .claude holds the task board, notes and any scratch scripts; none of it ships.
 extend-exclude = [".claude"]
 
 [tool.ruff.lint]

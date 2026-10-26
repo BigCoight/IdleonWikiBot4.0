@@ -1,6 +1,0 @@
-{{ItemInfobox}}
-This recipe is unlocked from the World 3 [[Achievements#Frostbite_Tundra|The Goose is Loose]] achievement.
-{{ItemSources}}
-{{ItemRecipe}}
-{{ItemSections}}
-{{ItemUsedIn}}

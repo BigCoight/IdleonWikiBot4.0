@@ -1,3 +1,0 @@
-{{#invoke:GameTable|tabBoxEnd}}<noinclude>
-Closes a set of tabs opened by {{tl|Tab Box}}.
-</noinclude>

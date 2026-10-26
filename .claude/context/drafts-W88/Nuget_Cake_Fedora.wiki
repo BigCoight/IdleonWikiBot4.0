@@ -1,6 +1,0 @@
-{{ItemInfobox}}
-This recipe is unlocked from the World 2 [[Achievements#Yum_Yum_Desert|Nuget Nightmare]] achievement.
-{{ItemSources}}
-{{ItemRecipe}}
-{{ItemSections}}
-{{ItemUsedIn}}

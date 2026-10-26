@@ -1,6 +1,0 @@
---- Module:Minehead
-+++ Module:Minehead (draft)
-@@ -38,2 +38,3 @@
-             },
-+            under = { { kind = 'plain', field = 'dollar_note', small = true, italic = true } },
-             costs = {
