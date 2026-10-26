@@ -155,6 +155,33 @@ Which rows and fields changed between two builds' exports. Reads the live
 python -m idleonwikibot data-diff 1.21 1.22 --only Spelunking
 ```
 
+### `output-compare`
+
+Proves a restructure: builds a commit's export and `wiki-data` pages in a
+detached worktree of its own, beside another commit's (default `main`), and lists
+every exported file and data page that differs. Writes only under
+`generated/compare/<hash>/<build>/`, and reuses a commit's output on the next run.
+The code paths and hashes in `wiki/_reads.json` are not compared. Exits 1 on a
+difference.
+
+- `--before <commit>` -- what to compare against.
+- `--facts` -- reread the build's code facts with each commit's code first, for a
+  change to `facts/` or `core/extract`.
+
+```bash
+python -m idleonwikibot output-compare HEAD --before HEAD~1 --version 1.24
+```
+
+### `review-measure`
+
+The functions the package holds twice: every group of functions with one syntax
+tree, names and docstrings aside. Each is a helper the library should hold once;
+the merge review reads it. Read-only.
+
+```bash
+python -m idleonwikibot review-measure
+```
+
 ### `logic-diff`
 
 Which of the game's rules changed between two builds, with the changed parts of
