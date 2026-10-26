@@ -1,0 +1,24 @@
+# Task W100 — Overrides explained, checked and read from the game; hardcoded values centralised
+
+**Model:** Opus · **Effort:** high · **Size:** L
+
+GOAL: every override file says what it controls and carries its check; overrides the game now holds are read from it; every hardcoded value the register lists is read or centralised.
+
+RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-code.md) (the rulings), [`context/review/register.md`](../context/review/register.md) findings **O1-O6, H1, H2, H3 (Python), H4, H6, H7** (each finding's Now / After / Risk is the spec), [`standards/merge_review.md`](../standards/merge_review.md) (the merge gate and your two logs).
+
+- O1, O2: a README per override folder saying what each file controls and who reads it; every file states its check, and a test refuses one that states none.
+- O3: per the ruling, rows equal to the game's text dropped, the rest kept with evidence; cauldrons through a shape. List each file's outcome at merge.
+- O4: `repos/overrides.py` (1,549 lines) split into one loader per override kind.
+- H1, H2: the bonus system's typed values and the 79 pending constants, each read from the game or a repository, or centralised in one named place with its reason. The bonus system first.
+- H3 (Python), H4, H6, H7: world names from `places.toml`, game names from the game, the `850px` breakpoint and the hex colours each defined once.
+- Each restructure is its own commit, proven by identical output: the newest build's export and every `wiki-data` page's JSON byte-for-byte equal before and after (write both to a scratch folder on `main` before you start, compare after each commit, name the compare in the commit body).
+
+READ: the register's sections 2 and 3 with its full override table; `idleonwikibot/overrides/README.md`; `idleonwikibot/repos/overrides.py`.
+
+TOUCH: `idleonwikibot/overrides/**`, `idleonwikibot/repos/overrides*`, the subjects and core files the findings name, `tests/**`.
+
+NOT: Lua (W99); file splits other than `repos/overrides.py`, and the layout move (W101). Starts after W98 is merged.
+
+OPEN QUESTIONS: none; a finding the code contradicts goes to the master with the evidence.
+
+DONE WHEN: every finding above is done or reported with why not; the touched tests and the size test pass; the identical-output compare is named in each restructure commit; `.claude/logs/W100.md` is written; the ready message is sent in the form [`standards/merge_review.md`](../standards/merge_review.md) gives.
