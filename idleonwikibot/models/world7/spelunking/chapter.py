@@ -59,11 +59,10 @@ class SpelunkingChapterBonus(BonusCurved):
 
 
 class SpelunkingChapter(Model):
-    """A chapter, keyed by the name the wiki gives it.
+    """A chapter, keyed by the name the game writes on its pages.
 
-    `SpelunkChapters` is seven groups of bonus rows and nothing else -- the
-    chapter names are not in the bundle. They come from
-    `overrides/tables/spelunking_chapters.toml` rather than a list in code.
+    `SpelunkChapters` is groups of bonus rows and nothing else; the name is read
+    from the chapter's page item (`Chapter_One|'The_Fear_Within'`).
     """
 
     index: Count
