@@ -47,6 +47,7 @@ from typing import Any
 
 from idleonwikibot.core.server import firestore
 from idleonwikibot.core.server.firestore import Opener
+from idleonwikibot.core.server.record import read_lines
 
 #: The history file's name inside the server archive.
 HISTORY = "leaderboard-history.jsonl"
@@ -146,14 +147,6 @@ def _numbered(top: list[list[Any]], table: dict[str, str]) -> list[list[Any]]:
                 table[str(numbers[token])] = token
         out.append([name, score, [numbers[token] for token in pets], *power])
     return out
-
-
-def read_lines(path: Path) -> list[dict[str, Any]]:
-    """Every line of the history, oldest first. Empty when there is no file."""
-    if not path.is_file():
-        return []
-    text = path.read_text(encoding="utf-8")
-    return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
 def record(
