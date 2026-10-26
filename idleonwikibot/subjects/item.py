@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
@@ -74,7 +75,10 @@ def item_data(source: Source, version: str) -> DataPage:
     **`picture` is the wiki file the picture index found for the item's sprite**,
     written only where it is not `<name>.png`: a page title that differs from
     its picture's name (`Halloween Pumpkin (Premium Helmet)`, the `(Dungeon)`
-    copies) still draws its picture, and every other row leaves it out.
+    copies) still draws its picture, and every other row leaves it out. A name
+    held by several items (`Strung Jewels` on 23 ids, `Marvelous Obol Stack` on 6)
+    or an item the game gives no name (its name is its id) is a placeholder: the
+    sprite match for such a row belongs to no page, so it carries no picture.
 
     **Empty fields are left out of the row.** Every item carries the seven
     fields its kind shares with every other, and beyond that the blocks differ
@@ -84,16 +88,18 @@ def item_data(source: Source, version: str) -> DataPage:
     """
     items = source.repo(ItemRepo)
     pictures = PictureIndex.for_version(source.version)
+    names = {key: source.item_name(key) for key, _ in items.items()}
+    uses = Counter(names.values())
     rows: list[dict[str, Any]] = []
     for key, one in items.items():
-        name = source.item_name(key)
+        name = names[key]
         row: dict[str, Any] = {
             "internalName": key,
             "name": name,
             "nameKey": name_key(name),
         }
         picture = pictures.of(SpecificItemRepo.__name__, key).file
-        if picture and picture != f"{name}.png":
+        if picture and picture != f"{name}.png" and uses[name] == 1 and name != key:
             row["picture"] = picture
         if one.slab_order is not None:
             row["slabOrder"] = int(one.slab_order)
