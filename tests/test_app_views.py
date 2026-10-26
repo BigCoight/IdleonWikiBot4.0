@@ -12,7 +12,29 @@ from unittest import mock
 
 import pytest
 
-from idleonwikibot.core.app import page_cache, views
+from idleonwikibot.core.app import page_cache
+from idleonwikibot.core.app.views import asset_previews
+from idleonwikibot.core.app.views import data as data_view
+from idleonwikibot.core.app.views.asset_previews import _viewable
+from idleonwikibot.core.app.views.changelog import (
+    KIND_WORDS,
+    ChangelogContext,
+    changelog_context,
+    colour_key,
+    marked_rule_html,
+)
+from idleonwikibot.core.app.views.common import (
+    AssetPreview,
+    _section_destination,
+    picker_versions,
+    resolve_label,
+)
+from idleonwikibot.core.app.views.comparison import keep_comparison
+from idleonwikibot.core.app.views.data import data_browser_context
+from idleonwikibot.core.app.views.rederiving import NeedsRederiving, comparable
+from idleonwikibot.core.app.views.review import _review_row
+from idleonwikibot.core.app.views.rules import rule_browser_context
+from idleonwikibot.core.app.views.versions import releases, version_choices
 from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
@@ -85,13 +107,13 @@ MANIFEST = {
 
 def test_resolve_label_validates_an_explicit_label(tmp_path: Path) -> None:
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
-    assert views.resolve_label(archive, "1.19", Artefact.MANIFEST) == "1.19"
+    assert resolve_label(archive, "1.19", Artefact.MANIFEST) == "1.19"
 
 
 def test_resolve_label_rejects_an_unknown_label(tmp_path: Path) -> None:
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
     with pytest.raises(KeyError):
-        views.resolve_label(archive, "9.9", Artefact.MANIFEST)
+        resolve_label(archive, "9.9", Artefact.MANIFEST)
 
 
 def test_resolve_label_falls_back_to_the_latest_capture_holding_it(tmp_path: Path) -> None:
@@ -99,13 +121,13 @@ def test_resolve_label_falls_back_to_the_latest_capture_holding_it(tmp_path: Pat
     # because it is not the newest label alphabetically -- it is here.
     seed(tmp_path, "1.18", manifest=MANIFEST)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, rules={"Fn.R": "body"})
-    assert views.resolve_label(archive, None, Artefact.RULES) == "1.19"
+    assert resolve_label(archive, None, Artefact.RULES) == "1.19"
 
 
 def test_resolve_label_raises_when_nothing_holds_it(tmp_path: Path) -> None:
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
     with pytest.raises(MissingArtefact):
-        views.resolve_label(archive, None, Artefact.RULES)
+        resolve_label(archive, None, Artefact.RULES)
 
 
 # ----------------------------------------------------------------------
@@ -124,7 +146,7 @@ def test_a_detailed_capture_carries_uses_reads_and_inputs(tmp_path: Path) -> Non
         },
     }
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, rules=rules)
-    context = views.rule_browser_context(archive, "1.19")
+    context = rule_browser_context(archive, "1.19")
 
     assert context.detailed is True
     by_name = {r.name: r for r in context.rules}
@@ -140,7 +162,7 @@ def test_a_capture_from_before_ruleecord_reads_back_as_body_only(tmp_path: Path)
     # 1.18 and 1.19 were both archived before RuleRecord existed -- a bare
     # string must still load, just without Uses/Reads/Inputs.
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, rules={"Fn.R": "return 1"})
-    context = views.rule_browser_context(archive, "1.19")
+    context = rule_browser_context(archive, "1.19")
     assert context.detailed is False
     # Field by field rather than whole: `formula_html` is the highlighting,
     # and what this test is about is what an old capture can say about itself.
@@ -157,7 +179,7 @@ def test_a_capture_from_before_ruleecord_reads_back_as_body_only(tmp_path: Path)
 def test_rule_browser_needs_a_rule_set(tmp_path: Path) -> None:
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
     with pytest.raises(MissingArtefact):
-        views.rule_browser_context(archive, "1.19")
+        rule_browser_context(archive, "1.19")
 
 
 # ----------------------------------------------------------------------
@@ -168,7 +190,7 @@ def test_rule_browser_needs_a_rule_set(tmp_path: Path) -> None:
 def test_selecting_a_repository_returns_its_rows(tmp_path: Path) -> None:
     data = {"Cards/CardRepo": {"A0": {"displayName": "Green Mushroom"}}}
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, data=data)
-    context = views.data_browser_context(archive, "1.19", "Cards/CardRepo")
+    context = data_browser_context(archive, "1.19", "Cards/CardRepo")
     assert context.selected == "Cards/CardRepo"
     assert context.rows == {"A0": {"displayName": "Green Mushroom"}}
 
@@ -176,7 +198,7 @@ def test_selecting_a_repository_returns_its_rows(tmp_path: Path) -> None:
 def test_an_unknown_repository_is_not_selected(tmp_path: Path) -> None:
     data: dict[str, Any] = {"Cards/CardRepo": {}}
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, data=data)
-    context = views.data_browser_context(archive, "1.19", "NoSuchRepo")
+    context = data_browser_context(archive, "1.19", "NoSuchRepo")
     assert context.selected is None
     assert context.rows is None
 
@@ -197,7 +219,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
         def build(self) -> None:
             raise NotImplementedError
 
-    monkeypatch.setattr(views, "_repo_class", lambda key: FakeAchievements)
+    monkeypatch.setattr(data_view, "_repo_class", lambda key: FakeAchievements)
     monkeypatch.setattr(crossref, "resolvers", lambda: {})
 
     manifest = {
@@ -208,7 +230,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
         "Fn.R": {"formula": "return AchievementInfo[0]", "calls": [], "state": [], "params": []}
     }
     archive = seed(tmp_path, "1.19", manifest=manifest, rules=rules, data=data)
-    context = views.data_browser_context(archive, "1.19", key_of("AchievementRepo"))
+    context = data_browser_context(archive, "1.19", key_of("AchievementRepo"))
     assert context.linked_rules == ["Fn.R"]
 
 
@@ -224,18 +246,18 @@ def _pages_kept_in(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(page_cache, "PAGES_ROOT", tmp_path / "app-pages")
 
 
-def _kept_context(archive: Archive, old: str, new: str) -> views.ChangelogContext:
+def _kept_context(archive: Archive, old: str, new: str) -> ChangelogContext:
     """The changelog page's context once the job has kept the pair's comparison."""
-    pair = views.comparable(archive, old, new)
-    views.keep_comparison(archive, *pair)
-    return views.changelog_context(archive, old, new)
+    pair = comparable(archive, old, new)
+    keep_comparison(archive, *pair)
+    return changelog_context(archive, old, new)
 
 
 def test_a_comparison_not_kept_is_never_built_inside_the_request(tmp_path: Path) -> None:
     seed(tmp_path, "1.18", manifest=MANIFEST)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
-    with pytest.raises(views.NeedsRederiving) as pending:
-        views.changelog_context(archive, "1.18", "1.19")
+    with pytest.raises(NeedsRederiving) as pending:
+        changelog_context(archive, "1.18", "1.19")
     assert pending.value.pending.rederive is False
     assert _kept_context(archive, "1.18", "1.19").changelog.new.label == "1.19"
 
@@ -264,7 +286,7 @@ PNG_BYTES = (
 def test_a_real_png_blob_is_reported_viewable(tmp_path: Path) -> None:
     archive = Archive(tmp_path / "archive")
     archive.blobs.add("aa11", ".png", PNG_BYTES)
-    assert views._viewable(archive, "aa11", ".png") is True
+    assert _viewable(archive, "aa11", ".png") is True
 
 
 def test_a_gzipped_png_is_viewable_because_it_is_unpacked_first(
@@ -274,10 +296,10 @@ def test_a_gzipped_png_is_viewable_because_it_is_unpacked_first(
     # compressed and `Pak.read` returned what was stored, so all 16,232 are gzip
     # streams under a `.png` name. Before the unpack every one of
     # them was reported unviewable, which is why no preview ever rendered.
-    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    monkeypatch.setattr(asset_previews, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     archive = Archive(tmp_path / "archive")
     archive.blobs.add("bb22", ".png", gzip.compress(PNG_BYTES))
-    assert views._viewable(archive, "bb22", ".png") is True
+    assert _viewable(archive, "bb22", ".png") is True
 
 
 def test_a_blob_that_is_not_an_image_at_all_is_not_viewable(
@@ -285,15 +307,15 @@ def test_a_blob_that_is_not_an_image_at_all_is_not_viewable(
 ) -> None:
     # Unpacking is not the same as trusting: a stream that decompresses to
     # something that is not a PNG is still refused rather than served.
-    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    monkeypatch.setattr(asset_previews, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     archive = Archive(tmp_path / "archive")
     archive.blobs.add("cc44", ".png", gzip.compress(b"not a picture"))
-    assert views._viewable(archive, "cc44", ".png") is False
+    assert _viewable(archive, "cc44", ".png") is False
 
 
 def test_a_missing_blob_is_not_viewable_and_does_not_raise(tmp_path: Path) -> None:
     archive = Archive(tmp_path / "archive")
-    assert views._viewable(archive, "cc33", ".png") is False
+    assert _viewable(archive, "cc33", ".png") is False
 
 
 class TestTheBrowsersDefaultToTheNewestBuild:
@@ -333,12 +355,12 @@ class TestTheBrowsersDefaultToTheNewestBuild:
 
     def test_a_bare_request_opens_on_the_newest_build(self, tmp_path: Path) -> None:
         archive = self._archive(tmp_path)
-        assert views.resolve_label(archive, None, Artefact.RULES) == "1.20b"
+        assert resolve_label(archive, None, Artefact.RULES) == "1.20b"
 
     def test_the_picker_lists_the_newest_build_first(self, tmp_path: Path) -> None:
         # The list and the default have to agree. A form offering 1.00 at the
         # top while a bare run means 1.20b says one thing and does another.
-        choices = views.version_choices(self._archive(tmp_path))
+        choices = version_choices(self._archive(tmp_path))
         assert [c.label for c in choices] == ["1.20b", "1.20", "1.19"]
         assert choices[0].newest
 
@@ -357,12 +379,12 @@ class TestTheBrowsersDefaultToTheNewestBuild:
                 json.dumps(MANIFEST), encoding="utf-8"
             )
         expected = ["1.20b", "1.20", "1.19"]
-        assert [v.label for v in views.picker_versions(archive)] == expected
+        assert [v.label for v in picker_versions(archive)] == expected
         changelog = _kept_context(archive, "1.19", "1.20b")
         assert [v.label for v in changelog.versions] == expected
-        rules = views.rule_browser_context(archive, "1.20b")
+        rules = rule_browser_context(archive, "1.20b")
         assert [v.label for v in rules.versions] == expected
-        data = views.data_browser_context(archive, "1.20b", None)
+        data = data_browser_context(archive, "1.20b", None)
         assert [v.label for v in data.versions] == expected
 
     def test_releases_group_by_the_base_the_bundles_state(
@@ -370,7 +392,7 @@ class TestTheBrowsersDefaultToTheNewestBuild:
     ) -> None:
         # Not a presentation convenience: every hotfix's bundle states its base
         # version, so 1.20 and 1.20b really are two builds of one release.
-        found = views.releases(self._archive(tmp_path))
+        found = releases(self._archive(tmp_path))
         assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
         assert found[0].newest.label == "1.20b"
 
@@ -397,9 +419,9 @@ def _redrawn(
     monkeypatch: pytest.MonkeyPatch,
     was: bytes,
     now: bytes,
-) -> views.AssetPreview:
+) -> AssetPreview:
     """One redrawn picture, previewed off a temporary archive."""
-    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    monkeypatch.setattr(asset_previews, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
     new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
@@ -453,7 +475,7 @@ def test_a_pair_with_only_one_side_here_gets_no_pane_and_no_claim(
     # `aligned` stays True: nothing was found to be unalignable, there is
     # simply nothing to compare. Saying "cannot be aligned" here would be a
     # different and wrong reason.
-    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    monkeypatch.setattr(asset_previews, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
     new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
@@ -505,7 +527,7 @@ def test_the_key_has_a_row_for_every_kind() -> None:
     """
     from idleonwikibot.core.logic.highlight import Kind
 
-    key = views.colour_key()
+    key = colour_key()
     assert len(key) == len(Kind)
     assert [one.name for one in key] == [words(kind.value) for kind in Kind]
     assert all(one.what for one in key)
@@ -517,10 +539,10 @@ def test_a_kind_with_nothing_written_about_it_raises() -> None:
     # place that can notice.
     from idleonwikibot.core.logic.highlight import Kind
 
-    with mock.patch.dict(views.KIND_WORDS, clear=True):
-        views.KIND_WORDS[Kind.KEYWORD] = ("only this one", "if")
+    with mock.patch.dict(KIND_WORDS, clear=True):
+        KIND_WORDS[Kind.KEYWORD] = ("only this one", "if")
         with pytest.raises(KeyError):
-            views.colour_key()
+            colour_key()
 
 
 def test_every_sample_in_the_key_really_is_its_own_kind() -> None:
@@ -531,7 +553,7 @@ def test_every_sample_in_the_key_really_is_its_own_kind() -> None:
     from idleonwikibot.core.logic.highlight import Kind, classify
 
     for kind in Kind:
-        sample = views.KIND_WORDS[kind][1]
+        sample = KIND_WORDS[kind][1]
         assert any(piece.kind is kind for piece in classify(sample)), (
             f"{kind.value}'s sample {sample!r} does not classify as {kind.value}"
         )
@@ -550,7 +572,7 @@ def test_a_marked_rule_is_highlighted_by_the_same_classifier() -> None:
         MarkedRow(spans=(MarkedSpan("same", "return save.Meals * 2"),)),
         MarkedRow(spans=(MarkedSpan("added", "  + cache.DNSM"),)),
     )
-    html = views.marked_rule_html(rows, None)
+    html = marked_rule_html(rows, None)
     assert '<span class="tok-save">save.Meals</span>' in html
     assert '<span class="tok-cache">cache.DNSM</span>' in html
     # The mark wraps the kinds rather than replacing them: the run is still
@@ -571,7 +593,7 @@ def test_what_moved_and_what_a_token_is_are_said_differently() -> None:
     also be.
     """
     css = (
-        Path(views.__file__).parent / "templates" / "base.html"
+        Path(asset_previews.__file__).parents[1] / "templates" / "base.html"
     ).read_text(encoding="utf-8")
     # The three marks themselves. `.elided` is deliberately outside this: it
     # is the "N unchanged lines" placeholder, not a run of the rule.
@@ -596,9 +618,9 @@ def test_a_table_read_in_the_changelog_reaches_the_same_place(
     from idleonwikibot.core.diff.whole import MarkedRow, MarkedSpan
 
     archive = seed(tmp_path, "1.19", manifest=MANIFEST)
-    where = views._section_destination(archive.by_label("1.19"))
+    where = _section_destination(archive.by_label("1.19"))
     rows = (MarkedRow(spans=(MarkedSpan("same", "CustomLists.TalentIconNames"),)),)
-    html = views.marked_rule_html(rows, where)
+    html = marked_rule_html(rows, where)
     assert 'href="/data?version=1.19&amp;section=TalentIconNames"' in html
 
 
@@ -611,14 +633,14 @@ def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
     Nothing failed, because capture order is a real order and a list in it
     looks like a list.
 
-    So `views.picker_versions` is the app's one answer to *what order are the
+    So `picker_versions` is the app's one answer to *what order are the
     captures in*, and this refuses a second. Matched on the call in the syntax
     tree rather than on the text, so the sentence in `_default_version`'s
     docstring recording the defect stays readable. `catalogue.entries()` is
     another function of the same name -- every repository and fact, not the
     captures -- and is not counted.
     """
-    app = Path(views.__file__).parent
+    app = Path(asset_previews.__file__).parents[1]
     offending = [
         f"{path.name}:{node.lineno}"
         for path in sorted(app.rglob("*.py"))
@@ -630,7 +652,7 @@ def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
     ]
     assert offending == [], (
         f"{offending} calls Archive.entries(). Every list of captures the app "
-        f"shows a person goes through views.picker_versions, which is build "
+        f"shows a person goes through picker_versions, which is build "
         f"order; a count taken off that list is the same count."
     )
 
@@ -812,13 +834,13 @@ class TestTheReviewView:
         from idleonwikibot.core.naming.verdicts import Row, Verdict
 
         row = Row("save slot", "save.Tasks[2]", None, Verdict.PROPOSED, 0.2, "function")
-        assert not views._review_row(row).storable
+        assert not _review_row(row).storable
 
     def test_a_subject_with_no_file_offers_nothing_to_accept(self) -> None:
         from idleonwikibot.core.naming.verdicts import Row, Verdict
 
         row = Row("dispatch function", "AFKgains", "AFKgains", Verdict.PROPOSED, 0.7, "x")
-        assert not views._review_row(row).storable
+        assert not _review_row(row).storable
 
     def test_a_band_is_shown_in_words_as_well_as_a_number(self) -> None:
         # 0.4 on its own says "less than 0.7". What it means is that two routes
@@ -827,7 +849,7 @@ class TestTheReviewView:
         from idleonwikibot.core.naming.verdicts import Row, Verdict
 
         row = Row("save slot", "k", "n", Verdict.PROPOSED, 0.4, "x", contested=True)
-        shown = views._review_row(row)
+        shown = _review_row(row)
         assert shown.band == "two routes, and they read it differently"
         assert shown.contested
 
@@ -839,7 +861,7 @@ class TestTheReviewView:
         from idleonwikibot.core.naming.verdicts import Row, Verdict
 
         row = Row("save slot", "k", "n", Verdict.PROPOSED, 0.9, "x")
-        assert "agree" not in views._review_row(row).band
+        assert "agree" not in _review_row(row).band
 
 
 def test_the_rule_browser_carries_each_rules_function(tmp_path: Path) -> None:
@@ -855,7 +877,7 @@ def test_the_rule_browser_carries_each_rules_function(tmp_path: Path) -> None:
             "Sailing.BoatSpeed": {"formula": "3", "calls": [], "state": [], "params": []},
         },
     )
-    context = views.rule_browser_context(archive, "1.19")
+    context = rule_browser_context(archive, "1.19")
     functions = {rule.function for rule in context.rules}
     assert functions == {"Holes", "Sailing"}
     assert [r.name for r in context.rules if r.function == "Holes"] == [

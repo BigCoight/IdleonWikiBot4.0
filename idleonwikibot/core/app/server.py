@@ -63,9 +63,23 @@ from idleonwikibot.core.app import (
     render,
     runner,
     update_view,
-    views,
 )
 from idleonwikibot.core.app.subject_routes import SubjectRoutes
+from idleonwikibot.core.app.views.asset_previews import image_cache
+from idleonwikibot.core.app.views.changelog import (
+    changelog_context,
+    changelog_page_context,
+    colour_key,
+)
+from idleonwikibot.core.app.views.common import picker_versions, resolve_label
+from idleonwikibot.core.app.views.data import linked_rules_by_repo
+from idleonwikibot.core.app.views.rederiving import NeedsRederiving
+from idleonwikibot.core.app.views.review import record_decision, review_context
+from idleonwikibot.core.app.views.rules import (
+    repositories_for_section,
+    rule_browser_context,
+)
+from idleonwikibot.core.app.views.versions import releases, version_choices
 from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.export.find_index import INDEX_FILE
@@ -318,27 +332,27 @@ class Handler(SubjectRoutes, WorkRoutes):
         body = _html(
             "index.html",
             status=status,
-            releases=views.releases(archive),
-            total=len(views.picker_versions(archive)),
+            releases=releases(archive),
+            total=len(picker_versions(archive)),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
-        held = len(views.picker_versions(archive))
+        held = len(picker_versions(archive))
         if held < 2:
             # Not made yet rather than not found: the next capture makes it.
             raise FileNotFoundError(
                 f"The archive holds {held} capture(s) and a changelog compares two."
             )
         try:
-            context = views.changelog_context(archive, old, new)
-        except views.NeedsRederiving as pending:
+            context = changelog_context(archive, old, new)
+        except NeedsRederiving as pending:
             self._rederiving(pending)
             return
         body = _html("changelog.html", context=context)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
-    def _rederiving(self, pending: views.NeedsRederiving) -> None:
+    def _rederiving(self, pending: NeedsRederiving) -> None:
         """The page that builds the comparison you asked for, and shows the wait.
 
         It does not run the pipeline itself. It renders, and its own script
@@ -363,14 +377,14 @@ class Handler(SubjectRoutes, WorkRoutes):
         does not is asking about something this patch did not touch.
         """
         try:
-            context = views.changelog_page_context(archive, old, new, kind, slug)
-        except views.NeedsRederiving as pending:
+            context = changelog_page_context(archive, old, new, kind, slug)
+        except NeedsRederiving as pending:
             self._rederiving(pending)
             return
         body = _html(
             "changelog_page.html",
             context=context,
-            key=views.colour_key(),
+            key=colour_key(),
             marks=True,
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
@@ -383,17 +397,17 @@ class Handler(SubjectRoutes, WorkRoutes):
         cannot change, so keeping the built table is keeping a fact rather than
         caching a guess.
         """
-        context = views.review_context(archive, version)
+        context = review_context(archive, version)
         body = _html("review.html", context=context)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _rules_page(self, archive: Archive, version: str | None) -> None:
-        label = views.resolve_label(archive, version, Artefact.RULES)
+        label = resolve_label(archive, version, Artefact.RULES)
         body = _html(
             "rules.html",
             label=label,
-            versions=views.picker_versions(archive),
-            key=views.colour_key(),
+            versions=picker_versions(archive),
+            key=colour_key(),
             marks=False,
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
@@ -407,7 +421,7 @@ class Handler(SubjectRoutes, WorkRoutes):
             nav_section="/handlers",
             label=handlers_view.handler_label(archive, exported, version) or "",
             versions=handlers_view.handler_versions(archive, exported),
-            key=views.colour_key(),
+            key=colour_key(),
             marks=False,
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
@@ -453,8 +467,8 @@ class Handler(SubjectRoutes, WorkRoutes):
         repository -- ``Research`` is built into three -- and the page lists
         what it found rather than choosing between them.
         """
-        label = views.resolve_label(archive, version, Artefact.DATA)
-        reading = views.repositories_for_section(archive, label, section)
+        label = resolve_label(archive, version, Artefact.DATA)
+        reading = repositories_for_section(archive, label, section)
         body = _html(
             "data.html",
             label=label,
@@ -462,7 +476,7 @@ class Handler(SubjectRoutes, WorkRoutes):
             section=section,
             reading_section=reading,
             raw=self._raw_section(label, section) if section and not reading else None,
-            versions=views.picker_versions(archive),
+            versions=picker_versions(archive),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
@@ -499,7 +513,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         exported = self.server.exported_root
         offered = [
             entry.label
-            for entry in views.picker_versions(archive)
+            for entry in picker_versions(archive)
             if (exported / entry.label / INDEX_FILE).is_file()
         ]
         if version:
@@ -577,8 +591,8 @@ class Handler(SubjectRoutes, WorkRoutes):
         repo: str | None,
     ) -> None:
         """The labelling screen on one section or repository, or the list of sections."""
-        label = views.resolve_label(archive, version, Artefact.DATA)
-        versions = views.picker_versions(archive)
+        label = resolve_label(archive, version, Artefact.DATA)
+        versions = picker_versions(archive)
         roots = self.server.roots
         if not section and not repo:
             body = _html(
@@ -622,7 +636,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         """One capture's rules laid out for the browser: seconds once, so prepared."""
 
         def make() -> bytes:
-            context = views.rule_browser_context(archive, label)
+            context = rule_browser_context(archive, label)
             return _json({"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]})
 
         held = archive.by_label(label).path(Artefact.RULES)
@@ -650,7 +664,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         self._send(HTTPStatus.OK, "application/json", _json(data))
 
     def _api_data_links(self, archive: Archive, label: str) -> None:
-        links = views.linked_rules_by_repo(archive, label)
+        links = linked_rules_by_repo(archive, label)
         self._send(HTTPStatus.OK, "application/json", _json(links))
 
     # ------------------------------------------------------------------
@@ -684,7 +698,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         body = _html(
             "command.html",
             spec=spec,
-            versions=views.version_choices(archive),
+            versions=version_choices(archive),
             nav_section=render.section_for(f"/commands/{spec.slug}"),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
@@ -831,7 +845,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         from idleonwikibot.core.naming.store import NotStorable
 
         try:
-            written = views.record_decision(
+            written = record_decision(
                 self.server.archive,
                 values.get("version") or None,
                 values.get("subject", ""),
@@ -861,7 +875,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         digest, _, suffix = filename.partition(".")
         try:
             data = picture_bytes(
-                archive, views.image_cache(), digest, f".{suffix}" if suffix else ""
+                archive, image_cache(), digest, f".{suffix}" if suffix else ""
             )
         except (FileNotFoundError, ValueError, NotAnImage):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such blob.")
@@ -885,7 +899,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         new, _, suffix = filename.partition(".")
         suffix = f".{suffix}" if suffix else ""
         try:
-            cache = views.image_cache()
+            cache = image_cache()
             data = pictures.render(
                 picture_bytes(archive, cache, old, suffix),
                 picture_bytes(archive, cache, new, suffix),

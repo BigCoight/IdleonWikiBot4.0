@@ -26,8 +26,10 @@ from urllib.request import urlopen
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.core.app import views
 from idleonwikibot.core.app.server import ArchiveServer, Handler
+from idleonwikibot.core.app.views.common import picker_versions
+from idleonwikibot.core.app.views.comparison import keep_comparison, kept_comparison
+from idleonwikibot.core.app.views.rederiving import NeedsRederiving, comparable
 from idleonwikibot.core.store.archive import Archive
 
 #: Minutes: it warms every cache on the real archive. Run at merge, not while iterating.
@@ -58,18 +60,18 @@ def _address(raw: str) -> str:
 @pytest.fixture(scope="module")
 def base(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
     archive = Archive(paths.ARCHIVE_ROOT)
-    held = [one.label for one in views.picker_versions(archive)]
+    held = [one.label for one in picker_versions(archive)]
     if len(held) < 2 or not (paths.EXPORTED_ROOT / held[0]).is_dir():
         pytest.skip("needs the checkout's archive and the newest build's export (the main checkout)")
     try:
-        _comparison, old, new, mode = views.kept_comparison(archive, None, None)
-    except views.NeedsRederiving:
+        _comparison, old, new, mode = kept_comparison(archive, None, None)
+    except NeedsRederiving:
         old, new = archive.resolve_pair(None, None)
         try:
-            old, new, mode = views.comparable(archive, None, None)
-        except views.NeedsRederiving:
+            old, new, mode = comparable(archive, None, None)
+        except NeedsRederiving:
             pytest.skip(f"re-derive first: python -m idleonwikibot changelog {old.label} {new.label} --app-cache")
-        views.keep_comparison(archive, old, new, mode)
+        keep_comparison(archive, old, new, mode)
     scratch = tmp_path_factory.mktemp("crawl")
     server = ArchiveServer(
         ("127.0.0.1", 0), Handler, archive,

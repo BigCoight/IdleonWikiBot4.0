@@ -672,15 +672,15 @@ def _rendered(page: Page) -> str:
     only two of them are in this module. Reaching the third here rather than
     through a running server is what that keeps possible.
     """
-    from idleonwikibot.core.app import views
     from idleonwikibot.core.app.server import _env
+    from idleonwikibot.core.app.views.changelog import OPEN_UNDER
 
     class _Context:
         def __init__(self, page: Page) -> None:
             self.page = page
             self.old_label = "1.19"
             self.new_label = "1.20"
-            self.open_under = views.OPEN_UNDER
+            self.open_under = OPEN_UNDER
 
     return str(_env.get_template("changelog_page.html").render(context=_Context(page)))
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from idleonwikibot.core.app.views import _section_destination, picker_versions
+from idleonwikibot.core.app.views.common import _section_destination, picker_versions
 from idleonwikibot.core.logic.handlers import HANDLERS_FILE, load_handlers
 from idleonwikibot.core.logic.highlight import classify, to_app
 from idleonwikibot.core.logic.layout import wrap as lay_out

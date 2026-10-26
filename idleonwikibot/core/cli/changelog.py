@@ -171,10 +171,10 @@ def run(args: argparse.Namespace) -> int:
             )
 
     if args.app_cache:
-        from idleonwikibot.core.app import views
+        from idleonwikibot.core.app.views.comparison import keep_comparison
 
         progress.stage(APP_CACHE_STAGES[1])
-        kept = views.keep_comparison(archive, old, new, mode)
+        kept = keep_comparison(archive, old, new, mode)
         print(f"kept the app's comparison of {old.label} -> {new.label}")
         if args.no_markdown:
             print(kept.changelog.render())
