@@ -19,6 +19,8 @@ import math
 import re
 from typing import Any
 
+from idleonwikibot.core.logic.tokens import TokenCursor
+
 #: One token of a rendered rule. Order matters: the two-character operators
 #: come before the one-character ones, or `<=` reads as `<` then `=`.
 _TOKEN = re.compile(
@@ -88,12 +90,8 @@ def tokenise(text: str) -> list[str]:
     return _TOKEN.findall(text)
 
 
-class Parser:
+class Parser(TokenCursor):
     """A precedence parser over the tokens of one rendered expression."""
-
-    def __init__(self, tokens: list[str]) -> None:
-        self.tokens = tokens
-        self.at = 0
 
     def peek(self, ahead: int = 0) -> str:
         position = self.at + ahead

@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.core.logic.tokens import SIGNS_A_NUMBER, _render, _tokens
+from idleonwikibot.core.logic.tokens import SIGNS_A_NUMBER, TokenCursor, _render, _tokens
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a
@@ -170,7 +170,7 @@ def _tidy(text: str) -> str:
     return _LOOSE.sub("", text.strip())
 
 
-class _Parser:
+class _Parser(TokenCursor):
     """A recursive-descent pass over one fragment's tokens.
 
     Small on purpose. It recognises arithmetic, calls and **one conditional
@@ -184,10 +184,6 @@ class _Parser:
     else 1`). Bracket balance passes all 70, which is why it cannot be the only
     test: a fragment holding a word is a term only when it parses as a clause.
     """
-
-    def __init__(self, tokens: list[str]) -> None:
-        self.tokens = tokens
-        self.at = 0
 
     def peek(self) -> str | None:
         return self.tokens[self.at] if self.at < len(self.tokens) else None
