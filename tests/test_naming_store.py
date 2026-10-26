@@ -48,7 +48,7 @@ def store_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path
         fake / "names" / "section_indexes",
         dirs_exist_ok=True,
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield folder
     overrides.forget_everything_read()

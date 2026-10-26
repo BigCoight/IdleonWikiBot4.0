@@ -4,7 +4,7 @@
 `container = "Holes"`, and no other file may hold one -- a container
 spread over two files is a name recorded twice with nothing saying which
 was meant. They are read back as one list, so nothing above
-`repos/overrides.py` can tell there is more than one file.
+`repos/overrides/` can tell there is more than one file.
 
 **Code appends to these files and never edits them.** `naming
 --write-proposals` adds an entry for a proposal a route worked out and has

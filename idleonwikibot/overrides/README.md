@@ -45,7 +45,7 @@ ships".
 
 `names/save_indexes/` is one file per save container and
 `names/section_indexes/` one file per shipped section. They read back as one
-list -- nothing above `repos/overrides.py` can tell -- and what the split buys
+list -- nothing above `repos/overrides/` can tell -- and what the split buys
 is that a regeneration touching `HolesInfo` cannot rewrite the file holding
 `RANDOlist`. Each has its own `README.md`.
 
@@ -75,7 +75,7 @@ files.
 
 ## Adding a file
 
-Declare its stem in `FOLDER_OF` in `repos/overrides.py`, in the folder whose
+Declare its stem in `FOLDER_OF` in `repos/overrides/loader.py`, in the folder whose
 kind of claim it makes. A stem that is not declared is refused rather than
 searched for in six places: a file that could be in any of them is a file
 nobody has decided about.

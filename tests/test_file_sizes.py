@@ -127,7 +127,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/repos/misc/asset_repo.py": 491,
     "idleonwikibot/repos/misc/stat_bonus_repo.py": 457,
     "idleonwikibot/repos/misc/text_mark_readout_repo.py": 420,
-    "idleonwikibot/repos/overrides.py": 1548,
     "idleonwikibot/repos/talent/talent_book_repo.py": 589,
     "idleonwikibot/subjects/bonuses.py": 737,
     "idleonwikibot/subjects/construction.py": 411,

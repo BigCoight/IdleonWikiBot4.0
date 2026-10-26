@@ -64,7 +64,7 @@ COMMANDS = (
     "sections-diff",
     "assets-diff",
     "logic-diff",
-    "data-diff",
+    "data-diff", "output-compare", "review-measure",
     "game",
     "server",
     "commands",
@@ -291,7 +291,7 @@ class TestWithProposalsAndMarkdown:
                 'evidence = "test"\n'
             },
         )
-        monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+        monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
         overrides.forget_everything_read()
 
         bundle = tmp_path / "N.js"

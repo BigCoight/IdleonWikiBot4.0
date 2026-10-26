@@ -17,7 +17,7 @@ def test_every_override_file_is_declared() -> None:
     # only shows up when whichever tool needs it next is run.
     on_disk = {
         path.parent.name if path.parent.parent.name != "overrides" else path.stem
-        for path in overrides.OVERRIDES_DIR.rglob("*.toml")
+        for path in overrides.loader.OVERRIDES_DIR.rglob("*.toml")
     }
     assert on_disk == set(overrides.FOLDER_OF)
 
@@ -78,14 +78,14 @@ def test_a_split_stem_refuses_two_files_claiming_one_scalar(tmp_path: Path) -> N
     directory.mkdir(parents=True)
     (directory / "a.toml").write_text('note = "one"\n', encoding="utf-8")
     (directory / "b.toml").write_text('note = "two"\n', encoding="utf-8")
-    original = overrides.OVERRIDES_DIR
-    overrides.OVERRIDES_DIR = tmp_path / "overrides"
+    original = overrides.loader.OVERRIDES_DIR
+    overrides.loader.OVERRIDES_DIR = tmp_path / "overrides"
     overrides.forget_everything_read()
     try:
         with pytest.raises(ValueError, match="neither wins"):
             overrides.load("save_indexes")
     finally:
-        overrides.OVERRIDES_DIR = original
+        overrides.loader.OVERRIDES_DIR = original
         overrides.forget_everything_read()
 
 

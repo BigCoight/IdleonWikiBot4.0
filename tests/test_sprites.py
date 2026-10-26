@@ -86,13 +86,13 @@ class TestTheOverrideFile:
         folder = tmp_path / overrides.FOLDER_OF["sprite_grids"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "sprite_grids.toml").write_text(body, encoding="utf-8")
-        original = overrides.OVERRIDES_DIR
-        overrides.OVERRIDES_DIR = tmp_path
+        original = overrides.loader.OVERRIDES_DIR
+        overrides.loader.OVERRIDES_DIR = tmp_path
         return original
 
     @staticmethod
     def _restore(original: Any) -> None:
-        overrides.OVERRIDES_DIR = original
+        overrides.loader.OVERRIDES_DIR = original
         overrides.forget_everything_read()
 
     def test_the_shipped_file_parses(self) -> None:
@@ -707,7 +707,7 @@ class TestTheSheetsBoundByHand:
         # was written to undo, so it is refused when the file is read rather
         # than found later in a wrong animation.
         monkeypatch.setattr(
-            overrides,
+            overrides.sprites,
             "load",
             lambda _name: {
                 "sheet": [
@@ -725,7 +725,7 @@ class TestTheSheetsBoundByHand:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
-            overrides,
+            overrides.sprites,
             "load",
             lambda _name: {
                 "sheet": [
@@ -743,7 +743,7 @@ class TestTheSheetsBoundByHand:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
-            overrides, "load", lambda _name: {"sheet": [{"monster": "r0b"}]}
+            overrides.sprites, "load", lambda _name: {"sheet": [{"monster": "r0b"}]}
         )
         overrides.sprite_sheets.cache_clear()
         with pytest.raises(ValueError, match="no 'sheet' field"):

@@ -8,7 +8,7 @@ keeps the stages separable. These tables are not a repository: they are
 in the same category as `models/common/component.py`'s hardcoded block names.
 
 The import is still in the wrong direction, and the reason is that
-`repos/overrides.py` is override *loading* rather than repository code and has
+`repos/overrides/` is override *loading* rather than repository code and has
 simply never moved out of that package. When it does, this module is the one
 line that changes.
 """
