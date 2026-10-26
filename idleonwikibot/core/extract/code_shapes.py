@@ -13,6 +13,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.facts import FactNotFound, walk
+from idleonwikibot.core.extract.nodes import field as field
 
 
 def chain_of(node: Node) -> Node:
@@ -88,9 +89,3 @@ def operator_of(node: Node, source: bytes) -> str:
     operator = node.child_by_field_name("operator")
     return text_of(operator, source) if operator is not None else ""
 
-
-def field(node: Node, name: str) -> Node:
-    child = node.child_by_field_name(name)
-    if child is None:
-        raise FactNotFound(f"a {node.type} with no {name}")
-    return child
