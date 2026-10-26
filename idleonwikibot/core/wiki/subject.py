@@ -36,10 +36,12 @@ sources while the page renders).
 
 from __future__ import annotations
 
+import functools
 import importlib
 import json
 import pkgutil
 import re
+from collections.abc import Callable
 from types import ModuleType
 from typing import Any, ClassVar
 
@@ -98,11 +100,24 @@ class Subject(_Checks):
     name: ClassVar[str] = ""
     notes: ClassVar[str] = ""
     on_request: ClassVar[bool] = False
+    #: The module function building the whole page's payload, for a subject whose
+    #: tables read slices of one payload (:attr:`_built`).
+    built_by: ClassVar[Callable[[Source, str], dict[str, Any]] | None] = None
 
     def __init__(self, source: Source, version: str) -> None:
         self.source = source
         self.version = version
 
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        """What :attr:`built_by` makes of this build, without its ``_generated`` stamp; built once."""
+        built_by = type(self).built_by
+        if built_by is None:
+            raise TypeError(f"{type(self).__name__} reads _built and names no built_by")
+        found = built_by(self.source, self.version)
+        found.pop("_generated", None)
+        return found
     @classmethod
     def wiki_name(cls) -> str:
         return cls.name or cls.__name__

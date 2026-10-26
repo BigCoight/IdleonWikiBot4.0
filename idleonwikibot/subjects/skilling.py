@@ -18,7 +18,6 @@
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.data_page import NOTICE
@@ -100,11 +99,7 @@ class Skilling(Subject):
     anvilPoints = Table("_anvilPoints_rows", key="item", notes=False)  # noqa: N815 - the module's name for the table
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

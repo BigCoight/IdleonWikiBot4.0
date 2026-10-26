@@ -6,7 +6,6 @@ purchase with ``L`` bought, in the calculator gadget's language.
 
 from __future__ import annotations
 
-import functools
 import string
 from typing import Any
 
@@ -192,11 +191,7 @@ class Gemshop(Subject):
 
     purchasables = Table("_purchasables_rows", key="order", notes=False)
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

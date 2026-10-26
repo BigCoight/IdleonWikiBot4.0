@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.data_page import NOTICE
@@ -78,11 +77,7 @@ class Spelunking(Subject):
     chapters = Table("_chapters_rows", key="position", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

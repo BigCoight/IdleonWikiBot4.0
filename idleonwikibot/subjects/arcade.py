@@ -15,7 +15,6 @@ its own figure.
 
 from __future__ import annotations
 
-import functools
 import re
 from typing import Any
 
@@ -328,11 +327,7 @@ class Arcade(Subject):
     beyond = Table("_beyond_rows", key="level", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built
