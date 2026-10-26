@@ -25,7 +25,7 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.extract.evaluate import Collector
+from idleonwikibot.core.extract.evaluate_values import Collector
 from idleonwikibot.core.extract.values import to_json
 
 # Engine methods that register one named definition each. Counts are from 2.35.

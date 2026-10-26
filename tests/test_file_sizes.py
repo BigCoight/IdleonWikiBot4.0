@@ -38,7 +38,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/export/images.py": 622,
     "idleonwikibot/core/export/ts_export.py": 551,
     "idleonwikibot/core/extract/code_literals.py": 717,
-    "idleonwikibot/core/extract/evaluate.py": 516,
     "idleonwikibot/core/extract/indexes.py": 758,
     "idleonwikibot/core/extract/maps.py": 471,
     "idleonwikibot/core/extract/mbs_pass.py": 571,

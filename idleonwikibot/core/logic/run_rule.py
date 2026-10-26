@@ -45,13 +45,9 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.evaluate import (
-    NO_RETURN,
-    Evaluator,
-    js_truthy,
-    parse_number,
-    unescape,
-)
+from idleonwikibot.core.extract.evaluate import Evaluator
+from idleonwikibot.core.extract.evaluate_body import NO_RETURN
+from idleonwikibot.core.extract.evaluate_values import js_truthy, parse_number, unescape
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic import new_account
 

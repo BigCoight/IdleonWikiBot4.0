@@ -24,7 +24,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.models.base import Model
 

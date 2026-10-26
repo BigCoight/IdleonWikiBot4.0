@@ -33,7 +33,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.evaluate import js_truthy
+from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import (
     FAMILY,

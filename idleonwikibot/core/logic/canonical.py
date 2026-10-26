@@ -43,7 +43,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.evaluate import parse_number, unescape
+from idleonwikibot.core.extract.evaluate_values import parse_number, unescape
 
 #: The operators whose operands are one list rather than a nested pair.
 FLATTENED = frozenset({"+", "*", "&&", "||"})

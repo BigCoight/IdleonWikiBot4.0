@@ -27,7 +27,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import (
     CONVERSIONS,
