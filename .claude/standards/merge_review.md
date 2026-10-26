@@ -1,0 +1,42 @@
+# Merge review and worker logs
+
+The job is work that stays manageable, not only work that is done. Every branch is reviewed against this list before it merges; a branch that fails goes back to its worker with the findings.
+
+## The review at every merge
+
+Read the diff (`git diff main...<branch>`), not the change note alone.
+
+| Check | Fails when |
+| --- | --- |
+| **Nothing repeated** | A helper re-implements one the package has: game text through `GameText` (`str(text)` is the readable form, `.raw` the shipped one), never a local `said()` or `replace("_", " ")`; numbers through the number templates; places through `places.toml`. Two new functions in the branch doing one job. |
+| **No hand-placed values** | An override row, a typed name or a constant stands where the game holds the value. An override that is needed names what it controls and its evidence, and carries a check against each build. |
+| **No unneeded constants** | A literal that the code could read (a count, a list, an index, a label) or that only one caller uses and could take as an argument. Needed constants live in one place per subject, named. |
+| **Small files** | A Python file over 400 lines, or a function over about 60. Split by what it does, not by line count. Named exceptions live in one list in the size test. |
+| **Placed where it belongs** | A model, repository or subject outside its place (`area/system/`, from `places.toml`). |
+| **The worker's logs** | The two logs below are missing, or name something the branch should have abstracted itself. |
+
+A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.
+
+## The worker's two logs
+
+Every task writes `.claude/logs/<task>.md` before it reports ready:
+
+```
+## Hardcoded
+- <value> in <file:line>: why the game or the wiki cannot give it; what would let us drop it
+
+## Likely needed elsewhere
+- <function or pattern> in <file>: who else would use it; the shape a shared version takes
+```
+
+"None" is an answer; an empty heading is not. The master collects both logs at each merge into `.claude/logs/README.md`, and a repeated entry becomes a cleanup finding.
+
+## The ready message
+
+A worker reports in one message:
+
+```
+<task> READY <branch> <head> tested <hash>
+Logs: .claude/logs/<task>.md
+Duplication: <each place the branch copies a pattern it found, or none>
+```
