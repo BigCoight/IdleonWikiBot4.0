@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.archived_version import ArchivedVersion
+from idleonwikibot.core.store.archived_version import ArchivedVersion, monster_worlds
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive
 from idleonwikibot.repos.places import key_of
@@ -65,7 +65,7 @@ def find_sheets(
     data = _sheet_data(version, archive)
     assets = data.get(key_of("AssetRepo"), {})
     monsters = data.get(key_of("MonsterRepo"), {})
-    worlds = _worlds(data)
+    worlds = monster_worlds(data)
     companions = set(data.get(key_of("CompanionRepo"), {}))
     found: list[Sheet] = []
     refused: dict[str, str] = {}
@@ -131,12 +131,3 @@ def _monsters_named(monsters: dict[str, Any], display: str) -> list[str]:
     ]
 
 
-def _worlds(data: dict[str, Any]) -> dict[str, str]:
-    rows = data.get(key_of("MonsterMapRepo"), {})
-    if not isinstance(rows, dict):
-        return {}
-    return {
-        row["displayName"]: row["world"]
-        for row in rows.values()
-        if isinstance(row, dict) and row.get("displayName") and row.get("world")
-    }

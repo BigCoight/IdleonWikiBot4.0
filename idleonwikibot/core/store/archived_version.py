@@ -150,7 +150,7 @@ class ArchivedVersion:
             return {}
         monsters = set(data.get(key_of("MonsterRepo"), {}))
         items = data.get(key_of("ItemDetailRepo"), {})
-        worlds = _worlds(data)
+        worlds = monster_worlds(data)
         keys = _monster_keys(data)
         companions = set(data.get(key_of("CompanionRepo"), {}))
         bindings = bound_asset_families()
@@ -226,7 +226,7 @@ def _monster_keys(data: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def _worlds(data: dict[str, Any]) -> dict[str, str]:
+def monster_worlds(data: dict[str, Any]) -> dict[str, str]:
     """Monster display name -> the world the map table places it in.
 
     Keyed by display name rather than by registration key, because a sprite
