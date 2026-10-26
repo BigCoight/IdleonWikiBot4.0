@@ -87,8 +87,10 @@ from idleonwikibot.core.cli import (
     update_report,
     wiki,
     wiki_animations,
+    wiki_changes,
     wiki_check,
     wiki_data,
+    wiki_diff,
     wiki_edit_once,
     wiki_files,
     wiki_glyphs,
@@ -107,6 +109,7 @@ from idleonwikibot.core.cli import (
     wiki_sandbox,
     wiki_star_maps,
     wiki_update,
+    wiki_upload,
     wiki_world_maps,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
@@ -119,6 +122,9 @@ COMMAND_MODULES = (
     extract,
     export,
     wiki,
+    wiki_changes,
+    wiki_diff,
+    wiki_upload,
     wiki_prose,
     wiki_data,
     wiki_update,

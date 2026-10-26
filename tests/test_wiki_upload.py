@@ -187,10 +187,10 @@ def test_an_upload_does_not_happen_without_the_flag(
     # to be the one that cannot do harm.
     never = _NeverAsked()
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.Wiki", lambda api: never
+        "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: never
     )
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.sections_for",
+        "idleonwikibot.core.cli.wiki_upload.sections_for",
         lambda archive, version, root: (written, _Resolved()),
     )
     code = main(
@@ -211,10 +211,10 @@ def test_a_dry_run_records_what_it_would_have_written(
     written: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+        "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: _NeverAsked()
     )
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.sections_for",
+        "idleonwikibot.core.cli.wiki_upload.sections_for",
         lambda archive, version, root: (written, _Resolved()),
     )
     main(
@@ -295,9 +295,9 @@ def changelog_written(tmp_path: Path) -> Path:
 def _changes_run(
     monkeypatch: pytest.MonkeyPatch, wiki: object, root: Path, *rest: str
 ) -> int:
-    monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wiki)
+    monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: wiki)
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.resolve",
+        "idleonwikibot.core.cli.wiki_upload.resolve",
         lambda archive, version: (None, _Resolved()),
     )
     return main(
@@ -357,10 +357,10 @@ class TestTheConfirmation:
 
         monkeypatch.setattr("builtins.input", unanswerable)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+            "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: _NeverAsked()
         )
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         code = main(
@@ -402,9 +402,9 @@ class TestTheConfirmation:
 
         wrote = _Wrote()
         monkeypatch.setattr("builtins.input", never)
-        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wrote)
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: wrote)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         monkeypatch.setenv(upload.USER_VAR, "Bot@upload")
@@ -453,9 +453,9 @@ class TestWhichWikiARunTalksTo:
             asked.append(api)
             return _NeverAsked()
 
-        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", remember)
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", remember)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         code = main(["wiki-upload", "--exported-root", str(written)])
