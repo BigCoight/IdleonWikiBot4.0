@@ -17,6 +17,7 @@ from idleonwikibot.core.diff.presentation.words import (
 )
 from idleonwikibot.core.diff.subjects import SubjectKind
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.subclasses import descendants
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories
@@ -46,7 +47,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     repository around it -- the thing being declared is the model's, and a test
     that has to invent a repository to reach it is testing the wrong seam.
     """
-    kin = [model, *_descendants(model)]
+    kin = [model, *descendants(model)]
     labels: dict[str, str] = {}
     hidden: set[str] = set()
     shown: set[str] = set()
@@ -97,33 +98,6 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         qualify_field=keys.get(str(model.meta("qualify", "") or ""), ""),
         drawn=SubjectKind(shape) if shape else None,
     )
-
-
-def _descendants(model: type[Model]) -> list[type[Model]]:
-    """Every model that inherits from this one, in name order.
-
-    **A repository's declared model is not always the model of its rows.**
-    `SpecificItemRepo` says `Repository[BaseItem]` and builds one of twenty
-    subclasses per row, so a style read off the root alone knows five fields of
-    a helmet's eighteen -- and, worse, silently drops what those twenty declare.
-    `CardItem.Meta.hide` naming `card_data` did nothing at all, because the root
-    has no such field for the name to match.
-
-    So a style is built over the root **and everything that inherits it**: the
-    rows a repository actually produces are what its presentation is about.
-    Where two subclasses declare the same field name they agree about it -- they
-    inherit the alias rule -- and the last one seen wins, which is the same
-    answer either way.
-    """
-    found: dict[str, type[Model]] = {}
-    stack = list(model.__subclasses__())
-    while stack:
-        one = stack.pop()
-        if one.__name__ in found:
-            continue
-        found[one.__name__] = one
-        stack.extend(one.__subclasses__())
-    return [found[name] for name in sorted(found)]
 
 
 def _held_models(model: type[Model]) -> dict[str, type[Model]]:

@@ -26,6 +26,7 @@ from pydantic import SerializeAsAny
 from pydantic.fields import FieldInfo
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.subclasses import descendants
 from idleonwikibot.models.types import GameText, TwoForms, writes_as_integer
 from idleonwikibot.repos.base import Repository
 
@@ -210,24 +211,6 @@ def _with_metadata(field: FieldInfo) -> Any:
 #: the marker rather than named, because the public name is a parameterised
 #: alias and an instance check cannot be written against one.
 _ANY_MARKER = type(typing.get_args(SerializeAsAny[Model])[1])
-
-
-def _descendants(model: type[Model]) -> list[type[Model]]:
-    """Every model that inherits from this one, in name order.
-
-    The fallback for a union's arms where the repository that builds them is
-    not in the run -- ``export --only ItemRepo`` writes an item whose `specific`
-    may be any of the twenty, and none of the twenty is in that export.
-    """
-    found: dict[str, type[Model]] = {}
-    stack = list(model.__subclasses__())
-    while stack:
-        one = stack.pop()
-        if one.__name__ in found:
-            continue
-        found[one.__name__] = one
-        stack.extend(one.__subclasses__())
-    return [found[name] for name in sorted(found)]
 
 
 def _any_shaped(annotation: Any) -> type[Model] | None:
@@ -521,7 +504,7 @@ def write_typescript(plans: list[TsPlan], root: Path) -> list[Path]:
             held = _any_shaped(_with_metadata(field))
             if held is None or held.__name__ in unions:
                 continue
-            members = [held, *_descendants(held)]
+            members = [held, *descendants(held)]
             for member in members:
                 collect(member)
             unions[held.__name__] = members

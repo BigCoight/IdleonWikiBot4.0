@@ -22,7 +22,6 @@ from idleonwikibot.core.diff.changelog.rows import _row_lines
 from idleonwikibot.core.diff.data import MISSING, ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import diff_rules
 from idleonwikibot.core.diff.presentation.model_style import (
-    _descendants,
     _exported_key,
     style_for,
     style_of_model,
@@ -31,6 +30,7 @@ from idleonwikibot.core.diff.presentation.model_style import (
 from idleonwikibot.core.diff.presentation.words import internal, title_of, words
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.subclasses import descendants
 from idleonwikibot.models.types import DisplayText, Numeric
 from idleonwikibot.repos.names import NameSource
 
@@ -172,7 +172,7 @@ def test_a_field_is_hidden_only_by_its_model_or_by_its_name() -> None:
     for name, style in styles().items():
         model = style.model
         assert model is not None
-        kin = [model, *_descendants(model)]
+        kin = [model, *descendants(model)]
         declared = set().union(*(one.declared("hide") for one in kin))
         shown = set().union(*(one.declared("show") for one in kin))
         keys = {

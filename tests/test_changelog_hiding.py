@@ -22,17 +22,14 @@ from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, RowLine
 from idleonwikibot.core.diff.changelog.rows import _collapsed, _new_fields
 from idleonwikibot.core.diff.changelog.values import _inside, _value_lines
 from idleonwikibot.core.diff.changelog.within import _Within, _worth_printing
-from idleonwikibot.core.diff.presentation.model_style import (
-    _descendants,
-    _held_models,
-    style_of_model,
-)
+from idleonwikibot.core.diff.presentation.model_style import _held_models, style_of_model
 from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import internal, unconfirmed
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
+from idleonwikibot.models.subclasses import descendants
 from idleonwikibot.repos.registry import all_repositories
 
 
@@ -848,7 +845,7 @@ def _reachable() -> list[type[Model]]:
         if model in seen:
             continue
         seen.add(model)
-        queue.extend(_descendants(model))
+        queue.extend(descendants(model))
         queue.extend(_held_models(model).values())
     return sorted(seen, key=lambda one: one.__name__)
 
