@@ -7,8 +7,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.item import misc_2_shown
+from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.subjects.shared import item_field, name_key
 
 #: The scalar fields an item's kind-specific block can hold, in the order the
@@ -69,6 +71,11 @@ def item_data(source: Source, version: str) -> DataPage:
     so it cannot be escaped and it ends the string. Checked across all 2,461
     items, no two names share a key.
 
+    **`picture` is the wiki file the picture index found for the item's sprite**,
+    written only where it is not `<name>.png`: a page title that differs from
+    its picture's name (`Halloween Pumpkin (Premium Helmet)`, the `(Dungeon)`
+    copies) still draws its picture, and every other row leaves it out.
+
     **Empty fields are left out of the row.** Every item carries the seven
     fields its kind shares with every other, and beyond that the blocks differ
     -- a helmet has fourteen more, a description item one. Writing all of them
@@ -76,6 +83,7 @@ def item_data(source: Source, version: str) -> DataPage:
     missing field and an empty one say the same thing to the module.
     """
     items = source.repo(ItemRepo)
+    pictures = PictureIndex.for_version(source.version)
     rows: list[dict[str, Any]] = []
     for key, one in items.items():
         name = source.item_name(key)
@@ -84,6 +92,9 @@ def item_data(source: Source, version: str) -> DataPage:
             "name": name,
             "nameKey": name_key(name),
         }
+        picture = pictures.of(SpecificItemRepo.__name__, key).file
+        if picture and picture != f"{name}.png":
+            row["picture"] = picture
         if one.slab_order is not None:
             row["slabOrder"] = int(one.slab_order)
         held = one.specific.model_dump(by_alias=True) if one.specific else {}

@@ -96,12 +96,13 @@ local function rows_of(pairs_list)
     return out
 end
 
-local function picture(name, kind)
+local function picture(name, kind, file)
     local shots = GALLERY[kind]
     if shots == nil then
         -- A file name, which PortableInfobox's <image> draws as the box's
-        -- image and links to the file.
-        return 'File:' .. name .. '.png'
+        -- image and links to the file. `file` is the picture the item data
+        -- names where it is not `<name>.png`.
+        return 'File:' .. (file or (name .. '.png'))
     end
     local out = { '<gallery>' }
     for _, shot in ipairs(shots) do
@@ -233,7 +234,7 @@ end
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
     local one, problem = Lookup.one(given, table.concat({
-        'Type', 'ItemClass', 'LevelReqToEquip', 'Level', 'Rarity', 'WeaponPower',
+        'Picture', 'Type', 'ItemClass', 'LevelReqToEquip', 'Level', 'Rarity', 'WeaponPower',
         'SkillPower', 'Speed', 'Strength', 'Agility', 'Wisdom', 'Luck', 'Misc1',
         'Misc2', 'MaxCharge', 'Reach', 'UpgradeSlotsLeft', 'Defence', 'Skill',
         'Description', 'SellPrice', 'Tier', 'Family',
@@ -263,7 +264,7 @@ function p.render(frame)
     -- The Slab's number sits under the picture: in the title it covered the
     -- name's first letters.
     out[#out + 1] = '<panel><section><image><default>' ..
-        picture(name, kind) .. '</default>' ..
+        picture(name, kind, not blank(one.Picture) and one.Picture or nil) .. '</default>' ..
         (blank(one.Description) and ''
             or ('<caption><default>' .. lines(one.Description) .. '</default></caption>')) ..
         '</image>' .. slab .. '</section></panel>'

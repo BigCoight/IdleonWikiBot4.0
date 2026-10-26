@@ -30,6 +30,11 @@ what a query should match on. Cargo strips backslashes before building SQL, so
 an apostrophe cannot be escaped: it ends the string and the query fails rather
 than missing. No two names share a key.
 
+=== Picture ===
+The wiki file the item's picture is, with its extension (<code>Halloween Pumpkin.png</code>).
+Empty where the file is <code>Name</code> followed by <code>.png</code>, which is
+the picture an item box draws when this is empty.
+
 === SlabOrder ===
 Where the Picture Book lists it, counting from '''0'''. Absent for an item the
 Slab does not hold. Query everything in the Slab as <code>SlabOrder >= 0</code>;
@@ -62,6 +67,7 @@ has.
  |InternalName=String
  |Name=String
  |NameKey=String
+ |Picture=String
  |SlabOrder=Integer
  |Type=String
  |TypeGen=String
@@ -95,6 +101,7 @@ has.
  |InternalName={{{internalName|}}}
  |Name={{{name|}}}
  |NameKey={{{nameKey|}}}
+ |Picture={{{picture|}}}
  |SlabOrder={{{slabOrder|}}}
  |Type={{{type|}}}
  |TypeGen={{{typeGen|}}}

@@ -1,0 +1,5 @@
+# Item pictures from the picture index
+
+- `Picture` is the full wiki file name, extension included, published only where it is not `<Name>.png`; the infobox draws `File:<Picture>` else `File:<Name>.png`. Reason: one rule, and a `.gif` file needs no special case (the maintainer, 2026-10-27).
+- Every item whose index file differs is published as the index says, placeholders (`Filler.png`) and shared-name rows included; a wrong file is corrected in the picture index, the one place (the maintainer, 2026-10-27).
+- Measured on the newest build: 20 of 2,464 items differ, 97 have no index file (their infobox keeps drawing `File:<Name>.png`).
