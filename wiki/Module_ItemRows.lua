@@ -32,6 +32,7 @@
 -- source, and for a fishing accessory depth1-depth4, fishingexp,
 -- fishingspeed and fishingpower.
 
+local V = require('Module:Values')
 local PerLevel = require('Module:PerLevel')
 local Sources = require('Module:ItemSources')
 
@@ -57,9 +58,7 @@ local function quoted(values)
     return table.concat(out, ',')
 end
 
-local function blank(value)
-    return value == nil or value == '' or value == '0'
-end
+local blank = V.blank
 
 local function contains(text, part)
     return mw.ustring.find(mw.ustring.lower(text or ''), mw.ustring.lower(part), 1, true) ~= nil

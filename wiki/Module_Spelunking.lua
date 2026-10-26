@@ -23,10 +23,7 @@
 local T = require('Module:GameTable')
 local p = T.subject('Spelunking', {})
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     local out = {}
@@ -488,7 +485,7 @@ end
 -- Every time is the game's own: an action every so many engine updates, ten
 -- milliseconds apart. The bot works them out; this only draws them.
 local function number(n)
-    return '{{Numdisplay|' .. string.format('%.10g', n) .. '}}'
+    return '{{Numdisplay|' .. T.figure(n) .. '}}'
 end
 
 local function seconds(n)

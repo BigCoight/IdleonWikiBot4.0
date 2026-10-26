@@ -12,6 +12,7 @@
 
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
+local V = require('Module:Values')
 
 -- Default titles: "<module>|<table name>" (a board's id) to the title a table
 -- drawn without a caption takes; a `*` in a key matches any run of text
@@ -140,8 +141,8 @@ end
 --- # nothing.
 function p.base(value)
     return {
-        ['{'] = string.format('%.10g', value),
-        ['}'] = string.format('%.10g', 1 + value / 100),
+        ['{'] = V.figure(value),
+        ['}'] = V.figure(1 + value / 100),
         ['#'] = '',
     }
 end
@@ -360,7 +361,7 @@ local function isNumber(cell)
 end
 
 -- A field with no data: empty, or only a dash.
-local function blank(cell)
+local function emptyCell(cell)
     local s = plain(cell)
     return s == '' or s == '—'
 end
@@ -439,7 +440,7 @@ local function roles(spec)
         for at, cells in ipairs(rows) do
             local cell = cells[column.id]
             -- A picture fills its cell, though it has no text.
-            if not blank(cell) or tostring(cell or ''):find('[[File:', 1, true) then filled[column.id] = true end
+            if not emptyCell(cell) or tostring(cell or ''):find('[[File:', 1, true) then filled[column.id] = true end
             if at <= 12 and cell and cell ~= '' then
                 count = count + 1
                 images = images and isImage(cell)
@@ -816,7 +817,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
     for _, column in ipairs(spec.columns) do
         if column.id ~= title and role[column.id] ~= 'image' and role[column.id] ~= 'long' and filled[column.id] then
             for _, row in ipairs(spec.rows) do
-                if not row.raw and not blank(row.cells[column.id]) and bigField(column, row.cells[column.id]) then
+                if not row.raw and not emptyCell(row.cells[column.id]) and bigField(column, row.cells[column.id]) then
                     foot[column.id] = true
                     break
                 end
@@ -866,12 +867,12 @@ local function drawUpgrades(frame, spec, role, title, filled)
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
                     if image == '' and cell ~= '' then image, imageId = cell, column.id end
-                elseif blank(cell) and foot[column.id] then
+                elseif emptyCell(cell) and foot[column.id] then
                     -- A foot field keeps its line, a dash, so cards list the same lines.
                     costs[#costs + 1] = '<div class="gt-cost' .. hook(spec, column.id) .. '"><span class="gt-label">' ..
                         headText(column.head) ..
                         '</span><span class="gt-value">&mdash;</span></div>'
-                elseif blank(cell) then
+                elseif emptyCell(cell) then
                     -- no chip for a field with no data
                 elseif role[column.id] == 'long' and body == '' then
                     body, bodyId = cell, column.id
@@ -1231,7 +1232,7 @@ local TABS_CATEGORY = '[[Category:Pages with GameTable tabs]]'
 --- Every panel is in the page under its own name. Without the script the
 --- panels read as sections one under another and the strip as links to them;
 --- with it, a hidden panel is still reached by the browser's find, a link to
---- its id opens it, and "Show all" stacks the set's panels again.
+--- its id opens it, and "Show all" stacks the panels again.
 local function tabId(tab)
     return tab.id or mw.uri.anchorEncode(tab.name)
 end
@@ -1283,10 +1284,7 @@ local function yes(value)
     return value ~= '' and value ~= 'no' and value ~= '0' and value ~= 'false'
 end
 
-local function given(value)
-    value = value and mw.text.trim(value)
-    return value ~= '' and value or nil
-end
+local given = V.given
 
 --- {{Section Box|name=|image=|count=|collapsed=|id=|heading=|fit=}} opens a
 --- section; {{Section Box/End}} closes it. Whatever sits between is its
@@ -1445,19 +1443,11 @@ local function drawPart(part, row, value, nested)
 end
 p.drawPart = drawPart
 
--- A number written in full: a whole one as digits, else to ten figures.
-local function figure(value)
-    if value == math.floor(value) and math.abs(value) < 1e15 then return string.format('%d', value) end
-    return (string.format('%.10f', value):gsub('0+$', ''):gsub('%.$', ''))
-end
+-- The shared argument and number helpers, for the modules that load this one.
+p.asText, p.given, p.blank, p.figure, p.commas = V.asText, V.given, V.blank, V.figure, V.commas
 
--- Digits with a comma between each three: 261,725.
-local function commas(value)
-    local text = figure(value)
-    local sign, whole, rest = text:match('^(%-?)(%d+)(.*)$')
-    whole = whole:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '')
-    return sign .. whole .. rest
-end
+-- A number to ten significant figures, whole ones exact; with commas between each three digits: 261,725.
+local figure, commas = V.figure, V.commas
 
 function KINDS.plain(value) return tostring(value or '') end
 function KINDS.name(value) return p.name(value) end

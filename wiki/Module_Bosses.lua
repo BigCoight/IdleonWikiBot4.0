@@ -18,19 +18,11 @@
 -- Module:GameTable/doc lists the helpers.
 
 local T = require('Module:GameTable')
+local Area = require('Module:Area')
 local PerLevel = require('Module:PerLevel')
 local p = T.subject('Bosses', {})
 
-local WORLD_NUMBER = {
-    ['Blunder Hills'] = 1, ['Yum-Yum Desert'] = 2, ['Yum Yum Desert'] = 2, ['Frostbite Tundra'] = 3,
-    ['Hyperion Nebula'] = 4, ["Smolderin' Plateau"] = 5, ['Spirited Valley'] = 6,
-    ['Shimmerfin Deep'] = 7,
-}
-
-local function given(value)
-    if value == nil or value == '' then return nil end
-    return value
-end
+local given = T.given
 
 --- A number written out in full: Numdisplay and Chancedisplay refuse an
 --- exponent below one and a signed one above it.
@@ -98,7 +90,7 @@ end
 
 local function worldLink(world)
     if not world then return nil end
-    local number = WORLD_NUMBER[world]
+    local number = Area.worldNumber(world)
     if not number then return '[[' .. world .. ']]' end
     return '[[Worlds#World ' .. number .. ' - ' .. world .. '|' .. world .. ']]'
 end

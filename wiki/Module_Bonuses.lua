@@ -181,7 +181,7 @@ local function textCell(bonus)
     -- A row that grows by tier reads every tier's amount, as Module:Alchemy writes a sigil's.
     if bonus.tiers then
         local each = {}
-        for at, one in ipairs(bonus.tiers) do each[at] = string.format('%.10g', one) end
+        for at, one in ipairs(bonus.tiers) do each[at] = T.amount(one) end
         fill['{'] = '(' .. table.concat(each, '/') .. ')'
     end
     -- What `{` reads where it is not a fill (a gemstone's `+`).

@@ -61,7 +61,7 @@ layout.opponents = {
             field = 'bonus',
             role = 'long',
             fill = {
-                ['{'] = { kind = 'number', field = 'amount', format = '%.10g' },
+                ['{'] = { kind = 'number', field = 'amount' },
                 ['}'] = { kind = 'number', field = 'amount', format = '%.2f', scale = 0.01, offset = 1 },
             },
         },

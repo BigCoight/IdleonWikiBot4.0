@@ -9,15 +9,13 @@
 --          the ItemSourceData Cargo table.
 -- p.count  how many source rows the data holds. For checking a run landed.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:ItemSource/data.json')
 local p = {}
 
 -- An absent field and an empty one mean the same thing to Cargo, so a field a
 -- row does not carry is written as nothing rather than guessed at.
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 -- The parameters ItemSourceStore takes, in the order it declares them.
 -- Named once so the call below cannot drift from the template by a typo in one

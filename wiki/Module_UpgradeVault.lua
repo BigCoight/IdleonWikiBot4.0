@@ -119,7 +119,6 @@ layout.upgrades = {
                         field = 'cost_scaling',
                         before = "<br>'''Increment:''' ",
                         after = 'x',
-                        format = '%.10g',
                     },
                     {
                         kind = 'coins',
@@ -183,7 +182,6 @@ layout.glimbo = {
                 field = 'cost_growth',
                 before = "'''Cost Growth:''' ",
                 after = 'x a trade',
-                format = '%.10g',
             },
         },
         {

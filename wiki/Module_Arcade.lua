@@ -20,13 +20,9 @@
 --          its price and currency, and what a bonus is multiplied by there.
 
 local T = require('Module:GameTable')
-local T = require('Module:GameTable')
 local p = T.subject('Arcade', {})
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     local out = {}
@@ -58,16 +54,7 @@ end
 --
 -- Not {{Numdisplay}}, which writes 285 K above a hundred thousand. A price is
 -- given exactly.
-local function commas(number)
-    local digits = tostring(number or ''):gsub('[^%d]', '')
-    if digits == '' then return '' end
-    local said = digits
-    local more
-    repeat
-        said, more = said:gsub('^(%d+)(%d%d%d)', '%1,%2')
-    until more == 0
-    return said
-end
+local commas = T.commas
 
 -- A bonus as the given rotation showed it: the earliest `history` entry that ends
 -- at or after the rotation replaces the fields it names, and a bonus no entry

@@ -50,9 +50,7 @@ function p.seeds(frame)
             { id = 'crops', head = 'Available Crops Amount' }, { id = 'note', head = 'Notes' } }, rows = rows })
 end
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
+local figure = T.figure
 
 -- A land rank upgrade's bonus: its value per level, or a curve reaching
 -- curveMost times its value; the repository's curve where the data gives it.
@@ -166,10 +164,6 @@ local function inMarket(market, at)
     return at <= DAY_MARKET
 end
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
-
 -- An upgrade's text with its per-level amount: { is the amount, } a multiplier
 -- of 1 plus the amount in hundredths (the game writes the x after it).
 local function marketText(one)
@@ -195,7 +189,7 @@ function p.market(frame)
             local cost = "'''Base Cost:''' " .. T.amount(one.cost)
             if market == 'day' then cost = cost .. ' {{Icons|FarmCrop' .. string.format('%d', one.cropId) .. '|20}}' end
             lines[#lines + 1] = cost
-            if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. figure(one.costExponent) .. 'x/Lvl' end
+            if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. T.amount(one.costExponent) .. 'x/Lvl' end
             -- Typed a level, its costs from the bot's formula, before the Emperor's and
             -- the Exotic Market's cuts. The Day Market's crop changes with the level,
             -- so it shows the next level's count only.
@@ -283,9 +277,8 @@ function p.organicLabels(frame)
     local one = T.values('Farming', 'organic') or {}
     if not one.bonus then return '' end
     return frame:preprocess('An Organic Label put on an Exotic Market upgrade multiplies its bonus by {{Numdisplay|' ..
-        string.format('%.10g', one.bonus) .. '}}x and the levels each purchase gives it by {{Numdisplay|' ..
-        string.format('%.10g', one.levels) .. '}}x, rounded up. Each label held can be put on one upgrade.')
+        figure(one.bonus) .. '}}x and the levels each purchase gives it by {{Numdisplay|' ..
+        figure(one.levels) .. '}}x, rounded up. Each label held can be put on one upgrade.')
 end
-
 
 return p

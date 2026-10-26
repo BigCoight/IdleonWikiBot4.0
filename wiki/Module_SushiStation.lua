@@ -21,10 +21,7 @@ local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
 local p = T.subject('SushiStation', {})
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     -- `expandTemplate` passes each value as it is, and one call per row keeps
@@ -161,7 +158,7 @@ function p.upgrades(frame)
             if one.dollarCurve then
                 fill['$'] = PerLevel.text(one.dollarCurve)
             elseif one.dollarValue then
-                fill['$'] = string.format('%.10g', one.dollarValue)
+                fill['$'] = T.figure(one.dollarValue)
             elseif one.dollarReadsSave then
                 text = withoutReadouts(text)
             end

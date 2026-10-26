@@ -1,3 +1,4 @@
+local V = require('Module:Values')
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
@@ -55,9 +56,7 @@ local function lines(text)
     return (mw.ustring.gsub(said, '^<br>', ''))
 end
 
-local function blank(value)
-    return value == nil or value == '' or value == '0'
-end
+local blank = V.blank
 
 --- One row, or nothing where there is no value to show.
 local function row(out, label, value)
@@ -155,7 +154,7 @@ local function filled(effect, bonus)
     local number = tonumber(bonus) or 0
     local whole = (number % 1 == 0) and string.format('%d', number) or tostring(number)
     local said = effect:gsub('{', whole)
-    return (said:gsub('}', string.format('%.10g', 1 + number / 100)))
+    return (said:gsub('}', V.figure(1 + number / 100)))
 end
 
 -- `Module:SetTable` draws the same sentence for a whole set.

@@ -83,7 +83,6 @@ layout.kid = {
                         field = 'cost_growth',
                         before = "<br>'''Increment: ''' ",
                         after = 'x',
-                        format = '%.10g',
                     },
                 },
             },
@@ -142,9 +141,7 @@ local function reader()
     return notes
 end
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
+local figure = T.figure
 
 -- Coral i is drawn as the reef's picture of it: the wiki's file of it, by i.
 

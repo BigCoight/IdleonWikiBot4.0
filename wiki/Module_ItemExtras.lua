@@ -14,13 +14,11 @@
 -- p.store  emits every row of all seven. Data:ItemExtras calls this.
 -- p.count  how many rows each block holds. For checking a run landed.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:ItemExtras/data.json')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 -- Each block: the key it is under, the template that stores it, and the
 -- parameters that template takes in the order it declares them. Named once so a

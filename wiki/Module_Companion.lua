@@ -13,10 +13,7 @@
 local T = require('Module:GameTable')
 local p = T.subject('Companion', {})
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 -- The upgraded copy's effect as stored: where the game's text for it is the
 -- companion's own, it says so, so the row shows both and the table's own test (an

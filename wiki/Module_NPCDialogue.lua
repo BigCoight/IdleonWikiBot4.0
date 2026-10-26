@@ -17,13 +17,11 @@
 -- the wiki's template limits, split it here: give p.store an optional world or
 -- first-letter argument and call it once per group from separate data pages.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:NPCDialogue/data.json')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 function p.store(frame)
     local out = {}

@@ -15,7 +15,6 @@
 -- p.problems            the notes that match no area, for Data:Area Notes
 -- p.index               every area by name and by world, for Module:AreaMapDisplay
 
-
 local T = require('Module:GameTable')
 local p = T.subject('Area', {})
 
@@ -36,15 +35,35 @@ local TEMPLATE_OTHER = [=[&lt;circle cx=&quot;%s&quot; cy=&quot;%s&quot; r=&quot
 local TEMPLATE_ENEMY = [=[&lt;b class='SubHeader'&gt;The %s map&lt;/b&gt;&lt;i class='HeaderImage'&gt;&lt;img src='{{filepath:%s}}'&gt;&lt;/i&gt;]=]
 local TEMPLATE_MISSING = [=[&lt;span style=&quot;color: red; font-weight: bold; font-size: larger;&quot;&gt;No area is named `%s`. Check for typo.&lt;/span&gt;]=]
 
-local function given(value)
-    if value == nil or value == '' then return nil end
-    return value
-end
+local given = T.given
 
 --- A name as a key: the case and the apostrophe's spelling do not matter.
 local function key(name)
     name = mw.text.decode(mw.text.trim(name or ''))
     return mw.ustring.lower(name)
+end
+
+--- A world's name as a key: the case, hyphens and spaces do not matter, so
+--- "Yum Yum Desert" and "Yum-Yum Desert" are one world.
+local function worldKey(name)
+    return (mw.ustring.lower(mw.text.trim(name or '')):gsub('[%s%-]+', ' '))
+end
+
+--- The number of the world a name spells, or nil.
+function p.worldNumber(name)
+    local wanted = worldKey(name)
+    for _, world in ipairs(T.rows('Area', 'worlds')) do
+        if worldKey(world.name) == wanted then return world.world end
+    end
+    return nil
+end
+
+--- The name of world number n as the wiki titles it, or nil.
+function p.worldName(number)
+    for _, world in ipairs(T.rows('Area', 'worlds')) do
+        if world.world == number then return world.name end
+    end
+    return nil
 end
 
 local index

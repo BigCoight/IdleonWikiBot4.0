@@ -94,7 +94,7 @@ layout.lenses = {
             head = 'Effect',
             id = 'effect',
             field = 'description',
-            fill = { ['{'] = { kind = 'number', field = 'lens_fill', format = '%.10g' } },
+            fill = { ['{'] = { kind = 'number', field = 'lens_fill' } },
         },
     },
 }

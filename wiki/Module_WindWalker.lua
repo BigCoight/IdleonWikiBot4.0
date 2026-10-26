@@ -25,7 +25,7 @@ layout.abominations = {
             head = 'Upgrade',
             id = 'bonus',
             field = 'bonus',
-            fill = { ['{'] = { kind = 'number', field = 'value', format = '%.10g' } },
+            fill = { ['{'] = { kind = 'number', field = 'value' } },
         },
         {
             kind = 'picture',
@@ -96,7 +96,6 @@ layout.compass = {
                                 field = 'growth',
                                 before = "<br>'''Increment: '''",
                                 after = "&times;<br>'''Total Cost: '''",
-                                format = '%.10g',
                             },
                             { kind = 'amount', field = 'cost_to_max', empty = '&mdash;' },
                         },

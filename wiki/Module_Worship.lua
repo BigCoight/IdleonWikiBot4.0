@@ -111,7 +111,7 @@ layout.towers = {
             each = {
                 kind = 'text',
                 field = 'text',
-                fill = { ['{'] = { kind = 'number', field = 'value', format = '%.10g' } },
+                fill = { ['{'] = { kind = 'number', field = 'value' } },
             },
             sep = '<br>',
         },

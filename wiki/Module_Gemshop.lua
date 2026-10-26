@@ -19,10 +19,7 @@
 local T = require('Module:GameTable')
 local p = T.subject('Gemshop', {})
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     local out = {}

@@ -20,10 +20,7 @@ local p = T.subject('Tome', {})
 -- The tome's lines, each its name, key, place, unlock level and points.
 local function lines() return T.rows('Tome', 'lines') end
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     local out = {}
@@ -83,9 +80,7 @@ function p.count()
     return found
 end
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
+local figure = T.figure
 
 -- ⌊points ÷ step⌋^power, or ⌊(points − from) ÷ step⌋^power.
 local function points(from, step, power)
@@ -143,7 +138,6 @@ function p.bonuses(frame)
         rows = rows, columns = { { id = 'bonus', head = 'Bonus' }, { id = 'effect', head = 'Effect' },
             { id = 'source', head = 'Source' } } })
 end
-
 
 -- The Tome's nametag claim resets: the interval the page is drawn in and the
 -- next 12, each from the moment it starts (interval x the game's length, UTC).

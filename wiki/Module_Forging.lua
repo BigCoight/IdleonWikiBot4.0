@@ -104,7 +104,7 @@ function p.value(frame)
     if not VALUES[name] or not cards or cards[name] == nil then
         return '<span class="error">Module:Forging: no value ' .. mw.text.nowiki(name) .. '</span>'
     end
-    return frame:preprocess('{{Numdisplay|' .. string.format('%.10g', cards[name]) .. '}}')
+    return frame:preprocess('{{Numdisplay|' .. T.figure(cards[name]) .. '}}')
 end
 
 return p

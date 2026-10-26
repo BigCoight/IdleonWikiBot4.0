@@ -142,8 +142,8 @@ function p.bosses(frame)
         tabs[#tabs + 1] = { name = one.name, body = frame:preprocess('{{WeeklyBoss|name=' .. one.name ..
             '\n|requirements=' ..
             -- Plain figures: the box computes each difficulty's health from them.
-            table.concat(requires) .. '\n|health=' .. string.format('%.10g', one.health) .. '\n|healthmulti=' ..
-            string.format('%.10g', one.healthMulti) .. '\n}}') }
+            table.concat(requires) .. '\n|health=' .. T.figure(one.health) .. '\n|healthmulti=' ..
+            T.figure(one.healthMulti) .. '\n}}') }
     end
     return T.tabs(frame, { tabs = tabs })
 end

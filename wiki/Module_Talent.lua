@@ -303,7 +303,7 @@ local function coded(T, book)
         for _, name in ipairs(book.monsters) do names[#names + 1] = name end
         return 'Dropped by ' .. mw.text.listToText(names, ', ', ' or ') .. ' at ' .. T.chance(book.chance)
             .. ' once merit ' .. book.meritRow .. ' of the World ' .. book.meritWorld .. ' merit shop is bought'
-            .. ' (+' .. string.format('%.10g', book.perPurchase) .. '% per purchase)'
+            .. ' (+' .. T.amount(book.perPurchase) .. '% per purchase)'
     end
     if book.island then
         return book.island .. ' shop' .. (book.chance and (', ' .. T.chance(book.chance) .. ' a purchase') or '')

@@ -71,8 +71,8 @@ layout.gifts = {
             id = 'description',
             field = 'description',
             fill = {
-                ['{'] = { kind = 'number', field = 'bonus', format = '%.10g' },
-                ['}'] = { kind = 'number', field = 'bonus', format = '%.10g', scale = 0.01, offset = 1 },
+                ['{'] = { kind = 'number', field = 'bonus' },
+                ['}'] = { kind = 'number', field = 'bonus', scale = 0.01, offset = 1 },
             },
         },
     },
@@ -87,7 +87,7 @@ layout.bonuses = {
             head = 'Bonus per Level',
             id = 'bonus',
             field = 'bonus',
-            fill = { ['{'] = { kind = 'number', field = 'bonus_per_level', format = '%.10g' } },
+            fill = { ['{'] = { kind = 'number', field = 'bonus_per_level' } },
         },
     },
 }
