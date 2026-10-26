@@ -29,6 +29,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import js_truthy
 from idleonwikibot.core.extract.facts import Fact
@@ -226,11 +227,6 @@ def rule_cost(
         raise RuleRefused(f"{rule.name}: {type(error).__name__}: {error}") from error
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", "replace") if raw is not None else ""
-
-
 def _subtree(node: Node) -> list[Node]:
     found, stack = [], [node]
     while stack:
@@ -238,12 +234,6 @@ def _subtree(node: Node) -> list[Node]:
         found.append(one)
         stack.extend(one.named_children)
     return found
-
-
-def _bare(node: Node) -> Node:
-    while node.type == "parenthesized_expression" and node.named_children:
-        node = node.named_children[0]
-    return node
 
 
 class _Writer:
@@ -269,7 +259,7 @@ class _Writer:
         self.level = found
 
     def refuse(self, node: Node, why: str) -> RuleRefused:
-        return RuleRefused(f"{self.rule.name}: {why}: `{_text(node)[:120]}`")
+        return RuleRefused(f"{self.rule.name}: {why}: `{nodes.own_text(node)[:120]}`")
 
     # -- names ---------------------------------------------------------
 
@@ -277,7 +267,7 @@ class _Writer:
         """``node``'s term name for this row: each index worked out where it can be
         (``OptionsListAccount[254 + t | 0]`` is ``OptionsListAccount[254]`` on row 0),
         and a local standing for an attribute read as the attribute."""
-        node = _bare(node)
+        node = nodes.unwrapped(node)
         if node.type == "subscript_expression":
             target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
             owner = self.name(target) if target is not None else None
@@ -296,7 +286,7 @@ class _Writer:
 
     def index(self, node: Node) -> str | None:
         """An index's value for this row, as a name writes it; None where it reads the level or cannot run."""
-        key = (node.start_byte, node.end_byte, _text(node))
+        key = (node.start_byte, node.end_byte, nodes.own_text(node))
         if key not in self._indices:
             worked: str | None = None
             if not any(self.name(one) in self.symbols for one in _subtree(node)):
@@ -317,7 +307,7 @@ class _Writer:
         found = self.name(node)
         if found is not None and (found == self.level or found in self.symbols):
             return True
-        if node.type == "identifier" and _text(node) in self.aliases:
+        if node.type == "identifier" and nodes.own_text(node) in self.aliases:
             return True
         return any(self.depends(child) for child in node.named_children)
 
@@ -351,7 +341,7 @@ class _Writer:
             condition = node.child_by_field_name("condition")
             then, other = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
             assert condition is not None and then is not None
-            test = _bare(condition)
+            test = nodes.unwrapped(condition)
             if test.type == "sequence_expression":
                 *effects, test = test.named_children
                 for one in effects:
@@ -369,7 +359,7 @@ class _Writer:
 
     def head(self, node: Node) -> str:
         """The rule's outermost chain: flat steps first, then the formula."""
-        node = _bare(node)
+        node = nodes.unwrapped(node)
         if node.type == "sequence_expression":
             *effects, last = node.named_children
             for one in effects:
@@ -400,12 +390,12 @@ class _Writer:
         ``&&`` and ``||`` drop the parts this row decides; two comparisons on the
         level in one test are refused.
         """
-        node = _bare(node)
+        node = nodes.unwrapped(node)
         if not self.depends(node):
             return self.truthy(node)
         if node.type != "binary_expression":
             raise self.refuse(node, "a level test the gadget cannot write")
-        operator = _text(node.child_by_field_name("operator") or node)
+        operator = nodes.own_text(node.child_by_field_name("operator") or node)
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         assert left is not None and right is not None
         if operator in {"&&", "||"}:
@@ -422,17 +412,17 @@ class _Writer:
 
     def exact_level(self, condition: Node) -> tuple[int, bool] | None:
         """``(level, is ==)`` where ``condition`` tests the level against one whole number."""
-        condition = _bare(condition)
+        condition = nodes.unwrapped(condition)
         if condition.type != "binary_expression":
             return None
-        operator = _text(condition.child_by_field_name("operator") or condition)
+        operator = nodes.own_text(condition.child_by_field_name("operator") or condition)
         if operator not in {"==", "===", "!=", "!=="}:
             return None
         left, right = condition.child_by_field_name("left"), condition.child_by_field_name("right")
         if left is None or right is None:
             return None
         for side, other in ((left, right), (right, left)):
-            if self.name(_bare(side)) == self.level and not self.depends(other):
+            if self.name(nodes.unwrapped(side)) == self.level and not self.depends(other):
                 value = self.value(other)
                 if float(value).is_integer():
                     return int(value), operator in {"==", "==="}
@@ -462,14 +452,14 @@ class _Writer:
         if kind == "parenthesized_expression":
             return self.write(node.named_children[0])
         if kind == "binary_expression":
-            operator = _text(node.child_by_field_name("operator") or node)
+            operator = nodes.own_text(node.child_by_field_name("operator") or node)
             if operator not in _ARITHMETIC:
                 raise self.refuse(node, f"a level test `{operator}` outside a branch")
             left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
             assert left is not None and right is not None
             return f"({self.write(left)} {operator} {self.write(right)})"
         if kind == "unary_expression":
-            operator = _text(node.child_by_field_name("operator") or node)
+            operator = nodes.own_text(node.child_by_field_name("operator") or node)
             argument = node.child_by_field_name("argument")
             assert argument is not None
             if operator == "-":
@@ -491,8 +481,8 @@ class _Writer:
         callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
         if callee is None or arguments is None or callee.type != "member_expression":
             raise self.refuse(node, "a call the gadget cannot write")
-        method = _text(callee.child_by_field_name("property") or callee)
-        receiver = _text(callee.child_by_field_name("object") or callee)
+        method = nodes.own_text(callee.child_by_field_name("property") or callee)
+        receiver = nodes.own_text(callee.child_by_field_name("object") or callee)
         args = arguments.named_children
         if method in _PASSING and args:
             return self.write(args[0])
@@ -524,7 +514,7 @@ class _Writer:
 
     def effect(self, node: Node) -> None:
         """An expression run for what it assigns."""
-        node = _bare(node)
+        node = nodes.unwrapped(node)
         if node.type == "sequence_expression":
             for one in node.named_children:
                 self.effect(one)
@@ -543,7 +533,7 @@ class _Writer:
             self.effect(then if self.truthy(condition) else other)
             return
         if node.type == "binary_expression":
-            operator = _text(node.child_by_field_name("operator") or node)
+            operator = nodes.own_text(node.child_by_field_name("operator") or node)
             left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
             if operator in {"&&", "||"} and left is not None and right is not None:
                 if self.depends(left):
@@ -558,10 +548,10 @@ class _Writer:
 
     def assign(self, target: Node, value: Node) -> None:
         """``target = value``: run where it reads no level, else kept as formula text."""
-        local = _text(target) if target.type == "identifier" else None
+        local = nodes.own_text(target) if target.type == "identifier" else None
         named = self.name(value)
         if local is not None and named is not None and named.isidentifier() \
-                and _bare(value).type == "call_expression" and named not in self.runner.bindings:
+                and nodes.unwrapped(value).type == "call_expression" and named not in self.runner.bindings:
             # `e = getGameAttribute("DNSM")`: the local stands for the attribute.
             self.aliases[local] = named
             return

@@ -20,7 +20,8 @@ from idleonwikibot.core.bonuses.text_effect import (
     mismatches,
     scaled,
 )
-from idleonwikibot.core.wiki.effect_notes import listed, mismatch_note
+from idleonwikibot.core.wiki.effect_notes import mismatch_note
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.models.world5.sailing_artifact import SailingArtifact

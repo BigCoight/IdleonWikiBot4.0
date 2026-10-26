@@ -36,7 +36,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.core.wiki.files import ImageIndex, open_picture
 from idleonwikibot.models.world5.sailing_island import SailingIsland
 
 #: The wiki's file for the map.
@@ -91,17 +91,17 @@ def compose(islands: Sequence[SailingIsland], images: ImageIndex) -> SailingMap:
         if None in (island.map_x, island.map_y, island.dock_x, island.dock_y):
             raise MissingPlacement(f"island {number}, {island.name}, has no place on the map")
     used: list[str] = [BACKGROUND]
-    picture = _open(images, BACKGROUND)
+    picture = open_picture(images, BACKGROUND)
     for index, sprite, at in NEW_ISLANDS:
         if index < len(islands):
-            picture.alpha_composite(_open(images, sprite), _onto(at))
+            picture.alpha_composite(open_picture(images, sprite), _onto(at))
             used.append(sprite)
-    dock = _open(images, DOCK)
+    dock = open_picture(images, DOCK)
     used.append(DOCK)
     for island in islands:
         at = (int(island.dock_x or 0) + DOCK_OFFSET[0], int(island.dock_y or 0) + DOCK_OFFSET[1])
         picture.alpha_composite(dock, _onto(at))
-    digits = {str(n): _open(images, DIGIT.format(n)) for n in range(10)}
+    digits = {str(n): open_picture(images, DIGIT.format(n)) for n in range(10)}
     used += [DIGIT.format(n) for n in range(10)]
     for number, island in enumerate(islands, start=1):
         label = _label(str(number), digits)
@@ -138,12 +138,6 @@ def write(drawn: SailingMap, folder: Path, version: str) -> Path:
     }
     manifest.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
     return manifest
-
-
-def _open(images: ImageIndex, key: str) -> Image.Image:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return Image.open(images.root / images.written[key]).convert("RGBA")
 
 
 def _onto(at: tuple[int, int]) -> tuple[int, int]:

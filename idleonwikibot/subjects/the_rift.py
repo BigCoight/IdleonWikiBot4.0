@@ -16,13 +16,10 @@ from typing import Any
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.rift_bonus import RiftBonus
 from idleonwikibot.repos.world4.rift_level_repo import RiftBonusDetailRepo, RiftLevelRepo
-
-
-def _said(text: object) -> str:
-    return str(text).replace("_", " ")
 
 
 def _challenges(source: Source) -> list[dict[str, Any]]:
@@ -30,10 +27,10 @@ def _challenges(source: Source) -> list[dict[str, Any]]:
 
     def monster(key: str) -> str:
         one = monsters.get(key)
-        return _said(one.name) if one is not None else key
+        return spaced(one.name) if one is not None else key
 
     return [
-        {"level": one.level, "monster": monster(one.monster), "health": one.health, "task": _said(one.task)}
+        {"level": one.level, "monster": monster(one.monster), "health": one.health, "task": spaced(one.task)}
         for one in source.repo(RiftLevelRepo).as_list
     ]
 
@@ -41,8 +38,8 @@ def _challenges(source: Source) -> list[dict[str, Any]]:
 def _bonuses(source: Source) -> list[dict[str, Any]]:
     bonuses = source.repo(RiftBonus)
     return [
-        {"bonus": one.index + 1, "name": _said(one.name), "opensAt": one.opens_at,
-         "description": _said(one.description) if one.description is not None else None}
+        {"bonus": one.index + 1, "name": spaced(one.name), "opensAt": one.opens_at,
+         "description": spaced(one.description) if one.description is not None else None}
         for row in bonuses.as_list
         if (one := bonuses.part(row, RiftBonusDetailRepo)) is not None
     ]

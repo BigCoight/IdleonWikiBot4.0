@@ -42,13 +42,6 @@ def _rows(subject: type[Subject], table: str, version: Version) -> list[dict[str
     return rows
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(
-        builder(Source.for_version(version), version.version).text
-    )
-    return payload
-
-
 def test_bonus_ballot(cut: Callable[..., Version]) -> None:
     bonuses = _rows(BonusBallot, "bonuses", cut())
     # Entry 0 is a copy of entry 1 the ballot never offers.

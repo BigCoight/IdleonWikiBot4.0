@@ -13,7 +13,7 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki import numbers
-from idleonwikibot.core.wiki.numbers import Template, Unwritable
+from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure, whole_or_float
 from idleonwikibot.core.wiki.values import reading
 from idleonwikibot.repos.registry import all_repositories
 
@@ -147,3 +147,27 @@ def test_a_price_is_not_abbreviated() -> None:
 def test_an_entry_carries_its_evidence() -> None:
     for where, choice in numbers.choices().items():
         assert choice.source.strip(), where
+
+
+class TestPositionalWriter:
+    def test_a_small_value_is_written_in_digits_not_an_exponent(self) -> None:
+        assert figure(2e-09) == "0.000000002"
+
+    def test_a_large_value_is_written_in_digits_not_an_exponent(self) -> None:
+        assert figure(1.5e10) == "15000000000"
+
+    def test_a_value_inside_the_digits_is_unchanged(self) -> None:
+        assert figure(0.0125) == "0.0125"
+        assert figure(3.0) == "3"
+
+    def test_the_figures_kept_are_the_ones_asked_for(self) -> None:
+        assert figure(1 / 3, 4) == "0.3333"
+
+    def test_a_value_that_is_not_a_number_is_refused(self) -> None:
+        with pytest.raises(Unwritable):
+            figure(float("inf"))
+
+    def test_a_whole_value_is_an_int_and_the_rest_stay_floats(self) -> None:
+        assert whole_or_float("160.0") == 160
+        assert isinstance(whole_or_float(160.0), int)
+        assert whole_or_float(0.5) == 0.5

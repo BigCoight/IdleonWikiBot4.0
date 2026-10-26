@@ -23,9 +23,10 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
@@ -40,12 +41,6 @@ from idleonwikibot.repos.world7.worship_tower_trait_repo import WorshipTowerTrai
 
 #: A level-up material the game leaves empty.
 BLANK = "Blank"
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def _screen(source: Source) -> Any:
@@ -74,12 +69,12 @@ def _towers(source: Source) -> list[dict[str, Any]]:
     for at, trait in enumerate(source.repo(WorshipTowerTraitRepo).as_list):
         tower = buildings[first + at]
         out.append({
-            "name": said(tower.name),
-            "text": said(tower.description),
+            "name": spaced(tower.name),
+            "text": spaced(tower.description),
             "materials": [source.item_name(one.item) for one in tower.level_up_req if one.item != BLANK],
             "traits": [
-                {"text": said(trait.bonus), "value": trait.bonus_value},
-                {"text": said(trait.upgraded_bonus), "value": trait.upgraded_bonus_value},
+                {"text": spaced(trait.bonus), "value": trait.bonus_value},
+                {"text": spaced(trait.upgraded_bonus), "value": trait.upgraded_bonus_value},
             ],
         })
     return out
@@ -98,7 +93,7 @@ def _soul(source: Source) -> Callable[[str], str]:
 
     def soul(key: str) -> str:
         one = items.get(key)
-        return said(one.display_name) if one is not None else key
+        return spaced(one.display_name) if one is not None else key
 
     return soul
 
@@ -107,12 +102,12 @@ def _prayers(source: Source) -> list[dict[str, Any]]:
     soul = _soul(source)
     return [
         {
-            "name": said(one.name),
+            "name": spaced(one.name),
             "soul": soul(one.soul),
             "wave": one.unlock_wave,
-            "bonus": said(one.bonus),
+            "bonus": spaced(one.bonus),
             "bonusValue": one.base_quantity,
-            "curse": said(one.curse),
+            "curse": spaced(one.curse),
             "curseValue": one.curse_quantity_per_level,
             "maxLevel": one.max_level,
         }
@@ -130,7 +125,7 @@ def prayer_range(text: str, value: float | None, most: float) -> str | None:
     """From level 1 to the prayer's highest level; none where the text has no value to fill."""
     if "{" not in text or value is None:
         return None
-    return f"{value:.10g} - {value * max(1, 1 + (most - 1) / 10):.10g}"
+    return f"{figure(value)} - {figure(value * max(1, 1 + (most - 1) / 10))}"
 
 
 class Worship(Subject):

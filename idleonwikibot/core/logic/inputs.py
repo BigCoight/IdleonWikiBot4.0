@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.repos.overrides import PROPOSED, LogicInput, logic_inputs
 
 #: Marks a name nobody has confirmed. Plain text, so it survives a copy-paste
@@ -66,15 +67,15 @@ def assigned_names(body: Node) -> set[str]:
         if node.type in ("assignment_expression", "augmented_assignment_expression"):
             left = node.child_by_field_name("left")
             if left is not None and left.type == "identifier":
-                found.add(_name(left))
+                found.add(own_text(left))
         elif node.type == "variable_declarator":
             name = node.child_by_field_name("name")
             if name is not None and name.type == "identifier":
-                found.add(_name(name))
+                found.add(own_text(name))
         elif node.type == "update_expression":
             for child in node.named_children:
                 if child.type == "identifier":
-                    found.add(_name(child))
+                    found.add(own_text(child))
     return found
 
 
@@ -145,13 +146,13 @@ def _read_before_written(body: Node, name: str) -> bool:
     targets: set[tuple[int, int]] = set()
     for node in nodes:
         for target in _written_targets(node):
-            if _name(target) == name:
+            if own_text(target) == name:
                 writes.append(node.start_byte)
                 targets.add((target.start_byte, target.end_byte))
     if not writes:
         return False
     for node in nodes:
-        if node.type != "identifier" or _name(node) != name:
+        if node.type != "identifier" or own_text(node) != name:
             continue
         if (node.start_byte, node.end_byte) in targets:
             continue
@@ -171,11 +172,6 @@ def _written_targets(node: Node) -> list[Node]:
     if node.type == "update_expression":
         return [c for c in node.named_children if c.type == "identifier"]
     return []
-
-
-def _name(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", "replace") if raw is not None else ""
 
 
 def names_for(

@@ -33,7 +33,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.facts.world7.table_rules import SNEAKING_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
     SneakingGemstone,
@@ -71,12 +71,6 @@ FIGURE_KEYS = {
 }
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _kind(item: SneakingItem | None) -> str:
     """The item's kind, as the tables group items."""
     return item.kind.value if item is not None else ""
@@ -97,7 +91,7 @@ def _drops(source: Source) -> dict[str, list[dict[str, Any]]]:
             "rank": one.rank,
         }
         if one.class_name is not None:
-            drop["className"] = said(one.class_name).title()
+            drop["className"] = spaced(one.class_name).title()
         out.setdefault(key, []).append(drop)
     return out
 
@@ -108,12 +102,12 @@ def _floors(source: Source, gear: dict[str, SneakingItem]) -> list[dict[str, Any
     for key, one in source.repo(SneakingMasteryLootRepo).items():
         entry: dict[str, Any] = {
             "id": key,
-            "name": said(one.item_name or key),
+            "name": spaced(one.item_name or key),
             "kind": _kind(gear.get(key)),
             "rank": one.rank,
         }
         if one.class_name is not None:
-            entry["className"] = said(one.class_name).title()
+            entry["className"] = spaced(one.class_name).title()
         added.setdefault(one.floor, []).append(entry)
     return [
         {
@@ -125,7 +119,7 @@ def _floors(source: Source, gear: dict[str, SneakingItem]) -> list[dict[str, Any
             "loot": [
                 {
                     "id": loot.item,
-                    "name": said(loot.item_name or loot.item),
+                    "name": spaced(loot.item_name or loot.item),
                     "kind": _kind(gear.get(loot.item)),
                 }
                 for loot in floor.loot
@@ -174,15 +168,15 @@ def _unlocks(source: Source, upgrade: int | None) -> dict[str, Any]:
     if found is not None and found.lab_bonus is not None:
         bonuses = source.repo(LabBonusRepo).as_list
         if 0 <= found.lab_bonus < len(bonuses):
-            out["labBonus"] = said(bonuses[found.lab_bonus].name)
+            out["labBonus"] = spaced(bonuses[found.lab_bonus].name)
     if found is not None and found.set_list == ISLAND_COUNTS and found.set_at[1:] == [COUNT_COLUMN]:
         island = next((one for one in islands(source) if one["index"] == found.set_at[0]), None)
         if island is not None:
-            out["island"] = said(island["name"])
-            out["artifacts"] = [said(name) for name in island["artifacts"]]
+            out["island"] = spaced(island["name"])
+            out["artifacts"] = [spaced(name) for name in island["artifacts"]]
     if found is not None and found.range_from is not None and found.range_to is not None:
         jewels = source.repo(LabJewelRepo).as_list
-        out["jewels"] = [said(one.name) for one in jewels[found.range_from:found.range_to + 1]]
+        out["jewels"] = [spaced(one.name) for one in jewels[found.range_from:found.range_to + 1]]
     msa = next((one for one in source.repo(MsaBonusFacts).as_list
                 if one.gate == "emporium" and one.gate_index == upgrade), None)
     if msa is not None:
@@ -200,7 +194,7 @@ def _opening(upgrade: SneakingUpgrade) -> dict[str, Any]:
     if upgrade.position is not None:
         out["position"] = upgrade.position
     if upgrade.needs is not None:
-        out["needs"] = said(upgrade.needs)
+        out["needs"] = spaced(upgrade.needs)
     if upgrade.mastery_rank is not None:
         out["masteryRank"] = upgrade.mastery_rank
     if upgrade.coral_level_required is not None:
@@ -212,8 +206,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
     upgrades = source.repo(JadeEmporiumUpgrade)
-    jade = {said(one.name): said(one.bonus) for _key, one in upgrades.items()}
-    jade_index = {said(one.name): at for at, (_key, one) in enumerate(upgrades.items())}
+    jade = {spaced(one.name): spaced(one.bonus) for _key, one in upgrades.items()}
+    jade_index = {spaced(one.name): at for at, (_key, one) in enumerate(upgrades.items())}
     shop = sorted(
         (slot for one in upgrades.as_list if (slot := upgrades.part(one, JadeEmporiumOrderRepo)) is not None),
         key=lambda slot: slot.position,
@@ -244,8 +238,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         ],
         "upgrades": [
             {
-                "name": said(one.name),
-                "text": said(one.bonus),
+                "name": spaced(one.name),
+                "text": spaced(one.bonus),
                 "perLevel": one.bonus_per_level,
                 "costBase": one.cost_base,
                 "costExponent": one.cost_exponent,
@@ -261,22 +255,22 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         ],
         "emporium": [
             {
-                "name": said(slot.upgrade),
-                "text": jade.get(said(slot.upgrade), ""),
+                "name": spaced(slot.upgrade),
+                "text": jade.get(spaced(slot.upgrade), ""),
                 "price": slot.price,
-                **_unlocks(source, jade_index.get(said(slot.upgrade))),
+                **_unlocks(source, jade_index.get(spaced(slot.upgrade))),
             }
             for slot in shop
         ],
         "hats": [
-            {"id": key, "name": said(one.name), "drops": drops.get(key, [])}
+            {"id": key, "name": spaced(one.name), "drops": drops.get(key, [])}
             for key, one in items
             if isinstance(one, SneakingHat)
         ],
         "hands": [
             {
                 "id": key,
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "hand": one.hand_kind,
                 "base": one.base_value,
                 "drops": drops.get(key, []),
@@ -287,8 +281,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "charms": [
             {
                 "id": key,
-                "name": said(one.name),
-                "text": said(one.bonus),
+                "name": spaced(one.name),
+                "text": spaced(one.bonus),
                 "base": one.base_value,
                 "growth": one.growth,
                 # From level 0 to its limit, by the game's ItemStat.
@@ -304,28 +298,28 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "gems": [
             {
                 "id": key,
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "base": one.base_value,
                 "scale": one.scale,
                 "half": rules.gem_half if rules else None,
                 **({"curve": {**drawn, "counter": "gem"}}
                    if one.bonus_curve is not None and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
-                "text": said(labels[at]) if at < len(labels) else None,
+                "text": spaced(labels[at]) if at < len(labels) else None,
                 "drops": drops.get(key, []),
             }
             for at, (key, one) in enumerate((k, o) for k, o in items if isinstance(o, SneakingGemstone))
         ],
         "symbols": [
             # The model keeps the column as the game writes it (a string); the chance is a number.
-            {"id": key, "name": said(one.name), "chance": float(one.chance_multiplier)}
+            {"id": key, "name": spaced(one.name), "chance": float(one.chance_multiplier)}
             for key, one in items
             if isinstance(one, SneakingSymbol)
         ],
         "pristine": [
             {
                 "id": key,
-                "name": said(one.name),
-                "text": said(one.bonus),
+                "name": spaced(one.name),
+                "text": spaced(one.bonus),
                 "value": one.bonus_value,
             }
             for key, one in items

@@ -20,11 +20,13 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
@@ -37,13 +39,6 @@ from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
 from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: The bonuses ``Minehead("Mines_Opp")`` subtracts: Super Bit 66, the
 #: Equinox cloud 41 and Jade Emporium upgrade 45.
@@ -71,10 +66,10 @@ def _opponents(source: Source) -> list[dict[str, Any]]:
         fight = opponents.part(one, MineheadOpponentFightRepo)
         out.append({
             "order": one.position + 1,
-            "name": said(one.name),
-            "ordinal": said(one.ordinal),
-            "title": said(one.title),
-            "bonus": said(one.bonus),
+            "name": spaced(one.name),
+            "ordinal": spaced(one.ordinal),
+            "title": spaced(one.title),
+            "bonus": spaced(one.bonus),
             "amount": one.bonus_amount,
             "hitPoints": fight.hit_points if fight else None,
             "depthCharges": fight.depth_charges if fight else None,
@@ -95,7 +90,7 @@ def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
         return {}
     if fill.sentence is not None:
         words = {"dollarWords": fill.words, "dollarUnit": fill.unit} if fill.words is not None else {}
-        return {"text": said(fill.sentence), **words}
+        return {"text": spaced(fill.sentence), **words}
     if fill.words is not None:
         return {"dollarWords": fill.words, "dollarUnit": fill.unit}
     drawn = fitted_curve(fill.curve)
@@ -143,13 +138,6 @@ def _without_readout(text: str) -> str:
     return re.sub(r"\s*Based on your current [^@]*?\$x? Damage", "", text)
 
 
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    if len(items) <= 1:
-        return items[0] if items else ""
-    return ", ".join(items[:-1]) + " and " + items[-1]
-
-
 class Minehead(Subject):
     """Mr Minehead's upgrades and opponents."""
 
@@ -174,8 +162,8 @@ class Minehead(Subject):
             dollar = "curve" if "dollarCurve" in found else "words" if words else None
             # A most past 998 is no limit a player reaches: no To Max line.
             out.append({
-                "name": said(one.name), "max_level": one.max_level,
-                "text": found.get("text", said(one.description)),
+                "name": spaced(one.name), "max_level": one.max_level,
+                "text": found.get("text", spaced(one.description)),
                 "curve": curve("add", per=float(one.bonus_per_level)),
                 "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
                 "dollar_note": found.get("dollarNote"),
@@ -183,7 +171,7 @@ class Minehead(Subject):
                 "cost_formula": (minehead_cost_formula(source, at, float(one.cost_exponent), mine_cost, int(one.max_level))
                                  if mine_cost is not None and one.max_level != 1 else None),
                 "cost_max": one.max_level if one.max_level <= 998 else None,
-                "cost_note": f"Before discounts, at the server's mine cost of {mine_cost:.14g}." if mine_cost else None,
+                "cost_note": f"Before discounts, at the server's mine cost of {figure(mine_cost, 14)}." if mine_cost else None,
                 "research": rules.research_level(at) if rules else None,
             })
         return out
@@ -212,4 +200,4 @@ class Minehead(Subject):
         lowers = [f"''{one['name']}'' ({one['system']})" for one in _lowers(self.source)]
         if not lowers:
             return None
-        return f"Depth charges for a new account; {_listed(lowers)} each remove one."
+        return f"Depth charges for a new account; {listed(lowers)} each remove one."

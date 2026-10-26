@@ -24,11 +24,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
 from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.published import published
@@ -43,12 +44,6 @@ from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 FILLER = "filler"
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
     maps = source.repo(MapNameRepo).as_list
     out: dict[str, list[dict[str, Any]]] = {}
@@ -56,7 +51,7 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
         levels = out.setdefault(one.prefix, [])
         if not levels or levels[-1]["level"] != one.level:
             place = maps[one.map].name if one.map is not None and one.map < len(maps) else None
-            levels.append({"level": one.level, "map": said(place) if place is not None else None, "items": []})
+            levels.append({"level": one.level, "map": spaced(place) if place is not None else None, "items": []})
         levels[-1]["items"].append({"item": source.item_name(one.item), "chance": one.chance})
     return out
 
@@ -68,7 +63,7 @@ def _trophies(source: Source) -> dict[str, Any] | None:
     clouds = source.repo(EquinoxChallengeRepo).as_list
     return {
         "perDifficulty": [found.at(at) for at in range(1, found.difficulties + 1)],
-        "clouds": [{"challenge": said(clouds[at].challenge), "reward": said(clouds[at].reward)}
+        "clouds": [{"challenge": spaced(clouds[at].challenge), "reward": spaced(clouds[at].reward)}
                    for at in found.clouds if at < len(clouds)],
     }
 
@@ -79,7 +74,7 @@ def _tasks(source: Source) -> list[dict[str, Any]]:
     digits = source.repo(WeeklyBattleRules).only(published(WEEKLY_DIGIT_TASKS))
     counted = set(digits.tasks) if digits is not None else set()
     return [
-        {"text": said(one.desc), "requirement": said(one.requirement), "level": one.req_for50,
+        {"text": spaced(one.desc), "requirement": spaced(one.requirement), "level": one.req_for50,
          "least": digits.least(int(one.req_for50)) if digits is not None and at in counted else None}
         for at, one in enumerate(source.repo(WeeklyTaskRepo).as_list)
     ]
@@ -87,10 +82,10 @@ def _tasks(source: Source) -> list[dict[str, Any]]:
 
 def _shop(source: Source) -> list[dict[str, Any]]:
     return [
-        {"section": one.section.value, "name": said(one.name), "cost": one.cost,
+        {"section": one.section.value, "name": spaced(one.name), "cost": one.cost,
          "internal": str(one.internal_name),
          # A skin's text is the game's ``filler``: no text.
-         "text": None if said(one.description).lower() == FILLER else said(one.description),
+         "text": None if spaced(one.description).lower() == FILLER else spaced(one.description),
          "item": source.item_name(str(one.internal_name)) if one.grants_named_item else None}
         for one in source.repo(WeeklyBossShopRepo).as_list
     ]
@@ -98,7 +93,7 @@ def _shop(source: Source) -> list[dict[str, Any]]:
 
 def _bosses(source: Source) -> list[dict[str, Any]]:
     return [
-        {"name": said(one.name), "health": one.health, "healthMulti": one.health_multiplier,
+        {"name": spaced(one.name), "health": one.health, "healthMulti": one.health_multiplier,
          "requires": list(one.task_indices)}
         for one in source.repo(WeeklyBossRepo).as_list
     ]
@@ -138,10 +133,10 @@ class WeeklyBattles(Subject):
         out = []
         for one in self.source.repo(WeeklyBossActionRepo).as_list:
             kind = one.action_type.value
-            pow_ = "POW" if one.scaling == 1 else f"POW^{float(one.scaling):.10g}"
+            pow_ = "POW" if one.scaling == 1 else f"POW^{figure(float(one.scaling))}"
             out.append({
-                "type": kind, "type_caption": CAPTIONS.get(kind, kind), "text": said(one.description),
-                "amount": f"{{{float(one.max):.10g} × {pow_}}}" if one.max is not None else None,
+                "type": kind, "type_caption": CAPTIONS.get(kind, kind), "text": spaced(one.description),
+                "amount": f"{{{figure(float(one.max))} × {pow_}}}" if one.max is not None else None,
             })
         return out
 

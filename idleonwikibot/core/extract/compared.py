@@ -79,10 +79,11 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.indexes import Shape, shape_of, unwrap, walk
 from idleonwikibot.core.extract.paired import one_expression
 from idleonwikibot.core.extract.save_keys import find_save_entries
-from idleonwikibot.core.extract.writes import attribute_of, function_name, text_of
+from idleonwikibot.core.extract.writes import attribute_of, function_name
 
 #: The prefix the game's author's own callable blocks carry. The minifier leaves
 #: it alone, so it is the one thing separating a function somebody wrote from a
@@ -224,7 +225,7 @@ def find_comparisons(tree: Tree) -> Comparisons:
             )
             comparison.sites.append(
                 Site(
-                    index=text_of(unwrap(index)),
+                    index=nodes.own_text(unwrap(index)),
                     argument=spelled,
                     offset=node.start_byte,
                     function=function_name(node),
@@ -279,9 +280,9 @@ def _block_called(node: Node) -> str | None:
         return None
     if function.type == "member_expression":
         name = function.child_by_field_name("property")
-        spelled = text_of(name) if name is not None else ""
+        spelled = nodes.own_text(name) if name is not None else ""
     elif function.type == "identifier":
-        spelled = text_of(function)
+        spelled = nodes.own_text(function)
     else:
         return None
     return spelled[len(BLOCK) :] if spelled.startswith(BLOCK) else None
@@ -291,8 +292,8 @@ def _sub_expressions(index: Node) -> dict[str, Node]:
     """Every part of the index expression, by the text it is spelled with."""
     found: dict[str, Node] = {}
     for node in walk(index):
-        found.setdefault(text_of(unwrap(node)), node)
-    found.setdefault(text_of(unwrap(index)), index)
+        found.setdefault(nodes.own_text(unwrap(node)), node)
+    found.setdefault(nodes.own_text(unwrap(index)), index)
     return found
 
 
@@ -309,7 +310,7 @@ def _shared(given: list[Node], parts: dict[str, Node]) -> tuple[str, Node] | Non
         bare = unwrap(argument)
         if bare.type in LITERALS:
             continue
-        spelled = text_of(bare)
+        spelled = nodes.own_text(bare)
         if spelled in parts:
             return spelled, argument
     return None
@@ -319,7 +320,7 @@ def _leading_key(given: list[Node]) -> str | None:
     """The dispatch string a block is called with, where it takes one."""
     if not given or given[0].type != "string":
         return None
-    return text_of(given[0]).strip("\"'")
+    return nodes.own_text(given[0]).strip("\"'")
 
 
 def _against(index: Node, spelled: str) -> tuple[int, int] | None:
@@ -337,7 +338,7 @@ def _against(index: Node, spelled: str) -> tuple[int, int] | None:
     and a block boundary read off it would be wrong at both ends.
     """
     bare = unwrap(index)
-    if text_of(bare) == spelled:
+    if nodes.own_text(bare) == spelled:
         return 0, 1
     if bare.type != "binary_expression":
         return None
@@ -346,7 +347,7 @@ def _against(index: Node, spelled: str) -> tuple[int, int] | None:
     right = bare.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    written = text_of(operator)
+    written = nodes.own_text(operator)
     first, second = unwrap(left), unwrap(right)
     if written == "*":
         return _multiplied(first, second, spelled)
@@ -354,22 +355,22 @@ def _against(index: Node, spelled: str) -> tuple[int, int] | None:
         return None
     if _is_whole(second):
         inner = _against(first, spelled)
-        step = int(text_of(second)) * (-1 if written == "-" else 1)
+        step = int(nodes.own_text(second)) * (-1 if written == "-" else 1)
         return None if inner is None else (inner[0] + step, inner[1])
     if _is_whole(first) and written == "+":
         inner = _against(second, spelled)
-        return None if inner is None else (inner[0] + int(text_of(first)), inner[1])
+        return None if inner is None else (inner[0] + int(nodes.own_text(first)), inner[1])
     return None
 
 
 def _is_whole(node: Node) -> bool:
     """Whether this operand is a whole number written into the source."""
-    return node.type == "number" and text_of(node).isdigit()
+    return node.type == "number" and nodes.own_text(node).isdigit()
 
 
 def _multiplied(left: Node, right: Node, spelled: str) -> tuple[int, int] | None:
     """``3 * t`` against ``t``, which is a stride and not an offset."""
     for side, other in ((left, right), (right, left)):
-        if text_of(side) == spelled and _is_whole(other):
-            return 0, int(text_of(other))
+        if nodes.own_text(side) == spelled and _is_whole(other):
+            return 0, int(nodes.own_text(other))
     return None

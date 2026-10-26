@@ -26,6 +26,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -33,7 +34,7 @@ from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES, VAULT_MOST
 from idleonwikibot.facts.world7.table_rules import GLIMBO_COST
 from idleonwikibot.models.misc.max_level_rules import VaultMax, VaultMost
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.misc.upgrades.vault_most_upgrade_repo import VaultMostUpgradeRepo
@@ -41,12 +42,6 @@ from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRep
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 from idleonwikibot.subjects.bonuses import grant_entries
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def cost_formula(one: VaultUpgrade) -> str | None:
@@ -83,17 +78,13 @@ def _without_saved(line: str) -> str:
     return "" if re.search(r"[$~&]", line) else line
 
 
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
-
-
 def _extras(one: VaultUpgrade) -> str | None:
     """The bonus past the plain amount per level: more per level past some levels,
     and a multiplier every so many levels."""
-    parts = [f"+{_figure(more)} more per level past level {_figure(past)}" for more, past in one.extra_levels or []]
+    parts = [f"+{figure(more)} more per level past level {figure(past)}" for more, past in one.extra_levels or []]
     if one.every_levels:
         every, divisor = one.every_levels
-        parts.append(f"times (1 + {_figure(1 / divisor)} for every {_figure(every)} levels)")
+        parts.append(f"times (1 + {figure(1 / divisor)} for every {figure(every)} levels)")
     return ", ".join(parts) or None
 
 
@@ -197,7 +188,7 @@ class UpgradeVault(Subject):
         glimbo, listed = _traded(self.source), _most_upgrades(self.source)
         return {"vault": {
             "base": None, "adds": None, "most": None, "sources": sources,
-            "exemptNames": [said(one.name) for at, one in enumerate(vault)
+            "exemptNames": [spaced(one.name) for at, one in enumerate(vault)
                             if at not in glimbo and at not in listed and int(one.max_level) < rule.least],
         }}
 
@@ -235,22 +226,22 @@ class UpgradeVault(Subject):
         for at, one in enumerate(self.source.repo(VaultUpgradeRepo).as_list):
             if not isinstance(one, VaultUpgrade):
                 continue
-            name = said(one.name)
-            second = _without_saved(said(one.description_2) if one.description_2 is not None else "")
+            name = spaced(one.name)
+            second = _without_saved(spaced(one.description_2) if one.description_2 is not None else "")
             most = _raised_max(self.source, at, int(one.max_level))
             formula = cost_formula(one)
             total = None if most is None or not formula else total_cost_to(formula, most)
             out.append({
                 # A name ending in $ has the player's count drawn in its place (- 1M ores mined).
                 "name": name, "shown": name.replace("$", "").strip(),
-                "text": said(one.description).replace(*PAYDAY_TOTAL),
+                "text": spaced(one.description).replace(*PAYDAY_TOTAL),
                 "second": second if re.search(r"[A-Za-z0-9]", second) else None,
                 "per_level": one.value, "extras": _extras(one), "max_level": most, "own_max_level": one.max_level,
                 "cost_formula": cost_formula(one), "base_cost": one.base_cost, "cost_scaling": one.cost_scaling,
                 "total_cost": total,
                 "raised_by": self._raised_by(at, int(one.max_level)),
                 "requires": one.unlock_requirement or None, "mastery": one.mastery,
-                "hints": [said(hint) for hint in one.hints] if one.hints else None,
+                "hints": [spaced(hint) for hint in one.hints] if one.hints else None,
             })
         return out
 
@@ -267,7 +258,7 @@ def _glimbo(source: Source) -> list[dict[str, Any]]:
         formula = glimbo_cost(source, int(one.index), float(one.cost_growth))
         out.append({
             "item": source.item_name(one.item),
-            "vault": said(vault[one.vault_upgrade].name) if one.vault_upgrade < len(vault) else None,
+            "vault": spaced(vault[one.vault_upgrade].name) if one.vault_upgrade < len(vault) else None,
             "bogo": bool(one.vault_raise_boosted),
             "cost_growth": one.cost_growth, "cost_formula": formula,
         })

@@ -38,6 +38,9 @@ from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedCons
 from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
 from idleonwikibot.core.extract.facts import FactNotFound, is_remembered, remembered
 from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
+from idleonwikibot.core.extract.nodes import field as field
+from idleonwikibot.core.extract.nodes import own_text
+from idleonwikibot.core.extract.nodes import unwrapped as unwrapped
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.dispatch import scan
 from idleonwikibot.paths import GENERATED_ROOT
@@ -175,13 +178,6 @@ def find_written(root: Node, source: bytes, kinds: tuple[str, ...], *runs: Run, 
             node = node.parent
         at = source.find(needle, at + 1, root.end_byte)
     return [found[span] for span in sorted(found)]
-
-
-def unwrapped(node: Node) -> Node:
-    """The node inside any parentheses around it."""
-    while node.type == "parenthesized_expression" and node.named_children:
-        node = node.named_children[-1]
-    return node
 
 
 def literal(node: Node, source: bytes) -> Literal:
@@ -432,14 +428,14 @@ def threshold_chain(node: Node, source: bytes) -> dict[str, Any]:
     reads: str | None = None
     node = unwrapped(node)
     while node.type == "ternary_expression":
-        condition = unwrapped(_field(node, "condition"))
+        condition = unwrapped(field(node, "condition"))
         threshold, subject = _compared(condition, source)
         if reads is None:
             reads = subject
         elif subject != reads:
             raise FactNotFound(f"a step compares `{subject}`, not `{reads}`")
-        steps.append({"below": threshold, "value": literal(_field(node, "consequence"), source)})
-        node = unwrapped(_field(node, "alternative"))
+        steps.append({"below": threshold, "value": literal(field(node, "consequence"), source)})
+        node = unwrapped(field(node, "alternative"))
     steps.append({"below": None, "value": literal(node, source)})
     if reads is None:
         raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a chain")
@@ -454,8 +450,8 @@ def _compared(condition: Node, source: bytes) -> tuple[float, str]:
     """
     if condition.type != "binary_expression":
         raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not a comparison")
-    left, right = _field(condition, "left"), _field(condition, "right")
-    operator = text_of(_field(condition, "operator"), source)
+    left, right = field(condition, "left"), field(condition, "right")
+    operator = text_of(field(condition, "operator"), source)
     if operator == "||":
         (low, first), (high, second) = (
             _compared(unwrapped(left), source),
@@ -469,13 +465,6 @@ def _compared(condition: Node, source: bytes) -> tuple[float, str]:
     if operator == "<" and unwrapped(right).type == "number":
         return float(parse_number(text_of(unwrapped(right), source))), text_of(left, source)
     raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not `number > value`")
-
-
-def _field(node: Node, name: str) -> Node:
-    child = node.child_by_field_name(name)
-    if child is None:
-        raise FactNotFound(f"a {node.type} with no {name}")
-    return child
 
 
 # ----------------------------------------------------------------------
@@ -712,7 +701,7 @@ class DrawEvaluator(Evaluator):
 
     def _eval_augmented_assignment_expression(self, node: Node) -> Any:
         target = self._field(node, "left")
-        operator = text_of_bytes(self._field(node, "operator"))
+        operator = own_text(self._field(node, "operator"))
         if operator != "+=":
             raise self._unsupported(node)
         value = self.evaluate(target)
@@ -732,11 +721,6 @@ def run_drawing(node: Node, own: dict[str, Any], scope: dict[str, Any]) -> Any:
         return DrawEvaluator(own, scope).evaluate(node)
     except (UnsupportedConstruct, UnknownIdentifier, KeyError, IndexError, TypeError) as error:
         raise FactNotFound(f"the drawing expression does not run: {error}") from error
-
-
-def text_of_bytes(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", "replace") if raw is not None else ""
 
 
 def _js_string(value: Any) -> str:

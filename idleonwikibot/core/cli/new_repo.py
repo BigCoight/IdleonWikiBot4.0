@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -38,6 +37,7 @@ from typing import Any
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.text import snake
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
 #: How many of row 0's cells to show in the comment beside each column. The
@@ -173,11 +173,6 @@ def _first_row(data: Any) -> list[Any] | None:
     return row if isinstance(row, list) else None
 
 
-def _snake(name: str) -> str:
-    """`JadeUpgrade` -> `jade_upgrade`, the module name the tree uses."""
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
-
-
 def _cell(value: Any) -> str:
     """One of row 0's values, short enough to sit in a comment."""
     text = str(value).replace("\n", " ")
@@ -195,7 +190,7 @@ def _plan(args: argparse.Namespace, row: list[Any]) -> Plan:
             f"{args.name!r} is not a class name. Give it in CamelCase, as the "
             f"model will be declared: JadeUpgrade, not jade_upgrade."
         )
-    module = _snake(args.name)
+    module = snake(args.name)
     place = args.place
     return Plan(
         model_path=PACKAGE_ROOT / "models" / args.area / f"{module}.py",
@@ -257,7 +252,7 @@ class {args.name}(Model):
 
 
 def _repo(args: argparse.Namespace, place: str) -> str:
-    module = _snake(args.name)
+    module = snake(args.name)
     return f'''"""Every row of `{args.section}`."""
 
 from __future__ import annotations
@@ -286,7 +281,7 @@ class {args.name}Repo(Repository[{args.name}]):
 
 
 def _test(args: argparse.Namespace, row: list[Any]) -> str:
-    module = _snake(args.name)
+    module = snake(args.name)
     fixture = json.dumps([[str(cell) for cell in row]])
     return f'''"""What `{args.section}` rows mean.
 

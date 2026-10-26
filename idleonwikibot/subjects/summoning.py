@@ -25,7 +25,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo
@@ -38,19 +38,13 @@ DOUBLERS = "Holes2.Gambit_SummoningDoublersLeft"
 NO_HIGHEST_LEVEL = 9999
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Summoning's upgrades, stones and battles."""
     upgrades: list[dict[str, Any]] = [
         {
             "colour": one.colour,
-            "name": said(one.name),
-            "text": said(one.bonus),
+            "name": spaced(one.name),
+            "text": spaced(one.bonus),
             "perLevel": one.bonus_quantity,
             "cost": one.cost,
             "costExponent": one.cost_exponent,
@@ -74,8 +68,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         battles.append(
             {
                 "at": one.index,
-                "name": said(one.name),
-                "enemy": said(monster.name) if monster is not None else one.enemy_id,
+                "name": spaced(one.name),
+                "enemy": spaced(monster.name) if monster is not None else one.enemy_id,
                 "bonus": one.win_bonus,
                 "bonusQty": one.win_bonus_value,
                 "difficulty": one.difficulty,

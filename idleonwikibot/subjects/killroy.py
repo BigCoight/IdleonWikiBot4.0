@@ -20,7 +20,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
-from idleonwikibot.core.wiki.curves import figure, whole
+from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.killroy_shop_limits import KILLROY_SHOP_LIMITS

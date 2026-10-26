@@ -26,14 +26,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from idleonwikibot.core.text import snake
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, TableDraft
 from idleonwikibot.repos.base import Repository
-
-
-def snake(name: str) -> str:
-    """``GuildBonus`` as a module or table name: ``guild_bonus``."""
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
 
 
 def spaced(name: str) -> str:

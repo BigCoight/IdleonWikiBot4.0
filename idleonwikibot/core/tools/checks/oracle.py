@@ -1,7 +1,7 @@
 """Check a rule against the game's own answer to the same question.
 
 Every other check in this tree compares two of *this project's* readings of the
-bundle. This one compares a reading against the game's. ``outside_data/oracle/`` holds 431 calls
+bundle. This one compares a reading against the game's. ``tests/fixtures/outside_data/oracle/`` holds 431 calls
 made on a running client and what it returned::
 
     idleon.callFunction("ArcaneType", "ArcaneUpgBonus", 45, 0)  ->  6

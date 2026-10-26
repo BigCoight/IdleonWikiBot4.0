@@ -21,6 +21,7 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import CAVERNS_SHOP_COSTS
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
@@ -31,7 +32,7 @@ from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
 )
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
-from idleonwikibot.subjects.caverns.values import game, number, said
+from idleonwikibot.subjects.caverns.values import game, number
 
 #: The most schematics the game ever offers (``SchematicsAvailable``).
 MOST_SCHEMATICS = 105
@@ -104,11 +105,11 @@ def schematic_rows(source: Source) -> list[dict[str, Any]]:
         position = one.position or 0
         rows.append({
             "position": position,
-            "name": said(game(one.name)),
+            "name": spaced(game(one.name)),
             "level": unlock_level(position),
             "cost": round(build_cost(position, one)),
             "currency": one.cost_resource,
-            "description": said(game(one.description)),
+            "description": spaced(game(one.description)),
         })
     return rows
 
@@ -123,15 +124,15 @@ def majik_rows(source: Source) -> list[list[dict[str, Any]]]:
     for upgrade in source.repo(CosmoUpgradeRepo).as_list:
         assert isinstance(upgrade, CosmoUpgrade)
         group, index = int(upgrade.group), int(upgrade.index)
-        if index >= MAJIKS_MADE[group] or said(upgrade.name) == said(UNMADE_MAJIK):
+        if index >= MAJIKS_MADE[group] or str(upgrade.name) == spaced(UNMADE_MAJIK):
             continue
         row: dict[str, Any] = {
-            "name": said(upgrade.name),
+            "name": str(upgrade.name),
             "perLevel": number(upgrade.bonus_per_level),
             "maxLevel": (
                 None if upgrade.enhance_max_level is None else 1 + upgrade.enhance_max_level
             ),
-            "description": said(upgrade.description),
+            "description": str(upgrade.description),
         }
         if (group, index) in COMPOUNDING:
             row["compounds"] = COMPOUNDING[(group, index)]
@@ -158,14 +159,14 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
         [
             {
                 "index": int(one.index),
-                "name": said(one.name),
+                "name": str(one.name),
                 "currency": FOUNTAIN_CURRENCIES + int(one.currency),
                 "baseCost": number(one.base_cost),
                 "costScaling": number(one.cost_multiplier),
                 "costFormula": fountain_cost_formula(source, int(one.group), int(one.index), float(one.base_cost),
                                                      float(one.cost_multiplier)),
                 "perLevel": number(one.bonus_per_level),
-                "description": said(one.description),
+                "description": str(one.description),
                 **_fountain_dollar(fills.get((int(one.group), int(one.index)))),
             }
             for one in sorted(group, key=lambda u: (int(u.unlocked_by), int(u.index)))
@@ -234,8 +235,8 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
         rows.append({
             "upgrade": at,
             "page": page,
-            "name": said(game(one.name)),
-            "description": said(game(one.description)),
+            "name": spaced(game(one.name)),
+            "description": spaced(game(one.description)),
             "perLevel": number(one.bonus_per_level),
             "dollarCurve": fitted_curve(one.dollar_curve),
             "costBase": number(one.cost_base),

@@ -38,6 +38,8 @@ from dataclasses import dataclass
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
+
 #: The engine's own accessor. Its single string argument is the attribute name.
 GAME_ATTRIBUTE = "getGameAttribute"
 
@@ -81,11 +83,6 @@ class SaveEntry:
         return bool(self.suffix)
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", errors="replace") if raw is not None else ""
-
-
 def _called_name(node: Node) -> str | None:
     """The bare name a call expression invokes, ignoring what it hangs off."""
     if node.type != "call_expression":
@@ -95,15 +92,8 @@ def _called_name(node: Node) -> str | None:
         return None
     if function.type == "member_expression":
         prop = function.child_by_field_name("property")
-        return _text(prop) if prop is not None else None
-    return _text(function)
-
-
-def _arguments(node: Node) -> list[Node]:
-    arguments = node.child_by_field_name("arguments")
-    if arguments is None:
-        return []
-    return [child for child in arguments.named_children if child.type != "comment"]
+        return nodes.own_text(prop) if prop is not None else None
+    return nodes.own_text(function)
 
 
 def _attribute_call(node: Node) -> Node | None:
@@ -112,7 +102,7 @@ def _attribute_call(node: Node) -> Node | None:
     while stack:
         current = stack.pop()
         if _called_name(current) == GAME_ATTRIBUTE:
-            arguments = _arguments(current)
+            arguments = nodes.call_arguments(current)
             if len(arguments) == 1 and arguments[0].type == "string":
                 return current
         stack.extend(current.children)
@@ -120,7 +110,7 @@ def _attribute_call(node: Node) -> Node | None:
 
 
 def _attribute_name(call: Node) -> str:
-    return _text(_arguments(call)[0]).strip("\"'")
+    return nodes.own_text(nodes.call_arguments(call)[0]).strip("\"'")
 
 
 #: Haxe's own array length, not a name the game gave anything.
@@ -155,10 +145,10 @@ def _access_path(call: Node) -> tuple[Node, list[str]]:
             return node, steps
         if parent.type == "member_expression":
             prop = parent.child_by_field_name("property")
-            steps.append(_text(prop) if prop is not None else "")
+            steps.append(nodes.own_text(prop) if prop is not None else "")
         elif parent.type == "subscript_expression":
             index = parent.child_by_field_name("index")
-            steps.append(f"[{_text(index) if index is not None else ''}]")
+            steps.append(f"[{nodes.own_text(index) if index is not None else ''}]")
         else:
             return node, steps
         node = parent
@@ -199,7 +189,7 @@ def _value_of(value: Node) -> tuple[str, str] | None:
 def _key_of(node: Node) -> tuple[str, str] | None:
     """The literal key, or a prefix and what the game appends to it."""
     if node.type == "string":
-        return _text(node).strip("\"'"), ""
+        return nodes.own_text(node).strip("\"'"), ""
     if node.type != "binary_expression":
         return None
     # A templated key is a left-leaning `+` chain whose leftmost leaf is the
@@ -212,8 +202,8 @@ def _key_of(node: Node) -> tuple[str, str] | None:
         leftmost = left
     if leftmost.type != "string":
         return None
-    prefix = _text(leftmost).strip("\"'")
-    rest = _text(node)[len(_text(leftmost)) :]
+    prefix = nodes.own_text(leftmost).strip("\"'")
+    rest = nodes.own_text(node)[len(nodes.own_text(leftmost)) :]
     marker = any(f'"{name}"' in rest for name in CHARACTER_MARKERS)
     return prefix, "character" if marker else "index"
 
@@ -232,7 +222,7 @@ def find_save_entries(tree: Tree) -> list[SaveEntry]:
         name = _called_name(node)
         if name is None or not name.startswith(SAVE_ENTRY):
             continue
-        arguments = _arguments(node)
+        arguments = nodes.call_arguments(node)
         if len(arguments) < 2:
             continue
         key = _key_of(arguments[0])

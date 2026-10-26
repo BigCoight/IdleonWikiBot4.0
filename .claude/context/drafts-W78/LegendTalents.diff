@@ -1,6 +1,0 @@
---- Module:LegendTalents
-+++ Module:LegendTalents (draft)
-@@ -31,2 +31,3 @@
-             under = {
-+                { kind = 'plain', field = 'dollar_note', small = true, italic = true },
-                 -- Every source of the extra levels, each linked to where it is explained.

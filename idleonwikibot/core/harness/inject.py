@@ -29,6 +29,8 @@ from __future__ import annotations
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
+
 #: The prefix on every one of the game's rule functions.
 BLOCK = "_customBlock_"
 
@@ -50,10 +52,6 @@ class NoScope(Exception):
     """The bundle has no module scope of the shape this expects."""
 
 
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
-
-
 def rule_assignments(tree: Tree, source: bytes) -> list[tuple[Node, str]]:
     """Every ``X._customBlock_Y = function`` in the bundle, with its receiver."""
     found: list[tuple[Node, str]] = []
@@ -70,8 +68,8 @@ def rule_assignments(tree: Tree, source: bytes) -> list[tuple[Node, str]]:
         obj = left.child_by_field_name("object")
         if prop is None or obj is None or obj.type != "identifier":
             continue
-        if _text(prop, source).startswith(BLOCK):
-            found.append((node, _text(obj, source)))
+        if nodes.text(prop, source).startswith(BLOCK):
+            found.append((node, nodes.text(obj, source)))
     return found
 
 
@@ -102,7 +100,7 @@ def _declares(function: Node, name: str, source: bytes) -> bool:
         node = stack.pop()
         if node.type == "variable_declarator":
             identifier = node.child_by_field_name("name")
-            if identifier is not None and _text(identifier, source) == name:
+            if identifier is not None and nodes.text(identifier, source) == name:
                 return True
         if node.type in FUNCTIONS and node is not function:
             continue

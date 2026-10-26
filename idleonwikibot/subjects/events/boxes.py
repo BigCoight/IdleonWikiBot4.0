@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.event_box_table import (
     BoxAmount,
@@ -112,8 +113,8 @@ def _opening(edition: Source, table: EventBoxTable) -> list[str]:
 
 def _amount(amount: BoxAmount) -> dict[str, Any]:
     if amount.low is not None:
-        return {"low": _number(amount.low), "high": _number(amount.high)}
-    return {"quantity": _number(amount.quantity if amount.quantity is not None else 1)}
+        return {"low": whole_or_float(amount.low), "high": whole_or_float(amount.high)}
+    return {"quantity": whole_or_float(amount.quantity if amount.quantity is not None else 1)}
 
 
 def _counts(one: BoxCounts) -> dict[str, Any]:
@@ -148,7 +149,3 @@ def corrections() -> dict[str, dict[str, str]]:
         for one in load("event_editions").get("correction", [])
     }
 
-
-def _number(value: object) -> int | float:
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number

@@ -29,7 +29,7 @@ generated/        deletable at any moment; `update` and the archive rebuild it
 
 archive/          every captured build, and the only copy there will ever be
 archive-server/   snapshots of the values the game's server holds
-docs/ tests/ outside_data/
+docs/ tests/
 ```
 
 **`generated/` is gitignored and `archive/` is not.** Everything under
@@ -37,7 +37,7 @@ docs/ tests/ outside_data/
 overwrites the bundle in place, so a build not captured on the day it is
 installed is gone.
 
-`outside_data/` holds what this project cannot produce itself and cannot produce
+`tests/fixtures/outside_data/` holds what this project cannot produce itself and cannot produce
 again: real cloud saves, and answers recorded from a running game.
 
 ## Getting started

@@ -8,8 +8,6 @@ a Menagerie unlock.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
@@ -21,7 +19,6 @@ from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
@@ -32,17 +29,12 @@ from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrame
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 
 
-@pytest.fixture(scope="module")
-def build(cut: Callable[..., Version]) -> Source:
-    return Source.for_version(cut())
+def rows(cut_source: Source, repository: type[Repository]) -> list:  # type: ignore[type-arg]
+    return list(cut_source.repo(repository).as_list)
 
 
-def rows(build: Source, repository: type[Repository]) -> list:  # type: ignore[type-arg]
-    return list(build.repo(repository).as_list)
-
-
-def test_the_tiny_cog_loop_limit_is_nine_plus_a_menagerie_unlock(build: Source) -> None:
-    roll = build.repo(published(TINY_COG_ROLL)).row()
+def test_the_tiny_cog_loop_limit_is_nine_plus_a_menagerie_unlock(cut_source: Source) -> None:
+    roll = cut_source.repo(published(TINY_COG_ROLL)).row()
     assert roll is not None
     assert (roll.climbs, roll.climb_unlock, roll.tier_cap) == (9, 21, 10)
     assert len(roll.tier_chances()) == 11
@@ -57,8 +49,8 @@ def test_the_unlock_adds_a_climb_and_every_chance_sums_to_one() -> None:
     assert sum(without) == pytest.approx(1) and sum(owned) == pytest.approx(1)
 
 
-def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_changes_nothing(build: Source) -> None:
-    roll = build.repo(published(TINY_COG_ROLL)).row()
+def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_changes_nothing(cut_source: Source) -> None:
+    roll = cut_source.repo(published(TINY_COG_ROLL)).row()
     assert roll is not None
     assert roll.tier_chances(bonus=20)[10] == pytest.approx(1 / 2560)
     most = roll.tier_chances(bonus=100 * roll.start_cap)
@@ -66,26 +58,26 @@ def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_
     assert most[:2] == [0, 0] and most[10] == pytest.approx(1 / 256)
 
 
-def test_the_construction_page_names_what_lifts_a_tiny_cog_s_start(build: Source) -> None:
+def test_the_construction_page_names_what_lifts_a_tiny_cog_s_start(cut_source: Source) -> None:
     from idleonwikibot.subjects.construction import _tiny_cogs
 
-    start = _tiny_cogs(build)["start"]
+    start = _tiny_cogs(cut_source)["start"]
     assert start["square"] == {"name": "Adequate Sized, Actually", "perLevel": 50.0, "maxLevel": 2}
     assert start["jelly"] == {"name": "Cosmico", "bonus": 20.0}
     assert start["shapes"] == pytest.approx([1.15, 1.6])
 
 
-def test_the_clamworks_names_run_over_both_pages(build: Source) -> None:
-    record = build.repo(ClamworksUpgradeRepo).fact(CLAMWORKS_NAMES)
+def test_the_clamworks_names_run_over_both_pages(cut_source: Source) -> None:
+    record = cut_source.repo(ClamworksUpgradeRepo).fact(CLAMWORKS_NAMES)
     assert record is not None
     names = record.names
     assert len(names) == 18 and names[9] == "RECKONING" and names[-1] == "TRUE_SCURGE"
     # The upgrades' text and growth are still nine rows each; the second page's are the Menagerie's.
-    assert len(rows(build, ClamworksUpgradeRepo)) == 9
+    assert len(rows(cut_source, ClamworksUpgradeRepo)) == 9
 
 
-def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menagerie_rule(build: Source) -> None:
-    fills = build.repo(published(RESEARCH_GRID_FILLS)).row()
+def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menagerie_rule(cut_source: Source) -> None:
+    fills = cut_source.repo(published(RESEARCH_GRID_FILLS)).row()
     assert fills is not None and fills.menagerie_legend_talents is not None
     assert sorted(fills.legend_talents) == ["130", "131", "132", "152"]
     assert fills.menagerie_legend_talents.unlock == 19
@@ -93,8 +85,8 @@ def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menageri
     assert fills.menagerie_legend_talents.talents == [35, 33, 36, 0, 20, 31, 15, 32, 6]
 
 
-def test_the_coral_kid_has_twelve_upgrades_each_with_a_cost_and_a_bonus(build: Source) -> None:
-    rules = build.repo(published(CORAL_RULES)).row()
+def test_the_coral_kid_has_twelve_upgrades_each_with_a_cost_and_a_bonus(cut_source: Source) -> None:
+    rules = cut_source.repo(published(CORAL_RULES)).row()
     assert rules is not None
     assert len(rules.kid_bonuses) == len(rules.kid_level_growth) == len(rules.kid_cost_bases) == 12
     assert rules.kid_cost_bases[6:] == [1, 9, 121, 2197, 28561, 759375]
@@ -102,8 +94,8 @@ def test_the_coral_kid_has_twelve_upgrades_each_with_a_cost_and_a_bonus(build: S
     assert rules.dancing_currencies[-1] == "Eternal_Coral"
 
 
-def test_the_endless_arena_has_a_second_health_rule(build: Source) -> None:
-    waves = rows(build, BreedingInfiniteTerritoryRepo)
+def test_the_endless_arena_has_a_second_health_rule(cut_source: Source) -> None:
+    waves = rows(cut_source, BreedingInfiniteTerritoryRepo)
     first = waves[0]
     assert len(first.hp_hard_by_cycle) == 4
     # Crucible Mode multiplies the health by 1e5 * 1.03 ** round, the round counted from the first wave.
@@ -111,27 +103,27 @@ def test_the_endless_arena_has_a_second_health_rule(build: Source) -> None:
     assert first.hp_hard_by_cycle[1] == pytest.approx(first.hp_by_cycle[1] * 1e5 * 1.03**50)
 
 
-def test_the_cooking_levels_count_the_menagerie_ten_and_the_seventh_artifact_form(build: Source) -> None:
-    assert len(rows(build, CookingMealLevelCostRepo)) == 180
+def test_the_cooking_levels_count_the_menagerie_ten_and_the_seventh_artifact_form(cut_source: Source) -> None:
+    assert len(rows(cut_source, CookingMealLevelCostRepo)) == 180
 
 
-def test_a_statue_flair_has_a_fourth_tier_with_the_menagerie_unlock(build: Source) -> None:
-    flairs = rows(build, StatueFlairRepo)
+def test_a_statue_flair_has_a_fourth_tier_with_the_menagerie_unlock(cut_source: Source) -> None:
+    flairs = rows(cut_source, StatueFlairRepo)
     assert len(flairs) == 32 and {len(one.tiers) for one in flairs} == {4}
 
 
-def test_the_last_ship_frame_waits_on_the_square_and_the_unlock(build: Source) -> None:
-    frames = rows(build, SailingShipFrameFacts)
+def test_the_last_ship_frame_waits_on_the_square_and_the_unlock(cut_source: Source) -> None:
+    frames = rows(cut_source, SailingShipFrameFacts)
     assert len(frames) == 8
     last = frames[-1]
     assert (last.level_from, last.needs_grid_square, last.needs_menagerie_unlock) == (600, True, True)
     assert not frames[6].needs_menagerie_unlock and frames[6].needs_grid_square
 
 
-def test_the_menagerie_adds_two_named_legend_talents(build: Source) -> None:
+def test_the_menagerie_adds_two_named_legend_talents(cut_source: Source) -> None:
     from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 
-    talents = {one.name: one for one in rows(build, LegendTalentRepo)}
+    talents = {one.name: one for one in rows(cut_source, LegendTalentRepo)}
     assert len([name for name in talents if name != "filler"]) == 42
     first, second = talents["Minehead My Beloved"], talents["Two Time Jelly Operation"]
     assert (first.max_level, first.bonus_value, first.menagerie_unlock) == (6, 50, 14)
@@ -139,21 +131,21 @@ def test_the_menagerie_adds_two_named_legend_talents(build: Source) -> None:
     assert talents["Coral Restoration"].menagerie_unlock is None
 
 
-def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(build: Source) -> None:
+def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(cut_source: Source) -> None:
     import json
 
     from idleonwikibot.subjects.talent_book_library import TalentBookLibrary
 
-    most = json.loads(TalentBookLibrary(build, build.version.version).page().text)["_tables"]["levels"]["values"]["most"]
+    most = json.loads(TalentBookLibrary(cut_source, cut_source.version.version).page().text)["_tables"]["levels"]["values"]["most"]
     assert most["sources"]["artifact"] == {"name": "Fury Relic", "each": 25, "times": 7}
 
 
-def test_a_legend_talent_shows_the_menagerie_max_level_and_the_unlock_that_adds_it(build: Source) -> None:
+def test_a_legend_talent_shows_the_menagerie_max_level_and_the_unlock_that_adds_it(cut_source: Source) -> None:
     import json
 
     from idleonwikibot.subjects.legend_talents import LegendTalents
 
-    rows = {r["name"]: r for r in json.loads(LegendTalents(build, build.version.version).page().text)["_tables"]["talents"]["rows"]}
+    rows = {r["name"]: r for r in json.loads(LegendTalents(cut_source, cut_source.version.version).page().text)["_tables"]["talents"]["rows"]}
     # Raised by the Menagerie alone, and by a Research Grid square and the Menagerie.
     assert rows["Coral Restoration"]["raised_extra"] == "(+3)"
     assert rows["Inevitable Builder"]["raised_extra"] == "(+6)"

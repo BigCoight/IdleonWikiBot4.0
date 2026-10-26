@@ -9,7 +9,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.data_page import NOTICE
-from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -194,17 +194,11 @@ def _dollar(fill: SushiUpgradeFill | None) -> dict[str, Any]:
         return {}
     found = fill.curve
     if found is None:
-        return _noted({"dollarReadsSave": True}, fill)
+        return noted({"dollarReadsSave": True}, fill)
     if found.kind == "constant":
-        return _noted({"dollarValue": whole(found.base)}, fill)
-    return _noted({"dollarCurve": fitted_curve(found)}, fill)
+        return noted({"dollarValue": whole(found.base)}, fill)
+    return noted({"dollarCurve": fitted_curve(found)}, fill)
 
-
-
-def _noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
-    """``row`` with the fill's generated note (:func:`core.wiki.effect_notes.fill_note`) where it has one."""
-    note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
-    return {**row, "dollarNote": note} if note else row
 
 
 def _payload(source: Source, version: str) -> dict[str, Any]:

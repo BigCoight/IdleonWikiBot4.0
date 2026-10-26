@@ -37,6 +37,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.max_levels import drawn_calls, max_level
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
@@ -332,7 +333,7 @@ class Construction(Subject):
                         "unlock_text": unlock["text"] if unlock else None,
                         "unlock_details": unlock["details"] if unlock else None, "unlock_rank": unlock["rank"] if unlock else None,
                         "kind_heads": heads,
-                        "multipliers": [f"{float(multi):.10g}x" if multi is not None else "&mdash;"
+                        "multipliers": [f"{figure(float(multi))}x" if multi is not None else "&mdash;"
                                         for multi in multipliers]})
         return out
 

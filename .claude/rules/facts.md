@@ -1,0 +1,17 @@
+---
+paths:
+  - "idleonwikibot/facts/**"
+  - "idleonwikibot/core/extract/**"
+  - "idleonwikibot/core/logic/**"
+---
+
+# Facts: values the game holds in code
+
+**Seam:** a shape (`facts/shapes/`) declares where a value sits in the game's code; a hand reader exists only where no shape fits, and builds its record through `core/extract/code_literals.py` and `core/extract/nodes.py` (`text`, `own_text`, `field`, `operator`, `call_arguments`, `unwrapped`, `walk`). A rule's formula is read with `core/logic/run_rule.py`, never with a regex over code.
+
+**Check:** `facts-history` (about an hour) before `test_fact_invariants` passes after a change to `facts/`, `models/`, `core/extract` or `core/logic`.
+
+- New fact: `python -m idleonwikibot new-fact`; the record is typed, and a missing anchor raises `FactNotFound`, never a guess.
+- A code rewrite in a new build is a new shape in front of the old one (`Variants`), so a fact keeps reading every archived build.
+- A node helper that is missing is added to `nodes.py` with a test, not written again in the reader.
+- Text a reader returns goes through `GameText` or `spaced`; numbers through `core/wiki/numbers.py`.

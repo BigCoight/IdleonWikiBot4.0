@@ -34,8 +34,10 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
@@ -48,10 +50,6 @@ LOCKED_PORTAL = 0
 
 #: What a target that is no target is written as.
 NONE = ("", "_", "Blank")
-
-
-def _said(text: object) -> str:
-    return str(text).replace("_", " ")
 
 
 def _areas(source: Source) -> list[dict[str, Any]]:
@@ -78,12 +76,12 @@ def _areas(source: Source) -> list[dict[str, Any]]:
             continue
         kind = str(target.afk_type)
         if kind == "FISHING":
-            targets = pools.get(str(one.enemy), [_said(target.name)])
+            targets = pools.get(str(one.enemy), [spaced(target.name)])
         else:
-            targets = [_said(target.name)]
+            targets = [spaced(target.name)]
             side = monsters.get(str(one.afk_target_side))
             if kind != "FIGHTING" and side is not None:
-                targets.append(_said(side.name))
+                targets.append(spaced(side.name))
         leads = []
         for way in sorted(exits.get(int(one.id), []), key=lambda way: way.exit):
             locked = locks.get(int(one.id)) if way.portal_id == LOCKED_PORTAL else None
@@ -92,12 +90,12 @@ def _areas(source: Source) -> list[dict[str, Any]]:
             if locked is None and way.requirement is None and (way.to_map is None or way.to_map not in areas):
                 continue
             leads.append({
-                "to": _said(maps[way.to_map].name) if way.to_map is not None else None,
+                "to": spaced(maps[way.to_map].name) if way.to_map is not None else None,
                 "kills": way.requirement or 0,
                 **({"characters": locked} if locked else {}),
             })
         out.append({
-            "map": int(one.id), "name": _said(one.name), "world": _said(one.world), "kind": kind,
+            "map": int(one.id), "name": spaced(one.name), "world": spaced(one.world), "kind": kind,
             "targets": targets, "amount": one.max_on_screen if kind == "FIGHTING" else None, "exits": leads,
         })
     return out
@@ -141,10 +139,6 @@ KINDS = (
 )
 
 
-def _figure(value: float) -> str:
-    return f"{value:.10g}"
-
-
 class PortalRequirements(Subject):
     """Every area's portal requirements, through the page's own row templates."""
 
@@ -164,8 +158,8 @@ class PortalRequirements(Subject):
                 out.append({
                     "map": one["map"], "world": one["world"], "kind": kind, "kind_title": title, "area": one["name"],
                     "targets": [{"target": target} for target in one["targets"]], "skillname": skill,
-                    "mob_amount": _figure(one["amount"]) if skill is None and one["amount"] is not None else None,
-                    "reqs": [_figure(way["kills"]) for way in one["exits"]],
+                    "mob_amount": figure(one["amount"]) if skill is None and one["amount"] is not None else None,
+                    "reqs": [figure(way["kills"]) for way in one["exits"]],
                     "leads": [way["to"] or "NULL" for way in one["exits"]],
                     "characters": next((way["characters"] for way in one["exits"] if "characters" in way), None),
                     "characters_to": next((way["to"] for way in one["exits"] if "characters" in way), None)

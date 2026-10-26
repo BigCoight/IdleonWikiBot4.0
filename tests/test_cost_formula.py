@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import math
 from collections import defaultdict
-from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -71,11 +70,6 @@ SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
 
 
-@pytest.fixture(scope="module")
-def v122(cut: Callable[..., Version]) -> Version:
-    return cut()
-
-
 def test_a_number_is_written_in_full_for_the_gadget() -> None:
     # The gadget's tokenizer reads no exponent: `1e7` would be read as 1, then a
     # stray name, and the whole formula would fail on the page.
@@ -125,8 +119,8 @@ def test_a_sum_the_gadget_refuses_is_refused() -> None:
         cost_formula.total("L", 0, cost_formula.MOST_LEVELS + 1)
 
 
-def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
-    payload = boss._payload(Source.for_version(v122), v122.version)
+def test_the_showdown_formulas_give_the_listed_rows(cut_build: Version) -> None:
+    payload = boss._payload(Source.for_version(cut_build), cut_build.version)
     showdowns = payload["showdowns"]
     rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):
@@ -152,11 +146,11 @@ def vault_cost(rule: GameRule, position: int, level: int, base: float, scaling: 
     return rule.run(position, 0, bindings={**NO_VAULT_DISCOUNTS, "UpgVault": {position: level}, "CustomLists": lists})
 
 
-def test_every_vault_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_vault_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # The formula folds the rule's later-position growth into one multiplier
     # from the repository; running the rule for every row at three levels
     # catches a multiplier read for the wrong position.
-    repo = VaultUpgradeRepo.load(v122)
+    repo = VaultUpgradeRepo.load(cut_build)
     rules = repo.rules(fact_named(SUMMONING_FACT))
     if rules is None:
         pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
@@ -232,8 +226,8 @@ def levels_within(most: object) -> list[int]:
     return sorted({0, min(10, top), min(25, top)})
 
 
-def test_every_summoning_cost_formula_is_the_games_rule(v122: Version) -> None:
-    repo = SummoningUpgradeRepo.load(v122)
+def test_every_summoning_cost_formula_is_the_games_rule(cut_build: Version) -> None:
+    repo = SummoningUpgradeRepo.load(cut_build)
     rules = repo.rules(fact_named(SUMMONING_FACT))
     if rules is None:
         pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
@@ -252,12 +246,12 @@ def test_every_summoning_cost_formula_is_the_games_rule(v122: Version) -> None:
     assert checked
 
 
-def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_zenith_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # The rule is read from the game's code; the formula is written from its
     # fields, so a floor line or growth read wrongly parts from it.
-    rule = published(ZENITH_MARKET_COST).load(v122).row()
+    rule = published(ZENITH_MARKET_COST).load(cut_build).row()
     assert rule is not None
-    for _key, one in ZenithMarketUpgradeRepo.load(v122).items():
+    for _key, one in ZenithMarketUpgradeRepo.load(cut_build).items():
         base, growth = float(one.unlock_cost), float(one.cost_exponent)
         formula = zenith_market.cost_formula(rule, base, growth)
         for level in levels_within(one.max_level):
@@ -266,11 +260,11 @@ def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
             rule.to_max(base, growth, int(one.max_level)), rel=1e-12)
 
 
-def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_clamworks_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # Every price but the first reads the promotion through Clam_PearlUpgReq,
     # itself the game's rule: run at two promotions, a formula that dropped the
     # promotion or its exponent would part at the second.
-    repo = ClamworksUpgradeRepo.load(v122)
+    repo = ClamworksUpgradeRepo.load(cut_build)
     rules = repo.rules(fact_named("clamworks_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate clamworks_cost_rules: extract --facts-only --version 1.22")
@@ -289,10 +283,10 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
                 assert got == pytest.approx(game, rel=1e-12), (str(one.name), promotion, level)
 
 
-def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
+def test_the_arcane_crystal_formula_is_the_games_rule(cut_build: Version) -> None:
     # Run against ArcaneMapMulti itself at kill counts across its whole range,
     # and against each listed step: the least kills reach it, one fewer do not.
-    repo = ArcaneCrystalStepFacts.load(v122)
+    repo = ArcaneCrystalStepFacts.load(cut_build)
     rules, logs = repo.rules(fact_named("arcane_rules")), repo.rules(fact_named("log_rules"))
     assert rules is not None and logs is not None
     bindings = {"getLOG(...)": logs["getLOG"].run, "Log2(...)": logs["Log2"].run}
@@ -305,30 +299,30 @@ def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
         assert cost_formula.at(formula, step.kills_required - 1) < step.multiplier
 
 
-def test_the_killroy_prime_formulas_give_the_listed_rows(v122: Version) -> None:
-    for row in KillroyPrimeFacts.load(v122).as_list:
+def test_the_killroy_prime_formulas_give_the_listed_rows(cut_build: Version) -> None:
+    for row in KillroyPrimeFacts.load(cut_build).as_list:
         assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required) == row.percent
         assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required - 1) < row.percent or row.percent == 0
         assert cost_formula.at(killroy.PRIME_DAMAGE_FORMULA, row.kills_required) == pytest.approx(
             min(2, row.percent / 100), rel=1e-12)
 
 
-def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> None:
-    rows = PostOfficeStreakFacts.load(v122).as_list
+def test_the_post_office_streak_formula_gives_the_listed_rows(cut_build: Version) -> None:
+    rows = PostOfficeStreakFacts.load(cut_build).as_list
     assert len(rows) == 40
     for row in rows:
         assert cost_formula.at(post_office.STREAK_FORMULA, row.streak) == row.bonus_boxes, row.streak
     assert cost_formula.at(post_office.STREAK_FORMULA, 301) == 0
 
 
-def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_palette_level_up_formula_is_the_games_rule(cut_build: Version) -> None:
     # LVupChance reads the colour's level from Spelunk[9][t] and its two columns
     # from GamingPalette[t]; Palette Luck, a call of its own, is 1 (before it).
-    repo = GamingPaletteRepo.load(v122)
+    repo = GamingPaletteRepo.load(cut_build)
     rules = repo.rules(fact_named("palette_level_up_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate palette_level_up_rule: extract --facts-only --version 1.22")
-    rule = GamingPaletteRuleFacts.load(v122).by_key[PALETTE_RULE]
+    rule = GamingPaletteRuleFacts.load(cut_build).by_key[PALETTE_RULE]
     rows = list(repo.as_list)
     assert len(rows) == 37
     for at, one in enumerate(rows):
@@ -347,9 +341,9 @@ def _curve_at(curve: dict[str, Any], level: int) -> float:
     return float(curve.get("base", 0)) + float(curve["per"]) * level
 
 
-def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(cut_build: Version) -> None:
     # PetUpgBONUS, read shape by shape into BreedingUpgradeEffect; bonus_at is that rule.
-    effects = BreedingUpgradeEffectFacts.load(v122).as_list
+    effects = BreedingUpgradeEffectFacts.load(cut_build).as_list
     assert len(effects) == 13
     for effect in effects:
         curve, formula = breeding_tables.bonus_curve(effect), breeding_tables.bonus_formula(effect)
@@ -360,10 +354,10 @@ def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(v122: Version)
             assert got == pytest.approx(want, rel=1e-12), (effect.index, level)
 
 
-def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_gem_shop_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # GemCost reads the count bought from GemItemsPurchased[info[4]] and the
     # increment and base cost from the purchase's MTXinfo row (info[7], info[3]).
-    repo = GemShopItemRepo.load(v122)
+    repo = GemShopItemRepo.load(cut_build)
     rules = repo.rules(fact_named("gem_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate gem_cost_rule: extract --facts-only --version 1.22")
@@ -378,10 +372,10 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(formula, bought) == game, (one.shop_name, bought)
 
 
-def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_tome_points_formula_is_the_games_rule(cut_build: Version) -> None:
     # TomePTS is ceil(TomePCT × Tome[t][3]); TomePCT reads the player's quantity
     # from DNSM.TomeQTY[t] and the line's key quantity and shape from Tome[t].
-    repo = TomeLineRepo.load(v122)
+    repo = TomeLineRepo.load(cut_build)
     rules, logs = repo.rules(fact_named("tome_points_rules")), repo.rules(fact_named("log_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate tome_points_rules: extract --facts-only --version 1.22")
@@ -446,18 +440,18 @@ COMPASS_POSITION = ('CustomLists.h.RANDOlist[Math.round(105+c.asNumber(a.engine.
                     '.h.CompassUpg[0|t][10]))].indexOf(""+t)')
 
 
-def test_every_jelly_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_jelly_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # Jelly prices an upgrade by its place t with UpgCost: it reads its row from
     # Research[44][t], its multiplier and growth from JellyUPG[row] and its level
     # from Research[17][row]. Every discount a save gives is bound to none; the
     # running price sits in DNSM.
-    jelly = SushiStationUpgradeRepo.load(v122).rules(fact_named("jelly_cost_rule"))
+    jelly = SushiStationUpgradeRepo.load(cut_build).rules(fact_named("jelly_cost_rule"))
     if jelly is None:
         pytest.skip("1.22's facts predate jelly_cost_rule: extract --facts-only --version 1.22")
     none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0}
-    source = Source.for_version(v122)
-    jelly_rules = published(JELLY_RULES).load(v122).row()
-    jelly_upgrades = JellyUpgradeRepo.load(v122).as_list
+    source = Source.for_version(cut_build)
+    jelly_rules = published(JELLY_RULES).load(cut_build).row()
+    jelly_upgrades = JellyUpgradeRepo.load(cut_build).as_list
     for one in jelly_operator.upgrade_rows(source, jelly_rules):
         if one["costFormula"] is None:
             continue
@@ -469,10 +463,10 @@ def test_every_jelly_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
 
 
-def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
+def test_the_meal_level_formula_is_the_games_rule(cut_build: Version) -> None:
     # CookingMealLevelCostRepo runs CookingMenuMealCosts at every level a meal
     # reaches, with no reductions; the formula is held to each.
-    steps = CookingMealLevelCostRepo.load(v122).as_list
+    steps = CookingMealLevelCostRepo.load(cut_build).as_list
     if not steps:
         pytest.skip("1.22's facts predate cooking_rules")
     assert len(steps) > 100
@@ -481,10 +475,10 @@ def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
         assert cost_formula.at(cooking.MEAL_LEVEL_FORMULA, level) == pytest.approx(float(one.cost), rel=1e-12), level
 
 
-def test_the_jelly_cell_formulas_are_the_rules(v122: Version) -> None:
+def test_the_jelly_cell_formulas_are_the_rules(cut_build: Version) -> None:
     # The cell levels table draws JellyRules.exp_to_level and level x 100 /
     # divisor at its listed levels; the formulas give the same at any level.
-    rules = published(JELLY_RULES).load(v122).row()
+    rules = published(JELLY_RULES).load(cut_build).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
     exp, damage = jelly_operator.cell_exp_formula(rules), jelly_operator.cell_damage_formula(rules)

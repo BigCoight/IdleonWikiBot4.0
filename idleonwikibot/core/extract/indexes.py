@@ -54,13 +54,13 @@ from enum import StrEnum
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.save_keys import GAME_ATTRIBUTE
 from idleonwikibot.core.extract.writes import (
     Slot,
     SlotWrite,
     attribute_of,
     function_name,
-    text_of,
     write_at,
 )
 
@@ -211,11 +211,11 @@ def peel(node: Node) -> Node:
             operator = node.child_by_field_name("operator")
             left = node.child_by_field_name("left")
             right = node.child_by_field_name("right")
-            if operator is not None and text_of(operator) == "|" and left and right:
-                if right.type == "number" and text_of(right) == "0":
+            if operator is not None and own_text(operator) == "|" and left and right:
+                if right.type == "number" and own_text(right) == "0":
                     node = left
                     continue
-                if left.type == "number" and text_of(left) == "0":
+                if left.type == "number" and own_text(left) == "0":
                     node = right
                     continue
         return node
@@ -246,7 +246,7 @@ def unwrap(node: Node) -> Node:
                     for child in arguments.named_children
                     if child.type != "comment"
                 ]
-                if len(given) == 1 and text_of(function).rsplit(".", 1)[-1] in TRANSPARENT:
+                if len(given) == 1 and own_text(function).rsplit(".", 1)[-1] in TRANSPARENT:
                     node = given[0]
                     continue
         if (bare.start_byte, bare.end_byte) == (node.start_byte, node.end_byte):
@@ -259,7 +259,7 @@ def shape_of(index: Node) -> Shape:
     bare = peel(index)
     if bare.type == "number":
         return Shape.LITERAL
-    if GAME_ATTRIBUTE in text_of(bare):
+    if GAME_ATTRIBUTE in own_text(bare):
         return Shape.SAVE_VALUE
     if any(node.type == "identifier" for node in walk(bare)):
         if bare.type in ("member_expression", "subscript_expression"):
@@ -283,10 +283,10 @@ def evaluate(node: Node, bound: dict[str, int]) -> int | None:
         inside = [child for child in node.named_children if child.type != "comment"]
         return evaluate(inside[0], bound) if len(inside) == 1 else None
     if kind == "number":
-        written = text_of(node)
+        written = own_text(node)
         return int(written) if written.isdigit() else None
     if kind == "identifier":
-        return bound.get(text_of(node))
+        return bound.get(own_text(node))
     if kind == "update_expression":
         # `e++` is `e` here: the increment happens after the value is taken, and
         # a prefix `++e` is refused by the caller rather than reasoned about.
@@ -309,7 +309,7 @@ def _unary(node: Node, bound: dict[str, int]) -> int | None:
     value = evaluate(argument, bound)
     if value is None:
         return None
-    written = text_of(operator)
+    written = own_text(operator)
     if written == "-":
         return -value
     return value if written == "+" else None
@@ -321,11 +321,11 @@ def _binary(node: Node, bound: dict[str, int]) -> int | None:
     right = node.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    written = text_of(operator)
+    written = own_text(operator)
     if written == "|":
-        if right.type == "number" and text_of(right) == "0":
+        if right.type == "number" and own_text(right) == "0":
             return evaluate(left, bound)
-        if left.type == "number" and text_of(left) == "0":
+        if left.type == "number" and own_text(left) == "0":
             return evaluate(right, bound)
         return None
     first = evaluate(left, bound)
@@ -356,7 +356,7 @@ def _transparent_call(node: Node, bound: dict[str, int]) -> int | None:
     given = [child for child in arguments.named_children if child.type != "comment"]
     if len(given) != 1:
         return None
-    if text_of(function).rsplit(".", 1)[-1] not in TRANSPARENT:
+    if own_text(function).rsplit(".", 1)[-1] not in TRANSPARENT:
         return None
     return evaluate(given[0], bound)
 
@@ -425,9 +425,9 @@ def _starts(initialiser: Node) -> dict[str, int]:
             continue
         if name is None or value is None or name.type != "identifier":
             continue
-        if value.type != "number" or not text_of(value).isdigit():
+        if value.type != "number" or not own_text(value).isdigit():
             continue
-        found[text_of(name)] = int(text_of(value))
+        found[own_text(name)] = int(own_text(value))
     return found
 
 
@@ -443,15 +443,15 @@ def _compared(condition: Node) -> tuple[str, int] | None:
     right = test.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    written = text_of(operator)
+    written = own_text(operator)
     if left.type == "identifier" and right.type == "number":
-        if written not in ("<", "<=") or not text_of(right).isdigit():
+        if written not in ("<", "<=") or not own_text(right).isdigit():
             return None
-        return text_of(left), int(text_of(right)) + (1 if written == "<=" else 0)
+        return own_text(left), int(own_text(right)) + (1 if written == "<=" else 0)
     if right.type == "identifier" and left.type == "number":
-        if written not in (">", ">=") or not text_of(left).isdigit():
+        if written not in (">", ">=") or not own_text(left).isdigit():
             return None
-        return text_of(right), int(text_of(left)) + (1 if written == ">=" else 0)
+        return own_text(right), int(own_text(left)) + (1 if written == ">=" else 0)
     return None
 
 
@@ -475,11 +475,11 @@ def _aliases(body: Node, variable: str) -> frozenset[str]:
             continue
         if name is None or value is None or name.type != "identifier":
             continue
-        if value.type == "identifier" and text_of(value) == variable:
-            found.add(text_of(name))
+        if value.type == "identifier" and own_text(value) == variable:
+            found.add(own_text(name))
             continue
         if value.type == "update_expression" and _is_postfix(value, variable):
-            found.add(text_of(name))
+            found.add(own_text(name))
     return frozenset(found)
 
 
@@ -487,7 +487,7 @@ def _is_postfix(update: Node, variable: str) -> bool:
     argument = update.child_by_field_name("argument")
     if argument is None or argument.type != "identifier":
         return False
-    if text_of(argument) != variable:
+    if own_text(argument) != variable:
         return False
     return bool(update.children) and update.children[0].type == "identifier"
 
@@ -522,7 +522,7 @@ class Locals:
             container = attribute_of(value)
             if container is None:
                 continue
-            key = (self._scopes(node)[0], text_of(name))
+            key = (self._scopes(node)[0], own_text(name))
             self._bound.setdefault(key, []).append((node.start_byte, container))
         for bindings in self._bound.values():
             bindings.sort()
@@ -546,7 +546,7 @@ class Locals:
 
     def container_at(self, use: Node) -> str | None:
         """The container this identifier holds here, or ``None``."""
-        name = text_of(use)
+        name = own_text(use)
         for scope in self._scopes(use):
             bindings = self._bound.get((scope, name))
             if not bindings:
@@ -710,7 +710,7 @@ def _paths(
     if not computed:
         if spelled:
             return set()
-        return {tuple(int(text_of(one)) for one in brackets)}
+        return {tuple(int(own_text(one)) for one in brackets)}
     if len(computed) > 1:
         # Two brackets moving at once is a loop over rows inside a loop over
         # columns, and what it walks is a grid. `save.Research[i][j]` resolves to
@@ -726,7 +726,7 @@ def _paths(
         return set()
     names = frozenset[str]().union(*(counted.names for counted in over))
     if not any(
-        text_of(inside) in names
+        own_text(inside) in names
         for one in brackets
         for inside in walk(one)
         if inside.type == "identifier"

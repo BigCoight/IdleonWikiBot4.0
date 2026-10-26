@@ -18,10 +18,10 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.subjects.enemy import ARCANE, BONES, class_drops
-from idleonwikibot.subjects.windwalker import said
 
 #: The classes drawn, as the pages name them, with the roll each reads.
 CLASSES = {BONES: "bones", ARCANE: "tachyons"}
@@ -46,8 +46,8 @@ def _drops(source: Source) -> dict[str, Any]:
             (worlds.setdefault(str(place.world), []) if place is not None else unplaced).append(
                 {
                     "id": enemy.internal_name,
-                    "name": said(enemy.display_name or details.name),
-                    "area": said(place.map.name) if place is not None else None,
+                    "name": spaced(enemy.display_name or details.name),
+                    "area": spaced(place.map.name) if place is not None else None,
                     "hp": details.monster_hp_total,
                     "coins": float(table.drops[0].quantity),
                     "item": {"id": drop["item"], "name": drop["name"]},

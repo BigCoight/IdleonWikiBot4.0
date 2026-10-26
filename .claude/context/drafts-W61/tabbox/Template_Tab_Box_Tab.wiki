@@ -1,3 +1,0 @@
-{{#invoke:GameTable|tabBoxTab}}<noinclude>
-Starts one tab's panel in a set opened by {{tl|Tab Box}}: its name, as the strip names it, and <code>id=</code> where the strip gave that tab one. Everything up to the next {{tl|Tab Box/Tab}} or {{tl|Tab Box/End}} is the panel.
-</noinclude>

@@ -43,8 +43,9 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
+from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
@@ -189,7 +190,7 @@ def _threshold(branch: Node) -> float | None:
     if condition is not None and condition.type == "sequence_expression":
         condition = _bare(condition.named_children[-1])
     operator = condition.child_by_field_name("operator") if condition is not None else None
-    if condition is not None and operator is not None and text_of_bytes(operator) == "&&":
+    if condition is not None and operator is not None and own_text(operator) == "&&":
         condition = _bare(condition.child_by_field_name("left"))
     if condition is None:
         return None

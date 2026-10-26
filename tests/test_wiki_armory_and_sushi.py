@@ -104,44 +104,40 @@ class TestTheSushiSentence:
 class TestOnTheLatestBuild:
     """Pinned to 1.22, where the numbers in the decision record were measured."""
 
-    @pytest.fixture
-    def source(self, cut: Callable[..., Version]) -> Source:
-        return Source.for_version(cut())
-
-    def test_the_armory_is_drawn_in_research_43s_order(self, source: Source) -> None:
-        order = [int(one) for one in source.version.section("Research")[SHELF_ORDER]]
-        rows = royal_armory.royal_armory_rows(source)
+    def test_the_armory_is_drawn_in_research_43s_order(self, cut_source: Source) -> None:
+        order = [int(one) for one in cut_source.version.section("Research")[SHELF_ORDER]]
+        rows = royal_armory.royal_armory_rows(cut_source)
         shelved = [row["row"] for row in rows if row["shelf"] is not None]
         assert shelved == order
         assert len(shelved) == 69
 
     def test_the_fourteen_off_the_list_are_published_without_a_shelf(
-        self, source: Source
+        self, cut_source: Source
     ) -> None:
-        rows = royal_armory.royal_armory_rows(source)
+        rows = royal_armory.royal_armory_rows(cut_source)
         loose = [row for row in rows if row["shelf"] is None]
         assert len(loose) == 14
         assert all(row["resource"] is None and row["requires"] is None for row in loose)
 
     def test_the_first_shelf_is_the_one_the_game_opens_first(
-        self, source: Source
+        self, cut_source: Source
     ) -> None:
-        first = royal_armory.royal_armory_rows(source)[0]
+        first = royal_armory.royal_armory_rows(cut_source)[0]
         assert (first["shelf"], first["name"]) == (1, "Collect Resources Tool")
         assert (first["resource"], first["requires"]) == (0, 0)
 
-    def test_the_station_upgrades_follow_research_32(self, source: Source) -> None:
+    def test_the_station_upgrades_follow_research_32(self, cut_source: Source) -> None:
         order = [
-            int(one) for one in source.version.section("Research")[UPGRADE_ORDER]
+            int(one) for one in cut_source.version.section("Research")[UPGRADE_ORDER]
         ]
-        rows = sushi_station.sushi_upgrade_rows(source)
+        rows = sushi_station.sushi_upgrade_rows(cut_source)
         assert [row["row"] for row in rows] == order
 
     def test_the_sushi_past_the_category_list_take_the_first_type(
-        self, source: Source
+        self, cut_source: Source
     ) -> None:
-        categories = source.version.section("Research")[33]
-        sushi = source.repo(SushiRepo).as_list
+        categories = cut_source.version.section("Research")[33]
+        sushi = cut_source.repo(SushiRepo).as_list
         past = [one for one in sushi if int(one.index) >= len(categories)]
         assert len(past) == 5
         assert all(one.knowledge_category == 0 for one in past)

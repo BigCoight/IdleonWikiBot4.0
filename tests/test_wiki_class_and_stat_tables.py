@@ -18,11 +18,6 @@ from idleonwikibot.subjects.mechanics import Mechanics
 from idleonwikibot.subjects.set_bonuses import SetBonuses
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
-    return result
-
-
 def test_the_pages_are_listed_once() -> None:
     assert data_pages.declared().count(SetBonuses) == 1
     assert data_pages.declared().count(Mechanics) == 1

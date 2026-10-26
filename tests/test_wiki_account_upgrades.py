@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from typing import Any
 
 import pytest
 
@@ -23,11 +22,6 @@ from idleonwikibot.subjects import (
 from idleonwikibot.subjects.guilds import Guilds
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 from idleonwikibot.subjects.weekly_battles import WeeklyBattles
-
-
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
-    return result
 
 
 def test_arcade_rewards_are_what_the_code_hands_out(cut: Callable[..., Version]) -> None:

@@ -27,7 +27,9 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import ATOM_COST
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -43,10 +45,6 @@ FEATURES = {
 }
 
 
-def _said(text: object) -> str:
-    return str(text).replace("_", " ")
-
-
 def _compass(source: Source, number: int) -> Any:
     return source.repo(CompassUpgrade).as_list[number]
 
@@ -54,7 +52,7 @@ def _compass(source: Source, number: int) -> Any:
 def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:
     opened: dict[str, Any] = {"feature": FEATURES.get(one.block, one.block), "number": one.number}
     if one.bonus == "CompassBonus":
-        opened["name"] = _said(_compass(source, one.number).name)
+        opened["name"] = spaced(_compass(source, one.number).name)
     return opened
 
 
@@ -104,17 +102,12 @@ def _atoms(source: Source) -> list[dict[str, Any]]:
         base, growth, exponent = float(one.base_cost), float(one.growth_factor), float(one.base_exponent)
         cost = atom_cost(source, position, base, growth, exponent)
         atoms.append({
-            "name": _said(one.name), "text": _said(one.desc), "perLevel": one.bonus_per_lv,
+            "name": spaced(one.name), "text": spaced(one.desc), "perLevel": one.bonus_per_lv,
             "baseCost": base, "costGrowth": growth, "costExponent": exponent,
             "costFormula": cost.formula,
             "totalCost": None if cap is None else cost.total(0, cap),
         })
     return atoms
-
-
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
 class AtomCollider(Subject):
@@ -148,7 +141,7 @@ class AtomCollider(Subject):
             feature = opened["feature"]
             link = f"[[{LINKS[feature]}|{feature}]]" if feature in LINKS else f"[[{feature}]]"
             named.append(f"{link} ({opened['name']})" if opened.get("name") else link)
-        heading = ("The atoms below open one at a time, in this order, one for each of: " + _listed(named)
+        heading = ("The atoms below open one at a time, in this order, one for each of: " + listed(named)
                    if named else "")
         cap = _cap(self.source)
         out = []

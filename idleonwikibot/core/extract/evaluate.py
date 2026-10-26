@@ -26,7 +26,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract import reading
+from idleonwikibot.core.extract import nodes, reading
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.values import HaxeMap, MapReserved
 
@@ -56,14 +56,8 @@ _SIMPLE_ESCAPES = {
 }
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")
-
-
 def _snippet(node: Node, limit: int = 160) -> str:
-    body = " ".join(_text(node).split())
+    body = " ".join(nodes.own_text(node).split())
     return body if len(body) <= limit else body[: limit - 1] + "…"
 
 
@@ -211,15 +205,15 @@ class Evaluator:
 
     def _key(self, node: Node) -> str:
         if node.type in {"property_identifier", "identifier"}:
-            return _text(node)
+            return nodes.own_text(node)
         if node.type == "string":
             return self._eval_string(node)
         if node.type == "number":
-            return str(parse_number(_text(node)))
+            return str(parse_number(nodes.own_text(node)))
         raise self._unsupported(node)
 
     def _eval_string(self, node: Node) -> str:
-        body = _text(node)
+        body = nodes.own_text(node)
         if len(body) >= 2 and body[0] in "\"'`" and body[-1] == body[0]:
             body = body[1:-1]
         return unescape(body)
@@ -230,7 +224,7 @@ class Evaluator:
         return self._eval_string(node)
 
     def _eval_number(self, node: Node) -> int | float:
-        return parse_number(_text(node))
+        return parse_number(nodes.own_text(node))
 
     def _eval_true(self, node: Node) -> bool:
         return True
@@ -268,7 +262,7 @@ class Evaluator:
         return value
 
     def _eval_unary_expression(self, node: Node) -> Any:
-        operator = _text(self._field(node, "operator"))
+        operator = nodes.own_text(self._field(node, "operator"))
         operand = self.evaluate(self._field(node, "argument"))
         if operator == "-":
             return -operand
@@ -282,7 +276,7 @@ class Evaluator:
         raise self._unsupported(node)
 
     def _eval_binary_expression(self, node: Node) -> Any:
-        operator = _text(self._field(node, "operator"))
+        operator = nodes.own_text(self._field(node, "operator"))
         left = self.evaluate(self._field(node, "left"))
         right = self.evaluate(self._field(node, "right"))
         if operator == "+":
@@ -323,7 +317,7 @@ class Evaluator:
         return self.evaluate(self._field(node, branch))
 
     def _eval_identifier(self, node: Node) -> Any:
-        name = _text(node)
+        name = nodes.own_text(node)
         if name in self.scope:
             return self.scope[name]
         if name == "undefined":
@@ -341,7 +335,7 @@ class Evaluator:
 
     def _eval_member_expression(self, node: Node) -> Any:
         target = self.evaluate(self._field(node, "object"))
-        return self._member(node, target, _text(self._field(node, "property")))
+        return self._member(node, target, nodes.own_text(self._field(node, "property")))
 
     def _eval_subscript_expression(self, node: Node) -> Any:
         target = self.evaluate(self._field(node, "object"))
@@ -370,7 +364,7 @@ class Evaluator:
             for child in self._field(node, "arguments").named_children
         ]
         if callee.type in {"member_expression", "subscript_expression"}:
-            method = _text(
+            method = nodes.own_text(
                 self._field(
                     callee, "property" if callee.type == "member_expression" else "index"
                 )
@@ -380,7 +374,7 @@ class Evaluator:
             target = self.evaluate(self._field(callee, "object"))
             return self._invoke(node, target, method, arguments)
         if callee.type == "identifier":
-            name = _text(callee)
+            name = nodes.own_text(callee)
             if name in self.collectors:
                 return self.collectors[name](*arguments)
         raise self._unsupported(node)
@@ -444,7 +438,7 @@ class Evaluator:
                 if declarator.type != "variable_declarator":
                     raise self._unsupported(declarator)
                 value_node = declarator.child_by_field_name("value")
-                self.scope[_text(self._field(declarator, "name"))] = (
+                self.scope[nodes.own_text(self._field(declarator, "name"))] = (
                     self.evaluate(value_node) if value_node is not None else None
                 )
             return _NO_RETURN
@@ -481,12 +475,12 @@ class Evaluator:
 
     def _assign(self, target: Node, value: Any) -> None:
         if target.type == "identifier":
-            self.scope[_text(target)] = value
+            self.scope[nodes.own_text(target)] = value
             return
         if target.type in {"member_expression", "subscript_expression"}:
             is_member = target.type == "member_expression"
             key_node = self._field(target, "property" if is_member else "index")
-            key = _text(key_node) if is_member else self.evaluate(key_node)
+            key = nodes.own_text(key_node) if is_member else self.evaluate(key_node)
             container = self.evaluate(self._field(target, "object"))
             if isinstance(container, HaxeMap):
                 # Entries go through the `.h` backing object; a Haxe map has no

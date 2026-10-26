@@ -22,6 +22,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
@@ -33,24 +34,17 @@ REWARD = "this._DTreward"
 GIVE = "k._customBlock_GiveItem"
 
 
-def _field(node: Node, name: str) -> Node:
-    child = node.child_by_field_name(name)
-    if child is None:
-        raise FactNotFound(f"a {node.type} with no {name}")
-    return child
-
-
 def _threshold(condition: Node, source: bytes) -> tuple[float, str]:
     """The number and the expression of ``number > R``, the largest of an ``||``."""
     condition = unwrapped(condition)
-    operator = text_of(_field(condition, "operator"), source) if condition.type == "binary_expression" else ""
+    operator = text_of(nodes.field(condition, "operator"), source) if condition.type == "binary_expression" else ""
     if operator == "||":
-        left = _threshold(_field(condition, "left"), source)
-        right = _threshold(_field(condition, "right"), source)
+        left = _threshold(nodes.field(condition, "left"), source)
+        right = _threshold(nodes.field(condition, "right"), source)
         if left[1] != right[1]:
             raise FactNotFound(f"`{text_of(condition, source)[:80]}` compares two rolls")
         return max(left[0], right[0]), left[1]
-    lower, subject = _field(condition, "left"), _field(condition, "right")
+    lower, subject = nodes.field(condition, "left"), nodes.field(condition, "right")
     if operator == ">" and unwrapped(lower).type == "number":
         return float(parse_number(text_of(unwrapped(lower), source))), text_of(subject, source)
     raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not `number > roll`")
@@ -59,13 +53,13 @@ def _threshold(condition: Node, source: bytes) -> tuple[float, str]:
 def _items(node: Node, source: bytes) -> list[str]:
     """A literal item, or ``"Prefix"+c.randomInt(a,b)`` as each of its items."""
     node = unwrapped(node)
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "+":
-        prefix = literal(_field(node, "left"), source)
-        pick = unwrapped(_field(node, "right"))
-        callee = text_of(_field(pick, "function"), source) if pick.type == "call_expression" else ""
+    if node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "+":
+        prefix = literal(nodes.field(node, "left"), source)
+        pick = unwrapped(nodes.field(node, "right"))
+        callee = text_of(nodes.field(pick, "function"), source) if pick.type == "call_expression" else ""
         if not isinstance(prefix, str) or callee != "c.randomInt":
             raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a prefix and a random number")
-        low, high = (literal(one, source) for one in _field(pick, "arguments").named_children)
+        low, high = (literal(one, source) for one in nodes.field(pick, "arguments").named_children)
         return [f"{prefix}{number}" for number in range(int(low), int(high) + 1)]
     value = literal(node, source)
     if not isinstance(value, str):
@@ -78,12 +72,12 @@ def _chain(node: Node, source: bytes) -> list[dict[str, Any]]:
     reads: str | None = None
     node = unwrapped(node)
     while node.type == "ternary_expression":
-        below, subject = _threshold(_field(node, "condition"), source)
+        below, subject = _threshold(nodes.field(node, "condition"), source)
         if reads not in (None, subject):
             raise FactNotFound(f"a step compares `{subject}`, not `{reads}`")
         reads = subject
-        steps.append({"below": below, "items": _items(_field(node, "consequence"), source)})
-        node = unwrapped(_field(node, "alternative"))
+        steps.append({"below": below, "items": _items(nodes.field(node, "consequence"), source)})
+        node = unwrapped(nodes.field(node, "alternative"))
     steps.append({"below": None, "items": _items(node, source)})
     return steps
 
@@ -91,14 +85,14 @@ def _chain(node: Node, source: bytes) -> list[dict[str, Any]]:
 def _given(branch: Node, source: bytes) -> dict[str, Any] | None:
     """What one purchase's branch gives: a chain, or an item and quantity."""
     for node in walk(branch):
-        if node.type != "assignment_expression" or text_of(_field(node, "left"), source) != REWARD:
+        if node.type != "assignment_expression" or text_of(nodes.field(node, "left"), source) != REWARD:
             continue
-        value = unwrapped(_field(node, "right"))
+        value = unwrapped(nodes.field(node, "right"))
         if value.type == "ternary_expression":
             return {"steps": _chain(value, source)}
         for call in walk(value):
-            if call.type == "call_expression" and text_of(_field(call, "function"), source) == GIVE:
-                item, quantity = _field(call, "arguments").named_children[:2]
+            if call.type == "call_expression" and text_of(nodes.field(call, "function"), source) == GIVE:
+                item, quantity = nodes.field(call, "arguments").named_children[:2]
                 try:
                     count: float | None = float(literal(quantity, source))
                 except FactNotFound:
@@ -125,15 +119,15 @@ def read_shop_rewards(root: Node, source: bytes) -> Record:
     for node in walk(found[0]["f"]):
         # A branch is `"k"==SELECTOR ? (...) : ...`, the last one `"k"==SELECTOR && (...)`.
         if node.type == "ternary_expression":
-            condition, body = unwrapped(_field(node, "condition")), _field(node, "consequence")
-        elif node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&":
-            condition, body = unwrapped(_field(node, "left")), _field(node, "right")
+            condition, body = unwrapped(nodes.field(node, "condition")), nodes.field(node, "consequence")
+        elif node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "&&":
+            condition, body = unwrapped(nodes.field(node, "left")), nodes.field(node, "right")
         else:
             continue
-        if condition.type != "binary_expression" or text_of(_field(condition, "right"), source) != SELECTOR \
-                or text_of(_field(condition, "operator"), source) != "==":
+        if condition.type != "binary_expression" or text_of(nodes.field(condition, "right"), source) != SELECTOR \
+                or text_of(nodes.field(condition, "operator"), source) != "==":
             continue
-        index = literal(_field(condition, "left"), source)
+        index = literal(nodes.field(condition, "left"), source)
         given = _given(body, source)
         if given is not None:
             rewards[str(index)] = given

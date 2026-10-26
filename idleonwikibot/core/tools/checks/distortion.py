@@ -40,6 +40,7 @@ import re
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.blocks import Block, Leaf, Statement, _parse
 from idleonwikibot.core.logic.report import Decipherer
@@ -156,7 +157,7 @@ def bundle_moves(body: Node, source: bytes) -> set[str]:
         if condition is None or loop_body is None:
             continue
         mentioned = {
-            _text(one, source) for one in _walk(condition) if one.type == "identifier"
+            nodes.text(one, source) for one in _walk(condition) if one.type == "identifier"
         }
         for one in _walk(loop_body):
             if one.type not in ("assignment_expression", "variable_declarator"):
@@ -164,7 +165,7 @@ def bundle_moves(body: Node, source: bytes) -> set[str]:
             slot = one.child_by_field_name("left") or one.child_by_field_name("name")
             if slot is None or slot.type != "identifier":
                 continue
-            name = _text(slot, source)
+            name = nodes.text(slot, source)
             if name in mentioned:
                 moved.add(name)
     return moved
@@ -220,10 +221,6 @@ def _walk(node: Node) -> list[Node]:
         out.extend(out[at].children)
         at += 1
     return out
-
-
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
 
 
 def main() -> int:

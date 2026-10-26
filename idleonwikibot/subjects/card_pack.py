@@ -35,6 +35,7 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
+from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
@@ -292,11 +293,6 @@ def _payload(source: Source) -> dict[str, Any]:
     }
 
 
-def _listed(items: list[str]) -> str:
-    """``a``, ``a and b``, ``a, b and c``."""
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
-
-
 class CardPack(Subject):
     """Each card pack's odds per card, each card set's share and each boss card's."""
 
@@ -355,7 +351,7 @@ class CardPack(Subject):
                 out += [{"pack": pack["pack"], "roll": rolled["passes"][0], "card": card["card"],
                          "chance": card["chance"], "given": [{"cards": one["cards"]} for one in card["given"]],
                          "shares": shares, "note_list": f"{pack['pack']}:{rolled['passes'][0]}",
-                         "depends": _listed(rolled["dependsOn"]),
+                         "depends": listed(rolled["dependsOn"]),
                          **({"states": card["states"]} if "states" in card else {})}
                         for card in rolled["cards"]]
         return out

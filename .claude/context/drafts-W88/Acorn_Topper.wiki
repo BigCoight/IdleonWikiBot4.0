@@ -1,6 +1,0 @@
-{{ItemInfobox}}
-This recipe is unlocked from the World 1 [[Achievements#Blunder_Hills|Based Roots]] achievement.
-{{ItemSources}}
-{{ItemRecipe}}
-{{ItemSections}}
-{{ItemUsedIn}}

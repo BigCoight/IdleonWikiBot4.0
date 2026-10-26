@@ -25,20 +25,15 @@ from typing import Any
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.world2.post_office_box import PostOfficeBox
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
 from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ").strip()
 
 
 def _fill(one: Any) -> dict[str, Any]:
@@ -63,7 +58,7 @@ CALCULATOR_FIELDS = ("textArr1", "form1", "x1", "x2", "textArr2", "form2", "y1",
 
 def _figure(value: float | None) -> str | None:
     """A number as a calculator box takes it, to ten significant figures."""
-    return None if value is None else f"{value:.10g}"
+    return None if value is None else figure(value)
 
 
 def _boxes(source: Source) -> list[dict[str, Any]]:
@@ -73,11 +68,11 @@ def _boxes(source: Source) -> list[dict[str, Any]]:
     for _name, box in boxes.items():
         cap = boxes.part(box, PostOfficeBoxCapRepo)
         rows.append({
-            "name": said(box.name),
+            "name": spaced(box.name).strip(),
             "most": cap.most_boxes if cap else None,
             "bonuses": [
                 {
-                    "text": said(one.bonus),
+                    "text": spaced(one.bonus).strip(),
                     "curve": one.scaling.func if one.scaling else None,
                     "x1": one.scaling.x1 if one.scaling else None,
                     "x2": one.scaling.x2 if one.scaling else None,

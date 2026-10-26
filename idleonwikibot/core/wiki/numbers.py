@@ -35,6 +35,7 @@ document, the app and a wiki page -- and these templates exist on the wiki alone
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from decimal import Decimal
@@ -169,6 +170,28 @@ def positional(text: str) -> str:
     mantissa, exponent = found.groups()
     written = f"{Decimal(mantissa).scaleb(int(exponent)):f}"
     return written.rstrip("0").rstrip(".") if "." in written else written
+
+
+def figure(value: object, digits: int = 10) -> str:
+    """A number to ``digits`` significant figures, written positionally.
+
+    **Never an exponent.** Python's ``g`` writes ``2e-09`` and ``1e+16``, which
+    ``Numdisplay`` refuses; the digits are written out instead (``0.000000002``).
+
+    Raises:
+        Unwritable: If the value is infinite or not a number.
+    """
+    number = float(value)  # type: ignore[arg-type]
+    if not math.isfinite(number):
+        raise Unwritable(f"{value!r} is not a finite number")
+    text = f"{number:.{digits}g}"
+    return f"{Decimal(text):f}" if "e" in text else text
+
+
+def whole_or_float(value: object) -> int | float:
+    """A number as an int where it is whole, else as the float it is."""
+    number = float(value)  # type: ignore[arg-type]
+    return int(number) if number.is_integer() else number
 
 
 def wrapped(repository: str, label: str, text: str) -> str:

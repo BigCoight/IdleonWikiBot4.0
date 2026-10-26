@@ -11,10 +11,10 @@ model under test.
 from __future__ import annotations
 
 import json
-import re
 import textwrap
 from typing import Any
 
+from idleonwikibot.core.text import snake
 from idleonwikibot.core.tools.labelling import shapes
 from idleonwikibot.core.tools.labelling.builds import build
 from idleonwikibot.core.tools.labelling.labels import ColumnLabel, TableLabels
@@ -24,11 +24,6 @@ WIDTH = 90
 
 #: The types `models.types` declares; ``str`` needs no import.
 IMPORTED_TYPES = ("Count", "DisplayText", "Flag", "Numeric")
-
-
-def snake(name: str) -> str:
-    """``EvolvingBundle`` -> ``evolving_bundle``, the module name the tree uses."""
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
 
 
 def comment(text: str, indent: str = "    ") -> list[str]:

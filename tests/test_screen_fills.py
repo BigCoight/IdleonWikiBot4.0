@@ -98,20 +98,16 @@ class TestTheCurveFit:
 class TestOnTheLatestBuild:
     """Pinned to 1.22."""
 
-    @pytest.fixture
-    def source(self, cut: Callable[..., Version]) -> Source:
-        return Source.for_version(cut())
-
-    def test_a_sushis_bonus_per_level_grows_with_its_tier(self, source: Source) -> None:
-        bonus = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
+    def test_a_sushis_bonus_per_level_grows_with_its_tier(self, cut_source: Source) -> None:
+        bonus = {int(one.index): one for one in cut_source.repo(SushiKnowledgeBonusRepo).as_list}
         assert len(bonus) == 64
         # Fish Eggs, base 20, tier 1; Live Squid, base 10, tier 20: 10 * (1 + 19/30).
         assert bonus[0].per_level == 20
         assert bonus[19].per_level == pytest.approx(10 * (1 + 19 / 30))
         assert all(one.perfected_per_level == 2 * one.per_level for one in bonus.values())
 
-    def test_each_upgrades_dollar_is_what_the_screen_computes(self, source: Source) -> None:
-        fills = {int(one.row): one.curve for one in source.repo(SushiUpgradeFillsRepo).as_list}
+    def test_each_upgrades_dollar_is_what_the_screen_computes(self, cut_source: Source) -> None:
+        fills = {int(one.row): one.curve for one in cut_source.repo(SushiUpgradeFillsRepo).as_list}
         assert fills[2] == LevelCurve(kind="add", base=1, per=0.01)
         assert fills[6] == LevelCurve(kind="add", base=1, per=1)
         assert fills[36] == LevelCurve(kind="cheaper", per=1)
@@ -119,13 +115,13 @@ class TestOnTheLatestBuild:
         # Fuel figures, sparks and sushi found are the station's own state.
         assert {row for row, curve in fills.items() if curve is None} == {1, 8, 25, 28, 29}
 
-    def test_the_data_page_carries_each_fill(self, source: Source) -> None:
-        upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(source)}
+    def test_the_data_page_carries_each_fill(self, cut_source: Source) -> None:
+        upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(cut_source)}
         assert upgrades[36]["dollarCurve"] == {"kind": "cheaper", "per": 1}
         assert upgrades[14]["dollarValue"] == 1.5
         assert upgrades[8]["dollarReadsSave"] is True
         assert "dollarCurve" not in upgrades[41]
-        sushi = sushi_station.sushi_rows(source)
+        sushi = sushi_station.sushi_rows(cut_source)
         assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
         assert {row["perfectedTimes"] for row in sushi} == {2}
 
@@ -235,12 +231,12 @@ def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) ->
         BasicCogTierRepo,
     )
 
-    source = Source.for_version(cut())
-    tiers = source.repo(BasicCogTierRepo).as_list
+    cut_source = Source.for_version(cut())
+    tiers = cut_source.repo(BasicCogTierRepo).as_list
     # Nooby from the start; Decent at 15, Superb at 40, Ulti at 70; one more body each.
     assert [(one.name, one.from_level, one.most) for one in tiers] == [
         ("Nooby", None, 1), ("Decent", 15, 2), ("Superb", 40, 3), ("Ulti", 70, 4)]
-    bodies = source.repo(BasicCogBodyFacts).as_list
+    bodies = cut_source.repo(BasicCogBodyFacts).as_list
     assert [one.code for one in bodies][:2] == ["A00", "A0"]
     assert {one.code: one.name for one in bodies}["B4"] == "Penta"
 
@@ -316,14 +312,14 @@ def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Versi
         monument_rows,
     )
 
-    source = Source.for_version(cut())
-    wishes = {one["name"]: one for one in lamp_rows(source)}
+    cut_source = Source.for_version(cut())
+    wishes = {one["name"]: one for one in lamp_rows(cut_source)}
     assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
     assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
     assert wishes["World 4 Stuff"]["fills"]["{"] == {"kind": "add", "per": 25, "counter": "wish"}
     assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
-    assert [one["wave"] for one in monument_rows(source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
-    assert bravery_lines(source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
+    assert [one["wave"] for one in monument_rows(cut_source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
+    assert bravery_lines(cut_source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
 
 
 def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> None:

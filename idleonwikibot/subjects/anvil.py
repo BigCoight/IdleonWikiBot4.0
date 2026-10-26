@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
@@ -46,10 +47,6 @@ from idleonwikibot.subjects.shared import chance_text
 RECIPE = " Recipe"
 
 
-def _said(text: object) -> str:
-    return str(text).replace("_", " ")
-
-
 def _source(one: RecipeSource, source: Source, names: dict[str, str], tables: dict[str, list[str]],
             quests: dict[tuple[str, str], tuple[str, str]], maps: dict[str, str],
             worlds: dict[str, str]) -> dict[str, Any]:
@@ -59,18 +56,18 @@ def _source(one: RecipeSource, source: Source, names: dict[str, str], tables: di
     if kind is RecipeSourceKind.Crafting:
         return {"kind": kind.value, "name": source.item_name(one.reference)}
     if kind is RecipeSourceKind.Achievement:
-        name = _said(one.reference)
+        name = spaced(one.reference)
         return {"kind": kind.value, "name": name, "world": worlds.get(name, "")}
     if kind is RecipeSourceKind.Map:
-        return {"kind": kind.value, "name": maps.get(one.reference) or _said(one.reference)}
+        return {"kind": kind.value, "name": maps.get(one.reference) or spaced(one.reference)}
     if kind is RecipeSourceKind.Monster:
-        return {"kind": kind.value, "name": names.get(one.reference, _said(one.reference))}
+        return {"kind": kind.value, "name": names.get(one.reference, spaced(one.reference))}
     if kind is RecipeSourceKind.Table:
         return {"kind": kind.value, "name": one.reference, "monsters": tables.get(one.reference, [])}
     if kind in (RecipeSourceKind.TaskUnlock, RecipeSourceKind.MeritShop):
         return {"kind": kind.value, "world": one.world, "order": one.order}
     if kind is RecipeSourceKind.Quest:
-        npc, quest = quests.get((one.reference, one.quest), (_said(one.reference), _said(one.quest)))
+        npc, quest = quests.get((one.reference, one.quest), (spaced(one.reference), spaced(one.quest)))
         return {"kind": kind.value, "npc": npc, "quest": quest}
     if kind is RecipeSourceKind.Item:
         return {"kind": kind.value, "name": source.item_name(one.reference), "chance": one.chance}
@@ -79,13 +76,13 @@ def _source(one: RecipeSource, source: Source, names: dict[str, str], tables: di
 
 def _tabs(source: Source) -> list[dict[str, Any]]:
     """Every anvil recipe and where it is unlocked, tab by tab."""
-    names = {str(one.internal_name): _said(one.name) for one in source.repo(MonsterRepo).as_list}
-    tables = {one.name: sorted({names.get(entry.name, _said(entry.name)) for entry in one.sources})
+    names = {str(one.internal_name): spaced(one.name) for one in source.repo(MonsterRepo).as_list}
+    tables = {one.name: sorted({names.get(entry.name, spaced(entry.name)) for entry in one.sources})
               for one in source.repo(DropTableSourceRepo).as_list}
-    quests = {(npc.internal_name, quest.internal_name): (_said(npc.name), _said(quest.name))
+    quests = {(npc.internal_name, quest.internal_name): (spaced(npc.name), spaced(quest.name))
               for npc in source.repo(NpcRepo).as_list for quest in npc.quests}
-    maps = {str(one.internal_name): _said(one.name) for one in source.repo(MapRepo).as_list if one.name}
-    worlds = {_said(one.name): str(one.world) for one in source.repo(AchievementRepo).as_list}
+    maps = {str(one.internal_name): spaced(one.name) for one in source.repo(MapRepo).as_list if one.name}
+    worlds = {spaced(one.name): str(one.world) for one in source.repo(AchievementRepo).as_list}
     sources = source.repo(AnvilRecipeSourceRepo)
     tabs: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for one in sorted(source.repo(AnvilRecipeRepo).as_list, key=lambda r: (r.tab, r.craft_number)):

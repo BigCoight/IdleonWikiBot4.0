@@ -33,6 +33,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
@@ -64,13 +65,6 @@ def _number(node: Node, source: bytes) -> float | None:
     return None
 
 
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
-
-
 def _up(node: Node) -> Node | None:
     """The node's parent, past brackets."""
     parent = node.parent
@@ -83,18 +77,18 @@ def _bound(read: Node, source: bytes) -> tuple[str, float] | None:
     """The bound a read of a bonus is held to, as ``("most" | "least", value of the bonus)``."""
     node, percent = read, False
     parent = _up(node)
-    if parent is not None and parent.type == "binary_expression" and text_of(_field(parent, "operator"), source) == "/" \
-            and _number(_field(parent, "right"), source) == 100:
+    if parent is not None and parent.type == "binary_expression" and text_of(nodes.field(parent, "operator"), source) == "/" \
+            and _number(nodes.field(parent, "right"), source) == 100:
         grand = _up(parent)
         if grand is not None and grand.type == "binary_expression" \
-                and text_of(_field(grand, "operator"), source) == "+" \
-                and 1 in (_number(_field(grand, "left"), source), _number(_field(grand, "right"), source)):
+                and text_of(nodes.field(grand, "operator"), source) == "+" \
+                and 1 in (_number(nodes.field(grand, "left"), source), _number(nodes.field(grand, "right"), source)):
             node, percent = grand, True
             parent = _up(node)
     if parent is None or parent.type != "arguments":
         return None
     call = parent.parent
-    function = text_of(_field(call, "function"), source) if call is not None else ""
+    function = text_of(nodes.field(call, "function"), source) if call is not None else ""
     if function not in ("Math.min", "Math.max") or len(parent.named_children) != 2:
         return None
     other = next(one for one in parent.named_children if one.id != node.id and unwrapped(one).id != node.id)
@@ -108,7 +102,7 @@ def _tested(read: Node, source: bytes) -> bool:
     """Whether a read is only compared with something."""
     parent = _up(read)
     return parent is not None and parent.type == "binary_expression" \
-        and text_of(_field(parent, "operator"), source) in ("<", ">", "<=", ">=", "==", "!=")
+        and text_of(nodes.field(parent, "operator"), source) in ("<", ">", "<=", ">=", "==", "!=")
 
 
 def _called(root: Node, source: bytes, name: Name) -> list[Node]:
@@ -163,7 +157,7 @@ def _bounds(root: Node, source: bytes) -> tuple[dict[str, list[Record]], list[st
 def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
     found: dict[str, list[Record]] = defaultdict(list)
     for call in _called(root, source, BUFF):
-        args = _field(call, "arguments").named_children
+        args = nodes.field(call, "arguments").named_children
         talent = _number(args[0], source) if len(args) == 2 else None
         if talent is None:
             continue
@@ -190,19 +184,19 @@ def _chain(node: Node, source: bytes) -> list[Record] | None:
     left = 1.0
     node = unwrapped(node)
     while node.type == "ternary_expression":
-        test = unwrapped(_field(node, "condition"))
-        if test.type != "binary_expression" or _field(test, "operator").type != ">":
+        test = unwrapped(nodes.field(node, "condition"))
+        if test.type != "binary_expression" or nodes.field(test, "operator").type != ">":
             return None
         drawn = read_on(DRAW, canonical_of(test), {"chance": Number(-1e12, 1e12)})
         if drawn is None:
             return None
         chance = drawn["chance"]
-        cast = _cast(_field(node, "consequence"))
+        cast = _cast(nodes.field(node, "consequence"))
         if chance is None or cast is None:
             return None
         out.append({"talent": cast, "chance": round(left * chance, 6)})
         left *= 1 - chance
-        node = unwrapped(_field(node, "alternative"))
+        node = unwrapped(nodes.field(node, "alternative"))
     cast = _cast(node) if out else None
     if cast is None:
         return None
@@ -224,9 +218,9 @@ def _casts(root: Node, source: bytes) -> dict[str, list[Record]]:
     found: dict[str, list[Record]] = {}
     for one in matches(root, IFS):
         test = one["test"]
-        if text_of(_field(test, "operator"), source) != "==":
+        if text_of(nodes.field(test, "operator"), source) != "==":
             continue
-        talent = _number(_field(test, "left"), source)
+        talent = _number(nodes.field(test, "left"), source)
         then = one["then"]
         body = then.named_children[0] if then.type == "expression_statement" and then.named_children else then
         # The pick is the first of a comma sequence when its result is used after it.

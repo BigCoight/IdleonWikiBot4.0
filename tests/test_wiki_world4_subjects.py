@@ -22,13 +22,6 @@ def test_cooking_is_declared_once() -> None:
     assert data_pages.declared().count(cooking.Cooking) == 1
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(
-        builder(Source.for_version(version), version.version).text
-    )
-    return payload
-
-
 def test_cooking(cut: Callable[..., Version]) -> None:
     source = Source.for_version(cut(0))
     meals = cooking._meals(source)

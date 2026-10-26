@@ -39,7 +39,7 @@ from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -59,16 +59,10 @@ SLAYERS = "Abomination"
 UNBOUNDED = 100000
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def dust_name(items: ItemRepo, kind: int) -> str:
     """The dust an upgrade is bought with, by the game's number (item ``Dust<n>``)."""
     item = items.get(f"Dust{kind}")
-    return said(item.display_name) if item is not None else f"Dust{kind}"
+    return spaced(item.display_name) if item is not None else f"Dust{kind}"
 
 
 def _lists(source: Source) -> dict[str, Any]:
@@ -89,11 +83,11 @@ def _lists(source: Source) -> dict[str, Any]:
         abominations.append(
             {
                 "index": index,
-                "name": said(titan.monster),
-                "area": said(maps[map_id].name) if map_id < len(maps) else None,
+                "name": spaced(titan.monster),
+                "area": spaced(maps[map_id].name) if map_id < len(maps) else None,
                 "hp": rules.hp(index) if rules else None,
                 "weakness": rules.weakness(map_id, int(titan.face_x)) if rules else None,
-                "bonus": said(slayer.description).split("@")[-1].strip() if slayer else None,
+                "bonus": spaced(slayer.description).split("@")[-1].strip() if slayer else None,
                 "value": slayer.bonus_value if slayer else None,
                 "dust": dust_name(items, int(slayer.dust_type)) if slayer else None,
             }
@@ -240,7 +234,7 @@ def _upgrade(source: Source, one: Any, at: int, group: str, items: ItemRepo,
     cost = compass_cost(source, at, one, lists, most if most < UNBOUNDED else None)
     return {
         "index": at,
-        "name": said(one.name),
+        "name": spaced(one.name),
         "group": group,
         "dust": dust_name(items, int(one.dust_type)),
         "cost": cost.at(0),
@@ -249,7 +243,7 @@ def _upgrade(source: Source, one: Any, at: int, group: str, items: ItemRepo,
         "costToMax": cost.total(0, most) if most < UNBOUNDED else None,
         "costFormula": cost.formula,
         "value": one.bonus_value,
-        "text": said(one.description),
+        "text": spaced(one.description),
     }
 
 
@@ -282,7 +276,7 @@ def _listing(rando: RandoListRepo, number: int) -> list[str]:
 
 def _item(items: ItemRepo, key: str) -> dict[str, str]:
     item = items.get(key)
-    return {"id": key, "name": said(item.display_name) if item is not None else key}
+    return {"id": key, "name": spaced(item.display_name) if item is not None else key}
 
 
 def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
@@ -304,8 +298,8 @@ def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None
         (worlds.setdefault(str(place.world), []) if place is not None else unplaced).append(
             {
                 "id": enemy.internal_name,
-                "name": said(enemy.display_name or details.name),
-                "area": said(place.map.name) if place is not None else None,
+                "name": spaced(enemy.display_name or details.name),
+                "area": spaced(place.map.name) if place is not None else None,
                 "hp": details.monster_hp_total,
                 "accuracy": [details.defence / tempest.accuracy_low_divide,
                              details.defence * tempest.accuracy_high_times],

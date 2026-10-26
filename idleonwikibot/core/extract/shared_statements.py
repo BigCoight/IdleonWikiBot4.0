@@ -18,11 +18,11 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.nodes import text as node_text
 from idleonwikibot.core.logic.dispatch import (
     _NESTED_FUNCTION,
     _effects_and_test,
     _string_literal,
-    _text,
     _unwrapped,
     settled_by,
 )
@@ -53,10 +53,10 @@ def _names(nodes: list[Node], source: bytes) -> tuple[set[str], set[str], set[st
             owner = node.child_by_field_name("object")
             named = node.child_by_field_name("property")
             held = owner.child_by_field_name("property") if owner is not None and owner.type == "member_expression" else None
-            if named is not None and held is not None and _text(held, source) == "h":
-                (writes if _assigned(node) else reads).add(_text(named, source))
+            if named is not None and held is not None and node_text(held, source) == "h":
+                (writes if _assigned(node) else reads).add(node_text(named, source))
         elif node.type == "identifier":
-            (locals_written if _assigned(node) else names).add(_text(node, source))
+            (locals_written if _assigned(node) else names).add(node_text(node, source))
     return writes, reads, locals_written, names
 
 
@@ -83,9 +83,9 @@ def _is_key_test(node: Node, param: str, source: bytes) -> bool:
         return False
     operator = node.child_by_field_name("operator")
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-    if operator is None or left is None or right is None or _text(operator, source) not in {"==", "==="}:
+    if operator is None or left is None or right is None or node_text(operator, source) not in {"==", "==="}:
         return False
-    return any(_string_literal(first, source) is not None and _text(second, source) == param
+    return any(_string_literal(first, source) is not None and node_text(second, source) == param
                for first, second in ((left, right), (right, left)))
 
 
@@ -193,4 +193,4 @@ def shared_for(shared: list[Shared], key: str, start: int, reads: list[Node], pa
         for name in one.names - one.locals_written:
             if (found := nearest(at, name, local=True)) is not None:
                 queue.append(found)
-    return [_text(one.node, source) for at, one in enumerate(reachable) if at in taken]
+    return [node_text(one.node, source) for at, one in enumerate(reachable) if at in taken]

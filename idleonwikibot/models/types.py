@@ -207,6 +207,17 @@ class GameText(str):
         return text
 
 
+def spaced(text: object) -> str:
+    """The game's text with its underscores made spaces, and nothing else.
+
+    Pipes and edge spaces are kept, and a :class:`GameText` is read from its
+    shipped form, so ``str(text)`` (which :func:`despace` also strips and
+    de-pipes) is the wrong call where the text is placed on a page as it is.
+    """
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
 class TwoForms:
     """Marks a field as carrying both forms of the game's text.
 
@@ -285,6 +296,7 @@ __all__ = [
     "Numeric",
     "TitleText",
     "despace",
+    "spaced",
     "writes_as_integer",
     "titlecase",
 ]

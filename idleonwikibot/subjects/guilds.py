@@ -27,7 +27,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, scaling_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus import GuildBonus
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
@@ -39,12 +39,6 @@ WEEKLY_GP = 30
 
 #: The name the game gives a row of its task list that is no task.
 FILLER = "Filler"
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def _giftbox(source: Source) -> list[dict[str, Any]]:
@@ -93,14 +87,14 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
 def _bonuses(source: Source) -> list[dict[str, Any]]:
     guild = source.repo(GuildBonus)
     bonuses = guild.as_list
-    names = [said(one.name) for one in bonuses]
+    names = [spaced(one.name) for one in bonuses]
     out: list[dict[str, Any]] = []
     for one in bonuses:
         scaling = one.scaling
         out.append(
             {
-                "name": said(one.name),
-                "text": said(one.bonus),
+                "name": spaced(one.name),
+                "text": spaced(one.bonus),
                 "x1": scaling.x1 if scaling is not None else None,
                 "x2": scaling.x2 if scaling is not None else None,
                 "form": scaling.func if scaling is not None else None,
@@ -112,7 +106,7 @@ def _bonuses(source: Source) -> list[dict[str, Any]]:
                 "needsLevel": one.req_level,
                 "baseCost": one.gp_base_cost,
                 "costIncrease": one.gp_increase,
-                **_screen(said(one.bonus), scaling, guild.part(one, GuildBonusScreenRepo)),
+                **_screen(spaced(one.bonus), scaling, guild.part(one, GuildBonusScreenRepo)),
             }
         )
     return out
@@ -120,10 +114,10 @@ def _bonuses(source: Source) -> list[dict[str, Any]]:
 
 def _tasks(source: Source) -> list[dict[str, Any]]:
     return [
-        {"name": said(one.name), "objective": one.quantity, "gp": one.guild_points,
+        {"name": spaced(one.name), "objective": one.quantity, "gp": one.guild_points,
          "kind": "weekly" if one.guild_points >= WEEKLY_GP else "daily"}
         for one in source.repo(GuildTaskRepo).as_list
-        if said(one.name) != FILLER
+        if spaced(one.name) != FILLER
     ]
 
 

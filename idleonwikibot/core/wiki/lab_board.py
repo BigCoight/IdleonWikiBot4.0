@@ -18,11 +18,9 @@ node and jewel on it from data. The pictures here are the game's:
 
 from __future__ import annotations
 
-import io
-
 from PIL import Image
 
-from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.core.wiki.files import ImageIndex, png_bytes
 from idleonwikibot.core.wiki.world_maps import Picture
 
 LAYERS = ("assets/data/LabBGa0.png", "assets/data/LabBGa1.png")
@@ -64,12 +62,6 @@ def _open(images: ImageIndex, key: str) -> Image.Image:
     return Image.open(found.path).convert("RGBA")
 
 
-def _png(picture: Image.Image) -> bytes:
-    out = io.BytesIO()
-    picture.save(out, format="PNG", optimize=True)
-    return out.getvalue()
-
-
 def size(images: ImageIndex, key: str) -> tuple[int, int]:
     """A picture's width and height."""
     width, height = _open(images, key).size
@@ -84,7 +76,7 @@ def background(images: ImageIndex, width: int) -> Picture:
     for x in range(0, width, layer.width):
         out.alpha_composite(layer, (x, 0))
     how = f"the mainframe screen's two background layers, the second over the first, repeated across {width} px"
-    return Picture(BACKGROUND_FILE, _png(out), LAYERS, how, SOURCE)
+    return Picture(BACKGROUND_FILE, png_bytes(out, optimize=True), LAYERS, how, SOURCE)
 
 
 def node(images: ImageIndex, number: int, name: str, inset: int) -> Picture:
@@ -92,15 +84,15 @@ def node(images: ImageIndex, number: int, name: str, inset: int) -> Picture:
     framed = _open(images, FRAME)
     framed.alpha_composite(_open(images, node_icon(number)), (inset, inset))
     how = f"the node's icon inside its frame, {inset} px in, as the mainframe screen attaches them"
-    return Picture(node_file(name), _png(framed), (FRAME, node_icon(number)), how, SOURCE)
+    return Picture(node_file(name), png_bytes(framed, optimize=True), (FRAME, node_icon(number)), how, SOURCE)
 
 
 def jewel(images: ImageIndex, number: int, name: str) -> Picture:
     """A jewel's own picture."""
     key = jewel_icon(number)
-    return Picture(jewel_file(name), _png(_open(images, key)), (key,), "the game's own picture", SOURCE)
+    return Picture(jewel_file(name), png_bytes(_open(images, key), optimize=True), (key,), "the game's own picture", SOURCE)
 
 
 def prism(images: ImageIndex) -> Picture:
     """The Prism's own picture."""
-    return Picture(PRISM_FILE, _png(_open(images, PRISM)), (PRISM,), "the game's own picture", SOURCE)
+    return Picture(PRISM_FILE, png_bytes(_open(images, PRISM), optimize=True), (PRISM,), "the game's own picture", SOURCE)

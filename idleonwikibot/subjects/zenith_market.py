@@ -15,17 +15,11 @@ from idleonwikibot.core.wiki.cost_formula import floored_below, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def cost_formula(rule: ZenithMarketCost, base: float, growth: float) -> str:
@@ -44,7 +38,7 @@ class ZenithMarket(Subject):
 
     def shown_name(self, one: ZenithMarketUpgrade) -> str:
         """The purchase's name as the table shows it, which keys its level box and its notes."""
-        return shown_name(said(one.name))
+        return shown_name(spaced(one.name))
 
     def rule(self) -> ZenithMarketCost | None:
         """The market's pricing rule; None on a build that has none."""

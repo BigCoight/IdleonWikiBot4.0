@@ -24,10 +24,10 @@ from idleonwikibot.core.extract.code_literals import (
     function_body,
     matches,
     text_of,
-    text_of_bytes,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.rule_expressions import (
     branch_node,
     branch_rule,
@@ -383,8 +383,8 @@ def _indexes_of(expression: str, owner: str) -> list[str]:
     tree = parse(f"({expression});".encode())
     found: list[str] = []
     for one in matches(tree.root_node, "(subscript_expression object: (_) @owner index: (identifier) @index)"):
-        name = text_of_bytes(one["index"])
-        if text_of_bytes(one["owner"]).endswith(owner) and name not in found:
+        name = own_text(one["index"])
+        if own_text(one["owner"]).endswith(owner) and name not in found:
             found.append(name)
     return found
 

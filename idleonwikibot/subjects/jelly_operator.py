@@ -42,11 +42,12 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
-from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.effect_notes import noted
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import GameText, spaced
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
@@ -74,17 +75,6 @@ FRAMES = 60
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
-def number(value: float) -> str:
-    """A value as a mark is filled with it: whole where whole, ten digits at most."""
-    return f"{value:.10g}"
-
-
 def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
     """The upgrades whose ``$`` the screen fills from their own level, for the levels table.
 
@@ -97,17 +87,17 @@ def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
     """
     return {
         rules.viruses_upgrade: (
-            f"{number(rules.viruses_base)} + {{per}}",
-            lambda total: number(rules.viruses_base + total),
+            f"{figure(rules.viruses_base)} + {{per}}",
+            lambda total: figure(rules.viruses_base + total),
         ),
-        rules.level_damage_upgrade: ("1 + {per}", lambda total: number(1 + total)),
+        rules.level_damage_upgrade: ("1 + {per}", lambda total: figure(1 + total)),
         rules.steroid_upgrade: (
-            f"({number(1 + rules.steroid_base / 100)} + {{per100}})",
+            f"({figure(1 + rules.steroid_base / 100)} + {{per100}})",
             lambda total: multiplier(1 + (rules.steroid_base + total) / 100),
         ),
         rules.discount_upgrade: (
             "100 × (1 − 1 / (1 + {per100}))",
-            lambda total: number(round(10000 * (1 - 1 / (1 + total / 100))) / 100),
+            lambda total: figure(round(10000 * (1 - 1 / (1 + total / 100))) / 100),
         ),
     }
 
@@ -117,7 +107,7 @@ def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
     fills = dollars(rules)
     screen = {int(one.row): one for one in source.repo(JellyUpgradeFillRepo).as_list}
     fevers = [
-        {"name": said(one.name), "effect": [said(line).replace("{", "") for line in one.effect]}
+        {"name": spaced(one.name), "effect": [spaced(line).replace("{", "") for line in one.effect]}
         for one in source.repo(JellyFeverFacts).as_list
     ]
     cells = dict(zip(rules.cultivation_upgrades, _cells_in_order(source, rules), strict=True))
@@ -142,7 +132,7 @@ def _cells_in_order(source: Source, rules: JellyRules) -> list[str]:
     """
     upgrades = source.repo(JellyUpgradeRepo).as_list
     bought = sorted(rules.cultivation_upgrades, key=lambda row: int(upgrades[row].display_order))
-    names = [said(cell.name) for cell in source.repo(JellyCellRepo).as_list]
+    names = [spaced(cell.name) for cell in source.repo(JellyCellRepo).as_list]
     by_row = {row: names[at] for at, row in enumerate(bought) if at < len(names)}
     return [by_row.get(row, "") for row in rules.cultivation_upgrades]
 
@@ -167,8 +157,8 @@ def _upgrade(
     upgrade: dict[str, Any] = {
         "order": position + 1,
         "row": row,
-        "name": said(one.name),
-        "text": said(one.description),
+        "name": spaced(one.name),
+        "text": spaced(one.description),
         "maxLevel": most,
         "perLevel": whole(per),
         "curve": curve("add", per=per),
@@ -189,7 +179,7 @@ def _upgrade(
             cost = rules.price(position, base, growth, level - 1)
             paid += cost
             bonus = per * level
-            marks = {"{": number(bonus), "}": multiplier(1 + bonus / 100)}
+            marks = {"{": figure(bonus), "}": multiplier(1 + bonus / 100)}
             if fill is not None:
                 marks["$"] = fill[1](bonus)
             entry: dict[str, Any] = {"level": level, "marks": marks, "cost": price(cost), "costTotal": price(paid)}
@@ -206,14 +196,8 @@ def _dollar(fill: JellyUpgradeFill | None) -> dict[str, Any]:
     if fill is None:
         return {}
     drawn = fitted_curve(fill.curve)
-    return _noted({"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}, fill)
+    return noted({"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}, fill)
 
-
-
-def _noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
-    """``row`` with the fill's generated note (:func:`core.wiki.effect_notes.fill_note`) where it has one."""
-    note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
-    return {**row, "dollarNote": note} if note else row
 
 
 def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
@@ -225,11 +209,11 @@ def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
         amount = float(one.bonus_amount)
         bonus = None
         if text != NO_BONUS:
-            bonus = said(text.replace("{", str(int(amount + 0.5))).replace("}", multiplier(1 + amount / 100)))
+            bonus = spaced(text.replace("{", str(int(amount + 0.5))).replace("}", multiplier(1 + amount / 100)))
         rows.append(
             {
                 "number": position + 1,
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "hp": whole(rules.obstruction_hp(position)),
                 "seconds": whole(rules.obstruction_time(position)),
                 "killEvery": round(rules.obstruction_attack(position) / FRAMES, 4),
@@ -247,20 +231,20 @@ def cell_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
     for cell in source.repo(JellyCellRepo).as_list:
         if not cell.obtainable:
             continue
-        name = said(cell.name)
-        passive = said(cell.passive).strip()
+        name = spaced(cell.name)
+        passive = spaced(cell.passive).strip()
         row = offered.get(name)
         rows.append(
             {
                 "index": int(cell.index),
                 "name": name,
-                "upgrade": said(upgrades[row].name) if row is not None else None,
+                "upgrade": spaced(upgrades[row].name) if row is not None else None,
                 "slots": cell.size,
                 "damage": whole(cell.damage),
                 "attackEvery": round(float(cell.attack_frames) / FRAMES, 4),
                 "dps": round(float(cell.damage) * FRAMES / float(cell.attack_frames), 4),
                 "passive": None if passive in ("", "None") else passive,
-                "special": said(cell.special).replace("{", number(rules.organelle_speed)) or None,
+                "special": spaced(cell.special).replace("{", figure(rules.organelle_speed)) or None,
             }
         )
     return rows

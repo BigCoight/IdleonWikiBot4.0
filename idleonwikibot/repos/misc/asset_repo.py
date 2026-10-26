@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.extract.errors import StaleSection
+from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset, split_family
@@ -205,7 +206,7 @@ class AssetRepo(Repository[Asset]):
 
         for record in self.section():
             path = str(record["id"])
-            name = _stem(path)
+            name = file_stem(path)
             family, index = _split(name)
             display, named_by = sources.name_for(name, family, index)
             self.add(
@@ -293,7 +294,7 @@ class AssetRepo(Repository[Asset]):
         shipped = {
             stem
             for record in self.section()
-            if SHEET_NAMED.fullmatch(stem := _stem(str(record["id"])))
+            if SHEET_NAMED.fullmatch(stem := file_stem(str(record["id"])))
         }
 
         sheets: dict[str, str] = {}
@@ -431,11 +432,6 @@ def resource_records(version: Version) -> list[dict[str, Any]]:
             "which picture each sprite sheet is of",
         )
     return section
-
-
-def _stem(identifier: str) -> str:
-    """``assets/data/Ccards27.png`` -> ``Ccards27``."""
-    return identifier.rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
 
 def _resource_key(name: str) -> str:

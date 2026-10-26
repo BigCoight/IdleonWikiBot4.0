@@ -92,6 +92,7 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.misc.asset import split_family
 from idleonwikibot.repos.overrides import scale_families
 
@@ -411,7 +412,7 @@ def export_images(
         if progress is not None:
             progress(written_so_far, total, "")
         filename = filenames[identifier]
-        if filename.endswith(f"({_stem(identifier)})"):
+        if filename.endswith(f"({file_stem(identifier)})"):
             result.disambiguated += 1
         picture = _readable(source, identifier, result)
         if picture is None:
@@ -495,7 +496,7 @@ def _folders(
             See `_refuse_shared_directories`.
     """
     family_of = {
-        str(row["id"]): split_family(_stem(str(row["id"])))[0] for row in images
+        str(row["id"]): split_family(file_stem(str(row["id"])))[0] for row in images
     }
     sizes = Counter(f for f in family_of.values() if f is not None)
     directoried = {
@@ -562,7 +563,7 @@ def _filenames(
     for row in images:
         identifier = str(row["id"])
         display = names.get(identifier, "")
-        wanted[identifier] = _clean(display) or _stem(identifier)
+        wanted[identifier] = _clean(display) or file_stem(identifier)
 
     # Counted rather than re-scanned per name: 17,440 assets make the quadratic
     # form 300 million comparisons, which is minutes for an answer that is one pass.
@@ -571,7 +572,7 @@ def _filenames(
         if count > 1
     }
     resolved = {
-        identifier: (f"{name} ({_stem(identifier)})" if _key(name) in shared else name)
+        identifier: (f"{name} ({file_stem(identifier)})" if _key(name) in shared else name)
         for identifier, name in wanted.items()
     }
     if len({_key(name) for name in resolved.values()}) != len(resolved):
@@ -610,7 +611,7 @@ def _left_out(identifier: str) -> str:
     Both stay in the catalogue -- the asset diff reads that to say what a patch
     redrew, and a copy missing from it would hide a redraw.
     """
-    stem = _stem(identifier)
+    stem = file_stem(identifier)
     if stem.endswith(SCALE_SUFFIX):
         return SCALE_REASON
     family, _index = split_family(stem)
@@ -626,11 +627,6 @@ def _key(name: str) -> str:
     ``FireBomb.png`` as one file and would keep whichever was written last.
     """
     return name.casefold()
-
-
-def _stem(identifier: str) -> str:
-    """``assets/data/Ccards27.png`` -> ``Ccards27``. Unique across all 17,440."""
-    return identifier.rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
 
 def _clean(name: str) -> str:

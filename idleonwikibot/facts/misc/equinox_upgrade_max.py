@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import (
     literal,
     strings_equal_to,
@@ -56,15 +57,15 @@ def read_equinox_upgrade_max(root: Node, source: bytes) -> Record:
         if statement.parent is None:
             raise FactNotFound(f"the {BRANCH} test is in no if statement")
         statement = statement.parent
-    returned = _field(statement, "consequence")
+    returned = nodes.field(statement, "consequence")
     if returned.type != "return_statement" or not returned.named_children:
         raise FactNotFound(f"the {BRANCH} branch returns nothing")
     upgrades: dict[str, dict[str, object]] = {}
     arm = unwrapped(returned.named_children[0])
     while arm.type == "ternary_expression":
-        upgrade = _tested(_field(arm, "condition"), source)
-        upgrades[str(upgrade)] = _additions(_field(arm, "consequence"), source)
-        arm = unwrapped(_field(arm, "alternative"))
+        upgrade = _tested(nodes.field(arm, "condition"), source)
+        upgrades[str(upgrade)] = _additions(nodes.field(arm, "consequence"), source)
+        arm = unwrapped(nodes.field(arm, "alternative"))
     if not upgrades:
         raise FactNotFound(f"the {BRANCH} branch names no upgrade")
     return {"upgrades": upgrades}
@@ -73,15 +74,15 @@ def read_equinox_upgrade_max(root: Node, source: bytes) -> Record:
 def _is_branch_test(string: Node, source: bytes) -> bool:
     test = string.parent
     return (test is not None and test.type == "binary_expression"
-            and text_of(_field(test, "operator"), source) in ("==", "===")
+            and text_of(nodes.field(test, "operator"), source) in ("==", "===")
             and test.parent is not None and test.parent.type == "parenthesized_expression"
             and test.parent.parent is not None and test.parent.parent.type == "if_statement")
 
 
 def _tested(condition: Node, source: bytes) -> int:
     condition = unwrapped(condition)
-    if condition.type == "binary_expression" and text_of(_field(condition, "operator"), source) in ("==", "==="):
-        for side in (_field(condition, "left"), _field(condition, "right")):
+    if condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) in ("==", "==="):
+        for side in (nodes.field(condition, "left"), nodes.field(condition, "right")):
             if side.type == "number":
                 return int(literal(side, source))
     raise FactNotFound(f"an arm tests no upgrade number: `{text_of(condition, source)[:80]}`")
@@ -93,11 +94,11 @@ def _additions(expression: Node, source: bytes) -> dict[str, object]:
     win: int | None = None
     bit: list[int] | None = None
     for call in _calls(expression):
-        callee = text_of(_field(call, "function"), source).split(".")[-1]
+        callee = text_of(nodes.field(call, "function"), source).split(".")[-1]
         # The upgrade's own levels are read through the engine's accessors and rounded.
         if not callee.startswith("_customBlock_"):
             continue
-        arguments = list(_field(call, "arguments").named_children)
+        arguments = list(nodes.field(call, "arguments").named_children)
         kind = (callee, literal(arguments[0], source) if arguments else None)
         times = _times(call, source)
         if kind == CLOUD:
@@ -124,18 +125,11 @@ def _calls(node: Node) -> list[Node]:
 def _times(call: Node, source: bytes) -> int:
     """The number a call is multiplied by, 1 where it stands alone."""
     parent = call.parent
-    if parent is not None and parent.type == "binary_expression" and text_of(_field(parent, "operator"), source) == "*":
-        other = _field(parent, "left") if _field(parent, "right") == call else _field(parent, "right")
+    if parent is not None and parent.type == "binary_expression" and text_of(nodes.field(parent, "operator"), source) == "*":
+        other = nodes.field(parent, "left") if nodes.field(parent, "right") == call else nodes.field(parent, "right")
         if other.type == "number":
             return int(literal(other, source))
     return 1
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
 
 
 class EquinoxUpgradeMaxRecord(Model):

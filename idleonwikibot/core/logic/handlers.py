@@ -37,6 +37,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.locate import (
     find_definitions,
     find_module_aliases,
@@ -278,7 +279,7 @@ def drawing_context(handler: Handler, source: bytes) -> str | None:
         prop = node.child_by_field_name("property")
         if owner is None or prop is None or owner.type != "identifier":
             continue
-        if _text(owner, source) == first and _text(prop, source) in DRAWING:
+        if nodes.text(owner, source) == first and nodes.text(prop, source) in DRAWING:
             return first
     return None
 
@@ -304,7 +305,7 @@ def tables_read(body: Node, source: bytes) -> list[str]:
             owner = node.child_by_field_name("object")
             if owner is None or owner.end_byte - owner.start_byte != len(alias):
                 continue
-            if _text(owner, source) != alias:
+            if nodes.text(owner, source) != alias:
                 continue
             _top, more = _indexes(owner, source)
             reads.add(_spelled(section, indexes + more))
@@ -321,14 +322,14 @@ def _section(node: Node, source: bytes) -> str | None:
         return None
     accessor = owner.child_by_field_name("property")
     call = owner.child_by_field_name("object")
-    if accessor is None or call is None or _text(accessor, source) != "h":
+    if accessor is None or call is None or nodes.text(accessor, source) != "h":
         return None
     if call.type != "call_expression":
         return None
     # Only the call's tail is compared: its receiver can be any length, and
     # decoding it for every member read is quadratic in a large body.
     tail = source[max(call.start_byte, call.end_byte - len(TABLES)) : call.end_byte]
-    return _text(prop, source) if tail == TABLES else None
+    return nodes.text(prop, source) if tail == TABLES else None
 
 
 def _indexes(node: Node, source: bytes) -> tuple[Node, list[str]]:
@@ -341,7 +342,7 @@ def _indexes(node: Node, source: bytes) -> tuple[Node, list[str]]:
             break
         index = parent.child_by_field_name("index")
         indexes.append(
-            _text(index, source) if index is not None and index.type == "number" else "*"
+            nodes.text(index, source) if index is not None and index.type == "number" else "*"
         )
         current = parent
     return current, indexes
@@ -361,11 +362,11 @@ def _alias_of(top: Node, source: bytes) -> str | None:
     if parent.type == "assignment_expression":
         left = parent.child_by_field_name("left")
         if left is not None and left.type in ("identifier", "member_expression"):
-            return _text(left, source)
+            return nodes.text(left, source)
     if parent.type == "variable_declarator":
         name = parent.child_by_field_name("name")
         if name is not None:
-            return _text(name, source)
+            return nodes.text(name, source)
     return None
 
 
@@ -378,13 +379,9 @@ def _next_write(body: Node, alias: str, start: int, source: bytes) -> int:
         and node.start_byte > start
         and (left := node.child_by_field_name("left")) is not None
         and left.end_byte - left.start_byte == len(alias)
-        and _text(left, source) == alias
+        and nodes.text(left, source) == alias
     ]
     return min(writes, default=body.end_byte)
-
-
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
 
 
 def _walk(node: Node) -> Iterator[Node]:

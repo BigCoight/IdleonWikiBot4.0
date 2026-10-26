@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import figure
+
 
 def whole(number: object) -> object:
     """A price as a number rather than as a float.
@@ -22,11 +24,6 @@ def whole(number: object) -> object:
         return None
     value = float(number)  # type: ignore[arg-type]
     return int(value) if value.is_integer() else value
-
-
-def figure(value: float) -> str:
-    """A number as the per-level notation writes it: up to ten significant figures."""
-    return f"{float(value):.10g}"
 
 
 def per_level(value: float, base: float = 0) -> str:
@@ -119,7 +116,7 @@ def notation_figure(value: float) -> str:
     fraction of the game's arithmetic (``16.3333...`` from ``10 * (1 + 19/30)``)
     and is cut to four, never below its whole digits.
     """
-    text = f"{float(value):.10g}"
+    text = figure(value)
     mantissa = text.split("e")[0].lstrip("-").replace(".", "").lstrip("0")
     if len(mantissa) <= 6:
         return text

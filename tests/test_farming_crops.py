@@ -6,8 +6,6 @@ written out by hand for a few crops, not computed by the code under test.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
@@ -19,13 +17,8 @@ from idleonwikibot.subjects.farming import _payload
 
 
 @pytest.fixture(scope="module")
-def v122(cut: Callable[..., Version]) -> Version:
-    return cut()
-
-
-@pytest.fixture(scope="module")
-def crops(v122: Version) -> dict[int, FarmingCrop]:
-    return {int(one.crop_id): one for one in FarmingCropRepo.load(v122).as_list}
+def crops(cut_build: Version) -> dict[int, FarmingCrop]:
+    return {int(one.crop_id): one for one in FarmingCropRepo.load(cut_build).as_list}
 
 
 def test_every_crop_the_seeds_grow_is_a_row(crops: dict[int, FarmingCrop]) -> None:
@@ -59,16 +52,16 @@ def test_growing_time_and_exp_follow_cropcalcs(crops: dict[int, FarmingCrop]) ->
     assert crops[23].base_exp == pytest.approx(5 + 50 * 1.25**2)
 
 
-def test_the_depot_shows_two_event_stickers(v122: Version) -> None:
-    stickers = FarmingEventStickerRepo.load(v122).as_list
+def test_the_depot_shows_two_event_stickers(cut_build: Version) -> None:
+    stickers = FarmingEventStickerRepo.load(cut_build).as_list
     assert [(one.event_shop, one.name.raw, one.sprite) for one in stickers] == [
         (37, "Rift Guy Sticker", "FarmStickerSrift"),
         (49, "Doggie Sticker", "FarmStickerSdog"),
     ]
 
 
-def test_the_data_page_carries_crops_and_event_stickers(v122: Version) -> None:
-    page = _payload(Source.for_version(v122), v122.version)
+def test_the_data_page_carries_crops_and_event_stickers(cut_build: Version) -> None:
+    page = _payload(Source.for_version(cut_build), cut_build.version)
     assert len(page["crops"]) == 330
     assert [one["name"] for one in page["eventStickers"]] == ["Rift Guy Sticker", "Doggie Sticker"]
     assert page["stickers"][0]["image"] == "Mega Mongo Sticker.png"

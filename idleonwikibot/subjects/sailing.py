@@ -43,6 +43,7 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import capped
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -237,7 +238,7 @@ def game_text(text: str, amount: Any = None) -> str:
     fills from a save (``}`` or ``$``) is X, and ``@`` is a line break; its
     running total ("Total Bonus: +}% coins") is left out."""
     text = re.sub(r"\s*Total[ _]Bonus:[^@]*", "", text)
-    text = text.replace("{", f"{amount:.14g}" if isinstance(amount, (int, float)) else (str(amount) if amount else "X"))
+    text = text.replace("{", f"{figure(amount, 14)}" if isinstance(amount, (int, float)) else (str(amount) if amount else "X"))
     text = re.sub(r"[}$]", "X", text)
     text = re.sub(r"\s*@\s*", "<br>", text)
     text = re.sub(r"<br>(<br>)+", "<br>", text)

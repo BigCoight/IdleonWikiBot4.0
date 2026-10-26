@@ -18,7 +18,7 @@ from typing import Any
 from idleonwikibot.core.wiki import star_charts
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
@@ -30,12 +30,6 @@ from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 PLACEHOLDER = "Fillerz"
 #: The name the game gives its placeholder constellations, with a number after it.
 FILLER = "Filler"
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 
@@ -62,7 +56,7 @@ def _drops(source: Source, sign: Any) -> dict[str, Any]:
 
 def _item(source: Source, name: str) -> str:
     found = source.repo(ItemRepo).get(name)
-    return said(found.render()) if found is not None else name
+    return spaced(found.render()) if found is not None else name
 
 
 def _payload(source: Source) -> dict[str, Any]:
@@ -71,15 +65,15 @@ def _payload(source: Source) -> dict[str, Any]:
         "signs": [
             {
                 "index": one.index,
-                "name": said(one.name),
-                "bonus": " ".join(said(line) for line in one.bonuses),
+                "name": spaced(one.name),
+                "bonus": " ".join(spaced(line) for line in one.bonuses),
                 "cost": one.cost,
                 "startsUnlocked": one.starts_unlocked,
                 **_drops(source, one),
                 **_placed(one.interface_row, one.x, one.y),
             }
             for one in source.repo(StarSignRepo).as_list
-            if not said(one.name).startswith(PLACEHOLDER)
+            if not spaced(one.name).startswith(PLACEHOLDER)
         ],
         "charts": [
             {

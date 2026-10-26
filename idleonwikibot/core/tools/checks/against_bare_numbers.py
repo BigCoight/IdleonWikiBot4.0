@@ -31,6 +31,7 @@ from decimal import Decimal, InvalidOperation
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.report import Decipherer
 
@@ -57,12 +58,6 @@ _LABEL = re.compile(r"(?<=[\[(])\s*(-?\d+(?:\.\d+)?)\s*=\s*[^,)\]]*")
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 
 
-def walk(node: Node):  # type: ignore[no-untyped-def]
-    yield node
-    for child in node.children:
-        yield from walk(child)
-
-
 def normalised(text: str) -> str:
     """One number as both sides spell it.
 
@@ -85,7 +80,7 @@ def normalised(text: str) -> str:
 def wanted(body: Node, source: bytes) -> collections.Counter[str]:
     """Every numeric literal one branch really has, signed as it is written."""
     found: collections.Counter[str] = collections.Counter()
-    for node in walk(body):
+    for node in nodes.walk(body):
         if node.type != "number":
             continue
         text = source[node.start_byte : node.end_byte].decode("utf-8", "replace")

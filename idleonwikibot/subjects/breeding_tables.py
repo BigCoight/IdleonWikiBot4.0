@@ -24,11 +24,12 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import figure, per_level
+from idleonwikibot.core.wiki.curves import per_level
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import BREEDING_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world4.breeding_upgrade import BreedingUpgrade
 from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeEffect
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
@@ -44,11 +45,6 @@ from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 PLACEHOLDER = "_"
 
 
-def said(text: object) -> str:
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def mobs(source: Source) -> list[dict[str, Any]]:
     """Every breedable mob, by world (from 1) and unlock order."""
     genes = source.repo(BreedingGeneRepo).as_list
@@ -58,11 +54,11 @@ def mobs(source: Source) -> list[dict[str, Any]]:
     for one in found:
         row: dict[str, Any] = {
             "world": int(one.world) + 1, "order": int(one.unlock_order), "id": one.pet_id,
-            "name": said(one.display_name),
-            "gene": said(genes[one.gene_index].name) if one.gene_index is not None else None,
+            "name": spaced(one.display_name),
+            "gene": spaced(genes[one.gene_index].name) if one.gene_index is not None else None,
         }
         if one.shiny_bonus is not None:
-            row["shiny"] = said(one.shiny_bonus.description)
+            row["shiny"] = spaced(one.shiny_bonus.description)
             row["shinyPerLevel"] = one.shiny_bonus.per_level
         if rows and rows[-1]["world"] == row["world"]:
             row["from"] = rows[-1]["name"]
@@ -131,15 +127,15 @@ def upgrade_cost(source: Source, index: int, one: BreedingUpgrade, currency: int
 def upgrade_row(source: Source, at: int, one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list[str],
                 achievements: dict[int, str]) -> dict[str, Any]:
     most = int(one.max_level)
-    name = said(one.upgrade_name).split("}")[0].strip()
+    name = spaced(one.upgrade_name).split("}")[0].strip()
     meal_index = meal_of(one)
     row: dict[str, Any] = {
         "index": effect.index, "name": name, "sprite": f"PetUpg{effect.index - 1}" if effect.index else None,
-        "description": said(one.description), "unlock": effect.unlock_level, "max": most,
+        "description": spaced(one.description), "unlock": effect.unlock_level, "max": most,
         # The game writes `_` for an upgrade with no effect line (No Upgrade Selected).
-        "effect": said(one.boost_effect).strip().replace("}", bonus_text(effect)),
+        "effect": spaced(one.boost_effect).strip().replace("}", bonus_text(effect)),
         "atMax": bonus_at(effect, most),
-        "effectText": said(one.boost_effect).strip(),
+        "effectText": spaced(one.boost_effect).strip(),
         "dna": (dna := upgrade_cost(source, at, one, DNA, most)).total(0, most),
         "dnaCostFormula": dna.formula,
     }
@@ -167,7 +163,7 @@ def upgrades(source: Source) -> list[dict[str, Any]]:
     effects = {one.index: one for one in source.repo(BreedingUpgradeEffectFacts).as_list}
     if not effects:
         return []
-    meals = [said(one.name) for one in source.repo(CookingMealRepo).as_list]
-    achievements = {at: said(one.name) for at, one in enumerate(source.repo(AchievementRepo).as_list)}
+    meals = [spaced(one.name) for one in source.repo(CookingMealRepo).as_list]
+    achievements = {at: spaced(one.name) for at, one in enumerate(source.repo(AchievementRepo).as_list)}
     return [upgrade_row(source, at, one, effects[at], meals, achievements)
             for at, one in enumerate(source.repo(BreedingUpgradeRepo).as_list) if at in effects]

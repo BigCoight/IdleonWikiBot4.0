@@ -39,6 +39,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.indexes import walk
+from idleonwikibot.core.extract.nodes import call_arguments, own_text
 
 #: The three types the header itself is made of. They are declared like any
 #: other type and are simply not among the ones ``addTypes`` pushes, so their
@@ -330,11 +331,11 @@ def _assignment(
         # calls immediately, so the node is the call and the body is inside it.
         order[BASIC_TYPES] = right
     elif right.type == "new_expression":
-        arguments = _arguments(right)
-        if _is_primitive(arguments):
-            found.primitives[_text(left)] = (
-                _quoted(arguments[0]),
-                int(_text(arguments[1])),
+        given = call_arguments(right)
+        if _is_primitive(given):
+            found.primitives[own_text(left)] = (
+                _quoted(given[0]),
+                int(own_text(given[1])),
             )
 
 
@@ -372,18 +373,18 @@ def _declared(body: Node, found: _Declarations) -> None:
             right = node.child_by_field_name("right")
             if left is None or right is None or right.type != "new_expression":
                 continue
-            arguments = _arguments(right)
+            arguments = call_arguments(right)
             if len(arguments) == 1 and arguments[0].type == "string":
-                found.records[_text(left)] = _quoted(arguments[0])
+                found.records[own_text(left)] = _quoted(arguments[0])
             continue
         if node.type != "call_expression":
             continue
         called, owner, arguments = _called(node)
         if called == b"createField" and len(arguments) == 2:
-            entry = (node.start_byte, _quoted(arguments[0]), _text(arguments[1]))
+            entry = (node.start_byte, _quoted(arguments[0]), own_text(arguments[1]))
             found.fields.setdefault(owner, []).append(entry)
         elif called == b"inherit" and len(arguments) == 1:
-            found.parents[owner] = _text(arguments[0])
+            found.parents[owner] = own_text(arguments[0])
 
 
 def _pushed(body: Node) -> list[str]:
@@ -394,7 +395,7 @@ def _pushed(body: Node) -> list[str]:
             continue
         called, _owner, arguments = _called(node)
         if called == b"push" and len(arguments) == 1:
-            found.append((node.start_byte, _text(arguments[0])))
+            found.append((node.start_byte, own_text(arguments[0])))
     return [text for _at, text in sorted(found)]
 
 
@@ -407,7 +408,7 @@ def _called(node: Node) -> tuple[bytes | None, str, list[Node]]:
     owner = function.child_by_field_name("object")
     if name is None or owner is None:
         return None, "", []
-    return name.text, _text(owner), _arguments(node)
+    return name.text, own_text(owner), call_arguments(node)
 
 
 def _is_primitive(arguments: list[Node]) -> bool:
@@ -425,7 +426,7 @@ def _returned(body: Node) -> int | None:
         if node.type != "return_statement":
             continue
         for child in node.named_children:
-            text = _text(child)
+            text = own_text(child)
             if child.type == "number":
                 return int(text)
             if child.type == "unary_expression" and text.startswith("-"):
@@ -433,20 +434,6 @@ def _returned(body: Node) -> int | None:
     return None
 
 
-def _arguments(node: Node) -> list[Node]:
-    """The argument expressions of a call or a ``new``, punctuation dropped."""
-    arguments = node.child_by_field_name("arguments")
-    if arguments is None:
-        return []
-    return [child for child in arguments.named_children if child.type != "comment"]
-
-
-def _text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")
-
-
 def _quoted(node: Node) -> str:
     """The contents of a string literal, quotes removed."""
-    return _text(node)[1:-1]
+    return own_text(node)[1:-1]

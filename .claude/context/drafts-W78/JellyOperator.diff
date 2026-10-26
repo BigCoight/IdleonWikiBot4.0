@@ -1,6 +1,0 @@
---- Module:JellyOperator
-+++ Module:JellyOperator (draft)
-@@ -47,2 +47,3 @@
-             ['then'] = { { kind = 'plain', field = 'offers' } },
-+            under = { { kind = 'plain', field = 'dollarNote', small = true, italic = true } },
-         },

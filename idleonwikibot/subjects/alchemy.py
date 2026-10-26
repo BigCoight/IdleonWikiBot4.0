@@ -37,7 +37,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -58,16 +58,10 @@ CAULDRONS = ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Caul
 BAND_KEYS = {"below", "items", "pick", "per", "bands", "otherwise", "below_then"}
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def item_name(items: ItemRepo, key: str) -> str:
     """An item's display name, or its id where the game has no such item."""
     item = items.get(key)
-    return said(item.display_name) if item is not None else key
+    return spaced(item.display_name) if item is not None else key
 
 
 def item_type(items: ItemRepo, key: str) -> str | None:
@@ -100,15 +94,15 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
                 {
                     "kind": need.kind.value,
                     "id": need.item,
-                    "name": said(item.display_name) if item is not None else None,
+                    "name": spaced(item.display_name) if item is not None else None,
                     "quantity": need.quantity,
                 }
             )
         found[one.cauldron].append(
             {
                 "number": one.index + 1,
-                "name": said(one.name),
-                "text": said(one.description),
+                "name": spaced(one.name),
+                "text": spaced(one.description),
                 "x1": scaling.x1 if scaling is not None else None,
                 "x2": scaling.x2 if scaling is not None else None,
                 "func": scaling.func if scaling is not None else None,
@@ -141,8 +135,8 @@ def shop(source: Source) -> list[dict[str, Any]]:
             continue
         row: dict[str, Any] = {
             "index": one.index,
-            "name": said(one.name),
-            "text": said(one.description),
+            "name": spaced(one.name),
+            "text": spaced(one.description),
             "costs": [{"liquid": int(need.item), "base": need.quantity} for need in one.requirements],
             "growth": one.cost_growth,
         }
@@ -170,8 +164,8 @@ def vials(source: Source, dice: float | None) -> list[dict[str, Any]]:
         rows.append(
             {
                 "index": one.index,
-                "name": said(one.name),
-                "text": said(one.description),
+                "name": spaced(one.name),
+                "text": spaced(one.description),
                 "func": scaling.func if scaling is not None else None,
                 "x1": scaling.x1 if scaling is not None else None,
                 "x2": scaling.x2 if scaling is not None else None,
@@ -205,8 +199,8 @@ def sigils(source: Source) -> list[dict[str, Any]]:
     for one in source.repo(AlchemySigilRepo).as_list:
         rows.append(
             {
-                "name": said(one.name),
-                "text": said(one.desc),
+                "name": spaced(one.name),
+                "text": spaced(one.desc),
                 "costs": [one.unlock_cost, one.boost_cost, one.level2_cost, one.level3_cost, one.level4_cost],
                 "bonuses": [one.unlock_bonus, one.boost_bonus, one.level2_bonus, one.level3_bonus, one.level4_bonus],
             }
@@ -241,14 +235,14 @@ def gift(source: Source) -> dict[str, Any] | None:
     if found is None:
         return None
     items = source.repo(ItemRepo)
-    skills = [said(one.name) for one in source.repo(SkillRepo).as_list]
+    skills = [spaced(one.name) for one in source.repo(SkillRepo).as_list]
     quest = next(
         (one for npc in source.repo(NpcRepo).as_list for one in npc.quests if one.internal_name == found.while_quest),
         None,
     )
     return {
         "bands": [_band(items, skills, band.model_dump(exclude_none=True)) for band in found.bands],
-        "quest": said(quest.name) if quest is not None and str(quest.name) else found.while_quest,
+        "quest": spaced(quest.name) if quest is not None and str(quest.name) else found.while_quest,
         "also": {"id": found.also, "name": item_name(items, found.also)},
     }
 
