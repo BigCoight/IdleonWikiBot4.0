@@ -78,7 +78,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/wiki/picture_index.py": 406,
     "idleonwikibot/core/wiki/update_day.py": 528,
     "idleonwikibot/core/wiki/upload.py": 491,
-    "idleonwikibot/facts/dungeons/frog_cauldron.py": 407,
+    "idleonwikibot/facts/dungeons/frog_cauldron.py": 402,
     "idleonwikibot/facts/enemy/boss_rules.py": 648,
     "idleonwikibot/facts/item/anvil_recipe_unlocks.py": 700,
     "idleonwikibot/facts/misc/event_minigames.py": 627,
