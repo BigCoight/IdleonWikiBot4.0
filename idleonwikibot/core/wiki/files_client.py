@@ -15,21 +15,14 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.errors import Refused, WikiError
+from idleonwikibot.core.wiki.wiki_calls import WikiCalls
 
 
-class FileCalls:
+class FileCalls(WikiCalls):
     """The file calls of the wiki client."""
 
     #: Supplied by :class:`~idleonwikibot.core.wiki.client.Wiki`.
     _token: str | None
-
-    def _call(
-        self,
-        data: dict[str, str],
-        post: bool = False,
-        upload: tuple[str, bytes] | None = None,
-    ) -> dict[str, Any]:
-        raise NotImplementedError
 
     def file(self, name: str) -> dict[str, Any] | None:
         """The latest version of ``File:<name>``, or None where there is none.

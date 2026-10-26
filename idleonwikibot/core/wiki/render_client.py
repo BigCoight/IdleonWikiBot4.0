@@ -5,24 +5,15 @@ Part of :class:`~idleonwikibot.core.wiki.client.Wiki`, kept in its own module.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
+from idleonwikibot.core.wiki.wiki_calls import WikiCalls
 
 
-class RenderCalls:
+class RenderCalls(WikiCalls):
     """The render calls of the wiki client."""
 
     #: Supplied by :class:`~idleonwikibot.core.wiki.client.Wiki`.
     _token: str | None
-
-    def _call(
-        self,
-        data: dict[str, str],
-        post: bool = False,
-        upload: tuple[str, bytes] | None = None,
-    ) -> dict[str, Any]:
-        raise NotImplementedError
 
 
     def rendered(self, title: str) -> str:

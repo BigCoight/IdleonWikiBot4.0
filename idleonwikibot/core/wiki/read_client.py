@@ -10,18 +10,11 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
+from idleonwikibot.core.wiki.wiki_calls import WikiCalls
 
 
-class ReadCalls:
+class ReadCalls(WikiCalls):
     """The read calls of the wiki client."""
-
-    def _call(
-        self,
-        data: dict[str, str],
-        post: bool = False,
-        upload: tuple[str, bytes] | None = None,
-    ) -> dict[str, Any]:
-        raise NotImplementedError
 
 
     def read(self, title: str) -> str | None:
