@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from idleonwikibot.paths import OVERRIDES_DIR, PACKAGE_ROOT
@@ -142,6 +143,7 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
+@cache
 def _sources() -> dict[str, str]:
     return {path.relative_to(PACKAGE_ROOT.parent).as_posix(): path.read_text(encoding="utf-8")
             for path in PACKAGE_ROOT.rglob("*.py") if "repos/overrides/loader.py" not in path.as_posix()}
