@@ -26,21 +26,20 @@ finished after :data:`MOST_STEPS` passes is refused rather than run on.
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from functools import cache
 from typing import Any
 
-from tree_sitter import Node, Tree
+from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_values import js_truthy
-from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import (
     FAMILY,
     RANDOM_CALLS,
     RuleRefused,
     RuleRunner,
     _parsed,
+    parsed_statements,
     term_name,
 )
 
@@ -156,12 +155,6 @@ class StatementRunner(RuleRunner):
 _NAMES: dict[tuple[tuple[str, ...], str], dict[int, str | None]] = {}
 
 
-@cache
-def _parsed_block(statements: tuple[str, ...]) -> tuple[Tree, Node]:
-    tree = parse(("{" + "\n".join(statements) + "}").encode())
-    return tree, tree.root_node.named_children[0]
-
-
 def run_statements(
     statements: Sequence[str],
     expression: str,
@@ -177,7 +170,7 @@ def run_statements(
     """
     scope: dict[str, Any] = dict(bindings or {})
     scope.update(zip(inputs, arguments, strict=False))
-    _tree, block = _parsed_block(tuple(statements))
+    _tree, block = parsed_statements(tuple(statements))
     _expression_tree, node = _parsed(expression)
     names = _NAMES.setdefault((tuple(statements), expression), {})
     try:
