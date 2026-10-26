@@ -13,10 +13,16 @@ Measured on `main` after W100 (2026-10-27):
 - 3,118 inline numeric literals other than 0, 1, -1, 2 and 100, in 710 of 1,894 files (facts 751, models 562, subjects 455, repos 401, core 1,000+). Some are code anchors (an index in the game's code a fact matches), some are game values the guard never sees.
 - 142 override files: 105 checked against each build, 39 not checkable (the wiki's choices, layout, places, the version list, the NPC knowledge). The register's O3 rows (talent names, gem shop, enemy pages, 128 of 188 stat names found in the game's text) were not dropped row by row.
 
+**What the maintainer wants (2026-10-27), which this task serves:** constants are allowed; what is not allowed is a value that goes stale after an update with nothing saying so, and a wiki missing information with nothing saying why. So:
+
+1. **One place per piece of game knowledge.** What the game's code holds is a fact (read each build). What the code cannot give lives in a shared constants file, once. Code imports it by name; no game value is typed twice, and a wrong value is fixed by changing one line.
+2. **Constants files split by place**, the same `area/system` tree as the code (`overrides/constants/<area>/<system>.toml`, or the shape the task proposes), replacing the one `constants.toml`. Each entry: its value, its kind, where it came from, and the check that refuses a build contradicting it.
+3. **Stale and missing are reported, never silent.** On every `update`, the run's summary lists: each constant a new build contradicts (with the check that caught it); each fact that failed to read; and each wiki table or field that came out empty or shorter than the build before, with the reason (a held repository, a refused fact, a constant out of date). A missing value on the wiki always traces back to one line in that report.
+
 What to do:
 
 - **The guard covers everything.** Extend `core/tools/checks/constants_scan.py` from module-level numbers in `subjects/` and `repos/` to every layer (`core/`, `facts/`, `models/`) and to inline literals in a value position (an argument, a comparison, a return, an arithmetic operand). A code anchor (a literal a shape matches in the game's code) is its own kind. Report the count per kind before changing anything.
-- **Each value takes one of four forms**, in this order of preference: read from the game (a shape, `run_rule`, a section); a game claim with its check, only where no read is possible, with why; a named bot parameter or wiki choice in one place per system, with its reason; a code anchor. "Pending" ends at zero.
+- **Each game value takes one of four forms**, in this order of preference: read from the game (a shape, `run_rule`, a section); a game claim with its check, only where no read is possible, with why; a named bot parameter or wiki choice in one place per system, with its reason; a code anchor. "Pending" ends at zero.
 - **Game claims become reads where the game holds them.** A claim with a check is still a typed number; each of the 209 is read if it can be.
 - **Every override row is read, ruled or kept with its reason.** The O3 rows dropped where they equal the game's text; each `NOT CHECKABLE` file confirmed as the wiki's or the bot's choice; each checked file's rows compared with what the game now holds.
 - One world (or area) per commit; every commit proven with `output-compare`. A read that would change a page is listed, not applied, for the maintainer.
@@ -29,4 +35,4 @@ NOT: moves and splits (W101, merged first).
 
 OPEN QUESTIONS: none; a value whose kind is unclear goes to the master with its evidence.
 
-DONE WHEN: the extended guard runs in the tests and lists no pending value; the override READMEs and `constants.toml` hold only reads' fallbacks, claims with their reasons, and named choices; each world's commit names its `output-compare`; `.claude/logs/W102.md` is written; the ready message is sent in the form `standards/merge_review.md` gives.
+DONE WHEN: the extended guard runs in the tests and lists no pending value; `constants.toml` is split by place with one loader; `update`'s summary lists stale constants, failed facts and wiki tables that shrank or emptied, each with its reason (tested on a build pair where one changed); the override READMEs and `constants.toml` hold only reads' fallbacks, claims with their reasons, and named choices; each world's commit names its `output-compare`; `.claude/logs/W102.md` is written; the ready message is sent in the form `standards/merge_review.md` gives.
