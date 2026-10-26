@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
@@ -36,6 +38,5 @@ class LegendTalent(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
-        return LevelCurve.per_level(self.bonus_value)
+    #: The bonus is the level times this.
+    level_times: ClassVar[str] = "bonus_value"

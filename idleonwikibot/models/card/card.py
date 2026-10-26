@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -74,6 +76,5 @@ class Card(BonusCurved):
     def render(self) -> str:
         return self.display_name or self.id
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the tier times this."""
-        return LevelCurve.per_level(self.bonus)
+    #: The bonus is the tier times this.
+    level_times: ClassVar[str] = "bonus"

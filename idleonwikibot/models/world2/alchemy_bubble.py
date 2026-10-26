@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -77,6 +79,5 @@ class AlchemyBubble(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bubble's scaling."""
-        return LevelCurve.of(self.scaling)
+    #: The bubble's scaling.
+    scaled_by: ClassVar[str] = "scaling"

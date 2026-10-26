@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -53,9 +55,8 @@ class SpelunkingChapterBonus(BonusCurved):
     def render(self) -> str:
         return f"{self.name} ({self.scaling})"
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus's scaling."""
-        return LevelCurve.of(self.scaling)
+    #: The bonus's scaling.
+    scaled_by: ClassVar[str] = "scaling"
 
 
 class SpelunkingChapter(Model):

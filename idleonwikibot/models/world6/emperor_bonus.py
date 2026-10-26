@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -40,6 +42,5 @@ class EmperorBonus(BonusCurved):
     def render(self) -> str:
         return f"{self.id}: {self.bonus} ({self.value})"
 
-    def own_curve(self) -> LevelCurve | None:
-        """This much each time the bonus is awarded (``Thingies("EmperorBon")``)."""
-        return LevelCurve.per_level(self.value)
+    #: This much each time the bonus is awarded (``Thingies("EmperorBon")``).
+    level_times: ClassVar[str] = "value"

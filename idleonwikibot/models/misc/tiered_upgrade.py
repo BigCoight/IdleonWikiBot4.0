@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
@@ -50,9 +52,8 @@ class TieredUpgrade(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × <list>[t][5]`` (``GrimoireUpgBonus``, ``ArcaneUpgBonus``, ``ArmoryUpgBonus``)."""
-        return LevelCurve.per_level(self.value)
+    #: ``level × <list>[t][5]`` (``GrimoireUpgBonus``, ``ArcaneUpgBonus``, ``ArmoryUpgBonus``).
+    level_times: ClassVar[str] = "value"
 
 
 class TesseractUpgrade(TieredUpgrade):

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
 
 
@@ -27,9 +29,8 @@ class BreedingShinyBonus(BonusCurved):
     def render(self) -> str:
         return f"{self.description} ({self.per_level}/level)"
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
-        return LevelCurve.per_level(self.per_level)
+    #: The bonus is the level times this.
+    level_times: ClassVar[str] = "per_level"
 
 
 class BreedingPet(Model):

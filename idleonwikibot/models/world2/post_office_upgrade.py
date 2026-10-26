@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText, Numeric
 
@@ -30,6 +32,5 @@ class PostOfficeUpgrade(BonusCurved):
     def render(self) -> str:
         return self.bonus
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus's scaling."""
-        return LevelCurve.of(self.scaling)
+    #: The bonus's scaling.
+    scaled_by: ClassVar[str] = "scaling"

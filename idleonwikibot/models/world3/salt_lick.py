@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
 
 
@@ -27,6 +29,5 @@ class SaltLick(BonusCurved):
     def render(self) -> str:
         return str(self.item)
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × SaltLicks[e][3]`` (``SaltLick``)."""
-        return LevelCurve.per_level(self.base_bonus)
+    #: ``level × SaltLicks[e][3]`` (``SaltLick``).
+    level_times: ClassVar[str] = "base_bonus"

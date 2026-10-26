@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Self
+from typing import ClassVar, Self
 
 from idleonwikibot.models.common.component import Component, component_for
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.item.definition import ItemDefinition
 from idleonwikibot.models.item.specific.base_item import BaseItem
@@ -86,9 +86,8 @@ class StampData(BonusCurved):
     def render(self) -> str:
         return f"{self.effect} ({self.scaling.func if self.scaling else ''})"
 
-    def own_curve(self) -> LevelCurve | None:
-        """The stamp's scaling."""
-        return LevelCurve.of(self.scaling)
+    #: The stamp's scaling.
+    scaled_by: ClassVar[str] = "scaling"
 
 
 class StampItem(BonusItem):

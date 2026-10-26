@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -42,9 +44,8 @@ class CoveUpgrade(BonusCurved):
     #: (``Cglunko_upgCost``).
     dollar_curve: LevelCurve | None = None
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this (``Holes2("Cglunko_upgBon")``)."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: The bonus is the level times this (``Holes2("Cglunko_upgBon")``).
+    level_times: ClassVar[str] = "bonus_per_level"
 
     def other_curves(self) -> dict[str, LevelCurve | None]:
         """The text's ``$``: the bonus as a discount."""

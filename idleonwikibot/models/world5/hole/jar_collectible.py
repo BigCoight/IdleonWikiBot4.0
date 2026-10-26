@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -33,6 +35,5 @@ class JarCollectible(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × HolesInfo[67][t]``'s second field (``Holes2("JarCollectibleBonus")``)."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: ``level × HolesInfo[67][t]``'s second field (``Holes2("JarCollectibleBonus")``).
+    level_times: ClassVar[str] = "bonus_per_level"

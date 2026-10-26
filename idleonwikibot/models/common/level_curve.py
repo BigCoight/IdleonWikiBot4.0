@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
+from typing import Any, ClassVar
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.formula import evaluate
@@ -177,8 +177,20 @@ class BonusCurved(Model):
             if getattr(self, key) is None:
                 setattr(self, key, made)
 
+    #: The field whose value times the level is the bonus, for a row whose own
+    #: columns give that curve (:meth:`LevelCurve.per_level`).
+    level_times: ClassVar[str] = ""
+    #: The field holding the row's scaling, for a row whose own columns give it
+    #: (:meth:`LevelCurve.of`).
+    scaled_by: ClassVar[str] = ""
+
     def own_curve(self) -> LevelCurve | None:
-        """The curve the row's own columns give; None where they give none."""
+        """The curve the row's own columns give: its scaling, or its value times the
+        level, as the model declares; None where they give none."""
+        if self.scaled_by:
+            return LevelCurve.of(getattr(self, self.scaled_by))
+        if self.level_times:
+            return LevelCurve.per_level(getattr(self, self.level_times))
         return None
 
     def other_curves(self) -> dict[str, LevelCurve | None]:

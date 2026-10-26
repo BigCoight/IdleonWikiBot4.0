@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column, held
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText
 
@@ -23,6 +25,5 @@ class ArcadeBonus(BonusCurved):
     class Meta:
         width = 7
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus's scaling."""
-        return LevelCurve.of(self.scaling)
+    #: The bonus's scaling.
+    scaled_by: ClassVar[str] = "scaling"

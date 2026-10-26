@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import DisplayText, Numeric
 
 
@@ -25,6 +27,5 @@ class CookingMeal(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × MealINFO[r][2]`` (``TalentCalc(-6)``)."""
-        return LevelCurve.per_level(self.bonus_qty)
+    #: ``level × MealINFO[r][2]`` (``TalentCalc(-6)``).
+    level_times: ClassVar[str] = "bonus_qty"
