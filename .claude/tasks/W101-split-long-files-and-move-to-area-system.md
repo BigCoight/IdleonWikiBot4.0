@@ -24,3 +24,5 @@ NOT: Behaviour changes of any kind; the overrides (W100). Starts after W98 and W
 OPEN QUESTIONS: none; a finding the code contradicts goes to the master with the evidence.
 
 DONE WHEN: every finding above is done or reported with why not; the touched tests and the size test pass; the identical-output compare is named in each restructure commit; `.claude/logs/W101.md` is written; the ready message is sent in the form [`standards/merge_review.md`](../standards/merge_review.md) gives.
+
+HANDOFF: when a session's context runs low, stop at a green commit and write `.claude/handoff/W101.md` on the branch: the areas and splits done (with their `output-compare` results), the one in progress and its next step, the exception list's current length, the baseline commit the compares run against, and anything learned that the brief does not say. Commit it, push the branch, and send `W101 HANDOFF task-W101 <head>`. The next session opens the handoff first, then the brief, and continues on the same branch.
