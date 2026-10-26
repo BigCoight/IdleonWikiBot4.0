@@ -98,14 +98,8 @@ def _function(node: Node) -> Canon:
     return make("function", "function", (params, body), node.start_byte, node.end_byte)
 
 
-def _expression_statement(node: Node) -> Canon:
-    inner = [one for one in node.named_children if one.type != "comment"]
-    if len(inner) == 1:
-        return build(inner[0])
-    return make("seq", "", _all(inner), node.start_byte, node.end_byte)
-
-
-def _parenthesized(node: Node) -> Canon:
+def _inner(node: Node) -> Canon:
+    """A statement or a bracket around one expression is that expression; around several, their sequence."""
     inner = [one for one in node.named_children if one.type != "comment"]
     if len(inner) == 1:
         return build(inner[0])
@@ -273,8 +267,8 @@ def _empty(node: Node) -> Canon:
 
 
 _HANDLERS: dict[str, Callable[[Node], Canon]] = {
-    "expression_statement": _expression_statement,
-    "parenthesized_expression": _parenthesized,
+    "expression_statement": _inner,
+    "parenthesized_expression": _inner,
     "sequence_expression": _sequence,
     "binary_expression": _binary,
     "unary_expression": _unary,
