@@ -34,7 +34,7 @@ from idleonwikibot.core.wiki.errors import Refused as Refused
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
 from idleonwikibot.core.wiki.files_client import FileCalls, multipart
 from idleonwikibot.core.wiki.ledger import Entry, Ledger
-from idleonwikibot.core.wiki.pacing import wait as pace
+from idleonwikibot.core.wiki.pacing import admit
 from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
 
 #: How long a read may take. A wiki that is not answering is a reason to stop,
@@ -137,13 +137,9 @@ class Wiki(FileCalls, SandboxCalls):
         post: bool = False,
         upload: tuple[str, bytes] | None = None,
     ) -> dict[str, Any]:
-        if data.get("action") == "cargorecreatetables" and "createReplacement" in data:
-            # Cargo reads any value of the parameter, "0" included, as yes: a staging table
-            # is built beside the live one and waits for a switch nobody makes.
-            raise Refused("a Cargo table is rebuilt in place: createReplacement is never sent")
         payload = {**data, "format": "json"}
         # Writes and renders are paced across every process (core/wiki/pacing.py): the wiki's one server.
-        pace(str(data.get("action", "")))
+        admit(data)
         if upload is not None:
             encoded, boundary = multipart(payload, *upload)
             request = urllib.request.Request(
