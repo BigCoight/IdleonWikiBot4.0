@@ -31,7 +31,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Measure before believing anything, including the brief's own numbers.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
 
-2. NO CODE IN THIS TASK: the register is the deliverable. Ask the maintainer only what the code cannot answer. The maintainer expects a question round.
+2. NO CODE IN THIS TASK: the register is the deliverable. Ask the maintainer only what the code cannot answer.
    - Ask the brief's open questions and anything it did not anticipate.
    - **Show each option on real rows from the game or the live wiki**, side by
      side. Never an invented example.
