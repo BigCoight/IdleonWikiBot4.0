@@ -484,7 +484,7 @@ does.
 #### What a real save added, and what it did not
 
 Task A35, 2026-08-29. Four cloud saves of one account and 431 answers recorded
-from a running client are committed under `outside_data/`, and the section above
+from a running client are committed under `tests/fixtures/outside_data/`, and the section above
 had already said what they could be worth: the 848 slots the game reads and never
 writes are beyond the code entirely, because the value arrived from the server.
 

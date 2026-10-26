@@ -6,7 +6,7 @@ said the pairing was unproven and had to be established before anything rested
 on it. It can be, and from evidence rather than filenames.
 
 **The save says when it was taken.** ``TimeAway.GlobalTime`` is the moment the
-game last wrote it. Two of the four files under ``outside_data/saves/`` are named
+game last wrote it. Two of the four files under ``tests/fixtures/outside_data/saves/`` are named
 for a different day than their own clock gives, so the filename is not used for
 anything.
 

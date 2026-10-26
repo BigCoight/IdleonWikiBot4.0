@@ -4,7 +4,7 @@ The harness runs the game's own functions offline, over a real save, with a stub
 engine. The stub is the risk: get it wrong and the harness computes something
 confidently and wrongly, and nothing downstream could tell. So before the
 harness is used to check anything, it is checked itself -- against the 431
-answers recorded from a *running* client in ``outside_data/oracle/``.
+answers recorded from a *running* client in ``tests/fixtures/outside_data/oracle/``.
 
 **Nothing here is about the deciphered rules.** No rule of this project's takes
 part, so a

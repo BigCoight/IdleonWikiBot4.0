@@ -12,7 +12,7 @@ Two modules, and the split is the same one the pipeline uses everywhere:
 - :mod:`save.dating` says *when* a save was taken and *which build* it belongs
   to, from evidence in the save and in the bundle rather than from a filename.
 
-**One account.** Every file under ``outside_data/saves/`` is the same player, so
+**One account.** Every file under ``tests/fixtures/outside_data/saves/`` is the same player, so
 a slot that is 0 in all four may be content nobody here has reached. Anything
 that counts zeros says so.
 """

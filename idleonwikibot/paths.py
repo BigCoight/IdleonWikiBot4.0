@@ -164,9 +164,9 @@ REPORTS_ROOT = PACKAGE_ROOT / "reports"
 #: saves, and answers recorded from a running game. Committed for the same
 #: reason :data:`ARCHIVE_ROOT` is, and separate from it because these are not
 #: the game's own files -- losing them would cost evidence rather than the
-#: ability to compare builds. See `outside_data/README.md` for what each set can
+#: ability to compare builds. See `tests/fixtures/outside_data/README.md` for what each set can
 #: and cannot prove, which is the part that gets forgotten.
-OUTSIDE_DATA = REPO_ROOT / "outside_data"
+OUTSIDE_DATA = REPO_ROOT / "tests" / "fixtures" / "outside_data"
 
 #: Four cloud saves of one account, five months apart.
 SAVES_ROOT = OUTSIDE_DATA / "saves"
