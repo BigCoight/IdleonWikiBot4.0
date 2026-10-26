@@ -43,7 +43,8 @@ from idleonwikibot.core.store.npcs import (
     export_version_npcs,
     export_version_scenery,
 )
-from idleonwikibot.core.store.sprites import export_version_sprites, write_report
+from idleonwikibot.core.store.sprites.export import export_version_sprites
+from idleonwikibot.core.store.sprites.report import write_report
 from idleonwikibot.core.tools.scenes.animated_crop import export_version_cuts
 
 

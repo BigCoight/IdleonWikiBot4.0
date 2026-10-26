@@ -55,7 +55,7 @@ MAY_REDERIVE = {
     "core/store/rederive.py",
     "core/store/rederive_early.py",
     "core/store/report.py",
-    "core/store/sprites.py",
+    "core/store/sprites/find.py",
     "core/store/update.py",
     "core/cli/changelog.py",
     "core/cli/wiki_changes.py",
