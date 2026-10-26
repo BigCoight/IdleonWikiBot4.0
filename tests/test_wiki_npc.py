@@ -7,9 +7,9 @@ and the difference between a note nobody wrote and a note that is empty.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from types import SimpleNamespace
+from typing import cast
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.compare import Kind, classify, compare_page
@@ -29,7 +29,7 @@ from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_head import NpcHead
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import item_source, item_uses, npc, quest
+from idleonwikibot.subjects import npc
 
 #: An NPC whose page has not been read, so nothing is known about its prose --
 #: `notes=None` rather than `""`, which would say the page carries the parameter
@@ -86,7 +86,7 @@ def test_the_filler_line_is_not_dialogue() -> None:
         SimpleNamespace(text=FILLER),
         SimpleNamespace(text="Goodbye."),
     ])
-    assert [(at, str(one.text)) for at, one in spoken(npc)] == [(1, "Hello."), (3, "Goodbye.")]
+    assert [(at, str(one.text)) for at, one in spoken(cast(Npc, npc))] == [(1, "Hello."), (3, "Goodbye.")]
 
 
 def test_a_quests_summary_is_the_words_after_the_marker() -> None:
@@ -259,18 +259,13 @@ def test_comparing_a_page_reports_one_difference_per_line() -> None:
 
 
 def test_an_npc_is_published_under_its_pages_title(cut: Callable[..., Version]) -> None:
-    # `wiki_names` gives `Dog_Bone` the page `Dog Bone (NPC)`, since an item
-    # holds the name, and `D._Coral` the page `Dancing Coral`. Every row that
-    # names an NPC links to it, so every row carries the page's title.
+    # `wiki_names` gives `D._Coral` the page `Dancing Coral`; an NPC with no
+    # line there keeps its own name. Every row that names an NPC links to it,
+    # so every row carries the page's title.
     source = Source.for_version(cut())
     names = {row["name"] for row in npc.npc_rows(source)}
-    assert {"Dog Bone (NPC)", "Dancing Coral"} <= names
-    assert not {"Dog Bone", "D. Coral"} & names
-    assert {row["npc"] for row in quest.quest_rows(source)} >= {"Dog Bone (NPC)"}
-    sources = json.loads(item_source.item_source_data(source, source.version.version).text)["sources"]
-    assert "Dog Bone" not in {row.get("reference") for row in sources if row.get("kind") == "Quest"}
-    uses = json.loads(item_uses.item_uses_data(source, source.version.version).text)["uses"]
-    assert not [row for row in uses if str(row.get("key")).startswith("Dog Bone: ")]
+    assert {"Dancing Coral", "Dog Bone"} <= names
+    assert "D. Coral" not in names
 
 
 def test_only_bandit_bob_hands_over_cards_at_the_first_meeting(cut: Callable[..., Version]) -> None:

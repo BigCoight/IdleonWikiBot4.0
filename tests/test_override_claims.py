@@ -10,6 +10,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc import card_set_repo, map_repo
 from idleonwikibot.repos.misc.card_set_repo import CardSetRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5 import sailing_island_repo
@@ -150,3 +151,19 @@ def test_a_monster_the_build_lacks_is_reported(cut: Callable[..., Version], monk
     found = override_claims.table_claims(cut())
     assert "enemy_pages: notAMonster is not a monster of the build" in found
     assert "sprite_groups: alsoNotAMonster is not a monster of the build" in found
+
+
+def test_a_rename_for_a_name_nothing_else_holds_is_reported(
+    cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from idleonwikibot.core.wiki import override_claims
+
+    version = cut()
+    names = Source.for_version(version).repo(DisplayNameRepo)
+    lone = next(key for key, row in names.items() if key.startswith("item:")
+                and sum(1 for _, other in names.items() if other.display_name == row.display_name) == 1)
+    said = names.by_key[lone].display_name
+    monkeypatch.setattr(override_claims, "wiki_names", lambda: {lone: f"{said} (Event)"})
+    assert override_claims.rename_claims(version) == [
+        f"item_tables wiki_names: {lone} is titled '{said} (Event)' for '{said}', which nothing else is called"
+    ]

@@ -2,7 +2,7 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-18 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+17 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,5 @@ A file here claims how the wiki writes something this project already holds; onl
 | `table_pictures.toml` | The wiki file that pictures a row of a bot table, where it is not the file the table's rule names. | `core/wiki/subject.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `talent_enhancement_marks.toml` | What the talent screen shows in place of a mark in a talent's enhancement text. | `subjects/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `talent_pictures.toml` | The wiki file that pictures a talent, where it is not `<talent name>.png`. | `subjects/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
-| `wiki_pages.toml` | How a thing is written on the wiki: its page title, and the prose the game never says. | `core/wiki/prose.py` | no | NOT CHECKABLE: how the wiki titles a page and what its prose says; a claim about the wiki, not the game. |
 | `wiki_prose.toml` | What the wiki says about a thing, read off the wiki itself. | `core/cli/wiki_prose.py`, `core/wiki/prose.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `world_feature_pictures.toml` | The wiki file that pictures a feature of an area on the Worlds tables, where Module:Worlds' rule names another file or none (a portal, a scenery sprite). | `subjects/worlds.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

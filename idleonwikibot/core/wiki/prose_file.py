@@ -1,11 +1,7 @@
 """Writing down the prose the wiki has now, exactly as the wiki has it.
 
-This is the file `wiki_pages.toml` is not: that one is hand-maintained and holds
-a cache somebody scraped once, and this one is written by a run against the live
-wiki. **The two are kept apart on purpose.** Reporting how far the cached copy
-has
-drifted needs both sides to still exist, and a scrape that overwrote the older
-copy could say what changed once and never again.
+It is written by a run against the live wiki and by nothing else, so it says
+what the pages say now.
 
 **Nothing here decides what a page should say.** It records what a page does
 say, and every value it writes is the wiki's own bytes.
@@ -39,12 +35,9 @@ HEADER = """\
 # written by people on the wiki, and this file is what those pages said when it
 # was last read.
 #
-# **This file is the only source of a note.** `wiki_pages.toml` still holds the
-# cache 3.0 scraped years ago, and nothing reads its notes: the only prose an
-# older copy can supply is prose the wiki no longer has, which is somebody's
-# deletion and not a gap to fill in. It is kept for what it is still the source
-# of -- the page titles and the equipment sets -- and so that a run can still
-# say what changed since.
+# **This file is the only source of a note.** Nothing falls back to an older
+# copy: the only prose an older copy can supply is prose the wiki no longer has,
+# which is somebody's deletion and not a gap to fill in.
 #
 # ## What is here
 #
@@ -75,8 +68,8 @@ HEADER = """\
 # ## What a new entry needs
 #
 # Nothing typed by hand. This file is a record of what the wiki said, so an
-# entry that was not read off a page does not belong in it -- put it in
-# `wiki_pages.toml`, which is where a person's own claim goes.
+# entry that was not read off a page does not belong in it. A page's title is
+# `item_tables.toml`'s `[wiki_names]`, where a person's own claim goes.
 #
 # Every value written here is read back and compared before the file is kept, so
 # no value can lose its first character the way the last scrape's did.

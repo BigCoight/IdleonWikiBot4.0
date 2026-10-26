@@ -19,7 +19,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import wiki_names
 
 
 def slab_names(source: Source) -> dict[str, list[str]]:
@@ -38,10 +37,10 @@ def problems(source: Source) -> list[str]:
 
 
 def renamed(source: Source) -> dict[str, str]:
-    """Each item ``[wiki_names]`` gives another name, by its id, with the name the game gives it."""
+    """Each item the wiki titles otherwise (``Source.titles``), by its id, with the name the game gives it."""
     names = source.repo(DisplayNameRepo)
     out = {}
-    for line, wiki in wiki_names().items():
+    for line, wiki in source.titles().items():
         kind, _, key = line.partition(":")
         game = names.resolved(NameSource.ITEM, key) if kind == NameSource.ITEM.value else None
         if game and game != wiki:

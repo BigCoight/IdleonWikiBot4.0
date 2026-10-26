@@ -242,12 +242,12 @@ def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites
 
 
 def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mapping[str, str], wiki: WikiFiles,
-           problems: list[str], where: str) -> dict[str, str]:
+           problems: list[str], where: str, titles: Mapping[str, str]) -> dict[str, str]:
     if "|" in rule.rows.get(key, ""):
         return {"owner": rule.rows[key]}
     if rule.item:
         name = filled(rule.item, dict(row), place).strip()
-        name = wiki_names().get(f"{rule.renamed}:{key}", name) if rule.renamed else name
+        name = titles.get(f"{rule.renamed}:{key}", name) if rule.renamed else name
         return {"item": cased(name) if rule.case == "title" else name} if name else {}
     if rule.none:
         return {"none": rule.none}
@@ -275,7 +275,7 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mappi
 
 
 def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str, str], wiki: WikiFiles,
-          rule_of: Mapping[str, Rule] | None = None) -> Built:
+          rule_of: Mapping[str, Rule] | None = None, titles: Mapping[str, str] | None = None) -> Built:
     """The index of every row.
 
     Args:
@@ -283,15 +283,17 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
         game: Each internal asset path to its picture's SHA-1.
         wiki: The files the wiki holds.
         rule_of: Each repository's rule; ``row_pictures.toml``'s where left out.
+        titles: The wiki's titles by ``namespace:id`` (``Source.titles``); ``[wiki_names]`` where left out.
     """
     rule_of = rules() if rule_of is None else rule_of
+    titles = wiki_names() if titles is None else titles
     problems: list[str] = []
     sprites = frozenset(game.values())
     out: dict[str, dict[str, dict[str, str]]] = {}
     for repository, held in rows.items():
         rule = rule_of.get(repository)
         out[repository] = {
-            key: (_entry(rule, key, row, place, game, wiki, problems, f"{repository} {key}") if rule is not None
+            key: (_entry(rule, key, row, place, game, wiki, problems, f"{repository} {key}", titles) if rule is not None
                   else _own_name(row, key, game, sprites, wiki))
             for place, (key, row) in enumerate(held.items())
         }

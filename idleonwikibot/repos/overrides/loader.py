@@ -104,7 +104,6 @@ FOLDER_OF: dict[str, str] = {
     "glyphs": "wiki",
     "number_templates": "wiki",
     "source_names": "wiki",
-    "wiki_pages": "wiki",
     "wiki_prose": "wiki",
 }
 
