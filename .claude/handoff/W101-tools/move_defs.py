@@ -14,7 +14,7 @@ lines = t.splitlines(keepends=True)
 tree = ast.parse(t)
 cut, moved, need = [], [], set()
 for node in tree.body:
-    bound = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else [x.id for x in getattr(node, "targets", []) if isinstance(x, ast.Name)] + ([node.target.id] if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) else [])
+    bound = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else [e.id for x in getattr(node, "targets", []) for e in ([x] if isinstance(x, ast.Name) else getattr(x, "elts", [])) if isinstance(e, ast.Name)] + ([node.target.id] if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) else [])
     if not set(bound) & set(names):
         continue
     a = min([node.lineno] + [d.lineno for d in getattr(node, "decorator_list", [])]) - 1
