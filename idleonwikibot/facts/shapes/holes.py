@@ -84,16 +84,18 @@ class Ordinal:
 @dataclass(frozen=True, slots=True)
 class Number:
     """Any number, read as a float, from ``low`` to ``high`` where the game's
-    code fixes them, both included; a bound left None is no bound."""
+    code fixes them, both included; a bound left None is no bound. ``whole``
+    reads a whole value as a whole number, as the code writes ``1``."""
 
     low: float | None = None
     high: float | None = None
+    whole: bool = False
 
     def read(self, node: Canon) -> float:
         value = number_of(node)
         if not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
-        return value
+        return int(value) if self.whole and value.is_integer() else value
 
     def describe(self) -> str:
         return f"a number{_bounds(self.low, self.high)}"
