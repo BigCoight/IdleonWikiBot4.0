@@ -43,7 +43,7 @@ from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRep
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.
 ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)

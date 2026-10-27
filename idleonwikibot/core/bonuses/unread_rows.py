@@ -28,7 +28,7 @@ from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
 #: A custom block's call in the bundle, up to its opening bracket.
 CALL = re.compile(rb"_customBlock_(\w+)\(")

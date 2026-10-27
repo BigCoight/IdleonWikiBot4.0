@@ -38,9 +38,9 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.misc.upgrades.vault_most_upgrade_repo import VaultMostUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 from idleonwikibot.subjects.bonuses import grant_entries
 

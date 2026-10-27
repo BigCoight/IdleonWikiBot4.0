@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world5.gaming_import import GamingImport
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 #: The four `RandoListo2` entries, by the names
 #: `overrides/tables/randolisto2.toml` gives them and verifies on every load.

@@ -12,7 +12,7 @@ from idleonwikibot.facts.world4.cooking_mastery import (
 from idleonwikibot.models.world4.cooking_mastery import CookingMasteryFlavour
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 #: The ``RandoListo2`` entry holding the flavours' names.
 FLAVOUR_NAMES = "flavour_names"

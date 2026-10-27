@@ -8,7 +8,7 @@ from typing import Any
 from idleonwikibot.models.misc.task import Task
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The five columns before the run of thresholds.
 NAME, DESCRIPTION, LEVEL_TEXT, POINTS_BASE, SECOND_LINE = range(5)

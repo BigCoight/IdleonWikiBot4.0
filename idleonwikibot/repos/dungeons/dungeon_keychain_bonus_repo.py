@@ -7,7 +7,7 @@ from idleonwikibot.models.dungeons.dungeon_keychain_bonuses import DungeonKeycha
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entries listing, per keychain tier, the `DungKEYCHAINS` rows
 #: its keychains roll their bonuses from, by their names in

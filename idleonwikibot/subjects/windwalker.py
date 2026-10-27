@@ -51,7 +51,7 @@ from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"

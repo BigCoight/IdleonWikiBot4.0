@@ -61,7 +61,7 @@ from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_crown_facts import ONLY as CROWNS
 from idleonwikibot.repos.world5.gaming_crown_facts import GamingCrownFacts

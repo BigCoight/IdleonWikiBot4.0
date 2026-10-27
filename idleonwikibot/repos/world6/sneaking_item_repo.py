@@ -15,7 +15,7 @@ from idleonwikibot.models.world6.sneaking_item import (
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entry holding each gemstone's bonus text, in gemstone order.
 GEMSTONE_BONUSES = "ninja_upgrade_bonus_desc"

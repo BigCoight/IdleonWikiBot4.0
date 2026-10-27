@@ -91,7 +91,7 @@ from idleonwikibot.repos.enemies.enemy_rules import EnemyRules as EnemyRulesRepo
 from idleonwikibot.repos.enemies.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.enemies.scene_spawn_facts import SceneSpawnFacts
 from idleonwikibot.repos.misc.compass_rules import CompassRules
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
 from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (

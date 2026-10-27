@@ -55,7 +55,7 @@ from idleonwikibot.core.extract.paired import Alignment
 from idleonwikibot.core.naming.verdicts import Route, Strength
 from idleonwikibot.core.save.evidence import Corpus
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 #: What a shipped row is called, where anything is: the first column, which is
 #: the one the game draws on screen for every table this route reaches.

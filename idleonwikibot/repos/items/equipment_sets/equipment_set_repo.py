@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.models.items.equipment_sets.equipment_set import EquipmentSet
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: A set's four lists, in the order the section holds them.
 ARMOUR, TOOLS, WEAPONS, META = range(4)

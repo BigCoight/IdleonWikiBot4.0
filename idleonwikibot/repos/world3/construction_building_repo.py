@@ -6,7 +6,7 @@ from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world3.construction_building import ConstructionBuilding
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entries read at the building's position.
 REQUIREMENT_BASES, UNBUILT = "tower_building_part", "unbuilt_tower_desc"

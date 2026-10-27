@@ -10,11 +10,11 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.errors import StaleSection
-from idleonwikibot.models.enums.asset_kind import NamedBy
-from idleonwikibot.models.misc.asset import Asset
+from idleonwikibot.models.plumbing.assets.asset import Asset
+from idleonwikibot.models.plumbing.assets.asset_kind import NamedBy
 from idleonwikibot.repos._core.overrides import FamilyBinding
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.asset_repo import AssetRepo, resource_records
+from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo, resource_records
 
 
 @pytest.fixture(scope="module")
@@ -283,7 +283,7 @@ def test_names_that_are_not_prefix_plus_number_have_no_family(
 
 
 def test_row_name_prefers_the_field_the_model_keys_itself_on() -> None:
-    from idleonwikibot.repos.misc.asset_repo import _row_name
+    from idleonwikibot.repos.plumbing.assets.asset_repo import _row_name
 
     class Row:
         name = "Quick Ref Access"

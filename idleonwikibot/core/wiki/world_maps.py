@@ -41,7 +41,7 @@ from idleonwikibot.core.wiki.files import (
 from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.repos._core.places import world_names
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
+from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo, glyph_key
 
 #: The file the bot uploads for each world's map, by world counted from 1. New
 #: names: the wiki's older ``<World> World Map.png`` files, which the world

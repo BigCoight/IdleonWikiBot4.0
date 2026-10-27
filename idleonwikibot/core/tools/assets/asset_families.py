@@ -38,7 +38,7 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
-from idleonwikibot.models.misc.asset import split_family
+from idleonwikibot.models.plumbing.assets.asset import split_family
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import bound_asset_families
@@ -143,7 +143,7 @@ def already_named(version: Version) -> dict[str, int]:
         Prefix to member count, for families that are fully named. A partly named
         family is deliberately absent: `StampB` at 57 of 58 still has a question.
     """
-    from idleonwikibot.repos.misc.asset_repo import AssetRepo
+    from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo
 
     total: Counter[str] = Counter()
     named: Counter[str] = Counter()

@@ -6,7 +6,7 @@ from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
 from idleonwikibot.models.world4.breeding_arena_bonus import BreedingArenaBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding the round each bonus unlocks at, by rank.
 ROUNDS = "round_for_pet_unlock_bonus"

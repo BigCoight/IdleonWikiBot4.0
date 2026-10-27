@@ -7,7 +7,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 
 class SaltLickRepo(Repository[SaltLick]):

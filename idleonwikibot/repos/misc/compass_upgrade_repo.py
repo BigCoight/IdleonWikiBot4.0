@@ -6,7 +6,7 @@ from idleonwikibot.models.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The five `RANDOlist` entries grouping the upgrades, and what each group is
 #: called. Each names itself by its contents, which is why these are readings

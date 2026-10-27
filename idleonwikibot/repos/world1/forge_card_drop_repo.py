@@ -14,7 +14,7 @@ from idleonwikibot.facts.world1.forge_card_drop import (
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The one row.
 ONLY = "forge"

@@ -10,7 +10,7 @@ from idleonwikibot.models.world5.gaming_fertilizer_level import GamingFertilizer
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
 
 COST = "FertilizerUpgCosts"
 

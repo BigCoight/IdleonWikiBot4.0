@@ -45,7 +45,7 @@ from idleonwikibot.models.world6.sneaking_item import (
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts

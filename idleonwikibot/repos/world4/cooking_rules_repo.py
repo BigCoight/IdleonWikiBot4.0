@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world4.cooking_rules import CookingRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rules_repository import RulesRepository
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The one row.
 ONLY = "cooking"

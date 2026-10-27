@@ -45,7 +45,7 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,

@@ -10,7 +10,7 @@ from idleonwikibot.facts.world7.table_rules import MINEHEAD_OPPONENT_RULES
 from idleonwikibot.models.world7.minehead_opponent_fight import MineheadOpponentFight
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 
 HIT_POINTS, DEPTH_CHARGES = "MaxHP_Opp", "Mines_Opp"

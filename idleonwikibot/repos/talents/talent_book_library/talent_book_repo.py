@@ -77,10 +77,10 @@ from idleonwikibot.repos.items.item_source_repo import (
     SCENES_SECTION,
     rolled_chance,
 )
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
     TalentLibraryVipRepo,
 )

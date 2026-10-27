@@ -9,7 +9,7 @@ from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingCost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
 
 COST, ODDS = "OfferingCost", "OfferingOdds"
 

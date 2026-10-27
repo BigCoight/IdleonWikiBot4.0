@@ -24,8 +24,8 @@ from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 
 def monster(name: str) -> dict[str, object]:

@@ -308,7 +308,7 @@ def test_no_star_sign_block_refuses_the_fact() -> None:
 
 @pytest.fixture(scope="module")
 def mining(cut: Callable[..., Version]) -> Any:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     return StatBonusRepo.load(cut()).require("SkillStats.MiningEfficiency")
 
@@ -375,7 +375,7 @@ def test_an_unnamed_rule_a_stat_reads_gives_its_rows_to_the_stat(
     # Drop Rate reads Holes2("Cglunko_DR"), a piece of its own formula with no
     # name of its own: its Cove upgrades are Drop Rate's rows. LUK is a stat of
     # its own and stays an include.
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     drop = StatBonusRepo.load(cut()).require("TotalStats.Drop_Rarity")
     assert any(one.via == "Holes2.Cglunko_DR" for one in drop.grants)
@@ -457,7 +457,7 @@ def test_a_guard_the_code_cannot_split_says_nothing_about_a_place() -> None:
 
 
 def test_places(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
     drop = repo.require("TotalStats.Drop_Rarity")
@@ -506,7 +506,7 @@ def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> 
 
 
 def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
     raised = repo.require("TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX")
@@ -559,7 +559,7 @@ def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
 
 
 def test_exp_and_forge_stats_are_split_by_branch(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
     alchemy = repo.require("ExpMulti.5")
@@ -575,7 +575,7 @@ def test_exp_and_forge_stats_are_split_by_branch(cut: Callable[..., Version]) ->
 
 
 def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
     shared = repo.require("AFKgainrates.AllSkills")
@@ -589,7 +589,7 @@ def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(cut: Callable[.
 
 
 def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
     strength = [one for one in repo.require("TotalStats.STR").grants if one.equipment]

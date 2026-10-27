@@ -15,7 +15,7 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.

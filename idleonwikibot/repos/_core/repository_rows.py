@@ -99,7 +99,7 @@ class _Rows[T: Model]:
         # on this class. Reached through the loader, so a repository that put
         # itself in its own name source is caught as a cycle rather than
         # deadlocking -- which is how the one real cycle here was found.
-        from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+        from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
         resolver = Loader.for_version(self.version).get(DisplayNameRepo)
         value.display_name = resolver.resolved(self.names_from, key)  # type: ignore[attr-defined]

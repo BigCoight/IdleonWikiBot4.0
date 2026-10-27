@@ -54,7 +54,7 @@ from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_swap_facts import CoralKidSwapFacts
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo

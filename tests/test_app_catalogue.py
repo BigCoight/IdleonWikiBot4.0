@@ -13,7 +13,7 @@ def test_every_repository_has_an_entry_with_its_source_stamp() -> None:
     entries = catalogue.entries()
     assert set(entries) == {cls.__name__ for cls in all_repositories()}
     assert entries["StatBonusRepo"].source == "derived"
-    assert entries["StatBonusRepo"].files[0].endswith("repos/misc/stat_bonus_repo.py")
+    assert entries["StatBonusRepo"].files[0].endswith("repos/plumbing/bonus_index/stat_bonus_repo.py")
 
 
 def test_bonus_finds_the_stat_bonus_repository_first() -> None:

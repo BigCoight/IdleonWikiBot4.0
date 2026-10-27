@@ -28,9 +28,9 @@ import re
 from pathlib import Path
 
 from idleonwikibot import paths
-from idleonwikibot.models.misc.stat_bonus import StatBonus
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
 REPORT = paths.REPORTS_ROOT / "bonuses.md"
 

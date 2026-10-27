@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, reads
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
 
 #: Where the subjects live: a cost read is declared in one of these modules.
 SUBJECTS = subjects_package.__name__

@@ -154,7 +154,7 @@ class CostRead:
         most: int | None = None,
     ) -> RuleCost:
         """:meth:`cost` with the rule read from the build ``source`` holds."""
-        from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+        from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
 
         return self.cost(source.repo(CostRuleRepo).rule(self.fact, self.key), arguments, bindings, most)
 

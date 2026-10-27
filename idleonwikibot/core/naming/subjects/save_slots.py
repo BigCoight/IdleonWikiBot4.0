@@ -66,7 +66,7 @@ from idleonwikibot.core.save.evidence import Corpus
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import PROPOSED, SaveIndex, save_indexes
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 SUBJECT = "save slot"
 

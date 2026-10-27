@@ -10,7 +10,7 @@ from idleonwikibot.facts.roll_leaf import ItemFamily, RolledNumber, outcome_fiel
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: A computed item that is a random pick from one `RANDOlist` entry. Matched
 #: against the code fact's own text of the expression, not the bundle.

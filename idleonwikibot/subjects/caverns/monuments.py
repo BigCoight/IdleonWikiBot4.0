@@ -23,7 +23,7 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world5.hole.monument import Monument
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.hole.amp_debuff_facts import AmpDebuffFacts
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo

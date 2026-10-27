@@ -628,7 +628,7 @@ key = "idleonwikibot.repos.misc.pen_pals_bonus_repo:SCORE_STEP"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.rando_list_repo:MATCH_THRESHOLD"
+key = "idleonwikibot.repos.plumbing.game_lists.rando_list_repo:MATCH_THRESHOLD"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -663,7 +663,7 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.stat_bonus_repo:LEAST_SOURCES"
+key = "idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo:LEAST_SOURCES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -805,7 +805,7 @@ kind = "bot-parameter"
 note = "the stub grid of sprite_grids.toml, this project's own file format"
 
 [[constant]]
-key = "idleonwikibot.repos.server.tournament_shop_item_repo:COMPANION_ID"
+key = "idleonwikibot.repos.plumbing.server.tournament_shop_item_repo:COMPANION_ID"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"

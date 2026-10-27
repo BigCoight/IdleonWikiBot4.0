@@ -258,7 +258,7 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 3d: the bonus rows whose text and effect disagree that no one has judged, and the verdicts that
     no longer fit."""
     from idleonwikibot.repos._core.loader import Loader
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
     from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
     from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 

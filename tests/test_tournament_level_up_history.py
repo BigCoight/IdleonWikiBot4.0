@@ -7,7 +7,7 @@ from pathlib import Path
 
 from idleonwikibot.core.extract.server_pass import HISTORY_SECTION
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.server.tournament_level_up_history_repo import (
+from idleonwikibot.repos.plumbing.server.tournament_level_up_history_repo import (
     TournamentLevelUpHistoryRepo,
 )
 

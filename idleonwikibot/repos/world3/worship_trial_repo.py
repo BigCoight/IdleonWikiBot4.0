@@ -8,7 +8,7 @@ from idleonwikibot.models.world3.worship_trial import WorshipTrial
 from idleonwikibot.models.world3.worship_wave import WorshipWave
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 

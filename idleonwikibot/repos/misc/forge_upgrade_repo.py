@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.forge_upgrade import ForgeUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding each upgrade's maximum level, by the name
 #: `overrides/tables/randolist.toml` gives it and verifies on every load.

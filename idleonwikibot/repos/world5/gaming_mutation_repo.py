@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.models.world5.gaming_mutation import GamingMutation
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 #: The `RandoListo2` entry holding the descriptions, by the name
 #: `overrides/tables/randolisto2.toml` gives it and verifies on every load.

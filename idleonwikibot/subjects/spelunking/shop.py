@@ -10,7 +10,7 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import SPELUNKING_COST
-from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
+from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )

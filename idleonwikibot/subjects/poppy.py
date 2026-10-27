@@ -23,7 +23,7 @@ from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo

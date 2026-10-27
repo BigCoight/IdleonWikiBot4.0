@@ -45,7 +45,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from idleonwikibot.core.bonuses.vocabulary import FORMS, FOUR, MULTIPLIES
-from idleonwikibot.models.misc.stat_bonus import StatBonus
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.models.world5.sailing_artifact import SailingArtifact
 from idleonwikibot.repos._core.overrides import load

@@ -7,7 +7,7 @@ from idleonwikibot.models.talents.talent_book_library.talent_library_vip import 
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding each book's membership threshold, by its name
 #: in `overrides/tables/randolist.toml`.

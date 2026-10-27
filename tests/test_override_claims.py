@@ -13,7 +13,7 @@ from idleonwikibot.repos.cards.card_sets import card_set_repo
 from idleonwikibot.repos.cards.card_sets.card_set_repo import CardSetRepo
 from idleonwikibot.repos.general.maps import map_repo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.world5 import sailing_island_repo
 from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo

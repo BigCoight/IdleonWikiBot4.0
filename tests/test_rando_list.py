@@ -18,8 +18,8 @@ from conftest import fake_overrides as build_overrides
 from idleonwikibot.repos._core import overrides
 from idleonwikibot.repos._core.overrides import load, path_of
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 ROWS = [
     ["mushG", "frogG", "beanG"],

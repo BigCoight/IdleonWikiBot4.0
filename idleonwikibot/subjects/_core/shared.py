@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from idleonwikibot.repos.server.tournament_shop_history_repo import (
+from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
 

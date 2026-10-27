@@ -9,7 +9,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry naming the totems, by its name in `overrides/tables/randolist.toml`.
 TOTEM_NAMES = "td_areas"

@@ -8,18 +8,20 @@ from typing import Any
 
 from idleonwikibot.core.extract.server_pass import HISTORY_SECTION
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.server.tournament_raid_history_repo import (
+from idleonwikibot.repos.plumbing.server.tournament_raid_history_repo import (
     TournamentRaidLineupHistoryRepo,
     TournamentRaidLootHistoryRepo,
 )
-from idleonwikibot.repos.server.tournament_raid_repo import (
+from idleonwikibot.repos.plumbing.server.tournament_raid_repo import (
     TournamentRaidLineupRepo,
     TournamentRaidLootRepo,
     packed,
     runs,
 )
-from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo
-from idleonwikibot.repos.server.tournament_shop_item_repo import TOURNAMENT
+from idleonwikibot.repos.plumbing.server.tournament_season_repo import (
+    TournamentSeasonRepo,
+)
+from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import TOURNAMENT
 
 LOOT = ["170,20", "170,15;172,30", "170,10;172,25;173,50"]
 LINEUP = ["170,0;170,0;170,0", "170,0;171,0;171,0", "172,1;173,1;173,1"]
@@ -98,7 +100,9 @@ def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster
 
 
 def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
-    from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
+    from idleonwikibot.models.plumbing.server.leaderboard_history import (
+        LeaderboardHistory,
+    )
     from idleonwikibot.subjects.leaderboards import Leaderboards
 
     def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:

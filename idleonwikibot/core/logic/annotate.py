@@ -189,7 +189,7 @@ class Annotator(_SaveNames):
 
     def _offset(self, name: str) -> int | None:
         """The length of a named `RANDOlist` entry, or None where the build lacks it."""
-        from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+        from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
         if not self.version.has_section("RANDOlist"):
             return None

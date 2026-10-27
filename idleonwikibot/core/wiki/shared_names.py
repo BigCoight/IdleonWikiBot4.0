@@ -18,7 +18,7 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 
 def slab_names(source: Source) -> dict[str, list[str]]:

@@ -36,7 +36,7 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 #: Where the census goes. Prose for a human, like the other tools' output.
 REPORT = paths.REPORTS_ROOT / "shipped-names.md"
