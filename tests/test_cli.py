@@ -64,7 +64,7 @@ COMMANDS = (
     "sections-diff",
     "assets-diff",
     "logic-diff",
-    "data-diff", "output-compare", "review-measure",
+    "data-diff", "output-compare", "review-measure", "move-places",
     "game",
     "server",
     "commands",

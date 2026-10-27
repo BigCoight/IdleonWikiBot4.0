@@ -182,6 +182,24 @@ the merge review reads it. Read-only.
 python -m idleonwikibot review-measure
 ```
 
+### `move-places`
+
+Puts every repository, model and subject module under its place in `places.toml`:
+`repos/world_5/the_caverns/the_bell/`, the place's folder in snake case. A repository
+sits at its place, a model at the place of the repositories that make it, a subject
+at the place it declares; a module none of these place sits with the modules
+importing it, or in `_core`. Without `--apply` it lists the moves.
+
+- `--area` -- only the moves into one area (`World 5`, `Items`, `_core`).
+- `--apply` -- move the files and rewrite every name of their paths: imports,
+  patch strings, `constants.toml`'s keys, file paths in tests and the manual.
+- `--reads` -- rewrite a reads trace (`generated/exported/<v>/wiki/_reads.json`) to
+  where each module now is, so the next `--changed-only` run builds only what changed.
+
+```bash
+python -m idleonwikibot move-places --area "World 5" --apply
+```
+
 ### `logic-diff`
 
 Which of the game's rules changed between two builds, with the changed parts of
