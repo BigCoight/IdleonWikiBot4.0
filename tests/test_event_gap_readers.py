@@ -12,8 +12,8 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.crossover_rewards import read_crossover_rewards
-from idleonwikibot.facts.misc.daily_dig import read_daily_dig
+from idleonwikibot.facts.misc.crossover_rewards import CROSSOVER_REWARDS
+from idleonwikibot.facts.misc.daily_dig import DAILY_DIG
 from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
 from idleonwikibot.facts.misc.event_minigames import read_event_screen
 from idleonwikibot.facts.misc.item_uses import ITEM_USES
@@ -158,7 +158,7 @@ def test_a_crossover_tier_folded_into_its_condition_is_read() -> None:
         f"else if(8==U){{{SLOT.format(n=74)}=c.asNumber({SLOT.format(n=74)})+750,{SLOT.format(n=121)}=14}}"
         "}};"
     ).encode()
-    tiers = read_crossover_rewards(parse(source).root_node, source)["tiers"]
+    tiers = CROSSOVER_REWARDS.read(parse(source).root_node, source)["tiers"]
     assert [(one["tier"], [(d["item"], d["quantity"], d["times"]) for d in one["drops"]]) for one in tiers] == [
         (0, [("PremiumGem", 30, 10)]),
         (1, [("CardPack3", 1, 1)]),
@@ -177,7 +177,7 @@ def test_a_dig_kind_pays_by_the_server_fields() -> None:
         f'3=={kind}&&q._customBlock_DropSomething(""+x._customBlock_RunCodeOfType("Event_BoxDrop"),Math.floor({field.format(n=5)}/2))'
         "};"
     ).encode()
-    record = read_daily_dig(parse(source).root_node, source)
+    record = DAILY_DIG.read(parse(source).root_node, source)
     assert record["kind_field"] == 4
     gems, plays, boxes = record["kinds"]
     assert gems["drops"] == [{"item": "PremiumGem", "quantity": "Math.floor(EventFun[5]/25)", "times": 25}]

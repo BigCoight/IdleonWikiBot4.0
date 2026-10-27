@@ -91,7 +91,7 @@ EXCEPTIONS: dict[str, dict[str, int]] = {
         "facts/misc/guild_bonus_screen.py": 1,
         "facts/misc/tournament_raid_names.py": 2,
         "facts/world2/alchemy_bubble_fills.py": 1,
-        "facts/world3/boost_cog_roll.py": 1,
+        "facts/shapes/cog_roll.py": 1,
         "facts/world3/jewel_cog_roll.py": 1,
         "facts/world3/tiny_cog_bonus.py": 1,
         "facts/world7/armory_fills.py": 1,
