@@ -95,7 +95,7 @@ MEASUREMENT_RULES = Fact(
     read=Join(
         {
             "types": InBranch(
-                "Holes", "MeasurementQTYfound", PerBranch(arm=Counted(), record=lambda read: read.keys),
+                "Holes", "MeasurementQTYfound", PerBranch(arm=Counted(), keys=True),
             ),
             "log": GET_LOG,
             "multi": MULTI,

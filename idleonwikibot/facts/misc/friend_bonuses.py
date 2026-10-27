@@ -42,7 +42,7 @@ ARM = OneOf((
     ("scaled", f"min($cap, {LEVEL} / ({LEVEL} + $half) * $scale + $floor) * $base", {**CURVE, "scale": NUMBER}),
     ("plain", f"min($cap, {LEVEL} / ({LEVEL} + $half) + $floor) * $base", CURVE),
 ))
-QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(), record=lambda read: read.keys))
+QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(), keys=True))
 
 #: ``FriendBonusXtraMulti``: one plus each companion's share, in hundredths.
 SHARES = InBranch("Thingies", "FriendBonusXtraMulti", Pieces(

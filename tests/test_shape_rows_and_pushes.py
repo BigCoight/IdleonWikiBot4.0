@@ -234,3 +234,14 @@ def test_a_run_of_pushes_is_read_from_its_first_and_another_run_is_not_a_match()
     ), source)
     assert refused == {}
     assert record == {"sizes": ["Big", "Huge"]}
+
+
+def test_a_keyed_chain_reads_as_rows_or_as_its_keys() -> None:
+    from idleonwikibot.facts.shapes.branches import PerBranch
+
+    source = BUNDLE.replace("this._GenINFO.push(7)}", 'this._GenINFO.push(7),q=0==Klass?"Zero":3==Klass?"Three":"Other"}')
+    record, refused = read(PerBranch(holds="Three", reads="Klass", rows=("lines", "klass")), source)  # type: ignore[arg-type]
+    assert refused == {}
+    assert record == {"lines": [{"klass": 0, "value": "Zero"}, {"klass": 3, "value": "Three"}, {"klass": None, "value": "Other"}]}
+    record, _refused = read(PerBranch(holds="Three", keys=True), source)  # type: ignore[arg-type]
+    assert record == {"0": "Zero", "3": "Three"}

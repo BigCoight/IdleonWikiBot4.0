@@ -55,4 +55,5 @@ needs the same piece.
 - `companion_odds`: a chain per food tier as rows that carry their tier and a nested list, with the rising-thresholds check (row-level layout).
 - `cog_areas`, `upgrade_vault_hints`: branches keyed by a word or a row, read as rows (a keyed-branch reader for string and `||` tests).
 - `talent_max_routes`: several `Collect` readings as one list of tagged routes, in the code's order.
+- `minigame_upgrades`: the upgrade texts are an array literal indexed inside a longer assignment that the canonical tree does not present as the old reader reads it by text; the minigame names (`Hoops`, `Darts`) are typed beside their cost keys.
 - `skill_mastery`: its lists sit at `_GenINFO` positions typed by hand (95 to 113), and its lines come from running the screen's drawing (a list found by the code that reads it, and a drawing runner).
