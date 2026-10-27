@@ -52,8 +52,8 @@ SNEAKING_MASTERY_LOOT = Fact(
     read=Read(Every(
         "$_.NinjaInfo[$list].splice($_, 0, $item), $_.NinjaInfo[$list].splice($_, 0, $chance)",
         {"rank_slot": Int(), "rank": Int(), "list": Int(), "item": Text(), "class_type": Int(), "chance": Spelled()},
-        tests=(("OptionsListAccount[$rank_slot] >= $rank", ("rank_slot", "rank")),),
-        optional=(('Thingies("hasClassTypeN", $class_type, 0) > 0', ("class_type",)),),
+        tests=(("OptionsListAccount[$rank_slot] >= $rank", {"rank_slot": Int(), "rank": Int()}),),
+        optional=(('Thingies("hasClassTypeN", $class_type, 0) > 0', {"class_type": Int()}),),
         shared=("rank_slot",),
         into="loot",
         # An item spliced with no chance after it refuses.

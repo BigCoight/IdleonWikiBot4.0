@@ -54,7 +54,7 @@ CHAT = Collect(
     {"talent": Int(), "phrase": Text()},
     anchor=Name("_ChatBubbleText"),
     least=0,
-    in_order=True,
+    order=("talent", "phrase"),
 )
 #: A kill drop: the monsters tested (or every monster but those), a merit row
 #: bought, a chance grown per purchase, and two books split evenly.
@@ -74,7 +74,7 @@ KILLS = Collect(
     },
     anchor=BOOK,
     least=0,
-    in_order=True,
+    order=("codes", "monsters", "shop", "row", "chance", "per_purchase"),
 )
 #: An island's shop: the book in the branch testing the island, behind a chance or not.
 ISLANDS = Collect(
@@ -84,7 +84,7 @@ ISLANDS = Collect(
     tests=(("$island == $_._GenINFO[1]", {"island": Int()}),),
     optional=(("$chance > random.randomFloat()", {"chance": Number()}),),
     least=0,
-    in_order=True,
+    order=("code", "island", "chance"),
 )
 
 #: What the code checks before it hands a talent book over.

@@ -32,11 +32,11 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
-from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
+from idleonwikibot.facts.shapes.anchors import Anchor
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
-from idleonwikibot.facts.shapes.inside import in_bundle
-from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
+from idleonwikibot.facts.shapes.inside import guard_values, in_bundle
+from idleonwikibot.facts.shapes.pattern import holes_in, pattern
 from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
 
 
@@ -100,8 +100,12 @@ class Collect:
     guarded: bool = False
     #: Tests read as ``tests`` are, whose holes read None where no guard is one.
     optional: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
-    #: Each entry's holes in the order ``holes`` and then the tests declare them.
-    in_order: bool = False
+    #: Tests read in every guard that is one, each hole as the list of its values.
+    gathered: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: Each entry's holes in this order, where given.
+    order: tuple[str, ...] = ()
+    #: The one entry, not a list: more or fewer refuses.
+    one: bool = False
     #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
     #: under and the other parameters' values that skip it
     #: (:func:`facts.shapes.dispatch.dispatch_key`).
@@ -112,8 +116,9 @@ class Collect:
 
     def __post_init__(self) -> None:
         named = {name for one in self.alternatives() for name in holes_in(pattern(one))}
-        named |= {name for test, _holes in (*self.tests, *self.optional) for name in holes_in(pattern(test))}
-        typed = set(self.holes) | {name for _test, holes in (*self.tests, *self.optional) for name in holes}
+        guards = (*self.tests, *self.optional, *self.gathered)
+        named |= {name for test, _holes in guards for name in holes_in(pattern(test))}
+        typed = set(self.holes) | {name for _test, holes in guards for name in holes}
         untyped = sorted(named - typed)
         unused = sorted(set(self.holes) - named)
         if untyped or unused:
@@ -157,7 +162,7 @@ class Collect:
                     match = Found(match.node, {**match.values, name: value}, {**match.spans, name: ((match.node.start, match.node.end),)})
                 found.setdefault((match.node.start, match.node.end), match)
         root = _root(node)
-        if self.tests or self.optional:
+        if self.tests or self.optional or self.gathered:
             tested = {span: self._tested(match, root, source) for span, match in found.items()}
             unguarded = [match for span, match in found.items() if tested[span] is None]
             if self.guarded and unguarded:
@@ -185,37 +190,18 @@ class Collect:
     def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
         """``match`` with each test's holes added, or None where a test guards it nowhere."""
         at = root.descendant_for_byte_range(match.node.start, match.node.end)
-        if at is None:
-            return None
-        held = [canonical_of(one) for one in guarded_by(at, source)]
-        values, spans = dict(match.values), dict(match.spans)
-        for test, holes in (*self.tests, *self.optional):
-            wanted = pattern(test)
-            read = None
-            for guard in held:
-                for binding in matches(wanted, guard):
-                    try:
-                        read = (read_holes(binding, holes, source), binding)
-                    except HoleRefused:
-                        continue
-                    break
-                if read is not None:
-                    break
-            if read is None and (test, holes) in self.optional:
-                values.update(dict.fromkeys(holes))
-                continue
-            if read is None:
-                return None
-            values.update(read[0])
-            spans.update({name: ((code.start, code.end),) for name, code in read[1].items()})
-        return Found(match.node, values, spans)
+        found = guard_values(at, source, self.tests, self.optional, self.gathered) if at is not None else None
+        return None if found is None else Found(match.node, {**match.values, **found}, match.spans)
 
     def grouped(self, entries: list[Entry]) -> Any:
         """The entries' values, grouped where ``by`` is set."""
-        if self.in_order:
-            order = [*self.holes, *(name for _test, holes in (*self.tests, *self.optional) for name in holes)]
-            entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in order}, one.found.spans), one.group)
-                       for one in entries]
+        if self.order:
+            entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in self.order}, one.found.spans),
+                             one.group) for one in entries]
+        if self.one:
+            if len(entries) != 1:
+                raise FactNotFound(f"{len(entries)} matches, wanted one")
+            return entries[0].found.values
         if self.by is None:
             return [one.found.values for one in entries]
         groups: dict[str, list[dict[str, Any]]] = {}

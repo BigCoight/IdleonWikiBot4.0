@@ -1,5 +1,9 @@
 """Conditional chains read arm by arm, the tests they make, and the ids they give.
 
+A tree of draws ``p > random.randomFloat() ? left : right`` is read by
+:class:`Draws` as each leaf's chance; the first code of a run that a hole reads,
+by :class:`FirstOf`.
+
 A chain ``t1 ? a1 : t2 ? a2 : last`` is read by :class:`Ladder` as rows, each
 test by one hole and each arm by another. A test of parts joined by ``&&`` is
 read by :class:`AllOf`, each part by the first kind that reads it. An arm that
@@ -14,7 +18,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
-from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.holes import HoleRefused, Number
 from idleonwikibot.facts.shapes.inside import read_hole
 from idleonwikibot.facts.shapes.links import read_on
 
@@ -88,6 +92,12 @@ class Ladder:
     #: hole's value to the row's other hole (or the rest of the row).
     into: str | None = None
     keyed: str | None = None
+    #: The fewest rows; with ``stop``, a test ``test`` refuses ends the rows
+    #: and the code from it is the last arm; with ``rows_after``, the rows go
+    #: after the last arm's mapping.
+    least: int = 1
+    stop: bool = False
+    rows_after: bool = False
 
     def read(self, node: Canon) -> Any:
         return self.read_from(node, b"")
@@ -95,14 +105,21 @@ class Ladder:
     def read_from(self, node: Canon, source: bytes) -> Any:
         rows: list[dict[str, Any]] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
-            test, then, node = node.children
-            rows.append({**read_hole(self.test, test, source), **read_hole(self.arm, then, source)})
-        if not rows:
+            try:
+                tested = read_hole(self.test, node.children[0], source)
+            except HoleRefused:
+                if not self.stop:
+                    raise
+                break
+            rows.append({**tested, **read_hole(self.arm, node.children[1], source)})
+            node = node.children[2]
+        if len(rows) < self.least:
             raise HoleRefused(f"`{text(node)[:60]}` is no chain")
         last = {**dict(self.closing), **read_hole(self.last or self.arm, node, source)}
         if self.into is None:
             return [*rows, last]
-        return {self.into: rows if self.keyed is None else keyed_rows(rows, self.keyed), **last}
+        laid = {self.into: rows if self.keyed is None else keyed_rows(rows, self.keyed)}
+        return {**last, **laid} if self.rows_after else {**laid, **last}
 
     def describe(self) -> str:
         return f"a chain of {self.test.describe()}"
@@ -150,3 +167,79 @@ class Family:
 
     def describe(self) -> str:
         return "an id, or a family picked " + ", ".join(pick.name for pick in self.picks)
+
+
+#: A draw: ``p`` of ``p > random.randomFloat()``.
+DRAW = ("$p > random.randomFloat()", {"p": Number()})
+
+
+@dataclass(frozen=True, slots=True)
+class Draws:
+    """A tree of draws, ``p > random.randomFloat() ? left : right``, read as the
+    chance of each key its leaves give: ``leaf`` reads a leaf's key, the chances
+    of one key summed, in the order the leaves first give each key. Code that
+    is no draw is one leaf, at chance 1. A leaf ``leaf`` refuses refuses."""
+
+    leaf: Any
+
+    def read(self, node: Canon) -> dict[str, float]:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> dict[str, float]:
+        out: dict[str, float] = {}
+        self._walk(node, 1.0, out, source)
+        return out
+
+    def _walk(self, node: Canon, weight: float, out: dict[str, float], source: bytes) -> None:
+        drawn = read_on(DRAW[0], node.children[0], DRAW[1]) if node.kind == "ternary" and len(node.children) == 3 else None  # noqa: PLR2004 -- a test and two branches
+        if drawn is not None:
+            self._walk(node.children[1], weight * drawn["p"], out, source)
+            self._walk(node.children[2], weight * (1 - drawn["p"]), out, source)
+            return
+        key = str(read_hole(self.leaf, node, source))
+        out[key] = out.get(key, 0) + weight
+
+    def describe(self) -> str:
+        return "a tree of draws"
+
+
+@dataclass(frozen=True, slots=True)
+class FirstOf:
+    """The first code of a run (a block, a sequence, or the code alone) that
+    ``hole`` reads; none refuses."""
+
+    hole: Any
+
+    def read(self, node: Canon) -> Any:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> Any:
+        for one in node.children if node.kind in {"block", "seq"} else (node,):
+            try:
+                return read_hole(self.hole, one, source)
+            except HoleRefused:
+                continue
+        raise HoleRefused(f"`{text(node)[:60]}` holds no {self.hole.describe()}")
+
+    def describe(self) -> str:
+        return f"the first {self.hole.describe()}"
+
+
+@dataclass(frozen=True, slots=True)
+class Filled:
+    """The mapping ``hole`` reads, each of ``defaults`` it leaves out given its
+    value, laid out in ``order``: a curve one form writes without a term."""
+
+    hole: Any
+    defaults: tuple[tuple[str, Any], ...]
+    order: tuple[str, ...]
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
+        read = {**dict(self.defaults), **read_hole(self.hole, node, source)}
+        return {name: read[name] for name in self.order}
+
+    def describe(self) -> str:
+        return str(self.hole.describe())

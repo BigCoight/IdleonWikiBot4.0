@@ -163,7 +163,10 @@ class Entry:
     key: str
 
     def read(self, node: Canon) -> Any:
-        return self.hole.read(node)[self.key]
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> Any:
+        return read_hole(self.hole, node, source)[self.key]
 
     def describe(self) -> str:
         return f"{self.key} of {self.hole.describe()}"
@@ -229,14 +232,17 @@ class MemberOf:
     """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
     with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``. With ``numbered``, a
     member named that and a number from 0 (``d_4``), read as the number counted
-    from 1."""
+    from 1. ``of`` None is any object; ``length`` a name of that many characters."""
 
-    of: str
+    of: str | None
     numbered: str | None = None
+    length: int | None = None
 
     def read(self, node: Canon) -> Any:
-        if node.kind != "member" or len(node.children) != 1 or text(node.children[0]) != self.of:
+        if node.kind != "member" or len(node.children) != 1 or self.of not in {None, text(node.children[0])}:
             raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
+        if self.length is not None and len(node.label) != self.length:
+            raise HoleRefused(f"{node.label} is not {self.length} characters")
         if self.numbered is None:
             return node.label
         number = node.label.removeprefix(self.numbered)

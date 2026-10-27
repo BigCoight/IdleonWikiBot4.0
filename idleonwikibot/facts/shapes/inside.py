@@ -65,8 +65,38 @@ def laid_out(values: Mapping[str, Any], spread: tuple[str, ...]) -> dict[str, An
             for key, value in (read.items() if name in spread else [(name, read)])}
 
 
-#: A test a match is guarded by: its pattern, and the holes it reads.
-type Test = tuple[str, tuple[str, ...]]
+#: A test a match is guarded by: its pattern, and its holes' types.
+type Test = tuple[str, Mapping[str, Any]]
+
+
+def guard_values(
+    at: Node, source: bytes, tests: tuple[Test, ...] = (), optional: tuple[Test, ...] = (),
+    gathered: tuple[Test, ...] = (),
+) -> dict[str, Any] | None:
+    """The holes the tests read in the guards of ``at`` (each guard whole, then
+    its ``&&`` parts, the nearest guard first): each of ``tests`` from the first
+    guard it reads, None where one reads no guard; each of ``optional`` the
+    same, its holes None where none; each of ``gathered`` from every guard it
+    reads, as lists."""
+    # Imported here: the collection shape reads pieces, which read these holes.
+    from idleonwikibot.facts.shapes.anchors import canonical_of
+    from idleonwikibot.facts.shapes.collect import guarded_by
+    from idleonwikibot.facts.shapes.links import read_on
+
+    held: list[Canon] = []
+    for one in guarded_by(at, source):
+        whole = canonical_of(one)
+        held += [whole, *(part for part in and_parts(whole) if part is not whole)]
+    found: dict[str, Any] = {}
+    for test, holes in (*tests, *optional):
+        read = next((read for guard in held if (read := read_on(test, guard, holes)) is not None), None)
+        if read is None and (test, holes) in tests:
+            return None
+        found.update(read if read is not None else dict.fromkeys(holes))
+    for test, holes in gathered:
+        reads = [read for guard in held if (read := read_on(test, guard, holes)) is not None]
+        found.update({name: [read[name] for read in reads] for name in holes})
+    return found
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,8 +104,8 @@ class Every(Around):
     """The holes of every code inside this code that matches ``pattern`` (or the
     first of several alternatives that does) and whose holes read, as rows in
     the code's order: each row's holes in the order ``holes`` declares them, the
-    mapping each hole ``spread`` names laid in. A local the pattern names is one
-    local across the rows. Fewer than ``least`` rows refuses.
+    mapping each hole ``spread`` names laid in; an alternative that names fewer
+    holes reads fewer. A local the pattern names is one local across the rows. Fewer than ``least`` rows refuses.
 
     **Guards.** Each of ``tests`` is a test the match must be guarded by (an
     ``if``, ``&&`` or conditional on the way to it, or a loop's condition,
@@ -153,7 +183,7 @@ class Every(Around):
                 try:
                     guarded = self._guarded(binding, source, root)
                     values = {name: guarded[name] if name in guarded else read_hole(self.holes[name], binding[name], source, root)
-                              for name in self.holes}
+                              for name in self.holes if name in guarded or name in binding}
                 except HoleRefused:
                     continue
                 hold(binding)
@@ -170,22 +200,11 @@ class Every(Around):
         """
         if not self.tests and not self.optional:
             return {}
-        # Imported here: the collection shape reads pieces, which read these holes.
-        from idleonwikibot.facts.shapes.anchors import canonical_of
-        from idleonwikibot.facts.shapes.collect import guarded_by
-        from idleonwikibot.facts.shapes.links import read_on
-
         first = min(binding.values(), key=lambda one: one.start)
         at = root.descendant_for_byte_range(first.start, first.end)
-        held = [part for one in (guarded_by(at, source) if at is not None else []) for part in and_parts(canonical_of(one))]
-        found: dict[str, Any] = {}
-        for tests, needed in ((self.tests, True), (self.optional, False)):
-            for test, names in tests:
-                holes = {name: self.holes[name] for name in names}
-                read = next((one for guard in held if (one := read_on(test, guard, holes)) is not None), None)
-                if read is None and needed:
-                    raise HoleRefused(f"no guard of `{test[:40]}`")
-                found.update(read if read is not None else dict.fromkeys(names))
+        found = guard_values(at, source, self.tests, self.optional) if at is not None else None
+        if found is None:
+            raise HoleRefused(f"no guard of `{self.tests[0][0][:40]}`")
         return found
 
     def describe(self) -> str:

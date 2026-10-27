@@ -169,3 +169,22 @@ class Read:
                 return read_hole(self.hole, canonical_of(node), source)
         except HoleRefused as error:
             raise FactNotFound(str(error)) from error
+
+
+@dataclass(frozen=True, eq=False)
+class Following:
+    """``read``'s values on the statements after ``fills``' start
+    (:meth:`facts.shapes.fills.Fills.following`): a chain a screen draws once it
+    has filled its first value. Compared and hashed as itself."""
+
+    fills: Any
+    read: Any
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        # Imported here: the pieces and fills read holes the join's neighbours declare.
+        from idleonwikibot.facts.shapes.inside import in_bundle
+        from idleonwikibot.facts.shapes.pattern import one_reading
+        from idleonwikibot.facts.shapes.pieces import scopes_of
+
+        with one_reading(), in_bundle(node):
+            return dict(self.read.values(self.fills.following(scopes_of(node, source, self.fills.anchor), source), source))
