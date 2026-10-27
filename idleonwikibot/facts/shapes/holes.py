@@ -109,6 +109,27 @@ def _bounds(low: float | None, high: float | None) -> str:
 
 
 @dataclass(frozen=True, slots=True)
+class Coefficient:
+    """A product's number: the product of its number terms, or ``none`` where
+    it has none (``5 * x`` reads 5; ``x * y`` reads 1)."""
+
+    none: float = 1.0
+
+    def read(self, node: Canon) -> float:
+        terms = node.children if node.kind == "binary" and node.label == "*" else (node,)
+        numbers = [_number(one) for one in terms if one.kind == "num"]
+        if not numbers:
+            return self.none
+        product = 1.0
+        for one in numbers:
+            product *= one
+        return product
+
+    def describe(self) -> str:
+        return "a product's number"
+
+
+@dataclass(frozen=True, slots=True)
 class Chance:
     """A probability strictly between 0 and 1."""
 
