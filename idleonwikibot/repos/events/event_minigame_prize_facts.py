@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN, TURN, EventScreenRecord
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN, EventScreenRecord
+from idleonwikibot.facts.shapes.minigames import TURN
 from idleonwikibot.models.events.event_minigame_prize import EventMinigamePrize
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

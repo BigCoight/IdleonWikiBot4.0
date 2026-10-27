@@ -33,7 +33,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record
-from idleonwikibot.facts.misc.event_box_drop import box_of
+from idleonwikibot.facts.shapes.box_drop import box_of
 
 
 @dataclass(frozen=True, eq=False)

@@ -15,7 +15,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.enemy.boss_rules import (
+from idleonwikibot.facts.shapes.boss_rules import (
     _emperor_hit,
     _fights,
     _kills,

@@ -18,8 +18,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
-from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
+from idleonwikibot.facts.misc.killroy_room_rules import KILLROY_ROOM
+from idleonwikibot.facts.misc.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.repos._core.rule_text import readable
@@ -95,7 +95,7 @@ SHOP = BONUSES + RIFT + behaviour("ActorEvents_122", CLICKS + PURCHASES + DISPLA
 
 
 def test_the_shop_is_read() -> None:
-    record = read(read_killroy_shop, SHOP)
+    record = read(KILLROY_SHOP.read, SHOP)
     assert record["tier_first_offers"] == {"KillroyXtra": 10, "KillroyXtra2": 15}
     assert record["purchases"] == [
         {"offer": 11, "slot": 228, "chance": 1.0, "while_below": None},
@@ -112,7 +112,7 @@ def test_the_shop_is_read() -> None:
 def test_each_reader_keeps_the_term_around_the_call() -> None:
     # The term is what decides agreement: `max(1, v)` applies the shop's
     # multiplier, `1 + v / 100` applies a hundredth of it.
-    readers = {(one["place"], one["term"], one["sum"]) for one in read(read_killroy_shop, SHOP)["readers"]}
+    readers = {(one["place"], one["term"], one["sum"]) for one in read(KILLROY_SHOP.read, SHOP)["readers"]}
     call = 'm._customBlock_RandomEvent("KillroyBonuses",{},0)'
     assert readers == {
         ("Sailing.BoatArtiMulti", f"Math.max(1,{call.format(0)})", "none"),
@@ -129,7 +129,7 @@ def test_a_shop_with_no_tier_click_is_refused() -> None:
             'else if(1==m._customBlock_RiftStuff("KillroyXtra2",0)&&f())'
             "this._DummyRepeatIndex=Math.round(Math.floor((c.getMouseX()-94)/66)+15)"
         )
-        read(read_killroy_shop, SHOP.replace(third_row, ""))
+        read(KILLROY_SHOP.read, SHOP.replace(third_row, ""))
 
 
 ROOM_CHOICE = (
@@ -150,7 +150,7 @@ ROOM = behaviour("ActorEvents_481", ROOM_CHOICE) + behaviour("ActorEvents_1", RO
 
 
 def test_the_room_choice_and_each_slot_s_effect_are_read() -> None:
-    record = read(read_killroy_room, ROOM)
+    record = read(KILLROY_ROOM.read, ROOM)
     assert record["first_slot"] == 106
     assert record["runs_slot"] == 108
     assert record["unlock"] == {
@@ -175,7 +175,7 @@ def test_the_room_choice_and_each_slot_s_effect_are_read() -> None:
 def test_a_slot_read_in_no_known_shape_is_refused() -> None:
     # A row with no effect would be published as an upgrade that does nothing.
     with pytest.raises(FactNotFound, match="slot 106"):
-        read(read_killroy_room, ROOM.replace("this._GenINFO.push(", "g("))
+        read(KILLROY_ROOM.read, ROOM.replace("this._GenINFO.push(", "g("))
 
 
 LORE = behaviour(

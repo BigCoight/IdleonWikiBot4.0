@@ -13,7 +13,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.enemy.enemy_rules import (
+from idleonwikibot.facts.shapes.enemy_rules import (
     _code_drops,
     _crystal,
     _damage,

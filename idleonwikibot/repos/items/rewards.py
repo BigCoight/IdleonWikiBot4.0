@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.facts.misc.event_boxes import INVENTORY
-from idleonwikibot.facts.misc.event_minigames import SCREEN
+from idleonwikibot.facts.shapes.minigames import SCREEN
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy

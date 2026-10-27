@@ -14,8 +14,8 @@ import pytest
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.facts.misc.daily_dig import DAILY_DIG
-from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
-from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.facts.misc.event_box_drop import EVENT_BOX_DROP
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.facts.misc.item_uses import ITEM_USES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
@@ -69,7 +69,7 @@ KILL = (
 
 def test_the_box_drop_is_its_gates_roll_and_cap() -> None:
     source = KILL.encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert (record["place"], record["item"], record["level_above"]) == (
         "ActorEvents_1._event_KILL",
         "Quest109",
@@ -88,20 +88,20 @@ def test_the_box_drop_is_its_gates_roll_and_cap() -> None:
 def test_a_level_held_under_a_cap_is_kept_as_the_rolls_level_cap() -> None:
     capped = f"Math.min(1e4,{LEVEL})"
     source = KILL.replace(f"Math.floor({LEVEL}/", f"Math.floor({capped}/").encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert record["one_in_terms"]["level_cap"] == 10000
     assert [one["per_levels"] for one in record["one_in_terms"]["steps"]] == [25, 300]
 
 
 def test_a_roll_of_another_shape_keeps_its_text_without_terms() -> None:
     source = KILL.replace("Math.max(3,3+", "Math.max(4,3+").encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert record["one_in_terms"] is None
     assert record["one_in"].startswith("Math.max(4,")
 
 def test_a_token_beside_the_roll_is_withheld_by_its_own_test() -> None:
     source = KILL.encode()
-    tokens = read_event_box_drop(parse(source).root_node, source)["tokens"]
+    tokens = EVENT_BOX_DROP.read(parse(source).root_node, source)["tokens"]
     assert [(one["item"], one["sets"]) for one in tokens] == [("Quest111", {}), ("Quest119", {"615": 1})]
     assert tokens[1]["unless"].endswith(f"0!={SLOT.format(n=615)}")
 
@@ -197,7 +197,7 @@ def test_a_ribbon_on_the_shelf_is_the_1_04_form() -> None:
         "}))}"
     )
     source = screen(LIVE, f"{READS},{chain}")
-    [ticket] = read_event_screen(parse(source).root_node, source)["chains"]
+    [ticket] = EVENT_SCREEN.read(parse(source).root_node, source)["chains"]
     assert [(one["row"], one["slots"], one["ribbons"]) for one in ticket["tiers"]] == [
         (0, {"310": 15.0}, [15]),
         (1, {"310": 5.0}, []),
