@@ -34,3 +34,8 @@ The maintainer, 2026-10-27, on `arcade_beyond`: a subject's validation and build
 ## Order
 
 Built first on three subjects (Arcade, a table-heavy one, a bonus list) and shown to the maintainer for sign-off; then one subject per commit.
+
+## `new-subject` writes the shape (the maintainer, 2026-10-27)
+
+- **A row option for column tables keeps the repository's own field names.** A drafted table's columns read the model's fields and record paths as they stand (`stats.attack`); its row model keeps those names instead of publishing camelCase keys.
+- `new-subject` writes a typed row with them, at the top of the subject, and a View module (`repos/<place>/<subject>_page_views.py`); drafted columns stay as they are.

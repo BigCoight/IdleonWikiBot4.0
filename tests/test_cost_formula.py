@@ -195,11 +195,11 @@ CURVE_VALUE = {
 }
 
 
-def _extracted_builds() -> list[str]:
-    """Every build whose sections are extracted here, oldest first."""
+def _extracted_builds(section: str) -> list[str]:
+    """Every build extracted here that holds ``section``, oldest first: one without it is skipped, not read."""
     if not SECTIONS_ROOT.is_dir():
         return []
-    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if (one / "_customblocks.json").is_file())
+    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if Version(one.name).has_section(section))
 
 
 def test_every_arcade_curve_is_the_games_scaling() -> None:
@@ -207,7 +207,7 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     # scaling beside it catches a kind mapped to the wrong shape. On every build
     # whose sections hold what the page reads.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("ArcadeShopInfo"):
         version = Version(label)
         rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
         if not rows and version.warnings:  # the View recorded why it read nothing: held on that build
@@ -425,7 +425,7 @@ def test_every_coral_cost_formula_is_the_games_rule() -> None:
     # level. Coral Kid's rows are t from 0, Singularity Mode's from the rules'
     # first Singularity upgrade. On every build whose sections hold the rules.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("CoralReef"):
         version = Version(label)
         rules = CoralReefUpgradeRepo.load(version).rules(fact_named("coral_cost_rules"))
         if rules is None:
