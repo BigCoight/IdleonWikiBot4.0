@@ -142,13 +142,8 @@ class Source:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
 
-    def card_name(self, internal: str) -> str:
-        """The name a reader knows a card by, from the item id the game drops.
-
-        Takes the item id -- `CardsZ27` -- because that is what a drop table
-        holds. The resolver files a card under both that and its own `Z27`.
-        """
-        return self.named(NameSource.ITEM, internal)
+    #: A card's name: a card's id is read as an item's.
+    card_name = item_name
 
     def enemy_name(self, internal: str) -> str:
         """The name a reader knows a monster by, from the game's own id.
