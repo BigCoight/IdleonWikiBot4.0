@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world3.construction_rules import (
     ConstructionRules as ConstructionRulesModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world3.construction_rules_repo import ConstructionRulesRepo
 from idleonwikibot.repos.world3.refinery_rules_repo import RefineryRulesRepo
 

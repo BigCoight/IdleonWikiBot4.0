@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.worship_rules import WorshipRules as WorshipRulesModel
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world3.worship_enemy_repo import WorshipScreenFacts
 from idleonwikibot.repos.world3.worship_rules_repo import WorshipRulesRepo
 

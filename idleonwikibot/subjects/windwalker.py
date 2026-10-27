@@ -38,8 +38,10 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
-from idleonwikibot.models.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -50,8 +52,6 @@ from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFil
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"

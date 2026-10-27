@@ -6,9 +6,9 @@ from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models.arcade.arcade_bonus_cost import ArcadeBonusCost
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
 
 RULE = "ArcadeCost"
 

@@ -15,9 +15,9 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
 from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import fitted
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import fitted
 
 RULE = "CompassBonus"
 SECTION = "CompassUpg"

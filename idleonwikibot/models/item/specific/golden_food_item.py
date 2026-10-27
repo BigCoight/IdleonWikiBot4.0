@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.types import Numeric, despace
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.desc_item import DescItem
-from idleonwikibot.models.types import Numeric, despace
 
 
 class GoldenFoodData(Model):

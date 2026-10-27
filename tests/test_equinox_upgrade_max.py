@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.equinox_upgrade_max import read_equinox_upgrade_max
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.equinox import Equinox
 
 OWN = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.DreamUpg[0|t][2])'

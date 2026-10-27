@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
 from idleonwikibot.models.world7.research_shape import ResearchShape
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The entries of `Research` describing the shapes, in step. The game's own
 #: logic annotates `BONUSES` `Grid_Bonus`.

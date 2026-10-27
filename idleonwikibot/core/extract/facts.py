@@ -38,7 +38,7 @@ from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos.places import Place
+    from idleonwikibot.repos._core.places import Place
 
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"

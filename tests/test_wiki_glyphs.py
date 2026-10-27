@@ -16,8 +16,8 @@ from PIL import Image
 from idleonwikibot.core.wiki import glyphs
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.font_glyph import FontGlyph
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.glyphs import _payload
 
 

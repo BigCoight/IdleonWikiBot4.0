@@ -20,7 +20,7 @@ from idleonwikibot.models.world7.spelunking.auto_mode import (
     AutoElixirWhen,
     AutoFlagSource,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world7.spelunking.spelunking_auto_mode_repo import (
     SpelunkingAutoModeRepo,
 )

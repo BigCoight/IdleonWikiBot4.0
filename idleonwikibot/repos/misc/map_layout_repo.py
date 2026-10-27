@@ -12,8 +12,8 @@ from idleonwikibot.models.misc.map_layout import (
     MapPlacedActor,
     MapRegion,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: What the map's own behaviour turns a terrain number into, and what the
 #: `StaticBG` turns the parallax number into.

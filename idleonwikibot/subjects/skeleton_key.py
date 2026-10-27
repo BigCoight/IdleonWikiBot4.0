@@ -18,8 +18,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.events.page import currencies
 
 #: The Skeleton Key's item id.

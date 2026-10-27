@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.hole.jar_collectible_pages import JAR_COLLECTIBLE_PAGES
 from idleonwikibot.models.world5.hole.jar_collectible_page import JarCollectiblePage
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 
 

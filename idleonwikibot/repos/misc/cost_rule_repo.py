@@ -8,8 +8,8 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models.misc.cost_rule import CostRule
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 def cost_facts() -> tuple[Fact[Any], ...]:

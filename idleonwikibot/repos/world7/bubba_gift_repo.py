@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.bubba_gift import BubbaGift
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The entries of `Spelunky` holding the gifts, in step. The game's own logic
 #: annotates the third `GiftPassiveBonus`.

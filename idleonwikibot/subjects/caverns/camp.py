@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world5.measurement_rules import MeasurementRulesRecord
 from idleonwikibot.facts.world7.table_rules import MEASUREMENT_COST
-from idleonwikibot.models.types import shipped, spaced
+from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import UNMADE, BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import ONLY as MEASURES

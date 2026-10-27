@@ -25,7 +25,7 @@ from idleonwikibot.core.export.json_export import compact, dump_model
 from idleonwikibot.core.export.ts_export import interface
 from idleonwikibot.core.tools.labelling.labels import TableLabels
 from idleonwikibot.core.tools.labelling.shapes import Row
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: How many rows the preview shows.
 ROWS_SHOWN = 20

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 #: What a route fills: an item's internal name to the sources found for it, in

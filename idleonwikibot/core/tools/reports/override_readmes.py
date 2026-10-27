@@ -18,7 +18,7 @@ from functools import cache
 from pathlib import Path
 
 from idleonwikibot.paths import OVERRIDES_DIR, PACKAGE_ROOT
-from idleonwikibot.repos.overrides.loader import FOLDER_OF, SPLIT_STEMS
+from idleonwikibot.repos._core.overrides.loader import FOLDER_OF, SPLIT_STEMS
 
 #: What a file in each folder claims, the rule that sorts a file into it.
 CLAIMS = {
@@ -146,7 +146,7 @@ def _cell(text: str) -> str:
 @cache
 def _sources() -> dict[str, str]:
     return {path.relative_to(PACKAGE_ROOT.parent).as_posix(): path.read_text(encoding="utf-8")
-            for path in PACKAGE_ROOT.rglob("*.py") if "repos/overrides/loader.py" not in path.as_posix()}
+            for path in PACKAGE_ROOT.rglob("*.py") if "repos/_core/overrides/loader.py" not in path.as_posix()}
 
 
 def _readers(stem: str, sources: dict[str, str]) -> tuple[str, ...]:

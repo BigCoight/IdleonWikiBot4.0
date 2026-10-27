@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.enums.type_gen import TypeGen
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.type_gen import TypeGen
 from idleonwikibot.models.item.specific.armour_item import ArmourItem
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.card_item import CardItem
@@ -26,7 +26,9 @@ from idleonwikibot.models.item.specific.stone_item import StoneItem
 from idleonwikibot.models.item.specific.tool_item import ToolItem
 from idleonwikibot.models.item.specific.trap_box_item import TrapBoxItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
@@ -38,8 +40,6 @@ from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.

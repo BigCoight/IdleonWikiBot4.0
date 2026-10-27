@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Self
 
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.card.card import Card
-from idleonwikibot.models.item.definition import ItemDefinition
 from idleonwikibot.models.item.specific.base_item import BaseItem
-from idleonwikibot.models.types import Numeric
 
 
 class CardItem(BaseItem):

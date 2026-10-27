@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import DUNGEON_PARTY
 from idleonwikibot.models.dungeons.dungeon_party_drop import DungeonPartyDrop
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 RULE = "DropRate_Adjust"
 

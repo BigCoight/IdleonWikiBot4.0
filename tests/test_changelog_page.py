@@ -55,8 +55,8 @@ def test_a_table_is_named_without_its_places_words() -> None:
 
 
 def test_gameplay_leaves_out_plumbing_and_code_facts() -> None:
-    from idleonwikibot.repos.places import place_of
-    from idleonwikibot.repos.registry import by_name
+    from idleonwikibot.repos._core.places import place_of
+    from idleonwikibot.repos._core.registry import by_name
 
     published = gameplay()
     assert published

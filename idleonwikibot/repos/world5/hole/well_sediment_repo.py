@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.well_sediment import WellSediment
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The rock to clear before each sediment opens (``SedimentMax`` reads it too).

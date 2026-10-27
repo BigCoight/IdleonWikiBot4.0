@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.server_pass import HISTORY_SECTION
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.server.tournament_raid_history_repo import (
     TournamentRaidLineupHistoryRepo,
     TournamentRaidLootHistoryRepo,
@@ -19,7 +20,6 @@ from idleonwikibot.repos.server.tournament_raid_repo import (
 )
 from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo
 from idleonwikibot.repos.server.tournament_shop_item_repo import TOURNAMENT
-from idleonwikibot.repos.version import Version
 
 LOOT = ["170,20", "170,15;172,30", "170,10;172,25;173,50"]
 LINEUP = ["170,0;170,0;170,0", "170,0;171,0;171,0", "172,1;173,1;173,1"]

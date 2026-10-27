@@ -21,13 +21,13 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import DUNGEON_ITEM_COST
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.dungeons.dungeon_item_repo import (
     RARITIES,
     RARITY,
     DungeonItemRepo,
 )
-from idleonwikibot.repos.places import Place
 
 #: ``RngUpgCost``, read with an item's level as ``L``.
 COST = CostRead(DUNGEON_ITEM_COST, "RngUpgCost", "DungUpg[0][t]")

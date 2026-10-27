@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.subjects.talent import _book, _books, pictures
 

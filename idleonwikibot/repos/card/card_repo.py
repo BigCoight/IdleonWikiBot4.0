@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.card.card import Card
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import card_sets, is_placeholder
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import card_sets, is_placeholder
+from idleonwikibot.repos._core.places import Place
 
 
 class CardRepo(Repository[Card]):

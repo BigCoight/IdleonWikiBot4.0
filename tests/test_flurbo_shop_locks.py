@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.dungeons.flurbo_shop_locks import read_flurbo_shop_locks
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.dungeons import Dungeons
 
 ROW = "c.asNumber(this._GenINFO[84])"

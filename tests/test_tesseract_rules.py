@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import tesseract
 from idleonwikibot.subjects.grimoire import Grimoire
 from idleonwikibot.subjects.tesseract import Tesseract

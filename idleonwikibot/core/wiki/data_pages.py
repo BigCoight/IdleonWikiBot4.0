@@ -39,7 +39,7 @@ from idleonwikibot.core.wiki import reads_map, shared_names
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
-from idleonwikibot.repos.reads import Reads, recording
+from idleonwikibot.repos._core.reads import Reads, recording
 from idleonwikibot.subjects import (
     enemy,
     item,

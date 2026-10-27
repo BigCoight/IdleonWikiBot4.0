@@ -22,7 +22,7 @@ from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import CAVERNS_SHOP_COSTS
-from idleonwikibot.models.types import shipped, spaced
+from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade

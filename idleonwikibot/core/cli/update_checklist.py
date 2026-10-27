@@ -52,7 +52,7 @@ from idleonwikibot.core.wiki import (
 from idleonwikibot.core.wiki.changelog_page.page import held_written
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.trees import Tree, folder_of
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Where a build's review and checklist are kept.
 UPDATES_DIR = paths.REPO_ROOT / ".claude" / "context" / "updates"
@@ -104,7 +104,7 @@ def _section_rows(version: Version, names: set[str]) -> dict[str, int]:
 
 def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.Findings) -> None:
     """The parts that read the two builds' files."""
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     assert report.previous
     now, then = Version(found.label, args.sections_root), Version(report.previous, args.sections_root)
@@ -257,7 +257,7 @@ def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
 def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 3d: the bonus rows whose text and effect disagree that no one has judged, and the verdicts that
     no longer fit."""
-    from idleonwikibot.repos.loader import Loader
+    from idleonwikibot.repos._core.loader import Loader
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
     from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
     from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo

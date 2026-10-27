@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS, MARBLE_DROPS
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
-from idleonwikibot.repos.combined import Combined, Join
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
 )

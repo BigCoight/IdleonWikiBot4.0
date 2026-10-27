@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.server.tournament_shop_history import TournamentShopHistory
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The section the server pass writes the recorded days as.
 HISTORY = "_server_tournament_history"

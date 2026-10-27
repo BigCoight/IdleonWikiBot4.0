@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc_head import NpcHead
 from idleonwikibot.models.npc.npc_place import NpcPlace

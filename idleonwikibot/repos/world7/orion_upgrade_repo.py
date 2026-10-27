@@ -9,9 +9,9 @@ about where the boundary is.
 from __future__ import annotations
 
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
-from idleonwikibot.models.world7.owl_upgrade import OrionUpgrade, reworked
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.owl_upgrade import OrionUpgrade, reworked
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: Where Orion's upgrades end and Poppy's begin.
 POPPY_STARTS_AT = 9

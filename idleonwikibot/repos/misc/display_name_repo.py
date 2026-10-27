@@ -7,14 +7,14 @@ from typing import Any
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.models.card.card import Card
 from idleonwikibot.models.misc.display_name import DecidedBy, DisplayName
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import is_placeholder
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import is_placeholder
-from idleonwikibot.repos.places import Place
 
 #: What the item table calls a row it has not written. 278 items carry it, all
 #: cards, which are named after what they depict instead.

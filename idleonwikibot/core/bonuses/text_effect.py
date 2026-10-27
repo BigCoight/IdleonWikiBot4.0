@@ -48,7 +48,7 @@ from idleonwikibot.core.bonuses.vocabulary import FORMS, FOUR, MULTIPLIES
 from idleonwikibot.models.misc.stat_bonus import StatBonus
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.models.world5.sailing_artifact import SailingArtifact
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 MULTIPLIER = "multiplier read as a percentage"
 ALL_STATS = "all stats short of the four"

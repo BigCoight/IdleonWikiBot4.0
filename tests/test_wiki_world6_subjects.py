@@ -10,7 +10,7 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.subjects import farming, sneaking, summoning
 

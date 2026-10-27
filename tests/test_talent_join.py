@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.talent.active_talent_repo import ActiveTalentRepo, move_key
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
-from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 

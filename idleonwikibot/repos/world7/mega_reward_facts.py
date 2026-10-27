@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
 from idleonwikibot.models.world7.mega_reward import MegaReward
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class MegaRewardFacts(Repository[MegaReward]):

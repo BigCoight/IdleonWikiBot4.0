@@ -25,13 +25,13 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
-from idleonwikibot.repos.places import Place
 
 #: A curve that is text, not a number.
 TEXT = "txt"

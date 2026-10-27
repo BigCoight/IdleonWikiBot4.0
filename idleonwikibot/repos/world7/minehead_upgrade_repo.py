@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import curves_from_fills
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import curves_from_fills
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 
 

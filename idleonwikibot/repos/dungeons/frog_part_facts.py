@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.dungeons.frog_part import FrogPart
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class FrogPartFacts(Repository[FrogPart]):

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import KILLROY_RULE
 from idleonwikibot.models.misc.killroy_prime_step import KillroyPrimeStep
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 RULE, DAMAGE = "KillroyDMG", "damage"
 

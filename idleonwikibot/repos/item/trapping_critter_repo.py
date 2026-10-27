@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.trapping_critter import TrappingCritter
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 
 class TrappingCritterRepo(Repository[TrappingCritter]):

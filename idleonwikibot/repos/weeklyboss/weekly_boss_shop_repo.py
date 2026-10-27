@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.enums.weekly_shop_section import WeeklyShopSection
 from idleonwikibot.models.weeklyboss.weekly_boss_shop import WeeklyBossShop
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The section's two groups, in order.
 SECTIONS_IN_ORDER = (WeeklyShopSection.UI, WeeklyShopSection.Items)

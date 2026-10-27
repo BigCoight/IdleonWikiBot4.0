@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.skill import Skill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The game's blank, used for a statistic slot a skill does not fill.
 BLANK = "_"

@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Code, Int
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 def _record(found: list[dict[str, Any]]) -> Record:

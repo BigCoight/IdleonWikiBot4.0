@@ -6,8 +6,8 @@ from typing import Annotated, Any
 
 from pydantic import BeforeValidator
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, Numeric, TitleText, despace, titlecase
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, Numeric, TitleText, despace, titlecase
 
 #: Characters the game puts in front of a statue's effect as display markers.
 #: ``%`` says the bonus is a percentage and ``@`` marks where the value goes.

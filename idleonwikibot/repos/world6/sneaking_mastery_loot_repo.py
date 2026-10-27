@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.models.world6.sneaking_mastery_loot import SneakingMasteryLoot
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 

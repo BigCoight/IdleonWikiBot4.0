@@ -14,9 +14,9 @@ from idleonwikibot.models.world7.spelunking.chapter import (
     SpelunkingChapter,
     SpelunkingChapterBonus,
 )
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.places import Place
 
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
 #: game's read must compare a stack with.

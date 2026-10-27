@@ -6,8 +6,8 @@ from typing import Any
 
 from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.models.misc.font_glyph import FontGlyph
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The section the font pass writes.
 FONTS = "_fonts"

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.jelly_obstruction import JellyObstruction
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The entries of `Research` describing the obstructions, one value each,
 #: indexed by the place in the fight order.

@@ -8,9 +8,9 @@ from functools import cache
 from typing import Any
 
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.repos import overrides, places
-from idleonwikibot.repos.overrides import placeholder_names
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core import overrides, places
+from idleonwikibot.repos._core.overrides import placeholder_names
+from idleonwikibot.repos._core.registry import all_repositories
 
 # ----------------------------------------------------------------------
 # which repositories publish

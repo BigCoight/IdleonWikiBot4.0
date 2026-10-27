@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 
 #: ``Ccards27`` splits into ``Ccards`` and ``27``. A name that is all digits has

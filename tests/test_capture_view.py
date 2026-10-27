@@ -24,7 +24,7 @@ from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write, writt
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import _record
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 #: A small bundle: a function with a roll in it.
 SOURCE = (

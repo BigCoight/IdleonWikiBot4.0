@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.talent_cap_bubble import TALENT_CAP_BUBBLE
 from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talent import talent_rows
 
 CAP = 'a.engine.getGameAttribute("SkillLevelsMAX")'

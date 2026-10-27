@@ -76,7 +76,7 @@ def test_never_shown_is_written_on_a_hand_written_repository_and_the_key_is_not(
     wanted.never_shown = [NeverShownLabel("name", "Zen", "a test reason")]
     written = repository_text(opened, wanted, text)
     assert '        NeverShown("name", "Zen", "a test reason"),' in written
-    assert "from idleonwikibot.repos.never_shown import NeverShown" in written
+    assert "from idleonwikibot.repos._core.never_shown import NeverShown" in written
     assert written.count("\n") == text.count("\n") + 4
     wanted.key = "name"
     with pytest.raises(ValueError, match="hand-written"):

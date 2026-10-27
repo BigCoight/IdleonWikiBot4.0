@@ -24,7 +24,7 @@ from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:

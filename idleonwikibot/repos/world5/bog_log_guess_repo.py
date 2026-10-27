@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world5.bog_log_guess import BogLogGuess
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
-from idleonwikibot.repos.places import Place
 
 #: The `RandoListo2` entries the minigame reads, by their names in
 #: `overrides/tables/randolisto2.toml`.

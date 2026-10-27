@@ -128,7 +128,7 @@ def readers(repository: str) -> list[Callable[..., Any]]:
 def _print_pages(repository: str, label: str, sections_root: Path) -> int:
     """Print each data page a subject reading the repository builds."""
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.repos.version import Version
+    from idleonwikibot.repos._core.version import Version
 
     builders = readers(repository)
     if not builders:

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.types import DisplayText, Flag, Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.types import DisplayText, Flag, Numeric
 
 
 class LabChip(Model):

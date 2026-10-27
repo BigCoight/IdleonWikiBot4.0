@@ -37,7 +37,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occu
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.links import climb, keyed_links, read_on
 from idleonwikibot.models.world4.lab_board import LabBoard
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 COUNT = Int(0, 10**6)
 #: The block that answers ``Labb("Dist", kind, i)``.

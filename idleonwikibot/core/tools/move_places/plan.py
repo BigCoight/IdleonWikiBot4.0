@@ -10,7 +10,7 @@ A place's folder is ``places.folder`` in snake case (``World 5/The Caverns/The B
   ``all_systems``); a package holding a subject moves whole, under its own name.
 - A module none of these place sits at the deepest shared folder of the modules
   importing it (models count repositories as importers); with none, in ``_core``
-  under its path in the layer (``repos/bonusmap/base.py`` -> ``repos/_core/bonusmap/base.py``).
+  under its path in the layer (``repos/<package>/base.py`` -> ``repos/_core/<package>/base.py``).
   A package none of whose modules is placed moves whole to ``_core``.
 """
 
@@ -102,8 +102,8 @@ def _imports(path: Path, name: str) -> set[str]:
 def _owned() -> tuple[dict[str, set[str]], dict[str, str]]:
     """Each module's place folders from what it declares, and each folder's place title."""
     from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
-    from idleonwikibot.repos.places import ALL_SYSTEMS, folder_of, resolve
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.places import ALL_SYSTEMS, folder_of, resolve
+    from idleonwikibot.repos._core.registry import all_repositories
 
     owned: dict[str, set[str]] = defaultdict(set)
     titles: dict[str, str] = {ALL_SYSTEMS_FOLDER: ALL_SYSTEMS}

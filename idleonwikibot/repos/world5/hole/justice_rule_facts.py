@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.hole.justice_rules import JUSTICE_RULES
 from idleonwikibot.models.world5.hole.justice_rule import JusticeRule
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row.
 ONLY = "rules"

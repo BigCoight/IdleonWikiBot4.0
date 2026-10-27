@@ -6,9 +6,9 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world5.msa_bonuses import MSA_BONUSES
 from idleonwikibot.models.world5.msa_bonus import MsaBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 #: The total waves, as the rules read them: the Rift actor's ``_GenINFO[114]``.
 WAVES = 'PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481")._GenINFO[114]'

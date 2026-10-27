@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.arcade.arcade_bucket_draw import ArcadeBucketDraw
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
-from idleonwikibot.repos.combined import Combined, Join
 
 
 class ArcadeReward(Combined[ArcadeBucketDraw]):

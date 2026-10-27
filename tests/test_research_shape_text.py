@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world7.research_shape_repo import (
     ResearchShapeRepo,
     multiplier_info,

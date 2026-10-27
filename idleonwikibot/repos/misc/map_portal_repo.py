@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.misc.map_info import MapInfo
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: Lists in a `MapDetails` row: the portal requirements, then a list whose first
 #: value is the crowd limit, then the map's label position on the world map.

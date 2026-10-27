@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.bubba import Bubba
 from idleonwikibot.subjects.post_office import PostOffice
 

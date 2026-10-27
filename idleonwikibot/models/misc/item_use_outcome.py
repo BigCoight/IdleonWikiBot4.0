@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
-from idleonwikibot.models.types import Count, Numeric
 
 
 class ItemUseOutcome(RollOutcome):

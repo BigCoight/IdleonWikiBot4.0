@@ -17,8 +17,8 @@ from idleonwikibot.core.diff.whole import marked, runs
 from idleonwikibot.core.logic.annotate import Annotator
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules, write_rules
 from idleonwikibot.core.logic.tokens import balanced
-from idleonwikibot.repos.overrides import shared_index_names
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import shared_index_names
+from idleonwikibot.repos._core.version import Version
 
 # ----------------------------------------------------------------------
 # assets
@@ -288,7 +288,7 @@ def test_a_nested_folder_survives_the_key(tmp_path: Path) -> None:
 
 def test_a_repository_is_compared_under_todays_folder(tmp_path: Path) -> None:
     # A system moved to another area between two captures compares as itself.
-    from idleonwikibot.repos.places import key_of
+    from idleonwikibot.repos._core.places import key_of
 
     for version, folder in (("1", ("Misc", "Equinox")), ("2", ("World 3", "Equinox"))):
         held = tmp_path / version / "repo" / Path(*folder)

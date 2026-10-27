@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_style import DivinityStyle
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 LEVEL = "StyleLvReq"
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.level_curve import BonusCurved
-from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
 
 
 class BreedingShinyBonus(BonusCurved):

@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models.enemy.map_data import MapData
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import maps_per_world, worlds
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import maps_per_world, worlds
-from idleonwikibot.repos.places import Place
 
 
 class MonsterMapRepo(Repository[MapData]):

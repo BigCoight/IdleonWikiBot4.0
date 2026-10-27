@@ -20,9 +20,9 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
-from idleonwikibot.repos.places import Place
 
 #: A tier's time is in seconds.
 SECONDS_PER_MINUTE = 60

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world3.worship_prayer import WorshipPrayer
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming the Wave Arenas a prayer unlocks in: the row gives
 #: an index into it (`overrides/tables/randolist.toml` names the entry).

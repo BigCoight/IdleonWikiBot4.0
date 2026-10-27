@@ -25,9 +25,9 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import MENAGERIE_MAX_LEVELS
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo

@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from idleonwikibot.core.diff import reading
 from idleonwikibot.core.diff.reading import Binary, Call, Negated, Node, Number, Reference
 from idleonwikibot.core.logic.tokens import _render, _tokens
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 if TYPE_CHECKING:
     from idleonwikibot.core.diff.logic import TermEdit

@@ -57,7 +57,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrence
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 #: The first band's item, which anchors the chain.
 FIRST = "EquipmentHats21"

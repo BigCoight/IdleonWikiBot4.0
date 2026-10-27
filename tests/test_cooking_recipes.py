@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.facts.world4.recipe_rules import RecipeRulesRecord
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world4.cooking_recipe_repo import (
     CookingRecipeRepo,
     chances,

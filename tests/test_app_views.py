@@ -42,7 +42,7 @@ from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.versions import VersionLabel
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core.places import key_of
 
 # ----------------------------------------------------------------------
 # fixtures: write straight to disk, the way `store.capture` would have
@@ -211,8 +211,8 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     # a small fake keeps this independent of what `overrides/names/logic_ids.toml` or
     # the real repository registry happen to declare today.
     from idleonwikibot.core.app import crossref
-    from idleonwikibot.models.base import Model
-    from idleonwikibot.repos.base import Repository
+    from idleonwikibot.models._core.base import Model
+    from idleonwikibot.repos._core.base import Repository
 
     class FakeAchievements(Repository[Model]):
         sections = ("AchievementInfo",)

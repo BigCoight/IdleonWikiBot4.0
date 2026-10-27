@@ -20,8 +20,8 @@ from idleonwikibot.core.wiki import glyphs
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
-from idleonwikibot.repos.places import Place
 
 
 def _payload(source: Source, version: str) -> dict[str, Any]:

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.compass_rules import CompassRules
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rules_repository import RulesRepository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rules_repository import RulesRepository
 
 #: The one row.
 ONLY = "compass"

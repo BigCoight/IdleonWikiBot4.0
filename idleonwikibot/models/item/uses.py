@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Numeric, ShippedName
 from idleonwikibot.models.enums.use_kind import UseKind
-from idleonwikibot.models.types import Numeric, ShippedName
 
 
 class ItemUsage(Model):

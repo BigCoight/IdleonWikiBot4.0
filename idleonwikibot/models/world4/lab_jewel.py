@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.base import column as at
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
 class LabJewel(Model):

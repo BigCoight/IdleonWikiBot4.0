@@ -9,13 +9,13 @@ from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy_rules import NinjaHatRule
 from idleonwikibot.models.enemy.enemy_table import EnemyTable
 from idleonwikibot.models.numbers import positional
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import bosses, difficulties, drop_inserts
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_repo import drop_from_row
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import bosses, difficulties, drop_inserts
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 

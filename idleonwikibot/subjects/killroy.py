@@ -25,16 +25,16 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.killroy_shop_limits import KILLROY_SHOP_LIMITS
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyShopBonus,
     KillroySkullShopOffer,
 )
-from idleonwikibot.models.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
 PLACES = 9

@@ -43,8 +43,8 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyFacts, BasicCogTierRepo
 from idleonwikibot.repos.world3.cog_tier import CogTier

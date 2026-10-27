@@ -8,7 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.dungeon import Dungeon, _enemies, goal
 
 

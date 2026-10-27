@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.misc.darts_wind import DartsWind
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The scoring hits the rows run to: far enough for the wind to near its limit.
 HITS_RUN = 300

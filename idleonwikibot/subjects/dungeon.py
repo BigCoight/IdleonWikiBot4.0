@@ -28,7 +28,8 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure as written
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
@@ -38,7 +39,6 @@ from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
-from idleonwikibot.repos.places import Place
 
 #: ``card_value`` of a monster with no card.
 NO_CARD = -1

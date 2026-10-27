@@ -6,9 +6,9 @@ import re
 from typing import Any
 
 from idleonwikibot.models.item.item_set import ItemSet
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: The section lists a set's members in three groups, in this order, and writes
 #: ``none`` where a set has none of that kind. Amarok is four pieces of armour

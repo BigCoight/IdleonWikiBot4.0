@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric, Numeric
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
 
 
 class BreedingUpgrade(Model):

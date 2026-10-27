@@ -6,8 +6,8 @@ from typing import Any
 
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineupHistory
 from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLootHistory
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.tournament_raid_repo import add_lineup, add_loot
 from idleonwikibot.repos.server.tournament_shop_history_repo import HISTORY
 

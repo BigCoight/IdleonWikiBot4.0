@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.facts.arcade.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.models.arcade.arcade_bucket_draw import ArcadeBucketDraw
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
 
 #: The figures a chance is kept to: a draw's thresholds are short decimals, and
 #: their difference in doubles is not (``.65 - .64``).

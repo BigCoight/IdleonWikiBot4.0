@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class ZenithMarketUpgradeRepo(Repository[ZenithMarketUpgrade]):

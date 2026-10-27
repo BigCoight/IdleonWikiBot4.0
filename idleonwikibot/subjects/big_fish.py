@@ -19,7 +19,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world7.big_fish_bonus import BigFishBonus
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world7.big_fish_bonus_repo import BigFishBonusRepo
 
 #: The level at which a piece of advice gives half its max, as its repository row holds it.

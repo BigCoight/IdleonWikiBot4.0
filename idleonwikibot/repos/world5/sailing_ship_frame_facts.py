@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world5.sailing_ship_frame import SailingShipFrame
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 RULE = "BoatFrame"
 

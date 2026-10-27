@@ -11,9 +11,9 @@ from idleonwikibot.core.logic.run_rule import (
 )
 from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, fitted, number_part
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
 
 SECTION = "LegendTalents"
 

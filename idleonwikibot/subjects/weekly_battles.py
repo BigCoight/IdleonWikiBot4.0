@@ -29,11 +29,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
 from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.weeklyboss.weekly_battle_rules import WeeklyBattleRules
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo

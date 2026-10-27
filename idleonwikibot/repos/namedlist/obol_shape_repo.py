@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.namedlist.base import NamedListRepo
-from idleonwikibot.repos.places import Place
 
 
 class ObolShapeRepo(NamedListRepo):

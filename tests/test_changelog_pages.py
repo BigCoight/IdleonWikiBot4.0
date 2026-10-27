@@ -29,10 +29,10 @@ from idleonwikibot.core.diff.presentation.model_style import (
 )
 from idleonwikibot.core.diff.presentation.words import internal, title_of, words
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.subclasses import descendants
-from idleonwikibot.models.types import DisplayText, Numeric
-from idleonwikibot.repos.names import NameSource
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.subclasses import descendants
+from idleonwikibot.models._core.types import DisplayText, Numeric
+from idleonwikibot.repos._core.names import NameSource
 
 CARDS = "Cards/CardRepo"
 

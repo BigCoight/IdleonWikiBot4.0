@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.event_pet_gambles import PetGamble, WishGamble
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class EventPetEra(Model):

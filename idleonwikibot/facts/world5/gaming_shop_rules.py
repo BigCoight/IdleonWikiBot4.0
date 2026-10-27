@@ -24,7 +24,7 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.world5.gaming_crowns import GamingCrowns
 
 #: The branches, by the game's key.

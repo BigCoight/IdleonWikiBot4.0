@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import ShippedName
 from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.types import ShippedName
 
 
 class EnemyTable(Model):

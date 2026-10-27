@@ -11,7 +11,7 @@ import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
 from idleonwikibot.subjects import farming, gaming
 from idleonwikibot.subjects.dungeon import Dungeon

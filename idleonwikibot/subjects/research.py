@@ -26,13 +26,13 @@ from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
@@ -40,7 +40,7 @@ from idleonwikibot.repos.world7.research_lens_fill_repo import ResearchLensFillR
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
-from idleonwikibot.subjects.shared import without_phrases
+from idleonwikibot.subjects._core.shared import without_phrases
 
 #: What the grid screen fills from a save: cut to the end of the line.
 GRID_SAVED = ("Total Bonus", "Total Boost", "Total Reduction")

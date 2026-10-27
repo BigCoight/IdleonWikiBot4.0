@@ -56,11 +56,11 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_crown_facts import ONLY as CROWNS
@@ -87,7 +87,7 @@ from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFa
 from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_upgrade_repo import GamingUpgradeRepo
-from idleonwikibot.subjects.shared import without_phrases
+from idleonwikibot.subjects._core.shared import without_phrases
 
 #: The power of ten from which a Superbit is a placeholder nobody can buy.
 UNBUYABLE = 150

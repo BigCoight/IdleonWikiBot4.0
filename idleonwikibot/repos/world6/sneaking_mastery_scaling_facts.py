@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world6.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world6.sneaking_floor_repo import COINS, DETECTION, DOOR_HP, EXP
 
 #: `SneakingFloor`'s name for each list `SneakingFloorRepo` reads.

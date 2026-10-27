@@ -12,7 +12,7 @@ from conftest import fake_overrides
 
 from idleonwikibot.core.naming import persist
 from idleonwikibot.core.naming.verdicts import Route, Row, Strength, Verdict
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
 
 HOLES = """# What each numbered slot of `save.Holes` holds.
 #
@@ -41,7 +41,7 @@ def store_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path
         fake / "names" / "section_indexes",
         dirs_exist_ok=True,
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield folder
     overrides.forget_everything_read()

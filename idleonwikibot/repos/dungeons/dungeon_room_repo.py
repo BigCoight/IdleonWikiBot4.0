@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.dungeons.dungeon_room import DungeonRoom
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: Positions of a `DungPlatforms` row the repository reads itself; the model
 #: binds the rest.

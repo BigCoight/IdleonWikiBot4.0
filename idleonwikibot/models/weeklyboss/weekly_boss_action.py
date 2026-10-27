@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import DisplayText, Numeric
 from idleonwikibot.models.enums.action_type import ActionType
-from idleonwikibot.models.types import DisplayText, Numeric
 
 
 class WeeklyBossAction(Model):

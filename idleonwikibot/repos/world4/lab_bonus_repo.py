@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world4.lab_bonus import LabBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: A lab bonus row is this wide. `NinjaInfo` holds rows of many widths, and this
 #: is the first half of what tells a lab bonus from the rest of them.

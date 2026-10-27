@@ -17,8 +17,8 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.item.specific.stamp_item import StampItem
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.places import Place
 
 #: The stamps' categories, in the order the Stamps screen shows them.
 CATEGORIES = ("Combat Stamp", "Skills Stamp", "Misc Stamp")

@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.talent_book_conditions import read_talent_book_conditions
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talent import talent_rows
 
 MERIT = 'c.asNumber(a.engine.getGameAttribute("Tasks")[2][0][6])'

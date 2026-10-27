@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.definition import ItemDefinition
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.desc_item import DescItem
 

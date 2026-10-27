@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
 
 
 def test_every_override_file_is_declared() -> None:

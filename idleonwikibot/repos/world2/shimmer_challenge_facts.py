@@ -8,9 +8,9 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world2.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.models.world2.shimmer_challenge import ShimmerChallenge
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 #: A score past any the rule could still reward more for.
 HUGE_SCORE = 10**15

@@ -6,7 +6,7 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import obols
 
 

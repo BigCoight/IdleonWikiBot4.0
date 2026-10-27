@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.event_pets import EventPets
 
 STARS = "Math.round(Math.max(0,c.asNumber(u.getMyStars())))"

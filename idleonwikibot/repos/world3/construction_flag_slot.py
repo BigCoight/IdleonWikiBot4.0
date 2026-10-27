@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world3.construction_flag_slot import (
     ConstructionFlagSlot as ConstructionFlagSlotModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )

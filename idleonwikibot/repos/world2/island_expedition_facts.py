@@ -9,8 +9,8 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world2.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.models.world2.island_expedition import IslandExpedition
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: Letters the cost rule looks for in ``OptionsListAccount[169]``, one per
 #: island unlocked. Any distinct letters do: the rule counts them.

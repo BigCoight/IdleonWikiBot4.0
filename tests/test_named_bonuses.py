@@ -9,11 +9,11 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.bonuses.resolve import bonus_terms
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.named_bonus_repo import NamedBonusRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
 
 
 def test_every_named_bonus_has_evidence_and_a_source() -> None:

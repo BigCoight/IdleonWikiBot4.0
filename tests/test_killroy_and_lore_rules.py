@@ -22,10 +22,10 @@ from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
 from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
 from idleonwikibot.models.enums.bonus_reading import BonusReading
+from idleonwikibot.repos._core.rule_text import readable
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-from idleonwikibot.repos.rule_text import readable
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
     SpelunkingChapterRepo,
 )

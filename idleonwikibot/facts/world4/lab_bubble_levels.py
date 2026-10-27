@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class LabBubbleLevelsRecord(Model):

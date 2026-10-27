@@ -27,10 +27,10 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.facts.registry import all_facts
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import folder_of
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import folder_of
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.registry import all_repositories
 
 #: Where the wiki's Python lives; a file here that names a repository reads it.
 WIKI_SOURCES = ("subjects", "core/wiki", "core/tools")

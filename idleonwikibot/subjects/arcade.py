@@ -25,6 +25,8 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_bonus import ArcadeBonus
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FULL_STAMP,
@@ -42,8 +44,6 @@ from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.
 ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)

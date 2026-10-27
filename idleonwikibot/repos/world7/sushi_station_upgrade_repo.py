@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import curves_from_fills
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import curves_from_fills
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 #: The entry of `Research` holding the order the interface lists upgrades in.

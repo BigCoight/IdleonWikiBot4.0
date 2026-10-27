@@ -216,7 +216,7 @@ def test_the_shipped_port_map_verifies_against_the_real_repositories() -> None:
     # from the map's own keys. What it does check for real is the half that can
     # silently mislead: every rename target exists in 4.0 and declares the
     # section the map claims they share.
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     claim = load_map()
     named = {

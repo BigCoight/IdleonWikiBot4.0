@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.dialogue import DIALOGUE_LINES, Part
 from idleonwikibot.models.misc.dialogue_line import DialogueLine
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 #: The Massive Troll's three line lists, by their names in
 #: `overrides/tables/randolist.toml`, in the order the fight uses them.

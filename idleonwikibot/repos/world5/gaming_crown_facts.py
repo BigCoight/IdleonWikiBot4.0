@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.gaming_shop_rules import GAMING_CROWNS
 from idleonwikibot.models.world5.gaming_crowns import GamingCrowns
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row's key.
 ONLY = "crowns"

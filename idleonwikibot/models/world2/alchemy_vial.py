@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
 class AlchemyVial(Model):
@@ -16,7 +16,7 @@ class AlchemyVial(Model):
 
     No shipped name: the key is the vial's own name and `item` is the id, so
     asking the item namespace about the key would be the category error
-    `repos/names.py` prevents. `ItemDetailRepo` names the ingredient.
+    `repos/_core/names.py` prevents. `ItemDetailRepo` names the ingredient.
 
     ``quantity_required`` is shared by every vial: the *n*th entry is how many
     of the vial's own item the upgrade from level *n* to *n + 1* takes. One list

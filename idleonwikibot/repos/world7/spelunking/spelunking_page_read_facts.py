@@ -9,9 +9,9 @@ from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.facts.world7.table_rules import STACK_CAP
 from idleonwikibot.models.world7.spelunking.page_read import PageReadLevels
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 CAP = "HardCappy"
 

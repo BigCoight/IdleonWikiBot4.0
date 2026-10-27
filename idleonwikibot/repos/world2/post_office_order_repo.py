@@ -9,9 +9,9 @@ from idleonwikibot.models.world2.post_office_order import (
     PostOfficeOrder,
     PostOfficePart,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 #: Each box's group holds its orders first, then its rewards.
 ORDERS, REWARDS = range(2)

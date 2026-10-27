@@ -18,7 +18,7 @@ from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.prose import for_item
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
-from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models.item.item import Item
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem

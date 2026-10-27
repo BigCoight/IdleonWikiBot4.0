@@ -16,10 +16,10 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.limited_specials import lineup
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
-from idleonwikibot.repos.version import Version
 
 
 def row(item: str, name: str, cost: int = 100, most: int = 1, step: int = 0) -> list[str]:

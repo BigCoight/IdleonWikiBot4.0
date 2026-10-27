@@ -16,9 +16,9 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import fitted
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import fitted
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_doublers import doubled_by, doubler_names
 

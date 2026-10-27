@@ -30,10 +30,10 @@ from idleonwikibot.core.tools.labelling.labels import (
     TableLabels,
     problems,
 )
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.registry import by_name
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.registry import by_name
 
 NAMES = PACKAGE_ROOT / "overrides" / "names"
 RENAMED = NAMES / "renamed.toml"

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.types import despace
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.desc_item import DescItem
-from idleonwikibot.models.types import despace
 
 #: An upgrade stone whose internal name starts with this is for tools, where
 #: the game's "Weapon Power" effect means the tool's skill power instead.

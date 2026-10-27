@@ -37,13 +37,13 @@ from idleonwikibot.core.wiki import star_charts, world_maps
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.world_maps import Picture
+from idleonwikibot.repos._core.overrides import maps_per_world
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
-from idleonwikibot.repos.overrides import maps_per_world
-from idleonwikibot.repos.version import Version
 
 #: The notes page the generated charts take their labels from.
 NOTES = "Data:Star Signs Notes"

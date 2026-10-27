@@ -29,7 +29,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.world7.table_rules import function_body
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The list the rewards are in, and the part of a box's entry that holds them.
 REWARDS = "PostOfficePossibleOrders"

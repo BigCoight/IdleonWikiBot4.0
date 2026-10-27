@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.models.misc.event_box_drop import EventBoxDrop
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
-from idleonwikibot.repos.places import Place
 
 
 class EventBoxDropRepo(Repository[EventBoxDrop]):

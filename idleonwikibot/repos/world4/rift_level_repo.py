@@ -8,10 +8,10 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world4.rift_screen import RIFT_SCREEN
 from idleonwikibot.facts.world7.table_rules import RIFT_RULES
 from idleonwikibot.models.world4.rift_level import RiftBonusDetail, RiftLevel
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 
 MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"

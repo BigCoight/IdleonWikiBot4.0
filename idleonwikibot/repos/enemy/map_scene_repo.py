@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.enemy.map_scene import MapScene, MapTransition
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import placeholder_names
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import placeholder_names
+from idleonwikibot.repos._core.places import Place
 
 #: The game's blanks. `_` marks an empty slot and `Na` a map with no nodes.
 BLANK, NO_NODES = "_", "Na"

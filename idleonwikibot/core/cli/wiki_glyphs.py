@@ -27,8 +27,8 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import glyphs, world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
-from idleonwikibot.repos.version import Version
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

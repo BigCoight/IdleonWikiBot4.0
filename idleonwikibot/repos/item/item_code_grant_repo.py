@@ -26,10 +26,10 @@ from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.models.item.item_code_grant import ItemCodeGrant, ItemCodeGrants
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 #: A family member: the prefix followed by nothing but digits. A suffix carrying
 #: anything else belongs to a different family -- every `EquipmentNametag` also

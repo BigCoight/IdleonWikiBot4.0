@@ -800,7 +800,7 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.overrides.sprites:BLANK"
+key = "idleonwikibot.repos._core.overrides.sprites:BLANK"
 kind = "bot-parameter"
 note = "the stub grid of sprite_grids.toml, this project's own file format"
 

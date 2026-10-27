@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: What the game's screen divides a weight by to get a percentage. The weight
 #: is a reciprocal -- ``350`` is "one in 350" -- which is why the percentages

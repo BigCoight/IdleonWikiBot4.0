@@ -22,9 +22,9 @@ import typing
 from typing import Any
 
 from idleonwikibot.models.misc.rando_list import RandoList
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 #: Fraction of an entry's recorded sample that must still be present for the name
 #: to be considered correct. Two of three elements surviving is a normal patch;

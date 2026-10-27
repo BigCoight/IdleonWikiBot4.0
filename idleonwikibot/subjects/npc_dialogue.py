@@ -15,10 +15,10 @@ from typing import Any
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import name_key
+from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("NPCs")

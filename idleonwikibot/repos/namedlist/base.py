@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.misc.named_index import NamedIndex
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 
 
 class NamedListRepo(Repository[NamedIndex]):

@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.loader import DependencyCycle, Loader
-from idleonwikibot.repos.overrides import is_placeholder
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import DependencyCycle, Loader
+from idleonwikibot.repos._core.overrides import is_placeholder
+from idleonwikibot.repos._core.version import Version
 
 
 class Upgrade(Model):

@@ -15,7 +15,7 @@ from typing import Any
 from idleonwikibot.core.extract.facts import Block, Fact, Record
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 def _record(holes: dict[str, Any]) -> Record:

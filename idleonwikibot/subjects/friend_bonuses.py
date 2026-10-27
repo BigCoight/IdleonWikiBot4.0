@@ -21,9 +21,9 @@ from typing import Any
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord, FriendCurve
 from idleonwikibot.models.misc.friend_bonus_era import FriendBonusEra
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.friend_bonus_history_repo import FriendBonusHistoryRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_history_repo import ServerVarHistoryRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 

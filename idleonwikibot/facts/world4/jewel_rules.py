@@ -20,7 +20,7 @@ from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world4.jewel_rules import JewelRules
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:

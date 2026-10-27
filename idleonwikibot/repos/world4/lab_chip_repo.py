@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.component import component_for
+from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world4.lab_chip import LabChip
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: Three (item, quantity) pairs, consecutively from here.
 FIRST_REQUIREMENT = 3

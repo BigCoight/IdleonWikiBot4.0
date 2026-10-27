@@ -15,8 +15,9 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
@@ -27,7 +28,6 @@ from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 

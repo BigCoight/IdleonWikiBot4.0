@@ -6,10 +6,10 @@ from typing import Any
 
 from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
 from idleonwikibot.models.arcade.arcade_odds import ArcadeOdds
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
 
 
 def frames(timer: float, tick: float) -> int:

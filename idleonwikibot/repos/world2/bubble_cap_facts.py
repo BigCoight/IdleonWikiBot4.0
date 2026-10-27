@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world2.bubble_caps import BUBBLE_CAPS
 from idleonwikibot.models.world2.bubble_cap import BubbleCap
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class BubbleCapFacts(Repository[BubbleCap]):

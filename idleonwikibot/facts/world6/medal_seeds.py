@@ -18,7 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 MEDAL_SEEDS = Fact(
     name="medal_seeds",

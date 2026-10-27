@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any, Self
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.drop_kind import DropKind
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.numbers import positional
-from idleonwikibot.models.types import Numeric
 
 #: What the game writes in the quest column when a drop is not gated on one.
 NO_QUEST = "N/A"

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.guild_bonus_screen import GUILD_BONUS_SCREEN
 from idleonwikibot.models.misc.guild_bonus_screen import GuildBonusScreen
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
-from idleonwikibot.repos.places import Place
 
 
 class GuildBonusScreenRepo(Repository[GuildBonusScreen]):

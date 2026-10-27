@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models.misc.game_class import GameClass
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The game's word for "no choice here", in the promotion table.
 NONE = "Na"

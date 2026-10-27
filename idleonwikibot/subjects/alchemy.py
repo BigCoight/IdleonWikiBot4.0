@@ -36,12 +36,12 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules import AlchemyRules

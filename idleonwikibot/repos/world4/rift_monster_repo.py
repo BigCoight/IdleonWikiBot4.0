@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world4.rift_monster import RiftMonster
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: Which of the section's seven lists hold the ladder. The game indexes both
 #: with the same number.

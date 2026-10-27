@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world3.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.models.world3.jewel_cog_tier import JewelCogTier
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: A Jewel Cog's id is this and its tier.
 ITEM = "CogCry"

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.dungeons.dungeon_enemy import DungeonEnemy
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `DungMobs` row.
 HEALTH, DAMAGE, CREDIT1, CREDIT2, CARD_VALUE, COINS, ITEM_CHANCE, CARD_CHANCE = range(8)

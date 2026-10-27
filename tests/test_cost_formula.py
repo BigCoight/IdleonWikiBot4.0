@@ -25,14 +25,14 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.paths import SECTIONS_ROOT
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
     BreedingUpgradeEffectFacts,

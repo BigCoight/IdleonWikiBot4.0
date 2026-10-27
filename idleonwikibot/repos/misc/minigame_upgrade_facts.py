@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.models.misc.minigame_upgrade import MinigameUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class MinigameUpgradeFacts(Repository[MinigameUpgrade]):

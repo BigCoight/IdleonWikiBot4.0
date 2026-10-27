@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.world4.crucible_rules import CrucibleRules
+from idleonwikibot.models._core.crucible_rules import CrucibleRules
 
 
 def _record(holes: dict[str, Any]) -> Record:

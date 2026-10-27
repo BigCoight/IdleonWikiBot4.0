@@ -12,7 +12,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models._core.types import GameText
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
@@ -29,7 +30,6 @@ from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardR
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
 from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
     ConstructionCogBoostAreaRepo,

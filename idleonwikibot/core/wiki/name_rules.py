@@ -22,7 +22,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 
 from idleonwikibot.models.item.item_detail import ItemDetail
-from idleonwikibot.repos.overrides import placeholder_names, wiki_names
+from idleonwikibot.repos._core.overrides import placeholder_names, wiki_names
 
 #: How the game marks a dungeon copy of an item: its craft category, the start of its
 #: type (``Dungeon Evaporate``, ``Dungeon Food``) or the start of its id (``DungEquipmentHats4``).

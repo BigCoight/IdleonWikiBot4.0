@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world2.tier_chains import SAILING_CHEST_TIERS
 from idleonwikibot.models.world5.sailing_chest_tier import SailingChestTier
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class SailingChestTierFacts(Repository[SailingChestTier]):

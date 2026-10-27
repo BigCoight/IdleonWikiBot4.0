@@ -6,8 +6,8 @@ from typing import Any
 
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
 from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLoot
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.tournament_shop_item_repo import COMPANION_ID, TOURNAMENT
 
 #: What separates one entry of a packed raid string from the next.

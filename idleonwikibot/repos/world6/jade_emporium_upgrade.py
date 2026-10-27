@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world6.jade_emporium_upgrade import (
     JadeEmporiumUpgrade as JadeEmporiumUpgradeModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 

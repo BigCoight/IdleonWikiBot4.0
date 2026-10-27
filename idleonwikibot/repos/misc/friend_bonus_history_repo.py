@@ -10,9 +10,9 @@ from idleonwikibot.core.store import history
 from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.models.misc.friend_bonus_era import FriendBonusEra
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.history_runs import runs, stored
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.history_runs import runs, stored
+from idleonwikibot.repos._core.places import Place
 
 
 class FriendBonusHistoryRepo(Repository[FriendBonusEra]):

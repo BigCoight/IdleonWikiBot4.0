@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.daily_dig import DAILY_DIG
 from idleonwikibot.models.misc.daily_dig_kind import DailyDigKind
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class DailyDigFacts(Repository[DailyDigKind]):

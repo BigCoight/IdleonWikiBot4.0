@@ -47,7 +47,7 @@ from idleonwikibot.core.tools.checks.statements import Budget, Draws, Store, run
 from idleonwikibot.core.tools.checks.value_bundle import Names, engine_classes
 from idleonwikibot.core.tools.checks.value_eval import Undecidable
 from idleonwikibot.core.tools.checks.value_page import Unsupported
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: The wrapper every recorded call goes through.
 CALL = "idleon.callFunction("

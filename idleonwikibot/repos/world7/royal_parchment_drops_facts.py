@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.royal_parchment_drops import ROYAL_PARCHMENT_DROPS
 from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row's key.
 KEY = "parchments"

@@ -14,7 +14,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import SUSHI_COST
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world7.sushi import Sushi
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
@@ -23,7 +23,7 @@ from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
     SushiStationUpgradeRepo,
 )
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
-from idleonwikibot.subjects.shared import name_key, price
+from idleonwikibot.subjects._core.shared import name_key, price
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.

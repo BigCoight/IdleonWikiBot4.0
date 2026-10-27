@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.meritocracy_bonus import MeritocracyBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: The entry of `NinjaInfo` holding the bonuses, three values to a bonus.
 BONUSES = section_index("NinjaInfo", "MeritocBonusz")

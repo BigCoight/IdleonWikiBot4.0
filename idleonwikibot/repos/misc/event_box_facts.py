@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES, EventBoxesRecord
 from idleonwikibot.facts.roll_leaf import outcome_fields
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class EventBoxFacts(Repository[EventBoxOutcome]):

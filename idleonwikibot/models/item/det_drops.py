@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Numeric, ShippedName
 from idleonwikibot.models.enums.drop_route import DropRoute
-from idleonwikibot.models.types import Numeric, ShippedName
 
 
 class DetDrop(Model):

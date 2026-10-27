@@ -26,8 +26,8 @@ from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 @dataclass(frozen=True, slots=True)

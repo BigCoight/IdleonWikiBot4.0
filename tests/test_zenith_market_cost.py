@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 LV = 'c.asNumber(a.engine.getGameAttribute("Spelunk")[45][0|t])'

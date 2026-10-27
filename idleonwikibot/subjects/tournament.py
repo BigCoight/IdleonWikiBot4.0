@@ -24,10 +24,10 @@ from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
 from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLoot
 from idleonwikibot.models.server.tournament_season import TournamentSeason
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.tournament_division_repo import TournamentDivisionRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.server.tournament_division_points_repo import (
     TournamentDivisionPointsRepo,
@@ -41,8 +41,8 @@ from idleonwikibot.repos.server.tournament_raid_repo import (
     TournamentRaidLootRepo,
 )
 from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo, utc
+from idleonwikibot.subjects._core.shared import tournament_shop_update
 from idleonwikibot.subjects.raid_odds import win_chance
-from idleonwikibot.subjects.shared import tournament_shop_update
 
 PICTURE = "{name} Idle.gif"
 #: The totals of pet power and the numbers of pets the win chances are drawn for.

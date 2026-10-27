@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
-from idleonwikibot.models.types import Numeric, ShippedName
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.types import Numeric, ShippedName
 
 
 class ItemSource(Model):

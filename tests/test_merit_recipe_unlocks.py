@@ -13,8 +13,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
-from idleonwikibot.repos.version import Version
 
 LEVEL = 'a.engine.getGameAttribute("Tasks")[2][0|c.asNumber(this._GenINFO[2])][0|this._TriggerNUM]'
 STATUS = 'a.engine.getGameAttribute("AnvilCraftStatus")'

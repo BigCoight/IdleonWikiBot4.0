@@ -44,9 +44,9 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.sweep import before_renumbering
-from idleonwikibot.repos.places import folder_of
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.places import folder_of
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

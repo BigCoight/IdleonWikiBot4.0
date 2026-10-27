@@ -5,15 +5,15 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.bonuses import marks
+from idleonwikibot.models._core.types import despace
 from idleonwikibot.models.misc.text_mark_readout import (
     MarkVerdict,
     TextMarkReading,
     TextMarkReadout,
 )
-from idleonwikibot.models.types import despace
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 #: The TOML key for each verdict. Four keys rather than one ``verdict = "..."``,
 #: because the file is edited by hand and ``unsayable = "why"`` reads as the

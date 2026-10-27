@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 __all__ = ["GameRule", "RuleBranch", "RuleRefused", "Rules"]
 

@@ -13,7 +13,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.inputs import assigned_names, names_for
 from idleonwikibot.core.logic.rewrite import Rewriter
-from idleonwikibot.repos.overrides import LogicInput, logic_inputs
+from idleonwikibot.repos._core.overrides import LogicInput, logic_inputs
 
 
 def body(source: str) -> tuple[Node, bytes]:

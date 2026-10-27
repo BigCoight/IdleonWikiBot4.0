@@ -14,7 +14,7 @@ from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
-from idleonwikibot.subjects.shared import name_key, says
+from idleonwikibot.subjects._core.shared import name_key, says
 
 #: Which column of ``SpelunkUpg`` holds an upgrade's sentence. Named, because
 #: `readouts.toml` addresses a reading by column and the two have to agree.

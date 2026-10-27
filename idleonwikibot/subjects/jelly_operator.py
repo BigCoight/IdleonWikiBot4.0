@@ -48,18 +48,18 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.models.types import GameText, spaced
+from idleonwikibot.models._core.types import GameText, spaced
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world7.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world7.jelly_fever_facts import JellyFeverFacts
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
-from idleonwikibot.subjects.shared import geometric, multiplier, price
+from idleonwikibot.subjects._core.shared import geometric, multiplier, price
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
 NO_LIMIT = 998

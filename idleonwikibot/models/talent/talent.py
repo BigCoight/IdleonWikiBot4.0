@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.talent.active_talent import ActiveTalent
 from idleonwikibot.models.talent.talent_detail import TalentDetail
-from idleonwikibot.models.types import DisplayText
 
 
 class Talent(Model):

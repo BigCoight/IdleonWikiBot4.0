@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.wiki import star_charts
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import star_signs
 
 RED, GREEN, BLUE, GREY = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255), (128, 128, 128, 255)

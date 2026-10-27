@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import DisplayText, Numeric
 from idleonwikibot.models.world2.post_office_upgrade import PostOfficeUpgrade
 
 

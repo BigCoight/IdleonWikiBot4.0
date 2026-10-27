@@ -125,8 +125,8 @@ Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
 
 ```python
 # idleonwikibot/models/world6.py
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText
 
 
 class JadeEmporiumUpgrade(Model):
@@ -183,7 +183,7 @@ Points worth knowing:
 ```python
 # idleonwikibot/repos/world6.py
 from idleonwikibot.models.world6 import JadeEmporiumUpgrade
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 
 
 class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
@@ -217,7 +217,7 @@ class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
 That is the whole thing. Use it:
 
 ```python
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world6 import JadeEmporiumUpgradeRepo
 
 version = Version("2.35")
@@ -254,8 +254,8 @@ not what `to_camel` would produce:
 ```python
 # idleonwikibot/models/item.py
 from pydantic import Field
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, DisplayText, TitleText
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, DisplayText, TitleText
 
 
 class ItemDetail(Model):

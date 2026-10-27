@@ -31,7 +31,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matched_quietly, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The list the branch pushes its drops to, and the quantities' list.
 DROPS = "RandomEventqDL"

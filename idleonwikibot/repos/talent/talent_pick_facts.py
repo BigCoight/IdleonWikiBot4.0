@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.talent_picks import TALENT_PICKS, TalentPicksRecord
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row's key.
 KEY = "picks"

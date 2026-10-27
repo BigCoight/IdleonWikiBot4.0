@@ -47,10 +47,10 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
 from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo

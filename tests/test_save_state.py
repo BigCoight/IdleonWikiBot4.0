@@ -22,7 +22,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.save import dating
 from idleonwikibot.core.save.state import SaveState, load_save
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 SAVES = ["latest", "live-game-2026-01-11", "live-game-2025-10-26", "live-game-2025-08-23"]
 

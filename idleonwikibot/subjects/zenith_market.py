@@ -15,11 +15,11 @@ from idleonwikibot.core.wiki.cost_formula import floored_below, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
 

@@ -31,7 +31,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world6.organic_labels import OrganicLabels
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 #: The labelled upgrade's bonus, multiplied where its list holds it.
 BONUS = InBranch("FarmingStuffs", "ExoticBonusQTY", Pieces(

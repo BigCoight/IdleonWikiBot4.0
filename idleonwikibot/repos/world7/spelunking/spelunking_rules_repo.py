@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.spelunking_rules import SpelunkingRules
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rules_repository import RulesRepository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rules_repository import RulesRepository
 
 #: The one row.
 ONLY = "spelunking"

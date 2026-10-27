@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import Any
 
-from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.subjects.item_source import _presented
 
 

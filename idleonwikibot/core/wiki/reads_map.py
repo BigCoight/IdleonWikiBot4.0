@@ -33,7 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
-from idleonwikibot.repos.reads import Reads
+from idleonwikibot.repos._core.reads import Reads
 
 #: Beside a build's data pages (``write_local``).
 MAP_FILE = "_reads.json"
@@ -62,9 +62,9 @@ def _py_under(root: Path) -> list[Path]:
 
 
 def framework_hash() -> str:
-    """The shared page-writing code: ``core/wiki`` outside the sending side, the models and the shared subject helpers."""
+    """The shared page-writing code: ``core/wiki`` outside the sending side, the models and the shared subject helpers (``subjects/_core``)."""
     wiki = [one for one in (paths.PACKAGE_ROOT / "core" / "wiki").glob("*.py") if one.stem not in NOT_PAGE_CODE]
-    others = _py_under(paths.PACKAGE_ROOT / "models") + [paths.PACKAGE_ROOT / "subjects" / "shared.py"]
+    others = _py_under(paths.PACKAGE_ROOT / "models") + _py_under(paths.PACKAGE_ROOT / "subjects" / "_core")
     return _digest(wiki + others)
 
 

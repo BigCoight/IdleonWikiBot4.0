@@ -11,7 +11,7 @@ from collections.abc import Callable
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.coral_kid_swaps import CORAL_KID_SWAPS
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.coral_reef import _kid
 
 

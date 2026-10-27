@@ -34,10 +34,10 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world4.lab_board_repo import LabBoardSpotRepo

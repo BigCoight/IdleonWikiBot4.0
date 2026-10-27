@@ -9,8 +9,8 @@ from idleonwikibot.facts.arcade.arcade_level_currencies import ARCADE_LEVEL_CURR
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
 from idleonwikibot.models.arcade.arcade_level_step import ArcadeLevelStep
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The terms each rule reads a bonus's level from.
 COST_LEVEL, BONUS_LEVEL = "ArcadeUpg[t]", "ArcadeUpg[e]"

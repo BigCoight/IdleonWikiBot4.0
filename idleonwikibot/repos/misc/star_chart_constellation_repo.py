@@ -5,9 +5,9 @@ from __future__ import annotations
 import string
 
 from idleonwikibot.models.misc.star_chart_constellation import StarChartConstellation
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import maps_per_world
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import maps_per_world
+from idleonwikibot.repos._core.places import Place
 
 #: A padding row: every column is the game's blank.
 BLANK = "_"

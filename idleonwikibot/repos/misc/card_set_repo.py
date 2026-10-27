@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.card_set import CardSet
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import card_sets
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import card_sets
+from idleonwikibot.repos._core.places import Place
 
 
 class CardSetRepo(Repository[CardSet]):

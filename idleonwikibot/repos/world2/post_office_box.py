@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world2.post_office_box import (
     PostOfficeBox as PostOfficeBoxModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
     PostOfficeBoxUpgradeRepo,

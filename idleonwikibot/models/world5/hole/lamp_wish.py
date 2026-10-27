@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.common.level_curve import LevelCurve
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
 class LampWish(Model):

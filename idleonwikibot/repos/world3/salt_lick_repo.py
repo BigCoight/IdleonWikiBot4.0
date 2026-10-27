@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.salt_lick import SaltLick
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 
 class SaltLickRepo(Repository[SaltLick]):

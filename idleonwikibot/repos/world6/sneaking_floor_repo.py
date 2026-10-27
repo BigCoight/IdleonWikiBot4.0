@@ -6,9 +6,9 @@ from typing import Any
 
 from idleonwikibot.models.world6.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world6.sneaking_loot import SneakingLoot
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index, section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index, section_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 #: The `NinjaInfo` entries holding one value per floor, by position.

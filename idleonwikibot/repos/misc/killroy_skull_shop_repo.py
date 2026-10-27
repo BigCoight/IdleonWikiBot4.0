@@ -30,7 +30,7 @@ from idleonwikibot.facts.misc.killroy_shop_rules import (
     Shown,
 )
 from idleonwikibot.facts.rules import GameRule, RuleBranch
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -38,10 +38,10 @@ from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyShopReward,
     KillroySkullShopOffer,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import readable
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import readable
 
 DESCRIPTION, PRICE, DROPS, REWARD, QUANTITY = range(5)
 

@@ -29,7 +29,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The loot lists, ``NinjaInfo[FIRST_LIST + floor]``.
 LOOT_LIST = "NinjaInfo"

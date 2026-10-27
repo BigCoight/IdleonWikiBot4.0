@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.workers import worker_count
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: How a level read whole is spelt in place of an index.
 WHOLE = "*"
@@ -160,7 +160,7 @@ def record_reads(label: str, sections_root: Path | None = None, workers: int | N
     processes, every ``count``-th to one; a reading is noted against the
     repository being built, so the reads are the same however they are shared.
     """
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     names = [one.__name__ for one in all_repositories()]
     count = worker_count(PER_WORKER, len(names), workers)
@@ -198,8 +198,8 @@ def _record_share(label: str, sections_root: Path | None, names: list[str]) -> _
 
 
 def _record(label: str, sections_root: Path | None, names: list[str]) -> ColumnReads:
-    from idleonwikibot.repos.loader import Loader
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.loader import Loader
+    from idleonwikibot.repos._core.registry import all_repositories
 
     wanted = set(names)
     version = RecordingVersion(label, sections_root)

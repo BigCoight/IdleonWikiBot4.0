@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.tools.reports import named_columns
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models._core.base import Model, column
 from idleonwikibot.models.item.specific.stamp_item import StampData
 
 

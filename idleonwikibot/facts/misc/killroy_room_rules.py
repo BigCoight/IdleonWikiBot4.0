@@ -50,7 +50,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The HUD behaviour whose ``_event_killroy`` takes the choice.
 HUD = "scripts.ActorEvents_481"

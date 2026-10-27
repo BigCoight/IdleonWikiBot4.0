@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.enemy.monster import Monster
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import listed
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming the monsters drawn with a boss health bar.
 BOSS_BARS = "monsters_boss_hp_bar"

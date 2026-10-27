@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.weeklyboss.weekly_boss_action import WeeklyBossAction
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class WeeklyBossActionRepo(Repository[WeeklyBossAction]):

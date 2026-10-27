@@ -66,7 +66,7 @@ from idleonwikibot.core.wiki.table import (
     Table,
     Tabs,
 )
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 
 class FactMissing(LookupError):

@@ -23,7 +23,7 @@ from idleonwikibot.facts.misc.stat_formulas import (
     block_rules,
     function_bodies,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 DNSM = 'a.engine.getGameAttribute("DNSM")'
 
@@ -473,8 +473,8 @@ def test_places(cut: Callable[..., Version]) -> None:
 
 
 def test_a_curve_is_the_games_scaling() -> None:
-    from idleonwikibot.models.common.level_curve import LevelCurve
-    from idleonwikibot.models.formula import evaluate
+    from idleonwikibot.models._core.common.level_curve import LevelCurve
+    from idleonwikibot.models._core.formula import evaluate
 
     # The game's add with an x2, and reduce, at three levels.
     rising = LevelCurve.of_scaling("add", 1, 0.02)
@@ -485,7 +485,7 @@ def test_a_curve_is_the_games_scaling() -> None:
 
 
 def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.loader import Loader
+    from idleonwikibot.repos._core.loader import Loader
     from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
     from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
     from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo

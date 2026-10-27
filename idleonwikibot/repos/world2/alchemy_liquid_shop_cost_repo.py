@@ -7,8 +7,8 @@ from typing import Any
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import CAULDRON_COSTS
 from idleonwikibot.models.world2.alchemy_liquid_shop_cost import AlchemyLiquidShopCost
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 RULE = "CauldronCosts"
 

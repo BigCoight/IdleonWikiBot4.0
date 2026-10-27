@@ -23,9 +23,9 @@ from idleonwikibot.facts.enemy.enemy_rules import (
     _player_scaled,
 )
 from idleonwikibot.models.enemy.enemy_rules import DamageRule
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
 
 SPAWNER = 'n.__cast(e.behaviors.getBehavior("ActorEvents_1"),B)._MonsterType'
 DEFS = 'a.engine.getGameAttribute("MonsterDefinitionsGET")'

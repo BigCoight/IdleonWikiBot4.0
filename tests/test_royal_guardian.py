@@ -16,9 +16,9 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts

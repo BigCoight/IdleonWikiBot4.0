@@ -9,11 +9,11 @@ from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.world7.royal_statue import RoyalStatue
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.entries import in_step
-from idleonwikibot.repos.overrides import load, section_indexes
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import readable
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.entries import in_step
+from idleonwikibot.repos._core.overrides import load, section_indexes
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import readable
 
 #: The entries of `Research` read in step.
 DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL = section_indexes(

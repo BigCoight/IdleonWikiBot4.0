@@ -19,7 +19,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.menagerie_ladles import MenagerieLadles
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:

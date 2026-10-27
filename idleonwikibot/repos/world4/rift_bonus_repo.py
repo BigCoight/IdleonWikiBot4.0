@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world4.rift_bonus import RiftBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: Which of the section's seven lists holds the bonuses, and how many values
 #: each one takes. The game itself divides the list's length by this.

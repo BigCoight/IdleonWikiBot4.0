@@ -32,7 +32,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The spices' sum, the window's width and the spices counted, as the branch keeps them.
 X, W, C = (f"DNSM.h.CookinPossibleRecpsDN{n}" for n in (1, 2, 3))

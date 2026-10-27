@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.fishing_toolkit import FishingToolkit
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: What each group of `FishToolkitInfo` is, in order. The section is two bare
 #: lists and says nothing about either, but the items that grant them are named

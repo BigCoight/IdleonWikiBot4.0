@@ -10,12 +10,12 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models.misc.card_pack_card import CardPackCard
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.

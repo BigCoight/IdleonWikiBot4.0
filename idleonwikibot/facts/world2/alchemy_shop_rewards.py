@@ -26,7 +26,7 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 METHOD = "_customEvent_AlchShopPurchase"
 SELECTOR = "this._TRIGGERtext"

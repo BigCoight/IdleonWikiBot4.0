@@ -19,8 +19,8 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import shipped, spaced
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world5.hole.monument import Monument
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo

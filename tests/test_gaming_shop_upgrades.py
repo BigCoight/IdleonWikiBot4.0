@@ -7,10 +7,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.rule_text import level_formula
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import (
     GamingShopUpgradeRepo,
     value_at,

@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.enemy.drop_table_source import (
     DropTableSource,
     DropTableSourceEntry,
 )
-from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.places import Place
 
 #: A mega-rare table. The only thing separating one from an ordinary rare table
 #: is this prefix on its name, which is also what the wiki labels them by.

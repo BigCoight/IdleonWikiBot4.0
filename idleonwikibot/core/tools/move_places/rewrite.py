@@ -18,8 +18,8 @@ from pathlib import Path
 
 from idleonwikibot.core.tools.move_places.plan import CORE, LAYERS, Move
 
-#: The text files outside the package whose module paths are rewritten.
-REWRITTEN = ("tests", "docs")
+#: The folders and files outside the package whose module paths are rewritten.
+REWRITTEN = ("tests", "docs", "CLAUDE.md", ".claude/rules", ".claude/standards")
 SUFFIXES = (".py", ".toml", ".md", ".json")
 
 
@@ -143,7 +143,7 @@ def rewrite_files(mapping: Mapping[str, str], folders: Iterable[Path]) -> list[P
     """Rewrite every text file under ``folders`` that names a moved module."""
     changed = []
     for folder in folders:
-        for path in sorted(folder.rglob("*")):
+        for path in sorted(folder.rglob("*")) if folder.is_dir() else [folder]:
             if path.suffix not in SUFFIXES or "__pycache__" in path.parts or not path.is_file():
                 continue
             text = _read(path)

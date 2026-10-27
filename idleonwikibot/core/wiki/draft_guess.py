@@ -29,7 +29,7 @@ from pydantic import BaseModel
 from idleonwikibot.core.text import snake
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, TableDraft
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 
 
 def spaced(name: str) -> str:

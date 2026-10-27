@@ -28,7 +28,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: What a podium level's test calls.
 PODIUM = "PodiumsOwned_Lv"

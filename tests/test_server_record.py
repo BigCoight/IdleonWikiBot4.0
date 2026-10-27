@@ -16,11 +16,11 @@ from test_server_fetch import TOURNAMENT_DOCUMENT
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.extract.server_pass import HISTORY_SECTION, server_pass
 from idleonwikibot.core.server import auth, leaderboards, record
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.server.leaderboard_history_repo import LeaderboardHistoryRepo
 from idleonwikibot.repos.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
-from idleonwikibot.repos.version import Version
 
 TOKEN = "refresh-secret-value"
 WORKFLOW = (

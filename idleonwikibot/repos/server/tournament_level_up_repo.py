@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.server.tournament_level_up import TournamentLevelUp
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.tournament_shop_item_repo import (
     TOURNAMENT,
     add_offers,

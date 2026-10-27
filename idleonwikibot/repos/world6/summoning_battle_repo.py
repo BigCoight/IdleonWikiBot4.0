@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world6.summoning_battle import SummoningBattle
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The `SummonEnemies` sub-lists holding one value per opponent.
 ENEMY_ID, PICTURE_X_OFFSET, PICTURE_Y_OFFSET, _UNIT_LIST_VALUE, NAME, WIN_BONUS = (

@@ -53,7 +53,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import canonical_of, read_wanted
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The inventory's behaviour, which opens the boxes.
 INVENTORY = "scripts.ActorEvents_38"

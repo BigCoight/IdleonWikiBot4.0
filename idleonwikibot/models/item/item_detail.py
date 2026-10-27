@@ -6,9 +6,9 @@ from typing import Any
 
 from pydantic import Field, model_validator
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.type_gen import TypeGen
-from idleonwikibot.models.types import Count, DisplayText, TitleText
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.type_gen import TypeGen
+from idleonwikibot.models._core.types import Count, DisplayText, TitleText
 
 
 class ItemDetail(Model):

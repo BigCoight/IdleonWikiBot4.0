@@ -12,13 +12,13 @@ from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_appearance import NpcAppearance
 from idleonwikibot.models.npc.npc_place import PlacementEvidence
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
-from idleonwikibot.subjects.shared import name_key
+from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("NPCs")

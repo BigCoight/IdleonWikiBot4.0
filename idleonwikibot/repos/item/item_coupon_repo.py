@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.item_coupon import ItemCoupon
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 #: Each coupon and the `RANDOlist` entry it picks from, by the entry's name in
 #: `overrides/tables/randolist.toml`.

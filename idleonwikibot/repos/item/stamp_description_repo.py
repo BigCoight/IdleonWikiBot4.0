@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.stamp_description import StampDescription
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import stamp_books
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import stamp_books
+from idleonwikibot.repos._core.places import Place
 
 
 class StampDescriptionRepo(Repository[StampDescription]):

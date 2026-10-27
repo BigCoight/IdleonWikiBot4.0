@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.models.misc.colosseum_chest import ColosseumChest
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.colosseum_repo import ColosseumRepo
-from idleonwikibot.repos.places import Place
 
 SECTION = "ColosseumInfo"
 

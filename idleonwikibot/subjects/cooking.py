@@ -35,8 +35,8 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world4.cooking_mastery_repo import CookingMasteryRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (

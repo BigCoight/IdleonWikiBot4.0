@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.app import catalogue
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 def test_every_repository_has_an_entry_with_its_source_stamp() -> None:

@@ -41,7 +41,7 @@ from idleonwikibot.core.naming.subjects import (
 from idleonwikibot.core.naming.verdicts import Row, Tally, tally
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
 from idleonwikibot.paths import SAVES_ROOT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 @dataclass

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import DisplayText, Numeric
 
 #: Four columns per enemy. The row has space for five, but the last two are the
 #: game's own unfilled template -- `Mob4 / HP2 / A / B` -- in every row of both

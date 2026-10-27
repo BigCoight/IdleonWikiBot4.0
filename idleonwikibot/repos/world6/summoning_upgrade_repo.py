@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world6.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.models.world6.summoning_upgrade import SummoningUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class SummoningUpgradeRepo(Repository[SummoningUpgrade]):

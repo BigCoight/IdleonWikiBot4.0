@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Numeric
 
 
 class BossHealth(Model):

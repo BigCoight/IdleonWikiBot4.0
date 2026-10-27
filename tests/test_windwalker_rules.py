@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import windwalker
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h.'

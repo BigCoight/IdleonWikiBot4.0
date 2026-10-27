@@ -25,13 +25,13 @@ from idleonwikibot.core.tools.saves.save_slots import (
     _words,
     propose,
 )
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     SOURCES,
     SaveIndex,
     _slot_path,
     save_indexes,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 # ----------------------------------------------------------------------
 # Finding the writes
@@ -580,7 +580,7 @@ class TestTheTableAnAlignmentTakesNamesFrom:
         # `AnvilProductionInfo` opens with `CraftMat1`, and an atlas printing
         # that has named the slot with a token nobody reads.
         from idleonwikibot.core.naming.subjects import aligned
-        from idleonwikibot.repos.names import NameSource
+        from idleonwikibot.repos._core.names import NameSource
 
         class _Names:
             def resolved(self, source: object, key: str) -> str | None:

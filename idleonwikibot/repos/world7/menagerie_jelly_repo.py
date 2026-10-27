@@ -10,9 +10,9 @@ from idleonwikibot.facts.world7.menagerie_ladles import MENAGERIE_LADLES
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
 from idleonwikibot.models.world7.menagerie import MenagerieJelly, MenagerieJellyPanel
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import INPUTS, expression, run
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (

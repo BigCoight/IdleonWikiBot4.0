@@ -10,11 +10,11 @@ import pytest
 from idleonwikibot.core.export import run
 from idleonwikibot.core.export.json_export import compact, export_repository
 from idleonwikibot.core.export.run import export_all
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.version import Version
 
 
 class Widget(Model):
@@ -228,7 +228,7 @@ class TestRegistry:
         the suite is green.
         """
         from idleonwikibot.core.extract.errors import StaleSection
-        from idleonwikibot.repos.registry import all_repositories
+        from idleonwikibot.repos._core.registry import all_repositories
 
         version = Version(label)
         for repo_class in all_repositories():
@@ -254,12 +254,12 @@ class TestRegistry:
             )
 
     def test_lookup_by_name_is_case_insensitive(self) -> None:
-        from idleonwikibot.repos.registry import by_name
+        from idleonwikibot.repos._core.registry import by_name
 
         assert by_name("farmingseedrepo").__name__ == "FarmingSeedRepo"
 
     def test_unknown_name_lists_what_exists(self) -> None:
-        from idleonwikibot.repos.registry import by_name
+        from idleonwikibot.repos._core.registry import by_name
 
         with pytest.raises(KeyError, match="FarmingSeedRepo"):
             by_name("NotARepo")

@@ -8,10 +8,10 @@ from typing import Any
 from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
 from idleonwikibot.facts.world7.coral_fills import CORAL_FILLS
 from idleonwikibot.facts.world7.table_rules import CORAL_SHARE_RULES
-from idleonwikibot.models.common.level_curve import fit_level_curve
+from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.coral_reef_fill import CoralReefFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: What a coral's fill may add to the coral's own share, read from a save and
 #: held at none, as every table leaves out what other systems add: the

@@ -30,7 +30,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, MemberOf, Number, OneOf, Within
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The Tome's points, as the screen keeps them.
 POINTS = 'PixelHelperActor[4].behaviors.getBehavior("ActorEvents_229")._GenInfo[84]'

@@ -28,13 +28,13 @@ from idleonwikibot.core.save.evidence import describe, newest_save
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.tools.reports.shipped_names import row_id
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     load,
     placeholder_names,
     save_indexes,
     save_spans,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
@@ -369,9 +369,9 @@ def unnamed_rows(version: str) -> list[UnnamedRow]:
     contribute their ids but no table name; the id is almost always also held
     by one of the tables they join, which is where the name comes from.
     """
-    from idleonwikibot.repos.loader import Loader
-    from idleonwikibot.repos.registry import all_repositories
-    from idleonwikibot.repos.version import Version
+    from idleonwikibot.repos._core.loader import Loader
+    from idleonwikibot.repos._core.registry import all_repositories
+    from idleonwikibot.repos._core.version import Version
 
     built = Version(version, SECTIONS)
     loader = Loader.for_version(built)
@@ -610,7 +610,7 @@ def _curve_columns() -> dict[str, int]:
     A repository reading several tables is addressed by the first, which is the
     one its rows come from in every case here.
     """
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     found: dict[str, int] = {}
     for repository in all_repositories():
@@ -635,7 +635,7 @@ def unread_curves(version: str, root: Path = SECTIONS) -> list[UnreadCurve]:
     **A column holding numbers is not asked about**, however its field was
     named here: see the note below on `CardSets`.
     """
-    from idleonwikibot.models import formula
+    from idleonwikibot.models._core import formula
 
     found: list[UnreadCurve] = []
     for table, column in sorted(_curve_columns().items()):

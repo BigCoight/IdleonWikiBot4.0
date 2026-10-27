@@ -32,13 +32,13 @@ from idleonwikibot.models.dungeons.dungeon_passive import (
     DungeonPassive,
     DungeonPassiveSet,
 )
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.dungeons.dungeon_enhancement_repo import DungeonEnhancementRepo
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
 from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
 from idleonwikibot.repos.dungeons.dungeon_rank_facts import DungeonRankFacts
 from idleonwikibot.repos.dungeons.dungeon_trait_repo import DungeonTraitRepo
-from idleonwikibot.repos.places import Place
 
 
 def _passive(one: DungeonPassive, most: int | None) -> dict[str, Any]:

@@ -20,9 +20,9 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )

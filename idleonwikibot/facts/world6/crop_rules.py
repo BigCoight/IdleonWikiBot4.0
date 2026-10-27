@@ -40,7 +40,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pattern import matches, pattern
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The farming screen's behaviour, which holds the base chances.
 FARMING = "scripts.ActorEvents_623"

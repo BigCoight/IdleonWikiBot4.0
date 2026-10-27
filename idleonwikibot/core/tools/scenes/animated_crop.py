@@ -42,7 +42,7 @@ from idleonwikibot.core.tools.scenes.map_picture.paste import actor_frames
 from idleonwikibot.core.tools.scenes.map_picture.render import render
 from idleonwikibot.models.misc.frame_rules import FrameRules
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 #: The data file naming every cut.
 CUTS = "shop_cuts"
@@ -116,8 +116,8 @@ def cuts() -> list[Cut]:
 def map_names(label: str, sections_root: Path | None = None) -> dict[str, str]:
     """Each map's name in the game, by its scene name, for the build ``label``."""
     from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.repos._core.version import Version
     from idleonwikibot.repos.misc.map_repo import MapRepo
-    from idleonwikibot.repos.version import Version
 
     return {str(one.internal_name): str(one.name) for one in Source.for_version(Version(label) if sections_root is None else Version(label, sections_root)).repo(MapRepo).as_list}
 

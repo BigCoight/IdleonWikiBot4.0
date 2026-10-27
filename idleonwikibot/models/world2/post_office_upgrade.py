@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models.common.level_curve import BonusCurved
-from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
 class PostOfficeUpgrade(BonusCurved):

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.models.misc.achievement_task import AchievementTask
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row.
 ONLY = "count"

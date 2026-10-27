@@ -15,11 +15,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.places import Place
 
 #: The wiki's pictures of each shop's vendor, where the file is not
 #: ``<shop> Vendor.gif``.

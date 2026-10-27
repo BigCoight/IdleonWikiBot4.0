@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.models.world5.hole.harp import HarpNote
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 #: A note's picture, which the harp draws by the note's number.
 NOTE_PICTURE = re.compile(r"assets/data/HoleHarpNote(\d+)\.png")

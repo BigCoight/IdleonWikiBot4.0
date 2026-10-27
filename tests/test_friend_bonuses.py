@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES, FriendCurve
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.friend_bonuses import FriendBonuses, worth
 
 ARM = "{n}==t?{base}*Math.min(1.5,.25+Math.min(3e4,Math.max(0,i))/(Math.min(3e4,Math.max(0,i))+12e3)*1.5)"

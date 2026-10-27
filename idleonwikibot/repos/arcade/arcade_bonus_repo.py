@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.arcade.arcade_bonus import ArcadeBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.never_shown import NeverShown
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.never_shown import NeverShown
+from idleonwikibot.repos._core.places import Place
 
 
 class ArcadeBonusRepo(Repository[ArcadeBonus]):

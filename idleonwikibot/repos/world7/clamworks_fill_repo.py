@@ -16,18 +16,18 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
 from idleonwikibot.facts.world7.clamworks_fills import CLAMWORKS_FILLS
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-from idleonwikibot.models.common.level_curve import (
+from idleonwikibot.models._core.common.level_curve import (
     TOLERANCE,
     LevelCurve,
     fit_level_curve,
     levels_for,
 )
 from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import level_formula
-from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos._core.screen_fill import FORMATTING, number_part
 
 SECTION = "Spelunky"
 

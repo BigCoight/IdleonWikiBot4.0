@@ -23,8 +23,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.overrides import CONFIRMED, REJECTED, VERDICTS
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.overrides import CONFIRMED, REJECTED, VERDICTS
 
 
 class NotStorable(Exception):

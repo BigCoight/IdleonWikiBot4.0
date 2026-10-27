@@ -7,8 +7,8 @@ from idleonwikibot.models.dungeons.dungeon_passive import (
     DungeonPassive,
     DungeonPassiveSet,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The two sections, and what each one's passives are offered by. The order is
 #: the order `sections` declares, and the names are the game's two sources.

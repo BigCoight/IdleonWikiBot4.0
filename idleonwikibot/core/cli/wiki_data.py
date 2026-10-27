@@ -36,7 +36,7 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import data_pages, glyphs, reads_map
 from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Where the owned pages are written, beside the rendered ones.
 FOLDER = "wiki"

@@ -37,12 +37,12 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
 

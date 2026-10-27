@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world5.god_rank_terms import GOD_RANK_TERMS, GodRankTerm
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 def flow_term(term: GodRankTerm) -> str:

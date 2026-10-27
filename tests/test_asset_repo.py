@@ -12,9 +12,9 @@ import pytest
 from idleonwikibot.core.extract.errors import StaleSection
 from idleonwikibot.models.enums.asset_kind import NamedBy
 from idleonwikibot.models.misc.asset import Asset
+from idleonwikibot.repos._core.overrides import FamilyBinding
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.asset_repo import AssetRepo, resource_records
-from idleonwikibot.repos.overrides import FamilyBinding
-from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture(scope="module")

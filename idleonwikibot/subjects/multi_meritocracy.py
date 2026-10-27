@@ -11,9 +11,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import index_number
+from idleonwikibot.subjects._core.shared import index_number
 
 #: The first entry that is a bonus.
 FIRST_BONUS = 1

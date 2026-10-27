@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import EQUINOX_BAR
 from idleonwikibot.models.equinox.equinox_bar_step import EquinoxBarStep
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The record, and the rule in it.
 RULE = "BarFillReq"

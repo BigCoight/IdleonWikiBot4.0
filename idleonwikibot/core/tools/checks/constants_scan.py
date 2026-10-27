@@ -89,7 +89,7 @@ def scan(package: Path | None = None) -> list[str]:
 
 def declared() -> dict[str, dict[str, Any]]:
     """The registry, by ``module:NAME``."""
-    from idleonwikibot.repos.overrides import load
+    from idleonwikibot.repos._core.overrides import load
 
     return {str(e["key"]): e for e in load("constants").get("constant", [])}
 

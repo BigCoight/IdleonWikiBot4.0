@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.coral_reef_fish import CoralReefFish
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: Which entry of `Spelunky` holds the fish, and how one is delimited.
 SPELUNKY_ROW = section_index("Spelunky", "CoralReefFishSpelunkyRow")

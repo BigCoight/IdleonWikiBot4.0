@@ -8,10 +8,10 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import (
     INPUTS,
     UNLOCKS,

@@ -14,10 +14,10 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.world7.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, fitted, number_part
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_doublers import doubled_by, doubler_names
 

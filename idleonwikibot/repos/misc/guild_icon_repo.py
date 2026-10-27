@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.guild_icon import GuildIcon
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: ``["Time_Candy", "0", "5", "Blue", "Red", ...]`` -- shape, then the first and
 #: last icon number it covers, then one colour name per icon in that range.

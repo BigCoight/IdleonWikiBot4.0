@@ -9,8 +9,8 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 )
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_shiny_level import BreedingShinyLevel
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 RULE, ASKED = "SpecialPassives", "REQ"
 

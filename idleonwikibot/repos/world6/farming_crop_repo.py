@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.world6.crop_rules import CROP_RULES
 from idleonwikibot.models.world6.farming_crop import FarmingCrop
 from idleonwikibot.models.world6.farming_seed import FarmingSeed
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class FarmingCropRepo(Repository[FarmingCrop]):

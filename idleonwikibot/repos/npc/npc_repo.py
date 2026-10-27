@@ -16,18 +16,18 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.common.component import Component, reward_kind
+from idleonwikibot.models._core.common.component import Component, reward_kind
 from idleonwikibot.models.npc.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_place import NpcPlace, PlacementEvidence
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.main_quest_repo import MainQuestRepo
 from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
-from idleonwikibot.repos.places import Place
 
 #: The `addLine_` kinds that are quests. The other three -- `None`, `LevelReq`
 #: and `SpaceRequired` -- are dialogue that asks nothing.

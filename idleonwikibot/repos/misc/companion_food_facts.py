@@ -8,9 +8,9 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.misc.companion_food import COMPANION_FOOD
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.companion_food import CompanionFood
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 #: The banner option, and the screen's tier for each banner, as the rules read them.
 SCREEN = 'PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577")._GenINFO'

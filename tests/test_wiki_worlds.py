@@ -7,8 +7,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import worlds
 
 

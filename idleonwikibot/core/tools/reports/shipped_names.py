@@ -31,12 +31,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
 
 #: Where the census goes. Prose for a human, like the other tools' output.
 REPORT = paths.REPORTS_ROOT / "shipped-names.md"

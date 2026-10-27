@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.bonuses.stacking import term_stacking
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.version import Version
 
 A = 'm._customBlock_Bonus("A",0,0)'
 B = 'm._customBlock_Bonus("B",0,0)'

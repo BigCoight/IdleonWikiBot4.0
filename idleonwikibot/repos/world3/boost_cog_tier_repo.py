@@ -10,8 +10,8 @@ from idleonwikibot.models.world3.boost_cog_tier import (
     BoostCogStat,
     BoostCogTier,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 KEYS = "CogMapKeys"
 

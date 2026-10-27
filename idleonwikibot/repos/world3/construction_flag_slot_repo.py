@@ -6,8 +6,8 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world3.flag_board import FLAG_BOARD
 from idleonwikibot.facts.world7.table_rules import FLAG_RULES
 from idleonwikibot.models.world3.construction_flag_slot import ConstructionFlagSlot
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )

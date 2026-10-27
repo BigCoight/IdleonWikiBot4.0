@@ -45,10 +45,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models.base import ASKED_KEY, Model
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.combined import Combined
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.models._core.base import ASKED_KEY, Model
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.registry import all_repositories
 
 #: A field whose name says only where it sits. `x` for a column of a row, `i` for
 #: a position inside a packed value -- both spellings are in the tree.

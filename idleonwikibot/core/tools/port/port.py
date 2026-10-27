@@ -446,7 +446,7 @@ def ported() -> set[str]:
     reported `PostOfficeBoxUpgradeRepo`, `BreedingInfiniteTerritoryRepo` and
     `PoppyUpgradeRepo` as outstanding long after they were done.
     """
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     return {repo.__name__ for repo in all_repositories()}
 
@@ -528,7 +528,7 @@ class _Names:
 
 def _model_source(spec: Spec, names: _Names) -> list[str]:
     """The generated model file, as lines."""
-    import_line = "from idleonwikibot.models.base import Model, column"
+    import_line = "from idleonwikibot.models._core.base import Model, column"
     if names.helper != "column":
         import_line += " as at"
 
@@ -538,7 +538,7 @@ def _model_source(spec: Spec, names: _Names) -> list[str]:
         "from __future__ import annotations",
         "",
         import_line,
-        f"from idleonwikibot.models.types import {', '.join(names.used)}",
+        f"from idleonwikibot.models._core.types import {', '.join(names.used)}",
         "",
         "",
         f"class {spec.model}(Model):",
@@ -585,8 +585,8 @@ def _repo_source(spec: Spec, names: _Names) -> list[str]:
         "from __future__ import annotations",
         "",
         f"from idleonwikibot.models.{area}.{names.module} import {spec.model}",
-        "from idleonwikibot.repos.base import Repository",
-        "from idleonwikibot.repos.places import Place",
+        "from idleonwikibot.repos._core.base import Repository",
+        "from idleonwikibot.repos._core.places import Place",
         "",
         "",
         f"class {spec.repo}(Repository[{spec.model}]):",

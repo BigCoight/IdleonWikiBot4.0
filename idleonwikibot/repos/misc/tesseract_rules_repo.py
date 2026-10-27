@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models.misc.tesseract_rules import TesseractRules
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"

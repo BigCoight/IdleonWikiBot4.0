@@ -9,8 +9,8 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.farming import Farming
 
 

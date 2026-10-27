@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.hole.bell_actions import BELL_ACTIONS
 from idleonwikibot.models.world5.hole.bell import BellAction
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class BellActionRepo(Repository[BellAction]):

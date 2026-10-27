@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.types import titlecase
 from idleonwikibot.models.talent.talent_detail import (
     NO_FORMULA,
     TalentDetail,
 )
-from idleonwikibot.models.types import titlecase
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 
 class TalentDetailRepo(Repository[TalentDetail]):

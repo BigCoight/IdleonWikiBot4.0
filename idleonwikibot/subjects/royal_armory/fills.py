@@ -29,9 +29,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import per_level as per
 from idleonwikibot.core.wiki.numbers import figure
-from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
-from idleonwikibot.subjects.shared import without_phrases
+from idleonwikibot.subjects._core.shared import without_phrases
 
 #: Phrases the screen fills from a save. Cut from where they start to the end
 #: of their line.

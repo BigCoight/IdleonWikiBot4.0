@@ -28,8 +28,8 @@ from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.prose import Prose, for_npc
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.enums.component_kind import ComponentKind
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models.enums.exp_type import ExpType
 from idleonwikibot.models.npc.dialogue import (
     DialogueLine,

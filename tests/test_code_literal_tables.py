@@ -11,11 +11,11 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models._core.types import GameText
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
     ConstructionCogBoostAreaRepo,

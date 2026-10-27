@@ -13,16 +13,16 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.models.item.definition import ItemDefinition, MissingBlock
+from idleonwikibot.models._core.definition import ItemDefinition, MissingBlock
 from idleonwikibot.models.item.specific.armour_item import ArmourItem
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.keychain_item import KeychainItem
 from idleonwikibot.models.item.specific.obol_item import ObolItem
 from idleonwikibot.models.item.specific.stone_item import StoneItem
 from idleonwikibot.models.item.statue import StatueData
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
-from idleonwikibot.repos.version import Version
 
 COMMON = {
     "displayName": "Copper_Helmet",
@@ -295,6 +295,6 @@ class TestMonsterNames:
         assert monster.name == "TV"
 
     def test_underscores_still_become_spaces(self) -> None:
-        from idleonwikibot.models.types import despace
+        from idleonwikibot.models._core.types import despace
 
         assert despace("Meaning_of_Giftmas") == "Meaning of Giftmas"

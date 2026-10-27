@@ -23,7 +23,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The behaviour that draws the board.
 BOARD = "scripts.ActorEvents_481"

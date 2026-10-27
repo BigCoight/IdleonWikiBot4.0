@@ -7,12 +7,12 @@ import math
 from idleonwikibot.facts.misc.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.models.misc.companion import Companion
 from idleonwikibot.models.misc.companion_pool import CompanionPool
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
 from idleonwikibot.repos.misc.companion_odds_facts import CompanionOddsFacts
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 
 class CompanionRepo(Repository[Companion]):

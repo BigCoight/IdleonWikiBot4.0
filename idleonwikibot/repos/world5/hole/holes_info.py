@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
 
 #: The section every Caverns list lives in.
 SECTION = "HolesInfo"

@@ -26,10 +26,10 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
 from idleonwikibot.repos.world3.worship_enemy_repo import (
     WorshipEnemyRepo,

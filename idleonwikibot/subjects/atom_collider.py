@@ -29,10 +29,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import ATOM_COST
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.atom_rules_facts import ONLY, AtomRulesFacts
 

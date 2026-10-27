@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models.enums.drop_route import DropRoute
 from idleonwikibot.models.item.det_drops import DetDrop, DetDrops
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import ignored_enemies
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_source_repo import rolled_chance
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import ignored_enemies
-from idleonwikibot.repos.places import Place
 
 
 class DetDropsRepo(Repository[DetDrops]):

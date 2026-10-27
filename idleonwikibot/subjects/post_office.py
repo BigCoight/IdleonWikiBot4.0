@@ -28,8 +28,8 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world2.post_office_box import PostOfficeBox
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo

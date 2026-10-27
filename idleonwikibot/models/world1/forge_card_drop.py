@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, Numeric
 
 
 class ForgeCardTab(Model):

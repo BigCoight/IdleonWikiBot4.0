@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES, EGG_RULES
 from idleonwikibot.models.world4.breeding_egg_rarity import BreedingEggRarity
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 EXP, POWER, RANK_UP = "exp", "power", "rank_up"
 NEXT_PET = "3rdMulti"

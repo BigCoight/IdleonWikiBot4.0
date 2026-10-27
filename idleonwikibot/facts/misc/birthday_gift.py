@@ -22,7 +22,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.chain import Chain, ChainRead
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The animation the talent plays, whose handler holds both chains.
 GIFT = Literal("Gift")

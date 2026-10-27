@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.royal_guardian_screens import ORBLET_GLORIFICATION
 from idleonwikibot.models.world7.orblet_glorification import OrbletGlorification
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 
 

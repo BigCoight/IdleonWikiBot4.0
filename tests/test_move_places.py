@@ -10,8 +10,8 @@ from idleonwikibot.core.tools.move_places.plan import Move, folder_path, shared_
 from idleonwikibot.core.tools.move_places.rewrite import apply, moved_to, rewrite_text
 
 MOVED = {
-    "idleonwikibot.repos.world5.bell_repo": "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_repo",
-    "idleonwikibot.repos.world5.cove_repo": "idleonwikibot.repos.world_5.the_caverns.cove.cove_repo",
+    "idleonwikibot.repos.oldplace.bell_example": "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example",
+    "idleonwikibot.repos.oldplace.cove_example": "idleonwikibot.repos.world_5.the_caverns.cove.cove_example",
 }
 
 
@@ -24,24 +24,24 @@ def test_a_place_is_its_folder_in_snake_case() -> None:
 
 def test_every_name_of_a_moved_module_is_rewritten() -> None:
     text = (
-        "from idleonwikibot.repos.world5.bell_repo import BellRepo\r\n"
-        "from idleonwikibot.repos.world5 import bell_repo, cove_repo as cove, other\r\n"
+        "from idleonwikibot.repos.oldplace.bell_example import BellExample\r\n"
+        "from idleonwikibot.repos.oldplace import bell_example, cove_example as cove, other\r\n"
         "def f():\r\n"
-        "    import idleonwikibot.repos.world5.bell_repo as b\r\n"
-        "    patch('idleonwikibot.repos.world5.cove_repo.load')\r\n"
-        "    return 'idleonwikibot.repos.world5.bell_repo_two', Path('idleonwikibot/repos/world5/bell_repo.py')\r\n"
+        "    import idleonwikibot.repos.oldplace.bell_example as b\r\n"
+        "    patch('idleonwikibot.repos.oldplace.cove_example.load')\r\n"
+        "    return 'idleonwikibot.repos.oldplace.bell_example_two', Path('idleonwikibot/repos/oldplace/bell_example.py')\r\n"
     )
     new = rewrite_text(text, MOVED, python=True)
     assert new == (
-        "from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_repo import BellRepo\r\n"
-        "from idleonwikibot.repos.world_5.the_caverns.the_bell import bell_repo\r\n"
-        "from idleonwikibot.repos.world_5.the_caverns.cove import cove_repo as cove\r\n"
-        "from idleonwikibot.repos.world5 import other\r\n"
+        "from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example import BellExample\r\n"
+        "from idleonwikibot.repos.world_5.the_caverns.the_bell import bell_example\r\n"
+        "from idleonwikibot.repos.world_5.the_caverns.cove import cove_example as cove\r\n"
+        "from idleonwikibot.repos.oldplace import other\r\n"
         "def f():\r\n"
-        "    import idleonwikibot.repos.world_5.the_caverns.the_bell.bell_repo as b\r\n"
-        "    patch('idleonwikibot.repos.world_5.the_caverns.cove.cove_repo.load')\r\n"
-        "    return 'idleonwikibot.repos.world5.bell_repo_two', "
-        "Path('idleonwikibot/repos/world_5/the_caverns/the_bell/bell_repo.py')\r\n"
+        "    import idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example as b\r\n"
+        "    patch('idleonwikibot.repos.world_5.the_caverns.cove.cove_example.load')\r\n"
+        "    return 'idleonwikibot.repos.oldplace.bell_example_two', "
+        "Path('idleonwikibot/repos/world_5/the_caverns/the_bell/bell_example.py')\r\n"
     )
 
 
@@ -49,11 +49,11 @@ def test_a_reads_trace_path_finds_where_its_module_went() -> None:
     current = {
         "idleonwikibot.subjects.world_5.the_caverns.page",
         "idleonwikibot.subjects.world_7.spelunking.page",
-        "idleonwikibot.repos._core.base",
-        "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_repo",
+        "idleonwikibot.repos._core.example_helper",
+        "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example",
     }
-    assert moved_to("idleonwikibot.repos.world5.bell_repo", current) == "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_repo"
-    assert moved_to("idleonwikibot.repos.base", current) == "idleonwikibot.repos._core.base"
+    assert moved_to("idleonwikibot.repos.oldplace.bell_example", current) == "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example"
+    assert moved_to("idleonwikibot.repos.example_helper", current) == "idleonwikibot.repos._core.example_helper"
     assert moved_to("idleonwikibot.subjects.caverns.page", current) is None
     current.add("idleonwikibot.subjects.world_5.the_caverns.caverns.page")
     assert moved_to("idleonwikibot.subjects.caverns.page", current) == "idleonwikibot.subjects.world_5.the_caverns.caverns.page"
@@ -62,23 +62,23 @@ def test_a_reads_trace_path_finds_where_its_module_went() -> None:
 def test_a_move_carries_the_file_its_package_and_its_importers(tmp_path: Path) -> None:
     for name, text in {
         "idleonwikibot/repos/__init__.py": "",
-        "idleonwikibot/repos/world5/__init__.py": '"""World 5."""\n',
-        "idleonwikibot/repos/world5/bell_repo.py": "X = 1\n",
-        "idleonwikibot/models/use.py": "from idleonwikibot.repos.world5 import bell_repo\n",
+        "idleonwikibot/repos/oldplace/__init__.py": '"""World 5."""\n',
+        "idleonwikibot/repos/oldplace/bell_example.py": "X = 1\n",
+        "idleonwikibot/models/use.py": "from idleonwikibot.repos.oldplace import bell_example\n",
     }.items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text(text, encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
-    old, new = "idleonwikibot/repos/world5/bell_repo.py", "idleonwikibot/repos/world_5/the_caverns/the_bell/bell_repo.py"
+    old, new = "idleonwikibot/repos/oldplace/bell_example.py", "idleonwikibot/repos/world_5/the_caverns/the_bell/bell_example.py"
     apply([Move(old, new, title="World 5 / The Caverns / The Bell")], tmp_path)
     assert (tmp_path / new).read_text(encoding="utf-8") == "X = 1\n"
-    assert not (tmp_path / "idleonwikibot/repos/world5").exists()
+    assert not (tmp_path / "idleonwikibot/repos/oldplace").exists()
     assert (tmp_path / "idleonwikibot/repos/world_5/the_caverns/the_bell/__init__.py").read_text(encoding="utf-8") == (
         '"""Repositories: World 5 / The Caverns / The Bell."""\n'
     )
     assert (tmp_path / "idleonwikibot/models/use.py").read_text(encoding="utf-8") == (
-        "from idleonwikibot.repos.world_5.the_caverns.the_bell import bell_repo\n"
+        "from idleonwikibot.repos.world_5.the_caverns.the_bell import bell_example\n"
     )
 
 

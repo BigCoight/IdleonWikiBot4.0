@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
-from idleonwikibot.models.common.level_curve import LevelCurve
-from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
-from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
+from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.

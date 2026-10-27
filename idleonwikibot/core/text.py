@@ -1,7 +1,7 @@
 """The bot's own string helpers: names the code makes, not the game's text.
 
-Game text goes through :class:`idleonwikibot.models.types.GameText` and
-:func:`~idleonwikibot.models.types.spaced`; nothing here reads the game.
+Game text goes through :class:`idleonwikibot.models._core.types.GameText` and
+:func:`~idleonwikibot.models._core.types.spaced`; nothing here reads the game.
 """
 
 from __future__ import annotations

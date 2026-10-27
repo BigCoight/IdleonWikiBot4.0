@@ -68,7 +68,7 @@ from idleonwikibot.core.store.rederived_follow import Heartbeat, follow
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.paths import CACHE_ROOT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: How long one re-derivation takes, in seconds. **Measured 2026-09-06** on
 #: 1.20c at format 15: 144.2 s in total -- extracting 108.1, exporting 11.9,

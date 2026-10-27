@@ -26,7 +26,7 @@ from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import (
     arcade,
     atom_collider,

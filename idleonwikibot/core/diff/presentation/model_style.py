@@ -16,11 +16,11 @@ from idleonwikibot.core.diff.presentation.words import (
     words,
 )
 from idleonwikibot.core.diff.subjects import SubjectKind
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.subclasses import descendants
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import folder_of
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.subclasses import descendants
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import folder_of
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 def _exported_key(model: type[Model], name: str) -> str:

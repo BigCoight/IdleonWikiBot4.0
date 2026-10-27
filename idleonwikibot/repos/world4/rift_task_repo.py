@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world4.rift_task import RiftTask
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: Which of the section's seven lists each part of a task lives in.
 DESCRIPTION, ORDER, REQUIREMENT = section_indexes(

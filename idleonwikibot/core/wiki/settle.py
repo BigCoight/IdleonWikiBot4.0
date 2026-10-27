@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from idleonwikibot.core.wiki import export
 from idleonwikibot.core.wiki.compare import Difference, Kind, parameter_of
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: The value moved between two builds this archive holds, so the game moved it
 #: and the reference is simply old.

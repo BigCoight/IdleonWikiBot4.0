@@ -12,11 +12,11 @@ from idleonwikibot.facts.world5.gaming_shop_rules import (
     GAMING_SHOP_RULES,
     GAMING_SHOP_TEXTS,
 )
-from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 
 #: Where each shop keeps an upgrade's level, by the upgrade's place. Read from

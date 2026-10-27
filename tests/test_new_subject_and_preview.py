@@ -18,8 +18,8 @@ from idleonwikibot.core.cli import new_subject, wiki_preview
 from idleonwikibot.core.wiki import draft_guess
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import SubjectDraft
-from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
 from idleonwikibot.subjects.divinity import Divinity
 

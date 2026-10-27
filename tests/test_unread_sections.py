@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.tools.reports import unread_sections
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def test_every_declared_section_counts_as_read(
@@ -18,7 +18,7 @@ def test_every_declared_section_counts_as_read(
 ) -> None:
     # A repository that reads two sections must mark both, or the sweep reports
     # a table as unread because whoever reads it also reads something else.
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     read = unread_sections.sections_read(newest())
     for repo in all_repositories():

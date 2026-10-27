@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world3.basic_cog_roll import BASIC_COG_ROLL
 from idleonwikibot.models.world3.basic_cog import BasicCogBody, BasicCogTier
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 
 

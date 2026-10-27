@@ -23,7 +23,7 @@ from idleonwikibot.facts.shapes.anchors import Name, Prefix
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
 from idleonwikibot.facts.shapes.join import Join
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: An actor removed while a condition holds: the name test, the condition, the removal.
 REMOVED = '"" + this.actor.getAnimation() == $name && $$$ && engine.recycleActor(this.actor)'

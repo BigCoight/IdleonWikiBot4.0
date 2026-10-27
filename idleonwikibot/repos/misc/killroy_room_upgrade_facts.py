@@ -34,11 +34,11 @@ from idleonwikibot.models.misc.killroy_room_upgrade import (
     KillroyRoomTerm,
     KillroyRoomUpgrade,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import readable
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import readable
 
 #: How a formula writes the upgrade's own level.
 LEVEL = "L"

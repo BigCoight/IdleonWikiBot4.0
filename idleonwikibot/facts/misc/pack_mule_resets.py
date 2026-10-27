@@ -22,8 +22,8 @@ from idleonwikibot.core.extract.facts import (
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.holes import Int
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The task, as ``TaskProgress(world, task, ...)`` names it.
 WORLD, TASK = 0, 4

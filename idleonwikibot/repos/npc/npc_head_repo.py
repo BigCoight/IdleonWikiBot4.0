@@ -6,10 +6,10 @@ import random
 from typing import Any
 
 from idleonwikibot.models.npc.npc_head import NpcHead
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load, worlds
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.overrides import load, worlds
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entries that group NPCs by world, in world order. Each is
 #: verified against its recorded sample on every run by `RandoListRepo`, so a

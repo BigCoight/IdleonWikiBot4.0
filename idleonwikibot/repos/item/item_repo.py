@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.item import Item
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.equipment_set_member_repo import EquipmentSetMemberRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 
 

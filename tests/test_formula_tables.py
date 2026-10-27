@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
@@ -17,7 +18,6 @@ from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
 )
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )

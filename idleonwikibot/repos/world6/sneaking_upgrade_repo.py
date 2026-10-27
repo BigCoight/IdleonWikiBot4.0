@@ -6,8 +6,8 @@ from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
 from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The column of ``NinjaUpg`` naming the row whose first level opens this one.
 NEEDS_COLUMN = 9

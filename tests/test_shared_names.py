@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import shared_names
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def test_no_two_slab_items_share_a_wiki_name(newest: Callable[[], Version]) -> None:

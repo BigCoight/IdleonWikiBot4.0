@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.guild_bonus import GuildBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class GuildBonusRepo(Repository[GuildBonus]):

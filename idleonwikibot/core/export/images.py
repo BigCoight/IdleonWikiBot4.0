@@ -94,7 +94,7 @@ from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.misc.asset import split_family
-from idleonwikibot.repos.overrides import scale_families
+from idleonwikibot.repos._core.overrides import scale_families
 
 #: Where the exported images go, under ``exported/<version>/``. Gitignored with
 #: the rest of that tree.

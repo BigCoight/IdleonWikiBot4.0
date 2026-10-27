@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.tasks import Tasks
 
 LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t]'

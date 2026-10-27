@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.models.world2.alchemy_bubble_fill import AlchemyBubbleFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class AlchemyBubbleFillFacts(Repository[AlchemyBubbleFill]):

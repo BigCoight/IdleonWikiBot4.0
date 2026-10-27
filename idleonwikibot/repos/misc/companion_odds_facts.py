@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class CompanionOddsFacts(Repository[CompanionOdds]):

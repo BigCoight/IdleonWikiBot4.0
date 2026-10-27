@@ -50,8 +50,8 @@ from idleonwikibot.core.extract.writes import (
 )
 from idleonwikibot.core.save.evidence import Corpus, SlotEvidence, describe, load_corpus
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.repos.overrides import SaveIndex, save_indexes
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import SaveIndex, save_indexes
+from idleonwikibot.repos._core.version import Version
 
 #: How close two writes must be, in bytes, to count as written together. The
 #: bundle is one line, so there are no statements to count; 400 characters is

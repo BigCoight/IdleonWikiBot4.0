@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world2.alchemy_vial import AlchemyVial
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
 #: cauldrons come first; see `overrides/tables/cauldrons.toml` for the order.

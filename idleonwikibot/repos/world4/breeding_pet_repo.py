@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world4.breeding_pet import BreedingPet, BreedingShinyBonus
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.breeding_pet_stat_repo import BreedingPetStatRepo
 
 

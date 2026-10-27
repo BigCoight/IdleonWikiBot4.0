@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.level_curve import BonusCurved
-from idleonwikibot.models.types import Count
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.types import Count
 
 
 class GamingShopUpgrade(BonusCurved, Model):

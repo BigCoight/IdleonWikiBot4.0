@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
 from idleonwikibot.repos.dungeons.frog_chop_summon_facts import FrogChopSummonFacts
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
@@ -16,7 +17,6 @@ from idleonwikibot.repos.misc.companion_food_facts import CompanionFoodFacts
 from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
 from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo

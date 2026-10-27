@@ -10,10 +10,10 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.item.statue_flair import StatueFlair, StatueFlairTier
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 
 #: Where each statue's flair tier is kept, as the rules read it.

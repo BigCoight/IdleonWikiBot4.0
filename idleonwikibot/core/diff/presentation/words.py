@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A field whose name says only where it sits in the game's row. Left exactly as
 #: it is: `x1` admits that nobody knows what the column holds, and a prettified

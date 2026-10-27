@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.arcade.arcade_bonus import ArcadeBonus as ArcadeBonusModel
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.combined import Combined, Join
 
 
 class ArcadeBonus(Combined[ArcadeBonusModel]):

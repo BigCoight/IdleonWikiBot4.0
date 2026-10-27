@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 

@@ -34,15 +34,18 @@ from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
 from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.drop_tables import DropTableReads
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import code_grant_names, worlds
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
-from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
-from idleonwikibot.repos.drop_tables import DropTableReads
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
@@ -81,10 +84,7 @@ from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardR
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import code_grant_names, worlds
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo

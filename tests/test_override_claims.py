@@ -7,12 +7,12 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc import card_set_repo, map_repo
 from idleonwikibot.repos.misc.card_set_repo import CardSetRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5 import sailing_island_repo
 from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
@@ -91,7 +91,7 @@ def test_no_build_contradicts_a_recorded_index(extracted: Callable[[str], Versio
 
 def test_a_moved_entry_is_reported(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.core.wiki import override_claims
-    from idleonwikibot.repos.overrides import SectionIndex
+    from idleonwikibot.repos._core.overrides import SectionIndex
 
     version = extracted("1.23")
     moved = SectionIndex("HolesInfo", 21, "SedimentMax", "content", first="not the first")

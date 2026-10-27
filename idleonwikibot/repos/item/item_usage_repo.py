@@ -5,15 +5,15 @@ from __future__ import annotations
 from collections import defaultdict
 
 from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES, CauldronNamesRecord
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.enums.component_kind import ComponentKind
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.models.item.uses import ItemUsage, ItemUses
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import (
     VIALS,

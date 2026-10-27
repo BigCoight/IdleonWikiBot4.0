@@ -29,8 +29,8 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_place import NpcPlace, PlacementEvidence
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.version import Version
 
 #: Where the page goes.
 REPORT = paths.REPORTS_ROOT / "npc-placement.md"

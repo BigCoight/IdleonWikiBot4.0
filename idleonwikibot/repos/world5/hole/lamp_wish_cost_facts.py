@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world5.hole.lamp_wish_costs import LAMP_WISH_COSTS
 from idleonwikibot.models.world5.hole.lamp_wish_cost import LampWishCost
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class LampWishCostFacts(Repository[LampWishCost]):

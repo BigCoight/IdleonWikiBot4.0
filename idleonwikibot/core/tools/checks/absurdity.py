@@ -38,7 +38,7 @@ from idleonwikibot.core.save.state import load_save
 from idleonwikibot.core.tools.checks.oracle import Game
 from idleonwikibot.core.tools.checks.value_eval import Undecidable
 from idleonwikibot.core.tools.checks.value_page import Unsupported
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Arguments to try a rule with. The game indexes its own tables with small
 #: numbers, and a rule that is fine at 0 and 1 and nonsense at 2 is worth

@@ -45,7 +45,7 @@ from idleonwikibot.core.bonuses.terms import Term, term_nodes
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, MIRRORED, NEGATED
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 
 @dataclass(frozen=True, slots=True, order=True)

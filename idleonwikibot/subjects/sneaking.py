@@ -32,7 +32,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.facts.world7.table_rules import SNEAKING_COST
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
     SneakingGemstone,
@@ -43,9 +43,9 @@ from idleonwikibot.models.world6.sneaking_item import (
     SneakingSymbol,
 )
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts

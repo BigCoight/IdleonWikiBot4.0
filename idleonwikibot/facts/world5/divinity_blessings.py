@@ -24,7 +24,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The game's store each currency is taken from, as the purchase reads it.
 CURRENCIES = {

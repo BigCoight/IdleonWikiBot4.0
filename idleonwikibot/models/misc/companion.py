@@ -6,8 +6,8 @@ from typing import Self
 
 from pydantic import model_validator
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
 
 #: What the game writes in the upgrade's price column for a companion it does
 #: not sell an upgrade for. Measured on 1.20: **87 of the 169 companions carry

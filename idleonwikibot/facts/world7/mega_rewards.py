@@ -38,7 +38,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.code_shapes import operands_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The word each screen draws after a reward's name, and the record it is filed under.
 KINDS = {"_Megafeather": "orion", "_Megafish": "poppy"}

@@ -24,7 +24,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world1.forge_card_drop_repo import ForgeCardDropRepo
 
 #: The collections the examples are worked for: the fewest bars that roll, then

@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.clamworks_upgrade import (
     ClamworksUpgrade as ClamworksUpgradeModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 

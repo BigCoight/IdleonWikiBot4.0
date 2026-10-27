@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world2.alchemy_rules import AlchemyRules as AlchemyRulesModel
-from idleonwikibot.repos.combined import Combined, Join
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 
 #: The one row's key: the primary's.
 KEY = "alchemy"

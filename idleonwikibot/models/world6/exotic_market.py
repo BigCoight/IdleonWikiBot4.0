@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models.base import column as at
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
 class ExoticMarketUpgrade(BonusCurved):

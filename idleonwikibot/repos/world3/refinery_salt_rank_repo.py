@@ -7,8 +7,8 @@ from typing import Any
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import REFINERY_RULES
 from idleonwikibot.models.world3.refinery_salt_rank import RefinerySaltRank
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
 

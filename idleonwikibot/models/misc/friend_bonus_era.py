@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class FriendBonusEra(Model):

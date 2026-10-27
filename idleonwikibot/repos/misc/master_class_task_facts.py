@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.models.misc.master_class_task import MasterClassTask
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The key of the line for every class the chain does not name.
 OTHER = "other"

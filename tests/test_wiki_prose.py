@@ -31,7 +31,7 @@ from idleonwikibot.core.wiki.npc import quest_row
 from idleonwikibot.core.wiki.prose_drift import Change, classify
 from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.scrape import Outcome, PageProse, Target
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 #: A page of the shape the wiki's NPC pages have, small enough to read.
 NPC_PAGE = """\

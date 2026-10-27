@@ -28,8 +28,8 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
-from idleonwikibot.models.types import spaced
-from idleonwikibot.repos.overrides import load, wiki_names
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.overrides import load, wiki_names
 
 #: What a quest with no entry of its own renders as. A single space rather than
 #: nothing, because that is what says *nobody wrote one*.

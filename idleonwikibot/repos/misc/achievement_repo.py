@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.achievement import Achievement
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place, world_names
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place, world_names
 
 #: Achievements come in fixed blocks, one per world, in world order.
 PER_WORLD = 70

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.guild_bonus import GuildBonus as GuildBonusModel
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
 

@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
 

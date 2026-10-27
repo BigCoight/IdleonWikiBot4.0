@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.random_event_reward import RandomEventReward
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming each event's boss, by its name in
 #: `overrides/tables/randolist.toml`. The game reads each event's items from the

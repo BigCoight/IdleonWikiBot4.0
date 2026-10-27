@@ -7,7 +7,7 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.arcade import _bonus_text, arcade_shop_rows
 
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.models.npc.quest_name import QuestName
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 TITLE, NPC, DIFFICULTY, DIALOGUE_INDEX = range(4)
 

@@ -7,13 +7,13 @@ from string import capwords
 from typing import Any
 
 from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES
-from idleonwikibot.models.common.component import Component, component_for
-from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.common.component import Component, component_for
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world2.alchemy_bubble import AlchemyBubble
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load, placeholder_names
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load, placeholder_names
+from idleonwikibot.repos._core.places import Place
 
 #: Columns holding the four ingredient slots, and the columns holding how many
 #: of each. The two runs are not adjacent -- the game puts the description

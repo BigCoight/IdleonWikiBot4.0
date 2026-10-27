@@ -37,13 +37,13 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.repos._core.overrides import save_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_card_repo import pack_cards
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
-from idleonwikibot.repos.overrides import save_indexes
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import chance_text
+from idleonwikibot.subjects._core.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.

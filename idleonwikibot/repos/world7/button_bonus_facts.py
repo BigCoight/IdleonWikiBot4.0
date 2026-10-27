@@ -6,8 +6,8 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world7.button_bonus import ButtonBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 PER_PRESS = "Button_BonusPerTime"
 

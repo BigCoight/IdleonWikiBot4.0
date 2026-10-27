@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.tome_nametag_reset import TOME_NAMETAG_RESET
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.tome import Tome
 
 ACCOUNT = 'a.engine.getGameAttribute("OptionsListAccount")[448]'

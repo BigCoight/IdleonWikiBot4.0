@@ -18,7 +18,7 @@ from idleonwikibot.core.tools.reports.repo_overlap import (
     positional,
     shared_sections,
 )
-from idleonwikibot.repos.overrides import shared_identities
+from idleonwikibot.repos._core.overrides import shared_identities
 
 
 def test_a_key_of_only_digits_is_a_position() -> None:

@@ -15,8 +15,8 @@ from idleonwikibot.models.misc.limited_specials_period import (
     LimitedSpecialsPeriod,
 )
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: An offer's identity within a lineup: its slot and the item it hands over.
 type Offer = tuple[int, str]

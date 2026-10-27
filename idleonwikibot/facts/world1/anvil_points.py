@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import Branch, Fact
 from idleonwikibot.facts.shapes.chain import Chain
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The dispatch function and the branch the chain is.
 BLOCK, KEY = "RunCodeOfType", "Costs2TypeAnvilPA"

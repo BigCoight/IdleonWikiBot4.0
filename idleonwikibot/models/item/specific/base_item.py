@@ -6,10 +6,10 @@ from typing import Self
 
 from pydantic import Field
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.type_gen import TypeGen
-from idleonwikibot.models.item.definition import ItemDefinition
-from idleonwikibot.models.types import Count, DisplayText, TitleText
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.type_gen import TypeGen
+from idleonwikibot.models._core.types import Count, DisplayText, TitleText
 
 
 class BaseItem(Model):

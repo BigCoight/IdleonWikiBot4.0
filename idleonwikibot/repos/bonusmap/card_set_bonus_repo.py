@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.repos.bonusmap.base import BonusMapRepo
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.bonusmap.base import BonusMapRepo
+from idleonwikibot.repos._core.places import Place
 
 
 class CardSetBonusRepo(BonusMapRepo):

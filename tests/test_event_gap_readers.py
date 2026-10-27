@@ -17,12 +17,12 @@ from idleonwikibot.facts.misc.daily_dig import read_daily_dig
 from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
 from idleonwikibot.facts.misc.event_minigames import read_event_screen
 from idleonwikibot.facts.misc.item_uses import read_item_uses
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.misc.daily_dig_facts import DailyDigFacts
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
-from idleonwikibot.repos.version import Version
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
 

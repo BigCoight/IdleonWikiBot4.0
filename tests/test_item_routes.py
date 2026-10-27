@@ -21,7 +21,7 @@ from idleonwikibot.core.tools.reports.item_routes import (
     _walk,
     unclassified,
 )
-from idleonwikibot.repos.overrides import ItemRoute, RouteVerdict, item_routes
+from idleonwikibot.repos._core.overrides import ItemRoute, RouteVerdict, item_routes
 
 ITEMS = frozenset({"Copper", "CardsC8", "EquipmentHats10"})
 

@@ -48,7 +48,7 @@ from idleonwikibot.core.store.release import (
     release,
 )
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core.places import key_of
 
 #: A real 1x1 PNG. Every check in here decodes rather than sniffing eight bytes,
 #: because sniffing eight bytes is what let 16,232 unopenable files through.

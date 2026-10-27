@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world4.breeding_pet_stat import BreedingPetStat
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import listed
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry `BaseBreedChance` reads at a pet's unlock order.
 DIVISORS = "base_chance_breeding_id"

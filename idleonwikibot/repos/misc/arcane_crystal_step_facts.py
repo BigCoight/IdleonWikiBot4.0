@@ -7,9 +7,9 @@ from collections.abc import Mapping
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import ARCANE_RULES, LOG_RULES
 from idleonwikibot.models.misc.arcane_crystal_step import ArcaneCrystalStep
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_whole
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.places import Place
 
 RULE = "ArcaneMapMulti"
 LOG10, LOG2 = "getLOG", "Log2"

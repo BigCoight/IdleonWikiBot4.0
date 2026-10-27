@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from pydantic import SerializeAsAny
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, ShippedName
 from idleonwikibot.models.item.item_set import ItemSet
 from idleonwikibot.models.item.item_source import ItemSource
 from idleonwikibot.models.item.recipe import Recipe
 from idleonwikibot.models.item.specific.base_item import BaseItem
-from idleonwikibot.models.types import Count, ShippedName
 
 
 class Item(Model):

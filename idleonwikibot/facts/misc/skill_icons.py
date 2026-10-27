@@ -12,7 +12,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.misc.skill_icons import SkillIcons
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 SKILL_ICONS = Fact(
     name="skill_icons",

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world6.sneaking_twin import SneakingTwin
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The `NinjaInfo` entries holding one value per character slot.
 UNTIE_BAR_X_OFFSET, START_FLOOR, UNTIE_REQUIRED = section_indexes(

@@ -10,7 +10,7 @@ import pytest
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
     ClamworksScurgeUpgradeRepo,

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.models.enemy.map_scene import MapTransition
-from idleonwikibot.models.types import Count, DisplayText
 
 
 class Map(Model):

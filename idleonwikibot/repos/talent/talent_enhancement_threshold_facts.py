@@ -8,8 +8,8 @@ from idleonwikibot.facts.misc.talent_enhancement_thresholds import (
 from idleonwikibot.models.talent.talent_enhancement_threshold import (
     TalentEnhancementThreshold,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class TalentEnhancementThresholdFacts(Repository[TalentEnhancementThreshold]):

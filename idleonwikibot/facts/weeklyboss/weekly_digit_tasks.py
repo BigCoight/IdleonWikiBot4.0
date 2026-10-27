@@ -20,7 +20,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.weeklyboss.weekly_digit_tasks import WeeklyDigitTasks
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 TASKS = Pieces(
     anchor=Literal("BossTask"),

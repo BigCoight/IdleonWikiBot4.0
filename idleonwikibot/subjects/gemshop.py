@@ -14,11 +14,11 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
-from idleonwikibot.repos.places import Place
+from idleonwikibot.subjects._core.shared import name_key, says
 from idleonwikibot.subjects.card_pack import pack_summary
-from idleonwikibot.subjects.shared import name_key, says
 
 #: Item id prefixes the gem shop uses for its own services rather than for
 #: things the game holds elsewhere. They resolve in the item data and the name

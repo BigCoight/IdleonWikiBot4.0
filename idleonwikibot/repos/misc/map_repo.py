@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.misc.map import Map
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import ignored_enemies, maps_per_world, worlds
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.overrides import ignored_enemies, maps_per_world, worlds
-from idleonwikibot.repos.places import Place
 
 #: The game's word for a map with no AFK monster. Towns, and the maps that are
 #: interface rather than place.

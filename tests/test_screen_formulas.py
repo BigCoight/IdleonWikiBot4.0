@@ -7,8 +7,8 @@ from collections.abc import Callable
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.screen_formulas import enclosing
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_names
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.fractal_island_bonus_facts import FractalIslandBonusFacts
 
 

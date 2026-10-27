@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.tournament_shop_history_repo import HISTORY
 
 

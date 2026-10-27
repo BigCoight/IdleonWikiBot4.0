@@ -15,12 +15,12 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
 from idleonwikibot.facts.world4.kill_time import KILL_TIME
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
@@ -31,8 +31,8 @@ from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
 from idleonwikibot.repos.talent.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_total_bonus_facts import TalentTotalBonusFacts
+from idleonwikibot.subjects._core.shared import name_key, scaling
 from idleonwikibot.subjects.islands import island_title
-from idleonwikibot.subjects.shared import name_key, scaling
 
 
 def _talent_said(text: object) -> str:

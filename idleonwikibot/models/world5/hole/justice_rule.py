@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class JusticeTest(Model):

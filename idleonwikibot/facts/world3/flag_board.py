@@ -22,7 +22,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, strings_equal_to
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: ``Math.floor(t / N)``: a row or column's divisor.
 FLOOR = (

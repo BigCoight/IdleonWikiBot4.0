@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.snail_ranks import SNAIL_RANKS
 from idleonwikibot.models.world5.gaming_snail_rank import GamingSnailRank
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class GamingSnailRankFacts(Repository[GamingSnailRank]):

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.worship_rules import WorshipRules
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rules_repository import RulesRepository
 from idleonwikibot.repos.misc.rando_list_repo import listed
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rules_repository import RulesRepository
 
 #: The one row.
 ONLY = "worship"

@@ -9,7 +9,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import ManifestError
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class Seen(Model):

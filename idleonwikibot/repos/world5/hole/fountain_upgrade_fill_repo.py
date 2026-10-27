@@ -15,9 +15,9 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.world5.hole.fountain_fills import FOUNTAIN_FILLS
 from idleonwikibot.facts.world7.table_rules import FOUNTAIN_RULES
 from idleonwikibot.models.world5.hole.fountain_upgrade_fill import FountainUpgradeFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, Fitted, fitted, number_part
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import FORMATTING, Fitted, fitted, number_part
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 
 #: The ``Holes2`` branches a fill reads that are the player's own state, each with what the screen shows.

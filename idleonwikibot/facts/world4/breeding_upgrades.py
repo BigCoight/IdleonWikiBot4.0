@@ -24,7 +24,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch, Value
 from idleonwikibot.facts.shapes.holes import Int, Number, OneOf
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: An upgrade's level.
 LV = "Breeding[2][$_]"

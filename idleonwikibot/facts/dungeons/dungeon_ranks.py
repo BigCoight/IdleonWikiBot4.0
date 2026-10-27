@@ -22,7 +22,7 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.reading import log
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A rank icon's path, around its rank.
 PREFIX, SUFFIX = "assets/data/Dung_Rank", ".png"

@@ -39,15 +39,15 @@ from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.numbers import exact, figure, whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.subjects._core.shared import chance_text
 from idleonwikibot.subjects.events.boxes import box_table
 from idleonwikibot.subjects.events.uses import use_table
-from idleonwikibot.subjects.shared import chance_text
 
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.

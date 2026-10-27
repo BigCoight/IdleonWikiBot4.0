@@ -28,7 +28,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record, walk
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The dispatch function the odds live inside.
 BLOCK = "RunCodeOfTypeXforThingY"

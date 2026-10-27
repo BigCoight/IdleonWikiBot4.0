@@ -8,20 +8,20 @@ from idleonwikibot.facts.item.anvil_recipe_unlocks import (
     ANVIL_RECIPE_UNLOCKS,
     AnvilRecipeUnlocksRecord,
 )
-from idleonwikibot.models.enums.component_kind import ComponentKind
-from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models._core.component_kind import ComponentKind
+from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.item.anvil_recipe_source import (
     AnvilRecipeSources,
     RecipeSource,
     RecipeSourceKind,
 )
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
 
 #: Stencyl's scene table (id to the scene's name, which is the map's internal name). Absent
 #: where the capture had no packed asset blob; a map unlock is then left out.

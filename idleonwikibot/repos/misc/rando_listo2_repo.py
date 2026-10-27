@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import typing
 
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 
 class RandoListo2Repo(RandoListRepo):

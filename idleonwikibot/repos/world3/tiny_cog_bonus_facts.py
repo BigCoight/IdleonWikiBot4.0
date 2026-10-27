@@ -6,8 +6,8 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world3.tiny_cog_bonus import TINY_COG_BONUS
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.models.world3.tiny_cog_bonus import TinyCogBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The branch of ``_customBlock_ResearchStuff`` that is a Tiny Cog's bonus.
 RULE = "SmallCogBonus"

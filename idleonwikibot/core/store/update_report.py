@@ -37,7 +37,7 @@ from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
 from idleonwikibot.core.store.report import Changelog
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Written beside a build's export, read by the app's report page.
 REPORT_FILE = "update_report.json"

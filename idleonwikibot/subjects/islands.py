@@ -13,7 +13,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
 

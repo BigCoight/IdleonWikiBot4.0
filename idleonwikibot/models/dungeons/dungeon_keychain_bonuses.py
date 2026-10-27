@@ -7,9 +7,9 @@ that. Renaming either class would rename an exported TypeScript interface.
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import ShippedName
 from idleonwikibot.models.dungeons.dungeon_keychain_bonus import DungeonKeychainBonus
-from idleonwikibot.models.types import ShippedName
 
 
 class DungeonKeychainBonuses(Model):

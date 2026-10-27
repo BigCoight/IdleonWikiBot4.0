@@ -123,7 +123,7 @@ def test_a_preview_shows_the_files_and_the_rows_and_writes_nothing(running_serve
 
 def test_a_save_makes_the_repository_list_be_read_again() -> None:
     from idleonwikibot.core.app.labelling_view import forget_repositories
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     all_repositories()
     assert all_repositories.cache_info().currsize == 1

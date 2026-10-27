@@ -22,11 +22,11 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
-from idleonwikibot.repos.places import Place
 
 
 def _drops(source: Source) -> list[dict[str, Any]]:

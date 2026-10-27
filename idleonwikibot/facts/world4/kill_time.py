@@ -35,7 +35,7 @@ from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.world4.kill_time import KillTime
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 SKIP = (
     "GetTalentNumber(1, $talent) > $_ && TalentEnh($enhanced) > $_ && $chance > random.randomFloat()"

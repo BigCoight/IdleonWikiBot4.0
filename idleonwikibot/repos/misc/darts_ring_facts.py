@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.darts_rules import DARTS_RULES
 from idleonwikibot.models.misc.darts_ring import DartsRing
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class DartsRingFacts(Repository[DartsRing]):

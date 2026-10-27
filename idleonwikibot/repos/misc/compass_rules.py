@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.models.misc.compass_rules import CompassRules as CompassRulesModel
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.compass_rules_repo import CompassRulesRepo
-from idleonwikibot.repos.published import published
 
 #: The one row's key: the primary's.
 KEY = "compass"

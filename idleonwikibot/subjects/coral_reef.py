@@ -47,14 +47,14 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
     MENAGERIE_MAX_LEVELS,
 )
 from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.coral_rules import CoralRules
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_swap_facts import CoralKidSwapFacts
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo

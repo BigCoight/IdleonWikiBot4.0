@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.models.world7.jelly_cell import JellyCell
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: The entry of `Research` holding each cell's shape: its slots as offsets from
 #: its core on a grid 18 slots wide, comma-joined.

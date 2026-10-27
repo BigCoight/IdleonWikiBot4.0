@@ -8,15 +8,15 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import load, placeholder_names
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import load, placeholder_names
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import item_field
+from idleonwikibot.subjects._core.shared import item_field
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")

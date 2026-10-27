@@ -34,7 +34,7 @@ from idleonwikibot.core.extract.rolls.reader import RollReader
 from idleonwikibot.core.extract.rolls.tested import tested_statements
 from idleonwikibot.facts.misc.event_boxes import INVENTORY, INVENTORY_ORDER
 from idleonwikibot.facts.roll_leaf import RollLeaf
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The Birthday Card's item id.
 CARD = "Quest25"

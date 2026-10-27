@@ -44,13 +44,13 @@ hand edit survives. A file that states neither check line is refused by
 
 `names/save_indexes/` is one file per save container and
 `names/section_indexes/` one file per shipped section. They read back as one
-list -- nothing above `repos/overrides/` can tell -- and what the split buys
+list -- nothing above `repos/_core/overrides/` can tell -- and what the split buys
 is that a regeneration touching `HolesInfo` cannot rewrite the file holding
 `RANDOlist`. Each has its own `README.md`, which carries the check line.
 
 ## Adding a file
 
-Declare its stem in `FOLDER_OF` in `repos/overrides/loader.py`, in the folder
+Declare its stem in `FOLDER_OF` in `repos/_core/overrides/loader.py`, in the folder
 whose kind of claim it makes, give it its header, and regenerate the folder's
 README. A stem that is not declared is refused rather than searched for in six
 places: a file that could be in any of them is a file nobody has decided about.

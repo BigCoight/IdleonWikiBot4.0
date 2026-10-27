@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import ClassVar, Self
 
-from idleonwikibot.models.common.component import Component, component_for
-from idleonwikibot.models.common.level_curve import BonusCurved
-from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.common.component import Component, component_for
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.types import Count, Numeric, despace
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem
 from idleonwikibot.models.item.specific.tables import stamp_books
-from idleonwikibot.models.types import Count, Numeric, despace
 
 #: How many comma-separated values a stamp's data line holds.
 STAMP_COLUMNS = 13

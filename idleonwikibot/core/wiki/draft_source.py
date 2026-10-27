@@ -28,7 +28,7 @@ from idleonwikibot.core.wiki.subject_draft import (
     subject_class,
     table_options,
 )
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 
 
 def reader_source(path: str) -> str:
@@ -46,7 +46,7 @@ def repo_reference(repo: type[Repository[Any]]) -> tuple[str, list[str]]:
     the declaration, not the class.
     """
     from idleonwikibot.facts.registry import all_facts
-    from idleonwikibot.repos.published import OneRowFacts, published
+    from idleonwikibot.repos._core.published import OneRowFacts, published
 
     if issubclass(repo, OneRowFacts):
         fact = next((one for one in all_facts() if one.publish is not None and published(one) is repo), None)
@@ -55,7 +55,7 @@ def repo_reference(repo: type[Repository[Any]]) -> tuple[str, list[str]]:
             named = next((name for name, value in vars(module).items() if value is fact), None)
             if fact is not None and named:
                 return (f"published({named})", [f"from {module.__name__} import {named}",
-                                                "from idleonwikibot.repos.published import published"])
+                                                "from idleonwikibot.repos._core.published import published"])
         raise ValueError(f"{repo.__name__}: no fact declaration publishes it")
     return repo.__name__, [f"from {repo.__module__} import {repo.__name__}"]
 

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world5.gaming_superbits import GamingSuperbit
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class GamingSuperbitRepo(Repository[GamingSuperbit]):

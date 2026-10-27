@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
 from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.weeklyboss.weekly_trophies import WeeklyTrophies
-from idleonwikibot.repos.combined import Combined, Join
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 
 #: The one row's key: the primary's.
 KEY = "trophies"

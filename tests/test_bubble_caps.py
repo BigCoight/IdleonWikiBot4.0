@@ -11,7 +11,7 @@ from collections.abc import Callable
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world2.bubble_caps import BUBBLE_CAPS
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.alchemy import cauldrons
 
 BUBBLES = 'a.engine.getGameAttribute("DNSM").h.AlchBubbles.h.'

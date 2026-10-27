@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.talent.talent_tree import TalentTree
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 
 #: How many talents a class tab shows, and how many a special tab shows. Both

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world6.farming_rules import FARMING_RULES
 from idleonwikibot.models.world6.farming_land_rank_upgrade import FarmingLandRankUpgrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The `NinjaInfo` entries holding the upgrades, one field each, by position.
 NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED = section_indexes(

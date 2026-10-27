@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.models.dungeons.dungeon_item import DungeonItem
 from idleonwikibot.models.misc.achievement import Achievement
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
-from idleonwikibot.repos.places import Place
 
 #: The row stores rarity as an index into this.
 RARITIES = ("Common", "Uncommon", "Rare", "Epic", "Legendary")

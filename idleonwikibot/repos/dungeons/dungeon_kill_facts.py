@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.dungeons.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.models.dungeons.dungeon_kill import DungeonKill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class DungeonKillFacts(Repository[DungeonKill]):

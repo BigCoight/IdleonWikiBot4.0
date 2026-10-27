@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.construction_shrine import ConstructionShrine
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class ConstructionShrineRepo(Repository[ConstructionShrine]):

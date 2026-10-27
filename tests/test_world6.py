@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
     FarmingMarketUpgradeRepo,
 )

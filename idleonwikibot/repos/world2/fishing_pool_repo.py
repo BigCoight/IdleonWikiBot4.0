@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world2.fish_pool import FishingPoolEntry
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The six parallel lists a pool is made of, in the order the section holds them.
 FISH, EXP, DAMAGE, EFFICIENCY, CARD, CARD_CHANCE = range(6)

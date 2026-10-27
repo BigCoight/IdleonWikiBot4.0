@@ -10,9 +10,9 @@ from idleonwikibot.core.store import history
 from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
 from idleonwikibot.models.misc.event_pet_era import EventPetEra
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.history_runs import runs, stored
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.history_runs import runs, stored
+from idleonwikibot.repos._core.places import Place
 
 #: The two screens, as the record names them.
 KINDS = ("wish", "pet")

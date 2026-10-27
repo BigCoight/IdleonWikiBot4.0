@@ -16,10 +16,10 @@ from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.tournament_division_repo import TournamentDivisionRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.leaderboard_history_repo import LeaderboardHistoryRepo
 
 #: How many recorded days a board waits for before its graph is drawn.

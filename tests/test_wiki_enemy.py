@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.enemy import enemy_data
 from idleonwikibot.subjects.item_source import item_source_data
 

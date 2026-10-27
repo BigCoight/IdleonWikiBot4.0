@@ -45,7 +45,7 @@ from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.core.store.sprites.find import Sheet, sheets
-from idleonwikibot.repos.overrides import path_of
+from idleonwikibot.repos._core.overrides import path_of
 
 #: The file the answers go into.
 GRIDS = path_of("sprite_grids")

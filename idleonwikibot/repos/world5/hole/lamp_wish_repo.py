@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 def wish_values() -> dict[int, list[float]]:

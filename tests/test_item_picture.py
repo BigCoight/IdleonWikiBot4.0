@@ -9,8 +9,8 @@ import pytest
 
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.item import item_data
 
 

@@ -19,9 +19,9 @@ from idleonwikibot.models.misc.event_shop_history import (
     EventShopHistory,
 )
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
 
 
 class EventShopHistoryRepo(Repository[EventShopHistory]):

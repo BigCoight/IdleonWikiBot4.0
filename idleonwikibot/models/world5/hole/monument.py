@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.models.world5.hole.monument_unlock import MonumentUnlock
 

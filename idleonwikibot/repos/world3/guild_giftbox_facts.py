@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.roll_leaf import outcome_fields
 from idleonwikibot.facts.world3.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class GuildGiftboxFacts(Repository[RollOutcome]):

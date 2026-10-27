@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.item.specific.stat_item import StatItem
 from idleonwikibot.models.item.specific.tables import tool_skills
-from idleonwikibot.models.types import Count
 
 
 class ToolItem(StatItem):

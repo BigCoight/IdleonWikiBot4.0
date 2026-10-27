@@ -15,11 +15,11 @@ from pathlib import Path
 import pytest
 from conftest import fake_overrides as build_overrides
 
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.overrides import load, path_of
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
-from idleonwikibot.repos.overrides import load, path_of
-from idleonwikibot.repos.version import Version
 
 ROWS = [
     ["mushG", "frogG", "beanG"],
@@ -58,7 +58,7 @@ def fake_overrides(
     fake = build_overrides(
         tmp_path, copy=("placeholders",), write={"randolist": NAMES}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield fake
     overrides.forget_everything_read()
@@ -195,7 +195,7 @@ def two_sections(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Pa
         copy=("placeholders",),
         write={"randolist": NAMES, "randolisto2": O2_NAMES},
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield fake
     overrides.forget_everything_read()

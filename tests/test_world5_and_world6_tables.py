@@ -8,7 +8,7 @@ the keyed one, and the assertions say which view they count.
 
 from __future__ import annotations
 
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )

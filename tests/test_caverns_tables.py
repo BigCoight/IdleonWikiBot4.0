@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.types import GameText
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo

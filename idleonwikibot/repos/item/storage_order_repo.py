@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.storage_order import StorageOrder
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: Which groups of ``PlayerCapacities`` hold orderings. The section has three:
 #: 0 is the inventory bags, 1 the storage chests, and 2 is the material-bag

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.enums.type_gen import TypeGen
-from idleonwikibot.models.item.definition import ConsumableBlock, ItemDefinition
+from idleonwikibot.models._core.definition import ConsumableBlock, ItemDefinition
+from idleonwikibot.models._core.type_gen import TypeGen
 from idleonwikibot.models.world1.forge_material import ForgeOil, ForgeOre
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX
-from idleonwikibot.repos.places import Place
 
 #: The forge names a bar ``<ore id>`` and this.
 BAR = "Bar"

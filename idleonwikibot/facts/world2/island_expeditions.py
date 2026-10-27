@@ -31,7 +31,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.core.extract.pushed import pushed_at, read_by_the_behaviour
 from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.world7.table_rules import sub_expression
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The islands screen's behaviour.
 ISLANDS = "scripts.ActorEvents_623"

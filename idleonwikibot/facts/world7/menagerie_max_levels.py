@@ -28,8 +28,8 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.misc.max_level_rules import MenagerieMaxLevels
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.max_level_rules import MenagerieMaxLevels
+from idleonwikibot.repos._core.places import Place
 
 #: The Reef screen rewrites one coral's max level when a Menagerie unlock is owned.
 CORAL = Pieces(

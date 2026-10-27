@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.tiered_upgrade import (
+from idleonwikibot.models._core.tiered_upgrade import (
     GrimoireUpgrade,
     TieredUpgrade,
 )
-from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos._core.places import Place
 
 
 class GrimoireUpgradeRepo(TieredUpgradeRepo):

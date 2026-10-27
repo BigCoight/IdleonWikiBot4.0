@@ -8,8 +8,8 @@ from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.models.world3.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: An offset is `[dx, dy]`.
 PAIR = 2

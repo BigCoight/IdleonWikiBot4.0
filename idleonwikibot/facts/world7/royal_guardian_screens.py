@@ -38,7 +38,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.code_shapes import field
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: Where a screen puts the text it is about to draw.
 DRAWN_TEXT = "_DT1"

@@ -28,9 +28,10 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_name, world_title
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
-from idleonwikibot.models.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
@@ -42,8 +43,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import chance_text
+from idleonwikibot.subjects._core.shared import chance_text
 
 #: The suffix the recipe items' names carry: ``Beginner Recipe``.
 RECIPE = " Recipe"

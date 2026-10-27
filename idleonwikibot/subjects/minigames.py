@@ -30,11 +30,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import MINIGAME_COSTS
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.darts_ring_facts import DartsRingFacts
 from idleonwikibot.repos.misc.darts_streak_facts import DartsStreakFacts
 from idleonwikibot.repos.misc.darts_wind_facts import DartsWindFacts
 from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
-from idleonwikibot.repos.places import Place
 
 #: Each minigame's upgrade price, read with an upgrade's level as ``L``.
 COSTS = {

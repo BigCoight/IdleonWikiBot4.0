@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.world6.sneaking_item import (
     FOR_KIND,
@@ -13,9 +13,9 @@ from idleonwikibot.models.world6.sneaking_item import (
     SneakingGemstone,
     SneakingItem,
 )
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import listed
-from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry holding each gemstone's bonus text, in gemstone order.
 GEMSTONE_BONUSES = "ninja_upgrade_bonus_desc"

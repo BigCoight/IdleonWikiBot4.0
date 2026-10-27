@@ -42,7 +42,10 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
@@ -52,9 +55,6 @@ from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
 

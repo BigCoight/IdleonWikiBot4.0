@@ -16,9 +16,9 @@ from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )

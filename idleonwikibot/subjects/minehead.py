@@ -26,10 +26,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade

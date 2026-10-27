@@ -19,10 +19,10 @@ from idleonwikibot.facts.misc.game_math import GAME_MATH
 from idleonwikibot.facts.world5.hole.bell_method_odds import BELL_METHOD_ODDS
 from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
 from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES
-from idleonwikibot.models.types import shipped, spaced
+from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
 from idleonwikibot.repos.world5.hole.bell_bonus_repo import BellBonusRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo

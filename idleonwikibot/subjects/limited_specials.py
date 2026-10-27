@@ -22,10 +22,10 @@ from idleonwikibot.core.wiki.numbers import exact
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOffer
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
-from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.gemshop import (
     PLACEHOLDER_IDS,
     UNLIMITED,

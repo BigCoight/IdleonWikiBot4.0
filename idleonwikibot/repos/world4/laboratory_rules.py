@@ -7,8 +7,8 @@ from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
 from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world4.jewel_rules import JewelRules
-from idleonwikibot.repos.combined import Combined, Join
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 
 #: The one row's key: the primary's.
 KEY = "jewels"

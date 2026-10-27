@@ -19,7 +19,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.repos.renamed import current_keyed
+from idleonwikibot.repos._core.renamed import current_keyed
 
 
 class _Missing:

@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.repos.renamed import current_repository
+from idleonwikibot.repos._core.renamed import current_repository
 
 ROOT = paths.REPO_ROOT
 
@@ -232,7 +232,7 @@ def group_for(reason: str) -> str:
 def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
     """Every source repository in one bucket, and the 4.0 repositories with no source."""
     from idleonwikibot.core.tools.port.port import candidates, survey
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     triage = load_map()
     found = candidates(source)

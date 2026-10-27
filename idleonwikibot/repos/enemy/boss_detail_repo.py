@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.enemy.boss_details import BossAttack, BossDetails
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import boss_attacks, bosses, difficulties
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import boss_attacks, bosses, difficulties
+from idleonwikibot.repos._core.places import Place
 
 #: Lists at the start of a boss's row, one per statistic, each holding the three
 #: difficulties in order.

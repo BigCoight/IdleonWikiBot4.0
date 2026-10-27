@@ -9,8 +9,8 @@ from idleonwikibot.models.talent.talent_bonus_rule import (
     TalentBuff,
     TalentCast,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class TalentBonusRuleFacts(Repository[TalentBonusRule]):

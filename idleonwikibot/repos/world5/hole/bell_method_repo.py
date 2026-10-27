@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bell_method import BellMethod
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The base costs (``BellCosts``), the texts, and the multipliers

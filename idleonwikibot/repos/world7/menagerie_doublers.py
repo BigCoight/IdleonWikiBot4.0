@@ -15,7 +15,7 @@ from typing import Any
 
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_DOUBLER_RULES
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 
 LEFT, OWNED = "LEFT", "Owned"

@@ -10,12 +10,12 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
 from idleonwikibot.facts.world7.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
-from idleonwikibot.models.common.level_curve import fit_level_curve
+from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import (
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.screen_fill import (
     FORMATTING,
     level_list,
     list_entry,

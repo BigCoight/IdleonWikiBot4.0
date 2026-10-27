@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.justice_rule import JusticeRule
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world5.hole.bravery_overflow_name_facts import (
     BraveryOverflowNameFacts,
 )

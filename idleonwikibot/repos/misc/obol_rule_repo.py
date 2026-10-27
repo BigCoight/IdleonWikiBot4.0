@@ -8,9 +8,9 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.misc.obol_rules import OBOL_RULES
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.obol_rule import ObolRule
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.places import Place
 
 #: The obols' ``typeGen`` share this prefix.
 OBOL = "aObol"

@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world5.gaming_mutation import GamingMutation
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
-from idleonwikibot.repos.places import Place
 
 #: The `RandoListo2` entry holding the descriptions, by the name
 #: `overrides/tables/randolisto2.toml` gives it and verifies on every load.

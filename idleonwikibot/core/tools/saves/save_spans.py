@@ -55,8 +55,8 @@ from idleonwikibot.core.extract.writes import (
 from idleonwikibot.core.naming.collect import spelled_slots
 from idleonwikibot.core.save.evidence import Corpus, load_corpus, shape_of
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.repos.overrides import SaveIndex, save_indexes, save_spans
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import SaveIndex, save_indexes, save_spans
+from idleonwikibot.repos._core.version import Version
 
 #: How many of a run's functions, comparisons or constants a dossier quotes. Past
 #: this the list stops being something a reader checks and becomes something they

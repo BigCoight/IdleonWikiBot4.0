@@ -7,7 +7,7 @@ build whose deciphered rule no longer contains it is a port that would publish t
 from __future__ import annotations
 
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 
 def declared() -> list[tuple[str, str, list[str]]]:

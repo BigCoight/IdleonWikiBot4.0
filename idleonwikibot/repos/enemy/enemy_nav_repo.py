@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.card.card import Card
 from idleonwikibot.models.enemy.enemy_nav import EnemyNav
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import crystals, nav_categories
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import crystals, nav_categories
-from idleonwikibot.repos.places import Place
 
 #: Internal names beginning with this are the crystal variants themselves, which
 #: have no crystal of their own.

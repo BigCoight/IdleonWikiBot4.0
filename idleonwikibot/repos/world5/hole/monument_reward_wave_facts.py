@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world5.hole.monument_reward_waves import MONUMENT_REWARD_WAVES
 from idleonwikibot.models.world5.hole.monument_reward_wave import MonumentRewardWave
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class MonumentRewardWaveFacts(Repository[MonumentRewardWave]):

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bolaia_study import BolaiaStudy
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The caverns' names, the study bonus texts, and the value per study level.

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, Numeric, ShippedName
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, Numeric, ShippedName
 
 
 class DungeonEnemy(Model):

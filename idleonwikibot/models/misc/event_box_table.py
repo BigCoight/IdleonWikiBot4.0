@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.misc.event_box_outcome import SpawnedStat
-from idleonwikibot.models.types import Count, Numeric
 
 
 class BoxAmount(Model):

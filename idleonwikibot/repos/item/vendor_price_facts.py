@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.item.vendor_buy_price import VENDOR_BUY_PRICE
 from idleonwikibot.models.item.vendor_price import VendorPrice
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row.
 ONLY = "price"

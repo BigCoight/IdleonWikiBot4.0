@@ -8,9 +8,9 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world6.beanstalk_bonus import BEANSTALK_BONUS
 from idleonwikibot.facts.world7.table_rules import LOG_RULES
 from idleonwikibot.models.world6.beanstalk_food import BeanstalkFood
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.places import Place
 
 RULE = "Beanstalk"
 LOG10 = "getLOG"

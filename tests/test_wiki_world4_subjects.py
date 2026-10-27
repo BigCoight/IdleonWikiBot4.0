@@ -11,7 +11,7 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import cooking
 from idleonwikibot.subjects.breeding import Breeding
 from idleonwikibot.subjects.laboratory import Laboratory, both

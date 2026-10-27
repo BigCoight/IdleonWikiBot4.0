@@ -11,7 +11,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.scurge_kill import ScurgeKill
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 SCURGE_KILL = Fact(
     name="scurge_kill",

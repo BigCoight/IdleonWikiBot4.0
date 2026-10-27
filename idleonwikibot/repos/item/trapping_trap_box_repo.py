@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.item.trap_box import TrapBox, TrapBoxTime
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `TrapBoxInfo` row.
 TIME, QTY, MULTIPLIER, KIND = range(4)

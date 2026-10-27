@@ -32,15 +32,15 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES, VAULT_MOST_RULE
 from idleonwikibot.facts.world7.table_rules import GLIMBO_COST
-from idleonwikibot.models.misc.max_level_rules import VaultMax, VaultMost
-from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.max_level_rules import VaultMax, VaultMost
+from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.misc.upgrades.vault_most_upgrade_repo import VaultMostUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 from idleonwikibot.subjects.bonuses import grant_entries
 

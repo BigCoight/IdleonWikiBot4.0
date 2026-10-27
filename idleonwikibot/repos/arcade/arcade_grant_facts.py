@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.arcade.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.models.arcade.arcade_grant import ArcadeGrant
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class ArcadeGrantFacts(Repository[ArcadeGrant]):

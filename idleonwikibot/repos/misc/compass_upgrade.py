@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.compass_upgrade import (
     CompassUpgrade as CompassUpgradeModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 

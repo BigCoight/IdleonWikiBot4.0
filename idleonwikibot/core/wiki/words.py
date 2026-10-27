@@ -1,6 +1,6 @@
 """English the bot writes into pages: lists of names.
 
-Game text goes through :func:`idleonwikibot.models.types.spaced`; this is for the
+Game text goes through :func:`idleonwikibot.models._core.types.spaced`; this is for the
 bot's own sentences.
 """
 

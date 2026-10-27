@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world1.forge_card_drop import read_forge_card_drop
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCardTab
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world1.forge_card_drop_repo import ForgeCardDropRepo
 from idleonwikibot.subjects import forging
 

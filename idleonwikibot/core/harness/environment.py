@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.save.state import Fragment, SaveState
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Attributes the game holds as a cache rather than as data. Empty is the right
 #: answer for these and is not an invented one.

@@ -10,10 +10,10 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.task_repo import TaskRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import tasks
 from idleonwikibot.subjects.tasks import Tasks
 

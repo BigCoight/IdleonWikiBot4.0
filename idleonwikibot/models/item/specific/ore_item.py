@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.item.definition import ItemDefinition
+from idleonwikibot.models._core.definition import ItemDefinition
 from idleonwikibot.models.item.specific.desc_item import DescItem
 
 

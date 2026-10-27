@@ -45,7 +45,7 @@ from typing import Any
 
 from idleonwikibot.core.save.dating import served_version, taken_at
 from idleonwikibot.core.save.state import SaveState, load_save
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: A word shorter than this matches by accident. Shared with
 #: ``tools/save_slots``, which uses the same length for the same reason.

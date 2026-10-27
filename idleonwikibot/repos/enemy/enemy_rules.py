@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemy.enemy_rules import EnemyRules as EnemyRulesModel
-from idleonwikibot.repos.combined import Combined, Join
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.published import published
 
 #: The one row's key: the primary's.
 KEY = "enemies"

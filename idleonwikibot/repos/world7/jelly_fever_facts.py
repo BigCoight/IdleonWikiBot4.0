@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.models.world7.jelly_fever import JellyFever
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class JellyFeverFacts(Repository[JellyFever]):

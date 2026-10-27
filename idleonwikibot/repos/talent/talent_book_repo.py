@@ -50,18 +50,21 @@ from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
 from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
 from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
-from idleonwikibot.models.enums.component_kind import ComponentKind
-from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.component_kind import ComponentKind
+from idleonwikibot.models._core.drop_kind import DropKind
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.talent.talent_book import (
     TalentBook,
     TalentBooks,
     book_level,
     book_slot,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.drop_tables import DropTableReads
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.drop_tables import DropTableReads
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import code_grant_names
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
@@ -73,15 +76,12 @@ from idleonwikibot.repos.item.item_source_repo import (
     SCENES_SECTION,
     rolled_chance,
 )
-from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import code_grant_names
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,

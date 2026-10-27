@@ -6,8 +6,8 @@ from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world7.table_rules import ANVIL_RULES
 from idleonwikibot.models.world1.anvil_point_cost import AnvilPointCost
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The record holding a point's cost and the most points drops buy.
 COST = "Costs2"

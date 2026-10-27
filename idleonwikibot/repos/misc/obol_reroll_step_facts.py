@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.obol_reroll import OBOL_REROLL
 from idleonwikibot.models.misc.obol_reroll_step import ObolRerollStep
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class ObolRerollStepFacts(Repository[ObolRerollStep]):

@@ -15,8 +15,8 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import royal_armory
 from idleonwikibot.subjects.royal_armory.fills import without_saved
 

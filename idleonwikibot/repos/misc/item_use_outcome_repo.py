@@ -8,9 +8,9 @@ from typing import Any
 from idleonwikibot.facts.misc.item_uses import ITEM_USES
 from idleonwikibot.facts.roll_leaf import ItemFamily, RolledNumber, outcome_fields
 from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 
 #: A computed item that is a random pick from one `RANDOlist` entry. Matched
 #: against the code fact's own text of the expression, not the bundle.

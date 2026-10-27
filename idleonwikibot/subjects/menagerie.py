@@ -34,7 +34,7 @@ from idleonwikibot.models.world7.menagerie import (
     MenagerieRank,
     MenagerieUnlock,
 )
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_jelly_repo import (
     MenagerieJellyPanelRepo,

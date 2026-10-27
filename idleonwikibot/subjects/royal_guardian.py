@@ -29,14 +29,14 @@ from idleonwikibot.core.wiki.cost_formula import at, floored_below, number
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.overrides import is_placeholder
+from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.statue import Statue
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.overrides import is_placeholder
-from idleonwikibot.repos.places import ALL_SYSTEMS, Place
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 from idleonwikibot.repos.world7.orblet_market_upgrade import OrbletMarketUpgrade

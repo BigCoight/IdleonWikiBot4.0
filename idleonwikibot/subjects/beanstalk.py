@@ -14,7 +14,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world6.beanstalk_food_repo import BeanstalkFoodRepo
 
 #: Where a golden food's text puts its amount.

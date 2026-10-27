@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:

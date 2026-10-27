@@ -16,7 +16,7 @@ from idleonwikibot.core.store.blobs import BlobMismatch, BlobStore
 from idleonwikibot.core.store.capture import CaptureError, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.report import build_changelog
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core.places import key_of
 
 # ----------------------------------------------------------------------
 # fixtures: the smallest live tree a capture can read

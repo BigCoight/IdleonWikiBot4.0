@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 #: How a key is compared with the field it indexes. Numbers are compared as the
 #: game writes them, so 10 and "10" are one key.

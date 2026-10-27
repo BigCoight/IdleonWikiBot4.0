@@ -9,8 +9,8 @@ from idleonwikibot.models.world4.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )
 from idleonwikibot.models.world4.breeding_territory_enemy import ENEMY_WIDTH, MAX_ENEMIES
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The column after the five enemy groups.
 X1 = 20

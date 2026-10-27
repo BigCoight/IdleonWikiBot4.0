@@ -19,7 +19,7 @@ from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node, branch_rule
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The gates, by the block they call and the key they ask it.
 GATES = {("GamingStatType", "SuperBitType"): "superbit", ("Ninja", "EmporiumBonus"): "emporium"}

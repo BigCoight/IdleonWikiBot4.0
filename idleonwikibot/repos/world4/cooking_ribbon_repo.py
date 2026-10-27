@@ -6,10 +6,10 @@ import math
 
 from idleonwikibot.facts.world4.ribbon_rules import RIBBON_RULES
 from idleonwikibot.models.world4.cooking_ribbon import CookingRibbon
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 
 

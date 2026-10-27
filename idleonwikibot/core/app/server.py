@@ -120,7 +120,7 @@ class ArchiveServer(ThreadingHTTPServer):
 
     def _warm_up(self) -> None:
         from idleonwikibot.facts.registry import all_facts
-        from idleonwikibot.repos.registry import all_repositories
+        from idleonwikibot.repos._core.registry import all_repositories
 
         try:
             all_repositories()

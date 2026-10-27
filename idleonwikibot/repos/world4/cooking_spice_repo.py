@@ -7,9 +7,9 @@ import math
 from idleonwikibot.facts.world4.cooking_spices import COOKING_SPICES
 from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES
 from idleonwikibot.models.world4.cooking_spice import CookingSpice
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
     BreedingTerritoryFightRepo,
 )

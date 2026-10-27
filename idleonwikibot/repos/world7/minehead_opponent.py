@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.minehead_opponent import (
     MineheadOpponent as MineheadOpponentModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
     MineheadOpponentFightRepo,
 )

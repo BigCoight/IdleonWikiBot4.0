@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import DisplayText, Numeric
 from idleonwikibot.models.enums.ability_type import AbilityType
-from idleonwikibot.models.types import DisplayText, Numeric
 
 
 class BreedingGene(Model):

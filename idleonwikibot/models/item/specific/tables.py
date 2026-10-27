@@ -5,17 +5,17 @@ This module exists to be the *only* place under `models/` that names
 architecture's rule -- a model must never reach for a repository -- is what
 keeps the stages separable. These tables are not a repository: they are
 `overrides/tables/item_tables.toml`, hand-written vocabulary the game never states,
-in the same category as `models/common/component.py`'s hardcoded block names.
+in the same category as `models/_core/common/component.py`'s hardcoded block names.
 
 The import is still in the wrong direction, and the reason is that
-`repos/overrides/` is override *loading* rather than repository code and has
+`repos/_core/overrides/` is override *loading* rather than repository code and has
 simply never moved out of that package. When it does, this module is the one
 line that changes.
 """
 
 from __future__ import annotations
 
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     card_sets,
     obol_families,
     pouches,

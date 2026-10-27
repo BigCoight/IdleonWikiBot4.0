@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS
 from idleonwikibot.models.dungeons.dungeon_flurbo_shop import DungeonFlurboShop
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class DungeonFlurboShopRepo(Repository[DungeonFlurboShop]):

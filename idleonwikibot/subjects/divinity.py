@@ -40,12 +40,12 @@ from idleonwikibot.core.wiki.max_levels import OWNED, max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import DIVINITY_BLESSING_RULE
-from idleonwikibot.models.common.level_curve import LevelCurve
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world5.divinity_god import DivinityGod
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,

@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
-from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )

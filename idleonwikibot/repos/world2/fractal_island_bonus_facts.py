@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world2.fractal_island import FRACTAL_ISLAND
 from idleonwikibot.models.world2.fractal_island_bonus import FractalIslandBonus
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class FractalIslandBonusFacts(Repository[FractalIslandBonus]):

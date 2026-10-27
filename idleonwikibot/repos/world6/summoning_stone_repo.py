@@ -6,9 +6,9 @@ import re
 
 from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models.world6.summoning_stone import SummoningStone
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
 
 #: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_heart import BreedingHeart
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import least_real
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.code_rules import least_real
+from idleonwikibot.repos._core.places import Place
 
 MULTI, HEART = "2ndMulti", "heart"
 

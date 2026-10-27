@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models._core.common.component import Component, component_for
 from idleonwikibot.models.item.recipe import DetailedComponent, DetailedRecipe, Recipe
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
 
 
 class AnvilRecipeRepo(Repository[Recipe]):

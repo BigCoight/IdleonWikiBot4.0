@@ -7,8 +7,8 @@ from typing import Any
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingCost
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
 COST, ODDS = "OfferingCost", "OfferingOdds"

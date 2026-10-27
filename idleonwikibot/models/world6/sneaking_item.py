@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
-from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 #: How wide a row is when the game omits its last column. Hats and the two
 #: hand-slot kinds ship five columns; charms, gemstones and symbols ship six.

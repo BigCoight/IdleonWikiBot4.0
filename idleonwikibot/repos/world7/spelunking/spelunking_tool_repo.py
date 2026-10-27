@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking_tool import SpelunkingTool
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.entries import in_step
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.entries import in_step
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The entries of `Spelunky` read at the selected tool.
 NAME, REACH, STRENGTH, STAMINA = section_indexes(

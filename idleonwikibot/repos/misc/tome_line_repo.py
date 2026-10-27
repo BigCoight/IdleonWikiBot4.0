@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.models.enums.tome_scaling import BY_INDEX
 from idleonwikibot.models.misc.tome_line import TomeLine
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import section_index
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `Tome` row.
 NAME, KEY_QUANTITY, SCALING, TOTAL_VALUE, DECIMAL_DISPLAY, DESCRIPTION = range(6)

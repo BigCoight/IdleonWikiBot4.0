@@ -19,8 +19,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
-from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 from idleonwikibot.subjects import sushi_station
@@ -175,7 +175,7 @@ def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
 
 
 def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
-    from idleonwikibot.repos.screen_fill import level_list, number_and_unit
+    from idleonwikibot.repos._core.screen_fill import level_list, number_and_unit
 
     multiplier = 'y.replace(""+k._customBlock_NotateNumber(m._customBlock_Minehead("BluecrownMulti",0,0),"MultiplierInfo"),"#","")+"x"'
     assert number_and_unit(multiplier) == ('m._customBlock_Minehead("BluecrownMulti",0,0)', "x")
@@ -323,7 +323,7 @@ def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Versi
 
 
 def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> None:
-    from idleonwikibot.repos.screen_fill import list_entry, pieces
+    from idleonwikibot.repos._core.screen_fill import list_entry, pieces
 
     entry = ('y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Research[9]'
              '[c.asNumber(a.engine.getGameAttribute("Research")[8][2])+1|0]),",","x")')

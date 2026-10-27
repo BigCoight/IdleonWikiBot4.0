@@ -44,8 +44,8 @@ from idleonwikibot.core.wiki.subject_draft import (
     published_as,
 )
 from idleonwikibot.paths import REPO_ROOT
-from idleonwikibot.repos import registry
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core import registry
+from idleonwikibot.repos._core.version import Version
 
 #: Where a subject's module goes, in a checkout.
 SUBJECTS = Path("idleonwikibot") / "subjects"
@@ -175,7 +175,7 @@ import json
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.{module} import {name}
 
 

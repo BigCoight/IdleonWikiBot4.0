@@ -8,9 +8,9 @@ from typing import Any
 
 from idleonwikibot.core.diff.presentation.words import PLACEHOLDER, words
 from idleonwikibot.core.diff.subjects import SubjectKind
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import placeholder_names
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import placeholder_names
 
 #: What every repository class in this project is called at the end of its name.
 #: Dropped from a qualifier, because the answer a reader wants is `Companion`

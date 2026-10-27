@@ -30,7 +30,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.misc.frame_rules import FrameRules
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.places import Place
 
 FRAME = Int(0, 999)
 ODDS = Int(1, 1000)

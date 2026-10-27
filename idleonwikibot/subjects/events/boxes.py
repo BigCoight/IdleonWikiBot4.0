@@ -17,10 +17,10 @@ from idleonwikibot.models.misc.event_box_table import (
     BoxRow,
     EventBoxTable,
 )
+from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.misc.event_box_fold import BoxRefused
 from idleonwikibot.repos.misc.event_box_table_repo import EventBoxTableRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.overrides import load
 
 #: The scene names the opening code tests, as a page names them.
 SCENES = {"Colosseum": "the Colosseum"}

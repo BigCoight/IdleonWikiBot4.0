@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.types import Numeric
 
 
 class TimelySource(Model):

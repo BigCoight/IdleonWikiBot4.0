@@ -24,7 +24,7 @@ from idleonwikibot.repos.world7.spelunking.spelunking_page_read_facts import (
     CAP,
     SpelunkingPageReadFacts,
 )
-from idleonwikibot.subjects.shared import name_key, scaling
+from idleonwikibot.subjects._core.shared import name_key, scaling
 
 
 def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:

@@ -6,8 +6,8 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world3.worship_enemies import WORSHIP_ENEMIES
 from idleonwikibot.facts.world7.table_rules import WORSHIP_MOB_RULES
 from idleonwikibot.models.world3.worship_enemy import WorshipEnemy, WorshipScreen
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 HEALTH = "WorshipMobHpMulti"
 

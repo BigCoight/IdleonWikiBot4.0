@@ -7,9 +7,9 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.places import Place
-from idleonwikibot.subjects.shared import name_key
+from idleonwikibot.subjects._core.shared import name_key
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.

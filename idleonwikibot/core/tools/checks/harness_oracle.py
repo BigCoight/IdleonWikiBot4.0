@@ -48,7 +48,7 @@ from idleonwikibot.core.harness import environment, run
 from idleonwikibot.core.save.dating import served_version, taken_at
 from idleonwikibot.core.save.evidence import newest_save
 from idleonwikibot.core.tools.checks.oracle import Recorded, compare, read_answers
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: The verdicts, in the order a reader should meet them: what could not be
 #: checked, then what was checked and differed, then what agreed.

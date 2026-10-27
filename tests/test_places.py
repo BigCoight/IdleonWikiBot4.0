@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
-from idleonwikibot.repos import places
-from idleonwikibot.repos.places import ALL_SYSTEMS, Place, PlaceError, resolve
-from idleonwikibot.repos.registry import all_repositories, by_name
-from idleonwikibot.repos.renamed import current_key
+from idleonwikibot.repos._core import places
+from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, PlaceError, resolve
+from idleonwikibot.repos._core.registry import all_repositories, by_name
+from idleonwikibot.repos._core.renamed import current_key
 
 
 def test_every_repository_has_a_place_the_taxonomy_lists() -> None:

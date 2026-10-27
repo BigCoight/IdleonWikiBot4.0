@@ -38,22 +38,22 @@ from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
 from idleonwikibot.models.numbers import positional as number
+from idleonwikibot.repos._core.overrides import (
+    bosses,
+    difficulties,
+    maps_per_world,
+    worlds,
+)
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.overrides import (
-    bosses,
-    difficulties,
-    maps_per_world,
-    worlds,
-)
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
-from idleonwikibot.subjects.shared import multiplier
+from idleonwikibot.subjects._core.shared import multiplier
 
 #: The wiki's name for the first difficulty; the game names only the others.
 FIRST = "Normal"

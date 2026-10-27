@@ -6,7 +6,7 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.rule_text import level_formula
 
 #: The rules' inputs: ``t`` the list (0 missions, 1 unlocks, 2 boosts), ``i`` the row.
 INPUTS = ("t", "i")

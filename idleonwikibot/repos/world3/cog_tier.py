@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.boost_cog_tier import BoostCogTier
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogTierRepo
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 

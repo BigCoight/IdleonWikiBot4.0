@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
 
 class EquinoxUpgrade(Model):

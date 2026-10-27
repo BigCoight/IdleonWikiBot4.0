@@ -6,8 +6,8 @@ from typing import Any
 
 from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN, TURN, EventScreenRecord
 from idleonwikibot.models.misc.event_minigame_prize import EventMinigamePrize
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class EventMinigamePrizeFacts(Repository[EventMinigamePrize]):

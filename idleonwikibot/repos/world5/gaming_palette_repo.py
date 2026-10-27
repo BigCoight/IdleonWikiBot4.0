@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import GamingPaletteRuleFacts
 

@@ -8,8 +8,8 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world5.gaming_pictures import SEASHELL_PICTURES
 from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world5.gaming_seashell_rank import GamingSeashellRank
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 RULE = "ShellRankREQ"
 

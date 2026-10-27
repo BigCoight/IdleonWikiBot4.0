@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.shims import REGISTERED_BY
 from idleonwikibot.models.item.item_detail import ItemDetail
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: Item definitions are split across numbered modules, and the game keeps adding
 #: them: there is no `ItemDefinitions1`, and 1.19 introduced a sixth. A

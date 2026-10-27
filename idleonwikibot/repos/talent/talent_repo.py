@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.talent.talent import Talent
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import listed
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.active_talent_repo import ActiveTalentRepo, move_key
 from idleonwikibot.repos.talent.talent_detail_repo import TalentDetailRepo
 from idleonwikibot.repos.talent.talent_enhancement_repo import TalentEnhancementRepo

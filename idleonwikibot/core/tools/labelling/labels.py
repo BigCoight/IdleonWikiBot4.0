@@ -24,7 +24,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from idleonwikibot.core.tools.labelling.shapes import PRESETS, SEPARATORS, Shape
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The types a column may take, by the name `models.types` (or Python) gives them.
 TYPES = ("DisplayText", "str", "Count", "Numeric", "Flag")

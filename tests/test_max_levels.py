@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core.published import published
 
 
 def test_each_rule_is_a_base_and_its_sources_with_their_multipliers(cut_source: Source) -> None:

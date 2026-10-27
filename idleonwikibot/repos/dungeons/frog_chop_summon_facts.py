@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.dungeons.frog_chop_summon import FrogChopSummon
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The key of the arm for every stage the chain does not name.
 OTHER = "other"

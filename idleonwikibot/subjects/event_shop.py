@@ -22,9 +22,9 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.event_shop_history_repo import EventShopHistoryRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
-from idleonwikibot.repos.places import Place
 
 
 class ShopRefused(ValueError):

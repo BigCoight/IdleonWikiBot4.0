@@ -27,11 +27,11 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, scaling_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus import GuildBonus
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
-from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
 

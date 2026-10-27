@@ -13,7 +13,7 @@ from idleonwikibot.core.tools.scenes.animated_crop import Cut, cuts
 from idleonwikibot.core.wiki import animation_files
 from idleonwikibot.core.wiki.animation_files import manifest, npc_file, wiki_file_of
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 EXPORTED = GENERATED_ROOT / "exported"
 

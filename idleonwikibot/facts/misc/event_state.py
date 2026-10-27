@@ -32,7 +32,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import scan
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The server variable naming the running event.
 ACTIVE = "EventActive"

@@ -24,7 +24,8 @@ from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_title
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
 from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
@@ -34,7 +35,6 @@ from idleonwikibot.repos.misc.achievement_task_facts import AchievementTaskFacts
 from idleonwikibot.repos.misc.task_repo import TaskRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
-from idleonwikibot.repos.places import Place
 
 #: How many of a world's rows are tasks; the rest are its daily tasks.
 TASKS_PER_WORLD = 8

@@ -41,7 +41,7 @@ from idleonwikibot.core.tools.port import declared_differences as declarations
 from idleonwikibot.core.tools.port import port_coverage, ts_declarations, ts_values
 from idleonwikibot.core.tools.port.ts_declarations import Side, read
 from idleonwikibot.core.tools.port.ts_values import Verdict
-from idleonwikibot.repos.renamed import current_repository
+from idleonwikibot.repos._core.renamed import current_repository
 
 #: Where the report goes.
 REPORT = paths.REPORTS_ROOT / "typescript-against-3.0.md"

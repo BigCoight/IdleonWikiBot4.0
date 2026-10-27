@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
-from idleonwikibot.repos.overrides import load, placeholder_names
+from idleonwikibot.repos._core.overrides import load, placeholder_names
 
 if TYPE_CHECKING:
     from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import (

@@ -58,7 +58,7 @@ from idleonwikibot.core.wiki.changelog_page.page import (
 )
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.facts.registry import absent_from
-from idleonwikibot.repos.overrides import wiki_names
+from idleonwikibot.repos._core.overrides import wiki_names
 
 #: The stored change's own layout. A file written at another is compared again.
 FORMAT = 1

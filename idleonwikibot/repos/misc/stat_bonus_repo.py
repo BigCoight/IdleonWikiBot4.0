@@ -32,12 +32,12 @@ from idleonwikibot.models.misc.stat_bonus import (
     StatBonusTarget,
     StatBonusTerm,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.loader import Loader
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.registry import all_repositories
 
 #: A rule is a stat when this many of its own terms read game rows. One is
 #: enough: Gaming's evolution chance reads one row (a crop scientist bonus)

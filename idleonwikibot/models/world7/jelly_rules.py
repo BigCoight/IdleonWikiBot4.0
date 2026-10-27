@@ -5,8 +5,8 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Numeric
 
 
 class JellyRules(Model):

@@ -18,7 +18,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Filled, Fills
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 def _record(filled: Filled) -> Record:

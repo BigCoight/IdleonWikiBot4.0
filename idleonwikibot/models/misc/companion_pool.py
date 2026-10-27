@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count
 
 #: How many rarity bands a pulled pool has. The game writes five cut points per
 #: pool and the wiki colours its table in five, which is the same five.

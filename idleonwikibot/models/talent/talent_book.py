@@ -6,10 +6,10 @@ from typing import Any
 
 from pydantic import model_validator
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.types import Numeric
 
 
 def book_slot(code: str) -> int | None:

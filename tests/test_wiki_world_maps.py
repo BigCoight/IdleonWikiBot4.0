@@ -13,7 +13,7 @@ from PIL import Image
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.wiki import world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 RED, GREEN, BLUE = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
 #: The small font fixture's rectangles for the area and town glyphs.

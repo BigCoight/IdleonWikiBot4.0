@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world7.minehead_glimbo_trade import MineheadGlimboTrade
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.entries import in_step
-from idleonwikibot.repos.overrides import section_indexes
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.entries import in_step
+from idleonwikibot.repos._core.overrides import section_indexes
+from idleonwikibot.repos._core.places import Place
 
 #: The entries of `Research` read in step.
 ITEM, COST_GROWTH, VAULT_UPGRADE, VAULT_RAISE_BOOSTED = section_indexes(

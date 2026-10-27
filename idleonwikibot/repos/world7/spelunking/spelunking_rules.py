@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.spelunking.spelunking_rules import (
     SpelunkingRules as SpelunkingRulesModel,
 )
-from idleonwikibot.repos.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos.world7.spelunking.spelunking_auto_mode_repo import (
     SpelunkingAutoModeRepo,
 )

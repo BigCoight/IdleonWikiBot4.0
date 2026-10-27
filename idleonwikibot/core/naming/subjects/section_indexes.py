@@ -29,7 +29,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
 )
 from idleonwikibot.core.tools.reports.index_atlas import Entry
-from idleonwikibot.repos.overrides import CONFIRMED, load, shared_index_names
+from idleonwikibot.repos._core.overrides import CONFIRMED, load, shared_index_names
 
 SUBJECT = "section index"
 

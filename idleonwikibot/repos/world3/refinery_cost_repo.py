@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.component import component_for
+from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world3.refinery_cost import RefineryCost
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.places import Place
 
 #: Columns 0-5 are item names; the quantity for column N is at N + OFFSET.
 SLOTS = 6

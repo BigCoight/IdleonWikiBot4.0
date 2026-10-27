@@ -26,7 +26,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: Where both screens read the crystals and the tries.
 SCREENS = (Name("getMyStars"), Name("getCompanionGuarantee"))

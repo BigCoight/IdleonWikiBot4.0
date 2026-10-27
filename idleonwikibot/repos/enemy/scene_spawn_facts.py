@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.facts.enemy.scene_spawns import SCENE_SPAWNS
 from idleonwikibot.models.enemy.scene_spawn import SceneSpawn
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import maps_per_world, worlds
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.overrides import maps_per_world, worlds
-from idleonwikibot.repos.places import Place
 
 #: Stencyl's scene table, scene number to the scene's name, which is its map's internal name.
 SCENES_SECTION = "_scenes"

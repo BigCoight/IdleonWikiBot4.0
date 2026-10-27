@@ -27,10 +27,10 @@ from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import internal, unconfirmed
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
-from idleonwikibot.models.subclasses import descendants
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 def _hiding_models() -> list[type[Model]]:
@@ -349,8 +349,8 @@ def test_a_drop_is_one_sentence_and_not_four_fragments() -> None:
     # Taken apart a drop is item, chance, quantity and kind, and every one of
     # them is a fragment of the same sentence.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     coin = Drop(item="COIN", chance=0.5, quantity=1100000, kind=DropKind.Coin)
     assert drop_said(coin, UNRESOLVED).said == "1100000x Coins (0.5)"
@@ -362,8 +362,8 @@ def test_a_drops_columns_are_read_by_its_own_kind() -> None:
     # the talent's number, so reading either as a count gives a plausible wrong
     # number.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     recipe = Drop(item="SmithingRecipes1", chance=0.008, quantity=27, kind=DropKind.Recipe)
     assert "27x" not in drop_said(recipe, UNRESOLVED).said
@@ -376,8 +376,8 @@ def test_a_sentence_says_what_it_is_about_so_a_page_can_draw_it() -> None:
     # can put its own template where the name sits without parsing the sentence
     # back apart -- and the terminal, which has no templates, loses nothing.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     said = drop_said(
         Drop(item="Coral5", chance=0.001, quantity=1, kind=DropKind.Item), UNRESOLVED
@@ -616,8 +616,8 @@ def test_money_is_drawn_by_its_amount_and_not_by_a_name() -> None:
     # replaces (`69x Coins`) and what it hands the template (`69`) are not the
     # same text -- which is the whole reason a subject carries both.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     said = drop_said(
         Drop(item="COIN", chance=0.5, quantity=69, kind=DropKind.Coin), UNRESOLVED
@@ -645,8 +645,8 @@ def test_a_card_is_named_by_the_card_and_not_by_the_item_table() -> None:
     # developer's placeholder -- and the name a reader knows is on the card's
     # own row. `{{ItemDisplay|DONTFILL}}` reached a page before this.
     from idleonwikibot.core.diff.subjects import drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     class _Cards:
         def item_name(self, internal: str) -> str:
@@ -678,8 +678,8 @@ def test_odds_that_say_nothing_are_not_written(chance: float, written: str) -> N
     # opposite of true. A one is the other end: a drop already listed is assumed
     # to fall, and the number only adds a decimal point.
     from idleonwikibot.core.diff.subjects import _chance
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     assert _chance(Drop(item="x", chance=chance, quantity=1, kind=DropKind.Item)) == written
 
@@ -756,7 +756,7 @@ def test_a_curve_is_one_sentence_and_not_three_columns() -> None:
     # `add` and an interval under `intervalAdd`. `models.formula` already reads
     # every function it knows into English, so the three are that one reading.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, scaling_said
-    from idleonwikibot.models.common.scaling import Scaling
+    from idleonwikibot.models._core.common.scaling import Scaling
 
     said = scaling_said(Scaling(func="decay", x1=60, x2=100), UNRESOLVED).said
     assert said == "approaches 60, half of it at level 100 (decay)"
@@ -772,7 +772,7 @@ def test_a_curve_nobody_has_read_is_written_as_the_game_writes_it() -> None:
     # reference a reader can look up. A function read from the game's code
     # (`addDECAY`) is said in words.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, scaling_said
-    from idleonwikibot.models.common.scaling import Scaling
+    from idleonwikibot.models._core.common.scaling import Scaling
 
     assert scaling_said(Scaling(func="newCurve", x1=1, x2=0), UNRESOLVED).said == "newCurve(1, 0)"
     said = scaling_said(Scaling(func="addDECAY", x1=1, x2=0), UNRESOLVED).said
@@ -780,7 +780,7 @@ def test_a_curve_nobody_has_read_is_written_as_the_game_writes_it() -> None:
 
 
 def test_add_decay_is_the_games_curve() -> None:
-    from idleonwikibot.models.formula import DECAY_KNEE, evaluate
+    from idleonwikibot.models._core.formula import DECAY_KNEE, evaluate
 
     assert evaluate("addDECAY", 4, 0, 100) == 400
     assert evaluate("addDECAY", 4, 0, DECAY_KNEE) == 4 * DECAY_KNEE
@@ -814,8 +814,8 @@ def test_a_template_argument_stays_positional() -> None:
     # it is handed has to be a number it can do arithmetic on -- unlike the
     # sentence beside it, which is only ever read.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models._core.drop_kind import DropKind
     from idleonwikibot.models.enemy.drop import Drop
-    from idleonwikibot.models.enums.drop_kind import DropKind
 
     coin = Drop(item="COIN", chance=0, quantity=1100000, kind=DropKind.Coin)
     assert drop_said(coin, UNRESOLVED).argument == "1100000"

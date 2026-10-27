@@ -14,13 +14,13 @@ from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.logic.annotate_saves import _SaveNames
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     SaveIndex,
     load,
     section_index_names,
     shared_index_names,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Long enough to identify what a number refers to, short enough that the
 #: formula around it stays readable. Some of these descriptions are sentences.

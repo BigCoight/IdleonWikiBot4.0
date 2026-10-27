@@ -6,9 +6,9 @@ from typing import Any
 
 from idleonwikibot.facts.misc.upgrade_vault_hints import UPGRADE_VAULT_HINTS
 from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
-from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
-from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.tiered_upgrade import TieredUpgrade, VaultUpgrade
+from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos._core.places import Place
 
 
 class VaultUpgradeRepo(TieredUpgradeRepo):

@@ -7,8 +7,8 @@ from idleonwikibot.models.dungeons.frog_cauldron_stage import (
     FrogCauldronStage,
     FrogIngredient,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The parts' item ids: this, then the part's number.
 PART = "DungeonA"

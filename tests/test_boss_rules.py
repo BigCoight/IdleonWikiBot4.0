@@ -25,9 +25,9 @@ from idleonwikibot.facts.enemy.boss_rules import (
     _spawns,
 )
 from idleonwikibot.models.enemy.boss_rules import BossHealth, MeritGate, WorldBossSpawn
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
 
 GA = 'a.engine.getGameAttribute'
 INFO = f'{GA}("BossInfo")'

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 @pytest.fixture

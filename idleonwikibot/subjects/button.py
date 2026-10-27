@@ -20,8 +20,8 @@ from typing import Any
 from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import spaced
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.button_task_repo import ButtonTaskRepo

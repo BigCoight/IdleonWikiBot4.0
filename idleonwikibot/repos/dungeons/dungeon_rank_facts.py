@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.facts.dungeons.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.models.dungeons.dungeon_rank import DungeonRank
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class DungeonRankFacts(Repository[DungeonRank]):

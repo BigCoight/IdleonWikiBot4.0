@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import ShippedName
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import ShippedName
 
 
 class EnemyNav(Model):

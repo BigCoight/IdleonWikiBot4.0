@@ -27,12 +27,12 @@ from idleonwikibot.models.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
 )
 from idleonwikibot.models.server.tournament_shop_history import TournamentShopHistory
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_evolving_bundle_repo import (
     GemShopEvolvingBundleRepo,
 )
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.server.tournament_level_up_history_repo import (
     TournamentLevelUpHistoryRepo,
@@ -40,7 +40,7 @@ from idleonwikibot.repos.server.tournament_level_up_history_repo import (
 from idleonwikibot.repos.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
-from idleonwikibot.subjects.shared import tournament_shop_update
+from idleonwikibot.subjects._core.shared import tournament_shop_update
 
 #: The two counters, as the game's own screens name them.
 SHOP = "Pet Mart"

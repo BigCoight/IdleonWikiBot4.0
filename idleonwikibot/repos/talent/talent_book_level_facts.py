@@ -6,8 +6,8 @@ from idleonwikibot.facts.misc.talent_book_levels import (
     TALENT_BOOK_LEVELS,
     TalentBookLevelsRecord,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 #: The one row's key.
 KEY = "levels"
