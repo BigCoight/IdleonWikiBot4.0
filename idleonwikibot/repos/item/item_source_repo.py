@@ -53,10 +53,10 @@ from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
 )
 from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
-from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
-from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo

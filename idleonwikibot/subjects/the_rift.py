@@ -19,7 +19,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.rift_bonus import RiftBonus
 from idleonwikibot.repos.world4.rift_level_repo import RiftBonusDetailRepo, RiftLevelRepo
 from idleonwikibot.subjects._core.shared import monster_name

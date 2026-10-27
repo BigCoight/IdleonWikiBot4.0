@@ -15,8 +15,8 @@ from __future__ import annotations
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.drop_kind import DropKind
-from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.numbers import positional as number
+from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.models.enemies.numbers import positional as number
 
 #: Kinds whose row may carry the table it belongs to. A sub-table reference is
 #: the exception: it names another table, and saying which table names it would

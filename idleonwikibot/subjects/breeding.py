@@ -43,7 +43,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo

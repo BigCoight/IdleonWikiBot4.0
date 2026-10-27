@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.enemy.drop_table import DropTable
+from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.models.enemies.drop_table import DropTable
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import drop_inserts
 from idleonwikibot.repos._core.places import Place

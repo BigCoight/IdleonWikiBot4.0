@@ -21,8 +21,8 @@ from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.subjects.enemy import ARCANE, BONES, class_drops
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
+from idleonwikibot.subjects.enemies.enemy import ARCANE, BONES, class_drops
 
 #: The classes drawn, as the pages name them, with the roll each reads.
 CLASSES = {BONES: "bones", ARCANE: "tachyons"}

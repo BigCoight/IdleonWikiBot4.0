@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.enemy.boss_details import BossAttack, BossDetails
+from idleonwikibot.models.enemies.bosses.boss_details import BossAttack, BossDetails
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import boss_attacks, bosses, difficulties

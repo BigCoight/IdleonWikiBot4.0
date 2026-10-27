@@ -19,6 +19,7 @@ from idleonwikibot.core.wiki.prose import for_item
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.models.item.item import Item
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem
@@ -35,8 +36,7 @@ from idleonwikibot.models.item.specific.stat_item import StatItem
 from idleonwikibot.models.item.specific.stone_item import StoneItem
 from idleonwikibot.models.item.specific.tool_item import ToolItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
-from idleonwikibot.models.numbers import positional as number
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo

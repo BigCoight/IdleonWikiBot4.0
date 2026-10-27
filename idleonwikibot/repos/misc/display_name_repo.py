@@ -12,7 +12,7 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 

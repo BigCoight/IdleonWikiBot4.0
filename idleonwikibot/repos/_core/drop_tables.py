@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 
 
 class DropTableReads:

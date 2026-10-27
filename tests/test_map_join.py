@@ -110,7 +110,7 @@ def test_the_tables_it_joins_are_still_published_themselves() -> None:
     # name and wanting only its portal costs should not have to read a row
     # carrying nine other fields, and a consumer importing one of these by name
     # keeps working.
-    from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
+    from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
     from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
     from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 

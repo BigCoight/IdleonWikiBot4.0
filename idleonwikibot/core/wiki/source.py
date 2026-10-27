@@ -23,7 +23,7 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo

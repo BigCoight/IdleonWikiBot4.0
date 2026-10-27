@@ -11,7 +11,7 @@ from idleonwikibot.models.general.skills.skilling_node import SkillingNode
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
 

@@ -46,8 +46,8 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo

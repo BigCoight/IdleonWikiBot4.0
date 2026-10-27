@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.enemy.map_scene import MapScene, MapTransition
+from idleonwikibot.models.enemies.map_scene import MapScene, MapTransition
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos._core.places import Place

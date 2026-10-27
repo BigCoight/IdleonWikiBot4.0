@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
-from idleonwikibot.models.enemy.boss_rules import KillSplice
-from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.enemy.enemy_rules import NinjaHatRule
-from idleonwikibot.models.enemy.enemy_table import EnemyTable
-from idleonwikibot.models.numbers import positional
+from idleonwikibot.models.enemies.bosses.boss_rules import KillSplice
+from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.models.enemies.enemy_rules import NinjaHatRule
+from idleonwikibot.models.enemies.enemy_table import EnemyTable
+from idleonwikibot.models.enemies.numbers import positional
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import bosses, difficulties, drop_inserts
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.drop_table_repo import drop_from_row
+from idleonwikibot.repos.enemies.drop_table_repo import drop_from_row
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo

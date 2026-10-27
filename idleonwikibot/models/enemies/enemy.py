@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import ShippedName
-from idleonwikibot.models.enemy.boss_details import BossDetails
-from idleonwikibot.models.enemy.enemy_nav import EnemyNav
-from idleonwikibot.models.enemy.enemy_table import EnemyTable
-from idleonwikibot.models.enemy.map_data import MapData
-from idleonwikibot.models.enemy.monster import Monster
+from idleonwikibot.models.enemies.bosses.boss_details import BossDetails
+from idleonwikibot.models.enemies.enemy_nav import EnemyNav
+from idleonwikibot.models.enemies.enemy_table import EnemyTable
+from idleonwikibot.models.enemies.map_data import MapData
+from idleonwikibot.models.enemies.monster import Monster
 
 
 class Enemy(Model):

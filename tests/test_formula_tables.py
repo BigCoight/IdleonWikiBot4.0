@@ -10,13 +10,13 @@ import pytest
 
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
+from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
+from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
-from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,

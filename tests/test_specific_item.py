@@ -268,7 +268,7 @@ class TestMonsterNames:
         # becomes Rip Tide, every chest's Chest(W1) becomes Chest(w1).
         # TitleText's own docstring
         # says it is for short category labels and never for prose.
-        from idleonwikibot.models.enemy.monster import Monster
+        from idleonwikibot.models.enemies.monster import Monster
 
         monster = Monster.model_validate(
             {

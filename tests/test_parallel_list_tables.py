@@ -14,10 +14,12 @@ from collections.abc import Callable
 from idleonwikibot.models.world6.sneaking_item import SneakingHat
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
+from idleonwikibot.repos.enemies.deathnote.death_note_monster_repo import (
+    DeathNoteMonsterRepo,
+)
 from idleonwikibot.repos.item.item_equip_note_repo import ItemEquipNoteRepo
 from idleonwikibot.repos.item.stamp_bonus_index_repo import StampBonusIndexRepo
 from idleonwikibot.repos.misc.carry_capacity_repo import CarryCapacityRepo
-from idleonwikibot.repos.misc.death_note_monster_repo import DeathNoteMonsterRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.talent.talent_enhancement_repo import TalentEnhancementRepo
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo

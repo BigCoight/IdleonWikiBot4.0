@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.enemy.map_data import MapData
+from idleonwikibot.models.enemies.map_data import MapData
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds

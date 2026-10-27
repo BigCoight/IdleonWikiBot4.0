@@ -43,7 +43,7 @@ from idleonwikibot.repos._core.overrides import (
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
 #: ``sprite-204-7``, ``background-228-0``, ``sound-717``. The trailing number is

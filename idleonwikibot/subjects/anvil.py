@@ -32,8 +32,8 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo

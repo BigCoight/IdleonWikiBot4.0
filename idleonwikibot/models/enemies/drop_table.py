@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.enemies.drop import Drop
 
 
 class DropTable(Model):

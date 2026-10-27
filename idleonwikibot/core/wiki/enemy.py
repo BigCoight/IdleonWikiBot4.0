@@ -15,8 +15,8 @@ from __future__ import annotations
 from idleonwikibot.core.wiki import drops, template
 from idleonwikibot.core.wiki.prose import for_enemy
 from idleonwikibot.core.wiki.source import Source, chest_name
-from idleonwikibot.models.enemy.enemy import Enemy
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.models.enemies.enemy import Enemy
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 
 #: How close the solver has to get before the answer is rounded to two places.
 TOLERANCE = 0.1

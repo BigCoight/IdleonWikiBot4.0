@@ -6,7 +6,7 @@ from idleonwikibot.models.events.event_box_outcome import EventBoxOutcome
 from idleonwikibot.models.events.event_box_table import EventBoxTable
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.events.event_box_fold import fold
 

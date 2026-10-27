@@ -8,10 +8,10 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import ignored_enemies
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
-from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_source_repo import rolled_chance
 
 

@@ -61,7 +61,7 @@ from idleonwikibot.facts.shapes.anchors import (
 )
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import climb, number_of, read_on
-from idleonwikibot.models.enemy.enemy_rules import EnemyRules
+from idleonwikibot.models.enemies.enemy_rules import EnemyRules
 from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number(-1e12, 1e12)

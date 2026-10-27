@@ -17,8 +17,8 @@ from idleonwikibot.models.item.anvil_recipe_source import (
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo

@@ -7,7 +7,7 @@ from typing import Any, Self
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models._core.types import Numeric
-from idleonwikibot.models.numbers import positional
+from idleonwikibot.models.enemies.numbers import positional
 
 #: What the game writes in the quest column when a drop is not gated on one.
 NO_QUEST = "N/A"

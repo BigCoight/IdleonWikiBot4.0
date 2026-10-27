@@ -51,7 +51,6 @@ from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUp
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 from idleonwikibot.subjects import (
     arcade,
-    boss,
     breeding_tables,
     clamworks,
     classes,
@@ -66,6 +65,7 @@ from idleonwikibot.subjects import (
     upgrade_vault,
     zenith_market,
 )
+from idleonwikibot.subjects.enemies.bosses import boss
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

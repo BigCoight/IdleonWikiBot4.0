@@ -22,7 +22,7 @@ from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
+from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.npcs.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npcs.quests.account_wide_quest_repo import AccountWideQuestRepo

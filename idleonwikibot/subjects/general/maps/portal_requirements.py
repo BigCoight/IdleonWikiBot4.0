@@ -39,7 +39,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.general.maps.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo

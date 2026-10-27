@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.misc.death_note_mob import DeathNoteMob
+from idleonwikibot.models.enemies.deathnote.death_note_mob import DeathNoteMob
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place

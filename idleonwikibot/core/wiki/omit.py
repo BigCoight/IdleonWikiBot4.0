@@ -23,9 +23,9 @@ naming, not a thing to publish.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.enemy.enemy import Enemy
+from idleonwikibot.models.enemies.enemy import Enemy
 from idleonwikibot.models.item.specific.base_item import BaseItem
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 

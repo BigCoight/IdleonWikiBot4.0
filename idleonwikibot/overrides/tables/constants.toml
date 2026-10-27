@@ -179,61 +179,61 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.boss_detail_repo:DEFENCE"
+key = "idleonwikibot.repos.enemies.bosses.boss_detail_repo:DEFENCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.boss_detail_repo:EXP"
+key = "idleonwikibot.repos.enemies.bosses.boss_detail_repo:EXP"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.boss_detail_repo:FIRST_DAMAGE"
+key = "idleonwikibot.repos.enemies.bosses.boss_detail_repo:FIRST_DAMAGE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.boss_detail_repo:HEALTH"
+key = "idleonwikibot.repos.enemies.bosses.boss_detail_repo:HEALTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.boss_detail_repo:KEYS"
+key = "idleonwikibot.repos.enemies.bosses.boss_detail_repo:KEYS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.drop_table_repo:CHANCE"
+key = "idleonwikibot.repos.enemies.drop_table_repo:CHANCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.drop_table_repo:ITEM"
+key = "idleonwikibot.repos.enemies.drop_table_repo:ITEM"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.drop_table_repo:QUANTITY"
+key = "idleonwikibot.repos.enemies.drop_table_repo:QUANTITY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.drop_table_repo:QUEST"
+key = "idleonwikibot.repos.enemies.drop_table_repo:QUEST"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.enemy.map_scene_repo:TRANSITION_WIDTH"
+key = "idleonwikibot.repos.enemies.map_scene_repo:TRANSITION_WIDTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -382,28 +382,28 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.death_note_monster_repo:FIRST_WORLD"
+key = "idleonwikibot.repos.enemies.deathnote.death_note_monster_repo:FIRST_WORLD"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.drop_count_facts:CHANCES"
+key = "idleonwikibot.repos.enemies.drop_count_facts:CHANCES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.drop_count_facts:DROP_RATES"
+key = "idleonwikibot.repos.enemies.drop_count_facts:DROP_RATES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.drop_count_facts:KILLS"
+key = "idleonwikibot.repos.enemies.drop_count_facts:KILLS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.drop_count_facts:SCAN"
+key = "idleonwikibot.repos.enemies.drop_count_facts:SCAN"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -444,14 +444,14 @@ check = "idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo:EventShop
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.giant_monster_chance_repo:SPAWNED"
+key = "idleonwikibot.repos.enemies.giant_monster_chance_repo:SPAWNED"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.giant_monster_chance_repo:TITANS"
+key = "idleonwikibot.repos.enemies.giant_monster_chance_repo:TITANS"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.giant_monster_chance_repo:GiantMonsterChanceRepo"
+check = "idleonwikibot.repos.enemies.giant_monster_chance_repo:GiantMonsterChanceRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
@@ -1659,7 +1659,7 @@ kind = "pending"
 
 
 [[constant]]
-key = "idleonwikibot.subjects.boss:CYCLES"
+key = "idleonwikibot.subjects.enemies.bosses.boss:CYCLES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 

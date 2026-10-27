@@ -22,9 +22,9 @@ if TYPE_CHECKING:
     from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
     from idleonwikibot.repos.cards.card_repo import CardRepo
     from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
-    from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
-    from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
-    from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+    from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
+    from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
+    from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
     from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo

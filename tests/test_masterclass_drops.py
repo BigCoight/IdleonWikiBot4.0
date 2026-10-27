@@ -10,7 +10,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.masterclass_drops import MasterclassDrops
+from idleonwikibot.subjects.enemies.masterclass_drops import MasterclassDrops
 
 
 @pytest.fixture(scope="module")

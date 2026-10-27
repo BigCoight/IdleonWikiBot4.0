@@ -14,7 +14,7 @@ from idleonwikibot.core.wiki import changelog_history as H
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.models._core.drop_kind import DropKind
-from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.enemies.drop import Drop
 
 
 def _table(repo: str, name: str, place: list[str], **rows: list[dict[str, Any]]) -> dict[str, Any]:

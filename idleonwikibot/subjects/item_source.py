@@ -13,7 +13,7 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.subjects._core.shared import item_field

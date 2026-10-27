@@ -24,7 +24,7 @@ from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 
 

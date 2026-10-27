@@ -9,7 +9,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
 #: Which lists of a `FishPools` entry hold the cards and their chances. The
 #: entry is six parallel lists -- fish, three ladders of numbers, then these two

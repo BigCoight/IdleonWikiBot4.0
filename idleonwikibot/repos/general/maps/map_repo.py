@@ -7,7 +7,7 @@ from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import ignored_enemies, maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
+from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 

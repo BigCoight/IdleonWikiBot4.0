@@ -21,7 +21,7 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
@@ -158,7 +158,7 @@ class TestOptIn:
     def test_a_repository_that_does_not_opt_in_is_left_alone(self) -> None:
         # The two that already resolve their own names must stay untouched, and
         # so must every repository whose key is not an internal id at all.
-        from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+        from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
         from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
         assert MonsterRepo.names_from is None

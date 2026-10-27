@@ -37,7 +37,7 @@ from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.rule_text import level_formula
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_scurge_upgrade import ClamworksScurgeUpgrade

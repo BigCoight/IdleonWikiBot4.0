@@ -36,8 +36,8 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
-from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
-from idleonwikibot.models.numbers import positional as number
+from idleonwikibot.models.enemies.bosses.boss_rules import BossFight, BossRules
+from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.repos._core.overrides import (
     bosses,
     difficulties,
@@ -47,10 +47,10 @@ from idleonwikibot.repos._core.overrides import (
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
 from idleonwikibot.subjects._core.shared import multiplier

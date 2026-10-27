@@ -42,8 +42,8 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_rules import CompassRules
