@@ -1,16 +1,16 @@
 # Maps, drawn from their own files
 
-**1.20d**, written by `core.tools.scenes.map_picture`; do not hand-edit. Each picture is built from the map file, except for two things it does not state: the ground, and which animation each thing is drawn as. Both come from the map's own compiled behaviour, and every section says how far that reached.
+**1.24**, written by `core.tools.scenes.map_picture`; do not hand-edit. Each picture is built from the map file, except for two things it does not state: the ground, and which animation each thing is drawn as. Both come from the map's own compiled behaviour, and every section says how far that reached.
 
 | Map | Ground | Actors | Named by its code | On a default | Regions |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `GrasslandaTown` | `PlatE13.png` | 17 | 13 | 1 | 13 |
+| `GrasslandaTown` | `PlatE13.png` | 17 | 12 | 2 | 13 |
 | `zDesertaTown` | `Plat27.png` | 19 | 15 | 0 | 16 |
 | `ySnowaTown` | `Plat55.png` | 21 | 19 | 0 | 20 |
 | `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 0 | 11 |
-| `wLavaaTown` | `Plat126.png` | 25 | 21 | 0 | 15 |
+| `wLavaaTown` | `Plat126.png` | 25 | 23 | 0 | 15 |
 | `vSpiritaTown` | `Plat153.png` | 20 | 18 | 0 | 18 |
-| `uAquaaTown` | `Plat179.png` | 17 | 15 | 0 | 18 |
+| `uAquaaTown` | `Plat179.png` | 19 | 17 | 0 | 19 |
 
 ---
 
@@ -31,9 +31,13 @@
 
 `PlatE13.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`6bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(0, 2)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -52,16 +56,16 @@
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
-Answered from `latest.json`.
+**No save was read**, so every one of these is drawn.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `NPCs 8` | drawn; the map would remove it when 3 > NPCdialogue.Town_Marble; removed later by `_event_Updating` when 3<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Town_Marble)&&1==this._HideMarble |
-| `Scenery 11` | drawn; the map would remove it when 0 == OptionsListAccount[247] |
-| `Scenery 2` | drawn; the map would remove it when 0 == OptionsListAccount[249] |
-| `Scenery 7` | drawn; the map would remove it when 3 > NPCdialogue.Town_Marble |
+| `NPCs 8` | drawn; this save cannot answer 3 > NPCdialogue.Town_Marble; removed later by `_event_Updating` when 3<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Town_Marble)&&1==this._HideMarble |
+| `Scenery 11` | drawn; this save cannot answer 0 == OptionsListAccount[247] |
+| `Scenery 2` | drawn; this save cannot answer 0 == OptionsListAccount[249] |
+| `Scenery 7` | drawn; this save cannot answer 3 > NPCdialogue.Town_Marble |
 | `Scenery3 20` | drawn; the map would remove it when the event is not running |
 
 ### Taken out by the map's own code
@@ -74,9 +78,9 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | | |
 | --- | ---: |
-| named outright by the map's code | 13 |
+| named outright by the map's code | 12 |
 | named twice, because the call is conditional | 1 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 2 |
 | named something this actor's sprite has not got | 0 |
 
 The conditional ones are drawn as the first candidate and the other is listed. Which it is depends on the state of the game:
@@ -88,7 +92,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 | `StaticBG 13` | `6bg.png` |
 | `Backgrounds 14` | `PlatE13.png` |
 | `NPCs 8` | `Town_Marble` |
-| `NPCs 18` | `Bort` |
+| `NPCs 18` | `TP_Pete` |
 | `Scenery 1` | `Sewer` |
 | `Scenery 2` | `Furnace` |
 | `Scenery 3` | `AnvilG` |
@@ -101,7 +105,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 | `NPCs 16` | `Mr_Pigibank` |
 | `NPCs 17` | `Builder_Bird` |
 | `NPCs 19` | `Clown` |
-| `Scenery3 20` | `Event_cardo` |
+| `Scenery3 20` | `Wheelz` |
 
 ### Left out
 
@@ -126,9 +130,13 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat27.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`9bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(320, 2)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -147,14 +155,14 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
-Answered from `latest.json`.
+**No save was read**, so every one of these is drawn.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `NPCs 10` | drawn; the map would remove it when 2 > NPCdialogue.Obol_Altar; 2 > NPCdialogue.Obol_Altar; removed later by `_event_Updating` when 2<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Obol_Altar)&&1==this._HideAltar |
-| `Scenery 9` | drawn; this save cannot answer 30>m._customBlock_Summoning("HighestLvPlayer",0,0) |
+| `NPCs 10` | drawn; this save cannot answer 2 > NPCdialogue.Obol_Altar; 2 > NPCdialogue.Obol_Altar; removed later by `_event_Updating` when 2<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Obol_Altar)&&1==this._HideAltar |
+| `Scenery 9` | drawn; this save cannot answer 30>m._customBlock_Summoning("HighestLvPlayer",0,0); 2 > NPCdialogue.Obol_Altar |
 
 ### Taken out by the map's own code
 
@@ -219,9 +227,13 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat55.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`16bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(176, 178)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -248,21 +260,21 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
-Answered from `latest.json`.
+**No save was read**, so every one of these is drawn.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `Scenery 11` | drawn; the map would remove it when 1 > TowerInfo[0] |
-| `Scenery 12` | drawn; the map would remove it when 1 > TowerInfo[1] |
-| `Scenery 13` | drawn; the map would remove it when 1 > TowerInfo[3] |
-| `Scenery 14` | drawn; the map would remove it when 1 > TowerInfo[2] |
-| `Scenery 16` | drawn; the map would remove it when 1 > TowerInfo[7] |
+| `Scenery 11` | drawn; this save cannot answer 1 > TowerInfo[0] |
+| `Scenery 12` | drawn; this save cannot answer 1 > TowerInfo[1] |
+| `Scenery 13` | drawn; this save cannot answer 1 > TowerInfo[3] |
+| `Scenery 14` | drawn; this save cannot answer 1 > TowerInfo[2] |
+| `Scenery 16` | drawn; this save cannot answer 1 > TowerInfo[7] |
 | `Scenery 18` | drawn; this save cannot answer 1>p._customBlock_Labb("VIPmembership","0",0,0) |
-| `Scenery2 15` | drawn; the map would remove it when 1 > TowerInfo[6] |
-| `Scenery2 17` | drawn; the map would remove it when 3 > TowerInfo[7] |
-| `Scenery2 19` | drawn; the map would remove it when 1 > TowerInfo[8] |
+| `Scenery2 15` | drawn; this save cannot answer 1 > TowerInfo[6] |
+| `Scenery2 17` | drawn; this save cannot answer 3 > TowerInfo[7] |
+| `Scenery2 19` | drawn; this save cannot answer 1 > TowerInfo[8] |
 
 ### Taken out by the map's own code
 
@@ -326,9 +338,13 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat106.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`8bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(720, 242)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -356,7 +372,7 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
 Nothing on this map depends on the player.
 
@@ -426,7 +442,7 @@ Nothing. Every actor the file lists is in the picture.
 
 ### Placed from the file
 
-- **23 of 25 actors**, each at the `x` and `y` its record states, at its own scale and angle.
+- **25 of 25 actors**, each at the `x` and `y` its record states, at its own scale and angle.
 - **3 layers**, drawn back to front by the `order` each one states; 0 of them draw a background picture.
 - **15 of 15 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
@@ -435,14 +451,18 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat126.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`24bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(528, 242)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
 | actors the map's `init` rearranges | 3 |
-| actors it takes out of the picture | 2 |
+| actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 1 |
 
 | Actor | What its `init` does |
@@ -453,24 +473,19 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
-Answered from `latest.json`.
+**No save was read**, so every one of these is drawn.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `Scenery2 20` | drawn; the map would remove it when 0 == Sailing[3][7] |
-| `Scenery3 24` | not drawn; the map removes it when 0 == OptionsListAccount[433] |
-| `Scenery3 25` | not drawn; the map removes it when 0 == OptionsListAccount[433] |
+| `Scenery2 20` | drawn; this save cannot answer 0 == Sailing[3][7] |
+| `Scenery3 24` | drawn; this save cannot answer 0 == OptionsListAccount[433]; 0 == OptionsListAccount[433] |
+| `Scenery3 25` | drawn; this save cannot answer 0 == OptionsListAccount[433]; 0 == OptionsListAccount[433] |
 
 ### Taken out by the map's own code
 
-These are in the map file and a player never sees them: the map hides or recycles them as it loads. They are absent from the picture **on purpose**, which is a different thing from an actor this could not draw.
-
-| Actor | Which call |
-| --- | --- |
-| `Scenery3 24` | `recycleActor` |
-| `Scenery3 25` | `recycleActor` |
+Nothing. Every actor the file lists survives its `init`.
 
 ### Not from the file: which picture each actor shows
 
@@ -478,7 +493,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | | |
 | --- | ---: |
-| named outright by the map's code | 21 |
+| named outright by the map's code | 23 |
 | named twice, because the call is conditional | 0 |
 | nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
@@ -508,6 +523,8 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | `Scenery2 21` | `Moleoo` |
 | `NPCs 22` | `Muhmuguh` |
 | `NPCs 23` | `Lava_Larry` |
+| `Scenery3 24` | `CoralBoi` |
+| `Scenery3 25` | `CoralBowl` |
 
 ### Left out
 
@@ -532,9 +549,13 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat153.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`27bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(976, 242)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -556,16 +577,16 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
-Answered from `latest.json`.
+**No save was read**, so every one of these is drawn.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
 | `Scenery2 13` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",1,0) |
 | `Scenery2 14` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",22,0) |
 | `Scenery2 24` | drawn; this save cannot answer 0==m._customBlock_Spelunk("DoWeHaveLoreN1",4,0) |
-| `Scenery3 25` | drawn; the map would remove it when 0 == OptionsListAccount[475] |
+| `Scenery3 25` | drawn; this save cannot answer 0 == OptionsListAccount[475] |
 
 ### Taken out by the map's own code
 
@@ -619,18 +640,22 @@ Nothing. Every actor the file lists is in the picture.
 
 ### Placed from the file
 
-- **17 of 17 actors**, each at the `x` and `y` its record states, at its own scale and angle.
+- **19 of 19 actors**, each at the `x` and `y` its record states, at its own scale and angle.
 - **3 layers**, drawn back to front by the `order` each one states; 0 of them draw a background picture.
-- **18 of 18 regions**, outlined where their points put them.
+- **19 of 19 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
 ### From the game's code: the ground
 
 `Plat179.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### From the game's code: the sky, and which camera it is
+
+`32bg.png`, hung on this map's `StaticBG`. It is a **parallax layer**: it slides as the player walks, and its slide is exactly its slack over the 960 by 540 view, so the game covers every camera position with it and never shows two copies. A picture of a whole map has to pick one camera -- what is behind a given spot depends on where the player stands -- and this is drawn for the camera at **(976, 242)**, a player in the middle of the map. The rest of the width is the map's own backdrop colour rather than a repeat of the picture.
+
 ### Not from the file: how the map arranges itself
 
-`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+`setAnimation` is one of twelve calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, turn its colours, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
 
 | | |
 | --- | ---: |
@@ -645,7 +670,7 @@ Nothing. Every actor the file lists is in the picture.
 
 ### What this map asks about the player
 
-Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+Every actor below is one the map takes out for some players and not others. **51 of the 54 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
 
 Nothing on this map depends on the player.
 
@@ -659,7 +684,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | | |
 | --- | ---: |
-| named outright by the map's code | 15 |
+| named outright by the map's code | 17 |
 | named twice, because the call is conditional | 0 |
 | nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
@@ -683,6 +708,8 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | `Scenery3 15` | `Research_Desk` |
 | `NPCs 16` | `Toobus_Goobus` |
 | `Scenery3 17` | `Research_Paper` |
+| `NPCs 18` | `Wavey_Wayne` |
+| `Scenery3 19` | `LilMena` |
 
 ### Left out
 
