@@ -33,7 +33,7 @@ from idleonwikibot.core.wiki.errors import Refused as Refused
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
 from idleonwikibot.core.wiki.files_client import FileCalls, multipart
 from idleonwikibot.core.wiki.ledger import Ledger
-from idleonwikibot.core.wiki.pacing import wait as pace
+from idleonwikibot.core.wiki.pacing import admit
 from idleonwikibot.core.wiki.render_client import RenderCalls
 from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
 from idleonwikibot.core.wiki.write_client import WriteCalls
@@ -111,7 +111,7 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
     ) -> dict[str, Any]:
         payload = {**data, "format": "json"}
         # Writes and renders are paced across every process (core/wiki/pacing.py): the wiki's one server.
-        pace(str(data.get("action", "")))
+        admit(data)
         if upload is not None:
             encoded, boundary = multipart(payload, *upload)
             request = urllib.request.Request(

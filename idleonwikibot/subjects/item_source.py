@@ -138,6 +138,8 @@ SHOP_WORDS = frozenset({"gem", "shop"})
 
 #: Where a bubble's cauldron page lives: ``Alchemy/<cauldron>``.
 CAULDRON_PAGE = "Alchemy/{cauldron}"
+#: The wiki's page of every town's shop; each town is a section of it, under the town's name.
+VENDOR_PAGE = "Vendors"
 
 
 def _words(text: str) -> set[str]:
@@ -162,6 +164,7 @@ def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> Non
     - **A bubble links its cauldron's page at its own heading**:
       ``Alchemy/Kazam Cauldron#Level_Up_Gift``, the heading being the bubble's
       name capitalised. The bubble's reference is its cauldron.
+    - **A vendor** links its town's section of the vendors page.
     - **A drop or a dungeon the game leaves unnamed** takes the name and page
       `overrides/wiki/source_names.toml` gives its reference.
     """
@@ -178,6 +181,8 @@ def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> Non
         heading = _capitalised(name)
         said["name"] = heading
         said["page"] = CAULDRON_PAGE.format(cauldron=one.reference) + "#" + heading.replace(" ", "_")
+    elif one.kind == SourceKind.Vendor and name:
+        said["page"] = VENDOR_PAGE + "#" + name.replace(" ", "_")
     elif one.kind in (SourceKind.Drop, SourceKind.Dungeon) and one.reference in _unnamed_sources():
         said["name"], said["page"] = _unnamed_sources()[one.reference]
 

@@ -60,3 +60,12 @@ def test_an_action_unsafe_to_repeat_is_tried_once(action: str) -> None:
     with pytest.raises(WikiError):
         _wiki(answers)._call({"action": action}, post=True)
     assert answers.calls == 1
+
+
+def test_a_cargo_rebuild_never_asks_for_a_staging_table() -> None:
+    from idleonwikibot.core.wiki.client import Refused
+
+    answers = _Answers(failures=0)
+    with pytest.raises(Refused):
+        _wiki(answers)._call({"action": "cargorecreatetables", "template": "ItemDataStore", "createReplacement": "0"}, post=True)
+    assert answers.calls == 0

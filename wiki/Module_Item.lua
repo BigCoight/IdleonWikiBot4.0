@@ -21,7 +21,7 @@ local value = V.asText
 -- The parameters ItemDataStore takes, in the order it declares them. Named
 -- once so the call below cannot drift from the template by a typo in one arm.
 local FIELDS = {
-    'internalName', 'name', 'nameKey', 'slabOrder',
+    'internalName', 'name', 'nameKey', 'picture', 'slabOrder',
     'Type', 'typeGen', 'kind', 'craftCategory', 'description', 'sellPrice',
     'itemClass', 'level', 'levelReqToCraft', 'levelReqToEquip',
     'weaponPower', 'defence', 'strength', 'agility', 'wisdom', 'luck',

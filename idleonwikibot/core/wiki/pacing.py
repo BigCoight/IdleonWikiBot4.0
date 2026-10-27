@@ -21,6 +21,8 @@ import os
 import time
 from pathlib import Path
 
+from idleonwikibot.core.wiki.errors import Refused
+
 #: Seconds between two writes to the wiki.
 WRITE_GAP = 3.0
 #: Seconds between two renders on the wiki.
@@ -121,3 +123,16 @@ def _read() -> dict[str, float]:
 
 def _write(state: dict[str, float]) -> None:
     STATE.write_text(json.dumps(state), encoding="utf-8")
+
+
+def admit(call: dict[str, str]) -> float:
+    """Let one API call go to the wiki: refused if it asks for something the wiki must never do, then paced.
+
+    Raises:
+        Refused: A Cargo rebuild asking for a staging table. Cargo reads any value of
+            ``createReplacement``, ``0`` included, as yes, and builds a ``__NEXT`` table
+            beside the live one that waits for a switch nobody makes: a table is rebuilt in place.
+    """
+    if call.get("action") == "cargorecreatetables" and "createReplacement" in call:
+        raise Refused("a Cargo table is rebuilt in place: createReplacement is never sent")
+    return wait(str(call.get("action", "")))

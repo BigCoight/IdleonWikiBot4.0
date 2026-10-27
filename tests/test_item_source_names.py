@@ -46,3 +46,8 @@ def test_a_drop_the_game_leaves_unnamed_takes_the_wikis_name_where_listed() -> N
 
 def test_an_offer_titled_only_with_the_shops_name_shows_no_title() -> None:
     assert _shown(SourceKind.GemShop, "Gem Shop", item_name="Inventory Bag V")["name"] == ""
+
+
+def test_a_vendor_links_its_towns_section_of_the_vendors_page() -> None:
+    said = _shown(SourceKind.Vendor, "YumYum Grotto", reference="50")
+    assert (said["name"], said["page"]) == ("YumYum Grotto", "Vendors#YumYum_Grotto")
