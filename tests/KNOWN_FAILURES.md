@@ -10,7 +10,6 @@ Measured by one full run on `main` at `0c512460` (2026-10-27): 491 failed, 8,801
 | `test_export.py::TestRegistry::test_every_registered_repository_builds` | 54 | A repository a fact publishes builds empty on a build and records no problem (`ClamworksClassExpFacts` on 1.24, `EnemyRules` on 1.00, …). | W101 fixed the class on its last merge (`cd83fc4b`); `EnemyRules` on 1.00 still builds empty with no problem: W107 (its fact). |
 | `test_wiki_npc_store.py` (npc, quest, dialogue rows) | 3 | Row keys not passed to their store templates. | W102 (row models and their store calls). |
 | `test_a_run_says_what_it_has.py` (half-extracted build) | 2 | The conftest's extraction check changed shape. | W108. |
-| `test_port_coverage.py` | 2 | The port generator's output and imports after the move. | W101. |
 | `test_app_labelling.py` | 2 | The labelling preview. | W106 (core/tools audit). |
 | `test_declared_subjects.py[Tournament]` | 1 | Four season fields empty. | W96. |
 | `test_cost_formula.py` coral | 1 | A 2021 build lacks `CoralReef`. | W102. |
