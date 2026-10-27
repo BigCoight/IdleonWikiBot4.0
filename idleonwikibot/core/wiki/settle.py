@@ -23,19 +23,14 @@ the honest size of what a person still has to judge.
 
 from __future__ import annotations
 
-import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 
 from idleonwikibot.core.wiki import export
-from idleonwikibot.core.wiki.compare import Difference, Kind
+from idleonwikibot.core.wiki.compare import Difference, Kind, parameter_of
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-
-#: A line that sets a template parameter, matched the way :mod:`wiki.compare`
-#: matches it so the two agree about what a parameter line is.
-PARAMETER = re.compile(r"^\|([A-Za-z0-9_]+) ?=(.*)$", re.DOTALL)
 
 #: The value moved between two builds this archive holds, so the game moved it
 #: and the reference is simply old.
@@ -90,12 +85,6 @@ class Settled:
             if counts[verdict]:
                 lines.append(f"  {counts[verdict]:>6}  {verdict}")
         return "\n".join(lines)
-
-
-def parameter_of(line: str) -> tuple[str, str] | None:
-    """One page line as its parameter and value, or ``None`` if it is neither."""
-    found = PARAMETER.match(line)
-    return (found.group(1), found.group(2)) if found else None
 
 
 def values_at(source: Source, repository: str) -> dict[tuple[str, str], str]:

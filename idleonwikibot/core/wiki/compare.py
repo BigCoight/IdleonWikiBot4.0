@@ -114,15 +114,15 @@ class Report:
         return sorted(page for page, found in seen.items() if found <= kinds)
 
 
-def _parameter(line: str) -> tuple[str, str] | None:
+def parameter_of(line: str) -> tuple[str, str] | None:
     found = PARAMETER.match(line)
     return (found.group(1), found.group(2)) if found else None
 
 
 def classify(reference: str, ours: str) -> Kind:
     """Name the one reason these two lines differ."""
-    theirs_parameter = _parameter(reference)
-    ours_parameter = _parameter(ours)
+    theirs_parameter = parameter_of(reference)
+    ours_parameter = parameter_of(ours)
     if theirs_parameter and theirs_parameter[0] in PROSE:
         return Kind.PROSE
     if ours_parameter and ours_parameter[0] in PROSE:
