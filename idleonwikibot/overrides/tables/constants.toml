@@ -764,37 +764,37 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.main_quest_repo:LISTS"
+key = "idleonwikibot.repos.npcs.quests.main_quest_repo:LISTS"
 kind = "game-claim"
-check = "idleonwikibot.repos.npc.main_quest_repo:MainQuestRepo"
+check = "idleonwikibot.repos.npcs.quests.main_quest_repo:MainQuestRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.npc_repo:REQUIREMENT_WIDTH"
+key = "idleonwikibot.repos.npcs.npc_repo:REQUIREMENT_WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.npc.npc_repo:NpcRepo"
+check = "idleonwikibot.repos.npcs.npc_repo:NpcRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.quest_name_repo:DIALOGUE_INDEX"
+key = "idleonwikibot.repos.npcs.quests.quest_name_repo:DIALOGUE_INDEX"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.quest_name_repo:DIFFICULTY"
+key = "idleonwikibot.repos.npcs.quests.quest_name_repo:DIFFICULTY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.quest_name_repo:NPC"
+key = "idleonwikibot.repos.npcs.quests.quest_name_repo:NPC"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.npc.quest_name_repo:TITLE"
+key = "idleonwikibot.repos.npcs.quests.quest_name_repo:TITLE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"

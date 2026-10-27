@@ -9,9 +9,9 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.quests.account_wide_quest_repo import AccountWideQuestRepo
+from idleonwikibot.repos.npcs.quests.quest_name_repo import QuestNameRepo
 from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.

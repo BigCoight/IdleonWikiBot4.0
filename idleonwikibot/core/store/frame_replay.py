@@ -26,7 +26,7 @@ from dataclasses import dataclass
 
 from PIL import Image
 
-from idleonwikibot.models.misc.frame_rules import FrameBob, FrameRule, FrameSquash
+from idleonwikibot.models.npcs.frame_rules import FrameBob, FrameRule, FrameSquash
 
 #: The shortest frame a GIF plays as written: browsers slow anything shorter.
 SAMPLE = 20

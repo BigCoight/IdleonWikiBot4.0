@@ -8,7 +8,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.npc_appearance import NPC_APPEARANCE
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.npc import npc_rows
+from idleonwikibot.subjects.npcs.npc import npc_rows
 
 
 def test_each_kind_of_condition() -> None:

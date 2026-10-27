@@ -74,7 +74,7 @@ def test_the_skill_names_the_game_ships_agree_with_the_enum(
     # reserves 0 for the class level, which is not a skill. And `Choppin` is the
     # game's word in its skill panels where `Chopping` is its word in this list
     # -- both are the game's, so the enum keeps the one it already has.
-    from idleonwikibot.models.enums.exp_type import ExpType
+    from idleonwikibot.models.npcs.exp_type import ExpType
     from idleonwikibot.repos.misc.skill_repo import SkillRepo
 
     shipped = [str(skill.name) for skill in SkillRepo.load(newest()).as_list]
@@ -91,7 +91,7 @@ def test_the_game_ships_more_skills_than_the_enum_names(
 ) -> None:
     # Ten in the enum, twenty in the game. Recorded so the gap is a known one
     # rather than a surprise the next time a level requirement names skill 14.
-    from idleonwikibot.models.enums.exp_type import ExpType
+    from idleonwikibot.models.npcs.exp_type import ExpType
     from idleonwikibot.repos.misc.skill_repo import SkillRepo
 
     named = len(SkillRepo.load(newest()).by_key)

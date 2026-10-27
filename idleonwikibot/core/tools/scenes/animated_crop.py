@@ -40,7 +40,7 @@ from idleonwikibot.core.store.npcs import LONGEST_HOLD, frame_rules
 from idleonwikibot.core.tools.scenes.map_picture.loading import Loaded, _entry, load_maps
 from idleonwikibot.core.tools.scenes.map_picture.paste import actor_frames
 from idleonwikibot.core.tools.scenes.map_picture.render import render
-from idleonwikibot.models.misc.frame_rules import FrameRules
+from idleonwikibot.models.npcs.frame_rules import FrameRules
 from idleonwikibot.paths import GENERATED_ROOT
 from idleonwikibot.repos._core.overrides import load
 

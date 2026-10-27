@@ -81,7 +81,7 @@ from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,

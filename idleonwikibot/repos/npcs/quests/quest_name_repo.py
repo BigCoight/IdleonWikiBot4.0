@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.models.npc.quest_name import QuestName
+from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

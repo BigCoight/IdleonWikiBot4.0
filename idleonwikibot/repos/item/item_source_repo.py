@@ -84,7 +84,7 @@ from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardR
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo

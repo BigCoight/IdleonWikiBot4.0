@@ -41,7 +41,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules import AlchemyRules

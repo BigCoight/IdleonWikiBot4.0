@@ -826,7 +826,7 @@ def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
     # records what the working rested on. A note saying an NPC gained a map
     # with `Evidence: actor` reports this project's inference as the game's
     # news. Still exported; just not published as a change.
-    from idleonwikibot.models.npc.npc import Npc
+    from idleonwikibot.models.npcs.npc import Npc
 
     assert "derived_maps" in Npc.meta("hide", ())
 

@@ -27,7 +27,7 @@ from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 
 #: A colosseum chest, by the game's own id: the tier is a letter and the trailing

@@ -9,15 +9,15 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
-from idleonwikibot.models.npc.npc import Npc
-from idleonwikibot.models.npc.npc_appearance import NpcAppearance
-from idleonwikibot.models.npc.npc_place import PlacementEvidence
+from idleonwikibot.models.npcs.npc import Npc
+from idleonwikibot.models.npcs.npc_appearance import NpcAppearance
+from idleonwikibot.models.npcs.npc_place import PlacementEvidence
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.npc.npc_appearance_facts import NpcAppearanceFacts
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_appearance_facts import NpcAppearanceFacts
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.

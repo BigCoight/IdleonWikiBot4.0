@@ -43,7 +43,7 @@ from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 #: Seconds between requests. Not a rate limit anybody imposed -- it is what
 #: being a guest on somebody's wiki costs, and sixty requests at this pace is a

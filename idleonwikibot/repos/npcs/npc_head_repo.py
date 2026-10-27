@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from idleonwikibot.models.npc.npc_head import NpcHead
+from idleonwikibot.models.npcs.npc_head import NpcHead
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load, worlds
 from idleonwikibot.repos._core.places import Place

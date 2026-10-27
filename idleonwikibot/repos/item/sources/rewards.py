@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
-    from idleonwikibot.repos.npc.npc_repo import NpcRepo
+    from idleonwikibot.repos.npcs.npc_repo import NpcRepo
     from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.talent.talent_repo import TalentRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo

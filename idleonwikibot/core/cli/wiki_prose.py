@@ -57,7 +57,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import CACHE_ROOT
 from idleonwikibot.repos._core.overrides import path_of
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 #: Where fetched pages are kept between runs, so a second read costs nothing and
 #: a run that fails at page two thousand starts again where it stopped.

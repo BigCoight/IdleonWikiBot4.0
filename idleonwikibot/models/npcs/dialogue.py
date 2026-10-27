@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.types import Count, DisplayText, Flag
-from idleonwikibot.models.enums.exp_type import ExpType
+from idleonwikibot.models.npcs.exp_type import ExpType
 
 
 class NpcCustomRequirement(Model):

@@ -47,10 +47,9 @@ from idleonwikibot.subjects import (
     item_recipe,
     item_source,
     item_uses,
-    npc,
-    npc_dialogue,
-    quest,
 )
+from idleonwikibot.subjects.npcs import npc, npc_dialogue
+from idleonwikibot.subjects.npcs.quests import quest
 
 #: What a page this project may send has to be called. The wiki's own
 #: convention for a Lua module's data, and the check below leans on it.

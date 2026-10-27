@@ -15,9 +15,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.tools.reports import npc_places
-from idleonwikibot.models.npc.npc_place import PlacementEvidence
+from idleonwikibot.models.npcs.npc_place import PlacementEvidence
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 BuildVersion = Callable[..., Version]
 

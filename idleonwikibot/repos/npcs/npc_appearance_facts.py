@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.npc_appearance import NPC_APPEARANCE
-from idleonwikibot.models.npc.npc_appearance import NpcAppearance
+from idleonwikibot.models.npcs.npc_appearance import NpcAppearance
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

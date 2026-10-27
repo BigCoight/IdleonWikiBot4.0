@@ -14,7 +14,7 @@ from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 #: What the item table calls a row it has not written. 278 items carry it, all
 #: cards, which are named after what they depict instead.

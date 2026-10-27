@@ -54,7 +54,7 @@ from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
 

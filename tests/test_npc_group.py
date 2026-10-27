@@ -17,9 +17,9 @@ from idleonwikibot.models._core.common.component import reward_kind
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.npcs.npc_head_repo import NpcHeadRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.quests.quest_name_repo import QuestNameRepo
 
 BuildVersion = Callable[..., Version]
 

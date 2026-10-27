@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.npc.quest_meta import MainQuestLine
+from idleonwikibot.models.npcs.quests.quest_meta import MainQuestLine
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

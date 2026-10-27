@@ -42,7 +42,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
 )
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.subjects._core.shared import chance_text
 
 #: The suffix the recipe items' names carry: ``Beginner Recipe``.
