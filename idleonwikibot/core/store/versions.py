@@ -28,9 +28,11 @@ import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.store import labels
 from idleonwikibot.core.store.labels import check
 
 #: Where the table lives. Under ``overrides/`` with the other hand-maintained
@@ -370,3 +372,19 @@ def _sha_in(block: str) -> str | None:
         if match is not None:
             return match.group(1)
     return None
+
+
+@cache
+def _positions() -> dict[str, int]:
+    return {row.label: at for at, row in enumerate(VersionTable().rows())}
+
+
+def build_position(label: str) -> tuple[int, int]:
+    """Where a build stands in the order the builds shipped. The renumbering restarted the series at
+    ``1.00``, so every old-series build (``O1.91``) and dated one stands before every new-series one;
+    within a series, this table's file order is the build order (``Archive.in_build_order``), and a
+    label the table does not hold stands after every build it does."""
+    held = _positions()
+    release = (labels.parse(label) or ("", ""))[0]
+    new_series = bool(release) and not release.startswith(labels.OLD_SERIES) and "-" not in release
+    return int(new_series), held.get(label, len(held))

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from idleonwikibot.core.store.labels import InvalidLabel, release_order
+from idleonwikibot.core.store.versions import build_position
 from idleonwikibot.core.wiki.row import Row
 from idleonwikibot.models._core.currency import CountedCurrency, CountedItem, CountedName
 from idleonwikibot.repos._core.registry import all_repositories
@@ -40,10 +40,10 @@ def test_a_view_is_never_exported() -> None:
     assert not any(issubclass(one, View) for one in all_repositories())
 
 
-def test_release_order_places_hotfixes_after_their_release() -> None:
-    assert sorted(["1.20b", "1.3", "1.20", "1.20a"], key=release_order) == ["1.3", "1.20", "1.20a", "1.20b"]
-    with pytest.raises(InvalidLabel):
-        release_order("O1.91")
+def test_builds_are_ordered_by_the_version_table_both_series_alike() -> None:
+    # The renumbering restarted at 1.00: every old-series build is older than every new one.
+    assert sorted(["1.20b", "O2.25", "1.20", "1.00", "1.20a"], key=build_position) == ["O2.25", "1.00", "1.20", "1.20a", "1.20b"]
+    assert build_position("9.99z") > build_position("1.00")
 
 
 def test_a_keyed_map_publishes_each_row_by_its_key(monkeypatch: pytest.MonkeyPatch) -> None:
