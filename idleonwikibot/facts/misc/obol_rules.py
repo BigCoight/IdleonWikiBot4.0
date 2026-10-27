@@ -15,73 +15,43 @@
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import (
-    Run,
-    find_written,
-    function_body,
-    text_of,
-)
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.shapes.rules import function_rule, sub_expression
+from idleonwikibot.facts.shapes.rules import (
+    ArgumentRule,
+    BranchRule,
+    ExpressionRule,
+    FunctionRule,
+    RuleSet,
+)
 
-
-def read_obol_rules(root: Node, source: bytes) -> Record:
-    """``{"block", "rules": {...}}``: each rule's expression, as the others.
-
-    Raises:
-        FactNotFound: If a rule is not found once.
-    """
-    success = _bounds(root, source, "the success roll", ("1", "==", str.islower, ".", "randomInt", "(", "1", ",",
-                                                          "Math", ".", "round", "(", "4", "+"), (".", "ID"))
-    loss = _bounds(root, source, "the loss roll", ("1", "==", str.islower, ".", "randomInt", "(", "1", "+",
-                                                    "Math", ".", "floor", "("), (".", "ID"))
-    costs = function_body(root, source, "RunCodeOfTypeXforThingY")
-    fragments = sub_expression(
-        root, source, "an obol's fragments",
-        ("Math", ".", "floor", "("),
-        ("sellPrice", ")", "*", "(", "1", "+", str.islower, ".", "_customBlock_AchieveStatus", "(", "99"),
-    )
-    return {
-        "block": "Obols",
-        "rules": {
-            "success_low": _rule(success[0]),
-            "success_high": _rule(success[1]),
-            "loss_low": _rule(loss[0]),
-            "loss_high": _rule(loss[1]),
-            "fragment_cost": branch_rule(costs, source, "ObolRerollCostFrag"),
-            "coin_cost": branch_rule(costs, source, "ObolRerollCostMoney"),
-            "fragments": _rule(fragments),
-            "achievement": function_rule(function_body(root, source, "AchieveStatus"), source),
-        },
-    }
-
-
-def _rule(expression: str) -> dict[str, object]:
-    return {"inputs": [], "statements": [], "expression": expression}
-
-
-def _bounds(root: Node, source: bytes, what: str, *runs: Run) -> tuple[str, str]:
-    """The two bounds of the one ``1 == randomInt(low, high)`` written with ``runs``."""
-    found = {
-        tuple(text_of(arg, source) for arg in arguments.named_children)
-        for test in find_written(root, source, ("binary_expression",), *runs, anchored=True)
-        if (drawn := test.child_by_field_name("right")) is not None and drawn.type == "call_expression"
-        and (arguments := drawn.child_by_field_name("arguments")) is not None
-    }
-    if len(found) != 1 or len(next(iter(found))) != 2:
-        raise FactNotFound(f"{what}: {len(found)} draws, not one")
-    low, high = found.pop()
-    return low, high
-
+#: The success roll, ``1 == randomInt(1, Math.round(4 + ID))``.
+SUCCESS = (("1", "==", str.islower, ".", "randomInt", "(", "1", ",", "Math", ".", "round", "(", "4", "+"), (".", "ID"))
+#: The loss roll, ``1 == randomInt(1 + Math.floor(ID / 2), ...)``.
+LOSS = (("1", "==", str.islower, ".", "randomInt", "(", "1", "+", "Math", ".", "floor", "("), (".", "ID"))
+#: The costs' dispatch.
+COSTS = "RunCodeOfTypeXforThingY"
 
 OBOL_RULES = Fact(
     name="obol_rules",
     at=WHOLE_FILE,
     about="the chances and costs of combining obols, and the fragments one breaks into",
-    read=read_obol_rules,
+    read=RuleSet(
+        {
+            "success_low": ArgumentRule("the success roll", SUCCESS, 0),
+            "success_high": ArgumentRule("the success roll", SUCCESS, 1),
+            "loss_low": ArgumentRule("the loss roll", LOSS, 0),
+            "loss_high": ArgumentRule("the loss roll", LOSS, 1),
+            "fragment_cost": BranchRule(COSTS, "ObolRerollCostFrag"),
+            "coin_cost": BranchRule(COSTS, "ObolRerollCostMoney"),
+            "fragments": ExpressionRule(
+                "an obol's fragments",
+                (("Math", ".", "floor", "("),
+                 ("sellPrice", ")", "*", "(", "1", "+", str.islower, ".", "_customBlock_AchieveStatus", "(", "99")),
+            ),
+            "achievement": FunctionRule("AchieveStatus"),
+        },
+        block="Obols",
+    ),
     gives=Rules,
 )

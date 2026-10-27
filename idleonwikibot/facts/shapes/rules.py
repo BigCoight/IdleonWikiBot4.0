@@ -220,8 +220,30 @@ class GuardedRule:
         return {"inputs": [], "statements": [], "expression": exactly_one(found, self.what)}
 
 
+@dataclass(frozen=True, slots=True)
+class ArgumentRule:
+    """One argument of the one call a test written with ``runs`` makes
+    (``1 == randomInt(low, high)``): rules that are one draw's arguments."""
+
+    what: str
+    runs: tuple[Run, ...]
+    argument: int
+
+    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+        found = {
+            tuple(text_of(one, source) for one in arguments.named_children)
+            for test in find_written(root, source, ("binary_expression",), *self.runs, anchored=True)
+            if (called := test.child_by_field_name("right")) is not None and called.type == "call_expression"
+            and (arguments := called.child_by_field_name("arguments")) is not None
+        }
+        given = exactly_one(found, self.what)
+        if len(given) <= self.argument:
+            raise FactNotFound(f"{self.what} is called with {len(given)} arguments, not {self.argument + 1}")
+        return {"inputs": [], "statements": [], "expression": given[self.argument]}
+
+
 #: Where one rule is written.
-type RulePart = BranchRule | FunctionRule | ExpressionRule | SiteRule | GuardedRule
+type RulePart = BranchRule | FunctionRule | ExpressionRule | SiteRule | GuardedRule | ArgumentRule
 
 
 @dataclass(frozen=True, eq=False)
