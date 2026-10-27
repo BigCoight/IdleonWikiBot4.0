@@ -32,6 +32,8 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W107:** A steps chain read as rows with a closing row: `tempest_drops`' `CompassDustQTYbase` and `companion_odds`' food tiers.
 - **W107:** The shapes in `facts/shapes/one/` (one fact each): each is a moved reader; when a second fact reads the same code, its pieces (`OpenedBoxes`, `ScoreSpawns`, `Rerolls`, `Purchases`, `SignDrops`, `VaultRules`, the scene shapes) are the first to generalise.
 - **W107:** `Values`, `Thresholds`, `Bands`, `Steps`, `Arms` (`facts/shapes/gathered.py`, `composite.py`): conditional chains read five ways. One `Chain(test=, arm=, last=)` hole could serve all five.
+- **W108:** `precommit.guard_command` in idleonwikibot/core/tools/precommit.py: any gate that wants the static tests names the marked files instead of `-m guard`, which collects all test files in every worker (about 45 s dearer). A marker-to-files helper in tests tooling would serve a second marker.
+- **W108:** `health._test_module` loads a guard test's exception list by path: the lists would be better in the package, beside the scanners, so health and the tests read one place.
 
 ## Hardcoded
 
@@ -74,3 +76,6 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W107:** `MapDrops(reach=1500)` in `facts/misc/scene_monsters.py`: the drops are read by a byte window after a map test, carried over unchanged. Some results look wrong (`moonman` is guarded by `_GenINFO[72]`, not map 72); a guard-based read (`Collect(tests=)`) gives a different answer and needs the maintainer's ruling before it replaces this.
 - **W107:** `LAST_WAVE = 1000` in `facts/shapes/one/monuments.py`: how far the waves are searched for a reward's first. A search limit, not the game's; the roll should run through `core/logic/run_rule.py`, which would also replace the shape's own evaluator.
 - **W107:** `999` (the code's filler position) left out in `facts/shapes/one/vault.py`: written twice in the game's list as a placeholder.
+- **W108:** `FACT_FILES_NOT_READERS`, `NOT_READERS` in idleonwikibot/core/tools/checks/health.py: "hand-written fact reader" is counted as a Python file under `facts/` outside `shapes/`; the code holds no marker for a hand reader. A decorator or registry entry on each hand reader would give an exact count.
+- **W108:** `ratchets.toml` limits (functions over 60 lines 83, pending constants 57, ported formulas 28, hand readers 204, `Any` per folder, known failures): today's measured numbers; each moves down only.
+- **W108:** `known_failures.listed_files` reads test file names out of the list's first column: the list is grouped by hand, so the file name in a row is the only link between a failing test and its group.
