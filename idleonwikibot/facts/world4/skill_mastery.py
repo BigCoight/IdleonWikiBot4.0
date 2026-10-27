@@ -37,7 +37,13 @@ from idleonwikibot.core.extract.code_literals import (
     run_drawing,
     text_of,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The Rift's behaviour.
@@ -138,8 +144,7 @@ def _selection_bound(prototype: Node, source: bytes) -> int:
         for one in found
         if int(literal(one["at"], source)) == SELECTED
     }
-    if len(bounds) != 1:
-        raise FactNotFound(f"the selected skill is bounded by {sorted(bounds)}")
+    exactly_one(bounds, "the selected skill's bound")
     return bounds.pop()
 
 
@@ -189,8 +194,7 @@ def _line_variable(drawing: Node, source: bytes) -> str:
             ' index: (identifier) @line) (#eq? @list "_GenINFO") (#eq? @at "95"))',
         )
     }
-    if len(names) != 1:
-        raise FactNotFound(f"the drawing indexes the templates by {sorted(names)}, not one variable")
+    exactly_one(names, "the variable indexing the templates")
     return names.pop()
 
 

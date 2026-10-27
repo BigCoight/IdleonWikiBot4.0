@@ -38,6 +38,7 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.core.extract.rule_expressions import find_branch
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
@@ -204,8 +205,7 @@ def _roll(root: Node, source: bytes, switch: str, name: str) -> dict[str, Any]:
         roll = _read_roll(*found) if found is not None else None
         if roll is not None:
             rolls[(statement.start_byte, statement.end_byte)] = roll
-    if len(rolls) != 1:
-        raise FactNotFound(f"{name}: the class's kill roll is written {len(rolls)} times, not once")
+    exactly_one(rolls, f"{name}: the class's kill roll")
     return next(iter(rolls.values()))
 
 

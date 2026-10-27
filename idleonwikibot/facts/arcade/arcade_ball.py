@@ -28,7 +28,13 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
@@ -89,8 +95,7 @@ def _all(screen: Canon, name: str) -> list[dict[str, Any]]:
 
 def _one(screen: Canon, name: str) -> dict[str, Any]:
     distinct = {tuple(sorted(one.items())) for one in _all(screen, name)}
-    if len(distinct) != 1:
-        raise FactNotFound(f"the arcade ball's {name} rule is found {len(distinct)} ways, not one")
+    exactly_one(distinct, f"the arcade ball's {name} rule")
     return dict(distinct.pop())
 
 
@@ -100,8 +105,7 @@ def _screen(root: Node, source: bytes) -> Node:
                for one in occurrences(root, source, Name(ANCHOR))
                if (pair := one.parent) is not None and pair.type == "pair" and pair.child_by_field_name("key") == one
                and pair.parent is not None and pair.parent.type == "object"}
-    if len(objects) != 1:
-        raise FactNotFound(f"{ANCHOR} is in {len(objects)} objects, not one")
+    exactly_one(objects, f"the object holding {ANCHOR}")
     return next(iter(objects.values()))
 
 
@@ -126,8 +130,7 @@ def _kicks(screen: Canon) -> list[dict[str, float | None]]:
         and read_on(PATTERNS["kick"][0], one, PATTERNS["kick"][1]) is not None
         and (found := read_on(KICKED, one.children[2], KICK_HOLES)) is not None
     }
-    if len(last) != 1:
-        raise FactNotFound(f"the arcade ball's lastKick rule is found {len(last)} ways, not one")
+    exactly_one(last, "the arcade ball's lastKick rule")
     speed, time = last.pop()
     return [*({"odds": odds, "speed": fast, "time": lasting} for odds, fast, lasting in kicks),
             {"odds": None, "speed": speed, "time": time}]
@@ -164,8 +167,7 @@ def _jackpot(screen: Canon) -> dict[str, Any]:
             gate = read_on(PATTERNS["jackpot"][0], one, PATTERNS["jackpot"][1])
             if gate is not None and str(gate["other"])[:1] == str(gate["gate"])[:1] == "d":
                 found.add((balls["balls"], gate["chance"], gate["other"], gate["gate"]))
-    if len(found) != 1:
-        raise FactNotFound(f"the arcade ball's jackpot rule is found {len(found)} ways, not one")
+    exactly_one(found, "the arcade ball's jackpot rule")
     balls_count, chance, other, gate = found.pop()
     return {"balls": balls_count, "gate": int(gate[1:]), "otherGate": int(other[1:]), "otherGateChance": chance}
 

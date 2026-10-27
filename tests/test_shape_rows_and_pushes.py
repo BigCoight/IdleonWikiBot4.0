@@ -245,3 +245,13 @@ def test_a_keyed_chain_reads_as_rows_or_as_its_keys() -> None:
     assert record == {"lines": [{"klass": 0, "value": "Zero"}, {"klass": 3, "value": "Three"}, {"klass": None, "value": "Other"}]}
     record, _refused = read(PerBranch(holds="Three", keys=True), source)  # type: ignore[arg-type]
     assert record == {"0": "Zero", "3": "Three"}
+
+
+def test_exactly_one_gives_the_item_and_words_the_refusal_with_what_it_matched() -> None:
+    from idleonwikibot.core.extract.facts import exactly_one
+
+    assert exactly_one({7}, "the cap") == 7
+    with pytest.raises(FactNotFound, match=r"^the cap matched 2 times, wanted 1: 3, 7$"):
+        exactly_one([7, 3], "the cap")
+    with pytest.raises(FactNotFound, match=r"^the cap matched 0 times, wanted 1$"):
+        exactly_one([], "the cap")

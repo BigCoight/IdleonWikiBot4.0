@@ -24,6 +24,7 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
@@ -211,8 +212,7 @@ def _same(holes: dict[str, Any], *names: str) -> int:
 def _clock(every: list[int], calls: list[str], event: str) -> int:
     """The period of the one clock that runs ``event``."""
     found = [one for one, call in zip(every, calls, strict=True) if call.endswith(f"(this, this.{event})")]
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} clocks run {event}, where the code means one")
+    exactly_one(found, f"the clock running {event}")
     return found[0]
 
 

@@ -27,7 +27,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    Block,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The list the loops rescale.
@@ -75,8 +81,7 @@ def read_mastery_scaling(root: Node, source: bytes) -> Record:
         scaled[index] = {"list": index, "factor": factor, "base": base}
     if not scaled:
         raise FactNotFound("no loop rescales a NinjaInfo list by an account slot")
-    if len(slots) != 1:
-        raise FactNotFound(f"the rescaling reads account slots {sorted(slots)}")
+    exactly_one(slots, "the account slot the rescaling reads")
     return {
         "rank_slot": slots.pop(),
         "lists": [scaled[index] for index in sorted(scaled)],

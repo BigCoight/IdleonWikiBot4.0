@@ -18,7 +18,12 @@ from typing import Any
 
 from pydantic import Field
 
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    Block,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.holes import Code, Int, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
@@ -34,8 +39,7 @@ def _record(holes: dict[str, Any]) -> Record:
         FactNotFound: If not exactly one bonus reads a place's stack.
     """
     terms = [one for one in holes["bonus"] if "Ninja" in one and "1e3*Math.pow(10," in one]
-    if len(terms) != 1:
-        raise FactNotFound(f"{len(terms)} golden-food bonuses added read the Beanstalk's stack, not one")
+    exactly_one(terms, "the golden-food bonus reading the Beanstalk's stack")
     return {
         "block": "GoldFoodBonuses",
         "rules": {"Beanstalk": {"inputs": [holes["place"]], "statements": [], "expression": terms[0]}},

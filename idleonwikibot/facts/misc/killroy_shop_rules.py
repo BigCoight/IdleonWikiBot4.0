@@ -44,7 +44,14 @@ from idleonwikibot.core.extract.code_literals import (
     written,
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+    walk,
+)
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.core.extract.rule_readers import calls_of, readers, which
 from idleonwikibot.facts.rules import RuleBranch
@@ -138,8 +145,7 @@ def _tier_first_offers(shop: Node, source: bytes) -> dict[str, int]:
             ):
                 found[key].add(_added_offset(field(node, "right"), source))
     for key, offsets in found.items():
-        if len(offsets) != 1:
-            raise FactNotFound(f"{SHOP}: the {key} row is clicked at offsets {sorted(offsets)}, not one")
+        exactly_one(offsets, f"{SHOP}: the click offset of the {key} row")
     return {key: offsets.pop() for key, offsets in found.items()}
 
 
@@ -330,8 +336,7 @@ def _candy(shop: Node, source: bytes) -> dict[str, Any]:
         if len(ranges) == 2:
             chance = literal(field(test, "left"), source)
             found.add((float(chance) if not isinstance(chance, str) else -1.0, ranges[0], ranges[1]))
-    if len(found) != 1:
-        raise FactNotFound(f"{SHOP}: {len(found)} ways to fill an item's #, not one")
+    exactly_one(found, f"{SHOP}: the fill of an item's #")
     chance, likely_not, otherwise = found.pop()
     return {"chance": chance, "then": list(likely_not), "otherwise": list(otherwise)}
 

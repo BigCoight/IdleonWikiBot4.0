@@ -43,7 +43,13 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.code_reads import text_or_blank
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int
@@ -493,8 +499,7 @@ def _picker(root: Node, source: bytes) -> tuple[Node, int, int]:
                 if every is not None and every[0] == 0:
                     found[(node.start_byte, node.end_byte)] = (node, every[1], every[2])
             node = node.parent
-    if len(found) != 1:
-        raise FactNotFound(f"the Justice picker is in {len(found)} places, not one")
+    exactly_one(found, "the Justice picker")
     return next(iter(found.values()))
 
 

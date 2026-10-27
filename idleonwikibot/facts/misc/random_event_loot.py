@@ -30,7 +30,13 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matched_quietly, text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The list the branch pushes its drops to, and the quantities' list.
@@ -172,8 +178,7 @@ def read_random_event_loot(root: Node, source: bytes) -> Record:
         FactNotFound: If the branch is not found, or a push or a gate is of a form not read.
     """
     branches = _branches(root, source)
-    if len(branches) != 1:
-        raise FactNotFound(f"random event loot: {len(branches)} loops start {DROPS} empty and push to it, not one")
+    exactly_one(branches, f"random event loot: the loop starting {DROPS} empty and pushing to it")
     pushes = _pushes(branches[0], source, DROPS)
     chances: dict[tuple[str, int], list[float]] = {}
     quantities: dict[tuple[str, int], int | None] = {}

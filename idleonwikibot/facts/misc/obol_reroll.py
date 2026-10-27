@@ -28,7 +28,13 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -105,8 +111,7 @@ def read_obol_reroll(root: Node, source: bytes) -> Record:
         FactNotFound: If the chain is not found once, or a step cannot be read.
     """
     loops = _loops(root, source)
-    if len(loops) != 1:
-        raise FactNotFound(f"the obol reroll chain is written {len(loops)} times, not once")
+    exactly_one(loops, "the obol reroll chain")
     condition = loops[0].child_by_field_name("condition")
     test = condition.named_children[0] if condition is not None and condition.type == "expression_statement" else condition
     bound = test.child_by_field_name("left") if test is not None else None

@@ -35,7 +35,13 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.code_shapes import operator_of
 from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The dungeon's behaviour, which sets the stages.
@@ -257,8 +263,7 @@ def _stages(root: Node, source: bytes, spawns: dict[int, dict[str, Any]]) -> lis
         if holds_token(one["test"], source, "_customBlock_Dungon")
         and tokens(one["then"], source)[:4] == ["(", "this", ".", "_DungINFO"]
     ]
-    if len(first) != 1:
-        raise FactNotFound(f"the dungeon's first stage is set {len(first)} times, not once")
+    exactly_one(first, "the dungeon's first stage")
     arms: dict[int, list[Node]] = {0: [first[0]]}
     for kind, test, then in ARMS:
         for one in matches(
@@ -341,8 +346,7 @@ def _chops(root: Node, source: bytes) -> dict[int | None, dict[str, Any]]:
         for one in chains
         if not any(other != one and other.start_byte <= one.start_byte < other.end_byte for other in chains)
     ]
-    if len(outer) != 1:
-        raise FactNotFound(f"ChopTree's stage chain is found {len(outer)} times, not once")
+    exactly_one(outer, "ChopTree's stage chain")
     found: dict[int | None, dict[str, Any]] = {}
     node = outer[0]
     while node.type == "ternary_expression":

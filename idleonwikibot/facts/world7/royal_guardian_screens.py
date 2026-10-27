@@ -37,7 +37,13 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.code_shapes import field
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: Where a screen puts the text it is about to draw.
@@ -91,8 +97,7 @@ def read_royal_statues(root: Node, source: bytes) -> Record:
         if drawn is None or ".split(\",\")[" not in text_of(drawn, source) or STATUE_SHOWN not in text_of(drawn, source):
             continue
         found.append((string, value))
-    if len(found) != 1:
-        raise FactNotFound(f"the statue screen's name list is found {len(found)} times, not once")
+    exactly_one(found, "the statue screen's name list")
     string, value = found[0]
     font = string.parent.prev_named_sibling if string.parent else None
     fonts = matches(font, "((call_expression function: (member_expression property: (property_identifier) @f)"
@@ -179,8 +184,7 @@ def read_orblet_glorification(root: Node, source: bytes) -> Record:
         if (owner := one["test"].parent) is not None and owner.type == "binary_expression"
         and "HasOutpost" in text_of(owner, source) and DRAWN_TEXT in text_of(owner, source)
     ]
-    if len(drawn) != 1:
-        raise FactNotFound(f"Glorification's texts are drawn in {len(drawn)} places, not one")
+    exactly_one(drawn, "the drawing of Glorification's texts")
     upgrade = int(text_of(drawn[0]["n"], source))
     owner = drawn[0]["test"].parent
     if owner is None:
@@ -216,8 +220,7 @@ def _glorification_purchase(root: Node, source: bytes, upgrade: int) -> Record:
         then = field(owner, "consequence")
         if then is not None and 'getGameAttribute("RoyalG")[23]' in text_of(then, source):
             bought.append(then)
-    if len(bought) != 1:
-        raise FactNotFound(f"Glorification is bought in {len(bought)} places, not one")
+    exactly_one(bought, "the purchase of Glorification")
     then = bought[0]
     levels = [
         one for one in matches(then, "(assignment_expression left: (subscript_expression object: (_) @o) right: (number) @v)")
@@ -255,8 +258,7 @@ def read_command_rank_order(root: Node, source: bytes) -> Record:
         test = text_of(field(owner, "condition"), source)
         if test.startswith(f"{COMMAND_RANK}==") and "Research[43]" in test:
             found.append(value)
-    if len(found) != 1:
-        raise FactNotFound(f"the Armory panel has {len(found)} texts for row {COMMAND_RANK}, not one")
+    exactly_one(found, f"the Armory panel's text for row {COMMAND_RANK}")
     return {"upgrade": COMMAND_RANK, "text": found[0]}
 
 

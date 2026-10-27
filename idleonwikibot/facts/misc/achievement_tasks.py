@@ -11,7 +11,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
@@ -26,8 +31,7 @@ def _record(found: list[dict[str, Any]]) -> Record:
     Raises:
         FactNotFound: If the count is not found once.
     """
-    if len(found) != 1:
-        raise FactNotFound(f"the achievement count is in {len(found)} places, not one")
+    exactly_one(found, "the achievement count")
     one = found[0]
     return {"task": one["task"], "per_world": one["per_world"], "counted": one["counted"], "skipped": one["skipped"]}
 

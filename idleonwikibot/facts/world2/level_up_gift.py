@@ -50,6 +50,7 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
@@ -227,8 +228,7 @@ def read_level_up_gift(root: Node, source: bytes) -> Record:
         while chain.parent is not None and chain.parent.type == "parenthesized_expression":
             chain = chain.parent
         chains.append(unwrapped(chain))
-    if len(chains) != 1:
-        raise FactNotFound(f"{len(chains)} gift chains start with {FIRST}")
+    exactly_one(chains, f"the gift chain starting with {FIRST}")
     chain = chains[0]
     quest = _quest(root, source, chain)
     if quest is None:

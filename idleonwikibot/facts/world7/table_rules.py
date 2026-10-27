@@ -23,7 +23,12 @@ from idleonwikibot.core.extract.code_literals import (
     function_body,
     matches,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.rule_expressions import (
@@ -397,8 +402,7 @@ def read_anvil_rules(root: Node, source: bytes) -> Record:
         FactNotFound: If the branch is missing or the cap is not written once.
     """
     caps = {one.found.values["cap"] for one in ANVIL_CAP.entries(root, source)}
-    if len(caps) != 1:
-        raise FactNotFound(f"the anvil's drop purchase cap is written {len(caps)} ways, not one")
+    exactly_one(caps, "the anvil's drop purchase cap")
     body = function_body(root, source, "AnvilProduceStats")
     return {"block": "AnvilProduceStats", "rules": {"Costs2": branch_rule(body, source, "Costs2")},
             "cap": caps.pop()}

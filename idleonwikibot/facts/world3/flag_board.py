@@ -21,7 +21,13 @@ from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, strings_equal_to
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: ``Math.floor(t / N)``: a row or column's divisor.
@@ -79,8 +85,7 @@ def _loops(root: Node, image: str, holds: str) -> list[Node]:
 
 
 def _once(found: set[tuple[int, ...]], what: str) -> tuple[int, ...]:
-    if len(found) != 1:
-        raise FactNotFound(f"the cog board's {what} is drawn {len(found)} ways, not one")
+    exactly_one(found, f"the cog board's {what}")
     return found.pop()
 
 

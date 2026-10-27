@@ -14,7 +14,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Code, Int
@@ -28,8 +33,7 @@ def _record(found: list[dict[str, Any]]) -> Record:
         FactNotFound: If the screen's tests disagree on either number.
     """
     seen = {(one["open"], one["level"]) for one in found}
-    if len(seen) != 1:
-        raise FactNotFound(f"the screen's tests read {sorted(seen)}")
+    exactly_one(seen, "the slot the screen's tests read")
     open_row, level = seen.pop()
     return {"open_row": open_row, "prerequisite_level": level}
 

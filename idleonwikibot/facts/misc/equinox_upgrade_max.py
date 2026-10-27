@@ -30,7 +30,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The branch of ``Dreamstuff`` that gives an upgrade's most levels.
@@ -50,8 +56,7 @@ def read_equinox_upgrade_max(root: Node, source: bytes) -> Record:
             or an addition is not one of the three kinds.
     """
     branches = [one for one in strings_equal_to(root, BRANCH) if _is_branch_test(one, source)]
-    if len(branches) != 1:
-        raise FactNotFound(f"`if (\"{BRANCH}\" == e) return ...` is in {len(branches)} places, not one")
+    exactly_one(branches, f'`if ("{BRANCH}" == e) return ...`')
     statement = branches[0]
     while statement.type != "if_statement":
         if statement.parent is None:

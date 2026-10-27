@@ -28,7 +28,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
@@ -52,8 +58,7 @@ def read_flurbo_shop_locks(root: Node, source: bytes) -> Record:
             the row and a line.
     """
     found = strings_equal_to(root, PENDANT)
-    if len(found) != 1:
-        raise FactNotFound(f"{PENDANT!r} is in {len(found)} places, not one")
+    exactly_one(found, f"{PENDANT!r}")
     chain = found[0]
     while chain.parent is not None and not _tests_row(chain, source):
         chain = chain.parent

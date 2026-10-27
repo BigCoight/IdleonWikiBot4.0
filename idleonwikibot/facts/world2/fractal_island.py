@@ -25,7 +25,13 @@ from idleonwikibot.core.extract.code_literals import (
     literal,
     matches,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.pushed import pushed_at
 from idleonwikibot.models._core.base import Model
 
@@ -49,8 +55,7 @@ def read_fractal_island(root: Node, source: bytes) -> Record:
             list, or the two lists differ in length.
     """
     fills = [one["fill"] for one in matches(root, FILLED)]
-    if len(fills) != 1:
-        raise FactNotFound(f"fractal island: DNSM.FracIsBn is filled {len(fills)} times, not once")
+    exactly_one(fills, "fractal island: the fill of DNSM.FracIsBn")
     statement = fills[0]
     while statement.parent is not None and not statement.type.endswith("statement"):
         statement = statement.parent
@@ -58,8 +63,7 @@ def read_fractal_island(root: Node, source: bytes) -> Record:
     if loop is None or loop.type != "for_statement":
         raise FactNotFound("fractal island: FracIsBn is not filled after a loop")
     read = {int(literal(one["at"], source)) for one in matches(loop, LIST)}
-    if len(read) != 1:
-        raise FactNotFound(f"fractal island: the filling loop reads {len(read)} lists, not one")
+    exactly_one(read, "fractal island: the list the filling loop reads")
     hours_at = read.pop()
     prototype = behaviour_prototypes(root, source)[enclosing_behaviour(behaviour_prototypes(root, source), statement)]
     texts, hours = pushed_at(prototype, source, hours_at - 1), pushed_at(prototype, source, hours_at)

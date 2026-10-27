@@ -29,6 +29,7 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.core.extract.rule_expressions import find_branch
 from idleonwikibot.core.logic.canonical import Canon
@@ -178,8 +179,7 @@ EXPRESSION_PARTS = frozenset({
 
 def _once(found: list[dict[str, Any]], what: str) -> dict[str, Any]:
     ways = {tuple(sorted(one.items())) for one in found}
-    if len(ways) != 1:
-        raise FactNotFound(f"the Lab screen's {what} is written {len(ways)} ways, not one")
+    exactly_one(ways, f"the Lab screen's {what}")
     return dict(ways.pop())
 
 
@@ -201,8 +201,7 @@ def read_lab_board(root: Node, source: bytes) -> Record:
     jewels, gem_bases = _ranges(root, source, "Gem")
     nodes, bonus_bases = _ranges(root, source, "Bonus")
     bases = gem_bases | bonus_bases
-    if len(bases) != 1:
-        raise FactNotFound(f"the Lab's connection ranges start from {len(bases)} bases, not one")
+    exactly_one(bases, "the base of the Lab's connection ranges")
     ring = _once(_ring(root, source), "ring")
     placed = _once(_values(root, source, *NODE_AT), "node placement")
     background = _slot(root, source, "LabBGa0.png")

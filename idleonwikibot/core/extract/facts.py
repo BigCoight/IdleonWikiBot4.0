@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
@@ -165,6 +165,21 @@ def remembering() -> Iterator[None]:
 def is_remembered(key: tuple[Any, ...]) -> bool | None:
     """Whether ``key`` is held, or ``None`` outside :func:`remembering`."""
     return None if _memory is None else key in _memory
+
+
+def exactly_one[T](found: Collection[T], what: str) -> T:
+    """The one item of ``found``: the standard refusal where the code holds
+    a thing other than once, ``<what> matched N times, wanted 1``, with what
+    it matched.
+
+    Raises:
+        FactNotFound: If ``found`` holds other than one item.
+    """
+    if len(found) == 1:
+        return next(iter(found))
+    plain = all(isinstance(one, str | int | float | tuple) for one in found)
+    shown = ", ".join(sorted(repr(one)[:60] for one in found)[:6]) if plain else ""
+    raise FactNotFound(f"{what} matched {len(found)} times, wanted 1" + (f": {shown}" if shown else ""))
 
 
 def remembered[T](key: tuple[Any, ...], work: Callable[[], T]) -> T:

@@ -57,3 +57,12 @@ needs the same piece.
 - `talent_max_routes`: several `Collect` readings as one list of tagged routes, in the code's order.
 - `minigame_upgrades`: the upgrade texts are an array literal indexed inside a longer assignment that the canonical tree does not present as the old reader reads it by text; the minigame names (`Hoops`, `Darts`) are typed beside their cost keys.
 - `skill_mastery`: its lists sit at `_GenINFO` positions typed by hand (95 to 113), and its lines come from running the screen's drawing (a list found by the code that reads it, and a drawing runner).
+
+## One-off logic stays a function
+
+Ruled by the maintainer, 2026-10-27, after the first readers were converted. A
+piece enters the library only when two facts use it. A reader whose logic no
+second fact shares stays a function. It is listed below with its reason, and
+uses the shared helpers (screens, pushes, rules, the standard refusal wording,
+no invented bounds). A one-off declared piece adds about as much code to the
+library as it removes from the fact.

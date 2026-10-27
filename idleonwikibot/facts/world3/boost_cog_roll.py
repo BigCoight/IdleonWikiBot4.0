@@ -29,7 +29,13 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
@@ -163,8 +169,7 @@ def read_boost_cog_roll(root: Node, source: bytes) -> Record:
         outer = [one for one in found if not any(
             other is not one and other.node.start <= one.node.start and one.node.end <= other.node.end for other in found
         )]
-        if len(outer) != 1:
-            raise FactNotFound(f"cog tier {number}'s boost is written {len(outer)} times, not once")
+        exactly_one(outer, f"cog tier {number}'s boost")
         areas, stats, ranges = _boost(outer[0].node.children[1], marks)
         tiers.append({
             "name": str(names.get(str(number), str(number))).removesuffix("_"),

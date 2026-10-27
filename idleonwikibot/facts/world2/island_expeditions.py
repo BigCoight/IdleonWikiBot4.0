@@ -27,7 +27,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     written,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.pushed import pushed_at, read_by_the_behaviour
 from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.shapes.rules import sub_expression
@@ -65,8 +71,7 @@ def read_island_expeditions(root: Node, source: bytes) -> Record:
         if written(one["test"], source, ("_TRIGGEREDtext", ".", "indexOf", "(", '"', "r", '"'))
         and written(one["then"], source, ("_GenINFO", "[", "6", "]", "=", "this", ".", "_DL1"))
     ]
-    if len(costs) != 1:
-        raise FactNotFound(f"trigger r rebuilds _GenINFO[6] {len(costs)} times, not once")
+    exactly_one(costs, "trigger r's rebuild of _GenINFO[6]")
     shimmers = sub_expression(
         prototype, source, "the Shimmers a challenge awards",
         ("Math", ".", "ceil"), ("OptionsListAccount", '"', ")", "[", "181"), ("_GenINFO", "[", "20"),

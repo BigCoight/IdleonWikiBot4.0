@@ -17,7 +17,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Terms
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
@@ -59,8 +64,7 @@ SOURCES = Terms(kinds=(
 
 def _one(terms: list[dict[str, Any]], kind: int) -> dict[str, Any]:
     found = [one for one in terms if one["kind"] == kind]
-    if len(found) != 1:
-        raise FactNotFound(f"the winner bonus has {len(found)} sources of kind {kind}, not one")
+    exactly_one(found, f"the winner bonus's source of kind {kind}")
     return found[0]
 
 

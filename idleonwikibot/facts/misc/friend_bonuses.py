@@ -22,7 +22,13 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, unwrapped
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Prefix, occurrences
 from idleonwikibot.facts.shapes.branches import PerBranch, Value
 from idleonwikibot.facts.shapes.composite import OneOf, Terms
@@ -89,8 +95,7 @@ def read_screen(root: Node, source: bytes) -> Record:
         else:
             continue
         found.append({"texts": str(literal(string, source)).split(","), "offered": offered, "offered_by": offered_by})
-    if len(found) != 1:
-        raise FactNotFound(f"the screen's texts are pushed {len(found)} ways, not one")
+    exactly_one(found, "the push of the screen's texts")
     return found[0]
 
 

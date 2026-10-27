@@ -44,7 +44,13 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
@@ -281,8 +287,7 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
         and (value := pair.child_by_field_name("value")) is not None and value.type == "function_expression"
         and (body := value.child_by_field_name("body")) is not None
     ]
-    if len(events) != 1:
-        raise FactNotFound(f"{GRANTS} is defined {len(events)} times, not once")
+    exactly_one(events, f"the definition of {GRANTS}")
     grants: dict[str, dict[str, object]] = {}
     for one in matches(events[0], NAMED):
         reward = text_of(one["id"], source)
