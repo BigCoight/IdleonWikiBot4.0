@@ -6,9 +6,9 @@ is read as its calls and assignments in order (:func:`acts_in_order`).
 - :class:`SceneWords` gives, per scene, the words its acts name in order, each
   once: an assignment of a word to a field (``x.dummyMonsterTYPE = "frog"``) or
   a call given a word first (``CreateMonster("frog", ...)``).
-- :class:`MapDrops` gives, per map, the monsters a drop outside the scenes
-  calls up after a ``N == CurrentMap &&`` test: the first ``CreateMonster``
-  within ``reach`` bytes after the test, before the next read of the map;
+- :class:`MapDrops` gives, per map, the monsters code outside the scenes
+  calls up where a ``N == CurrentMap`` test guards the call (an ``if``,
+  ``&&`` or conditional on the way to it);
 - :class:`ScenePortals` gives each scene's exits -- the numbers pushed onto
   ``this._dummyList`` since it was emptied, before it is pushed onto the
   scene's ``_PortalsXY`` -- and the portals it makes: an actor of the portal
@@ -17,7 +17,6 @@ is read as its calls and assignments in order (:func:`acts_in_order`).
 
 from __future__ import annotations
 
-from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from typing import cast
 
@@ -27,12 +26,16 @@ from idleonwikibot.core.extract.code_literals import (
     literal,
     matched_quietly,
     matches,
-    strings_equal_to,
     text_of,
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.scene_code.common import _scene_bodies
+from idleonwikibot.core.logic.canonical import and_parts
+from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.collect import guarded_by
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.links import read_on
 
 
 class _Tree:
@@ -236,20 +239,8 @@ def _portals(root: Node, source: bytes, portal_type: int) -> Record:
     return {"scenes": scenes}
 
 
-#: ``N == a.engine.getGameAttribute("CurrentMap")``: a map test.
-MAP_TEST = '(binary_expression left: (number) @map operator: "==" right: (_) @read) @test'
-
-
-def _then(test: Node) -> bool:
-    """Whether ``&&`` follows ``test``: it ends the left side of an ``&&``."""
-    node = test
-    while node.parent is not None and node.parent.type == "binary_expression" and node.parent.child_by_field_name("right") == node:
-        node = node.parent
-    parent = node.parent
-    operator = parent.child_by_field_name("operator") if parent is not None and parent.type == "binary_expression" else None
-    return operator is not None and operator.type == "&&" and parent is not None and parent.child_by_field_name("left") == node
-
-
+#: A map test, ``N == CurrentMap``, as one part of a guard.
+MAP_TEST = ("$map == CurrentMap", {"map": Int()})
 
 
 #: Every call of the block that makes a monster.
@@ -263,24 +254,16 @@ CREATED = (
 class MapDrops:
     """``{"drops": {map: [monster, ...]}}``, as the module says. Compared and hashed as itself."""
 
-    #: How far past a map test its drop is looked for, in bytes.
-    reach: int
-
     def __call__(self, root: Node, source: bytes) -> Record:
         inside = [(body.start_byte, body.end_byte) for _scene, body in scene_nodes(root)]
-        calls = sorted((one["call"].start_byte, _word(literal(one["id"], source))) for one in matches(root, CREATED))
-        reads = sorted(one.start_byte for one in strings_equal_to(root, "CurrentMap"))
         drops: dict[str, list[str]] = {}
-        tests = {(one["test"].start_byte, one["test"].end_byte): one for one in matches(root, MAP_TEST)}
-        for (start, end), one in sorted(tests.items()):
-            if any(low <= start < high for low, high in inside) or not strings_equal_to(one["read"], "CurrentMap") \
-                    or not _then(one["test"]):
+        for one in matches(root, CREATED):
+            call, monster = one["call"], _word(literal(one["id"], source))
+            if monster is None or any(low <= call.start_byte < high for low, high in inside):
                 continue
-            after = bisect_right(reads, end)
-            stop = min(end + self.reach, reads[after] if after < len(reads) else end + self.reach)
-            found = next((monster for at, monster in calls[bisect_left(calls, (end, "")):] if at < stop), None)             if calls else None
-            first = calls[bisect_left(calls, (end, ""))][0] if bisect_left(calls, (end, "")) < len(calls) else None
-            if found is None or first is None or first >= stop:
-                continue
-            drops.setdefault(str(int(literal(one["map"], source))), []).append(found)
+            for guard in guarded_by(call, source):
+                tested = [read_on(MAP_TEST[0], part, MAP_TEST[1]) for part in and_parts(canonical_of(guard))]
+                for found in tested:
+                    if found is not None:
+                        drops.setdefault(str(found["map"]), []).append(monster)
         return {"drops": {key: list(dict.fromkeys(ids)) for key, ids in drops.items()}}

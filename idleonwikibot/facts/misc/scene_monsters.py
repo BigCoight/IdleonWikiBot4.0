@@ -16,9 +16,9 @@ each list in the order the code first names the monster. It holds everything
 the code spawns -- nodes, critters, boss parts, tutorial monsters too; which of
 them a table shows is the reader's choice.
 
-Each scene's body is walked on the syntax tree. A drop is the first call
-after a ``N == CurrentMap &&`` test, within :data:`REACH` bytes and before the
-code reads ``CurrentMap`` again.
+Each scene's body is walked on the syntax tree. A drop is a call outside the
+scenes that a ``N == CurrentMap`` test guards: an ``if``, ``&&`` or
+conditional on the way to it.
 """
 
 from __future__ import annotations
@@ -66,8 +66,7 @@ SCENE_MONSTERS = Fact(
         {
             "scenes": SceneWords((("assign", "dummyMonsterTYPE"), ("call", "_customBlock_CreateMonster"))),
             # A quest item's drop calls a monster up where a map test guards it.
-            # A quest item's drop calls a monster up on a map.
-            "drops": MapDrops(reach=1500),
+            "drops": MapDrops(),
         },
         record=_record,
     ),
