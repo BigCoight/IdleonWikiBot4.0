@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_6.sneaking.ninja_item_kind import NinjaItemKind

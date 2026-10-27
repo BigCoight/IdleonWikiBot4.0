@@ -16,16 +16,13 @@ import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
-from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.curves import fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
@@ -34,6 +31,7 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
@@ -59,6 +57,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
 from idleonwikibot.repos.world_7.coral_reef.coral_reef_upgrade_repo import (
     CoralReefUpgradeRepo,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
@@ -68,6 +67,9 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     ClamworksUpgradeRepo,
 )
+from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
+    ZenithMarketCostFacts,
+)
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
 )
@@ -76,12 +78,11 @@ from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.enemies.bosses import boss
 from idleonwikibot.subjects.talents.classes import classes
-from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
 from idleonwikibot.subjects.world_4.cooking import cooking
-from idleonwikibot.subjects.world_5.gaming import gaming
+from idleonwikibot.subjects.world_5.gaming import palette
 from idleonwikibot.subjects.world_7.coral_reef import coral_reef
 from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
 from idleonwikibot.subjects.world_7.the_clamworks import clamworks
@@ -194,11 +195,11 @@ CURVE_VALUE = {
 }
 
 
-def _extracted_builds() -> list[str]:
-    """Every build whose sections are extracted here, oldest first."""
+def _extracted_builds(section: str) -> list[str]:
+    """Every build extracted here that holds ``section``, oldest first: one without it is skipped, not read."""
     if not SECTIONS_ROOT.is_dir():
         return []
-    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if (one / "_customblocks.json").is_file())
+    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if Version(one.name).has_section(section))
 
 
 def test_every_arcade_curve_is_the_games_scaling() -> None:
@@ -206,20 +207,19 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     # scaling beside it catches a kind mapped to the wrong shape. On every build
     # whose sections hold what the page reads.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("ArcadeShopInfo"):
         version = Version(label)
-        try:
-            rows = arcade.arcade_shop_rows(Source.for_version(version), history=False)
-        except (FactMissing, SectionNotFound):
+        rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
+        if not rows and version.warnings:  # the View recorded why it read nothing: held on that build
             continue
         scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
-        assert sum(1 for row in rows if row["curve"]) == sum(1 for one in scalings if one is not None), label
+        assert sum(1 for row in rows if fitted_curve(row.curve)) == sum(1 for one in scalings if one is not None), label
         for row, scaling in zip(rows, scalings, strict=True):
-            if row["curve"] is None:
+            if (drawn := fitted_curve(row.curve)) is None:
                 continue
             for level in (0, 50, 99):
-                got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
-                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row["bonus"], level)
+                got = CURVE_VALUE[drawn["kind"]](drawn, level)
+                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row.bonus, level)
         checked += 1
     if not checked:
         pytest.skip("no extracted build's sections hold what the Arcade page reads")
@@ -270,7 +270,7 @@ def test_every_summoning_cost_formula_is_the_games_rule(cut_build: Version) -> N
 def test_every_zenith_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # The rule is read from the game's code; the formula is written from its
     # fields, so a floor line or growth read wrongly parts from it.
-    rule = published(ZENITH_MARKET_COST).load(cut_build).row()
+    rule = ZenithMarketCostFacts.load(cut_build).row()
     assert rule is not None
     for _key, one in ZenithMarketUpgradeRepo.load(cut_build).items():
         base, growth = float(one.unlock_cost), float(one.cost_exponent)
@@ -347,7 +347,7 @@ def test_every_palette_level_up_formula_is_the_games_rule(cut_build: Version) ->
     rows = list(repo.as_list)
     assert len(rows) == 37
     for at, one in enumerate(rows):
-        formula = gaming.level_up_formula(one, rule)
+        formula = palette.level_up_formula(one, rule)
         columns = {6: float(one.level_up_base), 7: float(one.level_up_exponent)}
         for level in (0, 9, 60):
             game = rules["LVupChance"].run(at, 0, bindings={
@@ -425,7 +425,7 @@ def test_every_coral_cost_formula_is_the_games_rule() -> None:
     # level. Coral Kid's rows are t from 0, Singularity Mode's from the rules'
     # first Singularity upgrade. On every build whose sections hold the rules.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("CoralReef"):
         version = Version(label)
         rules = CoralReefUpgradeRepo.load(version).rules(fact_named("coral_cost_rules"))
         if rules is None:
@@ -471,7 +471,7 @@ def test_every_jelly_cost_formula_is_the_games_rule(cut_build: Version) -> None:
         pytest.skip("1.22's facts predate jelly_cost_rule: extract --facts-only --version 1.22")
     none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0}
     source = Source.for_version(cut_build)
-    jelly_rules = published(JELLY_RULES).load(cut_build).row()
+    jelly_rules = JellyRulesFacts.load(cut_build).row()
     jelly_upgrades = JellyUpgradeRepo.load(cut_build).as_list
     for one in jelly_operator.upgrade_rows(source, jelly_rules):
         if one["costFormula"] is None:
@@ -499,7 +499,7 @@ def test_the_meal_level_formula_is_the_games_rule(cut_build: Version) -> None:
 def test_the_jelly_cell_formulas_are_the_rules(cut_build: Version) -> None:
     # The cell levels table draws JellyRules.exp_to_level and level x 100 /
     # divisor at its listed levels; the formulas give the same at any level.
-    rules = published(JELLY_RULES).load(cut_build).row()
+    rules = JellyRulesFacts.load(cut_build).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
     exp, damage = jelly_operator.cell_exp_formula(rules), jelly_operator.cell_damage_formula(rules)

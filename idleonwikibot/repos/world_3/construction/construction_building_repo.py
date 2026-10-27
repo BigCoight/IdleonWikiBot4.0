@@ -6,6 +6,7 @@ from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world_3.construction.construction_building import (
     ConstructionBuilding,
 )
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
@@ -14,8 +15,8 @@ from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 REQUIREMENT_BASES, UNBUILT = "tower_building_part", "unbuilt_tower_desc"
 
 #: The two level-up costs: item names here, quantities four columns along.
-COST_COLUMNS = (4, 5)
-QUANTITY_OFFSET = 2
+COST_COLUMNS = section_column((4, 5))
+QUANTITY_OFFSET = section_column(2)
 EMPTY = "Blank"
 
 #: The game packs description and bonus into one column, separated by this.

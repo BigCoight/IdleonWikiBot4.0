@@ -20,18 +20,11 @@ each streak.
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.shapes.chain import Chain, ChainRead
-from idleonwikibot.facts.world7.table_rules import sub_expression
+from idleonwikibot.facts.shapes.chain import Chain
+from idleonwikibot.facts.shapes.rules import ExpressionRule, RuleSet
 from idleonwikibot.models._core.base import Model
-
-
-def _tiers(chain: ChainRead) -> Record:
-    return {"tiers": [{"below": one.below, "value": one.value} for one in chain.steps]}
 
 
 class Tier(Model):
@@ -52,46 +45,26 @@ SAILING_CHEST_TIERS = Fact(
     at=Block("AddChest"),
     about="the draw below which a sailing chest reaches each tier",
     # The chain that tests the rarest tier first, at a draw below 1e-8.
-    read=Chain(holds=1e-8, record=_tiers),
+    read=Chain(holds=1e-8, into="tiers"),
     gives=SailingChestTiersRecord,
 )
-
-
-def read_post_office_streak(body: Node, source: bytes) -> Record:
-    """The bonus-box chain of a completed order, as a rule over its streak.
-
-    The chain sits in the branch for ``"Complete"`` or ``"CompleteAuto"``, and
-    reads the order's slot through the function's second parameter; the rule's
-    inputs are the function's parameters, the key first.
-
-    Raises:
-        FactNotFound: If the chain is not found exactly once.
-    """
-    function = body.parent
-    parameters = function.child_by_field_name("parameters") if function else None
-    if parameters is None:
-        raise FactNotFound("OfficeboxOrders is not a function")
-    chain = sub_expression(
-        body, source, "the streak's bonus boxes",
-        ("0", "=="), ("PostOfficeInfo",), ("%", "100", "?"), kind="ternary_expression",
-    )
-    return {
-        "block": "OfficeboxOrders",
-        "rules": {
-            "streak_bonus": {
-                "inputs": [text_of(one, source) for one in parameters.named_children],
-                "statements": [],
-                "expression": chain,
-            }
-        },
-    }
 
 
 POST_OFFICE_STREAK = Fact(
     name="post_office_streak",
     at=Block("OfficeboxOrders"),
     about="the bonus boxes a completed post office order gives by its streak",
-    read=read_post_office_streak,
+    read=RuleSet(
+        {
+            "streak_bonus": ExpressionRule(
+                "the streak's bonus boxes",
+                (("0", "=="), ("PostOfficeInfo",), ("%", "100", "?")),
+                kind="ternary_expression",
+                parameters=True,
+            ),
+        },
+        block="OfficeboxOrders",
+    ),
     gives=Rules,
 )
 

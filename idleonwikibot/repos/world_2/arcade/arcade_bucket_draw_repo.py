@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.arcade.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
@@ -11,13 +12,18 @@ from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRe
 
 #: The figures a chance is kept to: a draw's thresholds are short decimals, and
 #: their difference in doubles is not (``.65 - .64``).
-FIGURES = 12
+FIGURES = bot_parameter(12, why="the decimals a draw's chance is rounded to, so a difference of two short thresholds reads as written")
 
 
 def panel_rounds_to(code: float, listed: float, said: str) -> bool:
     """Whether the panel's percentage ``said`` is the code's chance written to its own decimals."""
     decimals = len(said.partition(".")[2])
     return round(code * 100, decimals) == round(listed * 100, decimals)
+
+
+def panel_agrees(code: float, listed: float | None) -> bool:
+    """Whether the bucket panel lists a reward at the code's chance, written to the panel's decimals."""
+    return listed is not None and panel_rounds_to(code, listed, f"{listed * 100:g}")
 
 
 class ArcadeBucketDrawRepo(Repository[ArcadeBucketDraw]):

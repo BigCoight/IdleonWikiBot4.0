@@ -29,17 +29,18 @@ from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
-from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
-from idleonwikibot.facts.world7.scurge_kill import SCURGE_KILL
 from idleonwikibot.facts.world7.table_rules import CLAMWORKS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
+from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
     MenagerieUnlockRepo,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_class_exp_facts import (
+    ClamworksClassExpFacts,
 )
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo import (
     ClamworksFillRepo,
@@ -55,6 +56,7 @@ from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     GROWTH,
     PER_LEVEL,
 )
+from idleonwikibot.repos.world_7.the_clamworks.scurge_kill_facts import ScurgeKillFacts
 
 #: The save slots the rules read: the promotion reached, and the Pearl upgrade at ``t``'s level at ``LEVELS + t``.
 PROMOTION, LEVELS = "OptionsListAccount[464]", 455
@@ -92,7 +94,7 @@ def multikill_text(rules: dict[str, GameRule], position: int, amount: float) -> 
 
 #: The promotions the table draws: past the game's rows, each further promotion
 #: raises the last row's class EXP multiplier.
-PROMOTIONS = 15
+PROMOTIONS = wiki_choice(15, why="how many promotions the wiki's table draws past the game's rows")
 
 
 
@@ -121,7 +123,7 @@ class Clamworks(Subject):
 
     def promotion_rows(self) -> list[dict[str, Any]]:
         """Each promotion's bonus; past the game's last row, the class EXP multiplier each further one raises."""
-        rule = self.source.repo(published(CLAMWORKS_CLASS_EXP)).row()
+        rule = self.source.repo(ClamworksClassExpFacts).row()
         rows: list[dict[str, Any]] = [
             {"level": one.index + 1, "text": spaced(one.bonus)}
             for _key, one in self.source.repo(ClamworksPromotionRepo).items()
@@ -186,7 +188,7 @@ class Clamworks(Subject):
         and the monster whose kills give Scurge EXP."""
         unlocks = self.source.repo(MenagerieUnlockRepo)
         formula, unlock = unlocks.scurge_exp_formula(), unlocks.scurge_unlock()
-        kill = self.source.repo(published(SCURGE_KILL)).row()
+        kill = self.source.repo(ScurgeKillFacts).row()
         monster = self.source.repo(MonsterRepo).by_key.get(kill.monster) if kill is not None else None
         if formula is None or unlock is None:
             return {}

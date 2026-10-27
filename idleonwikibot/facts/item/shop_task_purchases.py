@@ -43,7 +43,7 @@ SHOP_TASK_PURCHASES = Fact(
     at=WHOLE_FILE,
     about="the items a shop purchase counts toward a task",
     read=Collect(
-        COUNTED, holes={"item": Text(), "world": Int(0, 99), "task": Int(0, 99)},
+        COUNTED, holes={"item": Text(), "world": Int(), "task": Int()},
         anchor=Name("_customBlock_TaskProgress"), least=0, record=_record,
     ),
     gives=ShopTaskPurchasesRecord,

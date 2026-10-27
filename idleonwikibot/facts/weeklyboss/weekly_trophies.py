@@ -13,25 +13,11 @@ handler's ``5 > OptionsListAccount[187]`` lets it advance through.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_2.weekly_battles.weekly_trophies import WeeklyTrophies
-from idleonwikibot.repos._core.places import Place
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {
-        "base": holes["base"],
-        "offset": holes["offset"],
-        "per": holes["per"],
-        "clouds": [holes["first_cloud"], holes["second_cloud"]],
-        "difficulties": holes["difficulties"],
-    }
-
 
 WEEKLY_TROPHIES = Fact(
     name="weekly_trophies",
@@ -47,15 +33,14 @@ WEEKLY_TROPHIES = Fact(
             Same("OptionsListAccount[186] >= $_ && $difficulties > OptionsListAccount[187]"),
         ),
         holes={
-            "base": Int(0, 1000),
-            "offset": Int(0, 100),
-            "per": Int(1, 100),
-            "first_cloud": Int(0, 1000),
-            "second_cloud": Int(0, 1000),
-            "difficulties": Int(1, 100),
+            "base": Int(),
+            "offset": Int(),
+            "per": Int(),
+            "first_cloud": Int(),
+            "second_cloud": Int(),
+            "difficulties": Int(),
         },
-        record=_record,
+        layout={"clouds": ["first_cloud", "second_cloud"]},
     ),
     gives=WeeklyTrophies,
-    publish=OneRow("trophies", place=Place("Weekly Battles")),
 )

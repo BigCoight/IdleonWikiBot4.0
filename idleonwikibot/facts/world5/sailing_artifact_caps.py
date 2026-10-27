@@ -35,7 +35,7 @@ SAILING_ARTIFACT_CAPS = Fact(
     about="the artifacts whose main bonus a rule reads only up to a cap",
     read=Collect(
         'min($cap, Sailing("ArtifactBonus", $artifact, 0))',
-        holes={"cap": Number(0, 1e6), "artifact": Int(0, 999)},
+        holes={"cap": Number(), "artifact": Int()},
         anchor=Literal("ArtifactBonus"),
         by="artifact",
         record=_caps,

@@ -9,20 +9,22 @@ build is the command-line measure (the change note gives its count).
 from __future__ import annotations
 
 import json
+import sys
+from types import ModuleType
 from typing import Any, cast
 
 import pytest
 from pydantic import BaseModel
 
+from idleonwikibot.core.tools.checks.subject_shape import departures
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki import draft_guess, draft_schema, draft_source, subject_draft
 from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, SubjectDraft, TableDraft
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.repos._core import registry
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 
 
 class Scale(BaseModel):
@@ -87,12 +89,19 @@ def _draft() -> SubjectDraft:
 
 
 def _written_class(draft: SubjectDraft, text: str) -> Any:
-    # The written import names the repository's module; here it is this test's
-    # stand-in, handed to the module directly.
-    lines = [one for one in text.split("\n") if "import UpgradeRepo" not in one]
-    namespace: dict[str, Any] = {"UpgradeRepo": REPO}
-    exec(compile("\n".join(lines), "written.py", "exec"), namespace)
-    return namespace[draft.name]
+    # The written imports name the repository's module and the View module; here the stand-in
+    # repository is handed to the View module, run as a module of its own, and its Views to the subject.
+    views = ModuleType(draft_source.views_module(draft.name))
+    views.__dict__["UpgradeRepo"] = REPO
+    sys.modules[views.__name__] = views
+    source = [one for one in draft_source.views_source(draft).split("\n") if "import UpgradeRepo" not in one]
+    exec(compile("\n".join(source), "written_views.py", "exec"), views.__dict__)
+    lines = [one for one in text.split("\n") if "import UpgradeRepo" not in one and views.__name__ not in one]
+    written = ModuleType("written_subject")
+    written.__dict__.update({name: value for name, value in views.__dict__.items() if name.endswith("View")})
+    sys.modules[written.__name__] = written
+    exec(compile("\n".join(lines), "written.py", "exec"), written.__dict__)
+    return written.__dict__[draft.name]
 
 
 def test_every_kind_the_columns_register_has_its_options_typed() -> None:
@@ -125,6 +134,8 @@ def test_the_written_module_publishes_the_page_the_live_class_does(known: None) 
     live = subject_draft.subject_class(draft)(SOURCE, "1.22").page().text
     written = _written_class(draft, text)(SOURCE, "1.22").page().text
     assert written == live
+    # A drafted subject is written in the subject shape: its tables over Views, its rows typed.
+    assert departures(text) == {}
     rows = json.loads(live)["_tables"]["upgrade"]["rows"]
     # The second row has no record: its sub-fields are empty, not an error.
     assert rows[0]["scaling_x1"] == 700 and rows[1].get("scaling_x1") is None
@@ -172,9 +183,9 @@ def test_a_table_refuses_an_option_a_table_does_not_take(known: None) -> None:
 
 
 def test_a_fact_repository_is_written_as_the_subjects_read_one() -> None:
-    reference, imports = draft_source.repo_reference(published(BOSS_RULES))
-    assert reference == "published(BOSS_RULES)"
-    assert "from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES" in imports
+    reference, imports = draft_source.repo_reference(BossRulesFacts)
+    assert reference == "BossRulesFacts"
+    assert imports == ["from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts"]
 
 
 def test_a_subject_name_is_a_class_name() -> None:

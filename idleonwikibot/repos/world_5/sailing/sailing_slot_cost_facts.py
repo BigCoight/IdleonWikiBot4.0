@@ -7,16 +7,18 @@ import math
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world_5.sailing.sailing_slot_cost import SailingSlotCost
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 RULE = "NewCaptBoatSlot"
 
 #: The rule's first input: which kind of slot.
-CAPTAIN, SHIP = 0, 1
+CAPTAIN = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
+SHIP = bot_parameter(1, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: The slots the table holds: the wiki's range. The rule has no ceiling.
-SLOTS = range(2, 21)
+SLOTS = bot_parameter(range(2, 21), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class SailingSlotCostFacts(Repository[SailingSlotCost]):

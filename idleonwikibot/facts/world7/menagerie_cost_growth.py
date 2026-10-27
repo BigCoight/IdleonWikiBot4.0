@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import Branch, Fact, OneRow, Record
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Strings
+from idleonwikibot.core.extract.facts import Branch, Fact, Record
+from idleonwikibot.facts.shapes.composite import Strings
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )
-from idleonwikibot.repos._core.places import Place
 
 
 def _group(listed: list[str]) -> list[int]:
@@ -46,12 +46,11 @@ MENAGERIE_COST_GROWTH = Fact(
             ' : $i == $single ? $single_growth : engine.contains($third, "" + $i) ? $third_growth : $otherwise',
         ),
         holes={
-            "first": Strings(), "second": Strings(), "third": Strings(), "single": Int(0, 1000),
-            "first_growth": Number(1, 1e6), "second_growth": Number(1, 1e6), "single_growth": Number(1, 1e6),
-            "third_growth": Number(1, 1e6), "otherwise": Number(1, 1e6), "i": Code(),
+            "first": Strings(), "second": Strings(), "third": Strings(), "single": Int(),
+            "first_growth": Number(), "second_growth": Number(), "single_growth": Number(),
+            "third_growth": Number(), "otherwise": Number(), "i": Code(),
         },
         record=_record,
     ),
     gives=MenagerieCostGrowth,
-    publish=OneRow("menagerie", place=Place("Luminous Menagerie")),
 )

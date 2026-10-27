@@ -10,6 +10,7 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 from idleonwikibot.models.cards.card_packs.card_pack_card import CardPackCard
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
@@ -26,7 +27,7 @@ PASS_COUNTERS = ("s", "u")
 
 #: How far a pass test is run when finding the passes it singles out: past any
 #: pack's card count.
-PASS_PROBE = 32
+PASS_PROBE = bot_parameter(32, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The item ids of card packs share this prefix; `EventBoxFacts` holds the packs
 #: the inventory opens through an event-box function under it.

@@ -12,22 +12,15 @@ times its growth (column 2) to the power of its level, floored while below
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.zenith_market.zenith_market_cost import ZenithMarketCost
-from idleonwikibot.repos._core.places import Place
 
 #: The purchase's level, and one column of its row.
 LV = "Spelunk[45][$place]"
 ROW = "CustomLists.h.ZenithMarket[$place]"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"base_column": holes["base"], "growth_column": holes["growth"], "floor_below": holes["floor_below"]}
 
 
 ZENITH_MARKET_COST = Fact(
@@ -37,12 +30,16 @@ ZENITH_MARKET_COST = Fact(
     read=Pieces(
         anchor=Literal("ZenithMarketCost"),
         pieces=(
-            f"DNSM.h.Zenithcost = {LV} + {ROW}[$base] * pow({ROW}[$growth], {LV})",
+            f"DNSM.h.Zenithcost = {LV} + {ROW}[$base_column] * pow({ROW}[$growth_column], {LV})",
             "$floor_below > DNSM.h.Zenithcost ? floor(DNSM.h.Zenithcost) : DNSM.h.Zenithcost",
         ),
-        holes={"base": Int(0, 50), "growth": Int(0, 50), "floor_below": Number(0, 1e15), "place": Code()},
-        record=_record,
+        holes={
+            "base_column": Int(),
+            "growth_column": Int(),
+            "floor_below": Number(),
+            "place": Code(),
+        },
+        checks=('place',),
     ),
     gives=ZenithMarketCost,
-    publish=OneRow("zenith", place=Place("Zenith Market")),
 )

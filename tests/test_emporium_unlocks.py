@@ -10,7 +10,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world6.emporium_unlocks import read_emporium_unlocks
+from idleonwikibot.facts.world6.emporium_unlocks import EMPORIUM_UNLOCKS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_6.sneaking.sneaking import _payload
 
@@ -26,7 +26,7 @@ SNIPPET = (
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_emporium_unlocks(parse(source).root_node, source))
+    return dict(EMPORIUM_UNLOCKS.read(parse(source).root_node, source))
 
 
 def test_a_lab_bonus_a_set_value_and_a_range() -> None:

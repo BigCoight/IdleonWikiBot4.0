@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import DenAmplifier
+from idleonwikibot.overrides.constants.world_5.the_caverns import PAIR
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -10,7 +11,6 @@ from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 
 #: Name and description, two entries per amplifier.
 AMPLIFIERS = section_index("HolesInfo", "DenAmplifiers")
-PAIR = 2
 
 
 class DenAmplifierRepo(Repository[DenAmplifier]):

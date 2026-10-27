@@ -104,11 +104,12 @@ def plan_new(
     """
     reasons = problems(labels)
     module = render.snake(labels.name)
-    model_path = PACKAGE_ROOT / "models" / labels.area / f"{module}.py"
-    repo_path = PACKAGE_ROOT / "repos" / labels.area / f"{module}_repo.py"
+    folder = labels.area.replace(".", "/")
+    model_path = PACKAGE_ROOT / "models" / folder / f"{module}.py"
+    repo_path = PACKAGE_ROOT / "repos" / folder / f"{module}_repo.py"
     test_path = REPO_ROOT / "tests" / f"test_{module}.py"
-    if not (PACKAGE_ROOT / "models" / labels.area / "__init__.py").is_file():
-        reasons.append(f"models/{labels.area}/ is not a package; pick an existing area")
+    if not (PACKAGE_ROOT / "models" / folder / "__init__.py").is_file():
+        reasons.append(f"models/{folder}/ is not a package; pick an existing place folder")
     taken = [path for path in (model_path, repo_path, test_path) if path.exists()]
     reasons.extend(f"{path.relative_to(REPO_ROOT).as_posix()} already exists" for path in taken)
     if reasons:

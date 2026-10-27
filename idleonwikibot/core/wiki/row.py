@@ -1,0 +1,74 @@
+"""One row of a published table, typed: its fields are the data page's keys, in order.
+
+A subject declares a table's row model (``Table(rows=..., row=...)``) and the data page is
+written from it: a misspelt field is a type error, not a key no module reads. A field's name is
+the Python spelling of its key (``max_bonus`` publishes ``maxBonus``). **A field at its declared
+default is left out** of the row (no items, no history, no note); a field with no default is always
+written, None as null. An
+:class:`ItemId` is published as the item's name, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any, Self, get_args
+
+from pydantic import BaseModel, ConfigDict
+from pydantic.alias_generators import to_camel
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.currency import Currency
+from idleonwikibot.models._core.types import ItemId
+
+
+class Row[S: BaseModel = BaseModel](BaseModel):
+    """A row of a table a subject publishes, made from ``S``, a View's or a repository's row."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", alias_generator=to_camel, populate_by_name=True,
+                              arbitrary_types_allowed=True)
+
+    @classmethod
+    def of(cls, one: S, source: Source) -> Self:
+        """The row for one of the table's source rows: its fields of the same names, a field of
+        rows (one, or a list) made by that row's own ``of``. A row model with a display-only
+        column of its own derives it here, from the typed row."""
+        return cls.model_validate({
+            name: _made(info.annotation, getattr(one, name), source)
+            for name, info in cls.model_fields.items() if hasattr(one, name)
+        })
+
+    def published(self, item_name: Callable[[str], str]) -> dict[str, Any]:
+        """The row as the data page carries it: its fields by their keys, in field order, those
+        at their declared default left out."""
+        return {
+            (info.alias or name): _published(getattr(self, name), item_name)
+            for name, info in type(self).model_fields.items()
+            if info.is_required() or getattr(self, name) != info.get_default(call_default_factory=True)
+        }
+
+
+def _nested_row(annotation: Any) -> type[Row] | None:
+    """The row model a field holds, alone or in a list."""
+    for one in (annotation, *get_args(annotation)):
+        if isinstance(one, type) and issubclass(one, Row):
+            return one
+    return None
+
+
+def _made(annotation: Any, value: Any, source: Source) -> Any:
+    nested = _nested_row(annotation)
+    if nested is None:
+        return value
+    return [nested.of(one, source) for one in value] if isinstance(value, list) else nested.of(value, source)
+
+
+def _published(value: Any, item_name: Callable[[str], str]) -> Any:
+    if isinstance(value, Row):
+        return value.published(item_name)
+    if isinstance(value, ItemId):
+        return item_name(value)
+    if isinstance(value, Currency):
+        return value.published_as(item_name)
+    if isinstance(value, (list, tuple)):
+        return [_published(one, item_name) for one in value]
+    return value

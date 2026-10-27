@@ -14,10 +14,16 @@ where a record on the way is.
 from __future__ import annotations
 
 import json
-import sys
 from collections.abc import Mapping
 from typing import Any
 
+from idleonwikibot.core.text import snake
+from idleonwikibot.core.wiki.draft_rows import (
+    row_name,
+    row_source,
+    view_name,
+    view_source,
+)
 from idleonwikibot.core.wiki.draft_schema import TABLE, Option, options_of
 from idleonwikibot.core.wiki.subject_draft import (
     ColumnDraft,
@@ -40,23 +46,7 @@ def reader_source(path: str) -> str:
 
 
 def repo_reference(repo: type[Repository[Any]]) -> tuple[str, list[str]]:
-    """How the file names a repository, and the imports that takes.
-
-    A fact's own repository is ``published(<FACT>)``: the fact's module holds
-    the declaration, not the class.
-    """
-    from idleonwikibot.facts.registry import all_facts
-    from idleonwikibot.repos._core.published import OneRowFacts, published
-
-    if issubclass(repo, OneRowFacts):
-        fact = next((one for one in all_facts() if one.publish is not None and published(one) is repo), None)
-        # The declaration's own module: a shape's reader lives in a shared one.
-        for module in [one for name, one in sorted(sys.modules.items()) if name.startswith("idleonwikibot.facts.")]:
-            named = next((name for name, value in vars(module).items() if value is fact), None)
-            if fact is not None and named:
-                return (f"published({named})", [f"from {module.__name__} import {named}",
-                                                "from idleonwikibot.repos._core.published import published"])
-        raise ValueError(f"{repo.__name__}: no fact declaration publishes it")
+    """How the file names a repository, and the imports that takes."""
     return repo.__name__, [f"from {repo.__module__} import {repo.__name__}"]
 
 
@@ -129,8 +119,8 @@ def part_source(draft: ColumnDraft) -> str:
     return f"col.{draft.kind}({head}, {py(path)}{kw})"
 
 
-def table_source(table: TableDraft, repo: type[Repository[Any]]) -> str:
-    """One table's declaration as the subject's module writes it."""
+def table_source(subject: str, table: TableDraft) -> str:
+    """One table's declaration as the subject's module writes it: over its View, with its row model."""
     known = table_options(table, table.name)
     options = "".join(f", {name}={source_of(known[name], value)}" for name, value in table.options.items())
     lines = []
@@ -142,7 +132,7 @@ def table_source(table: TableDraft, repo: type[Repository[Any]]) -> str:
         lines.append(f"            {part_source(one)},")
     columns = "\n".join(lines)
     return (f"    {table.name} = Table(\n"
-            f"        {repo_reference(repo)[0]}, key={py(table.key)}{options},\n"
+            f"        {view_name(subject, table.name)}, row={row_name(subject, table.name)}, key={py(table.key)}{options},\n"
             f"        columns=[\n{columns}\n        ],\n    )")
 
 
@@ -155,24 +145,38 @@ def records_used(draft: SubjectDraft) -> list[str]:
 
 
 def module_source(draft: SubjectDraft, docstring: str, class_doc: str) -> str:
-    """The subject's module: the draft's tables under its docstrings.
+    """The subject's module: its row models at the top, then its tables over its Views.
 
     Raises:
         ValueError: As :func:`subject_class`, so nothing is written that would not build.
     """
     subject_class(draft)
     repos = draft.repositories()
-    imports = sorted({line for one in repos for line in repo_reference(one)[1]})
+    rows = [row_source(draft.name, table.name, repo.model_class()) for table, repo in zip(draft.tables, repos, strict=True)]
+    imports = {line for _text, needed in rows for line in needed} | {"from idleonwikibot.core.wiki.row import Row"}
+    imports.add(f"from {views_module(draft.name)} import {', '.join(view_name(draft.name, t.name) for t in draft.tables)}")
     helpers = records_used(draft)
     if helpers:
-        imports.append(f"from idleonwikibot.core.wiki.table import {', '.join(helpers)}")
-    body = "\n\n".join(table_source(table, repo) for table, repo in zip(draft.tables, repos, strict=True))
+        imports.add(f"from idleonwikibot.core.wiki.table import {', '.join(helpers)}")
+    body = "\n\n".join(table_source(draft.name, table) for table in draft.tables)
+    written_rows = "\n\n".join(text for text, _needed in rows)
     return (f'"""{docstring}\n"""\n\nfrom __future__ import annotations\n\n'
             "from idleonwikibot.core.wiki import columns as col\n"
             "from idleonwikibot.core.wiki.subject import Subject, Table\n"
-            + "\n".join(imports)
-            + f'\n\n\nclass {draft.name}(Subject):\n    """{class_doc}"""\n\n{body}\n')
+            + "\n".join(sorted(imports))
+            + f'\n\n\n{written_rows}\n\nclass {draft.name}(Subject):\n    """{class_doc}"""\n\n{body}\n')
+
+
+def views_module(subject: str) -> str:
+    """Where a drafted subject's Views are written: ``idleonwikibot.repos.<subject>_page_views``."""
+    return f"idleonwikibot.repos.{snake(subject)}_page_views"
+
+
+def views_source(draft: SubjectDraft) -> str:
+    """The drafted subject's View module."""
+    pairs = [(table.name, repo) for table, repo in zip(draft.tables, draft.repositories(), strict=True)]
+    return view_source(draft.name, pairs)
 
 
 __all__ = ["module_source", "part_source", "py", "reader_source", "records_used", "repo_reference",
-           "source_of", "table_source"]
+           "source_of", "table_source", "views_module", "views_source"]

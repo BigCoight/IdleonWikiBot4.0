@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import CAULDRON_COSTS
 from idleonwikibot.models.world_2.alchemy.alchemy_liquid_shop_cost import (
     AlchemyLiquidShopCost,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -26,7 +27,7 @@ TAB = 'PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232")._GenINFO[17]
 
 #: The purchases the table holds: the wiki's longest (Bargain Tag's 19), and
 #: one more. The rule has no ceiling.
-PURCHASES = range(0, 20)
+PURCHASES = bot_parameter(range(0, 20), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):

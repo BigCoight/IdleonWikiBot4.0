@@ -24,7 +24,14 @@ def _git(*args: str) -> str:
     return done.stdout
 
 
+def merging() -> bool:
+    """A merge commit stages every file the other side changed; those passed on their branch."""
+    return (REPO_ROOT / _git("rev-parse", "--git-path", "MERGE_HEAD").strip()).is_file()
+
+
 def staged_python() -> list[str]:
+    if merging():
+        return []
     names = _git("diff", "--cached", "--name-only", "--diff-filter=ACM").splitlines()
     return [name for name in names if name.endswith(".py") and (REPO_ROOT / name).is_file()]
 
@@ -43,7 +50,7 @@ def run_guards() -> int:
 def _step(label: str, command: list[str]) -> bool:
     done = subprocess.run([sys.executable, "-m", *command], cwd=REPO_ROOT)
     if done.returncode:
-        print(f"pre-commit refused: {label} failed (fix it, or see docs/maintaining.md)", file=sys.stderr)
+        print(f"pre-commit refused: {label} failed (fix it, or see docs/guide.md)", file=sys.stderr)
     return not done.returncode
 
 

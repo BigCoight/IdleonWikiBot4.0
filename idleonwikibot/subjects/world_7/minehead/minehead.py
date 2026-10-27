@@ -30,6 +30,7 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill,
 )
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo import (
@@ -53,7 +54,9 @@ from idleonwikibot.repos.world_7.minehead.minehead_upgrade_repo import MineheadU
 
 #: The bonuses ``Minehead("Mines_Opp")`` subtracts: Super Bit 66, the
 #: Equinox cloud 41 and Jade Emporium upgrade 45.
-SUPER_BIT, CLOUD, EMPORIUM = 66, 41, 45
+SUPER_BIT = pending(66)
+CLOUD = pending(41)
+EMPORIUM = pending(45)
 
 
 def _lowers(source: Source) -> list[dict[str, str]]:

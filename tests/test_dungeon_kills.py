@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.dungeons.dungeon_kills import read_dungeon_kills
+from idleonwikibot.facts.dungeons.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.repos.items.drops import dungeon_kills
@@ -29,7 +29,7 @@ k._customBlock_dungeonKill = function (e) {
 def test_each_dungeon_is_the_monsters_and_drops_its_branch_holds() -> None:
     # A drop outside every dungeon test belongs to all three; filing it under
     # one would say the other two never give it.
-    got = read_dungeon_kills(parse(CODE).root_node, CODE)
+    got = DUNGEON_KILLS.read(parse(CODE).root_node, CODE)
     assert got == {
         "dungeons": [
             {"dungeon": 1, "monsters": ["frogG"], "items": ["DungeonA1"]},

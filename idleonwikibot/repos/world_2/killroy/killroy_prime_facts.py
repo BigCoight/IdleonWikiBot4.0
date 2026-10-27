@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import KILLROY_RULE
 from idleonwikibot.models.world_2.killroy.killroy_prime_step import KillroyPrimeStep
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -12,7 +13,7 @@ from idleonwikibot.repos._core.places import Place
 RULE, DAMAGE = "KillroyDMG", "damage"
 
 #: The kills the table runs to: the wiki's first million. The rule has no ceiling.
-MOST_KILLS = 1_000_000
+MOST_KILLS = bot_parameter(1_000_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class KillroyPrimeFacts(Repository[KillroyPrimeStep]):

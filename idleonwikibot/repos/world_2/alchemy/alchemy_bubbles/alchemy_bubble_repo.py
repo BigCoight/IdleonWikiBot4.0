@@ -13,6 +13,7 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble import (
     AlchemyBubble,
 )
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.places import Place
@@ -20,23 +21,27 @@ from idleonwikibot.repos._core.places import Place
 #: Columns holding the four ingredient slots, and the columns holding how many
 #: of each. The two runs are not adjacent -- the game puts the description
 #: between them -- which is why they are written out rather than walked.
-INGREDIENTS = (5, 6, 7, 8)
-QUANTITIES = (11, 12, 13, 14)
+INGREDIENTS = section_column((5, 6, 7, 8))
+QUANTITIES = section_column((11, 12, 13, 14))
 
 #: The game's word for an unused ingredient slot.
 BLANK = "Blank"
 
-NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
+NAME = section_column(0)
+X1 = section_column(1)
+X2 = section_column(2)
+SCALING = section_column(3)
+DESCRIPTION = section_column(9)
 
 #: Which group of `AlchemyDescription` holds the vials, and which the Liquid
 #: Shop. The cauldrons come first, named by the `cauldron_names` code fact;
 #: `overrides/tables/cauldrons.toml` names the groups after them.
-VIALS = 4
-LIQUID_SHOP = 5
+VIALS = section_column(4)
+LIQUID_SHOP = section_column(5)
 
 #: The Liquid Shop's column holding the price growth per purchase. Read on that
 #: group only: the cost rule reads it there and nowhere else.
-COST_GROWTH = 4
+COST_GROWTH = section_column(4)
 
 #: This table's own padding vocabulary, on top of the shared list. A bubble
 #: called `BUBBLE` is the game keeping a slot warm; the word is only a

@@ -5,13 +5,14 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import DUNGEON_PARTY
 from idleonwikibot.models.world_1.dungeons.dungeon_party_drop import DungeonPartyDrop
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 RULE = "DropRate_Adjust"
 
 #: The party sizes the table holds: the wiki's range.
-SIZES = range(1, 11)
+SIZES = bot_parameter(range(1, 11), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class DungeonPartyDropFacts(Repository[DungeonPartyDrop]):

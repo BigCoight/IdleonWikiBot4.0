@@ -81,6 +81,8 @@ class Join:
     parts: Mapping[str, Reader]
     #: The record from each part's record, by name; None is that itself.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    #: The parts' records as one, in the parts' order; a key two parts give refuses.
+    flat: bool = False
 
     def __call__(self, node: Node, source: bytes) -> Record:
         read: dict[str, Any] = {}
@@ -89,4 +91,75 @@ class Join:
                 read[name] = part(node, source)
             except FactNotFound as error:
                 raise FactNotFound(f"{name}: {error}") from error
+        if self.flat:
+            merged: dict[str, Any] = {}
+            for name, part in read.items():
+                twice = sorted(set(merged) & set(part))
+                if twice:
+                    raise FactNotFound(f"{name} gives {twice}, which an earlier part gives")
+                merged.update(part)
+            read = merged
         return self.record(read) if self.record is not None else read
+
+
+@dataclass(frozen=True, eq=False)
+class Present:
+    """``read``'s record where ``gate`` finds the code at all, else None: a
+    screen a build may not have, read whole where it does. Compared and hashed
+    as itself.
+
+    Raises:
+        FactNotFound: If the gate finds the code and ``read`` refuses it.
+    """
+
+    gate: Any
+    read: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Any:
+        return self.read(node, source) if self.gate.entries(node, source) else None
+
+
+@dataclass(frozen=True, eq=False)
+class Either:
+    """``first``'s record, or where it refuses, ``second``'s: one value a build
+    writes one way or, before a patch, another. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If both refuse, naming both.
+    """
+
+    first: Reader
+    second: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        try:
+            return self.first(node, source)
+        except FactNotFound as error:
+            try:
+                return self.second(node, source)
+            except FactNotFound as other:
+                raise FactNotFound(f"{error}; and {other}") from other
+
+
+@dataclass(frozen=True, eq=False)
+class Read:
+    """The node the part is pointed at, read whole by ``hole``: a branch's
+    expression that is one value. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If the hole refuses the code.
+    """
+
+    hole: Any
+
+    def __call__(self, node: Node, source: bytes) -> Any:
+        # Imported here: anchors and holes import the join's neighbours.
+        from idleonwikibot.facts.shapes.anchors import canonical_of
+        from idleonwikibot.facts.shapes.holes import HoleRefused
+
+        reading = getattr(self.hole, "read_from", None)
+        code = canonical_of(node)
+        try:
+            return reading(code, source) if reading is not None else self.hole.read(code)
+        except HoleRefused as error:
+            raise FactNotFound(str(error)) from error

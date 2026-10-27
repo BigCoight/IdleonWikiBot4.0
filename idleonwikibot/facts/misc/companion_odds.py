@@ -24,80 +24,23 @@ could have.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract.code_literals import literal
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.gathered import Thresholds
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 
-#: The dispatch function the odds live inside.
-BLOCK = "RunCodeOfTypeXforThingY"
-
-#: The call that marks the region choosing a rarity band. Every branch of the
-#: pull reads its band edges through this, so the calls bound the numbers.
-PICKS_A_BAND = b"m._customBlock_PetSetInfo(999"
-
-#: How far before the first such call a tier's first threshold may sit. The
-#: comparison precedes the call it guards, and the widest gap seen is under two
-#: hundred characters; the slack is for a build that spells it differently.
-LOOKBACK = 400
-
-#: How many thresholds one food tier has, and how many tiers there are. Both
-#: are checked rather than assumed: a build that changes either has changed the
-#: pull, and a silently shorter answer would be read as the odds.
-PER_TIER = 4
-TIERS = 4
+#: A food tier's draw: one roll, its bands picked by the thresholds.
+DRAW = "(DNSM.h.PetViz29 = random.randomFloat(), $thresholds)"
 
 
-def read_odds(body: Node, source: bytes) -> Record:
-    """Every food tier's cumulative band thresholds, worst food first.
-
-    Raises:
-        FactNotFound: If the calls or the numbers are not there in the shape
-            described. **A partial answer is refused**: a tier short of a
-            threshold reads as a band nobody can win, and a chance derived from
-            it would be wrong without looking wrong.
-    """
-    calls = [
-        node
-        for node in walk(body)
-        if node.type == "call_expression"
-        and source[node.start_byte : node.end_byte].startswith(PICKS_A_BAND)
-    ]
-    if not calls:
-        raise FactNotFound("the pull makes no call that picks a rarity band")
-
-    first = min(one.start_byte for one in calls) - LOOKBACK
-    last = max(one.end_byte for one in calls)
-    found = sorted(
-        (node.start_byte, value)
-        for node in walk(body)
-        if node.type == "number" and first <= node.start_byte <= last
-        for value in [_fraction(node, source)]
-        if value is not None
-    )
-    values = [value for _at, value in found]
-    if len(values) != PER_TIER * TIERS:
-        raise FactNotFound(
-            f"the pull holds {len(values)} thresholds, not the "
-            f"{PER_TIER * TIERS} that {TIERS} food tiers of {PER_TIER} need"
-        )
-    tiers = [values[at : at + PER_TIER] for at in range(0, len(values), PER_TIER)]
-    for at, tier in enumerate(tiers):
-        if tier != sorted(tier):
-            raise FactNotFound(f"food tier {at}'s thresholds do not rise: {tier}")
-    return {"tiers": [{"tier": at, "thresholds": one} for at, one in enumerate(tiers)]}
-
-
-def _fraction(node: Node, source: bytes) -> float | None:
-    """A literal that could be a probability, or None for anything else."""
-    try:
-        value = literal(node, source)
-    except FactNotFound:
-        return None
-    if not isinstance(value, int | float) or isinstance(value, bool):
-        return None
-    return float(value) if 0 < value < 1 else None
+def _record(values: dict[str, Any]) -> Record:
+    """The tested tiers, then the last: the tier chain's final arm."""
+    tiers = values["tiers"]
+    return {"tiers": [*tiers, {"tier": len(tiers), "thresholds": values["last"]}]}
 
 
 class Tier(Model):
@@ -115,8 +58,16 @@ class CompanionOddsRecord(Model):
 
 COMPANION_ODDS = Fact(
     name="companion_odds",
-    at=Block(BLOCK),
+    at=Block("RunCodeOfTypeXforThingY"),
     about="the companion pull's cumulative band thresholds, per food tier",
-    read=read_odds,
+    read=Pieces(
+        anchor=Literal("WhatPetComingFromBoxVisual"),
+        pieces=(
+            Each(f"$tier == t ? {DRAW} : $_", arms="tier", into="tiers"),
+            f"$_ == t ? $_ : {DRAW.replace('$thresholds', '$last')}",
+        ),
+        holes={"tier": Int(), "thresholds": Thresholds("DNSM.h.PetViz29"), "last": Thresholds("DNSM.h.PetViz29")},
+        record=_record,
+    ),
     gives=CompanionOddsRecord,
 )

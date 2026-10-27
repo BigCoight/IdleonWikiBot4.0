@@ -4,12 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 
 
 def test_each_rule_is_a_base_and_its_sources_with_their_multipliers(cut_source: Source) -> None:
-    rules = cut_source.repo(published(MAX_LEVEL_RULES)).row()
+    rules = cut_source.repo(MaxLevelRulesFacts).row()
     assert rules is not None
     blessing = rules.rules["Divinity.BlessingMaxLV"]
     assert blessing.base == 100
@@ -60,7 +59,7 @@ def test_a_menagerie_boost_leaves_the_atoms_open(cut_source: Source) -> None:
 
 
 def test_the_vault_rule_and_each_tower_base_are_read(cut_source: Source) -> None:
-    rules = cut_source.repo(published(MAX_LEVEL_RULES)).row()
+    rules = cut_source.repo(MaxLevelRulesFacts).row()
     assert rules is not None and rules.vault is not None
     assert (rules.vault.grid, rules.vault.shop, rules.vault.bundle, rules.vault.bundle_adds, rules.vault.least) == (
         169, 40, "bon_u", 10, 2)

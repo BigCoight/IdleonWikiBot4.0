@@ -13,14 +13,12 @@ from idleonwikibot.core.wiki.effect_notes import kill_time_notes, mismatch_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
-from idleonwikibot.facts.world4.kill_time import KILL_TIME
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
     TalentBooks,
 )
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
@@ -36,6 +34,7 @@ from idleonwikibot.repos.talents.talent_enhancement_threshold_facts import (
 from idleonwikibot.repos.talents.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.talents.talent_total_bonus_facts import TalentTotalBonusFacts
+from idleonwikibot.repos.world_4.breeding.kill_time_facts import KillTimeFacts
 from idleonwikibot.subjects._core.shared import name_key, scaling
 from idleonwikibot.subjects.world_2.island_expeditions.islands import island_title
 
@@ -247,7 +246,7 @@ def _effect_notes(source: Source) -> dict[int, str]:
     """Each talent whose effect differs from its text, with the generated note: an enhancement
     reaching more than its text names, or a talent said to work on all characters that the code
     reads per character (:mod:`core.bonuses.text_effect`)."""
-    fact = needs(source.repo(published(KILL_TIME)).row(), "the kill_time code fact")
+    fact = needs(source.repo(KillTimeFacts).row(), "the kill_time code fact")
     texts = {one.id: _talent_said(one.enhancement) for _key, one in source.repo(TalentRepo).items()}
     notes = kill_time_notes(fact, texts)
     for found in mismatches(source.repo(StatBonusRepo).as_list):

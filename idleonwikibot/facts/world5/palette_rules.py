@@ -11,9 +11,7 @@ one the game uses.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -23,11 +21,6 @@ from idleonwikibot.models._core.base import Model
 #: a different local in each).
 CELL = "CustomLists.h.GamingPalette[$colour]"
 CHANCE = "CustomLists.h.GamingPalette[$chosen]"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {name: holes[name] for name in (
-        "decay_half", "base_column", "scale_column", "scale_less", "scale_least", "unlock_column")}
 
 
 class PaletteRulesRecord(Model):
@@ -53,11 +46,16 @@ PALETTE_RULES = Fact(
             f'1 / {CHANCE}[$unlock_column] * GamingStatType("PaletteLuck", 0, 0)',
         ),
         holes={
-            "decay_half": Number(0, 1e6), "base_column": Int(0, 50), "scale_column": Int(0, 50),
-            "scale_less": Number(0, 100), "scale_least": Number(0, 100), "unlock_column": Int(0, 50),
-            "colour": Code(), "chosen": Code(),
+            "decay_half": Number(),
+            "base_column": Int(),
+            "scale_column": Int(),
+            "scale_less": Number(),
+            "scale_least": Number(),
+            "unlock_column": Int(),
+            "colour": Code(),
+            "chosen": Code(),
         },
-        record=_record,
+        checks=('colour', 'chosen',),
     ),
     gives=PaletteRulesRecord,
 )

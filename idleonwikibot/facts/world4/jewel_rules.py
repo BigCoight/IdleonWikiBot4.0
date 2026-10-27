@@ -15,12 +15,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
-from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -37,9 +36,8 @@ JEWEL_RULES = Fact(
             Same("CustomLists.h.JewelDesc[$_][12] * MainframeBonus($node) * $$$"),
             Each("$exempt == $jewel ? CustomLists.h.JewelDesc[$jewel - 100][12] : $_"),
         ),
-        holes={"node": Int(0, 100), "exempt": Int(100, 200), "jewel": Code()},
+        holes={"node": Int(), "exempt": Int(), "jewel": Code()},
         record=_record,
     ),
     gives=JewelRules,
-    publish=OneRow("jewels", place=Place("Laboratory")),
 )

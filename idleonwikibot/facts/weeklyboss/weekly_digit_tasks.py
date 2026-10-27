@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBlock, Join
@@ -22,7 +22,6 @@ from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.world_2.weekly_battles.weekly_digit_tasks import (
     WeeklyDigitTasks,
 )
-from idleonwikibot.repos._core.places import Place
 
 TASKS = Pieces(
     anchor=Literal("BossTask"),
@@ -30,10 +29,10 @@ TASKS = Pieces(
         Each('if ($first == WeeklyBoss("BossTask", 0)) { return ceil(getLOG($_)) }', least=0),
         Each('$task == WeeklyBoss("BossTask", 0) ? ceil(getLOG($_)) : $_'),
     ),
-    holes={"first": Int(0, 200), "task": Int(0, 200)},
+    holes={"first": Int(), "task": Int()},
 )
 #: ``getLOG``: ``Math.log(Math.max(e, 1)) / divisor``.
-GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number(1, 10)}))
+GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number()}))
 
 
 def _record(parts: dict[str, Any]) -> Record:
@@ -48,5 +47,4 @@ WEEKLY_DIGIT_TASKS = Fact(
     about="which Weekly Battles tasks count digits, and getLOG's divisor",
     read=Join({"tasks": TASKS, "log": GET_LOG}, record=_record),
     gives=WeeklyDigitTasks,
-    publish=OneRow("digit_tasks", place=Place("Weekly Battles")),
 )

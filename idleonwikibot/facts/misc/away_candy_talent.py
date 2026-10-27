@@ -13,7 +13,7 @@ and are not recorded.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Name
@@ -30,35 +30,32 @@ class AwayCandyTalentRecord(Model):
     items: list[str]
 
 
-_BRANCH = Pieces(
-    anchor=Name("TC40p"),
-    pieces=(
-        "$_ && $_._AwayTime / 3600 >= $hours && GetTalentNumber(1, $talent) > random.randomFloatBetween(0, 100)",
-        Each("DummyNumber = $level"),
-        "DummyText = $prefix + DummyNumber",
-    ),
-    holes={"hours": Number(0, 1e4), "talent": Int(0, 10000), "level": Int(1, 20), "prefix": Text()},
-)
-
-
-def read_away_candy_talent(root: Node, source: bytes) -> Record:
+def _record(values: dict[str, Any]) -> Record:
     """The candies from the lowest band's level to one past the highest.
 
     Raises:
         FactNotFound: If the bands' levels are not a run from 1.
     """
-    parts = _BRANCH(root, source)
-    levels = sorted(parts["level"])
+    levels = values["levels"]
     if levels != list(range(1, len(levels) + 1)):
-        raise FactNotFound(f"away candy talent: the bands set levels {levels}, not a run from 1")
-    items = [f"{parts['prefix']}{level}" for level in [*levels, levels[-1] + 1]]
-    return {"talent": parts["talent"], "hours": parts["hours"], "items": items}
+        raise FactNotFound(f"the bands set levels {levels}, not a run from 1")
+    items = [f"{values['prefix']}{level}" for level in [*levels, levels[-1] + 1]]
+    return {"talent": values["talent"], "hours": values["hours"], "items": items}
 
 
 AWAY_CANDY_TALENT = Fact(
     name="away_candy_talent",
     at=WHOLE_FILE,
     about="the Time Candy a talent drops on an AFK claim",
-    read=read_away_candy_talent,
+    read=Pieces(
+        anchor=Name("TC40p"),
+        pieces=(
+            "$_ && $_._AwayTime / 3600 >= $hours && GetTalentNumber(1, $talent) > random.randomFloatBetween(0, 100)",
+            Each("DummyNumber = $levels, random.randomFloatBetween(0, $_) < $_ && $_", distinct=True),
+            "DummyText = $prefix + DummyNumber",
+        ),
+        holes={"hours": Number(), "talent": Int(), "levels": Int(), "prefix": Text()},
+        record=_record,
+    ),
     gives=AwayCandyTalentRecord,
 )

@@ -17,12 +17,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation
-from idleonwikibot.repos._core.places import Place
 
 SLOT = "this._GenINFO[102][i]"
 
@@ -56,13 +55,12 @@ LAB_ROTATION = Fact(
             f" && Ninja(\"EmporiumBonus\", $bling, 0) != 1) && ({SLOT} = max($least, {SLOT} - $swapBy))",
         ),
         holes={
-            "week": Int(1, 10_000_000), "scale": Int(2, 1_000_000), "short": Int(0, 100), "seed": Int(1, 100_000),
-            "attempts": Int(1, 10_000), "step": Int(1, 100_000), "reroll": Int(1, 100_000),
-            "alwaysFrom": Int(0, 999), "alwaysTo": Int(0, 999), "blingFrom": Int(0, 999), "blingTo": Int(0, 999),
-            "bling": Int(0, 999), "least": Int(0, 999), "swapBy": Int(1, 999),
+            "week": Int(), "scale": Int(), "short": Int(), "seed": Int(),
+            "attempts": Int(), "step": Int(), "reroll": Int(),
+            "alwaysFrom": Int(), "alwaysTo": Int(), "blingFrom": Int(), "blingTo": Int(),
+            "bling": Int(), "least": Int(), "swapBy": Int(),
         },
         record=_record,
     ),
     gives=LabRotation,
-    publish=OneRow("lab_rotation", place=Place("Laboratory")),
 )

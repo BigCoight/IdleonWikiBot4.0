@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world_5.gaming.gaming_fertilizer.gaming_fertilizer_level import (
     GamingFertilizerLevel,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -24,7 +25,7 @@ SERVER_VAR = "GamingFertCostExpA"
 
 #: The levels held for an upgrade with no cap: the rule has no ceiling, and
 #: these are the levels a table and its calculator are checked over.
-LEVELS = 500
+LEVELS = bot_parameter(500, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: Everything but the level that the effects read, at none: no Palette, Acorn
 #: Shop, Divinity or import bonus, no evolved plants, no Lava Sprouts bought,

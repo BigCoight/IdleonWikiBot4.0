@@ -22,7 +22,8 @@ from idleonwikibot.core.export.ts_export import (
     row_models,
     union_name,
 )
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.version import Version

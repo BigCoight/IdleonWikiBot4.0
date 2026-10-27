@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.birthday_gift import BIRTHDAY_GIFT
 from idleonwikibot.models.events.birthday_gift_drop import BirthdayGiftDrop
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The draw runs from 0 to this.
-DRAW = 100.0
+DRAW = bot_parameter(100.0, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class BirthdayGiftDropFacts(Repository[BirthdayGiftDrop]):

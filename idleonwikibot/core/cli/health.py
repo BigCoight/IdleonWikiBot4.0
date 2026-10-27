@@ -14,7 +14,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     command.set_defaults(handler=run)
     failures = subcommands.add_parser(
-        "known-failures", help="Write tests/KNOWN_FAILURES.md from a JUnit report of one full run.",
+        "known-failures", help="List the failures of a full run (JUnit report) that tests/KNOWN_FAILURES.md does not name; exit 1 when any.",
     )
     failures.add_argument("junit", type=Path, help="The report from `pytest --junitxml=<file>`.")
     failures.set_defaults(handler=run_known_failures)
@@ -27,5 +27,8 @@ def run(args: argparse.Namespace) -> int:
 
 
 def run_known_failures(args: argparse.Namespace) -> int:
-    print(f"{health.KNOWN_FAILURES}: {known_failures.write(args.junit, health.KNOWN_FAILURES)} failures")
-    return 0
+    new = known_failures.unlisted(args.junit, health.KNOWN_FAILURES)
+    for name, message in new:
+        print(f"{name}  {message}")
+    print(f"{len(new)} failures not named in {health.KNOWN_FAILURES.name}")
+    return 1 if new else 0

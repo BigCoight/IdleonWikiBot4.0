@@ -13,9 +13,7 @@ farmed stickers' picture prefix and each appended upgrade with its picture.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
@@ -23,16 +21,6 @@ from idleonwikibot.models._core.base import Model
 
 #: The depot's list of pictures on its screen.
 DEPOT = "this._UIinventory14[36]"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {
-        "farmed_sprite": holes["farmed"],
-        "event_stickers": [
-            {"event_shop": shop, "sprite": sprite.removesuffix(".png")}
-            for shop, sprite in zip(holes["shop"], holes["sprite"], strict=True)
-        ],
-    }
 
 
 class EventSticker(Model):
@@ -58,11 +46,14 @@ STICKER_DEPOT = Fact(
     read=Pieces(
         anchor=Name("_UIinventory14"),
         pieces=(
-            f'{DEPOT}.push(addImgInst($farmed + this._DRI + ".png"))',
-            Each(f'Summoning("EventShopOwned", $shop, 0) == 1 && ({DEPOT}.push(addImgInst($sprite)), $$$)'),
+            f'{DEPOT}.push(addImgInst($farmed_sprite + this._DRI + ".png"))',
+            Each(f'Summoning("EventShopOwned", $event_shop, 0) == 1 && ({DEPOT}.push(addImgInst($sprite)), $$$)', into="event_stickers"),
         ),
-        holes={"farmed": Text(), "shop": Int(0, 1000), "sprite": Text()},
-        record=_record,
+        holes={
+            "farmed_sprite": Text(),
+            "event_shop": Int(),
+            "sprite": Text(suffix=".png"),
+        },
     ),
     gives=StickerDepotRecord,
 )

@@ -16,6 +16,7 @@ from idleonwikibot.facts.world7.table_rules import SUSHI_COST
 from idleonwikibot.models.world_7.sushi_station.sushi_upgrade_fills import (
     SushiUpgradeFill,
 )
+from idleonwikibot.overrides.constants.world_7.sushi_station import SUSHI_NO_LIMIT
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.sushi_station.sushi import Sushi
 from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import (
@@ -31,7 +32,6 @@ from idleonwikibot.subjects._core.shared import name_key, price
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.
-SUSHI_NO_LIMIT = 998
 
 
 def _multiplier(value: float) -> str:

@@ -8,11 +8,16 @@ from idleonwikibot.facts.misc.star_sign_drops import STAR_SIGN_DROPS
 from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
 from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.models.world_1.star_signs.star_sign import StarSign
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
-UI_INDEX, UI_X, UI_Y, UI_PREVIOUS, UI_COST = range(5)
+UI_INDEX = section_column(0)
+UI_X = section_column(1)
+UI_Y = section_column(2)
+UI_PREVIOUS = section_column(3)
+UI_COST = section_column(4)
 
 
 class StarSignRepo(Repository[StarSign]):

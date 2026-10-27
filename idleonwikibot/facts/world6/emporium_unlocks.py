@@ -17,138 +17,38 @@ the pushes onto the lab's bonuses and the reads of ``EmporiumBonus``.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.extract.code_literals import unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.guards import guards
-from idleonwikibot.core.logic.canonical import Canon
-from idleonwikibot.facts.shapes.anchors import (
-    Literal,
-    Name,
-    canonical_of,
-    occurrences,
-    read_wanted,
-)
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.composite import MemberOf
 from idleonwikibot.facts.shapes.holes import Code, Int
-from idleonwikibot.facts.shapes.links import climb
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 
-COUNT = Int(0, 10**6)
-#: An upgrade owned: ``1 == Ninja("EmporiumBonus", n, 0)``, or ``round(n + i)`` in a loop.
-OWNED = ('Ninja("EmporiumBonus", $upgrade, 0) == 1', {"upgrade": COUNT})
-OWNED_IN_LOOP = ('Ninja("EmporiumBonus", round($upgrade + $step), 0) == 1', {"upgrade": COUNT, "step": Code()})
-NOT_OWNED = ('Ninja("EmporiumBonus", $upgrade, 0) != 1', {"upgrade": COUNT})
-PUSH = ("CustomLists.h.LabMainBonus.push(CustomLists.h.NinjaInfo[$row + $step])", {"row": COUNT, "step": Code()})
-LOOP = ("$bound > $_", {"bound": COUNT})
-LOW = ("$low <= $read", {"low": COUNT, "read": Code()})
-HIGH = ("$high >= $read", {"high": COUNT, "read": Code()})
+COUNT = Int()
 
 
-
-def _around(node: Node, kinds: tuple[str, ...]) -> Node | None:
-    """The nearest node of one of ``kinds`` around ``node``, past brackets."""
-    found = node.parent
-    while found is not None and found.type not in kinds:
-        found = found.parent
-    return found
-
-
-def read_emporium_unlocks(root: Node, source: bytes) -> Record:
-    """The lab bonuses, the set values and the ranges each upgrade unlocks.
+def _record(values: dict[str, Any]) -> Record:
+    """Each upgrade's lab bonuses, the cells it sets and the ranges it keeps shut.
 
     Raises:
         FactNotFound: If none is found.
     """
-    lab: list[Record] = []
-    for one in occurrences(root, source, Name("NinjaInfo")):
-        argument = climb(one, frozenset({"member_expression", "subscript_expression", "binary_expression"}))
-        held = argument.parent
-        call = held.parent if held is not None and held.type == "arguments" else None
-        push = read_wanted(PUSH, call) if call is not None else None
-        if call is not None and push is not None:
-            lab += _pushes(call, push["row"], push["step"], source)
-    sets: list[Record] = []
+    lab = [
+        {"upgrade": loop["first_upgrade"] + at, "row": loop["first_row"] + at}
+        for loop in values["lab"] for at in range(loop["bound"])
+    ]
+    sets = [{"upgrade": one["upgrade"], "list": one["list"], "at": [one["a"], one["b"]], "value": one["value"]}
+            for one in values["sets"]]
     ranges: list[Record] = []
-    for one in occurrences(root, source, Literal("EmporiumBonus")):
-        test = _around(one, ("binary_expression",))
-        if test is None:
-            continue
-        if (owned := read_wanted(OWNED, test)) is not None:
-            found = _set(test, owned["upgrade"])
-            if found is not None:
-                sets.append(found)
-        elif (missing := read_wanted(NOT_OWNED, test)) is not None:
-            ranged = _range(test, missing["upgrade"])
-            if ranged is not None and ranged not in ranges:
-                ranges.append(ranged)
+    for one in values["ranges"]:
+        ranged = {"upgrade": one["shut_by"], "from": one["from"], "to": one["to"]}
+        if ranged not in ranges:
+            ranges.append(ranged)
     if not lab and not sets and not ranges:
         raise FactNotFound("no Jade Emporium upgrade unlocks a lab bonus, a value or a range")
     return {"lab": lab, "sets": sets, "ranges": ranges}
-
-
-def _pushes(node: Node, row: int, step: str, source: bytes) -> list[Record]:
-    """Each upgrade the loop around the push tests, with the row it adds."""
-    owned = next(
-        (found for one in guards(node, source) if one.node is not None
-         and (found := read_wanted(OWNED_IN_LOOP, one.node)) is not None and found["step"] == step),
-        None,
-    )
-    loop = node.parent
-    while loop is not None and loop.type != "for_statement":
-        loop = loop.parent
-    condition = loop.child_by_field_name("condition") if loop is not None else None
-    bound = read_wanted(LOOP, condition) if condition is not None else None
-    # The loop counts with its own variable (``i = t++``): only its bound is read.
-    if owned is None or bound is None:
-        return []
-    return [{"upgrade": owned["upgrade"] + at, "row": row + at} for at in range(bound["bound"])]
-
-
-def _set(test: Node, upgrade: int) -> Record | None:
-    """``1 == EmporiumBonus(n) && (List[a][b] = v)``: the cell set and its value."""
-    parent = test.parent
-    while parent is not None and parent.type == "parenthesized_expression":
-        parent = parent.parent
-    if parent is None or parent.type != "binary_expression" or parent.child_by_field_name("left") not in (test, None):
-        return None
-    right = parent.child_by_field_name("right")
-    assigned = unwrapped(right) if right is not None else None
-    if assigned is None or assigned.type != "assignment_expression":
-        return None
-    tree = canonical_of(assigned)
-    target, value = tree.children if len(tree.children) == 2 else (None, None)
-    if target is None or value is None or value.kind != "num" or not isinstance(value.value, float):
-        return None
-    at: list[int] = []
-    while target.kind == "index" and len(target.children) == 2 and target.children[1].kind == "num":
-        at.insert(0, int(target.children[1].value or 0))
-        target = target.children[0]
-    listed = target.label if target.kind == "member" and target.children and _lists(target.children[0]) else None
-    if not at or listed is None:
-        return None
-    return {"upgrade": upgrade, "list": listed, "at": at, "value": int(value.value)}
-
-
-def _lists(node: Canon) -> bool:
-    """Whether a node is the game's ``CustomLists.h``."""
-    return node.kind == "member" and node.label == "h" and bool(node.children) \
-        and node.children[0].kind in ("attr", "name") and node.children[0].label == "CustomLists"
-
-
-def _range(node: Node, upgrade: int) -> Record | None:
-    """``lo <= x && hi >= x && 1 != EmporiumBonus(n)``: the bounds tested beside the upgrade."""
-    chain = node.parent
-    while chain is not None and chain.type == "binary_expression" and nodes.operator(chain) == "&&":
-        parts = nodes.conjoined(chain)
-        low = next((found for part in parts if (found := read_wanted(LOW, part)) is not None), None)
-        high = next((found for part in parts if (found := read_wanted(HIGH, part)) is not None), None)
-        if low is not None and high is not None and low["read"] == high["read"]:
-            return {"upgrade": upgrade, "from": low["low"], "to": high["high"]}
-        chain = chain.parent
-    return None
-
 
 
 class EmporiumUnlocksRecord(Model):
@@ -167,6 +67,26 @@ EMPORIUM_UNLOCKS = Fact(
     name="emporium_unlocks",
     at=WHOLE_FILE,
     about="what a Jade Emporium upgrade unlocks elsewhere: a lab bonus, a raised count, a range of jewels",
-    read=read_emporium_unlocks,
+    read=Pieces(
+        anchor=(Literal("EmporiumBonus"), Name("NinjaInfo")),
+        pieces=(
+            # A loop adding a lab bonus per upgrade owned: upgrade n + i adds row r + i.
+            Each(
+                "for ($_ = 0; $bound > t; ) { i = t++, $_ && Ninja(\"EmporiumBonus\", round(i + $first_upgrade), 0) == 1"
+                " && CustomLists.h.LabMainBonus.push(CustomLists.h.NinjaInfo[i + $first_row]) }",
+                least=0, into="lab",
+            ),
+            # An upgrade owned sets one cell of a list.
+            Each('Ninja("EmporiumBonus", $upgrade, 0) == 1 && ($list[$a][$b] = $value)', least=0, into="sets"),
+            # An upgrade not owned keeps a range shut.
+            Each('$from <= $x && $to >= $x && Ninja("EmporiumBonus", $shut_by, 0) != 1 && $$$', least=0, into="ranges"),
+        ),
+        holes={
+            "bound": COUNT, "first_upgrade": COUNT, "first_row": COUNT,
+            "upgrade": COUNT, "list": MemberOf("CustomLists.h"), "a": COUNT, "b": COUNT, "value": COUNT,
+            "shut_by": COUNT, "from": COUNT, "to": COUNT, "x": Code(),
+        },
+        record=_record,
+    ),
     gives=EmporiumUnlocksRecord,
 )

@@ -1,0 +1,22 @@
+"""One row of a hand-kept override file, typed: what a person wrote, checked for its shape on load."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict
+
+
+class OverrideRow(BaseModel):
+    """A row of an override file. One shape per file; a file whose rows take two shapes declares
+    two variants and loads their union. Loading checks the shape only and needs no build; a
+    check against a build is an override claim (``core/wiki/override_claims.py``)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class Evidence(OverrideRow):
+    """A name the build holds in no field of its own, kept with the text that shows it: the
+    item ``item`` must still say ``text`` in its ``field`` (a dotted path on the item)."""
+
+    item: str
+    field: str
+    text: str

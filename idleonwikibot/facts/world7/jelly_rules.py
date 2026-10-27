@@ -33,12 +33,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, OneRow, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.holes import Calls, Code, Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
-from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's level, the number of the upgrade asked about, and the
 #: operation's input (an upgrade, a level, a cell).
@@ -122,24 +121,24 @@ def _read(attack: str, stepped: bool) -> Pieces:
             branch("RoidMulti", f"1 + ($steroid_base + {QTY.format('steroid_upgrade')}) / 100"),
         ),
         holes={
-            "research_base": Number(0, 1e6), "research_step": Number(0, 1e6), "research_every": Number(0, 1e6),
-            "research_less_every": Number(0, 1e6), "cost_floor": Number(0, 1e6),
-            "cost_position_divisor": Number(0, 1e6), "cost_constant": Number(0, 1e6),
-            "cost_linear": Number(0, 1e6), "cost_growth_base": Number(0, 1e6),
-            "cost_growth_after": Number(0, 1e6), "cost_growth_divisor": Number(0, 1e6),
-            "cost_growth_from": Number(0, 1e6), "cost_late_growth": Number(0, 1e6),
-            "cost_late_from": Number(0, 1e6), "discount_upgrade": Int(0, 1000), "exp_base": Number(0, 1e9),
-            "exp_growth": Number(0, 100), "hp_count": Int(1, 1000), "hp_listed": Words(" "),
-            "hp_base": Number(0, 1e15), "hp_growth": Number(0, 100), "hp_after": Number(0, 1e6),
-            "hp_tier_step": Number(0, 1e6), "hp_tier_after": Number(-1e6, 0), "hp_tier_every": Number(0, 1e6),
-            "time_base": Number(0, 1e6), "time_step": Number(0, 1e6), "time_every": Number(0, 1e6),
-            "attack_least": Number(0, 1e6), "attack_base": Number(0, 1e6), "attack_step": Number(0, 1e6),
-            "attack_every": Number(0, 1e6), "cooldown_scale": Number(0, 1e6), "cooldowns": Words(" "),
-            "damage_scale": Number(0, 1e6), "damages": Words(" "), "level_damage_upgrade": Int(0, 1000),
-            "level_damage_divisor": Number(0, 1e6), "cells_most": Int(1, 1000),
-            "cultivation_upgrades": Calls("JellyOperation", "UpgradeQTY"), "fever_upgrade": Int(0, 1000),
-            "organelle_speed": Number(0, 1e6), "viruses_base": Number(0, 1e6), "viruses_upgrade": Int(0, 1000),
-            "steroid_base": Number(0, 1e6), "steroid_upgrade": Int(0, 1000), "t": Code(),
+            "research_base": Number(), "research_step": Number(), "research_every": Number(),
+            "research_less_every": Number(), "cost_floor": Number(),
+            "cost_position_divisor": Number(), "cost_constant": Number(),
+            "cost_linear": Number(), "cost_growth_base": Number(),
+            "cost_growth_after": Number(), "cost_growth_divisor": Number(),
+            "cost_growth_from": Number(), "cost_late_growth": Number(),
+            "cost_late_from": Number(), "discount_upgrade": Int(), "exp_base": Number(),
+            "exp_growth": Number(), "hp_count": Int(), "hp_listed": Words(" "),
+            "hp_base": Number(), "hp_growth": Number(), "hp_after": Number(),
+            "hp_tier_step": Number(), "hp_tier_after": Number(), "hp_tier_every": Number(),
+            "time_base": Number(), "time_step": Number(), "time_every": Number(),
+            "attack_least": Number(), "attack_base": Number(), "attack_step": Number(),
+            "attack_every": Number(), "cooldown_scale": Number(), "cooldowns": Words(" "),
+            "damage_scale": Number(), "damages": Words(" "), "level_damage_upgrade": Int(),
+            "level_damage_divisor": Number(), "cells_most": Int(),
+            "cultivation_upgrades": Calls("JellyOperation", "UpgradeQTY"), "fever_upgrade": Int(),
+            "organelle_speed": Number(), "viruses_base": Number(), "viruses_upgrade": Int(),
+            "steroid_base": Number(), "steroid_upgrade": Int(), "t": Code(),
         },
         record=lambda holes: {**_record(holes), "attack_stepped": stepped},
     )
@@ -151,5 +150,4 @@ JELLY_RULES = Fact(
     about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
     read=Variants(tuple(_read(attack, stepped) for attack, stepped in ATTACKS)),
     gives=JellyRules,
-    publish=OneRow("jelly", place=Place("Jelly Operation")),
 )

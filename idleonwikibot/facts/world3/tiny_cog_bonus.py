@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.rule_expressions import RulesRead
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Strings
+from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 

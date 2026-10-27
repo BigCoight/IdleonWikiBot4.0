@@ -7,17 +7,11 @@ are the signs' own, underscores and all.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Members
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
-
-
-def _record(values: dict[str, Any]) -> Record:
-    return {"signs": values["signs"]}
 
 
 class StartingStarSignsRecord(Model):
@@ -33,9 +27,10 @@ STARTING_STAR_SIGNS = Fact(
     about="the star signs a new player starts with unlocked",
     read=Pieces(
         (Same("engine.mapCount(StarSignsUnlocked) == 0 && $signs"),),
-        holes={"signs": Members("StarSignsUnlocked.h", 1.0)},
+        holes={
+            "signs": Members("StarSignsUnlocked.h", 1.0),
+        },
         anchor=Literal("StarSignsUnlocked"),
-        record=_record,
     ),
     gives=StartingStarSignsRecord,
 )

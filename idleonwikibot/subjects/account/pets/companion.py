@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants.account.pets import NOT_FOR_SALE
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.subjects._core.shared import name_key
@@ -19,7 +20,6 @@ SHELVED = "Not officially in the game and may never be"
 #: What the game writes for a companion Pet Mart+ does not sell. Not a price:
 #: the seven rows carrying it are Glunko Supreme and the six Champion tiers,
 #: none of which the shop offers.
-NOT_FOR_SALE = 9999
 
 
 def companion_rows(source: Source) -> list[dict[str, Any]]:

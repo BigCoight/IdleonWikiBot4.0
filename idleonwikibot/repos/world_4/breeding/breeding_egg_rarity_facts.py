@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES, EGG_RULES
 from idleonwikibot.models.world_4.breeding.breeding_egg_rarity import BreedingEggRarity
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -16,14 +17,14 @@ NEXT_PET = "3rdMulti"
 UNLOCKED = 'PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548")._GenINFO[53][1]'
 
 #: The rarities: an egg rising a rarity is capped by ``Math.min(rarity + 1, 11)``.
-RARITIES = range(1, 12)
+RARITIES = bot_parameter(range(1, 12), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class BreedingEggRarityFacts(Repository[BreedingEggRarity]):
     """One row per rarity, keyed by the rarity.
 
     Each column runs one term the facts pass cut out of a larger rule (see
-    :func:`facts.world7.table_rules.read_egg_rules`); the terms around it are
+    :class:`facts.shapes.one.table_rules.EggRules`); the terms around it are
     the player's and are not in the table.
     """
     place = Place("Breeding")

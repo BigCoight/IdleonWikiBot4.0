@@ -47,20 +47,21 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models._core.types import GameText, spaced
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
+from idleonwikibot.overrides.constants import bot_parameter, pending
+from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world_7.jelly_operation.jelly_fever_facts import JellyFeverFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
     JellyObstructionRepo,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_fill_repo import (
     JellyUpgradeFillRepo,
 )
@@ -70,16 +71,15 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
 from idleonwikibot.subjects._core.shared import geometric, multiplier, price
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
-NO_LIMIT = 998
 
 #: The most levels an upgrade may have and still carry a table of each level.
-TIERED_MOST = 25
+TIERED_MOST = bot_parameter(25, why="the most levels an upgrade may have and still get a table of every level")
 
 #: The bonus text the game writes for an obstruction that gives nothing.
 NO_BONUS = "Nothing_yet..."
 
 #: Frames a second: the operation's timer loses 1/60 a frame.
-FRAMES = 60
+FRAMES = pending(60)
 
 #: The cell levels drawn: each to 10, then every 5 to 50.
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
@@ -324,7 +324,7 @@ class JellyOperator(Subject):
     cellLevels = Table("cell_level_table_rows", key="level", values="box_values")
 
     def _rules(self) -> JellyRules | None:
-        return self.source.repo(published(JELLY_RULES)).row()
+        return self.source.repo(JellyRulesFacts).row()
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``only=`` (the upgrades whose levels to draw) is ``upgrade=``."""

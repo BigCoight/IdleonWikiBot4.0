@@ -37,12 +37,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import (
-    MENAGERIE_MAX_LEVELS,
     SHINY_RULE,
 )
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world_4.breeding.breeding_egg_rarity_facts import (
     BreedingEggRarityFacts,
@@ -63,6 +61,9 @@ from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo im
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
     MenagerieRules,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts import (
+    MenagerieMaxLevelsFacts,
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
     MenagerieUnlockRepo,
@@ -253,7 +254,7 @@ class Breeding(Subject):
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises the shiny level's max past its base (:mod:`core.wiki.max_levels`), where a build has it."""
-        unlocks = self.source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
+        unlocks = self.source.repo(MenagerieRules).only(MenagerieMaxLevelsFacts)
         if unlocks is None or SHINY_RULE not in unlocks.rules:
             # A build before the Menagerie raises nothing: the entry is there, empty.
             return {"shiny": None}

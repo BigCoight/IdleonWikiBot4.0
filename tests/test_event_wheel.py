@@ -6,7 +6,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.repos.events.event_minigame_prize_facts import wheel_chances
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
@@ -48,7 +48,7 @@ PRIZES = (
 
 def test_the_wheel_is_its_slices_and_the_slot_it_lands_in() -> None:
     source = screen(f"{SPIN},{OTHER},{PRIZES}")
-    record = read_event_screen(parse(source).root_node, source)
+    record = EVENT_SCREEN.read(parse(source).root_node, source)
     assert "selector" not in record
     assert record["wheel"] == {
         "slot": 146,
@@ -67,7 +67,7 @@ def test_the_wheel_is_its_slices_and_the_slot_it_lands_in() -> None:
 def test_a_tiers_chance_is_its_share_of_the_turn() -> None:
     # The wiki's Giftmas 2024 table: 0.0114, 0.0372, 0.1050, 0.1936, 0.2439, 0.4089.
     source = screen(f"{SPIN},{PRIZES}")
-    record = read_event_screen(parse(source).root_node, source)
+    record = EVENT_SCREEN.read(parse(source).root_node, source)
     [chain] = record["chains"]
     chances = wheel_chances(chain, record["wheel"])
     assert chances is not None
@@ -97,4 +97,4 @@ def test_slices_short_of_a_full_turn_are_refused() -> None:
     short = SPIN.replace("360>=this._DN1?1:5", "300>=this._DN1?1:5")
     source = screen(f"{short},{PRIZES}")
     with pytest.raises(FactNotFound):
-        read_event_screen(parse(source).root_node, source)
+        EVENT_SCREEN.read(parse(source).root_node, source)

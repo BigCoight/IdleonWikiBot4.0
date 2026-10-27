@@ -1,57 +1,49 @@
-"""``tests/KNOWN_FAILURES.md``, written from one full run's JUnit report.
+"""A full run's failures held against ``tests/KNOWN_FAILURES.md``.
 
-A test that fails on ``main`` is listed with its cause and the task that fixes it.
-The cause and task of a row already in the file are kept; a new failure is written
-with the first line of its message and ``unassigned``, and is fixed the same day or
-becomes the next task. A row whose test passed leaves the list.
+The list is kept by hand, grouped by cause with the task that fixes each group; its
+first column names test files (with a case or a note). A failed test whose file
+is named nowhere in that column is new on ``main``: it is fixed the same day or
+becomes the next task. :func:`unlisted` finds them from a JUnit report.
 """
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-HEADER = """# Known failures on main
+from idleonwikibot.overrides.constants import bot_parameter
 
-Written by `python -m idleonwikibot known-failures <junit.xml>` from one full run
-(`pytest -q --junitxml=<junit.xml>`). A test listed here is not re-run on `main` by
-a worker to compare. The list only shrinks: a new failure is fixed the same day or
-becomes the next task.
-
-| Test | Cause | Fixed by |
-| --- | --- | --- |
-"""
-UNASSIGNED = "unassigned"
+MESSAGE_CHARS = bot_parameter(120, why="a failure line stays on one screen line")
 
 
 def failed(report: Path) -> list[tuple[str, str]]:
-    """Each failed or errored test as ``(id, first line of its message)``."""
+    """Each failed or errored test as ``(file::test, first line of its message)``."""
     out: list[tuple[str, str]] = []
     for case in ET.parse(report).getroot().iter("testcase"):
         bad = case.find("failure")
         if bad is None:
             bad = case.find("error")
         if bad is not None:
-            name = f"{case.get('classname', '').replace('.', '/')}::{case.get('name', '')}"
-            out.append((name, (bad.get("message") or "").splitlines()[0][:120] if bad.get("message") else ""))
+            module = case.get("classname", "").split(".")[1:2] or [""]
+            name = f"{module[0]}.py::{case.get('name', '')}"
+            message = (bad.get("message") or "").splitlines()
+            out.append((name, message[0][:MESSAGE_CHARS] if message else ""))
     return sorted(out)
 
 
-def previous(path: Path) -> dict[str, tuple[str, str]]:
-    kept: dict[str, tuple[str, str]] = {}
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            if line.startswith("| `") and len(cells) == 3:
-                kept[cells[0].strip("`")] = (cells[1], cells[2])
-    return kept
+def listed_files(path: Path) -> set[str]:
+    """The test files the list's rows name."""
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    return {m for line in text.splitlines() if line.startswith("| `") for m in re.findall(r"test_\w+\.py", line.split("|")[1])}
 
 
-def write(report: Path, path: Path) -> int:
-    kept = previous(path)
-    rows = []
-    for name, message in failed(report):
-        cause, task = kept.get(name, (message.replace("|", "/") or UNASSIGNED, UNASSIGNED))
-        rows.append(f"| `{name}` | {cause} | {task} |")
-    path.write_text(HEADER + "\n".join(rows) + ("\n" if rows else ""), encoding="utf-8")
-    return len(rows)
+def listed_count(path: Path) -> int:
+    """The failures the list counts: the sum of its Count column."""
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    return sum(int(m.group(1)) for line in text.splitlines() if (m := re.match(r"\| `[^|]*\| (\d+) \|", line)))
+
+
+def unlisted(report: Path, path: Path) -> list[tuple[str, str]]:
+    files = listed_files(path)
+    return [(name, message) for name, message in failed(report) if name.split("::")[0] not in files]

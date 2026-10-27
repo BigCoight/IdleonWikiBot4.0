@@ -14,24 +14,17 @@ half grown. A gemstone (``"GemstoneBonus"``) gives
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_6.sneaking.sneaking_rules import SneakingRules
-from idleonwikibot.repos._core.places import Place
 
 #: A charm's level, and one column of its ``NjEQ`` row.
 LEVEL = "Ninja[$charm][1]"
 EQ = "CustomMaps.h.NjEQ.h[$_]"
 #: A gemstone's level.
 GEM = "OptionsListAccount[round($gem + 233)]"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {name: holes[name] for name in ("first_half", "second_half", "gem_half")}
 
 
 #: A kind-2 charm adds two halves of its growth column (5) to its base
@@ -50,11 +43,13 @@ SNEAKING_CHARM_RULE = Fact(
             Same(f"{GEM} / ({GEM} + $gem_half) * CustomMaps.h.NjEQ.h[$_][5]"),
         ),
         holes={
-            "first_half": Number(0, 1e6), "second_half": Number(0, 1e6), "gem_half": Number(0, 1e9),
-            "charm": Code(), "gem": Code(),
+            "first_half": Number(),
+            "second_half": Number(),
+            "gem_half": Number(),
+            "charm": Code(),
+            "gem": Code(),
         },
-        record=_record,
+        checks=('charm', 'gem',),
     ),
     gives=SneakingRules,
-    publish=OneRow("sneaking", place=Place("Sneaking")),
 )

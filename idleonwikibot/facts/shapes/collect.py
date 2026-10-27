@@ -31,7 +31,9 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
+from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
+from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
 from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
@@ -92,6 +94,13 @@ class Collect:
     #: holding it (:func:`guarded_by`). A match one test finds no guard for is
     #: no entry; each test's holes join the entry's.
     tests: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: With ``tests``, a match a test guards nowhere refuses the fact, rather
+    #: than being no entry.
+    guarded: bool = False
+    #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
+    #: under and the other parameters' values that skip it
+    #: (:func:`facts.shapes.dispatch.dispatch_key`).
+    keyed: bool = False
     #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
     #: set, else ``[values, ...]``; None is that itself.
     record: Callable[[Any], Record] | None = field(default=None)
@@ -143,18 +152,29 @@ class Collect:
                 found.setdefault((match.node.start, match.node.end), match)
         root = _root(node)
         if self.tests:
-            found = {span: one for span, one in ((span, self._tested(match, root, source)) for span, match in found.items()) if one}
+            tested = {span: self._tested(match, root, source) for span, match in found.items()}
+            unguarded = [match for span, match in found.items() if tested[span] is None]
+            if self.guarded and unguarded:
+                raise FactNotFound(f"`{text(unguarded[0].node)[:80]}` sits under no guard the tests name")
+            found = {span: one for span, one in tested.items() if one is not None}
         listed = [found[span] for span in sorted(found)]
         prototypes = (
             remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
             if isinstance(self.by, Behaviour | Method) else {}
         )
+        if self.keyed:
+            listed = [self._keyed(one, root, source) for one in listed]
         entries = [Entry(one, self._group(one, root, prototypes, source)) for one in listed]
         entries = [one for one in entries if one.group is not None or self.by is None]
         if len(entries) < self.least:
             reason = f"; a match refused: {refused[0]}" if refused else ""
             raise FactNotFound(f"{len(entries)} matches, fewer than {self.least}{reason}")
         return entries
+
+    def _keyed(self, match: Found, root: Node, source: bytes) -> Found:
+        at = root.descendant_for_byte_range(match.node.start, match.node.end)
+        key, unless = dispatch_key(at, source) if at is not None else (None, [])
+        return Found(match.node, {**match.values, "key": key, "unless": unless}, match.spans)
 
     def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
         """``match`` with each test's holes added, or None where a test guards it nowhere."""
@@ -228,3 +248,27 @@ def _root(node: Node) -> Node:
     while node.parent is not None:
         node = node.parent
     return node
+
+
+@dataclass(frozen=True, eq=False)
+class Kinds:
+    """Several collections' entries as one list in the code's order:
+    ``{into: [{"kind": name, field: value, ...}]}``, each kind's fields in the
+    order it names them. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If no kind has an entry, or a collection refuses.
+    """
+
+    kinds: Mapping[str, tuple[Collect, tuple[str, ...]]]
+    into: str
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        found = [
+            (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
+            for name, (collect, fields) in self.kinds.items()
+            for one in collect.entries(node, source)
+        ]
+        if not found:
+            raise FactNotFound(f"no entry of {', '.join(self.kinds)}")
+        return {self.into: [row for _at, row in sorted(found, key=lambda pair: pair[0])]}

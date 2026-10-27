@@ -13,8 +13,10 @@ Measured 2026-10-27 (238 fact files): 96 facts hand-write a `read_...` function,
 - **Formulas and expressions are rules, not text** (a rules fact, per the subject design); `weekly_shop_picks`' picks become rules a subject evaluates.
 - **Holes take no invented bounds**: a bound is what the game's code fixes, or none.
 - **Standard refusals**: the library words "pattern X matched N times, wanted 1" (with where); facts stop composing their own.
-- **The 96 hand-written readers** become declarations where a shape fits; one that cannot is named in a short list with why.
+- **Every one of the 96 hand-written readers becomes a declaration** (the maintainer, 2026-10-27: no exception list); a shape used by one fact only is built where it is needed, in the library.
 - Each fact proven by the facts output being identical (`extract --facts-only` on the newest build and two older ones, compared); tests per `standards/merge_review.md` ("How a worker tests").
+
+- **Long functions in facts** (W101's L4 list) are split here, as each fact becomes declarative.
 
 READ: `docs/library.md`; `idleonwikibot/facts/shapes/` (`pieces.py`, `pattern.py`, `holes.py`, `anchors.py`); `idleonwikibot/core/extract/facts.py`; `facts/world5/hole/justice_endings.py` (the target shape); `facts/weeklyboss/weekly_shop_picks.py` (the example to convert first).
 

@@ -33,92 +33,34 @@ from __future__ import annotations
 
 from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import function_body, literal
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
-from idleonwikibot.core.extract.rule_expressions import find_branch
-from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.anchors import Literal, canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Within
-from idleonwikibot.facts.shapes.links import keyed_links, kind_rule, merged, read_on
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Steps, Within
+from idleonwikibot.facts.shapes.gathered import Coefficient
+from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.join import InBranch, Join, Read
+from idleonwikibot.facts.shapes.links import KindRule, Listed
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops
-from idleonwikibot.repos._core.places import Place
 
 #: The dispatch function every rule here is a branch of.
 BLOCK = "Windwalker"
-NUMBER = Number(-1e12, 1e12)
-COUNT = Int(0, 9999)
+NUMBER = Number()
+COUNT = Int()
 
-
-def _branch(root: Node, source: bytes, key: str) -> Node:
-    """The expression the branch ``key`` returns, on the syntax tree.
-
-    Raises:
-        FactNotFound: If the branch is missing or returns nothing.
-    """
-    node = find_branch(function_body(root, source, BLOCK), source, key).body
-    while node.type == "statement_block" and len(node.named_children) == 1:
-        node = node.named_children[0]
-    if node.type == "return_statement" and node.named_children:
-        node = node.named_children[0]
-    return node
-
-
-def _dust_types(chain: Canon) -> dict[str, Any]:
-    rule = kind_rule(chain)
-    if rule is None or not rule["listed"] or not rule["ranges"]:
-        raise FactNotFound(f"CompassDustType: another shape: {text(chain)[:120]}")
-    return rule
-
-
-def _dust_quantities(chain: Canon) -> list[dict[str, float]]:
-    steps = []
-    node = chain
-    holes = {"type": NUMBER, "after": NUMBER, "divide": NUMBER, "power": NUMBER}
-    while node.kind == "ternary" and len(node.children) == 3:
-        test, arm, rest = node.children
-        kind = read_on('Windwalker("CompassDustType", $_, 0) >= $type', test, holes)
-        step = read_on("pow(max(1, $_ - $after) / $divide, $power)", arm, holes)
-        if kind is None or step is None:
-            break
-        steps.append({"type_from": kind["type"], "after": step["after"], "divide": step["divide"], "power": step["power"]})
-        node = rest
-    last = read_on("pow(max(1, $_) / $divide, $power)", node, holes)
-    if not steps or last is None:
-        raise FactNotFound(f"CompassDustQTYbase: another shape: {text(chain)[:120]}")
-    steps.append({"type_from": 0.0, "after": 0.0, "divide": last["divide"], "power": last["power"]})
-    return steps
-
-
-def _gear(chain: Canon, key: str) -> dict[str, Any]:
-    head = read_on("$below > floor($_ / $per) % $modulo ? $_ : $_", chain, {"below": COUNT, "per": COUNT, "modulo": COUNT})
-    if head is None or chain.kind != "ternary":
-        raise FactNotFound(f"{key}: another shape: {text(chain)[:120]}")
-    links, _rest = keyed_links(chain.children[2])
-    return {"below": head["below"], "per": head["per"], "modulo": head["modulo"],
-            "listed": merged(links, by_kind=False)}
-
-
-def _chance(node: Node, source: bytes, key: str) -> float:
-    """The number a rule's product starts with, as the bundle writes it."""
-    while node.type == "binary_expression":
-        operator, left = node.child_by_field_name("operator"), node.child_by_field_name("left")
-        if operator is None or operator.type != "*" or left is None:
-            break
-        node = left
-    if node.type != "number":
-        raise FactNotFound(f"{key}: another shape")
-    return float(literal(node, source))
-
-
+#: Dust quantity by dust type: each type from a threshold on, the last from 0.
+DUST = Steps(
+    test=('Windwalker("CompassDustType", $_, 0) >= $type_from', {"type_from": NUMBER}),
+    then=("pow(max(1, $_ - $after) / $divide, $power)", {"after": NUMBER, "divide": NUMBER, "power": NUMBER}),
+    final=("pow(max(1, $_) / $divide, $power)", {"divide": NUMBER, "power": NUMBER}),
+    into="steps",
+    last="last",
+)
+#: Gear by coins: below a count of a cycle, the listed kinds.
+GEAR = Pieces(
+    ("$below > floor($_ / $per) % $modulo ? $_ : $listed",),
+    holes={"below": COUNT, "per": COUNT, "modulo": COUNT, "listed": Listed(by_kind=False)},
+)
 #: The AFK info's accuracy: a fighting monster's defence over ``low``, times ``high``.
 ACCURACY = Pieces(
     (Same("$_.push($_.h.Defence / $low), $_.push($_.h.Defence * $high)"),),
@@ -126,36 +68,26 @@ ACCURACY = Pieces(
 )
 #: A medallion's chance's divisor.
 MEDALLION = Within("1 / (pow(floor(CurrentMap / $per) + 1, $power) * $base)", {"per": COUNT, "power": NUMBER, "base": NUMBER})
-#: Each chance, by its field and its branch.
+#: Each chance, by its field and its branch: the number its product starts with.
 CHANCES = (
     ("weapon_chance", "TempestWepDropChance"), ("ring_chance", "TempestRingDropChance"),
     ("stone_chance", "TempestStoneDropChance"), ("novadust_chance", "TempestNovadustChance"),
 )
 
 
-def read_tempest_drops(root: Node, source: bytes) -> Record:
-    """The rules above.
-
-    Raises:
-        FactNotFound: If a rule is missing or not the shape above.
-    """
-    weakness = read_on("round($_ / $per) % $modulo", canonical_of(_branch(root, source, "MobWeakness")),
-                     {"per": COUNT, "modulo": COUNT})
-    try:
-        medallion = MEDALLION.read(canonical_of(_branch(root, source, "TempestMedallionDropChance")))
-    except HoleRefused:
-        medallion = None
-    if weakness is None or medallion is None:
-        raise FactNotFound("MobWeakness or TempestMedallionDropChance: another shape")
-    accuracy = ACCURACY(root, source)
+def _record(parts: dict[str, Any]) -> Record:
+    """The rules, as the model lays them out."""
+    dust, medallion, accuracy = parts["dust_quantities"], parts["medallion"], parts["accuracy"]
     return {
-        "dust_types": _dust_types(canonical_of(_branch(root, source, "CompassDustType"))),
-        "dust_quantities": _dust_quantities(canonical_of(_branch(root, source, "CompassDustQTYbase"))),
-        "weapons": _gear(canonical_of(_branch(root, source, "TempestWepDrop")), "TempestWepDrop"),
-        "rings": _gear(canonical_of(_branch(root, source, "TempestRingDrop")), "TempestRingDrop"),
-        "weakness_per": weakness["per"],
-        "weakness_modulo": weakness["modulo"],
-        **{name: _chance(_branch(root, source, key), source, key) for name, key in CHANCES},
+        "dust_types": parts["dust_types"],
+        "dust_quantities": [
+            *dust["steps"], {"type_from": 0.0, "after": 0.0, "divide": dust["last"]["divide"], "power": dust["last"]["power"]},
+        ],
+        "weapons": parts["weapons"],
+        "rings": parts["rings"],
+        "weakness_per": parts["weakness"]["per"],
+        "weakness_modulo": parts["weakness"]["modulo"],
+        **{name: parts[name] for name, _key in CHANCES},
         "medallion_base": medallion["base"],
         "medallion_per": medallion["per"],
         "medallion_power": medallion["power"],
@@ -168,7 +100,18 @@ TEMPEST_DROPS = Fact(
     name="tempest_drops",
     at=WHOLE_FILE,
     about="what a monster drops in Tempest Form: dust, weapon and ring by its coins, and each drop's chance",
-    read=read_tempest_drops,
+    read=Join(
+        {
+            "dust_types": InBranch(BLOCK, "CompassDustType", Read(KindRule())),
+            "dust_quantities": InBranch(BLOCK, "CompassDustQTYbase", Read(DUST)),
+            "weapons": InBranch(BLOCK, "TempestWepDrop", GEAR),
+            "rings": InBranch(BLOCK, "TempestRingDrop", GEAR),
+            "weakness": InBranch(BLOCK, "MobWeakness", Pieces(("round($_ / $per) % $modulo",), holes={"per": COUNT, "modulo": COUNT})),
+            **{name: InBranch(BLOCK, key, Read(Coefficient())) for name, key in CHANCES},
+            "medallion": InBranch(BLOCK, "TempestMedallionDropChance", Read(MEDALLION)),
+            "accuracy": ACCURACY,
+        },
+        record=_record,
+    ),
     gives=TempestDrops,
-    publish=OneRow("tempest", place=Place("Enemies")),
 )

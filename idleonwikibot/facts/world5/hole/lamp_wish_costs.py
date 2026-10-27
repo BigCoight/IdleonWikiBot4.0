@@ -63,9 +63,9 @@ LAMP_WISH_COSTS = Fact(
             f" + ($second_per * {LEVEL} + pow({LEVEL}, $second_power))) : $_",
         ),
         holes={
-            "first": Int(0, 100), "below": Int(1, 10_000), "first_base": Number(0, 1e9),
-            "first_per": Number(0, 1e9), "first_power": Number(0, 100), "second": Int(0, 100),
-            "second_base": Number(0, 1e9), "second_per": Number(0, 1e9), "second_power": Number(0, 100),
+            "first": Int(), "below": Int(), "first_base": Number(),
+            "first_per": Number(), "first_power": Number(), "second": Int(),
+            "second_base": Number(), "second_per": Number(), "second_power": Number(),
             "wish": Code(),
         },
         record=_record,

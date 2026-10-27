@@ -15,6 +15,7 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
 from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import fitted
@@ -23,7 +24,7 @@ RULE = "CompassBonus"
 SECTION = "CompassUpg"
 
 #: The row of the save that holds each upgrade's level: ``Compass[0][index]``.
-LEVEL = 0
+LEVEL = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: Number formatting the screen wraps a fill in; it does not change the value.
 FORMATTING = ("CommaNotation(...)", "NotateNumber(...)")

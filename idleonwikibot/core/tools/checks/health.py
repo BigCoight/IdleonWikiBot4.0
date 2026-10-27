@@ -18,6 +18,7 @@ from pathlib import Path
 from types import ModuleType
 
 from idleonwikibot.core.tools.checks import constants_scan, habits, review_measure
+from idleonwikibot.core.tools.checks import known_failures as known_failures_list
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
 RATCHETS = Path(__file__).with_name("ratchets.toml")
@@ -25,7 +26,6 @@ KNOWN_FAILURES = REPO_ROOT / "tests" / "KNOWN_FAILURES.md"
 #: Folders of ``facts/`` that hold no hand reader, and the files that hold none anywhere.
 NOT_READERS = ("shapes",)
 FACT_FILES_NOT_READERS = ("__init__.py", "registry.py")
-FUNCTION_LIMIT = 60
 
 
 @dataclass(frozen=True)
@@ -90,7 +90,7 @@ def hand_readers() -> int:
 
 
 def pending_constants() -> int:
-    return sum(1 for e in constants_scan.declared().values() if e.get("kind") == "pending")
+    return sum(1 for e in constants_scan.declared().values() if e.kind == "pending")
 
 
 def ported_formulas() -> int:
@@ -100,17 +100,16 @@ def ported_formulas() -> int:
 
 
 def known_failures() -> int:
-    if not KNOWN_FAILURES.is_file():
-        return 0
-    return sum(1 for line in KNOWN_FAILURES.read_text(encoding="utf-8").splitlines() if line.startswith("| `"))
+    return known_failures_list.listed_count(KNOWN_FAILURES)
 
 
 def held_rows() -> list[Row]:
     """The ratchets no other guard test holds."""
     held = limits()
     layers = any_per_layer()
+    function_limit = _test_module("test_file_sizes").FUNCTION_LIMIT
     out = [
-        Row("functions over 60 lines", long_functions(FUNCTION_LIMIT), held["long_functions"]),
+        Row(f"functions over {function_limit} lines", long_functions(function_limit), held["long_functions"]),
         Row("pending constants", pending_constants(), held["pending_constants"]),
         Row("ported formulas", ported_formulas(), held["ported_formulas"]),
         Row("hand-written fact readers", hand_readers(), held["hand_readers"]),

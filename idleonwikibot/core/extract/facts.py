@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
@@ -36,9 +36,14 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.overrides.constants import bot_parameter
+
+#: How a refusal shows what it matched: characters of each match, and how many matches.
+SHOWN_CHARS = bot_parameter(60, why="a refusal line stays short")
+SHOWN_MATCHES = bot_parameter(6, why="a refusal lists a few matches, not all")
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos._core.places import Place
+    pass
 
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -90,21 +95,6 @@ WHOLE_FILE = WholeFile()
 
 
 @dataclass(frozen=True, slots=True)
-class OneRow:
-    """Publish a fact as a repository of one row, with no class to write.
-
-    The fact's ``gives`` model is the row. The repository is named for the model,
-    ``<Model>Facts``, unless ``name`` says otherwise.
-    """
-
-    #: The row's key.
-    key: str
-    #: Its system, which also says where the export files it.
-    place: Place
-    name: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
 class Fact[M: BaseModel]:
     """One named record read out of the game's code.
 
@@ -124,8 +114,6 @@ class Fact[M: BaseModel]:
     #: ``RootModel`` where the record is a mapping keyed by data rather than
     #: by field names.
     gives: type[M]
-    #: Set to publish the fact as a repository of its own.
-    publish: OneRow | None = field(default=None)
     #: The first build whose code no longer holds the rule, where the game
     #: removed it. A refusal there is the removal, recorded as retired, not a
     #: break; the builds before it still read.
@@ -182,6 +170,21 @@ def remembering() -> Iterator[None]:
 def is_remembered(key: tuple[Any, ...]) -> bool | None:
     """Whether ``key`` is held, or ``None`` outside :func:`remembering`."""
     return None if _memory is None else key in _memory
+
+
+def exactly_one[T](found: Collection[T], what: str) -> T:
+    """The one item of ``found``: the standard refusal where the code holds
+    a thing other than once, ``<what> matched N times, wanted 1``, with what
+    it matched.
+
+    Raises:
+        FactNotFound: If ``found`` holds other than one item.
+    """
+    if len(found) == 1:
+        return next(iter(found))
+    plain = all(isinstance(one, str | int | float | tuple) for one in found)
+    shown = ", ".join(sorted(repr(one)[:SHOWN_CHARS] for one in found)[:SHOWN_MATCHES]) if plain else ""
+    raise FactNotFound(f"{what} matched {len(found)} times, wanted 1" + (f": {shown}" if shown else ""))
 
 
 def remembered[T](key: tuple[Any, ...], work: Callable[[], T]) -> T:

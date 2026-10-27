@@ -27,11 +27,8 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
-from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_2.weekly_battles.weekly_battle_rules import (
     WeeklyBattleRules,
@@ -43,10 +40,16 @@ from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo import WeeklyBo
 from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
     WeeklyBossShopRepo,
 )
+from idleonwikibot.repos.world_2.weekly_battles.weekly_digit_tasks_facts import (
+    WeeklyDigitTasksFacts,
+)
 from idleonwikibot.repos.world_2.weekly_battles.weekly_shop_pick_facts import (
     WeeklyShopPickFacts,
 )
 from idleonwikibot.repos.world_2.weekly_battles.weekly_task_repo import WeeklyTaskRepo
+from idleonwikibot.repos.world_2.weekly_battles.weekly_trophies_facts import (
+    WeeklyTrophiesFacts,
+)
 from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo import (
     EquinoxChallengeRepo,
 )
@@ -68,7 +71,7 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 
 def _trophies(source: Source) -> dict[str, Any] | None:
-    found = source.repo(WeeklyBattleRules).only(published(WEEKLY_TROPHIES))
+    found = source.repo(WeeklyBattleRules).only(WeeklyTrophiesFacts)
     if found is None:
         return None
     clouds = source.repo(EquinoxChallengeRepo).as_list
@@ -82,7 +85,7 @@ def _trophies(source: Source) -> dict[str, Any] | None:
 def _tasks(source: Source) -> list[dict[str, Any]]:
     """Each task; a task counting digits (`WEEKLY_DIGIT_TASKS`) carries ``least``, the smallest
     count the game reads as its digits."""
-    digits = source.repo(WeeklyBattleRules).only(published(WEEKLY_DIGIT_TASKS))
+    digits = source.repo(WeeklyBattleRules).only(WeeklyDigitTasksFacts)
     counted = set(digits.tasks) if digits is not None else set()
     return [
         {"text": spaced(one.desc), "requirement": spaced(one.requirement), "level": one.req_for50,

@@ -13,7 +13,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.join import InBlock, Join
-from idleonwikibot.facts.world7.table_rules import function_rule
+from idleonwikibot.facts.shapes.rules import function_rule
 
 #: The functions, by their name without ``_customBlock_``.
 NAMES = ("getLOG", "Log2")

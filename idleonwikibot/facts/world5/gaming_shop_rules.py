@@ -97,8 +97,8 @@ GAMING_CROWNS = Fact(
     read=Pieces(
         anchor=(Literal("GamingCrownGet.png"), Literal("Reclaim_1_Crown_first...")),
         pieces=CROWN_PIECES,
-        holes={"plant": Code(), "row_rolls": Int(1, 100), "row_chance": Number(0, 1), "column_rolls": Int(1, 100),
-               "column_chance": Number(0, 1), "display_growth": Number(1, 10)},
+        holes={"plant": Code(), "row_rolls": Int(), "row_chance": Number(), "column_rolls": Int(),
+               "column_chance": Number(), "display_growth": Number()},
         record=lambda holes: {name: holes[name] for name in
                               ("row_rolls", "row_chance", "column_rolls", "column_chance", "display_growth")},
     ),

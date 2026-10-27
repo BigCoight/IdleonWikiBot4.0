@@ -146,18 +146,23 @@ def _expanded(before: dict[str, Any], value: dict[str, Any]) -> dict[str, Any]:
     return {"boxes": boxes, "minigame": minigame}
 
 
+def named(entry: VersionEntry) -> bool:
+    """Whether a capture has a version name, not only its hash.
+
+    A record filed under a hash belongs to no build, and every history read by build
+    skips it: an unnamed capture files nothing until it is named, when :func:`fill` files it.
+    """
+    return bool(entry.label) and entry.label not in (entry.sha256, entry.sha256[:12])
+
+
 def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
     """One capture's record: who it is, when it was published, and its value.
 
     Raises:
-        ValueError: If the capture has no version name, only its hash: a record filed
-            under a hash belongs to no build, and every history read by build skips it.
+        ValueError: If the capture is not :func:`named`.
     """
-    if not entry.label or entry.label in (entry.sha256, entry.sha256[:12]):
-        raise ValueError(
-            f"capture {entry.sha256[:12]} has no version name in overrides/archive/versions.toml; "
-            "name it before its history is filed"
-        )
+    if not named(entry):
+        raise ValueError(f"capture {entry.sha256[:12]} has no version name; it files no history until named")
     when = published(entry)
     return {
         "build": entry.label,
@@ -229,7 +234,9 @@ def add(root: Path, entry: VersionEntry, values: dict[str, Any]) -> list[str]:
     Returns:
         The files that gained a record.
     """
-    added = []
+    added: list[str] = []
+    if not named(entry):
+        return added
     for name, key in SUBJECTS:
         path = root / name
         records = read(path)
@@ -286,7 +293,7 @@ def fill(
     todo = [
         (archive, entry)
         for archive, entry in order
-        if any(entry.sha256 not in held[name] for name in held)
+        if named(entry) and any(entry.sha256 not in held[name] for name in held)
         and archive.has_bundle(entry.sha256)
     ]
     jobs = [(str(archive.root), entry.sha256) for archive, entry in todo]

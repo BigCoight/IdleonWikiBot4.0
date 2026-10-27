@@ -33,11 +33,9 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
-from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemies.bosses.boss_rules import BossFight, BossRules
 from idleonwikibot.models.enemies.numbers import positional as number
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import (
     bosses,
     difficulties,
@@ -45,12 +43,14 @@ from idleonwikibot.repos._core.overrides import (
     worlds,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_6.emperor.emperor_bonus_repo import EmperorBonusRepo
 from idleonwikibot.subjects._core.shared import multiplier
@@ -62,7 +62,7 @@ FIRST = "Normal"
 IMAGES = ("{page} (boss).png", "{page} (Chaotic boss).png", "{page} (Nightmare boss).png")
 
 #: How many showdowns the table lists: two cycles of rewards.
-CYCLES = 2
+CYCLES = bot_parameter(2, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _labels(names: list[str]) -> list[str]:
@@ -75,14 +75,14 @@ def _labels(names: list[str]) -> list[str]:
 
 def _accuracy(source: Source, defence: float | None) -> list[float] | None:
     """The accuracy that hits 5% and 100% of the time, by the game's rule."""
-    tempest = source.repo(EnemyRules).only(published(TEMPEST_DROPS))
+    tempest = source.repo(EnemyRules).only(TempestDropsFacts)
     if tempest is None or defence is None:
         return None
     return [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
 
 
 def _defence0(source: Source, damage: float) -> float | None:
-    rules = source.repo(EnemyRules).only(published(ENEMY_RULES))
+    rules = source.repo(EnemyRules).only(EnemyRulesFacts)
     return rules.damage.defence_for_no_damage(damage) if rules is not None else None
 
 
@@ -226,7 +226,7 @@ def _world_bosses(rules: BossRules, source: Source) -> list[dict[str, Any]]:
 
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """The boss fights, the world bosses' spawns and the Emperor's showdowns."""
-    rules = source.repo(published(BOSS_RULES)).row()
+    rules = source.repo(BossRulesFacts).row()
     found = [_boss(fight, rules, source) for fight in rules.fights if fight.boss < len(bosses())] if rules else []
     listed = [one for one in found if one is not None]
     world_bosses = _world_bosses(rules, source) if rules else []

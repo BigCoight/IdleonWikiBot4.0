@@ -114,14 +114,15 @@ def test_no_build_contradicts_a_sentinel(extracted: Callable[[str], Version]) ->
 def test_a_real_value_past_the_threshold_is_reported(extracted: Callable[[str], Version]) -> None:
     from unittest import mock
 
+    from idleonwikibot.core.tools.checks.constants_scan import Declared
     from idleonwikibot.core.wiki import override_claims
 
-    entry = {
-        "repo": "idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo:GrimoireUpgradeRepo",
-        "field": "max_level",
-        "sentinels": [12],
-    }
-    key = "idleonwikibot.subjects.world_6.grimoire.grimoire:NO_HIGHEST_LEVEL"
+    entry = Declared(
+        kind="game-claim", check="SENTINEL",
+        repo="idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo:GrimoireUpgradeRepo",
+        field="max_level", sentinels=(12,),
+    )
+    key = "idleonwikibot.overrides.constants.world_6.grimoire:NO_HIGHEST_LEVEL"
     with mock.patch.object(override_claims, "declared", lambda: {key: entry}):
         assert override_claims.sentinel_claims(extracted("1.23"))
 

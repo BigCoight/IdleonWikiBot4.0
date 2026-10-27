@@ -25,7 +25,7 @@ PATTERNS = (
     f"$level == ArcadeUpg[$_] && {_PAID} && $_",
     _PAID,
 )
-HOLES = {"level": Int(0, 10_000), "currency": Int(0, 10_000)}
+HOLES = {"level": Int(), "currency": Int()}
 
 
 def _record(found: list[dict[str, Any]]) -> Record:

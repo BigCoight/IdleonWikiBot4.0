@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models.world_2.arcade.arcade_bonus_cost import ArcadeBonusCost
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
@@ -17,7 +18,8 @@ LEVEL = "ArcadeUpg[t]"
 
 #: The Gold Ball stamp's bonus, as the rule reads it, without it and past the
 #: floor the rule holds its discount at.
-NO_STAMP, FULL_STAMP = 0, 100
+NO_STAMP = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
+FULL_STAMP = bot_parameter(100, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 STAMP = 'StampBonusOfTypeX("GoldBallz")'
 
 

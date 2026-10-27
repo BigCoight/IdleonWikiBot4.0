@@ -32,7 +32,7 @@ def test_the_count_its_block_its_loop_and_its_filler() -> None:
 
 
 def test_a_count_without_the_completed_test_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="0 places"):
+    with pytest.raises(FactNotFound, match="matched 0 times"):
         read(LOOP.replace('-1==a.engine.getGameAttribute("AchieveReg")[t]&&', ""))
 
 

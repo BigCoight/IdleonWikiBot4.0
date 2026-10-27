@@ -18,13 +18,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
 
-NUMBER = Int(0, 999)
+NUMBER = Int()
 
 
 def _record(found: list[dict[str, Any]]) -> Record:
@@ -36,8 +42,7 @@ def _record(found: list[dict[str, Any]]) -> Record:
     if not found:
         raise FactNotFound("no mastery rank rewrites a NinjaUpg prerequisite")
     slots = {one["slot"] for one in found}
-    if len(slots) != 1:
-        raise FactNotFound(f"the rank tests read account slots {sorted(slots)}")
+    exactly_one(slots, "the account slot the rank tests read")
     return {
         "rank_slot": slots.pop(),
         "gates": [{name: one[name] for name in ("rank", "row", "needs")} for one in found],

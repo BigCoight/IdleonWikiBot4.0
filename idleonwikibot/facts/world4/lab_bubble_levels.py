@@ -11,12 +11,11 @@ each cauldron, at a least level, while it is below a ceiling::
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 
 class LabBubbleLevelsRecord(Model):
@@ -50,10 +49,9 @@ LAB_BUBBLE_LEVELS = Fact(
             "$least_level <= CauldronInfo[$_][$_]",
             "$below_level > DummyNumber3 && (DummyNumber = max(1, MainframeBonus($node) - 1), $$$)",
         ),
-        holes={"most_bubbles": Int(1, 100), "least_bubbles": Int(1, 100), "first_bubbles": Int(1, 100),
-               "wide_bubbles": Int(1, 100), "wide_chance": Chance(), "least_level": Int(0, 100),
-               "below_level": Number(1, 1e9), "node": Int(0, 999)},
+        holes={"most_bubbles": Int(), "least_bubbles": Int(), "first_bubbles": Int(),
+               "wide_bubbles": Int(), "wide_chance": Chance(), "least_level": Int(),
+               "below_level": Number(), "node": Int()},
     ),
     gives=LabBubbleLevelsRecord,
-    publish=OneRow("bubbles", place=Place("Laboratory")),
 )

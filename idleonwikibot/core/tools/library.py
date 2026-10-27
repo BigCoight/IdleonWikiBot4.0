@@ -51,10 +51,14 @@ NEEDS: dict[str, tuple[str, ...]] = {
     "Tests": ("tests/conftest.py",),
 }
 
+#: Shapes one fact each uses: not shared, so listed by one line, not by class.
+SINGLE_USE = "facts/shapes/one"
+
 
 def _modules(entry: str) -> list[Path]:
     base = (REPO_ROOT if entry.startswith("tests/") else PACKAGE_ROOT) / entry
-    return sorted(base.rglob("*.py")) if base.is_dir() else [base]
+    single = PACKAGE_ROOT / SINGLE_USE
+    return sorted(one for one in base.rglob("*.py") if not one.is_relative_to(single)) if base.is_dir() else [base]
 
 
 def _sentence(doc: str | None) -> str:
@@ -99,6 +103,8 @@ def render(needs: dict[str, tuple[str, ...]] = NEEDS) -> str:
                 for kind, name, summary in _public(path):
                     mark = "class " if kind == "class" else ""
                     lines.append(f"- {mark}`{name}` (`{module}`){': ' + summary if summary else ''}")
+            if entry == SINGLE_USE.rsplit("/", 1)[0]:
+                lines.append(f"- `{_dotted(PACKAGE_ROOT / SINGLE_USE / '__init__.py')}`: a shape one fact uses, by that fact's name; not shared")
     return "\n".join(lines) + "\n"
 
 

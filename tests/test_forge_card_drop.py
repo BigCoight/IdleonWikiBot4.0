@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world1.forge_card_drop import read_forge_card_drop
+from idleonwikibot.facts.world1.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.models.world_1.forge.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.forge.forge_card_drop_repo import ForgeCardDropRepo
@@ -56,7 +56,7 @@ ROLL = (
 
 def read(code: str) -> dict[str, object]:
     source = code.encode()
-    return dict(read_forge_card_drop(parse(source).root_node, source))
+    return dict(FORGE_CARD_DROP.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:
@@ -94,7 +94,7 @@ def test_a_roll_of_another_shape_is_refused() -> None:
 
 def test_a_roll_with_no_bar_bound_is_refused() -> None:
     # Without the bound the table would promise a card from one bar.
-    with pytest.raises(FactNotFound, match="bounded"):
+    with pytest.raises(FactNotFound, match="lower bound matched 0 times"):
         read(DETAILS + STATS + inventory(ROLL.replace("3<this._dummynumber2&&", "")) + SCREEN)
 
 

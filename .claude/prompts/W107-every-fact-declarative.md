@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **After W104.** Runs beside W102 (different layers). |
+| **Status** | **Ready.** W102 and W107 run side by side. |
 
 **Why this model.** Opus: growing the shapes library so 96 hand-written readers become declarations, without changing a single fact's value, is design over the code-reading layer.
 

@@ -9,6 +9,8 @@ each hole matched is logged with its span, so a trace places the values.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from tree_sitter import Node
@@ -30,7 +32,7 @@ def number_of(node: Canon) -> float | None:
     return None
 
 
-def read_on(wanted: str, node: Canon, holes: dict[str, Any]) -> dict[str, Any] | None:
+def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any] | None:
     """The holes of the pattern ``wanted`` matched on ``node`` itself, or None
     where it does not match or a hole does not read."""
     tree = pattern(wanted)
@@ -115,7 +117,7 @@ def kind_rule(chain: Canon) -> dict[str, Any] | None:
     number ``otherwise``; None where the chain is another shape."""
     links, node = keyed_links(chain)
     ranges = []
-    holes = {"start": Number(-1e12, 1e12), "per": Number(-1e12, 1e12), "modulo": Int(0, 9999), "most": Int(0, 9999)}
+    holes = {"start": Number(), "per": Number(), "modulo": Int(), "most": Int()}
     while node.kind == "ternary" and len(node.children) == 3:
         test, arm, rest = node.children
         start = read_on("$_ >= $start", test, holes)
@@ -145,3 +147,33 @@ def climb(node: Node, through: frozenset[str] | set[str]) -> Node:
     while node.parent is not None and node.parent.type in through:
         node = node.parent
     return node
+
+
+@dataclass(frozen=True, slots=True)
+class KindRule:
+    """A hole: :func:`kind_rule` of its code, which must list numbers per kind
+    and give ranges."""
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        rule = kind_rule(node)
+        if rule is None or not rule["listed"] or not rule["ranges"]:
+            raise HoleRefused(f"`{text(node)[:60]}` is no rule giving a kind by a number")
+        return rule
+
+    def describe(self) -> str:
+        return "a rule giving a kind by a number"
+
+
+@dataclass(frozen=True, slots=True)
+class Listed:
+    """A hole: the links ``subject == n || ... ? kind : rest`` from its code,
+    merged (:func:`keyed_links`, :func:`merged`)."""
+
+    by_kind: bool = True
+
+    def read(self, node: Canon) -> dict[str, list[float]]:
+        links, _rest = keyed_links(node)
+        return merged(links, by_kind=self.by_kind)
+
+    def describe(self) -> str:
+        return "links of a kind to the numbers given it"

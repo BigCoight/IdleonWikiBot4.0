@@ -22,6 +22,7 @@ import typing
 from typing import Any
 
 from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
@@ -29,7 +30,7 @@ from idleonwikibot.repos._core.places import Place
 #: Fraction of an entry's recorded sample that must still be present for the name
 #: to be considered correct. Two of three elements surviving is a normal patch;
 #: none surviving means the entry moved.
-MATCH_THRESHOLD = 0.5
+MATCH_THRESHOLD = bot_parameter(0.5, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class RandoListRepo(Repository[RandoList]):

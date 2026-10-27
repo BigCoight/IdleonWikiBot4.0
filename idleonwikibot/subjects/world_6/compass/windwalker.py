@@ -35,15 +35,15 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
-from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
+from idleonwikibot.overrides.constants import bot_parameter, section_column
+from idleonwikibot.overrides.constants.world_6.compass import UNBOUNDED
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -54,12 +54,14 @@ from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
     CompassUpgradeFillRepo,
 )
 from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import GROUPS
+from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
+    WindwalkerRulesFacts,
+)
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"
 
 #: Most levels past which an upgrade counts as unbounded (the game writes 999999).
-UNBOUNDED = 100000
 
 
 def dust_name(items: ItemRepo, kind: int) -> str:
@@ -70,7 +72,7 @@ def dust_name(items: ItemRepo, kind: int) -> str:
 
 def _lists(source: Source) -> dict[str, Any]:
     """The abominations, the Compass and the Tempest drops, as the module reads them."""
-    rules = source.repo(CompassRules).only(published(WINDWALKER_RULES))
+    rules = source.repo(CompassRules).only(WindwalkerRulesFacts)
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
     titans = source.repo(CompassTitanRepo).as_list
@@ -124,7 +126,7 @@ CAPTIONS = {"Misc": "Misc.", "Elemental": "Elemental Path", "Fighter": "Fighter 
 #: every one (the pictures are embargoed, IdleOn:Embargoes/Wind Walker). One
 #: past them, drawn with a shared picture, is drawn where the wiki has its file;
 #: the wiki has none for the Abomination Slayer upgrades.
-OWN_PICTURES = 106
+OWN_PICTURES = bot_parameter(106, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _compass_picture(row: dict[str, Any]) -> str | None:
@@ -222,7 +224,7 @@ NO_REDUCTIONS: dict[str, object] = {
 }
 
 #: The columns of an upgrade's row the rule reads: its base cost, growth and path.
-COMPASS_COLUMNS = (1, 2, 10)
+COMPASS_COLUMNS = section_column((1, 2, 10))
 
 
 def compass_cost(source: Source, at: int, one: Any, lists: dict[int, list[str]], most: int | None) -> RuleCost:
@@ -286,7 +288,7 @@ def _item(items: ItemRepo, key: str) -> dict[str, str]:
 
 def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
     """Each fighting monster's Tempest drops, by world, in the game's order."""
-    tempest = source.repo(EnemyRules).only(published(TEMPEST_DROPS))
+    tempest = source.repo(EnemyRules).only(TempestDropsFacts)
     if tempest is None or rules is None:
         return None
     worlds: dict[str, list[dict[str, Any]]] = {}

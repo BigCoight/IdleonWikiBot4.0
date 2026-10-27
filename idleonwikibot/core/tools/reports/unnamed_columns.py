@@ -45,7 +45,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models._core.base import ASKED_KEY, Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import ASKED_KEY
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.registry import all_repositories

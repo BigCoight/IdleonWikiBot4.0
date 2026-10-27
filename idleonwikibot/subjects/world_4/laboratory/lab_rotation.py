@@ -23,22 +23,24 @@ from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation as Rule
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
+from idleonwikibot.repos.world_4.laboratory.lab_rotation_facts import LabRotationFacts
 from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
     JadeEmporiumUpgrade,
 )
 
-CHIP_ONE, CHIP_TWO, JEWEL = 1, 2, 3
+CHIP_ONE = pending(1)
+CHIP_TWO = pending(2)
+JEWEL = pending(3)
 
 
 def rule(source: Source) -> Rule:
-    found: Rule = needs(source.repo(LaboratoryRules).only(published(LAB_ROTATION)), "the lab_rotation code fact")
+    found: Rule = needs(source.repo(LaboratoryRules).only(LabRotationFacts), "the lab_rotation code fact")
     return found
 
 

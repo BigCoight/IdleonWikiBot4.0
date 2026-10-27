@@ -17,20 +17,19 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.subjects.enemies.enemy import ARCANE, BONES, class_drops
+from idleonwikibot.repos.talents.classes.class_drops_facts import ClassDropsFacts
+from idleonwikibot.subjects.enemies.enemy_drops import ARCANE, BONES, class_drops
 
 #: The classes drawn, as the pages name them, with the roll each reads.
 CLASSES = {BONES: "bones", ARCANE: "tachyons"}
 
 
-def _drops(source: Source) -> dict[str, Any]:
+def enemy_drops(source: Source) -> dict[str, Any]:
     """Each class's roll, and each fighting monster's drop for it, by world."""
-    rules = source.repo(published(CLASS_DROPS)).row()
+    rules = source.repo(ClassDropsFacts).row()
     out: dict[str, Any] = {}
     if rules is None:
         return out
@@ -77,4 +76,4 @@ class MasterclassDrops(Subject):
 
     def drop_values(self) -> dict[str, Any]:
         """Each class's drops, which `Module:MasterclassDrops` draws as tiles."""
-        return _drops(self.source)
+        return enemy_drops(self.source)

@@ -125,7 +125,8 @@ Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
 
 ```python
 # idleonwikibot/models/world6.py
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -456,7 +457,7 @@ is:
 ```python
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -482,12 +483,11 @@ TINY_COG_ROLL = Fact(
             " DummyNumber2 = round(DummyNumber2 + 1)",
             "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
         ),
-        holes={"startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999),
-               "climbs": Int(1, 20), "climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20)},
+        holes={"startCap": Int(), "gridBonus": Int(), "jellyBonus": Int(),
+               "climbs": Int(), "climbChance": Chance(), "lastKind": Int(), "tierCap": Int()},
         record=_record,
     ),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )
 ```
 
@@ -499,8 +499,6 @@ TINY_COG_ROLL = Fact(
   of the bundle.
 - `gives` is the record's model. The extract stage validates every record
   against it and refuses, by name, one that does not fit.
-- `publish` makes the fact a repository of one row. Leave it out where a
-  repository builds rows from the record.
 - `read` is a shape (below) or, where no shape fits, a function of the pointed
   node and the bundle that returns the record. Both are the same declaration.
   **A shape first**: `/capture`, or one of the shapes below. A hand reader only
@@ -523,8 +521,19 @@ python -m idleonwikibot extract --version 1.22 --facts-only --only tiny_cog_roll
 `_customblocks.json`; the bundle's parse is most of the seven seconds. Without
 `--only`, `--facts-only` rereads every fact.
 
-**4. Export it.** `publish=OneRow(...)` made a repository named for the model,
-`TinyCogRollFacts`, with no class written:
+**4. Export it.** A repository of one row publishes the record, in its place:
+`repos/world_3/construction/tiny_cog_roll_facts.py`,
+
+```python
+class TinyCogRollFacts(OneRowFacts[TinyCogRoll]):
+    """``tiny_cog_roll``, published as one row, ``tiny_cogs``: ..."""
+
+    source_fact = TINY_COG_ROLL
+    key = "tiny_cogs"
+    place = Place("Construction")
+```
+
+Leave it out where a repository builds rows from the record (step 5).
 
 ```bash
 python -m idleonwikibot export --version 1.22 --only TinyCogRollFacts
@@ -546,8 +555,7 @@ writes `exported/1.22/repo/World 3/Construction/TinyCogRollFacts.json`:
 }
 ```
 
-Code that needs the class asks for it with the declaration:
-`source.repo(published(TINY_COG_ROLL)).row()` is the row, typed, or `None` for a
+`source.repo(TinyCogRollFacts).row()` is the row, typed, or `None` for a
 build older than the fact.
 
 **5. Or build rows from it.** A repository reads the record typed with
@@ -588,19 +596,39 @@ aliases and values read once on the next line are gone. A pattern is written
 in the same names and canonicalised the same way, so a rename, a reordering or
 a temporary costs nothing.
 
-- **`Pieces(pieces, holes, anchor, record)`** matches small patterns near an
+- **`Pieces(pieces, holes, anchor)`** matches small patterns near an
   anchor: a string literal (`Literal("CogSm")`) or a name the compiler keeps
   (`Name("_UIinventory14")`), whose innermost function is the scope; several
-  anchors are searched together. `$name` is a hole, `$_` anything, `$$$` any
-  number of arguments, operands or statements. **Each piece must match exactly
-  once**, and a hole two pieces name must read one value. `Each(pattern)` reads
-  every match as lists, in the code's order; `Same(pattern)` accepts copies of
-  one code that read the same values.
-- **Holes are typed and range-checked**: `Int(low, high)`, `Number`, `Chance`
-  (0 to 1, exclusive), `Text`, `Words(separator)` for a packed list, `Named`,
-  `Code`, `Raw` (the bundle's own text, for a rule stored to be run),
-  `Calls(block, key)` for a sum of keyed calls, `Opening` for a text with or
-  without more joined on. Code out of range is a refusal naming the hole.
+  anchors are searched together. `Screen(holds, named)` is a behaviour, by the
+  anchors its methods hold or its own name, read whole. `$name` is a hole, `$_`
+  anything, `$$$` any number of arguments, operands or statements. **Each piece
+  must match exactly once**, and a hole two pieces name must read one value.
+  `Each(pattern)` reads every match as lists, in the code's order; `Same(pattern)`
+  accepts copies of one code that read the same values.
+- **The record is the holes**, named as the model names them, in the order
+  they are declared (`facts/shapes/record.py`). `Each(into=)` gives the
+  matches as rows, `keyed=` as a mapping by one hole, and `distinct=` reads a
+  one-hole piece's values once each. `layout=` gathers holes under one name.
+  `agree=` pairs holes the code must give one value. `checks=` reads a hole to
+  confirm the code and leaves it out of the record. A `record=` function is for
+  logic no declaration holds.
+- **Holes are typed**: `Int`, `Number`, `Chance` (0 to 1, exclusive), `Text`
+  (`spaced`, `suffix`, `split_by`), `Words(separator, numbers=)` for a packed
+  list, `Cases(sort=)`, `Named`, `Code`, `Raw` (the bundle's own text, for a
+  rule stored to be run), `Calls(block, key)` for a sum of keyed calls,
+  `Opening` for a text with or without more joined on. **A bound is written
+  only where the game's code fixes it.** A piece that matches twice without one
+  needs the code around the right match, not an invented range. Code a hole
+  does not fit is a refusal naming the hole.
+- **`Pushed(...)`** (`facts/shapes/scratch.py`) reads a `_GenINFO` index as
+  what the behaviour pushed there. `Pushes(first)` reads the run of literals
+  pushed to one list from a first push on. A fact names the list entry by the
+  code that reads it, never by a position worked out by hand.
+- **`RuleSet(rules, block)`** (`facts/shapes/rules.py`) declares a fact's rules
+  by name. Each is a `BranchRule(block, key)`, a `FunctionRule(block)`, an
+  `ExpressionRule(what, runs)` named by what it reads, or a
+  `SiteRule(anchor, pattern)` around a term. `ItemRoll(screen, item)`
+  (`facts/shapes/rolls.py`) reads what using an item draws.
 - **`Chain(anchor, holds, record)`** reads a threshold chain by running it
   through the rule runner at each number it tests, so any rewrite with the same
   behaviour reads the same. `holds` names a literal an arm gives or tests
@@ -614,17 +642,24 @@ a temporary costs nothing.
 - **`PerBranch(anchor, holds, arm, otherwise, dispatch, around, record)`** reads
   one shape per branch of a chain or a dispatch, keyed by the branch: `arm` is
   what each branch's value is read as (a hole, or `Pieces`), `otherwise` the
-  fallback's. `Keyed` is a `PerBranch` whose arms are literals.
-- **`Join(parts, record)`** composes several readers under their names: a
-  shape, a rule, or `InBlock(block, read)` / `InBranch(block, key, read)` for a
-  reader pointed at a block or one branch of it. A refusing part refuses the
-  fact, naming the part.
+  fallback's. `reads=` keeps the chain testing one term. `rows=(into, key)`
+  gives the branches as rows, and `keys=` gives each key's reading alone.
+  `Keyed` is a `PerBranch` whose arms are literals.
+- **`Join(parts, record, flat)`** composes several readers under their names,
+  or with `flat` as one record: a shape, a rule, or `InBlock(block, read)` /
+  `InBranch(block, key, read)` for a reader pointed at a block or one branch of
+  it. A refusing part refuses the fact, naming the part.
 - **`Run(code, inputs, calls, record)`** runs a formula, `BranchOf(key)`, at
   each of its inputs (`Count(...)` for a range read from another branch) and
   records each outcome; `calls` stand in for the blocks it calls.
 - **A refusal says what moved.** Nothing matched: the nearest candidate, how
   alike it is, what differs, and which holes it lacks. Two matches: both places
-  and the holes whose values differ.
+  and the holes whose values differ. A hand reader refuses through
+  `core.extract.facts.exactly_one(found, what)`:
+  `<what> matched N times, wanted 1`.
+- **A piece enters the library when two facts use it.** Logic only one fact
+  needs stays in that fact's reader, which uses the pieces above where they
+  fit; a second fact needing it is the time to make it a piece.
 
 `python -m idleonwikibot facts-history --only <name>` runs a declaration over
 every archived build and lists builds it refuses after reading and builds whose

@@ -27,7 +27,7 @@ def test_each_source_is_bought_under_its_own_cap() -> None:
 
 def test_a_source_with_two_caps_is_refused() -> None:
     code = "100>" + DUNG.format(row=1) + ";99>" + DUNG.format(row=1) + ";50>" + DUNG.format(row=5)
-    with pytest.raises(FactNotFound, match="dungeon"):
+    with pytest.raises(FactNotFound, match="Dungeon"):
         read_caps_in(code)
 
 

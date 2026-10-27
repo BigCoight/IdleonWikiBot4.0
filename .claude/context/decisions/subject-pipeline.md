@@ -25,6 +25,17 @@ The maintainer, 2026-10-27, on `arcade_beyond`: a subject's validation and build
 - **Joins rename clashing fields** (`Join(..., rename=…)`).
 - **Proven per subject** with `output-compare`; tests follow `standards/merge_review.md` ("How a worker tests").
 
+- **Row models sit at the top of their subject's file** (maintainer, 2026-10-27): no `rows.py` in every folder. A subject file past 400 lines splits into modules named for what they hold (`arcade_bonus_rows.py`), never `rows.py`.
+- **No `Any` in a row model** (maintainer): every field a real type; a curve is a `LevelCurve` or its typed published shape.
+
+- **A View's row model sits in the View's module**, not in `models/` (a model may not import `facts/`, and a View's row can carry a game rule). A subject's Views share one module, `<subject>_page_views.py`, in its repository place.
+- **Shared pieces from the Arcade pilot**: `repos/_core/view.py` (View), `repos/_core/earlier_values.py` (a field's earlier values from the stored changes, through each rotation; a missing stored change is a problem on the version), `models/_core/override_row.py` (OverrideRow, Evidence), `models/_core/text_marks.py` (the game's text marks, a typed Unit), `core/wiki/row.py` (`Row[S]`, generic over the model it is built from), the `ItemId`, `Chance` and `Amount` types, `core/diff/stored_change.py` (reading the stored changes).
+
 ## Order
 
 Built first on three subjects (Arcade, a table-heavy one, a bonus list) and shown to the maintainer for sign-off; then one subject per commit.
+
+## `new-subject` writes the shape (the maintainer, 2026-10-27)
+
+- **A row option for column tables keeps the repository's own field names.** A drafted table's columns read the model's fields and record paths as they stand (`stats.attack`); its row model keeps those names instead of publishing camelCase keys.
+- `new-subject` writes a typed row with them, at the top of the subject, and a View module (`repos/<place>/<subject>_page_views.py`); drafted columns stay as they are.

@@ -29,9 +29,8 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import lab_board, world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world4.lab_board import LAB_BOARD
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_4.laboratory.lab_board_facts import LabBoardFacts
 from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
 from idleonwikibot.subjects.world_4.laboratory import laboratory
 
@@ -54,7 +53,7 @@ def run(args: argparse.Namespace) -> int:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
         source = Source.for_version(Version(resolved.label, args.sections_root))
         images = ImageIndex(args.exported_root / resolved.label / "images")
-        layout = source.repo(LaboratoryRules).only(published(LAB_BOARD))
+        layout = source.repo(LaboratoryRules).only(LabBoardFacts)
         if layout is None:
             return fail("the build has no lab_board code fact: run extract --facts-only first")
         board = laboratory.board(source)

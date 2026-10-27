@@ -69,7 +69,8 @@ def model_source(labels: TableLabels) -> str:
     return (
         f'"""One row of `{labels.section}`."""\n\n'
         "from __future__ import annotations\n\n"
-        "from idleonwikibot.models._core.base import Model, column\n"
+        "from idleonwikibot.models._core.base import Model\n"
+        "from idleonwikibot.models._core.columns import column\n"
         f"{imports}\n\n"
         f"class {labels.name}(Model):\n"
         f"{docstring(labels.about)}\n\n"

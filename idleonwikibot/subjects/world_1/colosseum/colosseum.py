@@ -16,6 +16,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.colosseum.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.world_1.colosseum.colosseum_repo import ColosseumRepo
@@ -45,7 +46,7 @@ ORDINALS = ("First", "Second", "Third", "Fourth", "Fifth")
 
 #: The waves screen lists four monsters a row; a wave of more stacks the rest
 #: under them in the same columns.
-PER_ROW = 4
+PER_ROW = wiki_choice(4, why="how many monsters a row of the wiki's wave table holds, as the waves screen lays them out")
 
 
 def _merged(wave: list[dict[str, Any]]) -> list[dict[str, Any]]:

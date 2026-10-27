@@ -21,7 +21,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
@@ -29,20 +28,19 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.max_level_rules import MenagerieMaxLevels
-from idleonwikibot.repos._core.places import Place
 
 #: The Reef screen rewrites one coral's max level when a Menagerie unlock is owned.
 CORAL = Pieces(
     ('MenagerieStuff("UnlockOwned", $unlock, 0) == 1 && CustomLists.h.CoralReef[$coral][1] == $from',
      "CustomLists.h.CoralReef[$coral][1] = $to"),
-    holes={"unlock": Int(0, 99), "coral": Int(0, 99), "from": Int(1, 999), "to": Text()},
+    holes={"unlock": Int(), "coral": Int(), "from": Int(), "to": Text()},
     anchor=Literal("ReefBGtop.png"),
 )
 
 #: A pet's shiny level counts up to a base plus a Menagerie unlock's levels.
 SHINY = Pieces(
     ('round($base + $times * MenagerieStuff("UnlockOwned", $unlock, 0))',),
-    holes={"base": Int(1, 999), "times": Int(1, 999), "unlock": Int(0, 99)},
+    holes={"base": Int(), "times": Int(), "unlock": Int()},
     anchor=Literal("SpecialPassives"),
 )
 
@@ -75,5 +73,4 @@ MENAGERIE_MAX_LEVELS = Fact(
     about="the max levels a Luminous Menagerie unlock raises",
     read=Join({"coral": CORAL, "shiny": SHINY}, record=_record),
     gives=MenagerieMaxLevels,
-    publish=OneRow("menagerie_max_levels", place=Place("Luminous Menagerie")),
 )

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world_5.gaming.gaming_mutation import GamingMutation
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
@@ -15,7 +16,7 @@ DESCRIPTIONS = "gaming_plant_desc"
 
 #: The `RandoListo2` entry holding the selection mark's position on each
 #: mutation, x then y. It carries no name, so it is addressed by position.
-MARK_POSITIONS = 3
+MARK_POSITIONS = section_column(3)
 
 
 class GamingMutationRepo(Repository[GamingMutation]):

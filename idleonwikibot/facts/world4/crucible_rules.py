@@ -41,7 +41,7 @@ CRUCIBLE_RULES = Fact(
             "$_.arenaCruc = 0, 1 == MenagerieStuff(\"UnlockOwned\", $unlock, 0)",
             Each("OptionsListAccount[$_] >= CustomLists.h.RANDOlist[$list][$_]"),
         ),
-        holes={"unlock": Int(0, 99), "list": Int(0, 999)},
+        holes={"unlock": Int(), "list": Int()},
         record=_record,
     ),
     gives=CrucibleRules,

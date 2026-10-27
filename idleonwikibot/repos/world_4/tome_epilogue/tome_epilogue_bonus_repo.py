@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_4.tome_epilogue.tome_epilogue_bonus import (
     TomeEpilogueBonus,
 )
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import is_placeholder, section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -15,7 +16,8 @@ TEXTS, NUMBERS = section_indexes(
     "Spelunky", "TomeEpilogueBonusTexts", "TomeEpilogueBonusNumbers"
 )
 DELIMITER = "|"
-MAXIMUM, THRESHOLD = 0, 1
+MAXIMUM = section_column(0)
+THRESHOLD = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):

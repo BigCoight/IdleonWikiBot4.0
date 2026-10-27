@@ -19,9 +19,8 @@ from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.general.skills.skill_icons_facts import SkillIconsFacts
 from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
@@ -123,7 +122,7 @@ class SkillMastery(Subject):
     def skill_icon(self, one: dict[str, Any]) -> str:
         """The wiki file of the skill's icon: ``ClassIcons<offset + experience type>``, the
         experience type one past the row's skill (combat is 0, Mining 1)."""
-        icons = self.source.repo(published(SKILL_ICONS)).row()
+        icons = self.source.repo(SkillIconsFacts).row()
         if icons is None:
             return ""
         return asset_file(f"assets/data/ClassIcons{icons.offset + int(one['skill']) + 1}.png") or ""

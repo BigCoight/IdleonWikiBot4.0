@@ -5,7 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from idleonwikibot.models._core.base import Model, RowWidthError, column
+from idleonwikibot.models._core.base import Model, RowWidthError
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText, Flag, Numeric
 
 

@@ -32,14 +32,12 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.world_6.compass.windwalker_rules import WindwalkerRules
-from idleonwikibot.repos._core.places import Place
 
 #: An abomination's row, and a Compass upgrade's row and level.
 TITAN = "CustomLists.h.Titans[$titan]"
@@ -98,18 +96,17 @@ WINDWALKER_RULES = Fact(
             f"pow($group_base - CustomLists.h.RANDOlist[round({UPGRADE}[10] + $group_list)].length / $group_scale, $_)",
         ),
         holes={
-            "hp_base": Number(0, 1e9), "hp_constant": Number(0, 1e9), "hp_power_scale": Number(0, 1e9),
-            "hp_power": Number(0, 100), "hp_square_scale": Number(0, 1e9), "hp_growth": Number(0, 100),
-            "below": Number(0, 1e6), "element": Int(0, 100), "weakness_column": Int(0, 100),
-            "elements": Int(1, 100), "shown": Int(0, 100), "word": Text(), "last_shown": Int(0, 100),
-            "last_word": Text(), "surplus_column": Int(0, 100), "surplus_word": Text(),
-            "surplus_times": Number(0, 1e6), "surplus_add": Number(0, 1e6), "surplus_growth": Number(0, 100),
-            "dust_floor": Number(0, 1e6), "cost_divisor": Number(0, 1e6), "group_base": Number(0, 1e6),
-            "group_list": Int(0, 10_000), "group_scale": Number(0, 1e6),
+            "hp_base": Number(), "hp_constant": Number(), "hp_power_scale": Number(),
+            "hp_power": Number(), "hp_square_scale": Number(), "hp_growth": Number(),
+            "below": Number(), "element": Int(), "weakness_column": Int(),
+            "elements": Int(), "shown": Int(), "word": Text(), "last_shown": Int(),
+            "last_word": Text(), "surplus_column": Int(), "surplus_word": Text(),
+            "surplus_times": Number(), "surplus_add": Number(), "surplus_growth": Number(),
+            "dust_floor": Number(), "cost_divisor": Number(), "group_base": Number(),
+            "group_list": Int(), "group_scale": Number(),
             "titan": Code(), "weak": Code(), "banded": Code(), "upgrade": Code(),
         },
         record=_record,
     ),
     gives=WindwalkerRules,
-    publish=OneRow("windwalker", place=Place("Compass")),
 )

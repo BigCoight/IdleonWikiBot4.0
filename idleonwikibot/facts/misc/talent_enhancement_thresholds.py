@@ -72,7 +72,7 @@ TALENT_ENHANCEMENT_THRESHOLDS = Fact(
     at=WHOLE_FILE,
     about="the bonus of the enhancing talent at which each talent's enhancement turns on",
     read=InBlock(BLOCK, Collect(
-        TEST, holes={"by": Int(0, 9999), "at": Int(0, 99999)}, whole=("talent", Enhanced()), record=_record,
+        TEST, holes={"by": Int(), "at": Int()}, whole=("talent", Enhanced()), record=_record,
     )),
     gives=TalentEnhancementThresholdsRecord,
 )

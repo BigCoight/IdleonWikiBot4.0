@@ -200,7 +200,7 @@ python -m idleonwikibot health
 
 ### `known-failures`
 
-Writes `tests/KNOWN_FAILURES.md` from a JUnit report of one full run (`pytest -q --junitxml=<file>`). A listed row keeps its cause and fixing task; a new failure is written `unassigned`; a test that passes leaves the list. A worker never re-runs `main` to compare against a listed failure.
+Reads a JUnit report of one full run (`pytest -q --junitxml=<file>`) and prints the failures whose test file `tests/KNOWN_FAILURES.md` does not name; exits 1 when there are any. The list itself is kept by hand, grouped by cause with the task that fixes each group, and `health` counts its Count column. A worker never re-runs `main` to compare against a listed failure.
 
 ```bash
 python -m idleonwikibot known-failures junit.xml

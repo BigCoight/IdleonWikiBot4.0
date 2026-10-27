@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import DisplayText, Numeric
 

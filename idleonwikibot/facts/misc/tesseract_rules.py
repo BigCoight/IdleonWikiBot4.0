@@ -19,17 +19,11 @@ the bonus.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {name: value if name == "tenteyecle_talent" else float(value) for name, value in holes.items()}
 
 
 class TesseractRulesRecord(Model):
@@ -62,11 +56,10 @@ TESSERACT_RULES = Fact(
             Same('100 * ($cosmos_base + ArcaneType("ArcaneUpgBonus", 40, 0) / 100)'),
         ),
         holes={
-            "prisma_base": Number(0, 1e9), "prisma_growth": Number(0, 100), "prisma_mult_cap": Number(0, 1000),
-            "prisma_mult_base": Number(0, 1000), "charge_floor": Number(0, 1e6), "charge_start": Number(0, 1e6),
-            "charge_bonus_cap": Number(0, 1e6), "tenteyecle_talent": Int(0, 10_000), "cosmos_base": Number(0, 1e6),
+            "prisma_base": Number(), "prisma_growth": Number(), "prisma_mult_cap": Number(),
+            "prisma_mult_base": Number(), "charge_floor": Number(), "charge_start": Number(),
+            "charge_bonus_cap": Number(), "tenteyecle_talent": Int(), "cosmos_base": Number(),
         },
-        record=_record,
     ),
     gives=TesseractRulesRecord,
 )

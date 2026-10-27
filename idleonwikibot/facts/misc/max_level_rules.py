@@ -44,22 +44,21 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Called, Code, Int, Terms
+from idleonwikibot.facts.shapes.composite import Called, Terms
+from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.max_level_rules import MaxLevelRules, VaultMost
-from idleonwikibot.repos._core.places import Place
 
 #: A source: a block called with a key and a number, multiplied or not, or rounded up.
 SUM = Terms(kinds=(
-    ("$call * $times", {"call": Called(), "times": Int(1, 9999)}),
-    ("$times * $call", {"call": Called(), "times": Int(1, 9999)}),
+    ("$call * $times", {"call": Called(), "times": Int()}),
+    ("$times * $call", {"call": Called(), "times": Int()}),
     ("ceil($call)", {"call": Called()}),
-    ("min($cap, $call)", {"call": Called(), "cap": Int(1, 99999)}),
+    ("min($cap, $call)", {"call": Called(), "cap": Int()}),
     ("$call", {"call": Called()}),
 ))
 
@@ -83,14 +82,14 @@ MARKET = InBranch("FarmingStuffs", "MarketMaxLV", Pieces(
     ('$plain == i || $night == t && $nightPlain == i ? floor($_)'
      ' : floor(ResearchStuff("Grid_Bonus", $grid, 0) + $_)',
      Same("CustomLists.h.MarketInfo[round(i + $per * t)][7]")),
-    holes={"plain": Int(0, 99), "night": Int(0, 9), "nightPlain": Int(0, 99), "grid": Int(0, 999),
-           "per": Int(1, 99)},
+    holes={"plain": Int(), "night": Int(), "nightPlain": Int(), "grid": Int(),
+           "per": Int()},
 ))
 
 #: The land rank purchase: an upgrade in every ``every``-th place is capped by the rule.
 COLUMN = Pieces(
     ('($_ + 1) % $every == 0 && $_ >= FarmingStuffs("LandRank5thColumnMaxLV", 0, 0)',),
-    holes={"every": Int(1, 99)}, anchor=Literal("LandRank5thColumnMaxLV"),
+    holes={"every": Int()}, anchor=Literal("LandRank5thColumnMaxLV"),
 )
 
 
@@ -100,14 +99,14 @@ VAULT = InBranch("Summoning", "VaultUpgMaxLV", Pieces(
     ('(ResearchStuff("Grid_Bonus", $grid, 1) + Summoning("EventShopOwned", $shop, 0) + 1) * $_',
      Same("max(0, min($bundleCap, $bundleTimes * $bundle))"),
      "CustomLists.h.UpgradeVault[t][4] >= $least ? $_ : $_"),
-    holes={"grid": Int(0, 999), "shop": Int(0, 999), "bundleCap": Int(1, 999), "bundle": Code(),
-           "bundleTimes": Int(1, 999), "least": Int(0, 99)},
+    holes={"grid": Int(), "shop": Int(), "bundleCap": Int(), "bundle": Code(),
+           "bundleTimes": Int(), "least": Int()},
 ))
 
 
 #: A tower's sum: a block call (times a number or not), or an atom's level times a number.
 TOWER_SUM = Terms(kinds=(
-    ("Atoms[$atom] * $times", {"atom": Int(0, 99), "times": Int(1, 9999)}),
+    ("Atoms[$atom] * $times", {"atom": Int(), "times": Int()}),
     *SUM.kinds,
 ))
 
@@ -117,7 +116,7 @@ TOWERS = InBranch("WorkbenchStuff", "ExtraMaxLvAtom", Pieces(
      Each('t == $plain ? WorkbenchStuff("ConstMasteryBonus", $plainMastery, 0) : $_'),
      "i >= $from && Spelunk[$store][$currency] > i - $from ? round($shrineSum) : $_",
      Each("t == $bases ? $_ : $_")),
-    holes={**{name: Int(0, 999) for name in ("wizard", "plain", "plainMastery", "from", "store", "currency", "bases")},
+    holes={**{name: Int() for name in ("wizard", "plain", "plainMastery", "from", "store", "currency", "bases")},
            "wizardSum": TOWER_SUM, "shrineSum": TOWER_SUM},
 ))
 
@@ -125,8 +124,8 @@ TOWERS = InBranch("WorkbenchStuff", "ExtraMaxLvAtom", Pieces(
 MASTERY = InBranch("WorkbenchStuff", "ConstMasteryBonus", Pieces(
     (Each("t == $key && $_ >= $_[$line] ? $adds : $_"),
      "(t == $a && $_ >= $_[$la] || t == $b && $_ >= $_[$lb]) ? $both : $_"),
-    holes={"key": Int(0, 99), "line": Int(0, 99), "adds": Int(0, 9999), "a": Int(0, 99), "la": Int(0, 99),
-           "b": Int(0, 99), "lb": Int(0, 99), "both": Int(0, 9999)},
+    holes={"key": Int(), "line": Int(), "adds": Int(), "a": Int(), "la": Int(),
+           "b": Int(), "lb": Int(), "both": Int()},
 ))
 
 
@@ -217,7 +216,6 @@ MAX_LEVEL_RULES = Fact(
         "market": MARKET, "column": COLUMN, "vault": VAULT, "doublers": DOUBLERS, "towers": TOWERS, "mastery": MASTERY,
     }, record=_record),
     gives=MaxLevelRules,
-    publish=OneRow("max_level_rules", place=Place("Rules")),
 )
 
 
@@ -230,8 +228,7 @@ VAULT_MOST_RULE = Fact(
     about="the levels an Event Shop item adds to the vault upgrades a list names",
     read=InBranch("Summoning", "VaultUpgMaxLV_most", Pieces(
         ('engine.contains(CustomLists.h.Research[$list], "" + t) ? $adds * Summoning("EventShopOwned", $shop, 0) : 0',),
-        holes={"list": Int(0, 999), "adds": Int(1, 999), "shop": Int(0, 999)},
+        holes={"list": Int(), "adds": Int(), "shop": Int()},
     )),
     gives=VaultMost,
-    publish=OneRow("vault_most_rule", place=Place("Rules")),
 )

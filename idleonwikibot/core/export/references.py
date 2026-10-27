@@ -16,7 +16,8 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
-from idleonwikibot.models._core.base import REFERS_KEY, Model
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import REFERS_KEY
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.registry import by_name

@@ -12,74 +12,22 @@ for Hoops. The minigame is told apart by the cost rule the same statement asks,
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import (
-    holds_token,
-    literal,
-    matches,
-    text_of,
-)
-from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Strings, Within
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 
-#: The cost rule's key for each minigame, which names it.
-MINIGAMES = {"Hoops": "HoopsUpgCost", "Darts": "DartsUpgCost"}
-
-#: What the arrays open with.
-PROMPT = "Select_an_upgrade"
-
-#: Where an upgrade's level is kept.
-ACCOUNT = '"OptionsListAccount")'
-
-
-def read_minigame_upgrades(root: Node, source: bytes) -> Record:
-    """``{"minigames": [{"minigame", "level_slot", "upgrades": [text, ...]}]}``.
-
-    Raises:
-        FactNotFound: If a minigame's array, or its level slot, is not found once.
-    """
-    arrays = [
-        one["array"]
-        for one in matches(root, "((array . (string (string_fragment) @first)) @array)")
-        if text_of(one["first"], source).startswith(PROMPT)
-    ]
-    found = []
-    for minigame, key in MINIGAMES.items():
-        mine = [one for one in arrays if key in text_of(_statement(one), source)]
-        if len(mine) != 1:
-            raise FactNotFound(f"{minigame}: {len(mine)} upgrade arrays, not one")
-        texts = [literal(one, source) for one in mine[0].named_children]
-        found.append({
-            "minigame": minigame,
-            "level_slot": _level_slot(_statement(mine[0]), source, minigame),
-            "upgrades": texts[1:],
-        })
-    return {"minigames": found}
-
-
-def _statement(node: Node) -> Node:
-    """The statement a node is part of."""
-    while node.parent is not None and not node.type.endswith("statement"):
-        node = node.parent
-    return node
-
-
-def _level_slot(statement: Node, source: bytes, minigame: str) -> int:
-    """The ``n`` of ``OptionsListAccount[Math.round(n + selected)]``."""
-    slots = {
-        int(parse_number(text_of(one["base"], source)))
-        for one in matches(
-            statement,
-            "((subscript_expression object: (_) @owner index: (call_expression arguments:"
-            " (arguments (binary_expression left: (number) @base)))))",
-        )
-        if holds_token(one["owner"], source, "OptionsListAccount") and text_of(one["owner"], source).endswith(ACCOUNT)
-    }
-    if len(slots) != 1:
-        raise FactNotFound(f"{minigame}: the level is read at {sorted(slots)}, not one slot")
-    return slots.pop()
+#: A minigame's upgrade screen: the cost rule's key names the minigame, the
+#: selected upgrade's text follows the prompt, and its level is written into it.
+SCREEN = (
+    "(-1 == this._GenINFO[$_] || $_ < Thingies($minigame, max(0, this._GenINFO[$_]), 0)) && $_,"
+    ' this._DT1 = "" + [$_, $$$upgrades][round(this._GenINFO[$_] + 1)],'
+    " 0 <= this._GenINFO[$_] && $slot"
+)
+#: Where the selected upgrade's level is kept: ``OptionsListAccount[n + selected]``.
+SLOT = Within('$_.replace(this._DT1, "{", "" + OptionsListAccount[round($level_slot + this._GenINFO[$_])])', {"level_slot": Int()})
 
 
 class Minigame(Model):
@@ -100,6 +48,10 @@ MINIGAME_UPGRADES = Fact(
     name="minigame_upgrades",
     at=WHOLE_FILE,
     about="the Hoops and Darts upgrades and where their levels are kept",
-    read=read_minigame_upgrades,
+    read=Pieces(
+        anchor=Literal("Select_an_upgrade,_these_bonuses_are_permanent_and_affect_the_rest_of_the_game!"),
+        pieces=(Each(SCREEN, least=2, into="minigames", spread=("slot",)),),
+        holes={"minigame": Text(suffix="UpgCost"), "slot": SLOT, "upgrades": Strings()},
+    ),
     gives=MinigameUpgradesRecord,
 )

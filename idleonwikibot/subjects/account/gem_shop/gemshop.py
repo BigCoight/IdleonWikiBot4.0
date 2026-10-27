@@ -14,6 +14,7 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants.account.gem_shop import UNLIMITED
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -29,7 +30,6 @@ PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
 #: What the gem shop writes where a purchase has no limit. Not a count: the
 #: 31 rows carrying it are the card packs, the arcade balls, the obol stacks
 #: and Cosmic Candy, none of which stops after a hundred thousand.
-UNLIMITED = 100000
 
 #: What the shop's text field holds for a pack it gives no text: Eternal,
 #: Galaxy, Smolderin and Spirit. Not a description.

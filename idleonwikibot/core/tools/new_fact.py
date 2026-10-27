@@ -8,11 +8,13 @@ that reads and validates on the build it was drafted from, and the place a
 person starts: the TODO is to name the values the game holds there and read
 each one out.
 
-Two files, neither overwritten:
+Three files, none overwritten:
 
 - ``idleonwikibot/facts/<system>/<name>.py``: the record's model, the reader,
-  and the :class:`~core.extract.facts.Fact`, published as a repository of one
-  row (:class:`~core.extract.facts.OneRow`);
+  and the :class:`~core.extract.facts.Fact`;
+- ``idleonwikibot/repos/<place>/<name>_record_facts.py``: the fact published as a
+  repository of one row (:class:`~repos._core.published.OneRowFacts`), in
+  ``repos/_core/`` until its place is chosen (``move-places`` then moves it);
 - ``tests/test_fact_<name>.py``: the code read, as the smallest bundle that
   holds it, and the record the reader takes from it.
 
@@ -33,7 +35,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.tools.move_places.plan import CORE, folder_path
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
+from idleonwikibot.repos._core.places import Place, PlaceError, resolve
 
 #: The most code around the string a drafted reader takes, in bytes.
 LIMIT = 400
@@ -52,8 +56,10 @@ class FactDraft:
     """What ``new-fact`` writes, and where."""
 
     declaration_path: Path
+    repository_path: Path
     test_path: Path
     declaration: str
+    repository: str
     test: str
     #: The code the reader takes on the build drafted from.
     code: str
@@ -97,7 +103,7 @@ def draft(
     root: Path, name: str, system: str, string: str, code: str, about: str, label: str,
     place: str | None = None, taken: frozenset[str] = frozenset(),
 ) -> FactDraft:
-    """The two files, checked to be writable.
+    """The three files, checked to be writable.
 
     Raises:
         DraftRefused: If the name is not a fact name or is taken, the system is
@@ -106,6 +112,8 @@ def draft(
     """
     declaration_path = root / "idleonwikibot" / "facts" / system / f"{name}.py"
     test_path = root / "tests" / f"test_fact_{name}.py"
+    place = place or default_place(system)
+    repository_path = root / "idleonwikibot" / "repos" / repository_folder(place) / f"{name}_record_facts.py"
     problems = []
     if not NAME.match(name) or keyword.iskeyword(name):
         problems.append(f"{name!r} is not a fact name: lower case, digits and _")
@@ -113,7 +121,7 @@ def draft(
         problems.append(f"a fact is already named {name!r}")
     if not (declaration_path.parent / "__init__.py").is_file():
         problems.append(f"facts/{system} is not a package of facts")
-    problems += [f"{one} exists" for one in (declaration_path, test_path) if one.exists()]
+    problems += [f"{one} exists" for one in (declaration_path, repository_path, test_path) if one.exists()]
     bundle = test_bundle(code).encode()
     read_back = code_around(parse(bundle).root_node, bundle, string) if not problems else code
     if read_back != code:
@@ -122,25 +130,61 @@ def draft(
         raise DraftRefused("; ".join(problems))
     return FactDraft(
         declaration_path,
+        repository_path,
         test_path,
-        declaration_source(name, string, code, about, label, place or default_place(system)),
+        declaration_source(name, string, code, about, label),
+        repository_source(name, system, place),
         test_source(name, system, code, label),
         code,
     )
 
 
 def write(found: FactDraft) -> list[Path]:
-    """Write both files; never over one that exists.
+    """Write the three files; never over one that exists.
 
     Raises:
         DraftRefused: If a file appeared since the draft was checked.
     """
-    for path in (found.declaration_path, found.test_path):
+    written = [
+        (found.declaration_path, found.declaration),
+        (found.repository_path, found.repository),
+        (found.test_path, found.test),
+    ]
+    for path, _text in written:
         if path.exists():
             raise DraftRefused(f"{path} exists")
-    found.declaration_path.write_text(found.declaration, encoding="utf-8")
-    found.test_path.write_text(found.test, encoding="utf-8")
-    return [found.declaration_path, found.test_path]
+    for path, text in written:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return [path for path, _text in written]
+
+
+def repository_folder(place: str) -> str:
+    """The repository's folder: its place's, or ``_core`` while the place is unchosen."""
+    try:
+        return folder_path(resolve(Place(place)).folder)
+    except PlaceError:
+        return CORE
+
+
+def repository_source(name: str, system: str, place: str) -> str:
+    model = model_name(name)
+    return f'''"""The ``{name}`` code fact as a repository of one row."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.{system}.{name} import {name.upper()}, {model}
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import OneRowFacts
+
+
+class {model}Facts(OneRowFacts[{model}]):
+    """``{name}``, published as one row, ``{name}``."""
+
+    source_fact = {name.upper()}
+    key = "{name}"
+    place = Place("{place}")
+'''
 
 
 def _sentence(about: str) -> str:
@@ -148,7 +192,7 @@ def _sentence(about: str) -> str:
     return text[0].upper() + text[1:] + ("" if text.endswith(".") else ".")
 
 
-def declaration_source(name: str, string: str, code: str, about: str, label: str, place: str) -> str:
+def declaration_source(name: str, string: str, code: str, about: str, label: str) -> str:
     model = model_name(name)
     shown = "\n".join(f"    {line}" for line in code.replace("\\", "\\\\").splitlines()[:12])
     return f'''"""{_sentence(about)}
@@ -170,12 +214,10 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 #: The string the reader starts from.
 ANCHOR = Literal({json.dumps(string, ensure_ascii=False)})
@@ -204,7 +246,6 @@ def _read(root: Node, source: bytes) -> Record:
     about={json.dumps(about.strip() or name, ensure_ascii=False)},
     read=_read,
     gives={model},
-    publish=OneRow("{name}", place=Place("{place}")),
 )
 '''
 
@@ -239,6 +280,8 @@ __all__ = [
     "default_place",
     "draft",
     "model_name",
+    "repository_folder",
+    "repository_source",
     "test_bundle",
     "test_source",
     "write",

@@ -13,7 +13,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_book_conditions import read_talent_book_conditions
+from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talents.talent import talent_rows
 
@@ -31,7 +31,7 @@ ISLAND = ("if(0==this._GenINFO[1]){t=1;7==t?" + DROP.format("3649200") + ":0}"
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_talent_book_conditions(parse(source).root_node, source))
+    return dict(TALENT_BOOK_CONDITIONS.read(parse(source).root_node, source))
 
 
 def test_a_phrase_a_kill_and_two_islands() -> None:

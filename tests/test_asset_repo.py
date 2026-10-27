@@ -283,7 +283,7 @@ def test_names_that_are_not_prefix_plus_number_have_no_family(
 
 
 def test_row_name_prefers_the_field_the_model_keys_itself_on() -> None:
-    from idleonwikibot.repos.plumbing.assets.asset_repo import _row_name
+    from idleonwikibot.repos.plumbing.assets.asset_naming import _row_name
 
     class Row:
         name = "Quick Ref Access"

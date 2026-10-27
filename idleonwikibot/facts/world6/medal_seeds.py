@@ -13,12 +13,11 @@ so the Medal seed (6) waits on the lore boss alone: its row's level is not read.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_6.farming.medal_seeds import MedalSeeds
-from idleonwikibot.repos._core.places import Place
 
 MEDAL_SEEDS = Fact(
     name="medal_seeds",
@@ -32,8 +31,7 @@ MEDAL_SEEDS = Fact(
             " Lv0[16] >= CustomLists.h.SeedInfo[n][4] && (FarmUpg[0] = n, this._GenINFO[54] = 0); break } }",
             'FarmingStuffs("MedalSeedsAvailable", 0, 0) >= 1 && $$$ && (FarmUpg[0] = $medal, this._GenINFO[54] = 0)',
         ),
-        holes={"cap": Int(1, 1000), "tunnel": Int(0, 100), "levelled": Int(1, 100), "medal": Int(0, 100)},
+        holes={"cap": Int(), "tunnel": Int(), "levelled": Int(), "medal": Int()},
     ),
     gives=MedalSeeds,
-    publish=OneRow("medal_seeds", place=Place("Farming")),
 )

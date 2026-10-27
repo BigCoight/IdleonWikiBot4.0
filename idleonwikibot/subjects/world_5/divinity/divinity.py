@@ -56,7 +56,7 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
     flow_term,
     stat_of,
 )
-from idleonwikibot.subjects.all_systems.bonuses import grant_entries
+from idleonwikibot.subjects._core.bonus_entries import grant_entries
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"

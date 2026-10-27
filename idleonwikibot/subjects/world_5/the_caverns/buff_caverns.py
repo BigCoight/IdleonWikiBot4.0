@@ -16,12 +16,9 @@ from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.facts.misc.game_math import GAME_MATH
-from idleonwikibot.facts.world5.hole.bell_method_odds import BELL_METHOD_ODDS
 from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
-from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES
 from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import LampWish
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
     GambitBonusRepo,
@@ -39,10 +36,16 @@ from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_action_repo import (
     BellActionRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_bonus_repo import BellBonusRepo
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_odds_record_facts import (
+    BellMethodOddsRecordFacts,
+)
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
     BellMethodRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_rules_record_facts import (
+    HarpRulesRecordFacts,
+)
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_string_repo import (
     HarpStringRepo,
 )
@@ -77,7 +80,7 @@ def harp_rows(source: Source) -> dict[str, Any]:
     notes = [{"note": 0, "cost": None}] + [
         {"note": k + 1, "cost": round(150 * (1 + k) ** 1.5 * 4.5**k, 2)} for k in range(len(source.repo(HarpNoteRepo).as_list) - 1)
     ]
-    rules = source.repo(published(HARP_RULES)).row()
+    rules = source.repo(HarpRulesRecordFacts).row()
     shares = None if rules is None else {"divisor": rules.divisor, "opalBase": rules.opal_base}
     return {"strings": strings, "notes": notes, "rules": shares}
 
@@ -255,5 +258,5 @@ def bell_bonus_rows(source: Source) -> list[dict[str, Any]]:
 
 def bell_odds(source: Source) -> dict[str, Any] | None:
     """A clean's chance to unlock a new method: ``base / max(1, per * owned + 1)``, at most ``most``."""
-    odds = source.repo(published(BELL_METHOD_ODDS)).row()
+    odds = source.repo(BellMethodOddsRecordFacts).row()
     return None if odds is None else {"base": odds.base, "per": odds.per, "most": odds.most}

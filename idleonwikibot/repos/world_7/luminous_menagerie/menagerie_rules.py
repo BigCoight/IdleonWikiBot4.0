@@ -6,15 +6,18 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import Rules
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.rule_text import level_formula
 
 #: The rules' inputs: ``t`` the list (0 missions, 1 unlocks, 2 boosts), ``i`` the row.
 INPUTS = ("t", "i")
-MISSIONS, UNLOCKS, BOOSTS = 0, 1, 2
+MISSIONS = pending(0)
+UNLOCKS = pending(1)
+BOOSTS = pending(2)
 #: The save field holding the Menagerie Rank, as the rules name it.
 RANK = "Menagerie[0][2]"
 #: The ranks searched for where a row opens or the Shells a rank stop changing.
-RANKS_SEARCHED = 1000
+RANKS_SEARCHED = bot_parameter(1000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def expression(rules: Rules, key: str) -> str:
