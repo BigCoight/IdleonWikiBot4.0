@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.star_sign_drops import read_star_sign_drops
+from idleonwikibot.facts.misc.star_sign_drops import STAR_SIGN_DROPS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
@@ -28,7 +28,7 @@ RING = (f'1<={KEY.format("RingDrop")}&&69==c.randomInt(1,1e6)'
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_star_sign_drops(parse(source).root_node, source))
+    return dict(STAR_SIGN_DROPS.read(parse(source).root_node, source))
 
 
 def test_a_candy_roll_and_a_kill_drop() -> None:
