@@ -28,6 +28,9 @@ class OneRowFacts[M: Model](Repository[M]):
         return self.get(self.key)
 
     def build(self) -> None:
-        found = self.fact(type(self).source_fact)
-        if found is not None:
-            self.add(self.key, found)
+        fact = type(self).source_fact
+        found = self.fact(fact)
+        if found is None:
+            self.version.problem(f"{type(self).__name__}: {FACTS_SECTION} holds no {fact.name} record on this build")
+            return
+        self.add(self.key, found)
