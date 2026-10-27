@@ -15,7 +15,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 
 | For | Use |
 | --- | --- |
-| Game text | `models/types.py`: `GameText` (`str(text)` reads, `.raw` ships), `spaced(text)` for underscores only |
+| Game text | `models/_core/types.py`: `GameText` (`str(text)` reads, `.raw` ships), `spaced(text)` for underscores only |
 | Numbers on a page | `core/wiki/numbers.py`: `figure`, `whole_or_float`; the wiki's `{{Numdisplay}}` and `{{Chancedisplay}}` |
 | Facts in the game's code | a shape (`facts/shapes/`, `/capture`); a hand reader only through `core/extract/code_literals.py` and `nodes.py` |
 | A rule's formula | `core/logic/run_rule.py` with bindings, never a regex over code |

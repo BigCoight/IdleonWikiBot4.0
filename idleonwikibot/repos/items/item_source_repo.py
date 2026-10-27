@@ -57,8 +57,8 @@ from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRe
 from idleonwikibot.repos.items import crafted
 from idleonwikibot.repos.items.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
-from idleonwikibot.repos.items.item_source_code import _CodeRoutes
-from idleonwikibot.repos.items.item_source_routes import _Routes
+from idleonwikibot.repos.items.item_source_code import ItemSourceCodeRoutes
+from idleonwikibot.repos.items.item_source_routes import ItemSourceRoutes
 from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
@@ -112,7 +112,7 @@ from idleonwikibot.repos.world_6.royal_armory.royal_parchment_drops_facts import
 __all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
 
 
-class ItemSourceRepo(_CodeRoutes, _Routes, DropTableReads, Repository[ItemSources]):
+class ItemSourceRepo(ItemSourceCodeRoutes, ItemSourceRoutes, DropTableReads, Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
     An aggregator. The routes, by family (`repos/items/sources/`): a monster's

@@ -28,7 +28,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 
-class _Sources:
+class TalentBookSources:
     """The books a monster, a drop table or a quest hands out."""
 
     if TYPE_CHECKING:

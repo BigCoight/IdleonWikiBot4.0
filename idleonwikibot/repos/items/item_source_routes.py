@@ -90,7 +90,7 @@ if TYPE_CHECKING:
     )
 
 
-class _Routes:
+class ItemSourceRoutes:
     """One route per kind of source: drops, shops, rewards, recipes and the rest, each read from its repository."""
 
     if TYPE_CHECKING:

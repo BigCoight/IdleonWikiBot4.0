@@ -7,7 +7,7 @@ paths:
 
 # Repositories and models: one section, typed
 
-**Seam:** a model is one row's type (`models/`, fields snake_case, aliases generated); a repository reads one section into models (`repos/`), reading by name (`section_index`) and never by a typed position. Game text fields are `GameText`; the spaced form is `spaced` in `models/types.py`.
+**Seam:** a model is one row's type (`models/`, fields snake_case, aliases generated); a repository reads one section into models (`repos/`), reading by name (`section_index`) and never by a typed position. Game text fields are `GameText`; the spaced form is `spaced` in `models/_core/types.py`.
 
 **Before writing a helper:** search `docs/library.md` (every shared function by need). A copy of one fails `tests/test_banned_patterns.py`, `tests/test_identical_functions.py` or `tests/test_package_habits.py`, each naming the helper to use.
 

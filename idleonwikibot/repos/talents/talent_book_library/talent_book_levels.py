@@ -36,7 +36,7 @@ if TYPE_CHECKING:
     )
 
 
-class _Levels:
+class TalentBookLevels:
     """How high a book's level can go: what raises it, and the library's levels."""
 
     if TYPE_CHECKING:

@@ -42,7 +42,7 @@ if TYPE_CHECKING:
     )
 
 
-class _CodeBooks:
+class TalentBookCodeBooks:
     """The books the game's code hands out: the Flurbo shop, the liquid shop and the handlers that grant one."""
 
     if TYPE_CHECKING:

@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
 
 
-class _CodeRoutes:
+class ItemSourceCodeRoutes:
     """The sources the game's code names: the handlers that grant an item, and the maps and worlds they run in."""
 
     if TYPE_CHECKING:

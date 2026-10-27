@@ -63,9 +63,15 @@ from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.talents.talent_book_library.talent_book_code import _CodeBooks
-from idleonwikibot.repos.talents.talent_book_library.talent_book_levels import _Levels
-from idleonwikibot.repos.talents.talent_book_library.talent_book_sources import _Sources
+from idleonwikibot.repos.talents.talent_book_library.talent_book_code import (
+    TalentBookCodeBooks,
+)
+from idleonwikibot.repos.talents.talent_book_library.talent_book_levels import (
+    TalentBookLevels,
+)
+from idleonwikibot.repos.talents.talent_book_library.talent_book_sources import (
+    TalentBookSources,
+)
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
     DungeonFlurboShopRepo,
@@ -86,7 +92,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_win_bonus_repo import (
 )
 
 
-class TalentBookRepo(_Sources, _CodeBooks, _Levels, DropTableReads, Repository[TalentBooks]):
+class TalentBookRepo(TalentBookSources, TalentBookCodeBooks, TalentBookLevels, DropTableReads, Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
     sections = ("TalentOrder",)
