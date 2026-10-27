@@ -14,10 +14,10 @@ from idleonwikibot.core.wiki.subject_values import (
     _notes,
     _pictured,
     _publish_once,
-    _published,
     _row_fields,
     computed_values,
     formula_values,
+    published_value,
 )
 from idleonwikibot.core.wiki.table import AtLevel, Board, Notes, Table
 
@@ -65,7 +65,7 @@ class _Declaring:
         if notes is not None:
             out["notes"] = _notes(notes)
         if table.values:
-            out["values"] = self._values(table, rows, _published)
+            out["values"] = self._values(table, rows, published_value)
         # Its at-level box, which the module's layout draws as a declared table's.
         if table.at_level and (box := self._at_level(table.at_level)):
             out["atLevel"] = box
@@ -77,7 +77,7 @@ class _Declaring:
     def _values(self, table: Table, rows: list[Any],
                 publish: Callable[[Any], Any] = said) -> dict[str, Any]:
         """A table's values: its method's, or each by its name, worked out from the rows.
-        A data-only table's are published as its rows are (`_published`)."""
+        A data-only table's are published as its rows are (`published_value`)."""
         if isinstance(table.values, str):
             return dict(publish(getattr(self, table.values)()))
         out = {}
@@ -105,10 +105,10 @@ class _Declaring:
             own = isinstance(row, Mapping) and one in row and one not in table.fields
             value = row[one] if own else read(row, one)
             fields = table.records.get(one)
-            out[one] = ([_published({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
-                        if fields else _published(value))
+            out[one] = ([published_value({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
+                        if fields else published_value(value))
         for one, how in table.computed.items():
-            out[one] = _published(how(row))
+            out[one] = published_value(how(row))
         for one, rule in table.files.items():
             out[one] = rule(row) if callable(rule) else rule.format_map(RowFields(read, row))
         return out

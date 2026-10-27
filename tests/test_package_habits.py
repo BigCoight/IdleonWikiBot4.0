@@ -81,7 +81,7 @@ PRIVATE_IMPORTS: dict[str, int] = {
     "core/wiki/rule_formula.py": 1,
     "core/wiki/subject.py": 1,
     "core/wiki/subject_checks.py": 3,
-    "core/wiki/subject_declare.py": 8,
+    "core/wiki/subject_declare.py": 7,
     "core/wiki/subject_values.py": 1,
     "facts/misc/scene_portals.py": 1,
     "repos/_core/base.py": 3,

@@ -44,3 +44,35 @@ def test_release_order_places_hotfixes_after_their_release() -> None:
     assert sorted(["1.20b", "1.3", "1.20", "1.20a"], key=release_order) == ["1.3", "1.20", "1.20a", "1.20b"]
     with pytest.raises(InvalidLabel):
         release_order("O1.91")
+
+
+def test_a_keyed_map_publishes_each_row_by_its_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.core.wiki.subject import Subject
+    from idleonwikibot.core.wiki.table import Keyed
+
+    class _Entry(BaseModel):
+        name: str
+        max_bonus: float
+
+    class _EntryRow(Row[_Entry]):
+        name: str
+        max_bonus: float
+
+    class _Repo:
+        @staticmethod
+        def items() -> list[tuple[str, _Entry]]:
+            return [("a", _Entry(name="+1 Slab", max_bonus=15.0)), ("b", _Entry(name="Iron Ore", max_bonus=2.5))]
+
+    class _Source:
+        item_name = staticmethod(str)
+
+        @staticmethod
+        def repo(_cls: object) -> _Repo:
+            return _Repo()
+
+    class _Page(Subject):
+        bonuses = Keyed(_Repo, row=_EntryRow, key="name")
+
+    page = _Page(_Source(), "1.24")  # type: ignore[arg-type]
+    assert page.keyed_rows(_Page.bonuses) == {"+1 Slab": {"maxBonus": 15}, "Iron Ore": {"maxBonus": 2.5}}
+    assert list(page.payload())[:2] == ["_generated", "bonuses"]

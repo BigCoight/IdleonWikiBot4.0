@@ -145,6 +145,23 @@ class PageInput:
     most: int | None = None
 
 
+@dataclass(frozen=True)
+class Keyed:
+    """A map of rows by key a page publishes at its top level (``"bonuses": {"+1 Slab": {...}}``),
+    where its modules read a row by its key rather than draw a table.
+
+    Args:
+        rows: The View or repository whose rows it holds.
+        row: The row model (``core/wiki/row.py``) each is published through.
+        key: The row field each is keyed by; the row holds it no more.
+    """
+
+    rows: type[Any]
+    _: KW_ONLY
+    row: type[Any]
+    key: str
+
+
 @dataclass
 class Table:
     """One table a subject declares.

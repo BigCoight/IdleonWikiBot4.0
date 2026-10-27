@@ -53,12 +53,14 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
 from idleonwikibot.core.wiki.subject_values import (
     expanded,
+    published_value,
 )
 from idleonwikibot.core.wiki.table import (
     AtLevel,
     Board,
     Group,
     Highlight,
+    Keyed,
     LevelBox,
     Notes,
     PageInput,
@@ -155,6 +157,21 @@ class Subject(_Checks):
                     found[name] = value
         return found
 
+    @classmethod
+    def keyed(cls) -> dict[str, Keyed]:
+        """Every keyed map the subject declares, in the order written."""
+        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+                if isinstance(value, Keyed)}
+
+    def keyed_rows(self, keyed: Keyed) -> dict[str, Any]:
+        """A keyed map's rows by their key, each published without it."""
+        out: dict[str, Any] = {}
+        for _key, one in self.source.repo(keyed.rows).items():
+            published = keyed.row.of(one, self.source).published(self.source.item_name)
+            key = str(published.pop(keyed.key))
+            out[key] = {name: published_value(value) for name, value in published.items()}
+        return out
+
     def module_keys(self) -> dict[str, Any]:
         """Keys a module of the subject's own reads from the same page; none by default."""
         return {}
@@ -162,6 +179,7 @@ class Subject(_Checks):
     def payload(self) -> dict[str, Any]:
         """The data page's content."""
         out: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
+        out |= {name: self.keyed_rows(keyed) for name, keyed in self.keyed().items()}
         out |= self.module_keys()
         declared = {name: self.declare(name, table) for name, table in self.tables().items()}
         if declared:
