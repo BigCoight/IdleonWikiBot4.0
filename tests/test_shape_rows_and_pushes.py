@@ -308,3 +308,26 @@ def test_a_named_run_holds_a_whole_branch_and_repeated_keys_keep_their_first() -
     )
     assert refused == {}
     assert record == {"signs": {"1": ["A", "2b"], "2": ["C"]}, "again": ["1"]}
+
+
+def test_a_chain_of_limits_a_rule_with_its_locals_and_a_closed_list() -> None:
+    from idleonwikibot.facts.shapes.holes import Raw, Thresholds, Words
+
+    record, refused = read(
+        Pieces(
+            pieces=("Pick = $bands", "Sums[$slot] = $$$", "Names = $names"),
+            holes={"bands": Thresholds("Roll.h.A"), "slot": Raw(inputs=True), "names": Words(",", closed=True)},
+        ),
+        'f(){Pick=.1>Roll.h.A?1:.5>Roll.h.A?2:3;Sums[Math.floor(s/5)]=1;Names="a,b,"}',
+    )
+    assert refused == {}
+    assert record == {
+        "bands": [0.1, 0.5],
+        "slot": {"inputs": ["s"], "expression": "Math.floor(s/5)"},
+        "names": ["a", "b"],
+    }
+    _record, refused = read(
+        Pieces(pieces=("Pick = $bands",), holes={"bands": Thresholds("Roll.h.A")}),
+        "f(){Pick=.5>Roll.h.A?1:.1>Roll.h.A?2:3}",
+    )
+    assert "rising" in refused["probe"]

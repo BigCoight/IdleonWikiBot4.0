@@ -9,11 +9,15 @@ was -- is a refusal naming the hole, not a convincing wrong number.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.models._core.types import spaced
+
+#: A minifier's local, as the code holds it.
+_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
 
 
 class HoleRefused(ValueError):
@@ -156,11 +160,15 @@ class Words:
     least: int = 1
     #: Each item read as a number.
     numbers: bool = False
+    #: A list closed by a separator: the empty item after it is no item.
+    closed: bool = False
 
     def read(self, node: Canon) -> list[Any]:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         items = node.value.split(self.separator)
+        if self.closed and items and items[-1] == "":
+            items.pop()
         if len(items) < self.least:
             raise HoleRefused(f"{node.label[:60]} splits into {len(items)}, fewer than {self.least}")
         if self.numbers:
@@ -202,15 +210,24 @@ class Code:
 class Raw:
     """Any code, read as the bundle writes it: a rule stored to be run
     (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch
-    report compares build to build."""
+    report compares build to build. With ``inputs``, read as a rule:
+    ``{"inputs": [the minifier's locals it reads], "expression": text}``."""
+
+    inputs: bool = False
 
     def read(self, node: Canon) -> str:
         raise HoleRefused("a raw hole needs the bundle it was matched in")
 
-    def read_from(self, node: Canon, source: bytes) -> str:
+    def read_from(self, node: Canon, source: bytes) -> Any:
         if not source:
             raise HoleRefused("a raw hole needs the bundle it was matched in")
-        return source[node.start : node.end].decode("utf-8", "replace")
+        written = source[node.start : node.end].decode("utf-8", "replace")
+        if not self.inputs:
+            return written
+        locals_ = sorted(
+            (one.start, one.label) for one in node.walk() if one.kind == "name" and _LOCAL.fullmatch(one.label)
+        )
+        return {"inputs": list(dict.fromkeys(name for _at, name in locals_)), "expression": written}
 
     def describe(self) -> str:
         return "code, as written"
@@ -345,6 +362,30 @@ class Keys:
 
     def describe(self) -> str:
         return f"the members of {self.of} it names"
+
+
+@dataclass(frozen=True, slots=True)
+class Thresholds:
+    """A chain of conditionals each testing ``limit > of``, read as its limits
+    in order: ``0.002 > Roll ? a : 0.01 > Roll ? b : c`` reads ``[0.002, 0.01]``.
+    The limits must rise, as bands of one draw do."""
+
+    of: str
+
+    def read(self, node: Canon) -> list[float]:
+        limits: list[float] = []
+        while node.kind == "ternary" and len(node.children) == 3:
+            test = node.children[0]
+            if test.kind != "binary" or test.label != ">" or text(test.children[1]) != self.of:
+                raise HoleRefused(f"`{text(test)[:60]}` is not a limit on {self.of}")
+            limits.append(_number(test.children[0]))
+            node = node.children[2]
+        if not limits or limits != sorted(limits):
+            raise HoleRefused(f"limits {limits} on {self.of}, not a rising chain")
+        return limits
+
+    def describe(self) -> str:
+        return f"a rising chain of limits on {self.of}"
 
 
 @dataclass(frozen=True, slots=True)
