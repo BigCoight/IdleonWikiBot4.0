@@ -29,7 +29,7 @@ from functools import cache
 
 from PIL import Image
 
-from idleonwikibot.core.wiki.files import ImageIndex, png_bytes
+from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
 from idleonwikibot.core.wiki.world_maps import Picture
 from idleonwikibot.models.misc.font_glyph import FontGlyph
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
@@ -191,13 +191,13 @@ def pictures(images: ImageIndex, repo: FontGlyphRepo) -> list[Picture]:
         if one.file is None:
             continue
         glyph = _glyph_of(repo, one.font, one.character)
-        page = _page(images, glyph.page)
+        page = open_picture(images, glyph.page)
         cut = shaped(page.crop((glyph.x, glyph.y, glyph.x + glyph.width, glyph.y + glyph.height)), one)
         how = f"the character {one.character} (U+{ord(one.character):04X}) of font {one.font}"
         out.append(Picture(one.file, png_bytes(cut), (glyph.page,), how, _SOURCE))
     for whole in rules().wholes:
         glyphs = [_glyph_of(repo, whole.font, c) for c in whole.text]
-        page = _page(images, glyphs[0].page)
+        page = open_picture(images, glyphs[0].page)
         how = f"the text {whole.text} written in font {whole.font}, composed as the screen draws it"
         out.append(Picture(whole.file, png_bytes(compose(page, glyphs)), (glyphs[0].page,), how, _SOURCE))
     return out
@@ -245,9 +245,4 @@ def _glyph_of(repo: FontGlyphRepo, font: int, character: str) -> FontGlyph:
         raise KeyError(f"font {font} has no {character!r} in this build")
     return found
 
-
-def _page(images: ImageIndex, key: str) -> Image.Image:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return Image.open(images.root / images.written[key]).convert("RGBA")
 
