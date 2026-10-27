@@ -14,7 +14,9 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
+from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
+    TalentBookRepo,
+)
 
 SUM = ('125+m._customBlock_Sailing("ArtifactBonus",21,0)+m._customBlock_Summoning("WinBonus",19,0)'
        '+10*Math.min(c.asNumber(a.engine.getGameAttribute("Atoms")[7]),1)'

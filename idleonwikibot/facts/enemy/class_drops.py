@@ -52,7 +52,7 @@ from idleonwikibot.facts.shapes.links import (
     read_on,
     subject_of,
 )
-from idleonwikibot.models.enemy.class_drops import ClassDrops
+from idleonwikibot.models.talents.classes.class_drops import ClassDrops
 from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number(-1e12, 1e12)

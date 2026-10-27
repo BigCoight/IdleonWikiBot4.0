@@ -134,7 +134,9 @@ def test_the_menagerie_adds_two_named_legend_talents(cut_source: Source) -> None
 def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(cut_source: Source) -> None:
     import json
 
-    from idleonwikibot.subjects.talent_book_library import TalentBookLibrary
+    from idleonwikibot.subjects.talents.talent_book_library.talent_book_library import (
+        TalentBookLibrary,
+    )
 
     most = json.loads(TalentBookLibrary(cut_source, cut_source.version.version).page().text)["_tables"]["levels"]["values"]["most"]
     assert most["sources"]["artifact"] == {"name": "Fury Relic", "each": 25, "times": 7}

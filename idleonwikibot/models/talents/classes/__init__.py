@@ -1,0 +1,1 @@
+"""Models: Talents / Classes."""

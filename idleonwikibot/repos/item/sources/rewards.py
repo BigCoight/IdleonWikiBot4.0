@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-    from idleonwikibot.repos.talent.talent_repo import TalentRepo
+    from idleonwikibot.repos.talents.talent_repo import TalentRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
     from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo

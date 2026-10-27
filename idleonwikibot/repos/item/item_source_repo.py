@@ -89,7 +89,7 @@ from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo

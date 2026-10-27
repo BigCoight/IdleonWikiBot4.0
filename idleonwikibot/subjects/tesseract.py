@@ -30,7 +30,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.tesseract_rules_repo import TesseractRulesRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
-from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.subjects._core.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.

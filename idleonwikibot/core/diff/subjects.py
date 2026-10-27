@@ -43,8 +43,8 @@ from idleonwikibot.models._core.formula import DECAY_KNEE, describe, is_known
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.models.enemies.tempest_drops import DustRange
-from idleonwikibot.models.enemy.class_drops import TypeRange
 from idleonwikibot.models.misc.roll_outcome import RollRange
+from idleonwikibot.models.talents.classes.class_drops import TypeRange
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
 

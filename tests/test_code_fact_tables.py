@@ -14,9 +14,11 @@ from idleonwikibot.repos.dungeons.frog_chop_summon_facts import FrogChopSummonFa
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
 from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.misc.companion_food_facts import CompanionFoodFacts
-from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
 from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
+from idleonwikibot.repos.talents.classes.master_class_task_facts import (
+    MasterClassTaskFacts,
+)
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo

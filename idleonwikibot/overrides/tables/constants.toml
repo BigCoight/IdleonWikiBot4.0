@@ -668,13 +668,13 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.talent_library_vip_repo:BOOKS"
+key = "idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo:BOOKS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.talent_library_vip_repo:FIRST_TALENT"
+key = "idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo:FIRST_TALENT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -816,21 +816,21 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.talent.talent_tree_repo:PER_CLASS"
+key = "idleonwikibot.repos.talents.talent_tree_repo:PER_CLASS"
 kind = "game-claim"
-check = "idleonwikibot.repos.talent.talent_tree_repo:TalentTreeRepo"
+check = "idleonwikibot.repos.talents.talent_tree_repo:TalentTreeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.talent.talent_tree_repo:PER_SPECIAL"
+key = "idleonwikibot.repos.talents.talent_tree_repo:PER_SPECIAL"
 kind = "game-claim"
-check = "idleonwikibot.repos.talent.talent_tree_repo:TalentTreeRepo"
+check = "idleonwikibot.repos.talents.talent_tree_repo:TalentTreeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.talent.talent_tree_repo:SPECIAL_TABS"
+key = "idleonwikibot.repos.talents.talent_tree_repo:SPECIAL_TABS"
 kind = "game-claim"
-check = "idleonwikibot.repos.talent.talent_tree_repo:TalentTreeRepo"
+check = "idleonwikibot.repos.talents.talent_tree_repo:TalentTreeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]

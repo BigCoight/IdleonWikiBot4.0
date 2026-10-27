@@ -53,7 +53,6 @@ from idleonwikibot.subjects import (
     arcade,
     breeding_tables,
     clamworks,
-    classes,
     cooking,
     coral_reef,
     gaming,
@@ -66,6 +65,7 @@ from idleonwikibot.subjects import (
     zenith_market,
 )
 from idleonwikibot.subjects.enemies.bosses import boss
+from idleonwikibot.subjects.talents.classes import classes
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

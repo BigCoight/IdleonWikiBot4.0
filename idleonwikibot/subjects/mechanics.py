@@ -26,7 +26,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
-from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
+from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
+    TalentLibraryVipRepo,
+)
 
 
 def _drops(source: Source) -> list[dict[str, Any]]:

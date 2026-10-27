@@ -6,7 +6,7 @@ from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LO
 from idleonwikibot.models.world6.sneaking_mastery_loot import SneakingMasteryLoot
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
+from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
