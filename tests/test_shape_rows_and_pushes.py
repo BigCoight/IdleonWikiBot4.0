@@ -275,3 +275,21 @@ def test_lists_told_apart_by_content_must_be_as_long_and_an_ordinal_counts_from_
     record, refused = lists('"a{"')
     assert record == {}
     assert "wanted as many" in refused["probe"]
+
+
+def test_columns_of_one_length_read_as_a_table_of_rows() -> None:
+    from idleonwikibot.facts.shapes.composite import Strings
+    from idleonwikibot.facts.shapes.record import Columns
+
+    def table(second: str) -> tuple[Any, dict[str, str]]:
+        return read(
+            Pieces(
+                pieces=("$names[Pick[0]]", "$words[Pick[1]]"),
+                holes={"names": Strings(), "words": Strings()},
+                layout={"rows": Columns({"name": "names", "word": "words"})},
+            ),
+            f'f(){{q=["A","B"][Pick[0]];r=[{second}][Pick[1]]}}',
+        )
+
+    assert table('"a","b"')[0] == {"rows": [{"name": "A", "word": "a"}, {"name": "B", "word": "b"}]}
+    assert "differ in length" in table('"a"')[1]["probe"]
