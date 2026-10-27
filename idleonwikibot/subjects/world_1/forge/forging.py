@@ -24,12 +24,13 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world_1.forge.forge_card_drop import ForgeCardDrop
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.forge.forge_card_drop_repo import ForgeCardDropRepo
 
 #: The collections the examples are worked for: the fewest bars that roll, then
 #: sizes up to what a slot holds late in the game (its cap is two billion).
-EXAMPLE_BARS = (4, 100, 1_000, 1_000_000, 100_000_000)
+EXAMPLE_BARS = bot_parameter((4, 100, 1_000, 1_000_000, 100_000_000), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 #: The rule's numbers an article writes in a sentence (``{{#invoke:Forging|value|exponent}}``).

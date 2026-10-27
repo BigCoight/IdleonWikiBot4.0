@@ -16,7 +16,7 @@ import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
-from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.curves import fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
@@ -31,6 +31,7 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
@@ -77,7 +78,6 @@ from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.enemies.bosses import boss
 from idleonwikibot.subjects.talents.classes import classes
-from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
@@ -195,11 +195,11 @@ CURVE_VALUE = {
 }
 
 
-def _extracted_builds() -> list[str]:
-    """Every build whose sections are extracted here, oldest first."""
+def _extracted_builds(section: str) -> list[str]:
+    """Every build extracted here that holds ``section``, oldest first: one without it is skipped, not read."""
     if not SECTIONS_ROOT.is_dir():
         return []
-    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if (one / "_customblocks.json").is_file())
+    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if Version(one.name).has_section(section))
 
 
 def test_every_arcade_curve_is_the_games_scaling() -> None:
@@ -207,20 +207,19 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     # scaling beside it catches a kind mapped to the wrong shape. On every build
     # whose sections hold what the page reads.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("ArcadeShopInfo"):
         version = Version(label)
-        try:
-            rows = arcade.arcade_shop_rows(Source.for_version(version), history=False)
-        except (FactMissing, SectionNotFound):
+        rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
+        if not rows and version.warnings:  # the View recorded why it read nothing: held on that build
             continue
         scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
-        assert sum(1 for row in rows if row["curve"]) == sum(1 for one in scalings if one is not None), label
+        assert sum(1 for row in rows if fitted_curve(row.curve)) == sum(1 for one in scalings if one is not None), label
         for row, scaling in zip(rows, scalings, strict=True):
-            if row["curve"] is None:
+            if (drawn := fitted_curve(row.curve)) is None:
                 continue
             for level in (0, 50, 99):
-                got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
-                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row["bonus"], level)
+                got = CURVE_VALUE[drawn["kind"]](drawn, level)
+                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row.bonus, level)
         checked += 1
     if not checked:
         pytest.skip("no extracted build's sections hold what the Arcade page reads")
@@ -426,7 +425,7 @@ def test_every_coral_cost_formula_is_the_games_rule() -> None:
     # level. Coral Kid's rows are t from 0, Singularity Mode's from the rules'
     # first Singularity upgrade. On every build whose sections hold the rules.
     checked = 0
-    for label in _extracted_builds():
+    for label in _extracted_builds("CoralReef"):
         version = Version(label)
         rules = CoralReefUpgradeRepo.load(version).rules(fact_named("coral_cost_rules"))
         if rules is None:

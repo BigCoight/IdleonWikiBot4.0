@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_2.obols.obol_stack_obol import ObolStackObol
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -24,10 +25,11 @@ LIST_STACKS = {"GemP19": "boss_obols"}
 FAMILY_STACKS = {"GemP25": ("ObolHyper", 0, 3), "GemP35": ("ObolHyperB", 0, 3)}
 
 #: How many obols a threshold stack draws, and the one-obol stacks.
-THREE, ONE = 3, 1
+THREE = pending(3)
+ONE = pending(1)
 
 #: The scale a threshold list's draws are on.
-SCALE = 100.0
+SCALE = bot_parameter(100.0, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class ObolStackRepo(Repository[ObolStackObol]):

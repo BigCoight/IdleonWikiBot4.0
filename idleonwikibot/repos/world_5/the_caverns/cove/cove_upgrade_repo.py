@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import CoveUpgrade
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
@@ -13,7 +14,7 @@ NAMES, DESCRIPTIONS = "cove_upgrade_names", "cove_upgrade_desc"
 BONUSES, COST_BASES = "cove_upgrade_bonus", "cove_upgrade_cost_base"
 
 #: Upgrades on each page of the Cove screen (``_GenINFO[270]`` picks the page).
-PER_PAGE = 12
+PER_PAGE = section_column(12)
 
 
 class CoveUpgradeRepo(Repository[CoveUpgrade]):

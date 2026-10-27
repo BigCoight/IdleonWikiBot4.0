@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_3.pen_pals.pen_pals_bonus import PenPalsBonus
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -13,7 +14,7 @@ REWARDS = "qty_of_trapping_minigame_bonus"
 
 #: The `TrapMGbonus` rule returns reward *t* once the best score reaches
 #: `SCORE_STEP * (t + 1)`.
-SCORE_STEP = 25
+SCORE_STEP = pending(25)
 
 
 class PenPalsBonusRepo(Repository[PenPalsBonus]):

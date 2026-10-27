@@ -13,6 +13,7 @@ from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
     LegendTalentFill,
 )
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
@@ -20,7 +21,7 @@ from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_par
 SECTION = "LegendTalents"
 
 #: The column of ``LegendTalents`` holding the bonus a level gives.
-PER_LEVEL = 2
+PER_LEVEL = section_column(2)
 
 
 class LegendTalentFillRepo(Repository[LegendTalentFill]):

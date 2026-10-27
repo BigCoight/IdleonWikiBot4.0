@@ -30,10 +30,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import scaling_curve
+from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
@@ -120,7 +121,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
         )
         row = found[one.cauldron][-1]
         if scaling is not None and scaling.x1 is not None and scaling.x2 is not None:
-            drawn = scaling_curve(str(scaling.func), float(scaling.x1), float(scaling.x2))
+            drawn = fitted_curve(LevelCurve.of(scaling))
             if drawn is not None:
                 row["curve"] = drawn
         fill = fills.get((cauldrons.index(one.cauldron), int(one.index)))

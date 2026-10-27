@@ -16,6 +16,7 @@ from idleonwikibot.core.cli.common import (
     api_for,
     fail,
 )
+from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
@@ -158,7 +159,7 @@ def _names_for(label: str, sections_root: Path) -> Names:
 
 def _compare(
     archive: Archive, old: ArchivedVersion, new: ArchivedVersion, args: argparse.Namespace
-) -> changelog_store.Stored:
+) -> stored_change.Stored:
     """Compare a pair once and store it: the only step that reads both captures.
 
     Raises:
@@ -188,7 +189,7 @@ def _compare(
     # The data comparison only: the stored change is drawn from it alone, and
     # the other four (sections, logic, assets, maps) cost most of a pair's time.
     report = Changelog(old=old, new=new, comparisons=[report_data(old, new, DATA_LIMIT)], mode=mode)
-    return changelog_store.kept(report, _names_of(new, args.sections_root), changelog_store.root_of(args.exported_root))
+    return changelog_store.kept(report, _names_of(new, args.sections_root), stored_change.root_of(args.exported_root))
 
 
 def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
@@ -218,7 +219,7 @@ def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureI
 
 
 def _draw(
-    stored: changelog_store.Stored, order: list[str], exported_root: Path, wiki: Wiki | None = None
+    stored: stored_change.Stored, order: list[str], exported_root: Path, wiki: Wiki | None = None
 ) -> Path:
     """Draw one build's page from its stored change into the build's changelog tree.
 
@@ -381,10 +382,10 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     start = order.index(args.old) if args.old in order else 0
     end = order.index(args.new) + 1 if args.new in order else len(order)
     pairs = list(zip(builds[start:end - 1], builds[start + 1:end], strict=True))
-    store_root = changelog_store.root_of(args.exported_root)
+    store_root = stored_change.root_of(args.exported_root)
     todo: list[tuple[ArchivedVersion, ArchivedVersion]] = []
     for old, new in pairs:
-        found = changelog_store.load(store_root, old.label, new.label)
+        found = stored_change.load(store_root, old.label, new.label)
         why = changelog_store.stale(found)
         if why is None and found is not None and not args.recompare:
             continue
@@ -409,10 +410,10 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
         print(f"  compared {len(todo)} pair(s) in {time.monotonic() - began:.0f} s")
     # Drawn from what is stored: a pair that failed is named and left out, and
     # the next run compares it again.
-    stored: list[changelog_store.Stored] = []
+    stored: list[stored_change.Stored] = []
     missing: list[str] = []
     for old, new in pairs:
-        found = changelog_store.load(store_root, old.label, new.label)
+        found = stored_change.load(store_root, old.label, new.label)
         if found is None:
             missing.append(f"{old.label} -> {new.label}")
             continue

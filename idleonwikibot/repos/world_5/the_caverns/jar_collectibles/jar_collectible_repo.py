@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible import (
     JarCollectible,
 )
+from idleonwikibot.overrides.constants.world_5.the_caverns import JAR_COLLECTIBLE_FIELDS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -14,7 +15,6 @@ COLLECTIBLES = section_index("HolesInfo", "JarCollectibleBonus")
 
 #: A collectible's fields are ``|``-separated, four of them.
 DELIMITER = "|"
-FIELDS = 4
 
 
 class JarCollectibleRepo(Repository[JarCollectible]):
@@ -34,10 +34,10 @@ class JarCollectibleRepo(Repository[JarCollectible]):
             return
         for index, raw in enumerate(found[0]):
             fields = str(raw).split(DELIMITER)
-            if len(fields) != FIELDS:
+            if len(fields) != JAR_COLLECTIBLE_FIELDS:
                 self.version.problem(
                     f"HolesInfo[{COLLECTIBLES}][{index}] has {len(fields)} fields, "
-                    f"not {FIELDS}"
+                    f"not {JAR_COLLECTIBLE_FIELDS}"
                 )
                 continue
             try:

@@ -24,13 +24,13 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants.world_6.grimoire import NO_HIGHEST_LEVEL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.subjects._core.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
-NO_HIGHEST_LEVEL = 999999
 
 
 #: ``GrimoireUpgCost``'s price for the upgrade at ``position``: ``3 × STEP^position``

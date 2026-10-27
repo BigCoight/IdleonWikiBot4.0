@@ -53,6 +53,12 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         ("core/extract/nodes.py",),
         "every node of a parse tree: `nodes.every_node(node)` (core/extract/nodes.py)",
     ),
+    (
+        "game text round trip",
+        r"str\(GameText\(|GameText\(str\(",
+        (),
+        "a value typed as `GameText` where it is read (the model field, or the stored change's field type); never wrap and unwrap it at the use",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times. Only shrinks.
@@ -134,7 +140,6 @@ EXCEPTIONS: dict[str, dict[str, int]] = {
         "subjects/world_1/dungeons/dungeons.py": 2,
         "subjects/world_1/stamps/stamps.py": 2,
         "subjects/world_1/star_signs/star_signs.py": 2,
-        "subjects/world_2/arcade/arcade.py": 1,
         "subjects/world_2/island_expeditions/islands.py": 1,
         "subjects/world_6/farming/farming.py": 1,
         "subjects/world_6/royal_armory/fills.py": 1,

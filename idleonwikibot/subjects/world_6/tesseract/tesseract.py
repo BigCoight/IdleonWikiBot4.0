@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import ARCANE_COST
 from idleonwikibot.models._core.tiered_upgrade import TesseractUpgrade
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants.world_6.tesseract import NO_HIGHEST_LEVEL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
@@ -36,7 +37,6 @@ from idleonwikibot.repos.world_6.tesseract.tesseract_upgrade_repo import (
 from idleonwikibot.subjects._core.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
-NO_HIGHEST_LEVEL = 999999
 
 #: The text of an upgrade the game has not written yet; such a slot is left out.
 PLACEHOLDER = "These pages are missing..."

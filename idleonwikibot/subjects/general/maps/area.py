@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
@@ -38,7 +39,7 @@ from idleonwikibot.repos.world_1.star_signs.star_chart_constellation_repo import
 PLACEHOLDERS = frozenset({"Unused", "fillername"})
 
 #: The size of every world's picture, the game's ``UImap`` size.
-PICTURE = (811, 433)
+PICTURE = bot_parameter((811, 433), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _payload(source: Source, version: str) -> dict[str, Any]:

@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.farming.medal_seeds import MedalSeeds
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.rules.organic_labels_facts import OrganicLabelsFacts
 from idleonwikibot.repos.world_6.farming.exotic_market.exotic_market_upgrade_repo import (
@@ -79,7 +80,7 @@ EXOTIC_PLACEHOLDER = "NAME_MAGNI"
 
 #: The level at which a diminishing Exotic bonus reaches half its most:
 #: the game's ``value * level / (1000 + level)``.
-EXOTIC_HALF = 1000
+EXOTIC_HALF = pending(1000)
 
 
 def exotic_curve(value: float, diminishing: bool) -> dict[str, Any]:

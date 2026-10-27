@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides.loader import load
 
 
@@ -47,7 +48,7 @@ def sprite_groups() -> dict[str, str]:
 #: still has to look at, so filling it in is typing two numbers rather than
 #: composing an entry. Zero columns is not a grid anyone could mean, which is
 #: what makes it safe to spell "not yet" with.
-BLANK = (0, 0)
+BLANK = bot_parameter((0, 0), why="the stub grid of sprite_grids.toml, this project's own file format")
 
 
 def _grid_entries() -> list[tuple[tuple[str, str], int, int]]:

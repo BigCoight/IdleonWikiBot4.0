@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.npcs.quests.quest_meta import MainQuestLine
+from idleonwikibot.overrides.constants.npcs.quests import LISTS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: A row is three lists, and nothing says what any of them is for.
-LISTS = 3
 
 
 class MainQuestRepo(Repository[MainQuestLine]):

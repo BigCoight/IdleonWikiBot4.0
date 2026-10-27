@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.talents.talent_book_library.talent_library_vip import (
     TalentLibraryVip,
 )
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -15,10 +16,10 @@ THRESHOLDS = "vip_membership_star_talent"
 
 #: The shelf's size. The `VIPlibbooksowned` rule counts at most this many, so
 #: an eighth value is never a book.
-BOOKS = 7
+BOOKS = section_column(7)
 
 #: `TalentOrder` position of the first book's talent.
-FIRST_TALENT = 641
+FIRST_TALENT = section_column(641)
 
 
 class TalentLibraryVipRepo(Repository[TalentLibraryVip]):

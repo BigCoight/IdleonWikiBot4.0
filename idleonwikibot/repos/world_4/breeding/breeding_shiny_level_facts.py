@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 )
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world_4.breeding.breeding_shiny_level import BreedingShinyLevel
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -16,7 +17,7 @@ RULE, ASKED = "SpecialPassives", "REQ"
 
 #: The last level before the Luminous Menagerie: the ``"Lv"`` count tests 19
 #: thresholds. A build with the Menagerie reads its top from ``menagerie_max_levels``.
-BEFORE_MENAGERIE = 20
+BEFORE_MENAGERIE = pending(20)
 
 
 class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):

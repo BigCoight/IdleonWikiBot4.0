@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.account.minigames.darts_wind import DartsWind
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The scoring hits the rows run to: far enough for the wind to near its limit.
-HITS_RUN = 300
+HITS_RUN = bot_parameter(300, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: How the wind's roll writes the direction it drew, and the drawing the two
 #: components it set.

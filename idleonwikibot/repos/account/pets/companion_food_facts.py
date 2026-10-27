@@ -8,6 +8,7 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.misc.companion_food import COMPANION_FOOD
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.account.pets.companion_food import CompanionFood
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -17,7 +18,7 @@ SCREEN = 'PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577")._GenINFO
 BANNERS = {"legacy": (1, 160, range(5)), "other": (0, 194, range(4))}
 
 #: The most boxes searched for a Legacy tier.
-MOST_BOXES = 10_000
+MOST_BOXES = bot_parameter(10_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class CompanionFoodFacts(Repository[CompanionFood]):

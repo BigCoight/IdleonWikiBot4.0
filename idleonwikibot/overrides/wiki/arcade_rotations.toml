@@ -1,4 +1,4 @@
-# NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game.
+# CHECKED BY: `override_claims.rotation_claims` on every update: the build was captured at or after the first rotation its entry names (the server's `ArcadeRotation`).
 #
 # The first Gold Ball Shop rotation each build's arcade bonuses show from.
 #

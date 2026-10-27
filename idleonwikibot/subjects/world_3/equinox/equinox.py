@@ -22,6 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
     TalentBookRepo,
@@ -39,7 +40,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_win_bonus_repo import (
 )
 
 #: The first challenge the game draws as a nightmare, counted from 1.
-NIGHTMARES = 37
+NIGHTMARES = pending(37)
 
 
 class Equinox(Subject):

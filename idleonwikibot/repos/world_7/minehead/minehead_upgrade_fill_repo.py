@@ -14,6 +14,7 @@ from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -141,7 +142,7 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
 
 
 #: The most levels an upgrade may have for its fill to be listed level by level.
-MOST_LISTED = 100
+MOST_LISTED = bot_parameter(100, why="a bound, step or probe of the bot's own search, not a value of the game")
 #: The upgrade's own bonus, written by the screen: ``CommaNotation(Minehead("UpgradeQTY", <row>, 0))``.
 BONUS = re.compile(r'CommaNotation\(\w+\._customBlock_Minehead\("UpgradeQTY",')
 

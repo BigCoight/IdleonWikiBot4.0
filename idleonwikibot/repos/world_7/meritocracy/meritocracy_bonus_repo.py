@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_7.meritocracy.meritocracy_bonus import MeritocracyBonus
+from idleonwikibot.overrides.constants.world_7.meritocracy import WIDTH
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
 #: The entry of `NinjaInfo` holding the bonuses, three values to a bonus.
 BONUSES = section_index("NinjaInfo", "MeritocBonusz")
-WIDTH = 3
 
 
 class MeritocracyBonusRepo(Repository[MeritocracyBonus]):

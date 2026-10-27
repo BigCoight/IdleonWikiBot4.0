@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
     SailingArtifactRepo,
@@ -69,17 +70,18 @@ from idleonwikibot.repos.world_6.sneaking.jade_emporium.emporium_unlock_facts im
 )
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
-SHIPS = 20
+SHIPS = pending(20)
 
 #: How many upgrades the tables show, after upgrade 0.
-UPGRADES = 150
+UPGRADES = bot_parameter(150, why="how many upgrade levels the tables show")
 
 #: The upgrade kinds, as `BoatUpgCostType` and `BoatUpgCostQty` number them.
-LOOT, SPEED = 0, 1
+LOOT = pending(0)
+SPEED = pending(1)
 
 #: The price below which the game floors a cost. At and above it the cost is
 #: left as computed.
-FLOORED_BELOW = 1_000_000
+FLOORED_BELOW = bot_parameter(1_000_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def cost_type(ship: int, kind: int) -> int:
@@ -151,8 +153,11 @@ FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "veri
 
 #: The captain tiers the game rolls for, and its roll's constants
 #: (`CaptainPedastalBonusQTYGen`).
-CAPTAIN_TIERS = 7
-CAPTAIN_SCALE, TIER_BASE, TIER_STEP, TOP_TIER_FLOOR = 0.15, 0.5, 0.8, 0.65
+CAPTAIN_TIERS = pending(7)
+CAPTAIN_SCALE = bot_parameter(0.15, why="a bound, step or probe of the bot's own search, not a value of the game")
+TIER_BASE = pending(0.5)
+TIER_STEP = pending(0.8)
+TOP_TIER_FLOOR = pending(0.65)
 
 
 def islands(source: Source) -> list[dict[str, Any]]:

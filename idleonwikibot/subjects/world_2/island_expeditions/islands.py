@@ -13,6 +13,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.island_expeditions.island_expedition_facts import (
     IslandExpeditionFacts,
@@ -22,7 +23,8 @@ from idleonwikibot.repos.world_2.island_expeditions.shimmer_challenge_facts impo
 )
 
 #: The shimmers a challenge starts at and the most it earns, where the build lists none.
-SHIMMERS, MOST = 10, 40
+SHIMMERS = pending(10)
+MOST = pending(40)
 
 
 def island(one: Any) -> str:

@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
@@ -25,11 +26,11 @@ EMPTY = "none"
 #: The game's set screen prints ``*2_Tools`` from the first entry and counts
 #: the worn tools against it, and requires one weapon from the weapon group
 #: where the second is above 0. Its parts total is the armour plus both.
-DETAIL = 3
-TOOLS_NEEDED = 0
-WEAPONS_NEEDED = 1
-BONUS = 2
-EFFECT = 4
+DETAIL = section_column(3)
+TOOLS_NEEDED = section_column(0)
+WEAPONS_NEEDED = section_column(1)
+BONUS = section_column(2)
+EFFECT = section_column(4)
 
 
 class EquipmentSetMemberRepo(Repository[ItemSet]):

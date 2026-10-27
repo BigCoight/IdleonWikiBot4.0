@@ -14,13 +14,14 @@ from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
     SpelunkingChapter,
     SpelunkingChapterBonus,
 )
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.overrides.constants.world_7.spelunking import PAGES_COLUMN
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
 #: game's read must compare a stack with.
-PAGES_COLUMN = 5
 
 #: The type of the item a chapter's pages are, whose id is the chapter's place and whose display
 #: name carries the chapter's name between quotes: ``Chapter Seven 'Burning Crusade'``.
@@ -30,7 +31,7 @@ CHAPTER_NAME = re.compile(r"'([^']+)'")
 PADDING = "filler"
 
 #: Decimal places a worked chance is kept to.
-PLACES = 12
+PLACES = bot_parameter(12, why="decimal places the bot rounds a fitted value to")
 
 
 class SpelunkingChapterRepo(Repository[SpelunkingChapter]):

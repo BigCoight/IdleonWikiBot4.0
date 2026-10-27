@@ -63,14 +63,17 @@ def test_gives_each_bubble_its_curve_and_settles_its_dollar(
     assert sum("dollarReadsSave" in one for one in bubbles.values()) == 5
 
 
-def test_a_scaling_with_no_notation_has_no_curve() -> None:
-    from idleonwikibot.core.wiki.curves import scaling_curve
+def test_every_scaling_of_the_level_has_one_curve() -> None:
+    from idleonwikibot.core.wiki.curves import fitted_curve
+    from idleonwikibot.models._core.common.level_curve import LevelCurve
 
-    assert scaling_curve("addDECAY", 4, 0) == {"kind": "addDecay", "per": 4}
-    # `add` with an x2 grows by a rising amount each level, which the notation
-    # does not write; the mark stays for the page to say it cannot fill.
-    assert scaling_curve("add", 1, 2) is None
-    assert scaling_curve("intervalAdd", 1, 5) is None
+    def drawn(func: str, x1: float, x2: float) -> object:
+        return fitted_curve(LevelCurve.of_scaling(func, x1, x2))
+
+    assert drawn("addDECAY", 4, 0) == {"kind": "addDecay", "per": 4}
+    assert drawn("add", 1, 2) == {"kind": "addRising", "x1": 1, "x2": 2}
+    assert drawn("intervalAdd", 1, 5) == {"kind": "intervalAdd", "x1": 1, "x2": 5}
+    assert drawn("txt", 1, 5) is None
 
 
 def test_the_cauldrons_are_named_from_the_screen_and_the_file() -> None:

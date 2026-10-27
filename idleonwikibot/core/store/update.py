@@ -28,6 +28,7 @@ from pathlib import Path
 
 from idleonwikibot.core.coverage import not_yet_read
 from idleonwikibot.core.coverage.not_yet_read import NOT_YET_READ_FILE
+from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.export.images import IMAGES_DIR
 from idleonwikibot.core.export.run import ExportSummary, export_all
 from idleonwikibot.core.extract.facts import FACTS_SECTION
@@ -667,7 +668,7 @@ def _wiki_pages(
     except MissingIndex:
         pictures = None
     try:
-        stored = changelog_store.kept(report, names, changelog_store.root_of(exported_root))
+        stored = changelog_store.kept(report, names, stored_change.root_of(exported_root))
         built = changelog_store.draw(stored, pictures)
     except ValueError:
         return root, []

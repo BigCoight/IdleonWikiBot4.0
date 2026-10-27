@@ -5,13 +5,14 @@ from __future__ import annotations
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models.world_2.post_office.post_office_box import PostOfficeBox
 from idleonwikibot.models.world_2.post_office.post_office_upgrade import PostOfficeUpgrade
+from idleonwikibot.overrides.constants import section_column
+from idleonwikibot.overrides.constants.world_2.post_office import UPGRADES
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
-UPGRADES = 3
-KEY_OFFSET = 16
-INVESTMENT_OFFSET = 12
-MAX_LEVEL_COLUMN = 15
+KEY_OFFSET = section_column(16)
+INVESTMENT_OFFSET = section_column(12)
+MAX_LEVEL_COLUMN = section_column(15)
 
 
 class PostOfficeBoxUpgradeRepo(Repository[PostOfficeBox]):

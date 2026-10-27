@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models.account.achievements.achievement import Achievement
+from idleonwikibot.overrides.constants.account.achievements import PER_WORLD
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place, world_names
 
 #: Achievements come in fixed blocks, one per world, in world order.
-PER_WORLD = 70
 
 
 class AchievementRepo(Repository[Achievement]):

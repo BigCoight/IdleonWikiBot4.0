@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_character_lock_repo import MapCharacterLockRepo
@@ -47,7 +48,7 @@ from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRep
 from idleonwikibot.subjects.general.maps.area import PLACEHOLDERS
 
 #: The portal a character lock holds shut: the map's first.
-LOCKED_PORTAL = 0
+LOCKED_PORTAL = pending(0)
 
 #: What a target that is no target is written as.
 NONE = ("", "_", "Blank")

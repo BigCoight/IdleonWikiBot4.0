@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_1.dungeons.dungeon_enemy import DungeonEnemy
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `DungMobs` row.
-HEALTH, DAMAGE, CREDIT1, CREDIT2, CARD_VALUE, COINS, ITEM_CHANCE, CARD_CHANCE = range(8)
+HEALTH = section_column(0)
+DAMAGE = section_column(1)
+CREDIT1 = section_column(2)
+CREDIT2 = section_column(3)
+CARD_VALUE = section_column(4)
+COINS = section_column(5)
+ITEM_CHANCE = section_column(6)
+CARD_CHANCE = section_column(7)
 
 
 class DungeonEnemyRepo(Repository[DungeonEnemy]):

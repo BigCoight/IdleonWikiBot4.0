@@ -56,6 +56,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.gaming.gaming_crown_facts import ONLY as CROWNS
 from idleonwikibot.repos.world_5.gaming.gaming_crown_facts import GamingCrownFacts
@@ -108,7 +109,7 @@ def shell_rank_formula(source: Source) -> str | None:
 
 #: The cards a Bog Log guess draws its death cards among: the game picks them
 #: with ``randomInt(0, 9)``.
-BOG_LOG_CARDS = 10
+BOG_LOG_CARDS = pending(10)
 
 #: The wiki's pictures of the imports, where the file is not `Gaming Imports
 #: <name>.png`: both listed by `list=allimages` under `Gaming_Imports_`.

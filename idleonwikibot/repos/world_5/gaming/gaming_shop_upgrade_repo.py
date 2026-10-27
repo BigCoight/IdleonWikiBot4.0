@@ -14,6 +14,7 @@ from idleonwikibot.facts.world5.gaming_shop_rules import (
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.models.world_5.gaming.gaming_shop_upgrade import GamingShopUpgrade
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -34,10 +35,13 @@ SNAIL_LEVEL, SNAIL_TRIES = "GamingSprout[32][1]", "GamingSprout[32][2]"
 SNAIL = ("Success Chance", "Reset Chance If It Fails", "Bits Multiplier")
 
 #: The three shop upgrades the Acorn Shop and King Rat each sell.
-SHOP_SIZE = 3
+SHOP_SIZE = pending(3)
 
 #: The import each shop belongs to, by its place among the imports.
-ACORN_IMPORT, LOG_IMPORT, SNAIL_IMPORT, RAT_IMPORT = 2, 5, 7, 8
+ACORN_IMPORT = pending(2)
+LOG_IMPORT = pending(5)
+SNAIL_IMPORT = pending(7)
+RAT_IMPORT = pending(8)
 
 #: The rules' inputs: the upgrade, then an unused second argument.
 INPUTS = ("t", "i")
@@ -139,8 +143,8 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
 #: The levels a fitted curve is checked at, and how near it must come: a fit
 #: works to a screen's rounding (a twentieth), which a bonus below one passes
 #: with a line through any curve.
-CHECKED_AT = (1, 2, 3, 10, 50, 100, 700)
-NEAR = 1e-6
+CHECKED_AT = bot_parameter((1, 2, 3, 10, 50, 100, 700), why="a bound, step or probe of the bot's own search, not a value of the game")
+NEAR = bot_parameter(1e-6, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _exact(curve: LevelCurve | None, formula: str) -> LevelCurve | None:

@@ -4,7 +4,7 @@
 repository files by hand is also the load order, so a dependency is resolved by
 whoever remembers to put the line in the right place.
  Every module under ``repos/`` is imported and any
-concrete :class:`Repository` subclass is collected, so adding a data type is one
+concrete :class:`Repository` subclass is collected (a page's :class:`View` is not: it is never exported), so adding a data type is one
 new file and nothing else. Order does not matter either -- the loader works the
 dependency graph out for itself.
 """
@@ -21,6 +21,7 @@ from typing import Any
 from idleonwikibot import repos
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import PlaceError, folder_of
+from idleonwikibot.repos._core.view import View
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
@@ -37,7 +38,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
     found: dict[str, type[Repository[Any]]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published")):
+        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view")):
             continue
         module = importlib.import_module(info.name)
         for _, obj in inspect.getmembers(module, inspect.isclass):
@@ -45,6 +46,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
                 issubclass(obj, Repository)
                 and obj is not Repository
                 and not inspect.isabstract(obj)
+                and not issubclass(obj, View)
                 and obj.__module__ == info.name
             ):
                 found[obj.__name__] = obj

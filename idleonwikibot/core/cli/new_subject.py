@@ -35,7 +35,7 @@ from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_f
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki.draft_guess import draft_table, snake, spaced
-from idleonwikibot.core.wiki.draft_source import module_source
+from idleonwikibot.core.wiki.draft_source import module_source, views_module, views_source
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import (
     ColumnDraft,
@@ -240,6 +240,7 @@ def _column_id(column: ColumnDraft) -> str:
 def _files(draft: SubjectDraft, root: Path = REPO_ROOT) -> list[tuple[Path, str]]:
     return [
         (root / SUBJECTS / f"{snake(draft.name)}.py", _subject_module(draft)),
+        ((root / Path(*views_module(draft.name).split("."))).with_suffix(".py"), views_source(draft)),
         (test_path(draft.name, root), _test_module(draft.name, draft.build)),
         (_notes_file(draft.name, root), _notes_page(draft.name, draft.tables)),
     ]

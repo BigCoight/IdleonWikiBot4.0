@@ -25,6 +25,7 @@ from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
 )
 from idleonwikibot.models.plumbing.server.tournament_raid_loot import TournamentRaidLoot
 from idleonwikibot.models.plumbing.server.tournament_season import TournamentSeason
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.account.tournament.tournament_division_repo import (
@@ -54,10 +55,10 @@ from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
 
 PICTURE = "{name} Idle.gif"
 #: The totals of pet power and the numbers of pets the win chances are drawn for.
-TOTAL_POWERS = (1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000)
-PET_COUNTS = (10, 20, 30, 50, 75, 100, 150)
+TOTAL_POWERS = bot_parameter((1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000), why="the totals of pet power the win chances are sampled at")
+PET_COUNTS = bot_parameter((10, 20, 30, 50, 75, 100, 150), why="the numbers of pets the win chances are sampled at")
 #: A win chance below one in a million is left out of the table.
-LEAST_SHOWN = 1e-6
+LEAST_SHOWN = bot_parameter(1e-6, why="a bound, step or probe of the bot's own search, not a value of the game")
 #: The season columns only the wiki's notes fill: the game names no winner.
 _UNNAMED = {"major_winner": None, "gold_winner": None, "raid_first": None}
 

@@ -53,8 +53,13 @@ a plain string keeps its underscores; the game's text (`GameText`) is read as
 python -m idleonwikibot new-subject JadeEmporium --repo JadeEmporiumUpgradeRepo
 ```
 
-It writes the subject with one column per model field, **row 0's value written
-beside each**, a test, the notes page's first text (`wiki/Data_Jade_Emporium_Notes.wiki`)
+It writes the subject in the subject shape (`.claude/rules/subjects.md`): a typed
+row model per table at the top, keeping the repository's field names so the columns
+read them as they stand, and each table declared over its View
+(`idleonwikibot/repos/<subject>_page_views.py`, written beside it: the repository's
+rows as they stand, the place for any join or maths the page comes to need). It has
+one column per model field, **row 0's value written beside each**, a test, the notes
+page's first text (`wiki/Data_Jade_Emporium_Notes.wiki`)
 and the data page's row in [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
 `--section JadeUpg` starts from a section instead and writes the repository
 first. Each column's kind is a first guess from its field's type: read the
