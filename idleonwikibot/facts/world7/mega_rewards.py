@@ -35,9 +35,8 @@ from idleonwikibot.core.extract.code_literals import (
     literal,
     matches,
     strings_equal_to,
-    text_of,
-    unwrapped,
 )
+from idleonwikibot.core.extract.code_shapes import operands_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -123,9 +122,9 @@ def _repeat(prototype: Node, source: bytes, suffix: str, after: int) -> dict[str
     found: list[dict[str, object]] = []
     for call in fills[:1]:
         for sum_ in matches(call["value"], "((binary_expression left: (number) @first right: (_) @rest) @sum)"):
-            added = _operands(sum_["sum"], "+", source)
-            product = _operands(added[1], "*", source) if added is not None else None
-            span = _operands(product[1], "-", source) if product is not None else None
+            added = operands_of(sum_["sum"], "+", source)
+            product = operands_of(added[1], "*", source) if added is not None else None
+            span = operands_of(product[1], "-", source) if product is not None else None
             if product is None or span is None or product[0].type != "number" or span[1].type != "number":
                 continue
             reads = span[0]
@@ -147,17 +146,6 @@ def _repeat(prototype: Node, source: bytes, suffix: str, after: int) -> dict[str
     if len(found) != 1:
         raise FactNotFound(f"{suffix}: the last reward's {{ is not filled as first + step * (slot - from)")
     return found[0]
-
-
-def _operands(node: Node, operator: str, source: bytes) -> tuple[Node, Node] | None:
-    """``(left, right)`` of ``node`` where it is a binary ``operator``, both unwrapped."""
-    node = unwrapped(node)
-    if node.type != "binary_expression":
-        return None
-    said, left, right = (node.child_by_field_name(field) for field in ("operator", "left", "right"))
-    if said is None or left is None or right is None or text_of(said, source) != operator:
-        return None
-    return unwrapped(left), unwrapped(right)
 
 
 def _pushed(prototype: Node, source: bytes) -> list[object]:

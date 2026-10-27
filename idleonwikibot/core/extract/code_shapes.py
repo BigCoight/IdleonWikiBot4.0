@@ -89,3 +89,13 @@ def operator_of(node: Node, source: bytes) -> str:
     operator = node.child_by_field_name("operator")
     return text_of(operator, source) if operator is not None else ""
 
+
+def operands_of(node: Node, operator: str, source: bytes) -> tuple[Node, Node] | None:
+    """``(left, right)`` of ``node`` where it is a binary ``operator``, both unwrapped."""
+    node = unwrapped(node)
+    if node.type != "binary_expression":
+        return None
+    said, left, right = (node.child_by_field_name(field) for field in ("operator", "left", "right"))
+    if said is None or left is None or right is None or text_of(said, source) != operator:
+        return None
+    return unwrapped(left), unwrapped(right)

@@ -19,9 +19,9 @@ from idleonwikibot.core.extract.code_literals import (
     account_slot,
     literal,
     matches,
-    text_of,
     unwrapped,
 )
+from idleonwikibot.core.extract.code_shapes import operands_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -66,7 +66,7 @@ def read_bonuses(root: Node, source: bytes) -> Record:
 def _base(value: Node, source: bytes) -> float:
     """The leading literal of a ``*`` chain, or 1 where it starts with anything else."""
     node = unwrapped(value)
-    while (pair := _operands(node, "*", source)) is not None:
+    while (pair := operands_of(node, "*", source)) is not None:
         node = pair[0]
     if node.type == "number":
         return float(literal(node, source))
@@ -80,12 +80,12 @@ def _cycle(value: Node, source: bytes, at: int) -> tuple[int, float]:
         "((call_expression function: (member_expression object: (identifier) @math"
         ' property: (property_identifier) @f) arguments: (arguments (_) @inner)) (#eq? @f "ceil"))',
     ):
-        divided = _operands(call["inner"], "/", source)
+        divided = operands_of(call["inner"], "/", source)
         if divided is None or divided[1].type != "number":
             continue
         top = divided[0]
         offset: object = 0
-        less = _operands(top, "-", source)
+        less = operands_of(top, "-", source)
         if less is not None:
             top, taken = less
             offset = literal(taken, source) if taken.type == "number" else None
@@ -104,17 +104,6 @@ def _slot(node: Node, source: bytes) -> int | None:
         if arguments is not None and len(arguments.named_children) == 1:
             node = arguments.named_children[0]
     return account_slot(node, source)
-
-
-def _operands(node: Node, operator: str, source: bytes) -> tuple[Node, Node] | None:
-    """``(left, right)`` of ``node`` where it is a binary ``operator``, both unwrapped."""
-    node = unwrapped(node)
-    if node.type != "binary_expression":
-        return None
-    said, left, right = (node.child_by_field_name(field) for field in ("operator", "left", "right"))
-    if said is None or left is None or right is None or text_of(said, source) != operator:
-        return None
-    return unwrapped(left), unwrapped(right)
 
 
 class OrionPoppyBonusesOrion(Model):
