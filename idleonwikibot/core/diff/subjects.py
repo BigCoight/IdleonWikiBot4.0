@@ -33,7 +33,7 @@ from pydantic import ValidationError
 
 from idleonwikibot.core.wiki.curves import curve_text
 from idleonwikibot.core.wiki.drops import talent_index
-from idleonwikibot.core.wiki.values import number, reading
+from idleonwikibot.core.wiki.values import reading
 from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
@@ -44,6 +44,7 @@ from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.formula import DECAY_KNEE, describe, is_known
 from idleonwikibot.models.misc.roll_outcome import RollRange
 from idleonwikibot.models.misc.tempest_drops import DustRange
+from idleonwikibot.models.numbers import positional as number
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
 

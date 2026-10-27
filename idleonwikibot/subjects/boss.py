@@ -33,11 +33,11 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.values import number
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
+from idleonwikibot.models.numbers import positional as number
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
