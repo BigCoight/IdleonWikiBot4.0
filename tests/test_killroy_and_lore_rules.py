@@ -20,7 +20,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
 from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
-from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
+from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.repos._core.rule_text import readable
 from idleonwikibot.repos._core.version import Version
@@ -193,7 +193,7 @@ LORE = behaviour(
 
 
 def test_the_page_read_is_read() -> None:
-    record = read(read_lore_page_read, LORE)
+    record = read(LORE_PAGE_READ.read, LORE)
     assert {key: record[key] for key in ("try_chance", "pages_column", "tried_from_end", "fallback_bonus", "refused_below")} == {
         "try_chance": {"input": "i", "expression": "Math.min(.5,(i+.5)/4)"},
         "pages_column": 5,
@@ -208,7 +208,7 @@ def test_a_read_with_no_fallback_is_refused() -> None:
     # Without the fallback a read could raise nothing, and the chances would
     # not add up to one.
     with pytest.raises(FactNotFound):
-        read(read_lore_page_read, LORE.replace("||0==Math.round", "&&0==Math.round"))
+        read(LORE_PAGE_READ.read, LORE.replace("||0==Math.round", "&&0==Math.round"))
 
 
 def test_a_rule_is_printed_with_its_terms_as_symbols() -> None:
