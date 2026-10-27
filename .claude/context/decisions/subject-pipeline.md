@@ -39,3 +39,18 @@ Built first on three subjects (Arcade, a table-heavy one, a bonus list) and show
 
 - **A row option for column tables keeps the repository's own field names.** A drafted table's columns read the model's fields and record paths as they stand (`stats.attack`); its row model keeps those names instead of publishing camelCase keys.
 - `new-subject` writes a typed row with them, at the top of the subject, and a View module (`repos/<place>/<subject>_page_views.py`); drafted columns stay as they are.
+
+## The pilot review (the maintainer, 2026-10-28)
+
+These supersede the lines above where they differ.
+
+- **Views live in `repos/<area>/<system>/<subject>_views.py`**, with their row models. A View is unexported by its class, not by its folder; the repository checks apply to it, and nothing under `subjects/` is left unchecked.
+- **A join that uses only the build, and whose change a changelog reader would call a game change, is a Combined repository** (exported, with History): a record joined with its own rule or parameters (a bonus with its rule, a measurement with its cost and multiplier, a monument's rewards, a schematic, a cove upgrade). **A View** is everything else: a rule sampled over a range the bot chose (layers to `MOST_LAYER`, levels to `MOST_LEVEL`, prices by count), a join with an override, a page's own assembly, order or filter. A View that turns out to be game data becomes Combined by its base class. Which Combined tables are uploaded to the changelog and History pages is decided with the maintainer when that work resumes.
+- **A row is built from its repository or View row by field name.** A field taken from elsewhere declares its path (`From("monument.index")`); an `of()` stays only for a column derived for display.
+- **One model per table where the page shows nothing differently**: the `Table` publishes the repository's or View's own row. A page row model exists only where the page differs (an item as its page and name, a display-only column).
+- **No copied game models.** A row field may hold a game model or record; it is published whole. A page model repeating a record's fields (`HarpRulesRow` for `HarpRulesRecord`) is a copy.
+- **Optional means the game has no value.** A rule or fact the page needs is a declared requirement on the View (`page`, `row`, `warn`), never a `None` carried to the page. No `None if x is None else X(...)` in a subject.
+- **One `Values` per block a module reads**, each over its own View; `Values` takes the key it publishes under, so a data page stays byte-identical. No single row of unrelated values.
+- **Joins, filters, invented rows and fallback values belong to the View; numbers to the writer.** No `round()`, `or ""`, prepended placeholder rows or lookups by index in a row model.
+- **A curve is typed**: one published curve model (by kind) that `curve()` and `fitted_curve` return and row fields carry; `LevelCurve.of` typed on its input. No curve as `dict[str, Any]`.
+- **Files:** one file per subject with its rows at the top, and its Views module in the repository place. `<what>_rows.py` only past 400 lines. The game is explained once, on the repository or View; a row class whose fields name themselves takes one line.
