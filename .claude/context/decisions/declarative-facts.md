@@ -89,3 +89,11 @@ the row count), `bell_actions` (tells its lists apart by content),
 `away_candy_talent` (the items run one past the highest band),
 `dungeon_ranks` (the asset manifest, not the code), `obol_rules` (two rules are
 one draw's arguments).
+
+## Every reader declared (supersedes "One-off logic stays a function")
+
+Ruled by the maintainer, 2026-10-27, after the first part merged. Every hand
+reader becomes a declaration, and a piece only one fact needs is built for it.
+The list above becomes the work list. A reader stays a function only where the
+value does not come from the game's code (`dungeon_ranks` reads the asset
+manifest), and the final named list says why.
