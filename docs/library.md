@@ -11,6 +11,7 @@ What the package already holds, by need. Search this before writing a helper: a 
 - `shipped` (`models._core.types`): The game's text as it ships, underscores and marks kept: a :class:`GameText`'s ``raw``
 - `spaced` (`models._core.types`): The game's text with its underscores made spaces, and nothing else
 - class `TwoForms` (`models._core.types`): Marks a field as carrying both forms of the game's text
+- class `ItemId` (`models._core.types`): An item's id as the game writes it (``ArcBallOmega``)
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
 
