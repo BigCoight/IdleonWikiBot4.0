@@ -88,6 +88,21 @@ Resolving, joining and validating belong to repositories and the override loader
 
 Every subject's joins, override reads and validations move into its repositories and loaders in the same pass.
 
+## Part four: repositories and models, in the same pass
+
+Measured 2026-10-27, each fixed while the subject's repositories are open:
+
+- **Dead casts.** `Count` is already `int` and `Numeric` `float` (`models/_core/types.py`), so `int(step.level)`, `float(step.price)` and the 26 `int(str(...))` / 8 `float(str(...))` in repositories go.
+- **Sentinels read once.** A typed `Unreachable` (or similar) number beside `MaybeNumeric` reads the game's "nothing reaches this" values (`worship_rules_repo`'s `{"999", "9999"}`) for every field; no repository parses its own.
+- **Named server and section codes.** `zipped(fields, ("I", "B", "A"))`, `COMPANION_ID = 0`: the server document's fields and column positions get names where the game's other sections get theirs (`section_indexes`).
+- **Shared code lives in `repos/_core`**, not in another repository's module (`add_offers(repo, rows, fields, payload, model)`, called across repositories).
+- **One-row repositories**: `RulesRepository` owns the single key; the 25 `ONLY = "..."` constants go.
+- **No test hooks in production classes**: the 5 `history_root: ClassVar` go; a fixture points the history folder once.
+- **Problems from declarations**: the 298 hand-written `self.version.problem(f"...")` become the declared requirements of the subject design, with one message form.
+- **Typed section reads**: the 305 raw `self.section(...)` reads in 253 files return their section's model, ending the casts downstream.
+- **Docstrings that say something**: the 47 that only repeat the class name (`"""TournamentShopItem."""`) say what the rows are and where they come from.
+- **The near-identical `own_curve`s** (58 model files) fold into `LevelCurve` with the scaling functions (part one).
+
 ## How to test (the maintainer, 2026-10-27: the tasks ran a lot of useless tests after every change)
 
 - **After each change:** ruff and mypy on the touched files, and only the tests of the subject or repository changed (its own test module, found by name or by `git grep` for the module it tests). Nothing else.
