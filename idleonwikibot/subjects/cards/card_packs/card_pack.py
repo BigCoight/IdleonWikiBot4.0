@@ -42,7 +42,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import pack_cards
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
+from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 from idleonwikibot.subjects._core.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card

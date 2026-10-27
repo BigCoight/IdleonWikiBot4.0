@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.models._core.types import GameText
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
-from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
+from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.npcs.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (

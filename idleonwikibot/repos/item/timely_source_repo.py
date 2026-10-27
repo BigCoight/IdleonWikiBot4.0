@@ -9,15 +9,15 @@ from typing import Any, ClassVar
 
 from idleonwikibot.core.store import history
 from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models.events.event_box_table import EventBoxTable
 from idleonwikibot.models.item.timely_source import TimelySource
-from idleonwikibot.models.misc.event_box_table import EventBoxTable
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.events.event_box_table_repo import EventBoxTableRepo
+from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.misc.event_box_table_repo import EventBoxTableRepo
-from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )

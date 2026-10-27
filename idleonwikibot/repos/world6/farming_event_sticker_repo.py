@@ -6,7 +6,9 @@ from idleonwikibot.facts.world6.sticker_depot import STICKER_DEPOT
 from idleonwikibot.models.world6.farming_event_sticker import FarmingEventSticker
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
+from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
+    EventShopUpgradeRepo,
+)
 
 
 class FarmingEventStickerRepo(Repository[FarmingEventSticker]):

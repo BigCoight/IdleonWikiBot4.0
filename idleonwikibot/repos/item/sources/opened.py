@@ -16,10 +16,10 @@ from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
     from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
+    from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo
     from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
-    from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
     from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 
 

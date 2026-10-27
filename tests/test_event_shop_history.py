@@ -9,7 +9,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import capture
 from idleonwikibot.core.store.event_shop import edition, read_edition
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.event_shop_history_repo import EventShopHistoryRepo
+from idleonwikibot.repos.events.event_shop_history_repo import EventShopHistoryRepo
 
 FACTS = {
     "event_screen": {"lineup": [2, 0]},

@@ -57,6 +57,9 @@ from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
+from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
+from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
@@ -72,9 +75,7 @@ from idleonwikibot.repos.item.sources.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
-from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -85,7 +86,6 @@ from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo

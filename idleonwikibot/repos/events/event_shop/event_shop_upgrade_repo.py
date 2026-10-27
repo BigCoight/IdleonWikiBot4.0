@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.event_shop_upgrade import EventShopUpgrade
+from idleonwikibot.models.events.event_shop.event_shop_upgrade import EventShopUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place

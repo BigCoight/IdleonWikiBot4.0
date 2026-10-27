@@ -11,15 +11,15 @@ from typing import Any
 
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.misc.event_box_table import (
+from idleonwikibot.models.events.event_box_table import (
     BoxAmount,
     BoxCounts,
     BoxRow,
     EventBoxTable,
 )
 from idleonwikibot.repos._core.overrides import load
-from idleonwikibot.repos.misc.event_box_fold import BoxRefused
-from idleonwikibot.repos.misc.event_box_table_repo import EventBoxTableRepo
+from idleonwikibot.repos.events.event_box_fold import BoxRefused
+from idleonwikibot.repos.events.event_box_table_repo import EventBoxTableRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 
 #: The scene names the opening code tests, as a page names them.

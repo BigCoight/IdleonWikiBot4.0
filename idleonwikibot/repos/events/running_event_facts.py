@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION, as_record
 from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
-from idleonwikibot.models.misc.running_event import RunningEvent
+from idleonwikibot.models.events.running_event import RunningEvent
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

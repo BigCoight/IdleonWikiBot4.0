@@ -14,7 +14,7 @@ from idleonwikibot.core.store.event_shop import (
     WIDTH,
     edition,
 )
-from idleonwikibot.models.misc.event_shop_history import (
+from idleonwikibot.models.events.event_shop_history import (
     EventShopEdition,
     EventShopHistory,
 )

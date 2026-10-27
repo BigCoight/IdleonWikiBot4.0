@@ -22,13 +22,13 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
     from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+    from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
+    from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
     from idleonwikibot.repos.item.sources import Found, Namer
-    from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-    from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.talent.talent_repo import TalentRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo

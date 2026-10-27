@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
-from idleonwikibot.models.misc.event_shop_lineup_slot import EventShopLineupSlot
+from idleonwikibot.models.events.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
+from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
+    EventShopUpgradeRepo,
+)
 
 
 class EventShopLineupRepo(Repository[EventShopLineupSlot]):

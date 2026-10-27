@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.store import history
-from idleonwikibot.models.misc.event_box_table import (
+from idleonwikibot.models.events.event_box_table import (
     BoxAmount,
     BoxMilestone,
     BoxOverride,

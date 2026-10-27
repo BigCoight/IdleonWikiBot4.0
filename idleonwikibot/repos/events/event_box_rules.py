@@ -39,8 +39,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from idleonwikibot.models.misc.event_box_outcome import BoxRarePrize, EventBoxOutcome
-from idleonwikibot.models.misc.event_box_table import BoxOpening
+from idleonwikibot.models.events.event_box_outcome import BoxRarePrize, EventBoxOutcome
+from idleonwikibot.models.events.event_box_table import BoxOpening
 
 _V = r"[\w$]+"
 

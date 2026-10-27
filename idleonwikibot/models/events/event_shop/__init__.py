@@ -1,0 +1,1 @@
+"""Models: Events / Event Shop."""

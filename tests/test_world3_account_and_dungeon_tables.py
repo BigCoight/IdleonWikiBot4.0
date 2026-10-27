@@ -16,9 +16,11 @@ from idleonwikibot.models._core.types import GameText
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
+from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
+    EventShopUpgradeRepo,
+)
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
-from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo

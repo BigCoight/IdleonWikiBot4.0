@@ -19,8 +19,8 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
-from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
+from idleonwikibot.repos.events.birthday_card_repo import BirthdayCardRepo
+from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
 
 
 def _drops(source: Source) -> list[dict[str, Any]]:

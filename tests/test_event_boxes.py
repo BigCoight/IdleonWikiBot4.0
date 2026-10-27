@@ -9,7 +9,7 @@ from collections.abc import Callable
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.event_boxes import read_event_boxes
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
+from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 
 OPENED = 'a.engine.getGameAttribute("OptionsListAccount")[25]'
 ITEM = "a.engine.gameAttributes.h.DummyText2"

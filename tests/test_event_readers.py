@@ -17,9 +17,9 @@ from idleonwikibot.facts.misc.event_state import (
     read_jackpot_pity,
 )
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
-from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
-from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
+from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
+from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRepo
+from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
 

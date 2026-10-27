@@ -8,7 +8,7 @@ from typing import Any, ClassVar
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
 from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
-from idleonwikibot.models.misc.event_pet_era import EventPetEra
+from idleonwikibot.models.events.event_pet_era import EventPetEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.history_runs import runs, stored

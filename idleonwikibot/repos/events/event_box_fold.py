@@ -32,8 +32,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from idleonwikibot.core.wiki.numbers import whole_or_float
-from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
-from idleonwikibot.models.misc.event_box_table import (
+from idleonwikibot.models.events.event_box_outcome import EventBoxOutcome
+from idleonwikibot.models.events.event_box_table import (
     BoxAmount,
     BoxCountBand,
     BoxCounts,
@@ -46,9 +46,9 @@ from idleonwikibot.models.misc.event_box_table import (
     BoxSpawnCount,
     EventBoxTable,
 )
-from idleonwikibot.repos.misc import event_box_counts as counts
-from idleonwikibot.repos.misc.event_box_counts import Span
-from idleonwikibot.repos.misc.event_box_rules import IsMonster, classify
+from idleonwikibot.repos.events import event_box_counts as counts
+from idleonwikibot.repos.events.event_box_counts import Span
+from idleonwikibot.repos.events.event_box_rules import IsMonster, classify
 
 
 class BoxRefused(ValueError):

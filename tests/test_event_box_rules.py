@@ -5,9 +5,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.misc.event_box_outcome import BoxRarePrize, EventBoxOutcome
-from idleonwikibot.models.misc.event_box_table import BoxOpening
-from idleonwikibot.repos.misc.event_box_rules import _rare, classify
+from idleonwikibot.models.events.event_box_outcome import BoxRarePrize, EventBoxOutcome
+from idleonwikibot.models.events.event_box_table import BoxOpening
+from idleonwikibot.repos.events.event_box_rules import _rare, classify
 
 
 def is_monster(internal: str) -> bool:

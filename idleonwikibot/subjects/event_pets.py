@@ -18,11 +18,11 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.misc.event_pet_era import EventPetEra
+from idleonwikibot.models.events.event_pet_era import EventPetEra
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.events.event_pet_history_repo import EventPetHistoryRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.misc.event_pet_history_repo import EventPetHistoryRepo
 
 
 def _editions() -> dict[str, dict[str, Any]]:
