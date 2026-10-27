@@ -195,3 +195,14 @@ def test_a_screen_by_its_own_name_and_the_slot_its_item_is_tested_against() -> N
         used_slot(shop, raw, "Quest39")
     with pytest.raises(FactNotFound, match="matched 2 behaviours, wanted 1"):
         one_screen(root, raw, Screen())
+
+
+def test_a_pushed_list_past_its_first_place_as_whole_numbers() -> None:
+    source = BUNDLE.replace('this._GenINFO.push("a,b,c")', "this._DL1=[],this._DL1.push(0),this._DL1.push(4e1),this._DL1.push(7),this._GenINFO.push(this._DL1)")
+    record, refused = read(Pieces(
+        anchor=Literal("_Lv."),
+        pieces=('this._GenINFO[$costs].split(",")[$_] + ("_Lv." + $$$)',),
+        holes={"costs": Pushed(skip=1, whole=True)},
+    ), source)
+    assert refused == {}
+    assert record == {"costs": [40, 7]}

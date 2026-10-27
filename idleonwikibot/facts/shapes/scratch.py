@@ -37,12 +37,17 @@ class Pushed:
     as the bundle writes it, for a value the game computes; ``shaped`` is a
     pattern that code must match, so a push that moved is a refusal, not
     another entry. ``index`` also gives the index itself, under that name.
+    ``skip`` leaves out a pushed list's first entries: the place a list keeps
+    before its first real one. ``whole`` reads each pushed number as a whole
+    number, as ``1e4`` is written for ``10000``.
     """
 
     split: str | None = None
     code: bool = False
     shaped: str | None = None
     index: str | None = None
+    skip: int = 0
+    whole: bool = False
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -72,6 +77,12 @@ class Pushed:
             if self.code:
                 return text_of(pushed, source)
         literal = pushed_at(prototype, source, index)
+        if self.skip:
+            if not isinstance(literal, list) or len(literal) <= self.skip:
+                raise FactNotFound(f"_GenINFO[{index}] is pushed `{literal!r}`, not a list past its first {self.skip}")
+            literal = literal[self.skip:]
+        if self.whole:
+            return _whole(literal, index)
         if self.split is None:
             return literal
         if not isinstance(literal, str):
@@ -107,3 +118,16 @@ def resolved(
         if hole.index is not None:
             read[hole.index] = value
     return read
+
+
+def _whole(pushed: Any, index: int) -> Any:
+    """``pushed``, a number or a list of them, each as a whole number.
+
+    Raises:
+        FactNotFound: If one is not a whole number.
+    """
+    listed = pushed if isinstance(pushed, list) else [pushed]
+    if not all(isinstance(one, int | float) and not isinstance(one, bool) and float(one).is_integer() for one in listed):
+        raise FactNotFound(f"_GenINFO[{index}] is pushed `{pushed!r}`, not whole numbers")
+    whole = [int(one) for one in listed]
+    return whole if isinstance(pushed, list) else whole[0]
