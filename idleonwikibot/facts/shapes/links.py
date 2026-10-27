@@ -10,6 +10,7 @@ each hole matched is logged with its span, so a trace places the values.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from tree_sitter import Node
@@ -146,3 +147,33 @@ def climb(node: Node, through: frozenset[str] | set[str]) -> Node:
     while node.parent is not None and node.parent.type in through:
         node = node.parent
     return node
+
+
+@dataclass(frozen=True, slots=True)
+class KindRule:
+    """A hole: :func:`kind_rule` of its code, which must list numbers per kind
+    and give ranges."""
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        rule = kind_rule(node)
+        if rule is None or not rule["listed"] or not rule["ranges"]:
+            raise HoleRefused(f"`{text(node)[:60]}` is no rule giving a kind by a number")
+        return rule
+
+    def describe(self) -> str:
+        return "a rule giving a kind by a number"
+
+
+@dataclass(frozen=True, slots=True)
+class Listed:
+    """A hole: the links ``subject == n || ... ? kind : rest`` from its code,
+    merged (:func:`keyed_links`, :func:`merged`)."""
+
+    by_kind: bool = True
+
+    def read(self, node: Canon) -> dict[str, list[float]]:
+        links, _rest = keyed_links(node)
+        return merged(links, by_kind=self.by_kind)
+
+    def describe(self) -> str:
+        return "links of a kind to the numbers given it"

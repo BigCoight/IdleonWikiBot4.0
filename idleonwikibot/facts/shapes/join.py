@@ -139,3 +139,27 @@ class Either:
                 return self.second(node, source)
             except FactNotFound as other:
                 raise FactNotFound(f"{error}; and {other}") from other
+
+
+@dataclass(frozen=True, eq=False)
+class Read:
+    """The node the part is pointed at, read whole by ``hole``: a branch's
+    expression that is one value. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If the hole refuses the code.
+    """
+
+    hole: Any
+
+    def __call__(self, node: Node, source: bytes) -> Any:
+        # Imported here: anchors and holes import the join's neighbours.
+        from idleonwikibot.facts.shapes.anchors import canonical_of
+        from idleonwikibot.facts.shapes.holes import HoleRefused
+
+        reading = getattr(self.hole, "read_from", None)
+        code = canonical_of(node)
+        try:
+            return reading(code, source) if reading is not None else self.hole.read(code)
+        except HoleRefused as error:
+            raise FactNotFound(str(error)) from error
