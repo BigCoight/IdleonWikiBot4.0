@@ -24,17 +24,17 @@ from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.repos._core.rule_text import readable
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
-    SpelunkingChapterRepo,
-)
 from idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts import (
     KillroyRoomUpgradeFacts,
 )
 from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo import (
     KillroySkullShopRepo,
 )
-from idleonwikibot.subjects.spelunking.tables import spelunking_chapter_rows
+from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
+    SpelunkingChapterRepo,
+)
 from idleonwikibot.subjects.world_2.killroy import killroy
+from idleonwikibot.subjects.world_7.spelunking.tables import spelunking_chapter_rows
 
 GA = "a.engine.getGameAttribute"
 OLA = f'{GA}("OptionsListAccount")'

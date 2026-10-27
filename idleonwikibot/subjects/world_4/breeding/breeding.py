@@ -44,8 +44,6 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
-from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
-from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world_4.breeding.breeding_egg_rarity_facts import (
     BreedingEggRarityFacts,
 )
@@ -62,6 +60,12 @@ from idleonwikibot.repos.world_4.breeding.breeding_territory_fight_repo import (
 )
 from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo import (
     BreedingArenaBonusRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
+    MenagerieRules,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
+    MenagerieUnlockRepo,
 )
 from idleonwikibot.subjects._core.shared import monster_name
 from idleonwikibot.subjects.world_4.breeding.breeding_tables import mobs, upgrades

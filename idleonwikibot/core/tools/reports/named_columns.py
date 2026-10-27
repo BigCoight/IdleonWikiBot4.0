@@ -40,8 +40,10 @@ from idleonwikibot.core.tools.reports.unnamed_columns import PLACEHOLDER, row_mo
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models.items.stamp_item import StampData
-from idleonwikibot.models.world7.spelunking.chapter import SpelunkingChapterBonus
 from idleonwikibot.models.world_2.post_office.post_office_order import PostOfficeExtra
+from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
+    SpelunkingChapterBonus,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.registry import all_repositories
 

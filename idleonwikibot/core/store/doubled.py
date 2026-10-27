@@ -33,10 +33,10 @@ def _lore_bosses(version: str, sections_root: Path = SECTIONS_ROOT) -> int:
     names tunnels past its last one (``Name11``) with no rocks in them."""
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.repos._core.version import Version
-    from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+    from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
         SpelunkingDiscoveryRepo,
     )
-    from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
+    from idleonwikibot.repos.world_7.spelunking.spelunking_tunnel_repo import (
         SpelunkingTunnelRepo,
     )
 

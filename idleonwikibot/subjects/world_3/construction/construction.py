@@ -45,10 +45,6 @@ from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
-from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
-from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
-from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world_3.construction.basic_cog_repo import (
     BasicCogBodyFacts,
@@ -77,6 +73,16 @@ from idleonwikibot.repos.world_3.construction.tiny_cog_bonus_facts import (
 from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
+    JellyObstructionRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
+    MenagerieUnlockRepo,
+)
+from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
+    ResearchGridBonusRepo,
+)
+from idleonwikibot.repos.world_7.research.research_shape_repo import ResearchShapeRepo
 
 
 def _board(source: Source, kind: str) -> list[list[Any]]:

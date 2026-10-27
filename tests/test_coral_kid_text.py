@@ -1,6 +1,6 @@
 """Coral Kid upgrade texts: running totals left out, the upgrade's own value kept."""
 
-from idleonwikibot.subjects.coral_reef import _without_saved
+from idleonwikibot.subjects.world_7.coral_reef.coral_reef import _without_saved
 
 
 def test_a_total_bonus_tail_is_left_out():

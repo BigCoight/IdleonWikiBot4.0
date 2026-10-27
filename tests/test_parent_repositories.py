@@ -10,7 +10,6 @@ from __future__ import annotations
 from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
-from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo import (
     DungeonItemRepo,
 )
@@ -25,6 +24,9 @@ from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo impo
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_repo import MonumentRepo
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo import (
     MonumentUnlockRepo,
+)
+from idleonwikibot.repos.world_7.coral_reef.coral_kid.coral_kid_upgrade_repo import (
+    CoralKidUpgradeRepo,
 )
 
 

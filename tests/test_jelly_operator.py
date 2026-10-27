@@ -23,9 +23,15 @@ from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
-from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
-from idleonwikibot.subjects import jelly_operator
+from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import (
+    SHAPES,
+    JellyCellRepo,
+)
+from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
+    NAMES,
+    JellyObstructionRepo,
+)
+from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
 
 JO = "q._customBlock_JellyOperation"
 DNSM = 'a.engine.getGameAttribute("DNSM")'

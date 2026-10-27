@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
+from idleonwikibot.models.world_7.zenith_market.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.repos._core.places import Place
 
 #: The purchase's level, and one column of its row.

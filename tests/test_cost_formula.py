@@ -33,11 +33,6 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 )
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
-from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
-from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
-from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
@@ -61,7 +56,21 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts
 from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
     SummoningUpgradeRepo,
 )
-from idleonwikibot.subjects import clamworks, coral_reef, jelly_operator, zenith_market
+from idleonwikibot.repos.world_7.coral_reef.coral_reef_upgrade_repo import (
+    CoralReefUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
+    JellyUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import (
+    SushiStationUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
+    ZenithMarketUpgradeRepo,
+)
 from idleonwikibot.subjects.account.gem_shop import gemshop
 from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
@@ -73,6 +82,10 @@ from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
 from idleonwikibot.subjects.world_4.cooking import cooking
 from idleonwikibot.subjects.world_5.gaming import gaming
+from idleonwikibot.subjects.world_7.coral_reef import coral_reef
+from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
+from idleonwikibot.subjects.world_7.the_clamworks import clamworks
+from idleonwikibot.subjects.world_7.zenith_market import zenith_market
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

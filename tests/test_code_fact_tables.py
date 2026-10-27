@@ -16,15 +16,6 @@ from idleonwikibot.repos.account.pets.companion_food_facts import CompanionFoodF
 from idleonwikibot.repos.talents.classes.master_class_task_facts import (
     MasterClassTaskFacts,
 )
-from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
-from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
-from idleonwikibot.repos.world7.gallery_slot_grade_facts import GallerySlotGradeFacts
-from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
-    MineheadOpponentFightRepo,
-)
-from idleonwikibot.repos.world7.nametag_deposit_facts import NametagDepositFacts
 from idleonwikibot.repos.world_1.colosseum.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.world_1.dungeons.frog_cauldron_stage_facts import (
     FrogCauldronStageFacts,
@@ -53,6 +44,21 @@ from idleonwikibot.repos.world_5.gaming.gaming_snail_rank_facts import (
     GamingSnailRankFacts,
 )
 from idleonwikibot.repos.world_5.gaming.msa_bonus_facts import MsaBonusFacts
+from idleonwikibot.repos.world_7.coral_reef.coral_reef_fill_facts import (
+    CoralReefFillFacts,
+)
+from idleonwikibot.repos.world_7.gallery.gallery_slot_grade_facts import (
+    GallerySlotGradeFacts,
+)
+from idleonwikibot.repos.world_7.gallery.nametag_deposit_facts import NametagDepositFacts
+from idleonwikibot.repos.world_7.minehead.minehead_opponent_fight_repo import (
+    MineheadOpponentFightRepo,
+)
+from idleonwikibot.repos.world_7.the_button.button_bonus_facts import ButtonBonusFacts
+from idleonwikibot.repos.world_7.the_button.button_press_repo import ButtonPressRepo
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
+)
 
 
 def test_snail_ranks_are_the_gaming_screens_own_list(cut_build: Version) -> None:

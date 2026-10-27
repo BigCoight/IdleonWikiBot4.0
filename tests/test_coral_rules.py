@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.coral_reef import CoralReef
+from idleonwikibot.subjects.world_7.coral_reef.coral_reef import CoralReef
 
 LV = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(427+t)])'
 NEW = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(t-6+616)])'
@@ -95,7 +95,9 @@ def test_singularity_mode_is_its_own_table_and_the_transmute_is_the_games_rule(
     from idleonwikibot.core.wiki.cost_formula import at
     from idleonwikibot.facts.misc.game_math import GAME_MATH
     from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
-    from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
+    from idleonwikibot.repos.world_7.coral_reef.coral_kid.coral_kid_upgrade_repo import (
+        CoralKidUpgradeRepo,
+    )
 
     version = newest()
     source = Source.for_version(version)

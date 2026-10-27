@@ -51,12 +51,6 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.farming.medal_seeds import MedalSeeds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
-    SpelunkingDiscoveryRepo,
-)
-from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
-    SpelunkingTunnelRepo,
-)
 from idleonwikibot.repos.world_6.farming.exotic_market.exotic_market_upgrade_repo import (
     ExoticMarketUpgradeRepo,
 )
@@ -73,6 +67,12 @@ from idleonwikibot.repos.world_6.farming.stickers.farming_event_sticker_repo imp
 )
 from idleonwikibot.repos.world_6.farming.stickers.farming_sticker_repo import (
     FarmingStickerRepo,
+)
+from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
+    SpelunkingDiscoveryRepo,
+)
+from idleonwikibot.repos.world_7.spelunking.spelunking_tunnel_repo import (
+    SpelunkingTunnelRepo,
 )
 
 #: The name the game gives its unfilled Exotic Market rows.

@@ -605,9 +605,9 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.meritocracy_bonus_repo:WIDTH"
+key = "idleonwikibot.repos.world_7.meritocracy.meritocracy_bonus_repo:WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.meritocracy_bonus_repo:MeritocracyBonusRepo"
+check = "idleonwikibot.repos.world_7.meritocracy.meritocracy_bonus_repo:MeritocracyBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
@@ -1470,104 +1470,104 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.button_press_repo:PRESSES"
+key = "idleonwikibot.repos.world_7.the_button.button_press_repo:PRESSES"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.button_press_repo:PRESSES_MADE"
+key = "idleonwikibot.repos.world_7.the_button.button_press_repo:PRESSES_MADE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_fill_repo:FIRST_LEVEL"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo:FIRST_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_fill_repo:FIT_TO"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo:FIT_TO"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_fill_repo:PAGE_LENGTH"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo:PAGE_LENGTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_fill_repo:SAVE_LENGTH"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo:SAVE_LENGTH"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:PAGE"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_scurge_upgrade_repo:PAGE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:SCURGE_PAGE"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_scurge_upgrade_repo:SCURGE_PAGE"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:SENTINEL"
+key = "idleonwikibot.repos.world_7.the_clamworks.clamworks_scurge_upgrade_repo:SENTINEL"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.coral_reef_fill_facts:TRIED"
+key = "idleonwikibot.repos.world_7.coral_reef.coral_reef_fill_facts:TRIED"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.coral_reef_fish_repo:NO_MAP"
+key = "idleonwikibot.repos.world_7.coral_reef.coral_reef_fish_repo:NO_MAP"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.world7.coral_reef_fish_repo:CoralReefFishRepo"
+repo = "idleonwikibot.repos.world_7.coral_reef.coral_reef_fish_repo:CoralReefFishRepo"
 field = "map_id"
 sentinels = [999]
 
 [[constant]]
-key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:FIRST_SHRINE"
+key = "idleonwikibot.repos.world_7.coral_reef.dancing_coral.dancing_coral_upgrade_repo:FIRST_SHRINE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:SHRINE_NAME"
+key = "idleonwikibot.repos.world_7.coral_reef.dancing_coral.dancing_coral_upgrade_repo:SHRINE_NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.legend_talent_fill_repo:PER_LEVEL"
+key = "idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo:PER_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.menagerie_rules:BOOSTS"
+key = "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules:BOOSTS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.menagerie_rules:MISSIONS"
+key = "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules:MISSIONS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.menagerie_rules:RANKS_SEARCHED"
+key = "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules:RANKS_SEARCHED"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.menagerie_rules:UNLOCKS"
+key = "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules:UNLOCKS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.minehead_upgrade_fill_repo:MOST_LISTED"
+key = "idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo:MOST_LISTED"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1606,32 +1606,32 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.research_lens_fill_repo:KALEIDOSCOPE"
+key = "idleonwikibot.repos.world_7.research.research_lens_fill_repo:KALEIDOSCOPE"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:PAGES_COLUMN"
+key = "idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo:PAGES_COLUMN"
 kind = "game-claim"
-check = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:SpelunkingChapterRepo"
+check = "idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo:SpelunkingChapterRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:PLACES"
+key = "idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo:PLACES"
 kind = "bot-parameter"
 note = "decimal places the bot rounds a fitted value to"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:SLOTS"
+key = "idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo:SLOTS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.sushi_upgrade_fills_repo:COUNTS"
+key = "idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo:COUNTS"
 kind = "bot-parameter"
 note = "the save slot the bot binds the station's own count to when it runs the game's rule"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.sushi_upgrade_fills_repo:LEVEL"
+key = "idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo:LEVEL"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -1715,7 +1715,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.clamworks:PROMOTIONS"
+key = "idleonwikibot.subjects.world_7.the_clamworks.clamworks:PROMOTIONS"
 kind = "wiki-choice"
 note = "how many promotions the wiki's table draws past the game's rows"
 
@@ -1738,11 +1738,11 @@ key = "idleonwikibot.subjects.world_4.cooking.cooking:MASTERY_POINTS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.coral_reef:ANEMONE"
+key = "idleonwikibot.subjects.world_7.coral_reef.coral_reef:ANEMONE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.coral_reef:PILLAR"
+key = "idleonwikibot.subjects.world_7.coral_reef.coral_reef:PILLAR"
 kind = "pending"
 
 [[constant]]
@@ -1810,20 +1810,20 @@ key = "idleonwikibot.subjects.world_2.island_expeditions.islands:SHIMMERS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.jelly_operator:FRAMES"
+key = "idleonwikibot.subjects.world_7.jelly_operation.jelly_operator:FRAMES"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.jelly_operator:NO_LIMIT"
+key = "idleonwikibot.subjects.world_7.jelly_operation.jelly_operator:NO_LIMIT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.world7.jelly_upgrade_repo:JellyUpgradeRepo"
+repo = "idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo:JellyUpgradeRepo"
 field = "max_level"
 sentinels = [9999]
 
 [[constant]]
-key = "idleonwikibot.subjects.jelly_operator:TIERED_MOST"
+key = "idleonwikibot.subjects.world_7.jelly_operation.jelly_operator:TIERED_MOST"
 kind = "bot-parameter"
 note = "the most levels an upgrade may have and still get a table of every level"
 
@@ -1860,19 +1860,19 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.minehead:CLOUD"
+key = "idleonwikibot.subjects.world_7.minehead.minehead:CLOUD"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.minehead:EMPORIUM"
+key = "idleonwikibot.subjects.world_7.minehead.minehead:EMPORIUM"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.minehead:SUPER_BIT"
+key = "idleonwikibot.subjects.world_7.minehead.minehead:SUPER_BIT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.multi_meritocracy:FIRST_BONUS"
+key = "idleonwikibot.subjects.world_7.meritocracy.multi_meritocracy:FIRST_BONUS"
 kind = "pending"
 
 [[constant]]
@@ -1956,11 +1956,11 @@ kind = "bot-parameter"
 note = "how many upgrade levels the tables show"
 
 [[constant]]
-key = "idleonwikibot.subjects.spelunking.shop:LOCKED"
+key = "idleonwikibot.subjects.world_7.spelunking.shop:LOCKED"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.spelunking.shop:SHOP_TEXT"
+key = "idleonwikibot.subjects.world_7.spelunking.shop:SHOP_TEXT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1975,11 +1975,11 @@ field = "max_level"
 sentinels = [9999]
 
 [[constant]]
-key = "idleonwikibot.subjects.sushi_station:SUSHI_NO_LIMIT"
+key = "idleonwikibot.subjects.world_7.sushi_station.sushi_station:SUSHI_NO_LIMIT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.world7.sushi_station_upgrade_repo:SushiStationUpgradeRepo"
+repo = "idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo:SushiStationUpgradeRepo"
 field = "max_level"
 sentinels = [9999]
 

@@ -59,8 +59,15 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     import re
 
     from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-    from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
-    from idleonwikibot.repos.world7.menagerie_rules import INPUTS, RANK, expression, run
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
+        MenagerieBoostRepo,
+    )
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import (
+        INPUTS,
+        RANK,
+        expression,
+        run,
+    )
 
     loader = Loader.for_version(cut())
     rules = loader.get(MenagerieBoostRepo).fact(MENAGERIE_RULES)

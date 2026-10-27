@@ -21,9 +21,13 @@ from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
-from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
-from idleonwikibot.subjects import sushi_station
+from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import (
+    SushiKnowledgeBonusRepo,
+)
+from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
+    SushiUpgradeFillsRepo,
+)
+from idleonwikibot.subjects.world_7.sushi_station import sushi_station
 
 ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
 
@@ -156,7 +160,7 @@ def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> N
 
 
 def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
+    from idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo import (
         MineheadUpgradeFillRepo,
     )
 

@@ -18,7 +18,6 @@ from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
@@ -28,6 +27,9 @@ from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
 )
 from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
     SailingShipFrameFacts,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
 )
 
 
@@ -123,7 +125,9 @@ def test_the_last_ship_frame_waits_on_the_square_and_the_unlock(cut_source: Sour
 
 
 def test_the_menagerie_adds_two_named_legend_talents(cut_source: Source) -> None:
-    from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
+    from idleonwikibot.repos.world_7.legend_talents.legend_talent_repo import (
+        LegendTalentRepo,
+    )
 
     talents = {one.name: one for one in rows(cut_source, LegendTalentRepo)}
     assert len([name for name in talents if name != "filler"]) == 42
@@ -147,7 +151,7 @@ def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(cut_source:
 def test_a_legend_talent_shows_the_menagerie_max_level_and_the_unlock_that_adds_it(cut_source: Source) -> None:
     import json
 
-    from idleonwikibot.subjects.legend_talents import LegendTalents
+    from idleonwikibot.subjects.world_7.legend_talents.legend_talents import LegendTalents
 
     rows = {r["name"]: r for r in json.loads(LegendTalents(cut_source, cut_source.version.version).page().text)["_tables"]["talents"]["rows"]}
     # Raised by the Menagerie alone, and by a Research Grid square and the Menagerie.

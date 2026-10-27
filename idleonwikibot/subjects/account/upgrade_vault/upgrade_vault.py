@@ -43,7 +43,9 @@ from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
+from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
+    MineheadGlimboTradeRepo,
+)
 from idleonwikibot.subjects.bonuses import grant_entries
 
 

@@ -9,7 +9,10 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.jelly_upgrade_repo import UPGRADE_ORDER, JellyUpgradeRepo
+from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
+    UPGRADE_ORDER,
+    JellyUpgradeRepo,
+)
 
 BuildVersion = Callable[[list[list[str]], list[str]], Version]
 
