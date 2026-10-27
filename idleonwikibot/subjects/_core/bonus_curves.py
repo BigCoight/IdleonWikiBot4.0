@@ -15,7 +15,7 @@ from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo
     FountainUpgradeFillRepo,
     upgrade_key,
 )
-from idleonwikibot.subjects.all_systems.bonus_systems import System
+from idleonwikibot.subjects._core.bonus_systems import System
 
 
 @dataclass(frozen=True, slots=True)

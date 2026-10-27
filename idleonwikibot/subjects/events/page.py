@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.subjects._core.editions import payload
 from idleonwikibot.subjects.events.box_text import (
     box_item,
     box_lines,
@@ -44,7 +45,6 @@ from idleonwikibot.subjects.events.box_text import (
     formula,
     ordinal,
 )
-from idleonwikibot.subjects.events.editions import payload
 
 #: The wiki's colours for the six prize tiers, best first.
 TIER_COLOURS = (

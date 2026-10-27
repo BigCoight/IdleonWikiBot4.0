@@ -20,7 +20,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
-from idleonwikibot.subjects.events.editions import currencies
+from idleonwikibot.subjects._core.editions import currencies
 
 #: The Skeleton Key's item id.
 KEY = "Quest120"

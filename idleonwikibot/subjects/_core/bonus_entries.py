@@ -23,8 +23,8 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
     VIALS,
     AlchemyBubbleRepo,
 )
-from idleonwikibot.subjects.all_systems.bonus_curves import GROWTH, fill_curves, row_curve
-from idleonwikibot.subjects.all_systems.bonus_systems import (
+from idleonwikibot.subjects._core.bonus_curves import GROWTH, fill_curves, row_curve
+from idleonwikibot.subjects._core.bonus_systems import (
     System,
     bonus_systems,
     named,

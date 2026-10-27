@@ -17,10 +17,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.all_systems.bonus_curves import row_curve
-from idleonwikibot.subjects.all_systems.bonus_entries import BonusKey, _distinct
+from idleonwikibot.subjects._core.bonus_curves import row_curve
+from idleonwikibot.subjects._core.bonus_entries import BonusKey, _distinct
+from idleonwikibot.subjects._core.bonus_systems import System, bonus_systems, named
 from idleonwikibot.subjects.all_systems.bonus_list import place_label
-from idleonwikibot.subjects.all_systems.bonus_systems import System, bonus_systems, named
 from idleonwikibot.subjects.all_systems.bonuses import _payload
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"

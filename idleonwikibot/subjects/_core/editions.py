@@ -15,8 +15,8 @@ from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
 )
 from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRepo
 from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
-from idleonwikibot.subjects.events.boxes import box_table
-from idleonwikibot.subjects.events.uses import use_table
+from idleonwikibot.subjects._core.boxes import box_table
+from idleonwikibot.subjects._core.uses import use_table
 
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.

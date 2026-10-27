@@ -17,9 +17,10 @@ from idleonwikibot.models.account.guild_bonuses.roll_outcome import AccountTest
 from idleonwikibot.models.account.guild_bonuses.slot_comparison import SlotComparison
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events import event_box_counts as counts
-from idleonwikibot.subjects.events import box_text, editions
+from idleonwikibot.subjects._core import editions
+from idleonwikibot.subjects._core.boxes import box_table
+from idleonwikibot.subjects.events import box_text
 from idleonwikibot.subjects.events import page as events
-from idleonwikibot.subjects.events.boxes import box_table
 
 
 def test_the_subject_is_declared_once_and_built_on_request() -> None:

@@ -13,7 +13,7 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
 )
 from idleonwikibot.repos._core.overrides import load, maps_per_world
 from idleonwikibot.repos._core.places import world_names
-from idleonwikibot.subjects.all_systems.bonus_entries import BonusKey, identity
+from idleonwikibot.subjects._core.bonus_entries import BonusKey, identity
 
 
 def _without_twins(

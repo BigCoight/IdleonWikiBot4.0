@@ -34,7 +34,7 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import (
     StatBonusRepo,
     stat_views,
 )
-from idleonwikibot.subjects.all_systems.bonus_entries import bonus_entries
+from idleonwikibot.subjects._core.bonus_entries import bonus_entries
 from idleonwikibot.subjects.all_systems.bonus_list import listing, stat_list
 
 
