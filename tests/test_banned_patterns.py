@@ -63,9 +63,6 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
 
 #: The files that still hold a banned pattern, with how many times. Only shrinks.
 EXCEPTIONS: dict[str, dict[str, int]] = {
-    "game text round trip": {
-        "subjects/world_2/arcade/arcade.py": 2,
-    },
     "spaced": {
         "core/bonuses/resolve.py": 1,
         "core/cli/wiki_files.py": 1,

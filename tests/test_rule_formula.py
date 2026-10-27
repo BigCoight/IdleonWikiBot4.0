@@ -203,10 +203,14 @@ def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> 
         pytest.skip(f"no extracted build holds {page.read.fact.name}")
     checked = 0
     for label in builds:
+        version = Version(label)
         try:
-            rows = page.rows(Source.for_version(Version(label)))
+            rows = page.rows(Source.for_version(version))
         except (FactMissing, SectionNotFound):
             # Sections extracted before the fact or section existed: the page is held on that build too.
+            continue
+        if not rows and version.warnings:
+            # A View that read nothing recorded why, which holds the page on that build.
             continue
         checked += 1
         assert rows, label

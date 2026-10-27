@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-from pydantic import JsonValue
+from dataclasses import dataclass
 
-from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count
+from idleonwikibot.models._core.types import GameText
+
+#: A stored field's value, typed as its model declares it: the game's text arrives as a GameText.
+StoredValue = GameText | str | float | bool | None
 
 
-class EarlierValue(Model):
+@dataclass(frozen=True)
+class EarlierValue:
     """A field's value before a build changed it, shown through the rotation before that build's first."""
 
-    through: Count
-    before: JsonValue
-    after: JsonValue
-
-    def render(self) -> str:
-        return f"through {self.through}: {self.before!r} -> {self.after!r}"
+    through: int
+    before: StoredValue
+    after: StoredValue

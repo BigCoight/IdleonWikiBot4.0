@@ -44,3 +44,17 @@ def leading_mark(text: str) -> Marked:
     if found is None or (found["mark"] == "}") != (found["unit"] == "x"):
         raise ValueError(f"a bonus text with no leading mark this reader knows: {text!r}")
     return Marked(found["said"].strip(), _UNITS[found["unit"]])
+
+
+class Reworded(NamedTuple):
+    """What a rewording of a bonus's text changed: what it did and its unit, each None where the
+    rewording kept it."""
+
+    said: str | None
+    unit: Unit | None
+
+
+def reworded(before: str, after: str) -> Reworded:
+    """What a bonus's earlier text said that its later text does not, read through its leading mark."""
+    old, new = leading_mark(before), leading_mark(after)
+    return Reworded(old.said if old.said != new.said else None, old.unit if old.unit != new.unit else None)

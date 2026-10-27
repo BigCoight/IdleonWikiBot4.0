@@ -11,7 +11,7 @@ written, None as null. An
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any, Self
+from typing import Any, Self, get_args
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -20,18 +20,21 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.types import ItemId
 
 
-class Row[S: BaseModel](BaseModel):
-    """A row of a table a subject publishes, made from ``S``, a View's or a repository's row (``Row[BaseModel]`` for
-    a row only ever nested in another)."""
+class Row[S: BaseModel = BaseModel](BaseModel):
+    """A row of a table a subject publishes, made from ``S``, a View's or a repository's row."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", alias_generator=to_camel, populate_by_name=True,
                               arbitrary_types_allowed=True)
 
     @classmethod
     def of(cls, one: S, source: Source) -> Self:
-        """The row for one of the table's source rows: its fields of the same names. A row model
-        with a display-only column of its own derives it here, from the typed row."""
-        return cls.model_validate(one, from_attributes=True)
+        """The row for one of the table's source rows: its fields of the same names, a field of
+        rows (one, or a list) made by that row's own ``of``. A row model with a display-only
+        column of its own derives it here, from the typed row."""
+        return cls.model_validate({
+            name: _made(info.annotation, getattr(one, name), source)
+            for name, info in cls.model_fields.items() if hasattr(one, name)
+        })
 
     def published(self, item_name: Callable[[str], str]) -> dict[str, Any]:
         """The row as the data page carries it: its fields by their keys, in field order, those
@@ -41,6 +44,21 @@ class Row[S: BaseModel](BaseModel):
             for name, info in type(self).model_fields.items()
             if info.is_required() or getattr(self, name) != info.get_default(call_default_factory=True)
         }
+
+
+def _nested_row(annotation: Any) -> type[Row] | None:
+    """The row model a field holds, alone or in a list."""
+    for one in (annotation, *get_args(annotation)):
+        if isinstance(one, type) and issubclass(one, Row):
+            return one
+    return None
+
+
+def _made(annotation: Any, value: Any, source: Source) -> Any:
+    nested = _nested_row(annotation)
+    if nested is None:
+        return value
+    return [nested.of(one, source) for one in value] if isinstance(value, list) else nested.of(value, source)
 
 
 def _published(value: Any, item_name: Callable[[str], str]) -> Any:

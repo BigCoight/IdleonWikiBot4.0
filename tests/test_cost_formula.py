@@ -209,9 +209,8 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     checked = 0
     for label in _extracted_builds():
         version = Version(label)
-        try:
-            rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
-        except (FactMissing, SectionNotFound):
+        rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
+        if not rows and version.warnings:  # the View recorded why it read nothing: held on that build
             continue
         scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
         assert sum(1 for row in rows if fitted_curve(row.curve)) == sum(1 for one in scalings if one is not None), label

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import fields
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.part import Reader, RowFields, _declared, entry_reader, said
@@ -24,6 +24,9 @@ from idleonwikibot.core.wiki.table import AtLevel, Board, Notes, Table
 
 class _Declaring:
     """Declares a subject's tables, row by row."""
+
+    #: Whether a table with no ``notes`` of its own takes the subject's notes page.
+    table_notes: ClassVar[bool] = True
 
     if TYPE_CHECKING:
 
@@ -207,7 +210,7 @@ class _Declaring:
         return out
 
     def notes_of(self, table: Table) -> Notes | None:
-        if table.notes is False:
+        if table.notes is False or (table.notes is None and not self.table_notes):
             return None
         if isinstance(table.notes, Notes):
             return table.notes

@@ -188,7 +188,8 @@ class Table:
         caption_anchor: An article's caption= is also an anchor on the page.
         filters: Fields an article may keep rows by (``tab=family``), published
             beside the columns' own.
-        notes: Its notes; the subject's notes page by default, False for none.
+        notes: Its notes: a ``Notes``, a page, False for none; by default the subject's notes
+            page, or none where the subject sets ``table_notes = False``.
         form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly;
             ``text`` for paragraphs, each row its columns' text.
         collapsible, collapsed, sortable: The table folds, starts folded, sorts.
@@ -246,7 +247,7 @@ class Table:
     caption: str = ""
     caption_anchor: bool = False
     filters: Sequence[str] = ()
-    notes: Notes | str | bool = True
+    notes: Notes | str | bool | None = None
     form: str | None = None
     collapsible: bool = False
     collapsed: bool = False
