@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** Start it in a fresh session. |
+| **Status** | **After W101 and W104.** |
 
 **Why this model.** Opus: telling a game value from a code anchor, a bot parameter or a wiki choice across 3,000 literals and 2,000 constants, and finding the read for each game value, is judgement per value.
 

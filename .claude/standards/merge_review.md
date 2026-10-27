@@ -17,6 +17,15 @@ Read the diff (`git diff main...<branch>`), not the change note alone.
 
 A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.
 
+## How a worker tests
+
+Tests are run for what a change touches, not to be safe:
+
+- **After each change:** ruff and mypy on the touched files, and the test module of what was changed.
+- **Once per piece of work** (a subject, an area, a restructure), before its commit: `output-compare`, once.
+- **At a handoff and at ready:** the touched test files of the whole branch, once.
+- **Never the full suite**, and no slow, unrelated test re-run after every edit.
+
 ## The worker's two logs
 
 Every task writes `.claude/logs/<task>.md` before it reports ready:

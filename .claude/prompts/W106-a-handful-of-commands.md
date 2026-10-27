@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **After W105.** |
+| **Status** | **After W102.** |
 
 **Why this model.** Opus: choosing a command surface for 58 commands, which to retire and which to fold, is design the maintainer reviews.
 
