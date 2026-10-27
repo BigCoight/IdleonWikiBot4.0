@@ -41,7 +41,8 @@ from idleonwikibot.facts.shapes.pattern import (
     nearest,
     pattern,
 )
-from idleonwikibot.facts.shapes.scratch import Pushed, resolved
+from idleonwikibot.facts.shapes.record import Layout, Rows, assembled
+from idleonwikibot.facts.shapes.scratch import resolved
 
 #: Kinds that are a run of statements or sequenced values, matched alike.
 RUNS = frozenset({"block", "seq"})
@@ -92,6 +93,8 @@ class Each:
     count: str | None = None
     into: str | None = None
     keyed: str | None = None
+    #: A one-hole piece's values once each, from least to most.
+    distinct: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +137,10 @@ class Pieces:
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
     #: Holes read to confirm the code, and left out of the record.
     checks: tuple[str, ...] = ()
+    #: Holes gathered under one name (:mod:`facts.shapes.record`).
+    layout: Layout = field(default_factory=dict)
+    #: Pairs of holes the code must give one value; the second is left out.
+    agree: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
@@ -141,8 +148,9 @@ class Pieces:
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
-        if set(self.checks) - set(self.holes):
-            raise ValueError(f"checks names {sorted(set(self.checks) - set(self.holes))}, which are not holes")
+        named_here = {*self.checks, *(m for members in self.layout.values() for m in members), *(n for pair in self.agree for n in pair)}
+        if named_here - set(self.holes):
+            raise ValueError(f"checks, layout or agree name {sorted(named_here - set(self.holes))}, which are not holes")
         for piece in self.pieces:
             if isinstance(piece, Each) and piece.arms is not None and piece.arms not in holes_in(pattern(piece.pattern)):
                 raise ValueError(f"arms names {piece.arms}, which is not a hole of {piece.pattern!r}")
@@ -152,6 +160,8 @@ class Pieces:
                 piece.into is None or piece.keyed not in holes_in(pattern(piece.pattern))
             ):
                 raise ValueError(f"keyed names {piece.keyed}: it must be a hole of {piece.pattern!r}, with into")
+            if isinstance(piece, Each) and piece.distinct and len(holes_in(pattern(piece.pattern))) != 1:
+                raise ValueError(f"distinct reads a one-hole piece, not {piece.pattern!r}")
 
     def __call__(self, node: Node, source: bytes) -> Record:
         values = self.values(scopes_of(node, source, self.anchor), source, node)
@@ -177,25 +187,12 @@ class Pieces:
         return self._assembled(values)
 
     def _assembled(self, values: dict[str, Any]) -> dict[str, Any]:
-        """The record in the order the holes are declared, as it is written:
-        a row piece at its first hole, a pushed index before its entry."""
-        rows = {
-            name: piece for piece in self.pieces if isinstance(piece, Each) and piece.into is not None
-            for name in holes_in(pattern(piece.pattern))
-        }
-        record: dict[str, Any] = {}
-        for name, hole in self.holes.items():
-            if name in self.checks:
-                continue
-            piece = rows.get(name)
-            if piece is not None and piece.into is not None:
-                if piece.into not in record:
-                    record[piece.into] = _gathered(piece, values)
-                continue
-            if isinstance(hole, Pushed) and hole.index is not None:
-                record[hole.index] = values[hole.index]
-            record[name] = values[name]
-        return record
+        rows = [
+            Rows(tuple(holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct)
+            for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
+        ]
+        rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
+        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree)
 
     def found(self, trees: list[Canon], source: bytes = b"") -> list[Found]:
         """Each piece's one match, in order.
@@ -218,27 +215,6 @@ class Pieces:
                 known.update(one.values)
             found.append(one)
         return found
-
-
-def _gathered(piece: Each, values: Mapping[str, Any]) -> Any:
-    """An :class:`Each` piece's matches as rows, or keyed by one hole.
-
-    Raises:
-        FactNotFound: If two matches of one key read differently.
-    """
-    names = holes_in(pattern(piece.pattern))
-    rows = [dict(zip(names, one, strict=True)) for one in zip(*(values[name] for name in names), strict=True)]
-    if piece.keyed is None:
-        return rows
-    others = [name for name in names if name != piece.keyed]
-    keyed: dict[Any, Any] = {}
-    for row in rows:
-        value = row[others[0]] if len(others) == 1 else {name: row[name] for name in others}
-        key = row[piece.keyed]
-        if key in keyed and keyed[key] != value:
-            raise FactNotFound(f"{piece.keyed} {key!r} reads {keyed[key]!r} in one match and {value!r} in another")
-        keyed.setdefault(key, value)
-    return keyed
 
 
 def scopes_of(node: Node, source: bytes, anchor: Scope) -> list[Canon]:

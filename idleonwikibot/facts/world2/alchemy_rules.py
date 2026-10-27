@@ -18,13 +18,9 @@ dropped item finds its vial on a roll of 1 to ``vial_dice`` at or above
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
-    FactNotFound,
-    Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
@@ -35,29 +31,6 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyRules
 UNLOCKED = "DNSM.h.CauldStatDN1"
 
 
-def _record(holes: dict[str, Any]) -> Record:
-    """The holes as the record.
-
-    Raises:
-        FactNotFound: If the fixed requirements are not numbered 0, 1, ..., or
-            the vial roll's target counts from another number than its dice.
-    """
-    if holes["at"] != list(range(len(holes["at"]))):
-        raise FactNotFound(f"MaxCauldronQTY: the fixed requirements are numbered {holes['at']}, not 0, 1, ...")
-    if holes["dice"] != holes["against"]:
-        raise FactNotFound(f"the vial roll is 1 to {holes['dice']} but its target counts from {holes['against']}")
-    return {
-        "unlock_fixed": holes["fixed"],
-        "unlock_scale": holes["scale"],
-        "unlock_shift": holes["shift"],
-        "unlock_power": holes["power"],
-        "unlock_growth": holes["growth"],
-        "vial_liquid_per_level": holes["liquid"],
-        "vial_dice": holes["dice"],
-        "vial_max_level": holes["most"],
-    }
-
-
 ALCHEMY_RULES = Fact(
     name="alchemy_rules",
     at=WHOLE_FILE,
@@ -65,19 +38,28 @@ ALCHEMY_RULES = Fact(
     read=Pieces(
         anchor=(Literal("MaxCauldronQTY"), Literal("aVialsOverlay"), Literal("NewVial")),
         pieces=(
-            Each(f"$at == {UNLOCKED} ? $fixed : $_", arms="at"),
-            f"1 + pow($scale * ({UNLOCKED} - $shift), $power) * pow($growth, {UNLOCKED} - $shift)",
-            "$level == 0 ? CustomLists.h.AlchemyVialQTYreq[$_] : $liquid * $_",
-            Same("$most > CauldronInfo[4][this._DN4]"),
-            "$_._VialRNG = random.randomInt(1, $dice)",
+            Each(f"$at == {UNLOCKED} ? $unlock_fixed : $_", arms="at"),
+            f"1 + pow($unlock_scale * ({UNLOCKED} - $unlock_shift), $unlock_power) * pow($unlock_growth, {UNLOCKED} - $unlock_shift)",
+            "$level == 0 ? CustomLists.h.AlchemyVialQTYreq[$_] : $vial_liquid_per_level * $_",
+            Same("$vial_max_level > CauldronInfo[4][this._DN4]"),
+            "$_._VialRNG = random.randomInt(1, $vial_dice)",
             Same("round($against - CustomLists.h.AlchemyVialItemsPCT[$_])"),
         ),
         holes={
-            "at": Int(), "fixed": Number(), "scale": Number(), "shift": Number(),
-            "power": Number(), "growth": Number(), "level": Code(), "liquid": Number(),
-            "most": Number(), "dice": Number(), "against": Number(),
+            "unlock_fixed": Number(),
+            "unlock_scale": Number(),
+            "unlock_shift": Number(),
+            "unlock_power": Number(),
+            "unlock_growth": Number(),
+            "vial_liquid_per_level": Number(),
+            "vial_dice": Number(),
+            "vial_max_level": Number(),
+            "at": Int(),
+            "level": Code(),
+            "against": Number(),
         },
-        record=_record,
+        checks=("at", "level"),
+        agree=(("vial_dice", "against"),),
     ),
     gives=AlchemyRules,
 )

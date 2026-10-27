@@ -19,17 +19,11 @@ the bonus.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {name: value if name == "tenteyecle_talent" else float(value) for name, value in holes.items()}
 
 
 class TesseractRulesRecord(Model):
@@ -66,7 +60,6 @@ TESSERACT_RULES = Fact(
             "prisma_mult_base": Number(), "charge_floor": Number(), "charge_start": Number(),
             "charge_bonus_cap": Number(), "tenteyecle_talent": Int(), "cosmos_base": Number(),
         },
-        record=_record,
     ),
     gives=TesseractRulesRecord,
 )

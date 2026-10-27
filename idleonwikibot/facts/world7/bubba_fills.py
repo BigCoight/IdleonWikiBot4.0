@@ -13,9 +13,7 @@ at ``discounts``::
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Cases, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
@@ -23,16 +21,6 @@ from idleonwikibot.models._core.base import Model
 
 #: The bonus of the upgrade Buyer Grin's Happiness grows with.
 BONUS = 'Bubbastuff("TotUpgBonus", 5, 0)'
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    """``{"pats_cap", "happiness_half", "happiness_most", "discounts"}``."""
-    return {
-        "pats_cap": holes["pats_cap"],
-        "happiness_half": holes["happiness_half"],
-        "happiness_most": holes["happiness_most"],
-        "discounts": sorted(holes["discounts"]),
-    }
 
 
 class BubbaFillsRecord(Model):
@@ -62,9 +50,8 @@ BUBBA_FILLS = Fact(
             "pats_cap": Number(),
             "happiness_half": Number(),
             "happiness_most": Number(),
-            "discounts": Cases(),
+            "discounts": Cases(sort=True),
         },
-        record=_record,
     ),
     gives=BubbaFillsRecord,
 )

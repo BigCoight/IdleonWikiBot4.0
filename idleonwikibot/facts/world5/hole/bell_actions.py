@@ -16,7 +16,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Strings, Text
+from idleonwikibot.facts.shapes.composite import Strings
+from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 

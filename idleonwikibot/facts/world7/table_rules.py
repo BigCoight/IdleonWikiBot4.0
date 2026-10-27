@@ -36,7 +36,8 @@ from idleonwikibot.core.extract.rule_expressions import (
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, Within
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import Int
 
 
 def function_rule(body: Node, source: bytes) -> dict[str, object]:

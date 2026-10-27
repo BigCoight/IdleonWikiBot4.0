@@ -83,7 +83,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/facts/item/anvil_recipe_unlocks.py": 700,
     "idleonwikibot/facts/misc/event_minigames.py": 627,
     "idleonwikibot/facts/shapes/fills.py": 416,
-    "idleonwikibot/facts/shapes/holes.py": 480,
     "idleonwikibot/facts/shapes/offer.py": 456,
     "idleonwikibot/facts/world5/hole/justice_rules.py": 661,
     "idleonwikibot/facts/world7/table_rules.py": 554,

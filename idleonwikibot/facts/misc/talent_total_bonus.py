@@ -21,7 +21,8 @@ from typing import Any
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Within
+from idleonwikibot.facts.shapes.composite import OneOf, Within
+from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.models._core.base import Model
 
 #: The talent's own bonus 1, and the quantity, as the total names them.

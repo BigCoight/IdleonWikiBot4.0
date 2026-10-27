@@ -12,7 +12,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.facts import Branch, Fact, Record
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Strings
+from idleonwikibot.facts.shapes.composite import Strings
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,

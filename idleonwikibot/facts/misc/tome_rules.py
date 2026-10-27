@@ -27,7 +27,8 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.branches import Branches, PerBranch
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, MemberOf, Number, OneOf, Within
+from idleonwikibot.facts.shapes.composite import MemberOf, OneOf, Within
+from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model

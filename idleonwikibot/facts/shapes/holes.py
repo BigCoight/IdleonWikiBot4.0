@@ -9,11 +9,11 @@ was -- is a refusal naming the hole, not a convincing wrong number.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.models._core.types import spaced
 
 
 class HoleRefused(ValueError):
@@ -109,16 +109,27 @@ class Chance:
 @dataclass(frozen=True, slots=True)
 class Text:
     """A string literal, read as its value. ``choices``, when given, are the only
-    values allowed."""
+    values allowed. ``spaced`` reads the game's underscores as spaces;
+    ``suffix`` is an ending the literal must have, read without it;
+    ``split_by`` names the hole holding the separator the record splits it on.
+    """
 
     choices: tuple[str, ...] = ()
+    spaced: bool = False
+    suffix: str | None = None
+    split_by: str | None = None
 
     def read(self, node: Canon) -> str:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         if self.choices and node.value not in self.choices:
             raise HoleRefused(f"{node.label} is not one of {', '.join(self.choices)}")
-        return node.value
+        value = node.value
+        if self.suffix is not None:
+            if not value.endswith(self.suffix):
+                raise HoleRefused(f"{value[:60]} does not end with {self.suffix}")
+            value = value.removesuffix(self.suffix)
+        return spaced(value) if self.spaced else value
 
     def describe(self) -> str:
         return "a string" if not self.choices else f"one of {', '.join(self.choices)}"
@@ -131,13 +142,20 @@ class Words:
 
     separator: str = " "
     least: int = 1
+    #: Each item read as a number.
+    numbers: bool = False
 
-    def read(self, node: Canon) -> list[str]:
+    def read(self, node: Canon) -> list[Any]:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         items = node.value.split(self.separator)
         if len(items) < self.least:
             raise HoleRefused(f"{node.label[:60]} splits into {len(items)}, fewer than {self.least}")
+        if self.numbers:
+            try:
+                return [float(one) for one in items]
+            except ValueError as error:
+                raise HoleRefused(f"{node.label[:60]} holds an item that is not a number") from error
         return items
 
     def describe(self) -> str:
@@ -239,7 +257,9 @@ class Opening:
 class Cases:
     """The whole numbers one term is tested against: ``G == 4 || G == 18 || G == 26``
     reads ``[4, 18, 26]``, in the code's order (``||`` keeps it); a single
-    ``G == 4`` reads ``[4]``."""
+    ``G == 4`` reads ``[4]``. ``sort`` reads them from least to most."""
+
+    sort: bool = False
 
     def read(self, node: Canon) -> list[int]:
         tests = node.children if node.kind == "binary" and node.label == "||" else (node,)
@@ -257,7 +277,7 @@ class Cases:
             numbers.append(int(whole[0].value or 0))
         if len(terms) != 1:
             raise HoleRefused(f"`{text(node)[:60]}` tests more than one term")
-        return numbers
+        return sorted(numbers) if self.sort else numbers
 
     def describe(self) -> str:
         return "the numbers one term is tested against"
@@ -318,170 +338,3 @@ class FirstSentence:
 
     def describe(self) -> str:
         return f"the first sentence assigned to {self.target}"
-
-
-@dataclass(frozen=True, slots=True)
-class Called:
-    """A call of a dispatch block with a key and a number, ``Block("key", n)``
-    with any further arguments ``0``: ``{"block", "bonus", "number"}``."""
-
-    def read(self, node: Canon) -> dict[str, Any]:
-        arguments = node.children
-        if node.kind != "call" or len(arguments) < 2 or arguments[0].kind != "str":
-            raise HoleRefused(f"`{text(node)[:60]}` is not a block called with a key and a number")
-        number = arguments[1]
-        if number.kind != "num" or not isinstance(number.value, float) or not number.value.is_integer():
-            raise HoleRefused(f"`{text(node)[:60]}` passes no whole number")
-        if any(one.kind != "num" or one.value != 0 for one in arguments[2:]):
-            raise HoleRefused(f"`{text(node)[:60]}` passes more than 0 after its number")
-        return {"block": node.label, "bonus": arguments[0].value, "number": int(number.value)}
-
-    def describe(self) -> str:
-        return "a block called with a key and a number"
-
-
-def _lone(wanted: str) -> bool:
-    """Whether a pattern is one named hole, which takes the whole term."""
-    return wanted.startswith("$") and wanted[1:].isidentifier()
-
-
-def _read_binding(kind: int, binding: Mapping[str, Canon], holes: Mapping[str, Any], source: bytes) -> dict[str, Any] | None:
-    """Each hole's value from one binding, ``kind`` beside them; None where a hole refuses."""
-    values: dict[str, Any] = {"kind": kind}
-    try:
-        for name, code in binding.items():
-            if name not in holes:
-                continue
-            hole = holes[name]
-            reading = getattr(hole, "read_from", None)
-            values[name] = reading(code, source) if reading is not None else hole.read(code)
-    except HoleRefused:
-        return None
-    return values
-
-
-@dataclass(frozen=True, slots=True)
-class Terms:
-    """A sum read term by term, in the code's order: ``{"base", "terms"}``, the
-    base the sum of its number terms (None where there is none), each other term
-    the holes of the first of ``kinds`` -- ``(pattern, holes)`` -- it matches,
-    with ``"kind"`` its place in ``kinds``; a pattern that is one hole
-    (``"$call"``) takes the whole term. A term no kind reads refuses."""
-
-    kinds: tuple[tuple[str, Mapping[str, Any]], ...]
-
-    def read(self, node: Canon) -> dict[str, Any]:
-        return self.read_from(node, b"")
-
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
-        # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
-
-        terms = node.children if node.kind == "binary" and node.label == "+" else (node,)
-        base: float | None = None
-        read: list[dict[str, Any]] = []
-        for term in sorted(terms, key=lambda one: one.start):
-            if term.kind == "num" and isinstance(term.value, float):
-                base = (base or 0.0) + term.value
-                continue
-            values = next(
-                (
-                    one for at, (wanted, holes) in enumerate(self.kinds)
-                    for binding in ([{wanted[1:]: term}] if _lone(wanted) else matches(pattern(wanted), term))
-                    if (one := _read_binding(at, binding, holes, source)) is not None
-                ),
-                None,
-            )
-            if values is None:
-                raise HoleRefused(f"the term `{text(term)[:60]}` is none of the kinds read")
-            read.append(values)
-        return {"base": base, "terms": read}
-
-    def describe(self) -> str:
-        return "a sum of " + ", ".join(wanted for wanted, _holes in self.kinds)
-
-
-@dataclass(frozen=True, slots=True)
-class Strings:
-    """An array of string literals, read as their values in order."""
-
-    def read(self, node: Canon) -> list[str]:
-        if node.kind != "array" or not node.children or any(one.kind != "str" for one in node.children):
-            raise HoleRefused(f"`{text(node)[:60]}` is not an array of strings")
-        return [str(one.value) for one in node.children]
-
-    def describe(self) -> str:
-        return "an array of strings"
-
-
-@dataclass(frozen=True, slots=True)
-class OneOf:
-    """Code that is one of several kinds, read as the first kind -- ``(name,
-    pattern, holes)`` -- whose pattern matches it and whose holes read:
-    ``{"kind": name, **holes}``. A pattern that is one hole takes the whole code.
-    Code no kind reads refuses."""
-
-    kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
-
-    def read(self, node: Canon) -> dict[str, Any]:
-        return self.read_from(node, b"")
-
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
-        # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
-
-        for name, wanted, holes in self.kinds:
-            bindings = [{wanted[1:]: node}] if _lone(wanted) else matches(pattern(wanted), node)
-            for binding in bindings:
-                values = _read_binding(0, binding, holes, source)
-                if values is not None:
-                    values["kind"] = name
-                    return values
-        raise HoleRefused(f"`{text(node)[:60]}` is none of {', '.join(name for name, _p, _h in self.kinds)}")
-
-    def describe(self) -> str:
-        return "one of " + ", ".join(name for name, _pattern, _holes in self.kinds)
-
-
-@dataclass(frozen=True, slots=True)
-class Within:
-    """The holes of the first code inside this code, in the code's order, that
-    matches ``pattern`` and whose holes read."""
-
-    pattern: str
-    holes: Mapping[str, Any]
-
-    def read(self, node: Canon) -> dict[str, Any]:
-        return self.read_from(node, b"")
-
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
-        # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
-
-        wanted = pattern(self.pattern)
-        for one in sorted(node.walk(), key=lambda one: (one.start, -one.end)):
-            for binding in matches(wanted, one):
-                values = _read_binding(0, binding, self.holes, source)
-                if values is not None:
-                    del values["kind"]
-                    return values
-        raise HoleRefused(f"`{text(node)[:60]}` holds no `{self.pattern[:40]}`")
-
-    def describe(self) -> str:
-        return f"code holding {self.pattern}"
-
-
-@dataclass(frozen=True, slots=True)
-class MemberOf:
-    """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
-    with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``."""
-
-    of: str
-
-    def read(self, node: Canon) -> str:
-        if node.kind != "member" or len(node.children) != 1 or text(node.children[0]) != self.of:
-            raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
-        return node.label
-
-    def describe(self) -> str:
-        return f"a member of {self.of}"

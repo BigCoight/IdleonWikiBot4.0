@@ -28,15 +28,8 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import (
-    HoleType,
-    Int,
-    Named,
-    Number,
-    Strings,
-    Text,
-    Words,
-)
+from idleonwikibot.facts.shapes.composite import Strings
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Named, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills

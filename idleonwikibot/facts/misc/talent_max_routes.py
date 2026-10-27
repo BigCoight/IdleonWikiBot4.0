@@ -25,7 +25,8 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, MemberOf
+from idleonwikibot.facts.shapes.composite import MemberOf
+from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
 
 #: The attribute holding each talent's most levels.

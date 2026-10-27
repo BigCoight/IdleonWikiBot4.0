@@ -13,18 +13,12 @@ number in ``_GenINFO[179]``.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"names": holes["names"].split(holes["by"])}
 
 
 class ClamworksNamesRecord(Model):
@@ -44,15 +38,21 @@ CLAMWORKS_NAMES = Fact(
         Pieces(
             anchor=Literal("Clam_Cost"),
             pieces=('"" + $names.split($by)[round(this._DRI + 9 * this._GenINFO[$page])]',),
-            holes={"names": Text(), "by": Text(), "page": Int()},
-            record=_record,
+            holes={
+                "names": Text(split_by="by"),
+                "by": Text(),
+                "page": Int(),
+            },
+            checks=("page",),
         ),
         # One page of upgrades.
         Pieces(
             anchor=Literal("Clam_Cost"),
             pieces=('"" + $names.split($by)[this._DRI]',),
-            holes={"names": Text(), "by": Text()},
-            record=_record,
+            holes={
+                "names": Text(split_by="by"),
+                "by": Text(),
+            },
         ),
     )),
     gives=ClamworksNamesRecord,

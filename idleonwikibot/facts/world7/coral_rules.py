@@ -32,7 +32,8 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.branches import PerBranch
-from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms, Text
+from idleonwikibot.facts.shapes.composite import OneOf, Terms
+from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.variants import Variants

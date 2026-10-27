@@ -10,16 +10,10 @@ map leaves these fonts out.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.core.extract.facts import Block, Fact
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"fonts": sorted(set(holes["font"]))}
 
 
 class LanguageFontsRecord(Model):
@@ -32,6 +26,8 @@ LANGUAGE_FONTS = Fact(
     name="language_fonts",
     at=Block("LANGUAGEfont"),
     about="the fonts the game writes a translated text in",
-    read=Pieces(pieces=(Each("$_.getFont($font)"),), holes={"font": Int()}, record=_record),
+    read=Pieces(pieces=(Each("$_.getFont($fonts)", distinct=True),), holes={
+                                                         "fonts": Int(),
+                                                     }),
     gives=LanguageFontsRecord,
 )

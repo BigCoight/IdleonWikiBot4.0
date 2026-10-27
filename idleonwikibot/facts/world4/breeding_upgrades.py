@@ -21,7 +21,8 @@ from typing import Any
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.branches import PerBranch, Value
-from idleonwikibot.facts.shapes.holes import Int, Number, OneOf
+from idleonwikibot.facts.shapes.composite import OneOf
+from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.base import Model

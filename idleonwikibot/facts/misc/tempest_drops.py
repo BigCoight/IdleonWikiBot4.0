@@ -45,7 +45,8 @@ from idleonwikibot.core.extract.facts import (
 from idleonwikibot.core.extract.rule_expressions import find_branch
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Within
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number
 from idleonwikibot.facts.shapes.links import keyed_links, kind_rule, merged, read_on
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops

@@ -47,7 +47,8 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Called, Code, Int, Terms
+from idleonwikibot.facts.shapes.composite import Called, Terms
+from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.max_level_rules import MaxLevelRules, VaultMost

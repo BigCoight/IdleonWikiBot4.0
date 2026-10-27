@@ -10,17 +10,10 @@ level ``curve_half``.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import Branch, Fact, Record
+from idleonwikibot.core.extract.facts import Branch, Fact
 from idleonwikibot.facts.shapes.holes import Cases, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(values: dict[str, Any]) -> Record:
-    """``{"linear", "curve_most", "curve_half"}``."""
-    return {"linear": sorted(values["linear"]), "curve_most": values["most"], "curve_half": values["half"]}
 
 
 class FarmingRulesRecord(Model):
@@ -38,10 +31,13 @@ FARMING_RULES = Fact(
     read=Pieces(
         (
             "$linear ? CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $$$ : $_",
-            "CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $most / (FarmRank[2][$_] + $half) * $$$",
+            "CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $curve_most / (FarmRank[2][$_] + $curve_half) * $$$",
         ),
-        holes={"linear": Cases(), "most": Number(), "half": Number()},
-        record=_record,
+        holes={
+            "linear": Cases(sort=True),
+            "curve_most": Number(),
+            "curve_half": Number(),
+        },
     ),
     gives=FarmingRulesRecord,
 )

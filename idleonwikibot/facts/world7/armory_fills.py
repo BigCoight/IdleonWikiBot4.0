@@ -39,8 +39,9 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.holes import Int, Number, Strings, Text, Words
+from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_6.royal_armory.armory_fills import (

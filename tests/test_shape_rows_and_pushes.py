@@ -124,3 +124,48 @@ def test_a_check_hole_must_read_and_is_left_out_of_the_record() -> None:
     assert list(record) == ["ladder"]
     _record, refused = read(shape, BUNDLE.replace('"Cap"+this._GenINFO[2]', '"Cap"+this._GenINFO[1]'))
     assert "hole at holds" in refused["probe"]
+
+
+def test_layout_gathers_holes_into_a_mapping_or_a_list() -> None:
+    record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=('GiveItem("Food" + this._GenINFO[$first], $food)', 'GiveItem("Cap" + this._GenINFO[$second], $cap)'),
+        holes={"first": Int(), "second": Int(), "food": Int(), "cap": Int()},
+        layout={"at": ["first", "second"], "amounts": ("food", "cap")},
+    ), BUNDLE.replace('GiveItem("Food"+this._GenINFO[1],5);GiveItem("Food"+this._GenINFO[1],5);', 'GiveItem("Food"+this._GenINFO[1],5);'))
+    assert refused == {}
+    assert record == {"at": [1, 2], "amounts": {"food": 5, "cap": 1}}
+
+
+def test_agreeing_holes_keep_the_first_and_refuse_when_they_differ() -> None:
+    shape = Pieces(
+        anchor=SHOP,
+        pieces=('GiveItem("Cap" + this._GenINFO[$at], $amount)', "KillsLeft[0] && (Level = $level)"),
+        holes={"at": Int(), "amount": Int(), "level": Int()},
+        agree=(("at", "level"),),
+    )
+    record, refused = read(shape)
+    assert refused == {}
+    assert record == {"at": 2, "amount": 1}
+    _record, refused = read(shape, BUNDLE.replace("KillsLeft[0]&&(Level=2)", "KillsLeft[0]&&(Level=3)"))
+    assert "holes at and level read 2 and 3, wanted one value" in refused["probe"]
+
+
+def test_distinct_reads_a_one_hole_piece_once_each_in_order() -> None:
+    record, refused = read(Pieces(anchor=SHOP, pieces=(Each("GiveItem($_ + this._GenINFO[$at], $_)", distinct=True),), holes={"at": Int()}))
+    assert refused == {}
+    assert record == {"at": [1, 2]}
+
+
+def test_text_options_space_trim_and_split_by_another_hole() -> None:
+    assert Text(spaced=True).read(pattern('"a_b_c" + 1').children[0]) == "a b c"
+    assert Text(suffix=".png").read(pattern('"Pic.png" + 1').children[0]) == "Pic"
+    with pytest.raises(HoleRefused, match="does not end with"):
+        Text(suffix=".png").read(pattern('"Pic" + 1').children[0])
+    record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=("$names.split($by)[$_]",),
+        holes={"names": Text(split_by="by"), "by": Text()},
+    ), BUNDLE.replace('this._GenINFO[0].split(",")[0]', '"a|b".split("|")[0]'))
+    assert refused == {}
+    assert record == {"names": ["a", "b"]}
