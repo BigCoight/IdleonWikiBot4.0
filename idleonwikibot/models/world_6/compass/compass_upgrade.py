@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 

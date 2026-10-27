@@ -7,7 +7,7 @@ from typing import Annotated, Any
 from pydantic import BeforeValidator
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: What column 4 holds on a building whose price is its flat cost.

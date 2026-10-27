@@ -29,7 +29,8 @@ from idleonwikibot.core.diff.presentation.model_style import (
 )
 from idleonwikibot.core.diff.presentation.words import internal, title_of, words
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models._core.types import DisplayText, Numeric
 from idleonwikibot.repos._core.names import NameSource

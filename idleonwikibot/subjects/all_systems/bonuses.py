@@ -30,10 +30,8 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
-from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import (
-    StatBonusRepo,
-    stat_views,
-)
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_views
 from idleonwikibot.subjects._core.bonus_entries import bonus_entries
 from idleonwikibot.subjects.all_systems.bonus_list import listing, stat_list
 

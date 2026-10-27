@@ -78,7 +78,7 @@ def _labels(**changes: Any) -> dict[str, Any]:
     ]
     labels = {
         "name": "LabellingRouteProbe", "section": "EvolvingBundles", "about": "One bundle.",
-        "area": "misc", "category": "Misc", "key": "code", "width": 4, "columns": columns,
+        "area": "general", "category": "Misc", "key": "code", "width": 4, "columns": columns,
     }
     return labels | changes
 
@@ -113,8 +113,8 @@ def test_a_preview_shows_the_files_and_the_rows_and_writes_nothing(running_serve
     assert answer["ok"]
     assert sorted(answer["diffs"]) == [
         ".claude/changes/labelled-labelling-route-probe.md",
-        "idleonwikibot/models/misc/labelling_route_probe.py",
-        "idleonwikibot/repos/misc/labelling_route_probe_repo.py",
+        "idleonwikibot/models/general/labelling_route_probe.py",
+        "idleonwikibot/repos/general/labelling_route_probe_repo.py",
         "tests/test_labelling_route_probe.py",
     ]
     assert list(json.loads(answer["preview"]["json"])) == ["bin_a", "bin_b"]

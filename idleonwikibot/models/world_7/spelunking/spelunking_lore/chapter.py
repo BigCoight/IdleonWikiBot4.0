@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models._core.base import Model, held
-from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.columns import held
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric

@@ -125,7 +125,8 @@ Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
 
 ```python
 # idleonwikibot/models/world6.py
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
