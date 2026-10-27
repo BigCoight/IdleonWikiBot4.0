@@ -196,7 +196,8 @@ class Pieces:
 
     def _assembled(self, values: dict[str, Any]) -> dict[str, Any]:
         rows = [
-            Rows(tuple(holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct, piece.spread, piece.repeated)
+            # A row's holes in the order ``holes`` declares them, as the record's are.
+            Rows(tuple(name for name in self.holes if name in holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct, piece.spread, piece.repeated)
             for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
         ]
         rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
@@ -276,7 +277,7 @@ def read_piece(
         return each
     if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
         return found[0]
-    if len(found) == 1:
+    if len(found) == 1 and not isinstance(piece, Each):
         return found[0]
     names = ", ".join(holes_in(p)) or "none"
     label = f"piece {index + 1} (holes: {names})"

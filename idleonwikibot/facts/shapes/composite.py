@@ -104,7 +104,8 @@ class Strings:
     lacking: str | None = None
 
     def read(self, node: Canon) -> list[str]:
-        if node.kind != "array" or not node.children or any(one.kind != "str" for one in node.children):
+        # A named run of an array's items (``[$_, $$$rest]``) is held as a block of them.
+        if node.kind not in {"array", "block"} or not node.children or any(one.kind != "str" for one in node.children):
             raise HoleRefused(f"`{text(node)[:60]}` is not an array of strings")
         values = [str(one.value) for one in node.children]
         if self.holding is not None and not any(self.holding in one for one in values):
