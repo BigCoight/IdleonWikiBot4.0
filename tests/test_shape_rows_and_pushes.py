@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from pydantic import RootModel
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.shapes.anchors import Literal, Name, Screen
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
@@ -169,3 +169,29 @@ def test_text_options_space_trim_and_split_by_another_hole() -> None:
     ), BUNDLE.replace('this._GenINFO[0].split(",")[0]', '"a|b".split("|")[0]'))
     assert refused == {}
     assert record == {"names": ["a", "b"]}
+
+
+def test_a_flat_join_merges_its_parts_and_refuses_a_key_given_twice() -> None:
+    from idleonwikibot.facts.shapes.join import Join
+
+    first = Pieces(anchor=SHOP, pieces=('GiveItem("Cap" + this._GenINFO[$at], $_)',), holes={"at": Int()})
+    second = Pieces(anchor=SHOP, pieces=("KillsLeft[50] && (Level = $level)",), holes={"level": Int()})
+    record, refused = read(Join({"first": first, "second": second}, flat=True))  # type: ignore[arg-type]
+    assert refused == {}
+    assert record == {"at": 2, "level": 3}
+    _record, refused = read(Join({"first": first, "again": first}, flat=True))  # type: ignore[arg-type]
+    assert "again gives ['at'], which an earlier part gives" in refused["probe"]
+
+
+def test_a_screen_by_its_own_name_and_the_slot_its_item_is_tested_against() -> None:
+    from idleonwikibot.facts.shapes.anchors import one_screen
+    from idleonwikibot.facts.shapes.rolls import used_slot
+
+    raw = BUNDLE.replace('GiveItem("Cap"', 'if("Quest38"==""+a.engine.getGameAttribute("InventoryOrder")[s])GiveItem("Cap"').encode()
+    root = parse(raw).root_node
+    shop = one_screen(root, raw, Screen(named="scripts.ActorEvents_1"))
+    assert used_slot(shop, raw, "Quest38") == '""+a.engine.getGameAttribute("InventoryOrder")[s]'
+    with pytest.raises(FactNotFound, match="Quest39 is tested against 0 slots"):
+        used_slot(shop, raw, "Quest39")
+    with pytest.raises(FactNotFound, match="matched 2 behaviours, wanted 1"):
+        one_screen(root, raw, Screen())

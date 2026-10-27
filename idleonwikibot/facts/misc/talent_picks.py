@@ -8,11 +8,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
 
@@ -27,11 +26,6 @@ GOD = Pieces(
     pieces=(Same("SkillLevels[$god_talent] - $digits * floor(SkillLevels[$god_talent] / $digits)"),),
     holes={"god_talent": Int(), "digits": Int()},
 )
-
-
-def read_talent_picks(root: Any, source: bytes) -> Record:
-    """The two rules, one record."""
-    return {**SKILL(root, source), **GOD(root, source)}
 
 
 class TalentPicksRecord(Model):
@@ -50,6 +44,6 @@ TALENT_PICKS = Fact(
     name="talent_picks",
     at=WHOLE_FILE,
     about="which skill Crystal Countdown picks and which god Polytheism links",
-    read=read_talent_picks,
+    read=Join({"skill": SKILL, "god": GOD}, flat=True),
     gives=TalentPicksRecord,
 )

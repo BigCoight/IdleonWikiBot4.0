@@ -20,7 +20,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import remembered
+from idleonwikibot.core.extract.facts import FactNotFound, remembered
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.core.logic.canonical import unquoted as string_value
 from idleonwikibot.facts.shapes.links import read_on
@@ -92,48 +92,41 @@ class Screen:
     """A behaviour, by what its code names: every behaviour class whose methods
     hold each of ``holds``. Its scope is the whole prototype, for a screen that
     builds a value in one method and uses it in another; its pieces say which
-    of the behaviours found is the one.
+    of the behaviours found is the one. ``named`` is the behaviour's own name,
+    as the bundle declares it (``scripts.ActorEvents_38``).
     """
 
-    holds: tuple[Anchor, ...]
+    holds: tuple[Anchor, ...] = ()
+    named: str | None = None
 
 
-def screens(root: Node, source: bytes, screen: Screen) -> list[Canon]:
-    """The canonical tree of each behaviour prototype holding all of ``screen.holds``."""
+def screen_prototypes(root: Node, source: bytes, screen: Screen) -> list[Node]:
+    """Each behaviour prototype ``screen`` names, in the code's order."""
     # Imported here: the behaviours are read from the bundle's whole tree.
     from idleonwikibot.core.extract.code_literals import behaviour_prototypes
 
     found = [
-        methods for methods in behaviour_prototypes(root, source).values()
-        if all(occurrences(methods, source, anchor) for anchor in screen.holds)
+        methods for name, methods in behaviour_prototypes(root, source).items()
+        if screen.named in {None, name} and all(occurrences(methods, source, anchor) for anchor in screen.holds)
     ]
-    return [canonical_of(one) for one in sorted(found, key=lambda one: one.start_byte)]
+    return sorted(found, key=lambda one: one.start_byte)
 
 
-def anchors_in(reader: object) -> list[Anchor]:
-    """Every anchor a reader names, however deeply its shapes nest it."""
-    found: list[Anchor] = []
-    seen: set[int] = set()
+def screens(root: Node, source: bytes, screen: Screen) -> list[Canon]:
+    """The canonical tree of each behaviour prototype ``screen`` names."""
+    return [canonical_of(one) for one in screen_prototypes(root, source, screen)]
 
-    def walk(one: object) -> None:
-        if id(one) in seen or isinstance(one, (str, bytes, int, float, bool)) or one is None:
-            return
-        seen.add(id(one))
-        if isinstance(one, (Literal, Name, Prefix)):
-            found.append(one)
-            return
-        if isinstance(one, dict):
-            for value in one.values():
-                walk(value)
-        elif isinstance(one, (list, tuple, set, frozenset)):
-            for value in one:
-                walk(value)
-        elif hasattr(one, "__dataclass_fields__"):
-            for name in one.__dataclass_fields__:
-                walk(getattr(one, name, None))
 
-    walk(reader)
-    return found
+def one_screen(root: Node, source: bytes, screen: Screen) -> Node:
+    """The one behaviour prototype ``screen`` names.
+
+    Raises:
+        FactNotFound: If it names other than one behaviour.
+    """
+    found = screen_prototypes(root, source, screen)
+    if len(found) != 1:
+        raise FactNotFound(f"{screen} matched {len(found)} behaviours, wanted 1")
+    return found[0]
 
 
 def occurrences(within: Node, source: bytes, anchor: Anchor) -> list[Node]:
