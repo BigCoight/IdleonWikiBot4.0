@@ -49,7 +49,6 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
-from idleonwikibot.core.wiki.row import Row
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
 from idleonwikibot.core.wiki.subject_values import (
@@ -203,8 +202,11 @@ class Subject(_Checks):
         rows under one key would share a level box and a note.
         """
         if isinstance(table.rows, str):
-            return [one.published() if isinstance(one, Row) else one for one in getattr(self, table.rows)()]
-        return [one for _key, one in self.source.repo(table.rows).items()]
+            return list(getattr(self, table.rows)())
+        rows = [one for _key, one in self.source.repo(table.rows).items()]
+        if isinstance(table, Table) and table.row is not None:
+            return [table.row.of(one, self.source).published(self.source.item_name) for one in rows]
+        return rows
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:

@@ -4,19 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_2.arcade.arcade_beyond_step import ArcadeBeyondStep
 from idleonwikibot.models.world_2.arcade.arcade_currency import (
-    ArcadeCurrency,
     ArcadeCurrencyItem,
 )
-from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
-
-
-def arcade_currencies() -> tuple[ArcadeCurrency, ...]:
-    """``overrides/names/arcade_currencies.toml``, typed."""
-    return override_rows("arcade_currencies", "currency", ArcadeCurrency)
+from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_currencies
 
 
 class ArcadeBeyondView(View[ArcadeBeyondStep]):

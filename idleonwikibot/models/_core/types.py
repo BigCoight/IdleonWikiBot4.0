@@ -14,7 +14,8 @@ from __future__ import annotations
 import string
 from typing import Annotated, Any
 
-from pydantic import AfterValidator, BeforeValidator, PlainSerializer
+from pydantic import AfterValidator, BeforeValidator, Field, PlainSerializer
+from pydantic_core import core_schema
 
 
 def despace(text: str) -> str:
@@ -298,3 +299,16 @@ __all__ = [
     "writes_as_integer",
     "titlecase",
 ]
+
+
+class ItemId(str):
+    """An item's id as the game writes it (``ArcBallOmega``). A page publishes the item's name in
+    its place, read through the item data, so no layer below the page spells an item's name."""
+
+    @classmethod
+    def __get_pydantic_core_schema__(cls, source: Any, handler: Any) -> core_schema.CoreSchema:
+        return core_schema.no_info_after_validator_function(cls, core_schema.str_schema())
+
+
+#: A probability already written as a fraction, 0 to 1: a draw's chance, an item's share of one.
+Chance = Annotated[float, Field(ge=0, le=1)]

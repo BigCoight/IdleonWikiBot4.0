@@ -27,6 +27,7 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
 from idleonwikibot.subjects.account.minigames import minigames
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
@@ -148,7 +149,9 @@ def _levels(row: dict[str, Any], levels: str | int) -> int:
 
 
 PAGES = (
-    CostPage(arcade.ARCADE_COST_READ, lambda source: arcade.arcade_shop_rows(source, history=False),
+    CostPage(arcade.ARCADE_COST_READ, lambda source: [
+        {"costFormula": arcade.arcade_cost(source, one.order - 1).formula, "costToMax": one.cost_to_max,
+         "maxLevel": one.max_level} for one in source.repo(ArcadeShopBonusView).as_list],
              "costFormula", "costToMax", "maxLevel"),
     CostPage(dungeon_items.COST, dungeon_items._items, "costFormula", None, "maxLevel"),
     CostPage(bubba.COST, lambda source: bubba.Bubba(source, "").upgrade_rows(), "cost_formula", None, "max_level"),

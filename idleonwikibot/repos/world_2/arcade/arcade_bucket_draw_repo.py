@@ -21,6 +21,11 @@ def panel_rounds_to(code: float, listed: float, said: str) -> bool:
     return round(code * 100, decimals) == round(listed * 100, decimals)
 
 
+def panel_agrees(code: float, listed: float | None) -> bool:
+    """Whether the bucket panel lists a reward at the code's chance, written to the panel's decimals."""
+    return listed is not None and panel_rounds_to(code, listed, f"{listed * 100:g}")
+
+
 class ArcadeBucketDrawRepo(Repository[ArcadeBucketDraw]):
     """One row per bucket and reward, keyed ``tier:reward``, in the bucket's draw order.
 

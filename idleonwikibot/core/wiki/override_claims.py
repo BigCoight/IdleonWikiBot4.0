@@ -24,8 +24,10 @@ from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
+from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
 
 
 def index_claims(version: Version) -> list[str]:
@@ -151,6 +153,21 @@ def evidence_claims(version: Version) -> list[str]:
     return out
 
 
+def rotation_claims(version: Version) -> list[str]:
+    """``arcade_rotations``' entry for this build where the rotation the build was captured at is
+    before the first rotation the entry says it shows (the server's ``ArcadeRotation``)."""
+    out: list[str] = []
+    for rotation in arcade_rotations():
+        if rotation.build != version.version:
+            continue
+        shown = Source.for_version(version).repo(ServerVarRepo).get("ArcadeRotation")
+        held = str(shown.value).lstrip("_") if shown else ""
+        if not held.isdigit() or rotation.first_rotation > int(held):
+            out.append(f"arcade_rotations: {rotation.build} was captured at rotation {held or 'unknown'}, "
+                       f"before its first rotation {rotation.first_rotation}")
+    return out
+
+
 def rename_claims(version: Version) -> list[str]:
     """Each ``[wiki_names]`` rename that parenthesises a name the build no longer gives two things."""
     names = Source.for_version(version).repo(DisplayNameRepo)
@@ -164,4 +181,4 @@ def rename_claims(version: Version) -> list[str]:
 def claims(version: Version) -> list[str]:
     """Every claim a build contradicts, each with where it is recorded."""
     return (index_claims(version) + sentinel_claims(version) + table_claims(version) + evidence_claims(version)
-            + rename_claims(version))
+            + rotation_claims(version) + rename_claims(version))

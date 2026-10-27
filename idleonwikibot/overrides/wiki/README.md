@@ -7,7 +7,7 @@ A file here claims how the wiki writes something this project already holds; onl
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
 | `animation_files.toml` | The pictures the wiki names by its own words, by the exported path under exported/<build>/images/. | `core/wiki/animation_files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
-| `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `subjects/world_2/arcade/arcade.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `repos/world_2/arcade/arcade_overrides.py` | no | CHECKED BY: `override_claims.rotation_claims` on every update. |
 | `asset_files.toml` | Which wiki file holds each game picture, by the asset's internal path. | `core/wiki/asset_files.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `bonus_systems.toml` | How the wiki shows a bonus from each of the game's systems. | `subjects/_core/bonus_systems.py`, `subjects/all_systems/bonus_list.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `doubled_pictures.toml` | Game pictures the wiki shows at twice their size, each a family by its asset's pattern. | `core/store/doubled.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

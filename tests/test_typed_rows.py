@@ -14,7 +14,7 @@ from idleonwikibot.models.world_2.arcade.arcade_currency import (
 )
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.view import View
-from idleonwikibot.repos.world_2.arcade.arcade_beyond_view import arcade_currencies
+from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_currencies
 
 
 class _Shown(Row):
@@ -23,9 +23,9 @@ class _Shown(Row):
     history: list[int] = []
 
 
-def test_a_row_publishes_its_set_fields_by_their_keys_in_order() -> None:
-    assert _Shown(order=1, max_bonus=None).published() == {"order": 1, "maxBonus": None}
-    assert list(_Shown(order=1, max_bonus=2.5, history=[3]).published()) == ["order", "maxBonus", "history"]
+def test_a_row_publishes_its_fields_by_their_keys_leaving_defaults_out() -> None:
+    assert _Shown(order=1, max_bonus=None).published(str) == {"order": 1, "maxBonus": None}
+    assert list(_Shown(order=1, max_bonus=2.5, history=[3]).published(str)) == ["order", "maxBonus", "history"]
     with pytest.raises(ValidationError):
         _Shown(order=1, max_bonus=None, misspelt=2)  # type: ignore[call-arg]
 
