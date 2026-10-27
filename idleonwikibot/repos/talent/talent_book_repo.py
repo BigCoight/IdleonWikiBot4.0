@@ -61,6 +61,7 @@ from idleonwikibot.models.talent.talent_book import (
     book_slot,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.drop_tables import DropTableReads
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
@@ -107,7 +108,7 @@ FLURBO_TALENTS = "id_talent_books_from_flurbo"
 FLURBO_SUFFIX = " Talent"
 
 
-class TalentBookRepo(Repository[TalentBooks]):
+class TalentBookRepo(DropTableReads, Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
     sections = ("TalentOrder",)
@@ -162,11 +163,6 @@ class TalentBookRepo(Repository[TalentBooks]):
     # Routes
     # ------------------------------------------------------------------
 
-    def _monster(self, reference: str) -> tuple[str, SourceNamedBy]:
-        monster = self.monsters.get(reference)
-        if monster is None:
-            return "", SourceNamedBy.Unnamed
-        return str(monster.name), SourceNamedBy.Monster
 
     def _talent(self, slot: int | None) -> int | None:
         """The talent in a tab slot, as the game reads a book: ``TalentOrder[slot]``."""

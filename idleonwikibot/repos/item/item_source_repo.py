@@ -42,6 +42,7 @@ from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.drop_tables import DropTableReads
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
@@ -118,7 +119,7 @@ SCENE_PREFIX = "scripts.SceneEvents_"
 RESOURCES_SECTION = "_resources"
 SCENES_SECTION = "_scenes"
 
-class ItemSourceRepo(Repository[ItemSources]):
+class ItemSourceRepo(DropTableReads, Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
     An aggregator. The routes, by family (`repos/item/sources/`): a monster's
@@ -256,19 +257,6 @@ class ItemSourceRepo(Repository[ItemSources]):
     # Naming
     # ------------------------------------------------------------------
 
-    def _monster(self, reference: str) -> tuple[str, SourceNamedBy]:
-        """A monster's display name, or an admitted gap.
-
-        Five references in the drop tables are tables rather than monsters -- a
-        boss's shared list, the giant-mob mechanic, two extra tree nodes -- and
-        `scripts.MonsterDefinitions` defines none of them. Their drops are real
-        and are kept; naming one after the monster whose list it most resembles
-        would be an invention, because the chances differ.
-        """
-        monster = self.monsters.get(reference)
-        if monster is None:
-            return "", SourceNamedBy.Unnamed
-        return str(monster.name), SourceNamedBy.Monster
 
     def _map(self, index: str) -> tuple[str, SourceNamedBy]:
         """The name of the map a shop stands on, by the index the shop carries."""
