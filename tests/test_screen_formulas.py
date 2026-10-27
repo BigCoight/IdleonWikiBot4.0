@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.screen_formulas import enclosing
+from idleonwikibot.facts.shapes.rules import enclosing
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_names
