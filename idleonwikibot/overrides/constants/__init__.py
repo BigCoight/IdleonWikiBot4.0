@@ -41,7 +41,7 @@ def game_claim[T](value: T, *, check: Check, why: str, repo: str = "", field: st
     return value
 
 
-def column[T](value: T) -> T:
+def section_column[T](value: T) -> T:
     """A field position within a row of a shipped section, or several."""
     return value
 
@@ -64,7 +64,7 @@ def pending[T](value: T, *, why: str = "") -> T:
 #: The declaring calls, by name, and the kind each declares.
 KINDS = {
     "game_claim": "game-claim",
-    "column": "column",
+    "section_column": "column",
     "bot_parameter": "bot-parameter",
     "wiki_choice": "wiki-choice",
     "pending": "pending",

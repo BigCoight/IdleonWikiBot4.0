@@ -4,18 +4,18 @@ from __future__ import annotations
 
 from idleonwikibot.models.account.tome.tome_line import TomeLine
 from idleonwikibot.models.account.tome.tome_scaling import BY_INDEX
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `Tome` row.
-NAME = column(0)
-KEY_QUANTITY = column(1)
-SCALING = column(2)
-TOTAL_VALUE = column(3)
-DECIMAL_DISPLAY = column(4)
-DESCRIPTION = column(5)
+NAME = section_column(0)
+KEY_QUANTITY = section_column(1)
+SCALING = section_column(2)
+TOTAL_VALUE = section_column(3)
+DECIMAL_DISPLAY = section_column(4)
+DESCRIPTION = section_column(5)
 
 #: The entry of `NinjaInfo` holding the order the interface lists tome lines in.
 #: The game's own logic annotates it `isTomeUnlocked`.
@@ -30,7 +30,7 @@ NO_EXPLANATION = "filler"
 
 #: The line whose text is the screen's score banner, not an explanation: the
 #: screen fills its `#` and `$` from the player's own score when it draws it.
-SCORE_LINE = column(0)
+SCORE_LINE = section_column(0)
 
 
 def _said(name: object) -> str:

@@ -10,7 +10,7 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import SPELUNKING_COST
-from idleonwikibot.overrides.constants import column, pending
+from idleonwikibot.overrides.constants import pending, section_column
 from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.world_7.spelunking.spelunking_shop.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
@@ -19,7 +19,7 @@ from idleonwikibot.subjects._core.shared import name_key, says
 
 #: Which column of ``SpelunkUpg`` holds an upgrade's sentence. Named, because
 #: `readouts.toml` addresses a reading by column and the two have to agree.
-SHOP_TEXT = column(12)
+SHOP_TEXT = section_column(12)
 
 
 def _filled(description: str, readouts: TextMarkReadoutRepo, section: str, row: int) -> str:

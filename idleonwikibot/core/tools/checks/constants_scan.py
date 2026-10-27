@@ -7,7 +7,7 @@ parameter or wiki choice with why, or pending), or it fails ``tests/test_constan
 
 Inline numbers (other than 0, 1, -1, 2 and 100) are counted by kind: a *code anchor* is an
 argument of a shape over the game's code (``facts/shapes``), a *section column* a model's
-``at(n)``, and every other one a *value*, which is to be read or named. The values per layer
+``at(n)``, ``column(n)`` or ``held(...)``, and every other one a *value*, which is to be read or named. The values per layer
 only shrink.
 """
 
@@ -27,8 +27,8 @@ from idleonwikibot.overrides.constants import KINDS, Check
 CONSTANTS = "idleonwikibot.overrides.constants"
 #: Numbers too plain to name: none, one, its negation, a pair, a percentage's whole.
 PLAIN = frozenset({0, 1, -1, 2, 100})
-#: The call a model declares a section column with.
-COLUMN_CALL = "at"
+#: The calls a model declares a section column with (``models/_core/columns.py``; ``at`` is ``column``).
+COLUMN_CALLS = frozenset({"at", "column", "held"})
 
 _COLLECTIONS = {"tuple", "list", "set", "frozenset"}
 
@@ -190,7 +190,7 @@ def inline_kinds(tree: ast.Module, shapes: frozenset[str]) -> Counter[str]:
         if isinstance(node, (ast.Constant, ast.UnaryOp)) and _number(node):
             if ast.literal_eval(node) not in PLAIN:
                 kind = ("code-anchor" if any(c in shapes for c in calls)
-                        else "column" if calls and calls[-1] == COLUMN_CALL else "value")
+                        else "column" if calls and calls[-1] in COLUMN_CALLS else "value")
                 out[kind] += 1
             return
         name = _called(node)
@@ -214,13 +214,13 @@ def layer_of(module: str) -> str:
 
 
 def inline_counts(package: Path | None = None) -> dict[str, Counter[str]]:
-    """Inline numbers per layer, by kind."""
+    """Inline numbers per layer, by kind (``inline value``, ``inline column``, ``inline code-anchor``)."""
     package = package or paths.PACKAGE_ROOT
     shapes = _shape_names(package)
     out: dict[str, Counter[str]] = {}
     for module, file in _modules(package):
         kinds = inline_kinds(ast.parse(file.read_text(encoding="utf-8")), shapes)
-        out.setdefault(layer_of(module), Counter()).update(kinds)
+        out.setdefault(layer_of(module), Counter()).update({f"inline {kind}": n for kind, n in kinds.items()})
     return out
 
 
@@ -239,9 +239,9 @@ def main() -> int:
     """``python -m idleonwikibot.core.tools.checks.constants_scan``: the counts per layer and kind."""
     found = counts()
     kinds = sorted({kind for one in found.values() for kind in one})
-    print("layer".ljust(16) + "".join(kind.rjust(14) for kind in kinds))
+    print("layer".ljust(16) + "".join(kind.rjust(20) for kind in kinds))
     for layer in sorted(found):
-        print(layer.ljust(16) + "".join(str(found[layer][kind]).rjust(14) for kind in kinds))
+        print(layer.ljust(16) + "".join(str(found[layer][kind]).rjust(20) for kind in kinds))
     return 0
 
 

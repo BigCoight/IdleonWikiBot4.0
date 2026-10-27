@@ -10,12 +10,12 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models._core.owl_upgrade import OrionUpgrade, reworked
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: Where Orion's upgrades end and Poppy's begin.
-POPPY_STARTS_AT = column(9)
+POPPY_STARTS_AT = section_column(9)
 
 
 class OrionUpgradeRepo(Repository[OrionUpgrade]):

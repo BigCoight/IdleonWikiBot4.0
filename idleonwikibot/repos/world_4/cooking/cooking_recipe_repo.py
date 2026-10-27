@@ -10,7 +10,7 @@ from idleonwikibot.models.world_4.cooking.cooking_recipe import (
     CookingRecipe,
     CookingRecipeCombo,
 )
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_4.cooking import REQUIREMENT
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -18,7 +18,7 @@ from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRep
 from idleonwikibot.repos.world_4.cooking.meals.cooking_meal_repo import CookingMealRepo
 
 #: The most spices a table holds.
-SLOTS = column(4)
+SLOTS = section_column(4)
 
 #: The `MealINFO` column `CookingMealRepo` reads as ``cooking_req``.
 

@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world_1.orion.orion_bonus import OrionBonus
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The `Owlz` column the side panels draw from.
-PANEL = column(4)
+PANEL = section_column(4)
 
 #: The `Owlz` rows holding Orion's bonuses. The panel draws rows 0 to 7: row 0
 #: is the feather rate and row 7 a counter, and the six between are the bonuses
 #: the game's `OwlBonuses` rule computes, in order.
-ORION_BONUS_ROWS = column(range(1, 7))
+ORION_BONUS_ROWS = section_column(range(1, 7))
 
 
 class OrionBonusRepo(Repository[OrionBonus]):

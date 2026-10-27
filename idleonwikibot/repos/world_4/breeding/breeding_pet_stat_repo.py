@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_4.breeding.breeding_pet_stat import BreedingPetStat
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
@@ -14,7 +14,7 @@ DIVISORS = "base_chance_breeding_id"
 
 #: Groups of `PetStats` that are worlds. Named rather than left as a bare
 #: `break` at group seven, which says where to stop and not why.
-WORLD_GROUPS = column(8)
+WORLD_GROUPS = section_column(8)
 
 
 class BreedingPetStatRepo(Repository[BreedingPetStat]):

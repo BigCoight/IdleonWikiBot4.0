@@ -5,17 +5,17 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.items.equipment_sets.equipment_set import EquipmentSet
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.items.equipment_sets import META_WIDTH
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: A set's four lists, in the order the section holds them.
-ARMOUR = column(0)
-TOOLS = column(1)
-WEAPONS = column(2)
-META = column(3)
+ARMOUR = section_column(0)
+TOOLS = section_column(1)
+WEAPONS = section_column(2)
+META = section_column(3)
 
 #: The metadata row: how many tools and weapons are needed, the bonus, and the
 #: bonus text wrapped two ways.

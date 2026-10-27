@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.models.world_1.dungeons.rng_items.dungeon_item import DungeonItem
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
@@ -12,14 +12,14 @@ from idleonwikibot.repos.account.achievements.achievement_repo import Achievemen
 #: The row stores rarity as an index into this.
 RARITIES = ("Common", "Uncommon", "Rare", "Epic", "Legendary")
 
-NAME = column(0)
-BONUS = column(1)
-INCREMENT = column(2)
-RARITY = column(3)
-DESC = column(4)
-LEVEL_TEXT = column(5)
-BASE = column(6)
-MAX_LEVEL = column(7)
+NAME = section_column(0)
+BONUS = section_column(1)
+INCREMENT = section_column(2)
+RARITY = section_column(3)
+DESC = section_column(4)
+LEVEL_TEXT = section_column(5)
+BASE = section_column(6)
+MAX_LEVEL = section_column(7)
 
 
 class DungeonItemRepo(Repository[DungeonItem]):

@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_2.alchemy.alchemy_vial import AlchemyVial
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
 #: cauldrons come first; see `overrides/tables/cauldrons.toml` for the order.
-VIALS = column(4)
+VIALS = section_column(4)
 
 #: Which column of a vial's row carries its name.
-NAME = column(0)
+NAME = section_column(0)
 
 
 class AlchemyVialRepo(Repository[AlchemyVial]):

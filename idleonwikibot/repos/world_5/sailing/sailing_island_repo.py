@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.sailing.sailing_island import SailingIsland
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
 #: Which columns of `IslandInfobox` hold the island's artifact count and its
 #: centre on the Sailing screen.
-ARTIFACTS = column(2)
-MAP_X = column(3)
-MAP_Y = column(4)
+ARTIFACTS = section_column(2)
+MAP_X = section_column(3)
+MAP_Y = section_column(4)
 
 
 class SailingIslandRepo(Repository[SailingIsland]):

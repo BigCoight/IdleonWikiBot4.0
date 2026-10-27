@@ -12,12 +12,12 @@ from idleonwikibot.models.world_4.breeding.breeding_territory_enemy import (
     ENEMY_WIDTH,
     MAX_ENEMIES,
 )
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The column after the five enemy groups.
-X1 = column(20)
+X1 = section_column(20)
 
 #: How the game marks an enemy slot that holds no enemy. The arena draws an
 #: enemy only when its id does not begin with this.

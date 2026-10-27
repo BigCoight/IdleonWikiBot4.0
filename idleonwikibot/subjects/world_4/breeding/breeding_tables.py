@@ -36,7 +36,7 @@ from idleonwikibot.models.world_4.breeding.breeding_upgrade_effect import (
 from idleonwikibot.models.world_4.breeding.breeding_upgrades.breeding_upgrade import (
     BreedingUpgrade,
 )
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.world_4.breeding.breeding_gene_repo import BreedingGeneRepo
 from idleonwikibot.repos.world_4.breeding.breeding_upgrade_effect_facts import (
@@ -122,8 +122,8 @@ def meal_of(one: BreedingUpgrade) -> int | None:
 #: ``PetUpgCostREAL``, read with an upgrade's level as ``L``: currency ``s`` 0 is
 #: the DNA (columns 4 and 5), 1 the meal (columns 6 and 7).
 COST = CostRead(BREEDING_COST, "PetUpgCostREAL", "Breeding[2][i]")
-DNA = column(0)
-MEAL = column(1)
+DNA = section_column(0)
+MEAL = section_column(1)
 
 
 def upgrade_cost(source: Source, index: int, one: BreedingUpgrade, currency: int, most: int) -> RuleCost:

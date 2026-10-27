@@ -8,12 +8,12 @@ from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.models.world_3.construction.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: An offset is `[dx, dy]`.
-PAIR = column(2)
+PAIR = section_column(2)
 
 
 class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):

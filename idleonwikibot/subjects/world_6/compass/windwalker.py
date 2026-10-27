@@ -38,7 +38,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.overrides.constants.world_6.compass import UNBOUNDED
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -224,7 +224,7 @@ NO_REDUCTIONS: dict[str, object] = {
 }
 
 #: The columns of an upgrade's row the rule reads: its base cost, growth and path.
-COMPASS_COLUMNS = column((1, 2, 10))
+COMPASS_COLUMNS = section_column((1, 2, 10))
 
 
 def compass_cost(source: Source, at: int, one: Any, lists: dict[int, list[str]], most: int | None) -> RuleCost:

@@ -5,21 +5,21 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.general.maps.map_info import MapInfo
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.overrides.constants.general.maps import LABEL_WIDTH
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: Lists in a `MapDetails` row: the portal requirements, then a list whose first
 #: value is the crowd limit, then the map's label position on the world map.
-PORTALS = column(0)
-CROWD = column(1)
-LABEL = column(2)
+PORTALS = section_column(0)
+CROWD = section_column(1)
+LABEL = section_column(2)
 
 #: The label list: `x`, `y`, then whether the node waits for the map to unlock.
-LABEL_X = column(0)
-LABEL_Y = column(1)
-LABEL_UNLOCK_ONLY = column(2)
+LABEL_X = section_column(0)
+LABEL_Y = section_column(1)
+LABEL_UNLOCK_ONLY = section_column(2)
 
 #: The world map draws a node only where `y` is below this (`800>y` in its draw
 #: loop), so `9999`, and the `900` one map carries, are the game's mark for a

@@ -21,7 +21,7 @@ INLINE_VALUES = {
     "": 1, "core/app": 53, "core/bonuses": 4, "core/cli": 32, "core/coverage": 6, "core/diff": 16,
     "core/export": 22, "core/extract": 79, "core/harness": 3, "core/logic": 51, "core/naming": 17,
     "core/server": 9, "core/sprites": 31, "core/store": 64, "core/tools": 152, "core/wiki": 156,
-    "facts": 174, "models": 380, "repos": 196, "subjects": 351,
+    "facts": 174, "models": 145, "repos": 196, "subjects": 351,
 }
 
 
@@ -40,7 +40,7 @@ def test_no_layer_gains_an_undeclared_number() -> None:
 
 
 def test_no_layer_gains_an_inline_value() -> None:
-    found = {layer: one["value"] for layer, one in scan.counts().items() if one["value"]}
+    found = {layer: one["inline value"] for layer, one in scan.counts().items() if one["inline value"]}
     assert _over(found, INLINE_VALUES) == {}, "read it, or name it once with its declaration"
 
 
@@ -50,7 +50,7 @@ def test_a_planted_constant_is_found() -> None:
 
 
 def test_a_declared_constant_is_read_with_its_kind() -> None:
-    found = scan.read_source("A = bot_parameter(40, why='a probe')\nB = column(3)\nC = 5\n", "m")
+    found = scan.read_source("A = bot_parameter(40, why='a probe')\nB = section_column(3)\nC = 5\n", "m")
     assert found.undeclared == ["m:C"]
     assert found.declared == {"m:A": Declared(kind="bot-parameter", why="a probe"), "m:B": Declared(kind="column")}
 

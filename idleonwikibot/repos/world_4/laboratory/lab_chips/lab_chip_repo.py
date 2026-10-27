@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world_4.laboratory.lab_chips.lab_chip import LabChip
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: Three (item, quantity) pairs, consecutively from here.
-FIRST_REQUIREMENT = column(3)
-REQUIREMENTS = column(3)
+FIRST_REQUIREMENT = section_column(3)
+REQUIREMENTS = section_column(3)
 EMPTY = "Blank"
 
 

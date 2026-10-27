@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import GambitBonus
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_5.the_caverns import GAMBIT_BONUS_FIELDS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
@@ -13,10 +13,10 @@ from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 BONUSES = section_index("HolesInfo", "GambitBonuses")
 
 #: A bonus's four ``|``-separated fields.
-VALUE = column(0)
-GROWS = column(1)
-NOTE = column(2)
-DESCRIPTION = column(3)
+VALUE = section_column(0)
+GROWS = section_column(1)
+NOTE = section_column(2)
+DESCRIPTION = section_column(3)
 
 #: What the game writes in the note field of a bonus that has no note.
 NO_NOTE = "no"

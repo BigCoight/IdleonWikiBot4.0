@@ -9,7 +9,7 @@ from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
     DivinityOfferingCost,
 )
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
@@ -28,8 +28,8 @@ TIERS = bot_parameter(range(6), why="an argument or range the bot chooses when i
 
 #: Where the rule reads the divines pleased, and where it reads an offering's
 #: tier: ``Divinity[t + 26]`` for the offering in slot ``t``.
-PLEASED_SLOT = column(25)
-TIER_SLOT = column(26)
+PLEASED_SLOT = section_column(25)
+TIER_SLOT = section_column(26)
 SLOTS = bot_parameter(40, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 

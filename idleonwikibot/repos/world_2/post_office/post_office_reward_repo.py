@@ -14,7 +14,7 @@ from idleonwikibot.facts.world2.post_office_rewards import (
 )
 from idleonwikibot.models.world_2.post_office.post_office_order import PostOfficePart
 from idleonwikibot.models.world_2.post_office.post_office_reward import PostOfficeReward
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -32,7 +32,7 @@ COMPLETE = "Complete"
 MOST_SHIPMENTS = bot_parameter(1_000_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: A reward line's column the pick compares the attempt with.
-THROWN_BACK = column(2)
+THROWN_BACK = section_column(2)
 
 
 class PostOfficeRewardRepo(Repository[PostOfficeReward]):

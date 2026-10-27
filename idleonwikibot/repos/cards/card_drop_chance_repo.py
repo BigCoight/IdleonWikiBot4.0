@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.cards.card_drop_chance import CardDropChance
-from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
@@ -15,13 +15,13 @@ from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 #: Which lists of a `FishPools` entry hold the cards and their chances. The
 #: entry is six parallel lists -- fish, three ladders of numbers, then these two
 #: -- and only position says which is which.
-POOL_CARDS = column(4)
+POOL_CARDS = section_column(4)
 POOL_CHANCES = bot_parameter(5, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: Where a `DungMobs` row keeps its card chance: the last column of an
 #: eight-column row, and the only one that lines up with the overworld table's
 #: card entries.
-DUNGEON_CHANCE = column(7)
+DUNGEON_CHANCE = section_column(7)
 
 #: Item names for cards begin with this. The drop tables list cards alongside
 #: ordinary loot, and there is nothing else marking one.

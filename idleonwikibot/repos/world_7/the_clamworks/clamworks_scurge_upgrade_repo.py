@@ -9,7 +9,7 @@ from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world_7.the_clamworks.clamworks_scurge_upgrade import (
     ClamworksScurgeUpgrade,
 )
-from idleonwikibot.overrides.constants import bot_parameter, column, pending
+from idleonwikibot.overrides.constants import bot_parameter, pending, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
@@ -18,7 +18,7 @@ from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
 )
 
 #: The Pearl page's upgrades come first in the lists; the Scurgeworks page's follow them.
-PAGE = column(9)
+PAGE = section_column(9)
 #: The Scurgeworks page's number in ``Clam_Cost``'s second input.
 SCURGE_PAGE = bot_parameter(1, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 #: ``ScurgeUpg_LvREQ`` lists one more level than there are upgrades: a sentinel the screen never reaches.

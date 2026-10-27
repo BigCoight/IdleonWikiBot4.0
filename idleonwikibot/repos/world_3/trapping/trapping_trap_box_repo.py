@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_3.trapping.trap_box import TrapBox, TrapBoxTime
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_3.trapping import EXPERIENCE, SHINY
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
 #: Columns of a `TrapBoxInfo` row.
-TIME = column(0)
-QTY = column(1)
-MULTIPLIER = column(2)
-KIND = column(3)
+TIME = section_column(0)
+QTY = section_column(1)
+MULTIPLIER = section_column(2)
+KIND = section_column(3)
 
 #: What the fourth column selects. The multiplier in column 2 is experience when
 #: this is 0 and shiny chance when it is 1; the game has no third kind.

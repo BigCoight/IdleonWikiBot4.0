@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward import (
     MonumentReward,
 )
-from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -18,7 +18,7 @@ from idleonwikibot.repos.world_5.the_caverns.holes_info import (
 
 #: The rewards, ten per monument, and the number each one's bonus uses.
 REWARDS, VALUES = section_indexes("HolesInfo", "MonumentRewards", "MonumentROGbonuses")
-EACH = column(10)
+EACH = section_column(10)
 
 
 class MonumentRewardRepo(Repository[MonumentReward]):
