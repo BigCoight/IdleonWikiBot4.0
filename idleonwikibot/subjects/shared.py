@@ -15,6 +15,7 @@ from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
 
 
 def scaling(one: object) -> dict[str, Any]:
@@ -221,3 +222,10 @@ def monster_name(monsters: MonsterRepo, key: str) -> str:
     """A monster's name with its words spaced, or its key where the repository has none."""
     one = monsters.get(key)
     return spaced(one.name) if one is not None else key
+
+
+def cost_item(items: ItemRepo, prefix: str, cost_type: float) -> dict[str, str]:
+    """The item an upgrade costs, named ``<prefix><cost type>``: its id and the game's name for it."""
+    item_id = f"{prefix}{int(cost_type)}"
+    item = items.get(item_id)
+    return {"id": item_id, "name": spaced(item.display_name) if item is not None else item_id}

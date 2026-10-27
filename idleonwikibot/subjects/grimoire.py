@@ -26,6 +26,7 @@ from idleonwikibot.models.misc.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
+from idleonwikibot.subjects.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 999999
@@ -52,20 +53,13 @@ def cost_formula(source: Source, position: int, one: GrimoireUpgrade) -> str:
 COST_ITEM = "Bone"
 
 
-def cost_item(items: ItemRepo, cost_type: float) -> dict[str, str]:
-    """The bone an upgrade costs: its item id and the game's name for it."""
-    item_id = f"{COST_ITEM}{int(cost_type)}"
-    item = items.get(item_id)
-    return {"id": item_id, "name": spaced(item.display_name) if item is not None else item_id}
-
-
 def _upgrades(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
     return [
         {
             "name": spaced(one.name),
             "text": spaced(one.description),
-            "cost": cost_item(items, one.cost_type),
+            "cost": cost_item(items, COST_ITEM, one.cost_type),
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
