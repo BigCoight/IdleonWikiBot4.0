@@ -22,6 +22,10 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W101:** `output-compare` leaves out the logic export (seeded from main's): a `--logic` option rebuilding `logic --markdown` on each side would prove a rewriter change without a script.
 - **W101:** `TokenCursor` (core/logic/tokens.py), `WikiCalls` (core/wiki/wiki_calls.py), `DropTableReads` (repos/drop_tables.py), `RulesRepository` (repos/rules_repository.py), `nodes.walk`/`every_node`, `evaluate_values.js_round`, `numbers.exact`, `subjects/shared` (`index_number`, `monster_name`, `cost_item`, `tournament_shop_update`): the shared forms the duplicate groups became; a new reader of the same shape uses them.
 - **W101:** `Subject.built_by` and `BonusCurved.level_times`/`scaled_by`: declarations in place of a method; any subject or model with the same one-line body declares instead.
+- **W104:** `review_measure` normalises nothing but names and docstrings: two functions differing only in parameter or local names are not grouped. Normalising names would catch near copies; not done.
+- **W104:** `habits.dead_functions` treats a name inside any package string constant or an f-string prefix as reached; dispatch by `getattr` with a computed name is only partly seen. A declared dispatch table would make it exact.
+- **W104:** `_name` imports (241) cluster in the `core/*` packages; each wants a public name where the helper belongs (W106).
+- **W104:** 45 `._call(` outside `core/wiki/client.py` want named client methods per kind of call.
 
 ## Hardcoded
 
@@ -54,3 +58,7 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W101:** The code-anchor names moved with each split (call names, custom block names, `DummyNumber`/`DummyText2`, `SceneEvents_`): the reader's vocabulary, matched against the game's code; needed.
 - **W101:** `NOTHING = "_"` in core/diff/changelog/common.py: the game's empty text value; a check on a build's text columns would confirm it.
 - **W101:** Every other literal that moved is a bot parameter or the bot's own words, listed in each split's commit body.
+- **W104:** `NEEDS` in idleonwikibot/core/tools/library.py: the shared modules per need; the catalogue lists these modules only (335 lines), so a new shared module is added here. A list of every public function of `core/**` is 2,000+ lines; nothing in the code marks a module "shared".
+- **W104:** `FORBIDDEN_IMPORTS`, `COMMAND_FOLDERS`, `CLIENT_MODULES`, `OVERRIDDEN` in core/tools/checks/habits.py: the layer order, the commands' folders, the one client module, and the two methods reached by a library hook or `getattr(self, f"_{kind}")`. W106's core order replaces the layer table.
+- **W104:** `BANNED` rows in tests/test_banned_patterns.py: each pattern with its helper; every folded duplicate adds a row.
+- **W104:** Exception lists in tests/test_package_habits.py and test_banned_patterns.py: today's measured cases; each fix removes its row.

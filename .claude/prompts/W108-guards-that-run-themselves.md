@@ -7,7 +7,7 @@
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **After W104.** |
+| **Status** | **Ready.** Start it in a fresh session. |
 
 **Why this model.** Sonnet 5.5: the guards exist (W104); what is left is wiring them into a marker, a hook, a workflow and one report.
 
