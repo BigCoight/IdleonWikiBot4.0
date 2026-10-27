@@ -40,7 +40,7 @@ def guard_command() -> list[str]:
     """The pytest arguments that run the guard suite: its marker and its files."""
     files = sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "tests").glob("test_*.py")
                    if "pytest.mark.guard" in p.read_text(encoding="utf-8"))
-    return ["pytest", "-q", "-m", "guard", *files]
+    return ["pytest", "-q", "-n", "auto", "-m", "guard", *files]
 
 
 def run_guards() -> int:

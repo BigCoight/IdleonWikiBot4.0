@@ -108,7 +108,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      maintainer's rule. Run the test files for the modules and subjects you
      changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
-   - While iterating: `pytest tests/test_<what you touched>.py -n0`.
+   - **Never wait on tests**: run them in the background and go on with the next piece; test a whole piece once, never after each small edit; wait only for the last run before ready (`standards/merge_review.md`, "How a worker tests").
 
 8. FINISH. Only if step 7 passed.
    - **`git branch --show-current` must say `task-W111`.**
