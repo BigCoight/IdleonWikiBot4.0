@@ -25,11 +25,11 @@ from idleonwikibot.facts.misc.stat_formulas import (
 )
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
-from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
     WorshipPrayerRepo,
 )
+from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import CompassUpgradeRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_item_repo import SneakingItemRepo
 
 DNSM = 'a.engine.getGameAttribute("DNSM")'
 

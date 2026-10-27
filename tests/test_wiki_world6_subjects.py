@@ -11,8 +11,12 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
-from idleonwikibot.subjects import farming, sneaking, summoning
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_order_repo import (
+    JadeEmporiumOrderRepo,
+)
+from idleonwikibot.subjects.world_6.farming import farming
+from idleonwikibot.subjects.world_6.sneaking import sneaking
+from idleonwikibot.subjects.world_6.summoning import summoning
 
 SUBJECTS = [farming.Farming, sneaking.Sneaking, summoning.Summoning]
 

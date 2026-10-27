@@ -18,8 +18,10 @@ from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
 )
 from idleonwikibot.repos.enemies.drop_table_repo import drop_from_row
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
-from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_repo import (
+    JadeEmporiumUpgradeRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_item_repo import SneakingItemRepo
 
 
 class MonsterDropRepo(Repository[EnemyTable]):

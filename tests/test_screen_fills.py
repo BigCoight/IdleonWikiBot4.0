@@ -142,7 +142,9 @@ class TestTheBubbleScreensDollar:
 
 
 def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
+    from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
+        CompassUpgradeFillRepo,
+    )
 
     fills = {one.index: one for one in Source.for_version(cut()).repo(CompassUpgradeFillRepo).as_list}
     assert len(fills) == 173 and all(one.bonus is not None for one in fills.values())

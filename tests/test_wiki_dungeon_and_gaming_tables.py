@@ -15,10 +15,10 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts import (
     GamingSeashellRankFacts,
 )
-from idleonwikibot.subjects import farming
 from idleonwikibot.subjects.world_1.dungeons.dungeon import Dungeon
 from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 from idleonwikibot.subjects.world_5.gaming import gaming
+from idleonwikibot.subjects.world_6.farming import farming
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

@@ -12,9 +12,9 @@ from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.world_1.statues.statue_flair import StatueFlair, StatueFlairTier
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
-from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world_1.statues.statue_repo import StatueRepo
+from idleonwikibot.repos.world_6.royal_armory.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.world_6.royal_armory.royal_outpost_repo import RoyalOutpostRepo
 
 #: Where each statue's flair tier is kept, as the rules read it.
 TIERS = "RoyalG"

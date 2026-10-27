@@ -27,10 +27,12 @@ from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation as Rule
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 from idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
+    JadeEmporiumUpgrade,
+)
 
 CHIP_ONE, CHIP_TWO, JEWEL = 1, 2, 3
 

@@ -8,7 +8,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.beanstalk import Beanstalk
+from idleonwikibot.subjects.world_6.sneaking.beanstalk import Beanstalk
 
 
 def test_beanstalk_foods_and_stacks(cut: Callable[..., Version]) -> None:

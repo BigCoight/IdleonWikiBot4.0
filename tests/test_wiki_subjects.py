@@ -27,7 +27,7 @@ GENERIC = WIKI / "subject.py"
 
 
 def _module(path: Path) -> str:
-    # A package's own builder (`subjects/royal_armory/__init__.py`) is named for
+    # A package's own builder (`subjects/world_6/royal_armory/royal_armory/__init__.py`) is named for
     # the package, as its function's `__module__` is.
     parts = path.relative_to(PACKAGE_ROOT.parent).with_suffix("").parts
     if parts[-1] == "__init__":

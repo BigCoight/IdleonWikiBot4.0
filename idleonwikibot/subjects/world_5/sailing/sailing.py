@@ -48,7 +48,6 @@ from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
     SailingArtifactRepo,
 )
@@ -64,6 +63,9 @@ from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
 )
 from idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts import (
     SailingSlotCostFacts,
+)
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.emporium_unlock_facts import (
+    EmporiumUnlockFacts,
 )
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.

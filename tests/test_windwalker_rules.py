@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import windwalker
+from idleonwikibot.subjects.world_6.compass import windwalker
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h.'
 MAP = f"c.asNumber({LISTS}Titans[0|t][2])"

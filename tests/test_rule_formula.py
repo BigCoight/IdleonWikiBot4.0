@@ -27,16 +27,7 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import (
-    farming,
-    grimoire,
-    minehead,
-    royal_armory,
-    sneaking,
-    sushi_station,
-    tesseract,
-    windwalker,
-)
+from idleonwikibot.subjects import minehead, sushi_station
 from idleonwikibot.subjects.account.minigames import minigames
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.spelunking import shop
@@ -48,6 +39,12 @@ from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
 from idleonwikibot.subjects.world_5.the_caverns import camp, workshop
+from idleonwikibot.subjects.world_6.compass import windwalker
+from idleonwikibot.subjects.world_6.farming import farming
+from idleonwikibot.subjects.world_6.grimoire import grimoire
+from idleonwikibot.subjects.world_6.royal_armory import royal_armory
+from idleonwikibot.subjects.world_6.sneaking import sneaking
+from idleonwikibot.subjects.world_6.tesseract import tesseract
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

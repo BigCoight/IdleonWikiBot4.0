@@ -372,7 +372,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.compass_upgrade_fill_repo:LEVEL"
+key = "idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo:LEVEL"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -1447,18 +1447,18 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world6.beanstalk_food_repo:TIERS"
+key = "idleonwikibot.repos.world_6.sneaking.beanstalk_food_repo:TIERS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world6.sneaking_upgrade_repo:NAME_COLUMN"
+key = "idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo:NAME_COLUMN"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world6.sneaking_upgrade_repo:NEEDS_COLUMN"
+key = "idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo:NEEDS_COLUMN"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1590,12 +1590,12 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.outpost_command_rank_facts:KINDS_LOOKED_FOR"
+key = "idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts:KINDS_LOOKED_FOR"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.outpost_command_rank_facts:RANKS_RUN"
+key = "idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts:RANKS_RUN"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1758,7 +1758,7 @@ key = "idleonwikibot.subjects.events.page:SHOP_PAGE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.farming:EXOTIC_HALF"
+key = "idleonwikibot.subjects.world_6.farming.farming:EXOTIC_HALF"
 kind = "pending"
 
 [[constant]]
@@ -1789,11 +1789,11 @@ field = "max_purchases"
 sentinels = [100000]
 
 [[constant]]
-key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
+key = "idleonwikibot.subjects.world_6.grimoire.grimoire:NO_HIGHEST_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo:GrimoireUpgradeRepo"
+repo = "idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo:GrimoireUpgradeRepo"
 field = "max_level"
 sentinels = [999999]
 
@@ -1895,16 +1895,16 @@ key = "idleonwikibot.subjects.general.maps.portal_requirements:LOCKED_PORTAL"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.royal_armory:ARMORY_NO_LIMIT"
+key = "idleonwikibot.subjects.world_6.royal_armory.royal_armory:ARMORY_NO_LIMIT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.upgrades.armory_upgrade_repo:ArmoryUpgradeRepo"
+repo = "idleonwikibot.repos.world_6.royal_armory.armory_upgrade_repo:ArmoryUpgradeRepo"
 field = "max_level"
 sentinels = [999999]
 
 [[constant]]
-key = "idleonwikibot.subjects.royal_armory:MARBLE_ROW"
+key = "idleonwikibot.subjects.world_6.royal_armory.royal_armory:MARBLE_ROW"
 kind = "pending"
 
 [[constant]]
@@ -1966,11 +1966,11 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.subjects.summoning:NO_HIGHEST_LEVEL"
+key = "idleonwikibot.subjects.world_6.summoning.summoning:NO_HIGHEST_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.world6.summoning_upgrade_repo:SummoningUpgradeRepo"
+repo = "idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo:SummoningUpgradeRepo"
 field = "max_level"
 sentinels = [9999]
 
@@ -1992,11 +1992,11 @@ key = "idleonwikibot.subjects.account.tasks.tasks:UNLOCKS_FOR_TABS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.tesseract:NO_HIGHEST_LEVEL"
+key = "idleonwikibot.subjects.world_6.tesseract.tesseract:NO_HIGHEST_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo:TesseractUpgradeRepo"
+repo = "idleonwikibot.repos.world_6.tesseract.tesseract_upgrade_repo:TesseractUpgradeRepo"
 field = "max_level"
 sentinels = [999999]
 
@@ -2036,21 +2036,21 @@ kind = "bot-parameter"
 note = "seconds in a minute: a unit"
 
 [[constant]]
-key = "idleonwikibot.subjects.windwalker:COMPASS_COLUMNS"
+key = "idleonwikibot.subjects.world_6.compass.windwalker:COMPASS_COLUMNS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.subjects.windwalker:OWN_PICTURES"
+key = "idleonwikibot.subjects.world_6.compass.windwalker:OWN_PICTURES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.windwalker:UNBOUNDED"
+key = "idleonwikibot.subjects.world_6.compass.windwalker:UNBOUNDED"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.compass_upgrade_repo:CompassUpgradeRepo"
+repo = "idleonwikibot.repos.world_6.compass.compass_upgrade_repo:CompassUpgradeRepo"
 field = "max_level"
 sentinels = [999999]

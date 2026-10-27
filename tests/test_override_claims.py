@@ -115,11 +115,11 @@ def test_a_real_value_past_the_threshold_is_reported(extracted: Callable[[str], 
     from idleonwikibot.core.wiki import override_claims
 
     entry = {
-        "repo": "idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo:GrimoireUpgradeRepo",
+        "repo": "idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo:GrimoireUpgradeRepo",
         "field": "max_level",
         "sentinels": [12],
     }
-    key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
+    key = "idleonwikibot.subjects.world_6.grimoire.grimoire:NO_HIGHEST_LEVEL"
     with mock.patch.object(override_claims, "declared", lambda: {key: entry}):
         assert override_claims.sentinel_claims(extracted("1.23"))
 

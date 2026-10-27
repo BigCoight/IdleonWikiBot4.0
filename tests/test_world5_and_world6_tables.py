@@ -9,13 +9,6 @@ the keyed one, and the assertions say which view they count.
 from __future__ import annotations
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
-    FarmingLandRankUpgradeRepo,
-)
-from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
-from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
-from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
-from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
@@ -25,6 +18,17 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_tip_repo i
     GamingPaletteTipRepo,
 )
 from idleonwikibot.repos.world_5.sailing.bog_log_guess_repo import BogLogGuessRepo
+from idleonwikibot.repos.world_6.farming.land_ranks.farming_land_rank_upgrade_repo import (
+    FarmingLandRankUpgradeRepo,
+)
+from idleonwikibot.repos.world_6.farming.stickers.farming_sticker_repo import (
+    FarmingStickerRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_floor_repo import SneakingFloorRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_twin_repo import SneakingTwinRepo
+from idleonwikibot.repos.world_6.summoning.summoning_battle_repo import (
+    SummoningBattleRepo,
+)
 
 
 class TestGamingMutations:

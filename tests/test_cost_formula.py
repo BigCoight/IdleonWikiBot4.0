@@ -33,7 +33,6 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 )
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
@@ -58,6 +57,9 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts
 )
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts import (
     GamingPaletteRuleFacts,
+)
+from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
+    SummoningUpgradeRepo,
 )
 from idleonwikibot.subjects import clamworks, coral_reef, jelly_operator, zenith_market
 from idleonwikibot.subjects.account.gem_shop import gemshop

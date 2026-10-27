@@ -37,7 +37,6 @@ from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.world_4.cooking.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world_4.cooking.meals.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world_4.laboratory.lab_board_repo import LabBoardSpotRepo
@@ -45,6 +44,9 @@ from idleonwikibot.repos.world_4.laboratory.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
+from idleonwikibot.repos.world_6.tesseract.tesseract_upgrade_repo import (
+    TesseractUpgradeRepo,
+)
 
 
 def _territory(source: Source, spice: int) -> str | None:

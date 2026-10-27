@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world6.emporium_unlocks import read_emporium_unlocks
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.sneaking import _payload
+from idleonwikibot.subjects.world_6.sneaking.sneaking import _payload
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h'
 OWNED = 'm._customBlock_Ninja("EmporiumBonus",{},0)'

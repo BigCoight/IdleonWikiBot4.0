@@ -30,7 +30,6 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 from idleonwikibot.repos.world7.minehead_opponent import MineheadOpponent
 from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
     MineheadOpponentFightRepo,
@@ -43,6 +42,9 @@ from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo i
 )
 from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit import (
     GamingSuperbit,
+)
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
+    JadeEmporiumUpgrade,
 )
 
 #: The bonuses ``Minehead("Mines_Opp")`` subtracts: Super Bit 66, the

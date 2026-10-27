@@ -16,12 +16,12 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_3.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.subjects.account.guild_bonuses.guilds import Guilds
 from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import UpgradeVault
-from idleonwikibot.subjects.grimoire import Grimoire
 from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
-from idleonwikibot.subjects.tesseract import Tesseract
 from idleonwikibot.subjects.world_2.bonus_ballot.bonus_ballot import BonusBallot
 from idleonwikibot.subjects.world_2.weekly_battles.weekly_battles import WeeklyBattles
 from idleonwikibot.subjects.world_3.equinox.equinox import Equinox
+from idleonwikibot.subjects.world_6.grimoire.grimoire import Grimoire
+from idleonwikibot.subjects.world_6.tesseract.tesseract import Tesseract
 
 BUILDERS = [
 ]

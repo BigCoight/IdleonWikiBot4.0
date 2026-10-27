@@ -26,7 +26,6 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
-from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.npcs.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
 from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
@@ -48,6 +47,7 @@ from idleonwikibot.repos.world_3.construction.construction_flag_requirement_repo
 )
 from idleonwikibot.repos.world_3.pen_pals.pen_pals_bonus_repo import PenPalsBonusRepo
 from idleonwikibot.repos.world_3.worship.worship_wave_repo import WorshipWaveRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_repo import SneakingMasteryRepo
 
 
 @pytest.fixture(scope="module")

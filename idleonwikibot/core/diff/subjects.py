@@ -45,8 +45,10 @@ from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.models.enemies.tempest_drops import DustRange
 from idleonwikibot.models.talents.classes.class_drops import TypeRange
-from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
+from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
+    SneakingMasteryScaling,
+)
 
 #: What the game calls money in a drop table, and what a reader calls it.
 COINS = "Coins"

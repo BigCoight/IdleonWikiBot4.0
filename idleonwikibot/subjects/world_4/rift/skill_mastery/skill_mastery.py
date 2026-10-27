@@ -22,13 +22,13 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
 from idleonwikibot.repos.world_4.rift.skill_mastery.rift_skill_mastery_facts import (
     RiftSkillMasteryFacts,
 )
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_repo import SneakingMasteryRepo
 
 #: The name of the one skill the Rift's word list holds only padding for. The
 #: Rift's screen draws its lines from a list of its own

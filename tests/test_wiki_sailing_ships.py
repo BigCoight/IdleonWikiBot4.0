@@ -8,8 +8,9 @@ from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.models.world6.emporium_unlock import EmporiumUnlock
-from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
+from idleonwikibot.models.world_6.sneaking.jade_emporium.emporium_unlock import (
+    EmporiumUnlock,
+)
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
     SailingArtifactRepo,
 )
@@ -17,6 +18,9 @@ from idleonwikibot.repos.world_5.sailing.captains.sailing_captain_bonus_repo imp
     SailingCaptainBonusRepo,
 )
 from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.emporium_unlock_facts import (
+    EmporiumUnlockFacts,
+)
 from idleonwikibot.subjects.world_5.sailing import sailing
 from idleonwikibot.subjects.world_5.sailing.sailing import SailingShips
 

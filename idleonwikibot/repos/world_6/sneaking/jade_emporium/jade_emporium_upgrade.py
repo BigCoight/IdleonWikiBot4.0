@@ -1,0 +1,21 @@
+"""JadeEmporiumUpgrade: each Jade Emporium upgrade with its place in the shop and that place's price."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
+    JadeEmporiumUpgrade as JadeEmporiumUpgradeModel,
+)
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_order_repo import (
+    JadeEmporiumOrderRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_repo import (
+    JadeEmporiumUpgradeRepo,
+)
+
+
+class JadeEmporiumUpgrade(Combined[JadeEmporiumUpgradeModel]):
+    """Each Jade Emporium upgrade with its place in the shop and that place's price."""
+
+    primary = JadeEmporiumUpgradeRepo
+    joins = (Join(JadeEmporiumOrderRepo, by="upgrade", drop=("upgrade_index", "upgrade")),)

@@ -55,7 +55,6 @@ from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_swap_facts import CoralKidSwapFacts
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
@@ -66,6 +65,7 @@ from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
 from idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo import (
     TomeEpilogueBonusRepo,
 )
+from idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
 #: Tome Epilogue's bonuses, Pillar Coral's Sneaking's upgrades.

@@ -19,7 +19,9 @@ from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 
 if TYPE_CHECKING:
-    from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
+    from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
+        RoyalParchmentDrops,
+    )
     from idleonwikibot.repos.cards.card_repo import CardRepo
     from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
     from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo

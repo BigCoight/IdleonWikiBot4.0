@@ -23,7 +23,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.talent_book_levels import TalentBookLevelsRecord
-from idleonwikibot.models.world6.sneaking_item import SneakingPristineCharm
+from idleonwikibot.models.world_6.sneaking.sneaking_item import SneakingPristineCharm
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
@@ -34,12 +34,14 @@ from idleonwikibot.repos.items.equipment_sets.equipment_set_repo import Equipmen
 from idleonwikibot.repos.talents.talent_book_library.talent_book_level_facts import (
     TalentBookLevelFacts,
 )
-from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
-from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world_1.bribes.bribe_repo import BribeRepo
 from idleonwikibot.repos.world_3.construction.salt_lick.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
     SailingArtifactRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_item_repo import SneakingItemRepo
+from idleonwikibot.repos.world_6.summoning.summoning_battle_repo import (
+    SummoningBattleRepo,
 )
 from idleonwikibot.subjects.world_3.atom_collider.atom_collider import _cap as atom_most
 

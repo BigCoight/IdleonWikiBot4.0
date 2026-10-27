@@ -32,12 +32,12 @@ from idleonwikibot.facts.world7.table_rules import ATOM_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.atom_collider.atom_rules import AtomRuleSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world_3.atom_collider.atom_rules_facts import (
     ONLY,
     AtomRulesFacts,
 )
+from idleonwikibot.repos.world_6.compass.compass_upgrade import CompassUpgrade
 
 #: The feature each opening source belongs to, by the game's code block.
 FEATURES = {

@@ -16,9 +16,9 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import tesseract
-from idleonwikibot.subjects.grimoire import Grimoire
-from idleonwikibot.subjects.tesseract import Tesseract
+from idleonwikibot.subjects.world_6.grimoire.grimoire import Grimoire
+from idleonwikibot.subjects.world_6.tesseract import tesseract
+from idleonwikibot.subjects.world_6.tesseract.tesseract import Tesseract
 
 AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'
 
