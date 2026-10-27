@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/W106-a-handful-of-commands.md`](../tasks/W106-a-handful-of-commands.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
+| **Size** | **L** |
 | **Status** | **After W102.** |
 
 **Why this model.** Opus: choosing a command surface for 58 commands, which to retire and which to fold, is design the maintainer reviews.

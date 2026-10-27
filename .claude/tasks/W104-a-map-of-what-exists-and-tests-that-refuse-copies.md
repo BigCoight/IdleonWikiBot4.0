@@ -12,7 +12,7 @@ RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-
 - **No new identical functions.** `review-measure` as a test: a function whose normalised body equals another's fails, apart from a named exception list that only shrinks (what W101 leaves, ideally none).
 - **The same kind of guard for the package's other habits** (measured 2026-10-27), each a test that fails on a new case, with today's cases fixed or in an exception list that only shrinks:
   - no import of another module's private `_name` (113 today): a shared function gets a public name where it belongs;
-  - the layers hold: `models` ← `repos` / `facts` ← `subjects` ← `core/cli`, `core/tools` (13 breaks today, e.g. `models/formula.py` importing upward, `repos/misc/event_box_fold.py` importing `core.wiki`, `core/cli` importing subjects);
+  - the layers hold: `models` ← `repos` / `facts` ← `subjects` ← `core/cli`, `core/tools`, and inside `core/` the order W106 sets (its cycles listed in the exception list until W106 breaks them) (13 breaks today, e.g. `models/formula.py` importing upward, `repos/misc/event_box_fold.py` importing `core.wiki`, `core/cli` importing subjects);
   - no dead function (about 84 defined and never called, e.g. `_despace`, `call_for`, `states_effect`, `is_craftable`): deleted after a check that nothing reaches them by name;
   - no `Wiki._call` outside the client (22 today): a named client method per kind of call, so pacing, retries and the safety refusals have one door;
   - no `print()` in library code outside commands (28) and no bare `except Exception` (17): a command reports, a library returns or raises.
