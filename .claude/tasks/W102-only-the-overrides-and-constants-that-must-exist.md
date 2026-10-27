@@ -111,6 +111,10 @@ Measured 2026-10-27, each fixed while the subject's repositories are open:
 - **First, fix what the Arcade merge broke on old builds** (`tests/KNOWN_FAILURES.md`): `test_rule_formula.py[arcade_cost_rule:ArcadeCost]` and `test_cost_formula.py::test_every_arcade_curve_is_the_games_scaling` read nothing on 1.00 and 1.00f. The page was proven on 1.24 only.
 - **Prove each subject on an old build too**: `output-compare` on the newest build and on one early build (1.00), since the changelog, the History and these tests read every archived build.
 
+## Spelunking
+
+- Spelunking (`subjects/world_7/spelunking/`, 55 shape departures) is rebuilt early, so W110 can move `Module:Spelunking` onto GameTable first (the maintainer asked about it).
+
 ## How to test (the maintainer, 2026-10-27: the tasks ran a lot of useless tests after every change)
 
 - **After each change:** ruff and mypy on the touched files, and only the tests of the subject or repository changed (its own test module, found by name or by `git grep` for the module it tests). Nothing else.
