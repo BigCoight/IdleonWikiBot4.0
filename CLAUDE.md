@@ -26,7 +26,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 | An override | a file named in `repos/_core/overrides/loader.py` `FOLDER_OF`, with a check against each build |
 | Tests | cuts (`cut`, `cut_build`, `tmp_build` in `tests/conftest.py`) for exact values; `newest` for invariants |
 
-A missing piece is added to the library with a test, not copied into one subject. Read the value from the game before typing it; a typed value needs its check.
+Before writing a helper, search `docs/library.md` (every shared function by need, written by `library`); `tests/test_banned_patterns.py`, `test_identical_functions.py` and `test_package_habits.py` fail a copy and name the helper to use. A missing piece is added to the library with a test, not copied into one subject. Read the value from the game before typing it; a typed value needs its check.
 
 ## Rules
 

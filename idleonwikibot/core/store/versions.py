@@ -138,9 +138,6 @@ class VersionTable:
         """What this bundle is called, or ``None`` if nothing has named it."""
         return next((r.label for r in self.rows() if r.sha256 == sha256), None)
 
-    def sha_of(self, label: str) -> str | None:
-        """Which bundle carries this label, or ``None``."""
-        return next((r.sha256 for r in self.rows() if r.label == label), None)
 
     def record(self, entry: VersionLabel) -> bool:
         """Add a row for a hash that has none.

@@ -13,10 +13,14 @@ Read the diff (`git diff main...<branch>`), not the change note alone.
 | **No unneeded constants** | A literal that the code could read (a count, a list, an index, a label) or that only one caller uses and could take as an argument. Needed constants live in one place per subject, named. |
 | **Small files** | A Python file over 400 lines, or a function over about 60. Split by what it does, not by line count. Named exceptions live in one list in the size test. |
 | **Placed where it belongs** | A model, repository or subject outside its place (`area/system/`, from `places.toml`). |
-| **Docs follow the code** | A command, helper, seam, rule or layout the branch changed is not updated, in the same branch, in `docs/` (`commands.md`, `guide.md`), `CLAUDE.md`, the area rules and the standards; `docs/library.md` not regenerated. |
+| **Docs follow the code** | A command, helper, seam, rule or layout the branch changed is not updated, in the same branch, in `docs/` (`commands.md`, `guide.md`), `CLAUDE.md`, the area rules and the standards; `docs/library.md` not regenerated (`library`). |
 | **The worker's logs** | The two logs below are missing, or name something the branch should have abstracted itself. |
 
 A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.
+
+## The gate's tests
+
+A branch passes `tests/test_library.py` (the catalogue is current), `tests/test_banned_patterns.py` (a pattern with a helper is not written out again), `tests/test_identical_functions.py` (no two functions share a body) and `tests/test_package_habits.py` (no new private import across modules, upward import, dead function, `Wiki._call` outside the client, `print()` in library code or broad `except`). Each lists today's cases in an exception list that only shrinks; a new case is fixed with the helper its failure names, never added to a list.
 
 ## How a worker tests
 

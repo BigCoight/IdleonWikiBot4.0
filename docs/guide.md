@@ -182,6 +182,14 @@ the merge review reads it. Read-only.
 python -m idleonwikibot review-measure
 ```
 
+### `library`
+
+Writes `docs/library.md`: every shared function and class by the need it answers, one line each. A worker searches it before writing a helper; a test fails when the file is out of date. Writes that one file.
+
+```bash
+python -m idleonwikibot library
+```
+
 ### `move-places`
 
 Puts every repository, model and subject module under its place in `places.toml`:
