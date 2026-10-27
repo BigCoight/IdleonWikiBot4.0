@@ -27,6 +27,7 @@ Mobs a tab per world). ``territories`` is published beside the tables for
 from __future__ import annotations
 
 import re
+from functools import partial
 from typing import Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
@@ -56,15 +57,14 @@ from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
 from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
+from idleonwikibot.subjects.shared import monster_name
 
 
 def _payload(source: Source) -> dict[str, Any]:
     """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
     monsters = source.repo(MonsterRepo)
 
-    def monster(key: str) -> str:
-        one = monsters.get(key)
-        return spaced(one.name) if one is not None else key
+    monster = partial(monster_name, monsters)
 
     return {
         "genes": [

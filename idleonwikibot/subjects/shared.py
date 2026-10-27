@@ -13,6 +13,8 @@ from typing import Any
 
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 
 
 def scaling(one: object) -> dict[str, Any]:
@@ -213,3 +215,9 @@ def chance_text(value: float | None) -> str:
 def index_number(_subject: object, one: Any) -> int:
     """A row's number, as its picture is named: its index. A subject's ``number``."""
     return int(one.index)
+
+
+def monster_name(monsters: MonsterRepo, key: str) -> str:
+    """A monster's name with its words spaced, or its key where the repository has none."""
+    one = monsters.get(key)
+    return spaced(one.name) if one is not None else key

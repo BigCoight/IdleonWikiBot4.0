@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import re
+from functools import partial
 from typing import Any
 
 from idleonwikibot.core.wiki.part import shown_name
@@ -20,14 +21,13 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.rift_bonus import RiftBonus
 from idleonwikibot.repos.world4.rift_level_repo import RiftBonusDetailRepo, RiftLevelRepo
+from idleonwikibot.subjects.shared import monster_name
 
 
 def _challenges(source: Source) -> list[dict[str, Any]]:
     monsters = source.repo(MonsterRepo)
 
-    def monster(key: str) -> str:
-        one = monsters.get(key)
-        return spaced(one.name) if one is not None else key
+    monster = partial(monster_name, monsters)
 
     return [
         {"level": one.level, "monster": monster(one.monster), "health": one.health, "task": spaced(one.task)}
