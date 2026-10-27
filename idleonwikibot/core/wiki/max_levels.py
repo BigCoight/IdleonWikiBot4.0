@@ -131,7 +131,7 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
     # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
     stat = source.repo(StatBonusRepo).get(rule)
     # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects.bonuses import grant_entries
+    from idleonwikibot.subjects.all_systems.bonuses import grant_entries
 
     by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
     for term, entry in (grant_entries(source, stat) if stat is not None else {}).items():

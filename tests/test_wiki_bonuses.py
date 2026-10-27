@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.bonuses import (
+from idleonwikibot.subjects.all_systems.bonuses import (
     System,
     _Bonus,
     _curve,

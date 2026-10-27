@@ -46,7 +46,7 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRe
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
     MineheadGlimboTradeRepo,
 )
-from idleonwikibot.subjects.bonuses import grant_entries
+from idleonwikibot.subjects.all_systems.bonuses import grant_entries
 
 
 def cost_formula(one: VaultUpgrade) -> str | None:

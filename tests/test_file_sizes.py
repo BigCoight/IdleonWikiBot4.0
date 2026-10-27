@@ -93,7 +93,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py": 420,
     "idleonwikibot/repos/plumbing/text/text_mark_readout_repo.py": 406,
     "idleonwikibot/repos/talents/talent_book_library/talent_book_repo.py": 528,
-    "idleonwikibot/subjects/bonuses.py": 696,
+    "idleonwikibot/subjects/all_systems/bonuses.py": 696,
     "idleonwikibot/subjects/enemies/enemy.py": 544,
     "idleonwikibot/subjects/events/page.py": 535,
     "idleonwikibot/subjects/world_5/gaming/gaming.py": 517,

@@ -30,8 +30,8 @@ from idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts import 
 )
 from idleonwikibot.repos.world_6.royal_armory.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world_6.royal_statues.royal_statue_repo import RoyalStatueRepo
+from idleonwikibot.subjects.all_systems.royal_guardian import RoyalGuardian
 from idleonwikibot.subjects.events.birthday_card import BirthdayCard
-from idleonwikibot.subjects.royal_guardian import RoyalGuardian
 from idleonwikibot.subjects.world_6.royal_armory.royal_armory import royal_armory_rows
 
 

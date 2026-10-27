@@ -1908,7 +1908,7 @@ key = "idleonwikibot.subjects.world_6.royal_armory.royal_armory:MARBLE_ROW"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.royal_guardian:FLOORED_BELOW"
+key = "idleonwikibot.subjects.all_systems.royal_guardian:FLOORED_BELOW"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 

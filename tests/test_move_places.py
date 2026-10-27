@@ -82,6 +82,5 @@ def test_a_move_carries_the_file_its_package_and_its_importers(tmp_path: Path) -
     )
 
 
-def test_no_two_modules_are_bound_for_one_path() -> None:
-    moves = planning.plan()
-    assert len({one.new for one in moves}) == len(moves)
+def test_every_module_sits_in_its_place() -> None:
+    assert [f"{one.old} -> {one.new}" for one in planning.plan()] == []

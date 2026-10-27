@@ -168,23 +168,28 @@ def _has_code(init: Path) -> bool:
 def _units(layer: str, root: Path, folder: dict[str, str]) -> list[tuple[Path, str, str]]:
     """``(path, its name in its new folder, folder)`` for each file or package moved as one.
 
-    A package moves whole to ``_core`` when none of its modules is placed; otherwise it
+    What sits in ``_core`` with no place stays. A package moves whole to ``_core``
+    when none of its modules is placed; otherwise it
     is dissolved into its modules, and an ``__init__.py`` holding code becomes
     ``<package>.py`` beside them."""
     found: list[tuple[Path, str, str]] = []
 
     def walk(directory: Path) -> None:
         for path in sorted(directory.iterdir()):
+            in_core = path.relative_to(root / layer).parts[0] == CORE
             if path.is_dir() and (path / "__init__.py").exists():
                 inside = [folder[dotted(one, root)] for one in path.rglob("*.py") if "__pycache__" not in one.parts]
                 if not any(inside):
-                    found.append((path, path.name, ""))
+                    if not in_core:
+                        found.append((path, path.name, ""))
                     continue
                 if _has_code(path / "__init__.py"):
                     found.append((path / "__init__.py", f"{path.name}.py", folder[dotted(path, root)]))
                 walk(path)
             elif path.suffix == ".py" and path.name != "__init__.py":
-                found.append((path, path.name, folder[dotted(path, root)]))
+                place = folder[dotted(path, root)]
+                if place or not in_core:
+                    found.append((path, path.name, place))
 
     walk(root / layer)
     return found

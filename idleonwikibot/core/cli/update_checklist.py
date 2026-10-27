@@ -230,7 +230,7 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
 def _unpictured(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 6c: the published rows the picture index gives no picture and no reason."""
     from idleonwikibot.core.wiki.picture_index import PictureIndex, rules
-    from idleonwikibot.subjects.bonuses import bonus_systems
+    from idleonwikibot.subjects.all_systems.bonuses import bonus_systems
 
     index = PictureIndex.load(found.label, args.exported_root)
     found.unpictured = update_day.unpictured(index, set(rules()) | set(bonus_systems()[0]))
