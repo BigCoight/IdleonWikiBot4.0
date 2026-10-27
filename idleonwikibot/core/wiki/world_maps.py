@@ -144,7 +144,7 @@ def worlds(images: ImageIndex) -> list[Picture]:
             continue
         picture = open_picture(images, key)
         for layer, at in layers:
-            picture.alpha_composite(open_picture(images, layer), _onto(at))
+            picture.alpha_composite(open_picture(images, layer), on_picture(at, BACKGROUND_AT))
         used = (key, *(layer for layer, _ in layers))
         out.append(Picture(name, png_bytes(picture), used, "composed as the world map screen draws it"))
     return out
@@ -198,7 +198,7 @@ def _bytes(images: ImageIndex, key: str) -> bytes:
     return (images.root / images.written[key]).read_bytes()
 
 
-def _onto(at: tuple[int, int]) -> tuple[int, int]:
-    """A point in the screen's coordinates, on the picture."""
-    return at[0] - BACKGROUND_AT[0], at[1] - BACKGROUND_AT[1]
+def on_picture(at: tuple[int, int], origin: tuple[int, int]) -> tuple[int, int]:
+    """A point in a screen's coordinates, on a picture whose top left is at ``origin`` on it."""
+    return at[0] - origin[0], at[1] - origin[1]
 
