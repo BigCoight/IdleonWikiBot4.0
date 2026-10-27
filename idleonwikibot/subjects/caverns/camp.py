@@ -7,17 +7,17 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world5.measurement_rules import MeasurementRulesRecord
 from idleonwikibot.facts.world7.table_rules import MEASUREMENT_COST
-from idleonwikibot.models.types import spaced
-from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
+from idleonwikibot.models.types import shipped, spaced
+from idleonwikibot.repos.world5.hole.bolaia_study_repo import UNMADE, BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import ONLY as MEASURES
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import MeasurementRulesFacts
 from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
-from idleonwikibot.subjects.caverns.values import UNMADE, game, number
 
 #: Studies whose bonus is not the level times the value (``StudyBolaiaBonuses``):
 #: Bravery's is ``min(32, 12 + level * value)``, Justice's ``50 + level * value``.
@@ -33,9 +33,9 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
     return [
         {
             "position": one.index,
-            "bonus": spaced(game(one.description)),
+            "bonus": spaced(shipped(one.description)),
             "statIndex": one.stat_index,
-            "stat": spaced(game(one.stat)),
+            "stat": spaced(shipped(one.stat)),
             "currency": one.cost_resource,
             "costFormula": measurement_cost_formula(source, int(one.index)),
             **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
@@ -75,13 +75,13 @@ def study_rows(source: Source) -> list[dict[str, Any]]:
     """
     rows = []
     for one in source.repo(BolaiaStudyRepo).as_list:
-        if one.description is None or game(one.cavern) == UNMADE:
+        if one.description is None or shipped(one.cavern) == UNMADE:
             continue
         row: dict[str, Any] = {
             "cavern": one.index,
-            "name": spaced(game(one.cavern)),
-            "bonus": spaced(game(one.description)),
-            "perLevel": number(one.bonus_per_level),
+            "name": spaced(shipped(one.cavern)),
+            "bonus": spaced(shipped(one.description)),
+            "perLevel": whole_or_float(one.bonus_per_level),
         }
         if one.index in STUDY_BASE:
             row["base"] = STUDY_BASE[one.index]
@@ -94,6 +94,6 @@ def study_rows(source: Source) -> list[dict[str, Any]]:
 def sediment_rows(source: Source) -> list[dict[str, Any]]:
     """The Well's sediments, and the rocks cleared that open each."""
     return [
-        {"sediment": one.index, "rocks": number(one.rocks_to_clear)}
+        {"sediment": one.index, "rocks": whole_or_float(one.rocks_to_clear)}
         for one in source.repo(WellSedimentRepo).as_list
     ]

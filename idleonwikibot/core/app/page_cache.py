@@ -40,12 +40,16 @@ def key(kind: str, old_sha: str, new_sha: str, mode: str) -> str:
 
 
 def load(name: str, root: Path | None = None) -> Any | None:
-    """The kept value, or None when it was never built."""
+    """The kept value, or None when it was never built or names a class the code no longer has."""
     path = (root or PAGES_ROOT) / name
     if not path.is_file():
         return None
     with path.open("rb") as held:
-        return pickle.load(held)  # noqa: S301 -- written by this checkout's own job
+        try:
+            return pickle.load(held)  # noqa: S301 -- written by this checkout's own job
+        except (AttributeError, ModuleNotFoundError, pickle.UnpicklingError):
+            # A class moved or renamed since the page was kept: the page is built again.
+            return None
 
 
 def store(name: str, value: Any, root: Path | None = None) -> Path:

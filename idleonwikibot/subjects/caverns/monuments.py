@@ -17,9 +17,10 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models.types import shipped, spaced
 from idleonwikibot.models.world5.hole.monument import Monument
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
@@ -40,7 +41,6 @@ from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
 )
 from idleonwikibot.repos.world5.hole.monument_rules import MonumentRules
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
-from idleonwikibot.subjects.caverns.values import game, number
 
 #: What the game writes in every slot of a monument it has not made yet.
 UNMADE = re.compile(r"Monument \d+")
@@ -119,15 +119,15 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
             "monument": at,
             "name": name,
             "unlocks": [
-                {"hours": number(one.hours_required), "bonus": spaced(game(one.description))}
+                {"hours": whole_or_float(one.hours_required), "bonus": spaced(shipped(one.description))}
                 for one in sorted(unlocks, key=lambda one: one.position)
                 if one.monument == at and one.hours_required is not None
             ],
             "rewards": [
                 {
-                    "bonus": spaced(game(one.description)),
-                    "decays": number(one.value) >= DECAYS_FROM,
-                    "value": number(one.value),
+                    "bonus": spaced(shipped(one.description)),
+                    "decays": whole_or_float(one.value) >= DECAYS_FROM,
+                    "value": whole_or_float(one.value),
                     **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                     **_wave(waves.get(f"{at}:{one.position}")),
                     **({"stacks": stacking[key]} if (key := f"{at}:{one.position}") in stacking else {}),
@@ -170,22 +170,22 @@ def bravery_lines(source: Source) -> dict[str, Any]:
 
     def foe(at: int, name: Any) -> str:
         if name is not None:
-            return spaced(game(name))
-        return spaced(game(overflow.name(at + 1 - named))) if overflow is not None else ""
+            return spaced(shipped(name))
+        return spaced(shipped(overflow.name(at + 1 - named))) if overflow is not None else ""
 
     return {
         "foes": [
-            {"foe": foe(at, one.name), "line": "" if one.line is None else spaced(game(one.line))}
+            {"foe": foe(at, one.name), "line": "" if one.line is None else spaced(shipped(one.line))}
             for at, one in enumerate(foes)
         ],
-        "defeat": [spaced(game(one.text)) for one in endings if one.kind == "defeat"],
-        "fled": [spaced(game(one.text)) for one in endings if one.kind == "fled"],
+        "defeat": [spaced(shipped(one.text)) for one in endings if one.kind == "defeat"],
+        "fled": [spaced(shipped(one.text)) for one in endings if one.kind == "fled"],
     }
 
 
 def justice_endings(source: Source) -> dict[str, str]:
     """The Justice monument's two end-of-run lines: ``none`` (no chest collected) and ``chests``."""
-    return {one.kind: spaced(game(one.text)) for one in source.repo(JusticeEndingFacts).as_list}
+    return {one.kind: spaced(shipped(one.text)) for one in source.repo(JusticeEndingFacts).as_list}
 
 
 def effects(field: str, scaled: str) -> list[dict[str, Any]]:
@@ -199,7 +199,7 @@ def effects(field: str, scaled: str) -> list[dict[str, Any]]:
         if part in ("", "_"):
             continue
         letter, amount = part[0], part[1:]
-        out.append({"currency": letter, "amount": number(amount), "scaled": letter in scaled})
+        out.append({"currency": letter, "amount": whole_or_float(amount), "scaled": letter in scaled})
     return out
 
 
@@ -220,7 +220,7 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
                 "case": one.index,
                 "npcIndex": one.npc_index,
                 "npc": str(one.npc) if one.npc is not None else None,
-                "text": spaced(game(one.text)),
+                "text": spaced(shipped(one.text)),
                 "approve": effects(one.approve_effects, one.scaled_currencies),
                 "reject": effects(one.reject_effects, one.scaled_currencies),
                 "approveCheck": one.approve_check,
@@ -297,8 +297,8 @@ def amplifier_rows(source: Source) -> list[dict[str, Any]]:
         found = formulas.get(str(one.index))
         rows.append({
             "amplifier": one.index,
-            "name": spaced(game(one.name)),
-            "effect": spaced(game(one.description)),
+            "name": spaced(shipped(one.name)),
+            "effect": spaced(shipped(one.description)),
             "scorePerLevel": AMP_SCORE[one.index] / 100,
             "maxLevel": AMP_MAX[one.index],
             **(_filled(found.formula) if found is not None else {}),

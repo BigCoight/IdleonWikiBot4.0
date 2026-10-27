@@ -207,6 +207,11 @@ class GameText(str):
         return text
 
 
+def shipped(text: object) -> str:
+    """The game's text as it ships, underscores and marks kept: a :class:`GameText`'s ``raw``."""
+    return text.raw if isinstance(text, GameText) else str(text)
+
+
 def spaced(text: object, joined: bool = False) -> str:
     """The game's text with its underscores made spaces, and nothing else.
 
@@ -216,7 +221,7 @@ def spaced(text: object, joined: bool = False) -> str:
     ``joined`` reads the game's lines as one: each pipe a space, each run of
     spaces one, none at either end.
     """
-    raw = (text.raw if isinstance(text, GameText) else str(text)).replace("_", " ")
+    raw = shipped(text).replace("_", " ")
     return " ".join(raw.replace("|", " ").split()) if joined else raw
 
 

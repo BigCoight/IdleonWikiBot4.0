@@ -18,10 +18,11 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import CAVERNS_SHOP_COSTS
-from idleonwikibot.models.types import spaced
+from idleonwikibot.models.types import shipped, spaced
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
@@ -33,7 +34,6 @@ from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
 )
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
-from idleonwikibot.subjects.caverns.values import game, number
 
 #: The most schematics the game ever offers (``SchematicsAvailable``).
 MOST_SCHEMATICS = 105
@@ -106,11 +106,11 @@ def schematic_rows(source: Source) -> list[dict[str, Any]]:
         position = one.position or 0
         rows.append({
             "position": position,
-            "name": spaced(game(one.name)),
+            "name": spaced(shipped(one.name)),
             "level": unlock_level(position),
             "cost": round(build_cost(position, one)),
             "currency": one.cost_resource,
-            "description": spaced(game(one.description)),
+            "description": spaced(shipped(one.description)),
         })
     return rows
 
@@ -129,7 +129,7 @@ def majik_rows(source: Source) -> list[list[dict[str, Any]]]:
             continue
         row: dict[str, Any] = {
             "name": str(upgrade.name),
-            "perLevel": number(upgrade.bonus_per_level),
+            "perLevel": whole_or_float(upgrade.bonus_per_level),
             "maxLevel": (
                 None if upgrade.enhance_max_level is None else 1 + upgrade.enhance_max_level
             ),
@@ -162,11 +162,11 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
                 "index": int(one.index),
                 "name": str(one.name),
                 "currency": FOUNTAIN_CURRENCIES + int(one.currency),
-                "baseCost": number(one.base_cost),
-                "costScaling": number(one.cost_multiplier),
+                "baseCost": whole_or_float(one.base_cost),
+                "costScaling": whole_or_float(one.cost_multiplier),
                 "costFormula": fountain_cost_formula(source, int(one.group), int(one.index), float(one.base_cost),
                                                      float(one.cost_multiplier)),
-                "perLevel": number(one.bonus_per_level),
+                "perLevel": whole_or_float(one.bonus_per_level),
                 "description": str(one.description),
                 **_fountain_dollar(fills.get((int(one.group), int(one.index)))),
             }
@@ -228,7 +228,7 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
     """
     rows = []
     for one in source.repo(CoveUpgradeRepo).as_list:
-        if game(one.name) == UNMADE_COVE:
+        if shipped(one.name) == UNMADE_COVE:
             continue
         at, page = one.index, one.page
         i = at % COVE_PAGE
@@ -236,11 +236,11 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
         rows.append({
             "upgrade": at,
             "page": page,
-            "name": spaced(game(one.name)),
-            "description": spaced(game(one.description)),
-            "perLevel": number(one.bonus_per_level),
+            "name": spaced(shipped(one.name)),
+            "description": spaced(shipped(one.description)),
+            "perLevel": whole_or_float(one.bonus_per_level),
             "dollarCurve": fitted_curve(one.dollar_curve),
-            "costBase": number(one.cost_base),
+            "costBase": whole_or_float(one.cost_base),
             # The first level's price: the rule's multiple of `base^L + L`, which is 1 at level 0.
             "costTimes": round(cost.at(0)),
             "costFormula": cost.formula,

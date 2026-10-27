@@ -19,6 +19,11 @@ Measured on `main` after W100 (2026-10-27):
 2. **Constants files split by place**, the same `area/system` tree as the code (`overrides/constants/<area>/<system>.toml`, or the shape the task proposes), replacing the one `constants.toml`. Each entry: its value, its kind, where it came from, and the check that refuses a build contradicting it.
 3. **Stale and missing are reported, never silent.** On every `update`, the run's summary lists: each constant a new build contradicts (with the check that caught it); each fact that failed to read; and each wiki table or field that came out empty or shorter than the build before, with the reason (a held repository, a refused fact, a constant out of date). A missing value on the wiki always traces back to one line in that report.
 
+**The example the maintainer gave (2026-10-27):** `subjects/caverns/layers.py` copies two of the game's formulas into Python (`efficiency_shown`: `0.25 * 20000 * _scale(cavern) * 1.8**layer`; `resource_required`: `_scale(cavern) * 200 * 2.2**layer`). `overrides/tables/ported_rules.toml` lists 28 such copied rules with the text each depends on, but `core/wiki/ported_rules.contradicted` is read only by `update-checklist`: a changed rule is a line on a checklist, and the old numbers still reach the wiki. That is the failure this task removes:
+
+- **No formula is copied.** Each of the 28 ported rules is evaluated from the game's own rule (`run_rule`, with the inputs the table varies, such as the layers cleared) instead of a Python copy. `ported_rules.toml` ends empty, or holds only a rule `run_rule` cannot evaluate, with why.
+- **A copy that must stay holds its page.** Where a rule's text no longer matches, the version records a problem on the repository or subject that copies it, so the data page is held (not sent) and `update`'s summary names the rule, the page and the text that changed.
+
 What to do:
 
 - **The guard covers everything.** Extend `core/tools/checks/constants_scan.py` from module-level numbers in `subjects/` and `repos/` to every layer (`core/`, `facts/`, `models/`) and to inline literals in a value position (an argument, a comparison, a return, an arithmetic operand). A code anchor (a literal a shape matches in the game's code) is its own kind. Report the count per kind before changing anything.
