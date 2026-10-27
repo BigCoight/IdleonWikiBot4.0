@@ -39,8 +39,15 @@ or a call a pattern matches.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.arcade_grants import ArcadeGrants
+from typing import Any
+
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.gathered import Numbered
+from idleonwikibot.facts.shapes.grants import ArmLimit, Granted, Last, Preceding
+from idleonwikibot.facts.shapes.inside import Every, Readings
+from idleonwikibot.facts.shapes.ladder import Spans
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
 
@@ -84,10 +91,63 @@ class ArcadeGrantsRecord(Model):
     buckets: dict[str, list[Draw]] | None = None
 
 
+#: The bucket's own draw.
+DRAW = "$limit > $_._DN3"
+#: A reward named: ``this._TRIGGEREDtext = "a7"``.
+NAMED = "$_._TRIGGEREDtext = $reward"
+#: The last reward an arm names: the one the player is shown.
+SHOWN = Last(Every(NAMED, {"reward": Numbered("a")}, flat=True, least=0), "reward")
+
+
+def _record(values: dict[str, Any]) -> Record:
+    """Each reward's grant, one way in every bucket that grants it, by number;
+    each bucket's draws, the first branch for a bucket kept.
+
+    Raises:
+        FactNotFound: If no reward is granted, or one is granted two ways.
+    """
+    grants: dict[str, dict[str, Any]] = {}
+    for one in values["named"]:
+        grant = dict(one["grant"])
+        if not grant:
+            continue
+        if len(grant.get("items", [])) > 1:
+            grant["upper"] = one["upper"]
+        known = grants.setdefault(one["reward"], grant)
+        if {k: v for k, v in known.items() if k != "upper"} != {k: v for k, v in grant.items() if k != "upper"}:
+            raise FactNotFound(f"reward {one['reward']} is granted two ways: {known} and {grant}")
+    if not grants:
+        raise FactNotFound("the grant event names no reward it grants")
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    for one in values["buckets"]:
+        buckets.setdefault(str(one["tier"]).removeprefix("a"), one["draws"])
+    return {
+        "grants": dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:]))),
+        "buckets": {tier: draws for tier, draws in sorted(buckets.items(), key=lambda kv: int(kv[0])) if draws},
+    }
+
+
 ARCADE_GRANTS = Fact(
     name="arcade_grants",
     at=WHOLE_FILE,
     about="what each Arcade bucket reward hands out, from the code that grants it",
-    read=ArcadeGrants(),
+    read=Pieces(
+        ('(function () { $$$; if (this._TRIGGEREDtext.indexOf("a") != -1) { $$$event } else { $$$ } $$$ })',),
+        {"event": Readings({
+            # Each reward the event names, and what runs before it in its branch.
+            "named": Every(NAMED, {"reward": Readings({
+                "reward": Numbered("a"),
+                "grant": Preceding(Granted(give="givReward", draw="_DN3")),
+                "upper": ArmLimit(DRAW),
+            })}, spread=("reward",), least=0),
+            # Each bucket's branch, and the rewards its draw names.
+            "buckets": Every(
+                "if ($tier == this._TRIGGEREDtext) { $$$draws } else { $$$ }",
+                {"tier": Numbered("a"), "draws": Spans(DRAW, SHOWN)}, least=0,
+            ),
+        })},
+        anchor=Name("_customEvent_PachiStuff2"),
+        record=lambda values: _record(values["event"]),
+    ),
     gives=ArcadeGrantsRecord,
 )

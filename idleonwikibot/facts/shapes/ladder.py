@@ -243,3 +243,53 @@ class Filled:
 
     def describe(self) -> str:
         return str(self.hole.describe())
+
+
+@dataclass(frozen=True, slots=True)
+class Spans:
+    """A chain of draws on one value, ``limit > draw ? arm : ...``, written as
+    conditionals or as ``if``/``else``: the first such chain in the code, read
+    as one row per arm, ``{**arm, "lower": the limit before, "upper": its
+    limit}``, the last alternative from the last limit to 1. ``test`` reads a
+    condition's ``limit`` (the first part of an ``&&``); ``arm`` reads an arm's
+    mapping, None leaving the arm out. Code with no chain is one arm, 0 to 1."""
+
+    test: str
+    arm: Any
+
+    def read(self, node: Canon) -> list[dict[str, Any]]:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+        chain = next((one for one in sorted(node.walk(), key=lambda one: one.start) if self._limit(one) is not None), None)
+        if chain is None:
+            whole = read_hole(self.arm, node, source)
+            return [{**whole, "lower": 0.0, "upper": 1.0}] if whole is not None else []
+        rows: list[dict[str, Any]] = []
+        lower = 0.0
+        while (upper := self._limit(chain)) is not None:
+            if (read := read_hole(self.arm, chain.children[1], source)) is not None:
+                rows.append({**read, "lower": lower, "upper": upper})
+            lower, rest = upper, _alone(chain.children[2])
+            if self._limit(rest) is None:
+                if (read := read_hole(self.arm, rest, source)) is not None and rest.kind != "empty":
+                    rows.append({**read, "lower": lower, "upper": 1.0})
+                break
+            chain = rest
+        return rows
+
+    def _limit(self, node: Canon) -> float | None:
+        if node.kind not in {"ternary", "if"} or len(node.children) != 3:  # noqa: PLR2004 -- a test and two branches
+            return None
+        found = read_on(self.test, and_parts(node.children[0])[0], {"limit": Number()})
+        return float(found["limit"]) if found is not None else None
+
+    def describe(self) -> str:
+        return f"a chain of draws {self.test}"
+
+
+def _alone(node: Canon) -> Canon:
+    """A block of one statement as that statement."""
+    while node.kind == "block" and len(node.children) == 1:
+        node = node.children[0]
+    return node
