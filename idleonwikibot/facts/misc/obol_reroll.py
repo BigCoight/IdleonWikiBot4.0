@@ -31,7 +31,8 @@ from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
-from idleonwikibot.facts.shapes.holes import HoleRefused, Spliced
+from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
 
 #: The type the first step skips: its loop is the reroll.

@@ -1,0 +1,112 @@
+"""Pieces read as rows and keyed rows, a screen found by what its code names,
+and a scratch-list index read as the push it names."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from pydantic import RootModel
+
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.shapes.anchors import Literal, Name, Screen
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
+from idleonwikibot.facts.shapes.pattern import pattern
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.scratch import Pushed
+
+#: Two behaviours declared as the bundle declares them; the shop's builds its
+#: list in one method and reads it in another.
+BUNDLE = (
+    'z["scripts.ActorEvents_1"]=ma,ma.__name__="scripts.ActorEvents_1",ma.prototype=E(ta.prototype,{'
+    'init:function(){this._GenINFO=[],this._GenINFO.push("a,b,c"),'
+    "this._GenINFO.push(Math.max(1,Math.min(10,Math.floor(3*u.x)))),this._GenINFO.push(7)},"
+    'draw:function(){q=this._GenINFO[0].split(",")[0]+("_Lv."+1);'
+    'GiveItem("Food"+this._GenINFO[1],5);GiveItem("Food"+this._GenINFO[1],5);GiveItem("Cap"+this._GenINFO[2],1);'
+    "KillsLeft[0]&&(Level=2);KillsLeft[50]&&(Level=3)}});"
+    'z["scripts.ActorEvents_2"]=na,na.__name__="scripts.ActorEvents_2",na.prototype=E(ta.prototype,{'
+    'init:function(){this._GenINFO=[],GiveItem("Food"+this._GenINFO[0],5)}});'
+)
+
+
+class Anything(RootModel[dict[str, Any]]):
+    """Any record."""
+
+
+def read(shape: Pieces, source: str = BUNDLE) -> tuple[Any, dict[str, str]]:
+    raw = source.encode()
+    fact = Fact(name="probe", about="a probe", at=WHOLE_FILE, read=shape, gives=Anything)
+    records, refused = read_facts(parse(raw), raw, (fact,))
+    return dict(records).get("probe", {}), refused
+
+
+SHOP = Screen((Name("KillsLeft"), Literal("Cap")))
+
+
+def test_a_screen_is_the_behaviour_naming_its_anchors_read_whole() -> None:
+    record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=(Each("KillsLeft[$map] && (Level = $level)", into="ladder"),),
+        holes={"map": Int(), "level": Int()},
+    ))
+    assert refused == {}
+    assert record == {"ladder": [{"map": 0, "level": 2}, {"map": 50, "level": 3}]}
+
+
+def test_keyed_rows_map_each_key_once_and_read_a_push_as_its_code() -> None:
+    record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=(Each("GiveItem($prefix + this._GenINFO[$at], $_)", into="picks", keyed="prefix"),),
+        holes={"prefix": Text(), "at": Pushed(code=True)},
+    ))
+    assert refused == {}
+    assert record == {"picks": {"Food": "Math.max(1,Math.min(10,Math.floor(3*u.x)))", "Cap": "7"}}
+
+
+def test_a_push_not_of_its_shape_refuses() -> None:
+    _record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=(Each("GiveItem($prefix + this._GenINFO[$at], $_)", into="picks", keyed="prefix"),),
+        holes={"prefix": Text(), "at": Pushed(code=True, shaped="max(1, min($_, floor($$$)))")},
+    ))
+    assert "_GenINFO[2] is pushed `7`" in refused["probe"]
+
+
+def test_a_key_read_two_ways_refuses() -> None:
+    source = BUNDLE.replace('GiveItem("Food"+this._GenINFO[1],5);GiveItem("Food"+this._GenINFO[1],5)', 'GiveItem("Food"+this._GenINFO[1],5);GiveItem("Food"+this._GenINFO[2],5)')
+    _record, refused = read(Pieces(
+        anchor=SHOP,
+        pieces=(Each("GiveItem($prefix + this._GenINFO[$at], $_)", into="picks", keyed="prefix"),),
+        holes={"prefix": Text(), "at": Int()},
+    ), source)
+    assert "prefix 'Food' reads 1 in one match and 2 in another" in refused["probe"]
+
+
+def test_a_pushed_text_splits_and_keeps_its_index_first() -> None:
+    record, refused = read(Pieces(
+        anchor=Literal("_Lv."),
+        pieces=('this._GenINFO[$names].split(",")[$_] + ("_Lv." + $$$)',),
+        holes={"names": Pushed(split=",", index="index")},
+    ))
+    assert refused == {}
+    assert record == {"index": 0, "names": ["a", "b", "c"]}
+    assert list(record) == ["index", "names"]
+
+
+def test_a_whole_number_takes_bounds_only_where_given() -> None:
+    seven = pattern("7")
+    assert Int().read(seven) == 7
+    assert Int().describe() == "a whole number"
+    with pytest.raises(HoleRefused, match="from 0 to 5"):
+        Int(0, 5).read(seven)
+
+
+def test_keyed_without_rows_is_refused_at_declaration() -> None:
+    with pytest.raises(ValueError, match="keyed names prefix"):
+        Pieces(pieces=(Each("GiveItem($prefix, $at)", keyed="prefix"),), holes={"prefix": Text(), "at": Int()})
+
+
+def test_a_screen_no_behaviour_names_refuses_saying_so() -> None:
+    _record, refused = read(Pieces(anchor=Screen((Name("Nowhere"),)), pieces=("GiveItem($a, $_)",), holes={"a": Text()}))
+    assert refused["probe"].endswith("is in no behaviour of this build")

@@ -1,0 +1,109 @@
+"""A hole on a behaviour's scratch list: ``this._GenINFO[n]`` read as what the
+behaviour pushed ``n``-th.
+
+The hole's code is the index, a whole number; :class:`~facts.shapes.pieces.Pieces`
+then reads the push in the behaviour holding the match, through
+:mod:`core.extract.pushed` (its order, its refusals). So a fact names the list
+entry it reads by the code that reads it, never by a position worked out by hand.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototypes,
+    enclosing_behaviour,
+    text_of,
+)
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.pushed import push_at, pushed_at
+from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pattern import matches, pattern
+
+
+@dataclass(frozen=True, slots=True)
+class Pushed:
+    """The value the behaviour pushed at the index this hole holds.
+
+    By default the pushed literal, or the list of literals a temporary list
+    held. ``split`` splits a pushed text on it; ``code`` gives the pushed code
+    as the bundle writes it, for a value the game computes; ``shaped`` is a
+    pattern that code must match, so a push that moved is a refusal, not
+    another entry. ``index`` also gives the index itself, under that name.
+    """
+
+    split: str | None = None
+    code: bool = False
+    shaped: str | None = None
+    index: str | None = None
+
+    def read(self, node: Canon) -> int:
+        return Int(0).read(node)
+
+    def describe(self) -> str:
+        return "the index of a pushed scratch-list entry"
+
+    def resolve(self, index: int, at: int, root: Node, source: bytes) -> Any:
+        """The push at ``index`` in the behaviour holding byte ``at``.
+
+        Raises:
+            FactNotFound: If ``at`` is in no behaviour, the push is not found as
+                :mod:`core.extract.pushed` reads pushes, or is not of its shape.
+        """
+        prototypes = behaviour_prototypes(root, source)
+        holder = root.descendant_for_byte_range(at, at)
+        if holder is None:
+            raise FactNotFound(f"byte {at} is outside the bundle")
+        prototype = prototypes[enclosing_behaviour(prototypes, holder)]
+        if self.code or self.shaped is not None:
+            value = push_at(prototype, index).child_by_field_name("arguments")
+            pushed = value.named_children[0] if value is not None and value.named_children else None
+            if pushed is None:
+                raise FactNotFound(f"_GenINFO[{index}] is pushed with no value")
+            if self.shaped is not None and not matches(pattern(self.shaped), canonical_of(pushed)):
+                raise FactNotFound(f"_GenINFO[{index}] is pushed `{text_of(pushed, source)[:80]}`, not {self.shaped}")
+            if self.code:
+                return text_of(pushed, source)
+        literal = pushed_at(prototype, source, index)
+        if self.split is None:
+            return literal
+        if not isinstance(literal, str):
+            raise FactNotFound(f"_GenINFO[{index}] is pushed `{literal!r}`, not a text to split")
+        return literal.split(self.split)
+
+
+def resolved(
+    values: Mapping[str, Any],
+    spans: Mapping[str, tuple[tuple[int, int], ...]],
+    holes: Mapping[str, Any],
+    source: bytes,
+    root: Node | None,
+) -> dict[str, Any]:
+    """One match's values, each :class:`Pushed` hole read as its push (each of
+    a list, at its own span), and its index kept where the hole names one.
+
+    Raises:
+        FactNotFound: If a pushed hole has no bundle tree to read in, or its
+            push does not read.
+    """
+    read = dict(values)
+    for name, value in values.items():
+        hole = holes.get(name)
+        if not isinstance(hole, Pushed):
+            continue
+        if root is None:
+            raise FactNotFound(f"hole {name} reads a push, and no bundle was given")
+        read[name] = (
+            [hole.resolve(one, span[0], root, source) for one, span in zip(value, spans[name], strict=True)]
+            if isinstance(value, list) else hole.resolve(value, spans[name][0][0], root, source)
+        )
+        if hole.index is not None:
+            read[hole.index] = value
+    return read

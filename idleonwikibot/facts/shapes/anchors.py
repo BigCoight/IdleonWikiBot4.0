@@ -87,6 +87,29 @@ class Prefix:
 type Anchor = Literal | Name | Prefix
 
 
+@dataclass(frozen=True, slots=True)
+class Screen:
+    """A behaviour, by what its code names: every behaviour class whose methods
+    hold each of ``holds``. Its scope is the whole prototype, for a screen that
+    builds a value in one method and uses it in another; its pieces say which
+    of the behaviours found is the one.
+    """
+
+    holds: tuple[Anchor, ...]
+
+
+def screens(root: Node, source: bytes, screen: Screen) -> list[Canon]:
+    """The canonical tree of each behaviour prototype holding all of ``screen.holds``."""
+    # Imported here: the behaviours are read from the bundle's whole tree.
+    from idleonwikibot.core.extract.code_literals import behaviour_prototypes
+
+    found = [
+        methods for methods in behaviour_prototypes(root, source).values()
+        if all(occurrences(methods, source, anchor) for anchor in screen.holds)
+    ]
+    return [canonical_of(one) for one in sorted(found, key=lambda one: one.start_byte)]
+
+
 def anchors_in(reader: object) -> list[Anchor]:
     """Every anchor a reader names, however deeply its shapes nest it."""
     found: list[Anchor] = []

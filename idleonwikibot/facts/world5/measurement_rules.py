@@ -23,9 +23,10 @@ from typing import Any
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.branches import PerBranch
-from idleonwikibot.facts.shapes.holes import Code, Number, Raw, Spliced
+from idleonwikibot.facts.shapes.holes import Code, Number, Raw
 from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
 
 #: A type's ``x`` as the record writes it: the quantity as ``L``, ``getLOG`` as

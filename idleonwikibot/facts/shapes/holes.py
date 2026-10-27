@@ -44,36 +44,52 @@ def _number(node: Canon) -> float:
 
 @dataclass(frozen=True, slots=True)
 class Int:
-    """A whole number from ``low`` to ``high``, both included."""
+    """A whole number, from ``low`` to ``high`` where the game's code fixes
+    them, both included; a bound left None is no bound."""
 
-    low: int
-    high: int
+    low: int | None = None
+    high: int | None = None
 
     def read(self, node: Canon) -> int:
         value = _number(node)
-        if not value.is_integer() or not self.low <= value <= self.high:
+        if not value.is_integer() or not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return int(value)
 
     def describe(self) -> str:
-        return f"a whole number from {self.low} to {self.high}"
+        return f"a whole number{_bounds(self.low, self.high)}"
 
 
 @dataclass(frozen=True, slots=True)
 class Number:
-    """Any number from ``low`` to ``high``, both included, read as a float."""
+    """Any number, read as a float, from ``low`` to ``high`` where the game's
+    code fixes them, both included; a bound left None is no bound."""
 
-    low: float
-    high: float
+    low: float | None = None
+    high: float | None = None
 
     def read(self, node: Canon) -> float:
         value = _number(node)
-        if not self.low <= value <= self.high:
+        if not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return value
 
     def describe(self) -> str:
-        return f"a number from {self.low:g} to {self.high:g}"
+        return f"a number{_bounds(self.low, self.high)}"
+
+
+def _within(value: float, low: float | None, high: float | None) -> bool:
+    return (low is None or low <= value) and (high is None or value <= high)
+
+
+def _bounds(low: float | None, high: float | None) -> str:
+    if low is None and high is None:
+        return ""
+    if high is None:
+        return f" from {low:g}"
+    if low is None:
+        return f" up to {high:g}"
+    return f" from {low:g} to {high:g}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -247,81 +263,6 @@ class Cases:
         return "the numbers one term is tested against"
 
 
-#: The operators a formula may hold.
-ARITHMETIC = frozenset({"+", "-", "*", "/"})
-
-
-@dataclass(frozen=True, slots=True)
-class Formula:
-    """Arithmetic, written as the bundle orders it: ``(5000 + 800 * L) * pow(1.25, L)``.
-
-    Read from the bundle's own syntax tree, not the canonical one, which sorts
-    operands. A number in exponent form is written out (``5e3`` is ``5000``),
-    any other as the code writes it; ``+ - * /`` and ``,`` are spaced;
-    ``Math.pow`` is ``pow``. Each code that matches a pattern of ``names`` is
-    written as its name: ``{"Holes[12][$_]": "L"}`` writes an amplifier's level
-    as ``L``. Anything else -- a call, a string, an unnamed term -- refuses.
-    """
-
-    names: tuple[tuple[str, str], ...] = ()
-
-    def read(self, node: Canon) -> str:
-        raise HoleRefused("a formula needs the bundle it was matched in")
-
-    def read_from(self, node: Canon, source: bytes) -> str:
-        if not source:
-            raise HoleRefused("a formula needs the bundle it was matched in")
-        # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.core.extract.locate import parse
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
-
-        code = source[node.start : node.end]
-        tree = parse(code)
-        statement = tree.root_node.named_children[0] if tree.root_node.named_children else None
-        if statement is None or not statement.named_children:
-            raise HoleRefused(f"`{text(node)[:60]}` is not an expression")
-        named = [(pattern(one), name) for one, name in self.names]
-
-        def written(one: Any) -> str:
-            # Imported here, as above.
-            from idleonwikibot.core.logic.canonical import canonical
-
-            if named and one.type not in {"number", "parenthesized_expression"}:
-                shaped = canonical(one)
-                for wanted, name in named:
-                    if matches(wanted, shaped):
-                        return name
-            raw = code[one.start_byte : one.end_byte].decode("utf-8", "replace")
-            if one.type == "number":
-                if "e" not in raw:
-                    return raw
-                value = float(raw)
-                return f"{value:g}" if "e" not in f"{value:g}" else f"{value:.0f}"
-            if one.type == "parenthesized_expression":
-                return f"({written(one.named_children[-1])})"
-            if one.type == "binary_expression":
-                operator = one.child_by_field_name("operator")
-                left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
-                symbol = operator.type if operator is not None else ""
-                if left is None or right is None or symbol not in ARITHMETIC:
-                    raise HoleRefused(f"`{raw[:60]}` is not arithmetic")
-                return f"{written(left)} {symbol} {written(right)}"
-            if one.type == "unary_expression" and raw.startswith("-"):
-                return f"-{written(one.named_children[-1])}"
-            if one.type == "call_expression":
-                called = one.child_by_field_name("function")
-                arguments = one.child_by_field_name("arguments")
-                name = code[called.start_byte : called.end_byte].decode() if called is not None else ""
-                if name in {"Math.pow", "pow"} and arguments is not None:
-                    return f"pow({', '.join(written(arg) for arg in arguments.named_children)})"
-            raise HoleRefused(f"`{raw[:60]}` reads more than the formula's names")
-
-        return written(statement.named_children[0])
-
-    def describe(self) -> str:
-        return "a formula of " + ", ".join(name for _code, name in self.names)
-
-
 @dataclass(frozen=True, slots=True)
 class Members:
     """A run of assignments to members of one object, read as the members'
@@ -377,76 +318,6 @@ class FirstSentence:
 
     def describe(self) -> str:
         return f"the first sentence assigned to {self.target}"
-
-
-@dataclass(frozen=True, slots=True)
-class Spliced:
-    """Code as the bundle writes it, spacing and all, with parts rewritten: each
-    code matching a pattern of ``names`` is written as its name; each call of a
-    block in ``calls`` by its template, ``{0}`` its first argument as written;
-    ``Math.max`` is ``max``; a number in exponent form is written out (``5e3``
-    is ``5000``). Any other name, call or string refuses: what is left must be
-    arithmetic of the names.
-    """
-
-    names: tuple[tuple[str, str], ...] = ()
-    calls: tuple[tuple[str, str], ...] = ()
-
-    def read(self, node: Canon) -> str:
-        raise HoleRefused("spliced code needs the bundle it was matched in")
-
-    def read_from(self, node: Canon, source: bytes) -> str:
-        if not source:
-            raise HoleRefused("spliced code needs the bundle it was matched in")
-        # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.core.extract.locate import parse
-        from idleonwikibot.core.logic.canonical import canonical
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
-
-        code = source[node.start : node.end]
-        tree = parse(code)
-        statement = tree.root_node.named_children[0] if tree.root_node.named_children else None
-        if statement is None or not statement.named_children:
-            raise HoleRefused(f"`{text(node)[:60]}` is not an expression")
-        named = [(pattern(one), name) for one, name in self.names]
-        templates = dict(self.calls)
-
-        def raw(one: Any) -> str:
-            return code[one.start_byte : one.end_byte].decode("utf-8", "replace")
-
-        def written(one: Any) -> str:
-            if one.type not in {"number", "parenthesized_expression"}:
-                shaped = canonical(one)
-                for wanted, name in named:
-                    if matches(wanted, shaped):
-                        return name
-                if one.type == "call_expression" and shaped.label in templates:
-                    arguments = one.child_by_field_name("arguments")
-                    given = [written(arg) for arg in arguments.named_children] if arguments is not None else []
-                    return templates[shaped.label].format(*given)
-            if one.type == "member_expression" and raw(one).startswith("Math."):
-                return raw(one)[len("Math."):]
-            if one.type == "number":
-                if "e" not in raw(one):
-                    return raw(one)
-                value = float(raw(one))
-                return f"{value:g}" if "e" in f"{value:g}" else str(int(value))
-            if one.type in {"identifier", "property_identifier", "string", "this"}:
-                raise HoleRefused(f"`{raw(one)[:60]}` reads more than the code's names")
-            if not one.children:
-                return raw(one)
-            out, at = [], one.start_byte
-            for child in one.children:
-                out.append(code[at : child.start_byte].decode("utf-8", "replace"))
-                out.append(written(child))
-                at = child.end_byte
-            out.append(code[at : one.end_byte].decode("utf-8", "replace"))
-            return "".join(out)
-
-        return written(statement.named_children[0])
-
-    def describe(self) -> str:
-        return "code of " + ", ".join(name for _code, name in self.names)
 
 
 @dataclass(frozen=True, slots=True)

@@ -18,7 +18,7 @@ from pydantic import RootModel
 
 from idleonwikibot.core.extract.facts import Branch, Fact, Record
 from idleonwikibot.facts.shapes.branches import Branches, PerBranch
-from idleonwikibot.facts.shapes.holes import Formula
+from idleonwikibot.facts.shapes.written import Formula
 
 
 def _record(read: Branches) -> Record:
