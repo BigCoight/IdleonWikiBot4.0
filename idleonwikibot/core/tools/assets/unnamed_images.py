@@ -59,7 +59,8 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import bound_asset_families
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.plumbing.assets.asset_repo import RESOURCE_NAMED, AssetRepo
+from idleonwikibot.repos.plumbing.assets.asset_naming import RESOURCE_NAMED
+from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo
 
 #: Where the report goes. Prose for a human, beside the other tools' output.
 REPORT = paths.REPORTS_ROOT / "unnamed-images.md"
