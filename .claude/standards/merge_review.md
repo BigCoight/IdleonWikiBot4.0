@@ -14,6 +14,7 @@ Read the diff (`git diff main...<branch>`), not the change note alone.
 | **Small files** | A Python file over 400 lines, or a function over about 60. Split by what it does, not by line count. Named exceptions live in one list in the size test. |
 | **Placed where it belongs** | A model, repository or subject outside its place (`area/system/`, from `places.toml`). |
 | **Docs follow the code** | A command, helper, seam, rule or layout the branch changed is not updated, in the same branch, in `docs/` (`commands.md`, `guide.md`), `CLAUDE.md`, the area rules and the standards; `docs/library.md` not regenerated (`library`). |
+| **Subject shape** | A subject not in the shape of `.claude/rules/subjects.md` (declared tables over Views, typed row models at the top, no joins, validation or casts in the subject), or a row added to `tests/test_subject_shape.py`'s exception list. |
 | **The worker's logs** | The two logs below are missing, or name something the branch should have abstracted itself. |
 
 A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.

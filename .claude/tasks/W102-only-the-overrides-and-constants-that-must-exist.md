@@ -105,6 +105,9 @@ Measured 2026-10-27, each fixed while the subject's repositories are open:
 
 ## Before the next subject
 
+- **Make the shape a test, so no subject slips** (the maintainer, 2026-10-27): `tests/test_subject_shape.py` checks every subject module by its syntax tree: tables declared as `Table(<View or repository>, row=<Row>)` with no string method names; every row model typed, with no `Any`; no `needs(`, `FactMissing`, `raise`, `load(` of an override, `int(` / `float(` casts or `re.` calls in the subject; row models in the subject's file or its View module. Today's subjects not yet rebuilt are its exception list, which only shrinks: each subject W102 rebuilds leaves it, and a new subject can only be written in the shape. Its counts go into `health` (W108).
+- **`new-subject` writes the shape** (`core/wiki/subject_draft.py` and its draft modules): a new subject starts as declared tables, typed rows at the top, and a View module, never the old free-function form.
+
 - **First, fix what the Arcade merge broke on old builds** (`tests/KNOWN_FAILURES.md`): `test_rule_formula.py[arcade_cost_rule:ArcadeCost]` and `test_cost_formula.py::test_every_arcade_curve_is_the_games_scaling` read nothing on 1.00 and 1.00f. The page was proven on 1.24 only.
 - **Prove each subject on an old build too**: `output-compare` on the newest build and on one early build (1.00), since the changelog, the History and these tests read every archived build.
 
