@@ -28,16 +28,16 @@ from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.prose import Prose, for_npc
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.enums.component_kind import ComponentKind
-from idleonwikibot.models.enums.exp_type import ExpType
-from idleonwikibot.models.npc.dialogue import (
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.component_kind import ComponentKind
+from idleonwikibot.models.npcs.dialogue import (
     DialogueLine,
     NpcCustomRequirement,
     Quest,
 )
-from idleonwikibot.models.npc.npc import Npc
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.models.npcs.exp_type import ExpType
+from idleonwikibot.models.npcs.npc import Npc
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 #: What separates an NPC's spoken line from the quest summary inside it.
 QUEST_MARKER = "QUEST:"

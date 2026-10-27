@@ -13,8 +13,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.farming import _payload
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_6.farming.farming import _payload
 
 
 @pytest.fixture(scope="module")

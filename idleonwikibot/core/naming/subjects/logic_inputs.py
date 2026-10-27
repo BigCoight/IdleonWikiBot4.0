@@ -36,7 +36,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
 )
 from idleonwikibot.core.tools.reports.logic_inputs import Proposal, proposals
-from idleonwikibot.repos.overrides import PROPOSED, logic_inputs
+from idleonwikibot.repos._core.overrides import PROPOSED, logic_inputs
 
 SUBJECT = "rule input"
 

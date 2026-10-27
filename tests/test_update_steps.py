@@ -215,7 +215,7 @@ def test_an_event_key_no_edition_files_is_listed_with_its_patch_notes(
     (tmp_path / "new" / "new-patch-notes.md").write_text("Fixed a bug\nThe Unheard Event is here\n", encoding="utf-8")
     archive = SimpleNamespace(root=tmp_path, in_build_order=lambda: [
         SimpleNamespace(label="old", directory="old"), SimpleNamespace(label="new", directory="new")])
-    monkeypatch.setattr("idleonwikibot.repos.overrides.load", lambda name: {"edition": [{"key": "Filed"}]})
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.load", lambda name: {"edition": [{"key": "Filed"}]})
     found = event_shop.unfiled(archive)  # type: ignore[arg-type]
     assert [(one.key, one.first, one.notes) for one in found] == [("Unheard", "new", ("The Unheard Event is here",))]
 

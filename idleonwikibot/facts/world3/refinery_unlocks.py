@@ -28,7 +28,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at
 from idleonwikibot.facts.shapes.anchors import around
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: ``this._GenINFO[N][1 + ...]``, or ``[1 + ... | 0]``: the screen reading a
 #: list one past the salt.

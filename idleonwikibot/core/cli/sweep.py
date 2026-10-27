@@ -75,7 +75,7 @@ from idleonwikibot.core.store.update import (
 )
 from idleonwikibot.core.store.versions import VersionLabel, VersionTable
 from idleonwikibot.paths import OLD_ARCHIVE_ROOT, REPO_ROOT, main_checkout
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
 #: browser attempt crashed the client, so the list is a paste kept in the repo.

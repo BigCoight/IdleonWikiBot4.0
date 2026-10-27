@@ -21,7 +21,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Terms
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 TALENT = {"bonus": Int(0, 9), "talent": Int(0, 9999)}
 BUBBLE = {**TALENT, "cauldron": Int(0, 99), "bubble": Int(0, 999)}

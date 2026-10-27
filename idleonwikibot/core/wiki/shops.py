@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
-from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
+from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.world_5.the_slab.slab_item_order_repo import SlabItemOrderRepo
 
 
 def gem_shop(source: Source) -> list[tuple[str, str]]:

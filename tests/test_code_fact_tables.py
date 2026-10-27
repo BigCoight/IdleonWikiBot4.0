@@ -8,33 +8,57 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
-from idleonwikibot.repos.dungeons.frog_chop_summon_facts import FrogChopSummonFacts
-from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
-from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
-from idleonwikibot.repos.misc.companion_food_facts import CompanionFoodFacts
-from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
-from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
-from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
-from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
-from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
-from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
-from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.minigames.minigame_upgrade_facts import (
+    MinigameUpgradeFacts,
+)
+from idleonwikibot.repos.account.pets.companion_food_facts import CompanionFoodFacts
+from idleonwikibot.repos.talents.classes.master_class_task_facts import (
+    MasterClassTaskFacts,
+)
+from idleonwikibot.repos.world_1.colosseum.colosseum_chest_repo import ColosseumChestRepo
+from idleonwikibot.repos.world_1.dungeons.frog_cauldron_stage_facts import (
+    FrogCauldronStageFacts,
+)
+from idleonwikibot.repos.world_1.dungeons.frog_chop_summon_facts import (
+    FrogChopSummonFacts,
+)
+from idleonwikibot.repos.world_1.dungeons.frog_part_facts import FrogPartFacts
+from idleonwikibot.repos.world_2.island_expeditions.island_expedition_facts import (
+    IslandExpeditionFacts,
+)
+from idleonwikibot.repos.world_2.island_expeditions.shimmer_challenge_facts import (
+    ShimmerChallengeFacts,
+)
+from idleonwikibot.repos.world_2.obols.obol_rule_repo import ObolRuleRepo
+from idleonwikibot.repos.world_2.post_office.post_office_box_cap_repo import (
+    PostOfficeBoxCapRepo,
+)
+from idleonwikibot.repos.world_2.post_office.post_office_reward_repo import (
+    PostOfficeRewardRepo,
+)
+from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
-from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
-from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts
-from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
-from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
-from idleonwikibot.repos.world7.gallery_slot_grade_facts import GallerySlotGradeFacts
-from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
+from idleonwikibot.repos.world_5.gaming.gaming_snail_rank_facts import (
+    GamingSnailRankFacts,
+)
+from idleonwikibot.repos.world_5.gaming.msa_bonus_facts import MsaBonusFacts
+from idleonwikibot.repos.world_7.coral_reef.coral_reef_fill_facts import (
+    CoralReefFillFacts,
+)
+from idleonwikibot.repos.world_7.gallery.gallery_slot_grade_facts import (
+    GallerySlotGradeFacts,
+)
+from idleonwikibot.repos.world_7.gallery.nametag_deposit_facts import NametagDepositFacts
+from idleonwikibot.repos.world_7.minehead.minehead_opponent_fight_repo import (
     MineheadOpponentFightRepo,
 )
-from idleonwikibot.repos.world7.nametag_deposit_facts import NametagDepositFacts
+from idleonwikibot.repos.world_7.the_button.button_bonus_facts import ButtonBonusFacts
+from idleonwikibot.repos.world_7.the_button.button_press_repo import ButtonPressRepo
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
+)
 
 
 def test_snail_ranks_are_the_gaming_screens_own_list(cut_build: Version) -> None:

@@ -14,11 +14,11 @@ import pytest
 
 from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
-from idleonwikibot.models.misc.companion_odds import CompanionOdds
-from idleonwikibot.models.misc.companion_pool import CompanionPool
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import companion
+from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
+from idleonwikibot.models.account.pets.companion_odds import CompanionOdds
+from idleonwikibot.models.account.pets.companion_pool import CompanionPool
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.account.pets import companion
 
 
 class TestAPoolKnowsItsBands:
@@ -51,7 +51,7 @@ def test_every_group_is_named_and_each_name_says_where_it_was_read() -> None:
     # three are banner headings in the Pet Park. Neither can be read at run
     # time, so both are written down -- but a reader must be able to tell which
     # kind a name is, because they are trusted differently.
-    from idleonwikibot.repos.overrides import load
+    from idleonwikibot.repos._core.overrides import load
 
     groups = load("companion_groups")["group"]
     named = {one["order"]: one["name"] for one in groups}
@@ -115,7 +115,7 @@ class TestFactsHeldInLogic:
         # shape shifts an index instead of failing.
         from idleonwikibot.core.extract.facts import Block
         from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
-        from idleonwikibot.repos.overrides import load  # noqa: F401
+        from idleonwikibot.repos._core.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
         assert COMPANION_ODDS.at == Block("RunCodeOfTypeXforThingY")
@@ -132,7 +132,7 @@ class TestThePagesThisProjectOwns:
         # 81 of the 175 rows carry the developer's own sentence saying they are
         # not in the game. Publishing those would put companions on the wiki
         # that nobody can obtain, and the wiki lists none of them either.
-        from idleonwikibot.subjects.companion import SHELVED
+        from idleonwikibot.subjects.account.pets.companion import SHELVED
 
         assert SHELVED == "Not officially in the game and may never be"
 

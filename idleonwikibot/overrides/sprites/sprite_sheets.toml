@@ -9,7 +9,7 @@
 # the id is the number in the shipped filename: `sprite-84-37.png` is animation
 # 37. The claim is checkable rather than inferred, because the same record
 # states the size of the picture that animation is drawn on -- and on 1.20d that
-# size is the shipped PNG's own size for all 855 of them. `repos/misc/asset_repo.py`
+# size is the shipped PNG's own size for all 855 of them. `repos/plumbing/assets/asset_repo.py`
 # reads the id, so there is nothing left here for a person to work out.
 #
 # It held 60 entries, worked out by hand off the pictures. The declared ids

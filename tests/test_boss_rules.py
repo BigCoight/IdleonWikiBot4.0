@@ -24,10 +24,14 @@ from idleonwikibot.facts.enemy.boss_rules import (
     _round_ends,
     _spawns,
 )
-from idleonwikibot.models.enemy.boss_rules import BossHealth, MeritGate, WorldBossSpawn
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.enemies.bosses.boss_rules import (
+    BossHealth,
+    MeritGate,
+    WorldBossSpawn,
+)
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
 GA = 'a.engine.getGameAttribute'
 INFO = f'{GA}("BossInfo")'

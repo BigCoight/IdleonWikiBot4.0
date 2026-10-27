@@ -26,8 +26,8 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.area import PICTURE
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.general.maps.area import PICTURE
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

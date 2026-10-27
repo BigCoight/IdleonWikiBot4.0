@@ -1,0 +1,152 @@
+"""How often one launched Arcade ball wins each reward, from the ball's motion."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
+from idleonwikibot.models.world_2.arcade.arcade_odds import ArcadeOdds
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
+    ArcadeBucketDrawRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
+
+
+def frames(timer: float, tick: float) -> int:
+    """How many frames a timer lasts: the frames until it reaches 0, counting
+    down by ``tick`` in doubles, as the screen does."""
+    count = 0
+    while True:
+        count += 1
+        timer -= tick
+        if timer <= 0:
+            return count
+
+
+def landing(ball: ArcadeBallRecord, x: float, rows: int) -> dict[int | None, float]:
+    """Where a ball at ``x`` lands after ``rows`` more rows: bucket number, or
+    None past the last edge, each with its chance. Every path is walked."""
+    tick, turn, timing = ball.tick, ball.turn, ball.rows
+    step, chance, wall = turn.step, turn.chance, turn.wall
+    row, last = frames(timing.time, tick), frames(timing.last_time, tick)
+    edges = [(edge.below, int(edge.bucket[1:])) for edge in ball.edges]
+    found: dict[int | None, float] = {}
+
+    def walk(at: float, left: int, odds: float) -> None:
+        if left == 0:
+            bucket = next((number for below, number in edges if below > at), None)
+            found[bucket] = found.get(bucket, 0.0) + odds
+            return
+        moved = step * (row if left > 1 else last)
+        if wall > at:
+            walk(at + moved, left - 1, odds)
+            return
+        walk(at + moved, left - 1, odds * chance)
+        walk(at - moved, left - 1, odds * (1 - chance))
+
+    walk(x, rows, 1.0)
+    return found
+
+
+def row_count(first: str, last: str) -> int:
+    """The rows from ``first`` to ``last`` (``1a`` to ``1j``: 10)."""
+    return ord(last[-1]) - ord(first[-1]) + 1
+
+
+def launched(ball: ArcadeBallRecord) -> dict[int | None, float]:
+    """Where a launched ball lands: each kick at its odds, then every row."""
+    found: dict[int | None, float] = {}
+    left = 1.0
+    rows = row_count(ball.rows.first, ball.rows.last)
+    for kick in ball.kicks:
+        odds = left / kick.odds if kick.odds else left
+        left -= odds
+        x = ball.launch.x + kick.speed * frames(kick.time, ball.tick)
+        for bucket, chance in landing(ball, x, rows).items():
+            found[bucket] = found.get(bucket, 0.0) + chance * odds
+    return found
+
+
+def dropped(ball: ArcadeBallRecord, gate: int) -> dict[int | None, float]:
+    """Where a ball dropped at a gate lands: still while its timer runs, then
+    from its own row on."""
+    drop = ball.drop
+    return landing(ball, drop.x + drop.gap * gate, row_count(drop.row, ball.rows.last))
+
+
+def solve(matrix: list[list[float]], start: list[float]) -> list[float]:
+    """``n`` with ``n = start + n M``: the balls landing in each bucket per launch."""
+    size = len(start)
+    # (I - M)^T n^T = start^T, by Gauss-Jordan elimination.
+    rows = [[(1.0 if i == j else 0.0) - matrix[j][i] for j in range(size)] + [start[i]] for i in range(size)]
+    for col in range(size):
+        pivot = max(range(col, size), key=lambda r: abs(rows[r][col]))
+        rows[col], rows[pivot] = rows[pivot], rows[col]
+        rows[col] = [value / rows[col][col] for value in rows[col]]
+        for r in range(size):
+            if r != col and rows[r][col]:
+                factor = rows[r][col]
+                rows[r] = [a - factor * b for a, b in zip(rows[r], rows[col], strict=True)]
+    return [rows[i][size] for i in range(size)]
+
+
+class ArcadeOddsRepo(Repository[ArcadeOdds]):
+    """One row per reward (per item, for a one-of reward), keyed ``id`` or ``id:item``.
+
+    **Counted per ball launched.** A launched ball lands by the screen's own
+    motion (`arcade_ball`); a bucket's portal drops a ball at its gate and the
+    jackpot drops its run at two gates, and every ball is counted where it
+    lands, solved as one linear system over the buckets. A portal is a ball,
+    so it has no row of its own.
+    """
+    place = Place("Arcade")
+
+    draws: ArcadeBucketDrawRepo
+    grants: ArcadeGrantFacts
+
+    def build(self) -> None:
+        ball = self.fact(ARCADE_BALL)
+        if ball is None:
+            return
+        tiers: dict[int, list[Any]] = {}
+        for one in self.draws.as_list:
+            tiers.setdefault(int(one.tier), []).append(one)
+        size = max(tiers) + 1
+        grant = self.grants.by_key
+        gates = {gate: dropped(ball, gate) for gate in range(size)}
+        spawn = [[0.0] * size for _ in range(size)]
+        for tier, rewards in tiers.items():
+            for one in rewards:
+                given = grant.get(str(one.reward))
+                portal = given.portal if given is not None else None
+                if portal:
+                    for bucket, chance in gates[int(portal[1:])].items():
+                        if bucket is not None:
+                            spawn[tier][bucket] += float(one.chance) * chance
+        jackpot = ball.jackpot
+        last = int(ball.edges[-1].bucket[1:])
+        for gate, share in ((jackpot.gate, 1 - jackpot.other_gate_chance),
+                            (jackpot.other_gate, jackpot.other_gate_chance)):
+            for bucket, chance in gates[gate].items():
+                if bucket is not None:
+                    spawn[last][bucket] += jackpot.balls * share * chance
+        first = launched(ball)
+        balls = solve(spawn, [first.get(bucket, 0.0) for bucket in range(size)])
+        totals: dict[tuple[str, str | None], float] = {}
+        for tier, rewards in tiers.items():
+            for one in rewards:
+                given = grant.get(str(one.reward))
+                if given is not None and given.portal:
+                    continue
+                chance = float(one.chance)
+                if given is not None and given.items:
+                    for grant_item, share in zip(given.items, given.shares(chance), strict=True):
+                        named: tuple[str, str | None] = (str(one.reward), grant_item.item)
+                        totals[named] = totals.get(named, 0.0) + balls[tier] * chance * share
+                else:
+                    plain: tuple[str, str | None] = (str(one.reward), None)
+                    totals[plain] = totals.get(plain, 0.0) + balls[tier] * chance
+        for (reward, item), per_launch in totals.items():
+            self.add(f"{reward}:{item}" if item else reward, ArcadeOdds(reward=reward, item=item, per_launch=per_launch))

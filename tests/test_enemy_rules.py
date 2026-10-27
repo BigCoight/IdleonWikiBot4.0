@@ -22,10 +22,10 @@ from idleonwikibot.facts.enemy.enemy_rules import (
     _ninja_hats,
     _player_scaled,
 )
-from idleonwikibot.models.enemy.enemy_rules import DamageRule
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.enemies.enemy_rules import DamageRule
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
 SPAWNER = 'n.__cast(e.behaviors.getBehavior("ActorEvents_1"),B)._MonsterType'
 DEFS = 'a.engine.getGameAttribute("MonsterDefinitionsGET")'

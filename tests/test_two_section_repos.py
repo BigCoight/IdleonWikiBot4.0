@@ -11,11 +11,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
-from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
-from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
+from idleonwikibot.repos.world_1.dungeons.passive_stats.dungeon_passive_repo import (
+    DungeonPassiveRepo,
+)
+from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
 
 BuildVersion = Callable[..., Version]
 

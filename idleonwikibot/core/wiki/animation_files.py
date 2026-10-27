@@ -30,7 +30,7 @@ from idleonwikibot.core.tools.scenes.animated_crop import FOLDER as CUT_FOLDER
 from idleonwikibot.core.wiki import files, upload
 from idleonwikibot.core.wiki.client import DEFAULT_API, Refused, Wiki, WikiError
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos.overrides import load, wiki_names
+from idleonwikibot.repos._core.overrides import load, wiki_names
 
 NAME = "animation_files"
 

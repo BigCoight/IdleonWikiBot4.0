@@ -30,10 +30,10 @@ from idleonwikibot.core.wiki import lab_board, world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
-from idleonwikibot.subjects import laboratory
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
+from idleonwikibot.subjects.world_4.laboratory import laboratory
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

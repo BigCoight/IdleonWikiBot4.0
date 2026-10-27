@@ -20,9 +20,9 @@ from idleonwikibot.core.wiki import (
 )
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.read_client import Revision
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.reads import Reads, note_fact, note_section, recording
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.reads import Reads, note_fact, note_section, recording
+from idleonwikibot.repos._core.version import Version
 from tests.test_repo_base import Consumer, SpelunkingUpgradeRepo
 
 
@@ -186,7 +186,7 @@ def test_the_facts_a_page_reads_that_the_build_lacks_are_named() -> None:
 
 
 def test_a_builders_page_is_named_by_the_literal_in_its_module() -> None:
-    from idleonwikibot.subjects import enemy
+    from idleonwikibot.subjects.enemies import enemy
 
     assert reads_map.builder_title(enemy.enemy_data) == "Module:Enemy/data.json"
 

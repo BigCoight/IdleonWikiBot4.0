@@ -12,8 +12,8 @@ from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.guards import guards
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.caverns.monuments import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_5.the_caverns.monuments import (
     justice_case_rows,
     justice_change_rows,
 )

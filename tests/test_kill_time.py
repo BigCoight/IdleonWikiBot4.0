@@ -9,7 +9,7 @@ from idleonwikibot.core.extract.facts import FactNotFound, remembering
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.effect_notes import kill_time_notes
 from idleonwikibot.facts.world4.kill_time import KILL_TIME, read_kill_time
-from idleonwikibot.models.world4.kill_time import KillTime, KillTimeSkip
+from idleonwikibot.models.world_4.breeding.kill_time import KillTime, KillTimeSkip
 
 GAME = 'a.engine.getGameAttribute'
 HELPER = f'n.__cast({GAME}("PixelHelperActor")[22].behaviors.getBehavior("ActorEvents_548"),hb)._GenINFO[35]'

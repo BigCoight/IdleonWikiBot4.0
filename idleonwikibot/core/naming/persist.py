@@ -42,7 +42,7 @@ from idleonwikibot.core.naming.store import (
     target_for,
 )
 from idleonwikibot.core.naming.verdicts import Row, Verdict
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
 
 #: What an entry's ``evidence`` says when the route that produced it recorded
 #: none. Never empty: the loader takes an empty string, and an entry that says

@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, ClassVar
 
-from idleonwikibot.models.types import GameText, writes_as_integer
+from idleonwikibot.models._core.types import GameText, writes_as_integer
 
 
 class UnknownField(AttributeError):

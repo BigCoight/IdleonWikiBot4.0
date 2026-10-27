@@ -42,9 +42,9 @@ from idleonwikibot.core.tools.labelling.render import (
     field_line,
     never_shown_block,
 )
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core.base import Repository
 
 
 @dataclass(slots=True)
@@ -330,7 +330,7 @@ def other_readers(model: type[Model], repo: type[Repository[Any]], old: str) -> 
     return found
 
 #: The import a ``never_shown`` declaration needs.
-NEVER_SHOWN_IMPORT = "from idleonwikibot.repos.never_shown import NeverShown"
+NEVER_SHOWN_IMPORT = "from idleonwikibot.repos._core.never_shown import NeverShown"
 
 
 def repository_text(opened: Opened, wanted: TableLabels, text: str) -> str:
@@ -360,7 +360,7 @@ def repository_text(opened: Opened, wanted: TableLabels, text: str) -> str:
         edits.append(_never_shown_edit(tree, wanted))
     changed = apply(text, edits) if edits else text
     if wanted.never_shown and NEVER_SHOWN_IMPORT not in changed:
-        anchor = "from idleonwikibot.repos.base import Repository"
+        anchor = "from idleonwikibot.repos._core.base import Repository"
         if anchor not in changed:
             raise ValueError(f"{wanted.repository}'s module does not import Repository plainly")
         changed = changed.replace(anchor, f"{anchor}\n{NEVER_SHOWN_IMPORT}", 1)

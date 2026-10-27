@@ -7,9 +7,9 @@ from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.dungeons.dungeon_kills import read_dungeon_kills
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.item.item_source import ItemSource
-from idleonwikibot.repos.item.sources.drops import dungeon_kills
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models.items.item_source import ItemSource
+from idleonwikibot.repos.items.drops import dungeon_kills
 
 #: The kill function's shapes: a folded condition ending in the dungeon test,
 #: a conditional chain, and a drop every dungeon makes.

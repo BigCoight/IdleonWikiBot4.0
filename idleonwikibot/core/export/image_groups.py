@@ -52,7 +52,7 @@ import re
 from collections import Counter
 from collections.abc import Iterable
 
-from idleonwikibot.repos.overrides import asset_groups
+from idleonwikibot.repos._core.overrides import asset_groups
 
 #: Splits a family prefix into words. Three cases beyond plain camel case, each
 #: of which produced a wrong group before it was handled: a run of capitals is

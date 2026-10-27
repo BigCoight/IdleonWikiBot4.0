@@ -19,8 +19,8 @@ from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.font_pass import read_font
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
-from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo
 
 FNT = b"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <font>

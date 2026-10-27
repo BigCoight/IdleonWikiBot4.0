@@ -18,10 +18,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.bonuses import marks
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.shared import says
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
+from idleonwikibot.subjects._core.shared import says
 
 #: Which column of the stand-in shop holds a row's sentence.
 TEXT = 12
@@ -86,7 +86,7 @@ def _built(
     fake = fake_overrides(
         tmp_path, copy=("placeholders",), write={"readouts": written}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
 
     directory = tmp_path / "sections" / "1.21"
@@ -330,7 +330,7 @@ def test_a_version_without_the_section_builds_nothing(
     fake = fake_overrides(
         tmp_path, copy=("placeholders",), write={"readouts": READOUTS}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     (tmp_path / "sections" / "1.00").mkdir(parents=True)
     built: Any = TextMarkReadoutRepo.load(Version("1.00", tmp_path / "sections"))

@@ -19,11 +19,15 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
-from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
-from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
-from idleonwikibot.subjects import sushi_station
+from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import (
+    SushiKnowledgeBonusRepo,
+)
+from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
+    SushiUpgradeFillsRepo,
+)
+from idleonwikibot.subjects.world_7.sushi_station import sushi_station
 
 ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
 
@@ -142,7 +146,9 @@ class TestTheBubbleScreensDollar:
 
 
 def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
+    from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
+        CompassUpgradeFillRepo,
+    )
 
     fills = {one.index: one for one in Source.for_version(cut()).repo(CompassUpgradeFillRepo).as_list}
     assert len(fills) == 173 and all(one.bonus is not None for one in fills.values())
@@ -154,7 +160,7 @@ def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> N
 
 
 def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
+    from idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo import (
         MineheadUpgradeFillRepo,
     )
 
@@ -175,7 +181,7 @@ def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
 
 
 def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
-    from idleonwikibot.repos.screen_fill import level_list, number_and_unit
+    from idleonwikibot.repos._core.screen_fill import level_list, number_and_unit
 
     multiplier = 'y.replace(""+k._customBlock_NotateNumber(m._customBlock_Minehead("BluecrownMulti",0,0),"MultiplierInfo"),"#","")+"x"'
     assert number_and_unit(multiplier) == ('m._customBlock_Minehead("BluecrownMulti",0,0)', "x")
@@ -183,7 +189,7 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
 
 
 def test_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
+    from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
         FountainUpgradeFillRepo,
     )
 
@@ -226,7 +232,7 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
 
 
 def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world3.basic_cog_repo import (
+    from idleonwikibot.repos.world_3.construction.basic_cog_repo import (
         BasicCogBodyFacts,
         BasicCogTierRepo,
     )
@@ -306,8 +312,8 @@ def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> 
 
 
 def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.caverns.buff_caverns import lamp_rows
-    from idleonwikibot.subjects.caverns.monuments import (
+    from idleonwikibot.subjects.world_5.the_caverns.buff_caverns import lamp_rows
+    from idleonwikibot.subjects.world_5.the_caverns.monuments import (
         bravery_lines,
         monument_rows,
     )
@@ -323,7 +329,7 @@ def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Versi
 
 
 def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> None:
-    from idleonwikibot.repos.screen_fill import list_entry, pieces
+    from idleonwikibot.repos._core.screen_fill import list_entry, pieces
 
     entry = ('y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Research[9]'
              '[c.asNumber(a.engine.getGameAttribute("Research")[8][2])+1|0]),",","x")')
@@ -347,7 +353,7 @@ def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
 
 
 def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.caverns.monuments import amplifier_rows
+    from idleonwikibot.subjects.world_5.the_caverns.monuments import amplifier_rows
 
     rows = amplifier_rows(Source.for_version(cut()))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
@@ -356,7 +362,7 @@ def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
 
 
 def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.laboratory import _jewels
+    from idleonwikibot.subjects.world_4.laboratory.laboratory import _jewels
 
     jewels = {one["name"]: one for one in _jewels(Source.for_version(cut()))}
     assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"

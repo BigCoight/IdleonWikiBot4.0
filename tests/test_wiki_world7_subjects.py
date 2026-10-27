@@ -12,17 +12,17 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.bubba import Bubba
-from idleonwikibot.subjects.button import Button
-from idleonwikibot.subjects.clamworks import Clamworks
-from idleonwikibot.subjects.coral_reef import CoralReef
-from idleonwikibot.subjects.legend_talents import LegendTalents
-from idleonwikibot.subjects.minehead import Minehead
-from idleonwikibot.subjects.orion import Orion
-from idleonwikibot.subjects.poppy import Poppy
-from idleonwikibot.subjects.research import Research
-from idleonwikibot.subjects.zenith_market import ZenithMarket
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_1.orion.orion import Orion
+from idleonwikibot.subjects.world_2.poppy.poppy import Poppy
+from idleonwikibot.subjects.world_3.bubba.bubba import Bubba
+from idleonwikibot.subjects.world_7.coral_reef.coral_reef import CoralReef
+from idleonwikibot.subjects.world_7.legend_talents.legend_talents import LegendTalents
+from idleonwikibot.subjects.world_7.minehead.minehead import Minehead
+from idleonwikibot.subjects.world_7.research.research import Research
+from idleonwikibot.subjects.world_7.the_button.button import Button
+from idleonwikibot.subjects.world_7.the_clamworks.clamworks import Clamworks
+from idleonwikibot.subjects.world_7.zenith_market.zenith_market import ZenithMarket
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
 DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents, Button, CoralReef]

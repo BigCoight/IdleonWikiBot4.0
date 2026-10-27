@@ -10,16 +10,16 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
-from idleonwikibot.repos.misc.star_chart_constellation_repo import (
+from idleonwikibot.models._core.tiered_upgrade import TieredUpgrade, VaultUpgrade
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.world_1.star_signs.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )
-from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
-from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
-from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
-from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
+from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo import WeeklyBossRepo
+from idleonwikibot.repos.world_5.divinity.divinity_god_repo import DivinityGodRepo
+from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -51,7 +51,7 @@ class TestColumnsAreInherited:
         # filler, on the developer's own word. One field over four tables would
         # have to be right about both; `GrimoireUpg`'s is answered by its code,
         # which spends the bone that column names.
-        from idleonwikibot.models.misc.tiered_upgrade import (
+        from idleonwikibot.models._core.tiered_upgrade import (
             ArmoryUpgrade,
             GrimoireUpgrade,
             TesseractUpgrade,

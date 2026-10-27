@@ -21,7 +21,7 @@ from idleonwikibot.core.tools.reports.item_routes import (
     _walk,
     unclassified,
 )
-from idleonwikibot.repos.overrides import ItemRoute, RouteVerdict, item_routes
+from idleonwikibot.repos._core.overrides import ItemRoute, RouteVerdict, item_routes
 
 ITEMS = frozenset({"Copper", "CardsC8", "EquipmentHats10"})
 
@@ -151,11 +151,11 @@ def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> No
     # each has a picture and `SlabItemOrderRepo` 1,927 because each has a slab
     # position; a route added from either would multiply the coverage figure and
     # tell a reader a card drops from its own artwork.
-    # The routes live in `repos/item/sources/`; every module there is read, so a
+    # The routes live in `repos/items/sources/`; every module there is read, so a
     # route added in a new module is guarded without this test being told.
     routes = item_routes()
     root = pathlib.Path(idleonwikibot.__file__).parent
-    modules = ["repos/item/item_source_repo.py"] + [
+    modules = ["repos/items/item_source_repo.py"] + [
         str(one.relative_to(root).as_posix())
         for one in sorted((root / "repos/item/sources").glob("*.py"))
     ]
@@ -172,7 +172,7 @@ def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> No
 
 def test_no_use_is_mined_from_a_repository_that_only_mentions_an_item() -> None:
     routes = item_routes()
-    for origin in _origins("repos/item/item_usage_repo.py", "repository"):
+    for origin in _origins("repos/items/item_usage_repo.py", "repository"):
         assert origin in routes, f"{origin} is a use route with no verdict"
         assert routes[origin].verdict.uses, (
             f"{origin} is classified {routes[origin].verdict} and may not be a use"

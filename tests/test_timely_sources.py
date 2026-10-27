@@ -6,14 +6,14 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.store import history
-from idleonwikibot.models.misc.event_box_table import (
+from idleonwikibot.models.events.event_box_table import (
     BoxAmount,
     BoxMilestone,
     BoxOverride,
     BoxRow,
     EventBoxTable,
 )
-from idleonwikibot.repos.item.timely_source_repo import _given, _paid
+from idleonwikibot.repos.items.timely_source_repo import _given, _paid
 
 
 def prizes(boxes: list[dict[str, object]], tiers: list[dict[str, object]]) -> dict[str, object]:

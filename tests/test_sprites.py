@@ -24,8 +24,8 @@ from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.sprites.export import SpriteExport
 from idleonwikibot.core.store.sprites.find import find_sheets
 from idleonwikibot.core.store.sprites.report import write_report
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.places import key_of
 
 
 def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:

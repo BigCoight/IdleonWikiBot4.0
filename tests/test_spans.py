@@ -183,13 +183,13 @@ class TestNamingTheGroup:
         # `FarmUpg[20..99]` is "Exotic Market levels" as a group. That says
         # nothing about what slot 20 holds on its own, so the two atlases are
         # kept apart and neither can answer for the other.
-        from idleonwikibot.repos.overrides import _slot_path
+        from idleonwikibot.repos._core.overrides import _slot_path
 
         assert _slot_path({"span": [20, 99]}) == ((20,), 99)
         assert _slot_path({"index": 20}) == ((20,), None)
 
     def test_no_span_reaches_the_single_slot_atlas(self) -> None:
-        from idleonwikibot.repos.overrides import save_indexes
+        from idleonwikibot.repos._core.overrides import save_indexes
 
         assert [entry.slot for entry in save_indexes().values() if entry.is_span] == []
 
@@ -197,7 +197,7 @@ class TestNamingTheGroup:
         # A span is written onto a loop header, and a loop walks a range of one
         # dimension. A two-dimensional span would be a claim about a shape that
         # does not occur in the corpus.
-        from idleonwikibot.repos.overrides import save_spans
+        from idleonwikibot.repos._core.overrides import save_spans
 
         assert all(len(entry.path) == 1 for entry in save_spans().values())
 

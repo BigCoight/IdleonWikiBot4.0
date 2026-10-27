@@ -34,7 +34,7 @@ from idleonwikibot.facts.shapes.anchors import (
     read_wanted,
 )
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 BOOK = "TalentBook1"
 NUMBER = Number(0, 1e12)

@@ -25,11 +25,11 @@ from idleonwikibot.core.wiki.npc import (
 )
 from idleonwikibot.core.wiki.prose import Prose
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
-from idleonwikibot.models.npc.npc import Npc
-from idleonwikibot.models.npc.npc_head import NpcHead
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import npc
+from idleonwikibot.models.npcs.dialogue import DialogueLine, Quest
+from idleonwikibot.models.npcs.npc import Npc
+from idleonwikibot.models.npcs.npc_head import NpcHead
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.npcs import npc
 
 #: An NPC whose page has not been read, so nothing is known about its prose --
 #: `notes=None` rather than `""`, which would say the page carries the parameter

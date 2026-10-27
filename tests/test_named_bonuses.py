@@ -9,11 +9,11 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.bonuses.resolve import bonus_terms
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.misc.named_bonus_repo import NamedBonusRepo
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.named_bonus_repo import NamedBonusRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
 
 def test_every_named_bonus_has_evidence_and_a_source() -> None:
@@ -59,8 +59,15 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     import re
 
     from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-    from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
-    from idleonwikibot.repos.world7.menagerie_rules import INPUTS, RANK, expression, run
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
+        MenagerieBoostRepo,
+    )
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import (
+        INPUTS,
+        RANK,
+        expression,
+        run,
+    )
 
     loader = Loader.for_version(cut())
     rules = loader.get(MenagerieBoostRepo).fact(MENAGERIE_RULES)
@@ -94,7 +101,7 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
 
 
 def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import stat_names
 
     # 1.23 takes the captains' loot bonus out of the additive bracket: `BoatValue` multiplies it
     # beside `LootMulti`, which holds the rest, so the multiplier has a name of its own.
@@ -106,7 +113,7 @@ def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) ->
 def test_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
     cut: Callable[..., Version],
 ) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import stat_names
 
     by_name = {name: rule for rule, name in stat_names().items()}
     stats = Loader.for_version(cut()).get(StatBonusRepo).by_key

@@ -28,7 +28,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch, Value
 from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 NUMBER = Number(0, 1e9)
 CURVE = {"cap": NUMBER, "level": NUMBER, "half": NUMBER, "floor": NUMBER, "base": NUMBER}

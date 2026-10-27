@@ -8,7 +8,7 @@ change is listed**: no row cap, no "...and N more". A system starts folded, so a
 long one costs a reader nothing until opened.
 
 **Gameplay only.** A repository is published where its place is gameplay: not
-in the ``Plumbing`` area and not marked ``plumbing`` (``repos/places.py``).
+in the ``Plumbing`` area and not marked ``plumbing`` (``repos/_core/places.py``).
 Code facts, server repositories and histories are never published. Areas are
 the places' areas, in ``overrides/layout/places.toml``'s order, and each
 system carries its place's system; :func:`unmarked` lists any repository

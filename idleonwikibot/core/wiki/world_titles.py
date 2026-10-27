@@ -7,8 +7,8 @@ keep an older title where ``wiki/world_titles.toml`` gives one.
 
 from __future__ import annotations
 
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.places import world_names
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.places import world_names
 
 
 def world_name(number: int) -> str:

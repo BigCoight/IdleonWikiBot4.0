@@ -73,12 +73,12 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.overrides import shared_identities
-from idleonwikibot.repos.places import folder_of
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import shared_identities
+from idleonwikibot.repos._core.places import folder_of
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
 
 #: Where the report is written.
 REPORT = paths.REPORTS_ROOT / "repo-overlap.md"

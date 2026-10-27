@@ -9,14 +9,14 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.facts.world4.recipe_rules import RecipeRulesRecord
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.cooking_recipe_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_4.cooking.cooking_recipe_repo import (
     CookingRecipeRepo,
     chances,
     possible,
 )
-from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
-from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
+from idleonwikibot.repos.world_4.cooking.cooking_ribbon_repo import CookingRibbonRepo
+from idleonwikibot.repos.world_4.cooking.cooking_spice_repo import CookingSpiceRepo
 
 #: The recipe rule's constants on 1.22, as the code fact reads them: the record
 #: with the fields the roll reads.

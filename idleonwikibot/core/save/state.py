@@ -48,7 +48,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Serialisers whose value arrives as a JSON string rather than as JSON. The
 #: other three (``addSaveEntryList``, ``addSaveEntry``, ``addSaveEntryString``)

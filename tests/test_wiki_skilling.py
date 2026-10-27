@@ -7,10 +7,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.enums.use_kind import UseKind
-from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import skilling
+from idleonwikibot.models.items.use_kind import UseKind
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.items.item_usage_repo import ItemUsageRepo
+from idleonwikibot.subjects.general.skills import skilling
 
 
 def _page(version: Version) -> dict[str, Any]:

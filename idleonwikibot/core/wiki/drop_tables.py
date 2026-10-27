@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki.drops import table_page
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
 
 
 def pages(source: Source) -> list[tuple[str, str]]:

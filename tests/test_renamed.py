@@ -9,9 +9,9 @@ import pytest
 from idleonwikibot.core.diff.data import diff_keyed
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos import renamed
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core import renamed
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 def _repositories() -> dict[str, Any]:

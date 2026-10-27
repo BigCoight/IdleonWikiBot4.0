@@ -39,7 +39,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.links import read_on
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 COUNT = Int(0, 10**6)
 #: A read of a talent's bonus: ``GetTalentNumber(k, t)`` or, across the account, ``getbonus2(k, t, -1)``.

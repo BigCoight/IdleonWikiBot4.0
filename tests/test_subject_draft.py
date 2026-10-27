@@ -20,9 +20,9 @@ from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, SubjectDraft, TableDraft
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
-from idleonwikibot.repos import registry
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.published import published
+from idleonwikibot.repos._core import registry
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.published import published
 
 
 class Scale(BaseModel):

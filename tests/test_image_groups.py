@@ -15,7 +15,7 @@ import pytest
 from idleonwikibot.core.export import image_groups
 from idleonwikibot.core.export.image_groups import group_families, head_word
 from idleonwikibot.core.export.images import Category
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
 
 #: A one-pixel PNG. The exporter decodes what it writes rather than checking
 #: the signature, so this has to carry a real IHDR.

@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.pack_mule import PackMule
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.account.pack_mule.pack_mule import PackMule
 
 
 def built(cut: Callable[..., Version]) -> PackMule:
@@ -48,7 +48,7 @@ def test_the_materials_are_summed_over_the_crafts(cut: Callable[..., Version]) -
 
 
 def test_a_list_chosen_by_search_needs_fewer_materials_and_leaves_out_the_hard_items() -> None:
-    from idleonwikibot.subjects.pack_mule_search import Recipe, choose
+    from idleonwikibot.subjects.account.pack_mule.pack_mule_search import Recipe, choose
 
     recipes = {
         "a": Recipe(1, 1, (("wood", 5),)),
@@ -68,14 +68,14 @@ def test_a_list_chosen_by_search_needs_fewer_materials_and_leaves_out_the_hard_i
 
 
 def test_the_hard_items_page_lists_a_name_to_a_line() -> None:
-    from idleonwikibot.subjects.pack_mule_hard import parse
+    from idleonwikibot.subjects.account.pack_mule.pack_mule_hard import parse
 
     text = "''Kept by hand.''\n\n* Birthday Hat\n* [[Bellows Token]]\n*[[Cue Tape|a tape]]\nnot a line\n"
     assert parse(text) == {"Birthday Hat", "Bellows Token", "Cue Tape"}
 
 
 def test_the_tab_lists_take_no_hard_item(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.pack_mule_hard import LOCAL, parse
+    from idleonwikibot.subjects.account.pack_mule.pack_mule_hard import LOCAL, parse
 
     PackMule.hard_names = parse(LOCAL.read_text(encoding="utf8"))
     try:

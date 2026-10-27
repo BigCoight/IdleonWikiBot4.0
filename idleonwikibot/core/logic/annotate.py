@@ -14,13 +14,13 @@ from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.logic.annotate_saves import _SaveNames
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     SaveIndex,
     load,
     section_index_names,
     shared_index_names,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Long enough to identify what a number refers to, short enough that the
 #: formula around it stays readable. Some of these descriptions are sentences.
@@ -189,7 +189,7 @@ class Annotator(_SaveNames):
 
     def _offset(self, name: str) -> int | None:
         """The length of a named `RANDOlist` entry, or None where the build lacks it."""
-        from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+        from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
         if not self.version.has_section("RANDOlist"):
             return None

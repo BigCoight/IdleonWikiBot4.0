@@ -6,20 +6,20 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.app import catalogue
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 def test_every_repository_has_an_entry_with_its_source_stamp() -> None:
     entries = catalogue.entries()
     assert set(entries) == {cls.__name__ for cls in all_repositories()}
     assert entries["StatBonusRepo"].source == "derived"
-    assert entries["StatBonusRepo"].files[0].endswith("repos/misc/stat_bonus_repo.py")
+    assert entries["StatBonusRepo"].files[0].endswith("repos/plumbing/bonus_index/stat_bonus_repo.py")
 
 
 def test_bonus_finds_the_stat_bonus_repository_first() -> None:
     found = catalogue.search("bonus")
     assert found[0].name == "StatBonusRepo"
-    assert "subjects/bonuses.py" in found[0].wiki
+    assert "subjects/all_systems/bonuses.py" in found[0].wiki
 
 
 def test_a_search_reads_descriptions_after_names() -> None:

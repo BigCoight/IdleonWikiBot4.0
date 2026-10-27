@@ -27,7 +27,7 @@ from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.chain import Chain, ChainRead
 from idleonwikibot.facts.world7.table_rules import sub_expression
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 def _tiers(chain: ChainRead) -> Record:

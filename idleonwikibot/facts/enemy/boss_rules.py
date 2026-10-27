@@ -62,8 +62,8 @@ from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
-from idleonwikibot.models.enemy.boss_rules import BossRules
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.enemies.bosses.boss_rules import BossRules
+from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number(-1e30, 1e30)
 COUNT = Int(0, 10**6)

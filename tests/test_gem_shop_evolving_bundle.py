@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from idleonwikibot.repos.misc.gem_shop_evolving_bundle_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.gem_shop.gem_shop_evolving_bundle_repo import (
     GemShopEvolvingBundleRepo,
 )
-from idleonwikibot.repos.version import Version
 
 #: Row 0 of the real section, verbatim.
 ROW = [["52", "2500", "800", "7", "bin_a", "JELLY_JOY_PACK:"]]

@@ -40,7 +40,7 @@ from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.links import number_of, read_on
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The screen's current opponent and current stone, as `_GenINFO` entries.
 OPPONENT, STONE = 132, 146

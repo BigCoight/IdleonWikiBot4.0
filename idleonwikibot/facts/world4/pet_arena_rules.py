@@ -25,7 +25,7 @@ from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: What marks the second arena's formula: the round counted from the first wave.
 HARD_MARK = "_GenINFO"

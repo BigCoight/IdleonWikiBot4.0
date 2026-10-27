@@ -43,7 +43,7 @@ from enum import StrEnum
 from functools import cache
 
 from idleonwikibot.core.wiki import template
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 #: Where a field's path is joined in a changelog label, the same separator
 #: `diff.changelog` writes. Only the last segment is looked up: `Sources > 3 >

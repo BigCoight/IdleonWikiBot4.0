@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.general.maps.map_exit_repo import MapExitRepo
 
 
 def test_froggy_fields_exits_and_its_one_gated_portal(cut_build: Version) -> None:

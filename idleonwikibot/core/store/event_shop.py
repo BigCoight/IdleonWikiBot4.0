@@ -191,7 +191,7 @@ def unfiled(archive: Archive) -> list[Unfiled]:
     Read from each capture's record, so a key is listed on the day its build is
     captured, before any page is built or sent.
     """
-    from idleonwikibot.repos.overrides import load
+    from idleonwikibot.repos._core.overrides import load
 
     filed = {str(one.get("key")) for one in load("event_editions").get("edition", [])}
     found: dict[str, Unfiled] = {}

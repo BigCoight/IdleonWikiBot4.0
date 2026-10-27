@@ -19,8 +19,8 @@ from idleonwikibot.core.bonuses.text_effect import (
     Mismatch,
 )
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.models.world4.kill_time import KillTime
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.models.world_4.breeding.kill_time import KillTime
+from idleonwikibot.repos._core.overrides import load
 
 
 def mismatch_note(found: Mismatch) -> str:

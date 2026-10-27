@@ -19,7 +19,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.run import BranchOf, Count, Outcome, Run
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The dispatch function, its price branch, and the branch counting the places.
 BLOCK, PRICE, PLACES = "Ninja", "EmporiumCost", "AvailableEmporiumPurchases"

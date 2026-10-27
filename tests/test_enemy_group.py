@@ -15,19 +15,19 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
-from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
-from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
-from idleonwikibot.repos.enemy.enemy_nav_repo import EnemyNavRepo
-from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
-from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.drop_kind import DropKind
+from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
+from idleonwikibot.repos.enemies.enemy_nav_repo import EnemyNavRepo
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemies.monster_map_repo import MonsterMapRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
+from idleonwikibot.repos.items.det_drops_repo import DetDropsRepo
+from idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 
 BuildVersion = Callable[..., Version]
 

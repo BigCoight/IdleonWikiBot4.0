@@ -34,7 +34,7 @@ from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.update_report import UpdateReport, load_report
 from idleonwikibot.core.tools.reports.question_renderers import check_vocabulary
 from idleonwikibot.facts.registry import all_facts
-from idleonwikibot.repos.overrides import path_of
+from idleonwikibot.repos._core.overrides import path_of
 
 
 @dataclass(frozen=True, slots=True)

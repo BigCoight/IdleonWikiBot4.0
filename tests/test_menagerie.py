@@ -18,13 +18,21 @@ from idleonwikibot.core.wiki.cost_formula import at, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
 from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
-from idleonwikibot.repos.world7.menagerie_mission_repo import MenagerieMissionRepo
-from idleonwikibot.repos.world7.menagerie_rank_repo import MenagerieRankRepo
-from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
-from idleonwikibot.subjects.menagerie import Menagerie
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
+    MenagerieBoostRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_mission_repo import (
+    MenagerieMissionRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rank_repo import (
+    MenagerieRankRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
+    MenagerieUnlockRepo,
+)
+from idleonwikibot.subjects.world_7.luminous_menagerie.menagerie import Menagerie
 
 GROWTH = (
     'if("CostExponent"==e)return D.contains(["8","10","12"],""+i)?35:D.contains(["17","5","2"],""+i)?22.8'
@@ -142,7 +150,9 @@ def test_rank_box_agrees_with_every_rank(build: Loader) -> None:
 
 
 def test_jellies_open_with_their_unlocks(build: Loader) -> None:
-    from idleonwikibot.repos.world7.menagerie_jelly_repo import MenagerieJellyRepo
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_jelly_repo import (
+        MenagerieJellyRepo,
+    )
 
     jellies = build.get(MenagerieJellyRepo).as_list
     assert [one.colour for one in jellies] == ["Pink", "Blue", "Red", "Silver", "Yellow", "Green"]
@@ -152,7 +162,7 @@ def test_jellies_open_with_their_unlocks(build: Loader) -> None:
 
 
 def test_jelly_calculators_are_the_games(build: Loader) -> None:
-    from idleonwikibot.repos.world7.menagerie_jelly_repo import (
+    from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_jelly_repo import (
         MenagerieJellyPanelRepo,
         MenagerieJellyRepo,
     )

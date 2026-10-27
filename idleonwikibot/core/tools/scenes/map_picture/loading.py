@@ -37,7 +37,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.tools.scenes.map_picture.common import Drawn, Reader
 from idleonwikibot.core.tools.scenes.map_picture.render import render
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def draw_maps(

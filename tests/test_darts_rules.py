@@ -12,11 +12,11 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.darts_ring_facts import DartsRingFacts
-from idleonwikibot.repos.misc.darts_streak_facts import DartsStreakFacts
-from idleonwikibot.repos.misc.darts_wind_facts import DartsWindFacts
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.minigames import Minigames
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.minigames.darts_ring_facts import DartsRingFacts
+from idleonwikibot.repos.account.minigames.darts_streak_facts import DartsStreakFacts
+from idleonwikibot.repos.account.minigames.darts_wind_facts import DartsWindFacts
+from idleonwikibot.subjects.account.minigames.minigames import Minigames
 
 
 def test_the_wind_strengthens_with_scoring_hits(cut: Callable[..., Version]) -> None:

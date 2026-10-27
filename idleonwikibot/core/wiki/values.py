@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from idleonwikibot.models.numbers import positional as number
+from idleonwikibot.models.enemies.numbers import positional as number
 
 #: The largest integer a double holds exactly, ``2**53``.
 #:

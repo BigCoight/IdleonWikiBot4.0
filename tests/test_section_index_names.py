@@ -7,7 +7,7 @@ import ast
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos._core import overrides
 
 
 def _asked() -> list[tuple[str, str, str]]:

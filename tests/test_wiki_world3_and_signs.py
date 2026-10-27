@@ -7,9 +7,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import star_signs
-from idleonwikibot.subjects.worship import Worship, _prayers
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_1.star_signs import star_signs
+from idleonwikibot.subjects.world_3.worship.worship import Worship, _prayers
 
 
 def test_the_page_is_listed_once() -> None:

@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.spelunking.tables import spelunking_page_read_rows
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_7.spelunking.tables import spelunking_page_read_rows
 
 
 def test_a_read_gives_one_more_level_each_breakpoint(cut: Callable[..., Version]) -> None:
@@ -28,7 +28,7 @@ def test_a_read_gives_one_more_level_each_breakpoint(cut: Callable[..., Version]
 
 
 def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+    from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
         SpelunkingChapterRepo,
     )
 
@@ -41,7 +41,7 @@ def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(cut: Callable[..
 
 
 def test_every_chapter_name_is_the_one_the_games_pages_carry(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+    from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
         SpelunkingChapterRepo,
     )
 

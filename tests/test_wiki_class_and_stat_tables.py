@@ -11,11 +11,11 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.classes import Classes
-from idleonwikibot.subjects.divinity import Divinity
-from idleonwikibot.subjects.mechanics import Mechanics
-from idleonwikibot.subjects.set_bonuses import SetBonuses
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.account.character_slots.mechanics import Mechanics
+from idleonwikibot.subjects.items.equipment_sets.set_bonuses import SetBonuses
+from idleonwikibot.subjects.talents.classes.classes import Classes
+from idleonwikibot.subjects.world_5.divinity.divinity import Divinity
 
 
 def test_the_pages_are_listed_once() -> None:

@@ -38,10 +38,10 @@ from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages,
 from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.combined import source_names
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.combined import source_names
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.registry import all_repositories
 
 #: The markup that opens the pair of columns, and what closes them.
 OPEN = '<div class="GenericFlex"><div class="GenericChild">\n'

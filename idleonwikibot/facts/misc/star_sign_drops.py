@@ -27,7 +27,7 @@ from idleonwikibot.facts.shapes.anchors import (
     read_wanted,
 )
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: Where a sign's key is read.
 KEYS = Name("StarSigns")

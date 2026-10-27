@@ -20,8 +20,8 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
-from idleonwikibot.models.world7.orion_fills import OrionFills
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.world_1.orion.orion_fills import OrionFills
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:

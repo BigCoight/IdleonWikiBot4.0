@@ -9,9 +9,9 @@ import pytest
 from idleonwikibot.core.store.frame_replay import bob_offsets, shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.frame_rules import FRAME_RULES
-from idleonwikibot.models.misc.frame_rules import FrameBob, FrameCheck, FrameRule
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.npcs.frame_rules import FrameBob, FrameCheck, FrameRule
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
 
 BANDIT_BOB = [270, 100, 100, 110, 100, 100, 10000, 130, 100]
 

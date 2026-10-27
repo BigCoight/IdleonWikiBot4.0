@@ -26,7 +26,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import Code, Number, Raw, Spliced
 from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A type's ``x`` as the record writes it: the quantity as ``L``, ``getLOG`` as
 #: its own formula (its divisor filled in by the record).

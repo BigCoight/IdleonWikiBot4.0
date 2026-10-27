@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.dungeon import Dungeon, _enemies, goal
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_1.dungeons.dungeon import Dungeon, _enemies, goal
 
 
 def test_the_subject_is_declared_once() -> None:

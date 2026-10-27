@@ -263,7 +263,7 @@ record by one, and the result would still look like a list of assets. The output
 written as `generated/sections/<version>/_assets.json`, which puts it in the extraction report
 and the patch-day diff alongside everything else.
 
-Naming the assets is the harder half, and lives in `repos/misc/asset_repo.py`. Two
+Naming the assets is the harder half, and lives in `repos/plumbing/assets/asset_repo.py`. Two
 routes, neither of which guesses:
 
 * the filename **is** an item's internal name -- `EquipmentHats1.png` -- which

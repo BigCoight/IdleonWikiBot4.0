@@ -41,7 +41,7 @@ from idleonwikibot.facts.misc.scene_portals import (
     property_of,
     scene_nodes,
 )
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: Every call of the block that makes a monster.
 CREATED = (

@@ -39,8 +39,8 @@ from idleonwikibot.facts.shapes.holes import (
 )
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.variants import Variants
-from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
+from idleonwikibot.repos._core.places import Place
 
 #: The squares a grid has room for, as a hole's range.
 SQUARES = Int(0, 9999)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from idleonwikibot.core.coverage import not_yet_read as nyr
 from idleonwikibot.core.coverage.column_reads import ColumnReads
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def _version(tmp_path: Path, **sections: object) -> Version:

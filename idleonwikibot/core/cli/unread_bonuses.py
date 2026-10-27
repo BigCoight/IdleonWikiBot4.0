@@ -19,7 +19,7 @@ from idleonwikibot.core.bonuses.unread_rows import KINDS, unread_rows
 from idleonwikibot.core.cli.common import add_archive_root
 from idleonwikibot.core.cli.resolve import add_version, bundle_for
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

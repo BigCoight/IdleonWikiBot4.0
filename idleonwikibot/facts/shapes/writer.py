@@ -161,7 +161,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import {extracted}
 {imports}from idleonwikibot.facts.shapes.holes import {", ".join(types)}
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class {_model(capture.name)}(Model):
@@ -216,7 +216,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import {extracted}
 {imports}from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class {model}(Model):
@@ -286,7 +286,7 @@ Captured from {capture.label or "the newest build"}'s code, {how}::
 from __future__ import annotations
 
 {imports}from idleonwikibot.facts.shapes.{"branches" if keyed else "chain"} import {reader}
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 {models}

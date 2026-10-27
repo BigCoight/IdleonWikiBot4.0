@@ -23,7 +23,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 | A wiki table | `Subject`, `Table` (`core/wiki/subject.py`) and `Module:GameTable` |
 | Reading or writing the wiki | `core/wiki/client.py`, `sandbox_write.py`, `handover.py`, `files.py` |
 | Names, lists, pictures | `core/text.py`, `core/wiki/words.py`, `core/wiki/files.py` |
-| An override | a file named in `repos/overrides/loader.py` `FOLDER_OF`, with a check against each build |
+| An override | a file named in `repos/_core/overrides/loader.py` `FOLDER_OF`, with a check against each build |
 | Tests | cuts (`cut`, `cut_build`, `tmp_build` in `tests/conftest.py`) for exact values; `newest` for invariants |
 
 A missing piece is added to the library with a test, not copied into one subject. Read the value from the game before typing it; a typed value needs its check.

@@ -15,10 +15,10 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import royal_armory
-from idleonwikibot.subjects.royal_armory.fills import without_saved
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_6.royal_armory import royal_armory
+from idleonwikibot.subjects.world_6.royal_armory.fills import without_saved
 
 
 @pytest.fixture(scope="module")
@@ -113,7 +113,7 @@ def test_a_total_from_a_save_is_cut_to_the_end_of_its_line() -> None:
 
 def test_royal_marble_lists_each_reached_marbles_base_chance(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.royal_armory import royal_armory_rows
+    from idleonwikibot.subjects.world_6.royal_armory.royal_armory import royal_armory_rows
 
     marble = next(one for one in royal_armory_rows(Source.for_version(cut())) if one.get("marbles"))
     assert marble["name"] == "Royal Marble"

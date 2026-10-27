@@ -32,7 +32,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import HoleRefused, Spliced
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The type the first step skips: its loop is the reroll.
 SKIPPED = Literal("CIRCLE_OBOL")

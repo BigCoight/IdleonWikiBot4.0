@@ -36,7 +36,7 @@ from idleonwikibot.core.extract.rolls.reader import RollReader
 from idleonwikibot.facts.misc.card_packs import PACK
 from idleonwikibot.facts.misc.event_boxes import INVENTORY, INVENTORY_ORDER, TRIGGER
 from idleonwikibot.facts.roll_leaf import RollLeaf
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The engine's random calls, any of which makes a use a roll.
 RANDOM = (RANDOM_INT, RANDOM_FLOAT, RANDOM_BETWEEN)

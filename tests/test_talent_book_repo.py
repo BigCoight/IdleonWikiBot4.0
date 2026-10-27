@@ -14,15 +14,17 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.talent.talent_book import (
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
     TalentBooks,
     book_level,
     book_slot,
 )
-from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
+    TalentBookRepo,
+)
 
 BuildVersion = Callable[..., Version]
 

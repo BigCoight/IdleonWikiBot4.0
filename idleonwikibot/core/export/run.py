@@ -30,10 +30,10 @@ from idleonwikibot.core.export.parts import (
 )
 from idleonwikibot.core.export.ts_export import TsPlan, write_typescript
 from idleonwikibot.core.extract.workers import worker_count
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import folder_of
-from idleonwikibot.repos.registry import all_repositories, by_name
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import folder_of
+from idleonwikibot.repos._core.registry import all_repositories, by_name
+from idleonwikibot.repos._core.version import Version
 
 
 @dataclass(frozen=True, slots=True)

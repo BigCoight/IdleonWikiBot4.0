@@ -46,7 +46,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.links import read_on
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The attribute a recipe's state is kept in.
 STATUS = "AnvilCraftStatus"

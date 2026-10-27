@@ -19,17 +19,22 @@ from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
 from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
-from idleonwikibot.models.enums.component_kind import ComponentKind
-from idleonwikibot.models.enums.source_kind import SourceKind
-from idleonwikibot.models.enums.source_named_by import SourceNamedBy
-from idleonwikibot.models.item.item_source import ItemSource
-from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, AlchemyShopStep
-from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
-from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo, _numbered, _unique
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
-from idleonwikibot.repos.overrides import code_grant_names, worlds
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.component_kind import ComponentKind
+from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models._core.source_named_by import SourceNamedBy
+from idleonwikibot.models.items.item_source import ItemSource
+from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
+    AlchemyShopReward,
+    AlchemyShopStep,
+)
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import code_grant_names, worlds
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+    TaskShopUpgradeRepo,
+)
+from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _numbered, _unique
 
 
 class _Version:

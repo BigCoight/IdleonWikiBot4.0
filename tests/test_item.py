@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.extract.shims import registration_kind
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.item.item_detail import ItemDetail
-from idleonwikibot.models.types import TitleText
-from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import TitleText
+from idleonwikibot.models.items.item_detail import ItemDetail
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 
 COMMON = {
     "displayName": "Copper_Ore",

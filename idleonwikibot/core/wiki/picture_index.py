@@ -37,8 +37,8 @@ from typing import Any
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.row_patterns import cased, filled
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.overrides import load, wiki_names
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import load, wiki_names
+from idleonwikibot.repos._core.version import Version
 
 #: The index's file, beside the build's export.
 INDEX = "pictures.json"
@@ -419,6 +419,6 @@ def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path
 @cache
 def _primaries() -> dict[str, str]:
     """Each combined repository's primary, by class name."""
-    from idleonwikibot.repos.combined import combined_repositories
+    from idleonwikibot.repos._core.combined import combined_repositories
 
     return {repo.__name__: repo.primary.__name__ for repo in combined_repositories()}

@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from idleonwikibot.core.coverage.column_reads import WHOLE, RecordingVersion, record_reads
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def _version(tmp_path: Path, **sections: object) -> RecordingVersion:

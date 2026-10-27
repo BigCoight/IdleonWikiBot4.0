@@ -8,7 +8,7 @@ import pytest
 
 from idleonwikibot.core.bonuses.unread_rows import KINDS, Judgement, Unread, judgements
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 
 def test_a_verdict_covers_the_rows_of_its_repository_with_its_text() -> None:
@@ -52,8 +52,8 @@ def _labels() -> list[str]:
 def test_the_crucible_source_starts_at_the_first_crucible_rank() -> None:
     """The source reads Crucible bonus i as rank i plus the Arena's count: that count is where the repository's
     Crucible rows begin, on every extracted build that has them."""
-    from idleonwikibot.repos.version import Version
-    from idleonwikibot.repos.world4.breeding_arena_bonus_repo import (
+    from idleonwikibot.repos._core.version import Version
+    from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo import (
         BreedingArenaBonusRepo,
     )
 

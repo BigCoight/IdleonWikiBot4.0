@@ -36,7 +36,7 @@ from idleonwikibot.core.extract.rule_expressions import rule_of_branch
 from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.world7.table_rules import function_rule
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The ``_customBlock_`` functions that compute stats, by their name without the
 #: prefix. Measured on 1.22 as the blocks holding a rule with two or more terms

@@ -20,10 +20,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import writes_as_integer
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import folder_of
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import writes_as_integer
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import folder_of
 
 #: Containers at or under this length, holding only scalars, go on one line.
 INLINE_ITEMS = 8

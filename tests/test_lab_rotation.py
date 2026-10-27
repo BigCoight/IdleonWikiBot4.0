@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
-from idleonwikibot.models.world4.lab_rotation import LabRotation as Rule
-from idleonwikibot.repos.published import published
-from idleonwikibot.subjects.lab_rotation import LabRotation, swapped
+from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation as Rule
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.subjects.world_4.laboratory.lab_rotation import LabRotation, swapped
 
 RULE = Rule(
     week_seconds=604800, roll_scale=1000, slot_seeds=[0, 500, 1000], chip_one_short=10, slot_step=500,

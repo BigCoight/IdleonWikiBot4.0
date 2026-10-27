@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.core.extract.rolls.reader import RollReader
 from idleonwikibot.core.extract.rolls.tested import tested_statements
 from idleonwikibot.facts.roll_leaf import RollLeaf
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The inventory's behaviour, which opens the box.
 INVENTORY = "scripts.ActorEvents_38"

@@ -50,7 +50,7 @@ from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The event that grants a bucket's reward.
 GRANTS = "_customEvent_PachiStuff2"

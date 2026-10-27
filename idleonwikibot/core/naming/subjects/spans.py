@@ -73,7 +73,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
     words,
 )
-from idleonwikibot.repos.overrides import SaveIndex, save_indexes, save_spans
+from idleonwikibot.repos._core.overrides import SaveIndex, save_indexes, save_spans
 
 SUBJECT = "slot span"
 

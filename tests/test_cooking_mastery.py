@@ -10,7 +10,7 @@ from idleonwikibot.facts.world4.cooking_mastery import (
     COOKING_MASTERY_RULES,
     COOKING_MASTERY_TEXTS,
 )
-from idleonwikibot.subjects.cooking import _flavour_text
+from idleonwikibot.subjects.world_4.cooking.cooking import _flavour_text
 
 CM = 'a.engine.getGameAttribute("CookMaster")'
 AMOUNT = 'm._customBlock_Summoning2("BonusAmountcook",t,0)'

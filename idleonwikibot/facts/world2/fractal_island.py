@@ -27,7 +27,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: ``DNSM.h.FracIsBn = this._DL1``: the screen filling the bonuses' states.
 FILLED = (

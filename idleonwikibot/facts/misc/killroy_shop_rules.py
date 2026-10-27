@@ -48,7 +48,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.core.extract.rule_readers import calls_of, readers, which
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The shop's behaviour: its clicks, purchases and text.
 SHOP = "scripts.ActorEvents_122"

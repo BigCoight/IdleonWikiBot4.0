@@ -4,7 +4,7 @@
 # drawn from this.
 #
 # Which repositories are published, and the areas and systems they are drawn
-# under, are their places (`overrides/layout/places.toml`, `repos/places.py`):
+# under, are their places (`overrides/layout/places.toml`, `repos/_core/places.py`):
 # a repository is published unless its place is plumbing. A fill or order
 # table whose numbers are a price a player pays is gameplay
 # (`JadeEmporiumOrderRepo`).

@@ -25,13 +25,21 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import MENAGERIE_MAX_LEVELS
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
-from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
-from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
-from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
+    top_tier_times,
+)
+from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
+    SailingArtifactRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
+    GambitBonusRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
+    MenagerieRules,
+)
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
@@ -123,7 +131,7 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
     # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
     stat = source.repo(StatBonusRepo).get(rule)
     # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects.bonuses import grant_entries
+    from idleonwikibot.subjects.all_systems.bonuses import grant_entries
 
     by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
     for term, entry in (grant_entries(source, stat) if stat is not None else {}).items():

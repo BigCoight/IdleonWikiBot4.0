@@ -12,16 +12,20 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_6.farming.farming_market.farming_market_upgrade_repo import (
     FarmingMarketUpgradeRepo,
 )
-from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
-from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
-from idleonwikibot.repos.world6.summoning_unit_repo import SummoningUnitRepo
-from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
+from idleonwikibot.repos.world_6.farming.farming_seed_repo import FarmingSeedRepo
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_repo import (
+    JadeEmporiumUpgradeRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.repos.world_6.summoning.summoning_unit_repo import SummoningUnitRepo
+from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
+    SummoningUpgradeRepo,
+)
 
 
 @pytest.fixture

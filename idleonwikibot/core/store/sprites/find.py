@@ -9,7 +9,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, monster_worlds
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core.places import key_of
 
 
 @dataclass(frozen=True, slots=True)

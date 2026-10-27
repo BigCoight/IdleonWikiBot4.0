@@ -84,7 +84,7 @@ from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
 #: minutes reads as a hang.

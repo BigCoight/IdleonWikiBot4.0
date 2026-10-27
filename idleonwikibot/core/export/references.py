@@ -16,10 +16,10 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
-from idleonwikibot.models.base import REFERS_KEY, Model
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.registry import by_name
+from idleonwikibot.models._core.base import REFERS_KEY, Model
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.registry import by_name
 
 #: How many unmatched values one problem names before counting the rest.
 SHOWN = 5

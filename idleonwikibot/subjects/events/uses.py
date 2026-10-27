@@ -16,7 +16,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
+from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 
 
 class UseRefused(ValueError):

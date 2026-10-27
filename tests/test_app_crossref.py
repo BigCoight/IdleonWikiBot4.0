@@ -7,9 +7,9 @@ import pytest
 from idleonwikibot.core.app import crossref
 from idleonwikibot.core.logic.annotate import Resolver
 from idleonwikibot.core.logic.rules import RuleRecord
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.registry import all_repositories
 
 
 class FakeRepo(Repository[Model]):

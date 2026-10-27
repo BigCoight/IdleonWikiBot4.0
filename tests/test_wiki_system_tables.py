@@ -9,12 +9,12 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking
-from idleonwikibot.subjects.equinox import Equinox
-from idleonwikibot.subjects.gallery import Gallery
-from idleonwikibot.subjects.islands import Islands
-from idleonwikibot.subjects.sailing import SailingShips
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_2.island_expeditions.islands import Islands
+from idleonwikibot.subjects.world_3.equinox.equinox import Equinox
+from idleonwikibot.subjects.world_4.cooking import cooking
+from idleonwikibot.subjects.world_5.sailing.sailing import SailingShips
+from idleonwikibot.subjects.world_7.gallery.gallery import Gallery
 
 
 def test_the_new_pages_are_listed_once() -> None:

@@ -26,7 +26,7 @@ from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def _built(root: Path) -> Path:
@@ -398,7 +398,7 @@ def fake_overrides(
         The fake ``overrides`` directory, ready to monkeypatch over
         ``repos.overrides.loader.OVERRIDES_DIR``.
     """
-    from idleonwikibot.repos import overrides as table
+    from idleonwikibot.repos._core import overrides as table
 
     fake = root / "overrides"
     fake.mkdir(exist_ok=True)

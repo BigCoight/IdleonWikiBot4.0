@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.formula import (
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.formula import (
     DEFAULT_SAMPLE_LEVELS,
     UnknownFormula,
     describe,

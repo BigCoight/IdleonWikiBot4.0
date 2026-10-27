@@ -25,10 +25,10 @@ from typing import Annotated, Any
 from pydantic import SerializeAsAny
 from pydantic.fields import FieldInfo
 
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.subclasses import descendants
-from idleonwikibot.models.types import GameText, TwoForms, writes_as_integer
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.subclasses import descendants
+from idleonwikibot.models._core.types import GameText, TwoForms, writes_as_integer
+from idleonwikibot.repos._core.base import Repository
 
 #: The class the export ships so a consumer gets both forms of the game's text
 #: and the rule that turns one into the other.

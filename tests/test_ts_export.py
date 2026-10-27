@@ -22,10 +22,10 @@ from idleonwikibot.core.export.ts_export import (
     row_models,
     union_name,
 )
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.version import Version
 
 
 class Rarity(StrEnum):
@@ -208,7 +208,7 @@ class TestAgainstRealData:
     def test_the_item_enum_reaches_the_typescript(
         self, cut: Callable[..., Version]
     ) -> None:
-        from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+        from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
         source = data_source(ItemDetailRepo.load(cut()))
         assert "TypeGenEnum.bOre" in source
@@ -304,10 +304,10 @@ def test_no_column_reaches_the_typescript_as_a_position() -> None:
     # number as the curve it lies on with the same arguments by its `kind`.
     from idleonwikibot.core.export.ts_export import _referenced_types, interface
     from idleonwikibot.core.tools.reports.unnamed_columns import row_models
-    from idleonwikibot.models.base import Model
-    from idleonwikibot.models.common.level_curve import LevelCurve
-    from idleonwikibot.models.common.scaling import Scaling
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.models._core.base import Model
+    from idleonwikibot.models._core.common.level_curve import LevelCurve
+    from idleonwikibot.models._core.common.scaling import Scaling
+    from idleonwikibot.repos._core.registry import all_repositories
 
     seen: dict[str, type[Model]] = {}
     pending = [one for repo in all_repositories() for one in row_models(repo.model_class())]

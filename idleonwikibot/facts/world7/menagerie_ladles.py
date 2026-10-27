@@ -18,8 +18,10 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.world7.menagerie_ladles import MenagerieLadles
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.world_7.luminous_menagerie.menagerie_ladles import (
+    MenagerieLadles,
+)
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:

@@ -8,13 +8,21 @@ from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.models.world6.emporium_unlock import EmporiumUnlock
-from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
-from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
-from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
-from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
-from idleonwikibot.subjects import sailing
-from idleonwikibot.subjects.sailing import SailingShips
+from idleonwikibot.models.world_6.sneaking.jade_emporium.emporium_unlock import (
+    EmporiumUnlock,
+)
+from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
+    SailingArtifactRepo,
+)
+from idleonwikibot.repos.world_5.sailing.captains.sailing_captain_bonus_repo import (
+    SailingCaptainBonusRepo,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.emporium_unlock_facts import (
+    EmporiumUnlockFacts,
+)
+from idleonwikibot.subjects.world_5.sailing import sailing
+from idleonwikibot.subjects.world_5.sailing.sailing import SailingShips
 
 #: The treasure each ship slot pays in, as the article's table headers show them.
 LOOT_TYPES = [0, 0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 30]

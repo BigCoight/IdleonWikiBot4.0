@@ -9,8 +9,8 @@ import re
 
 from idleonwikibot import models
 from idleonwikibot.core.diff.subjects import SAID, UNRESOLVED, said_of
-from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 
 #: A model named as a curve, a scaling, a range or a growth is one value.
 SHAPED = re.compile(r"(Curve|Scaling|Range|Growth)$")

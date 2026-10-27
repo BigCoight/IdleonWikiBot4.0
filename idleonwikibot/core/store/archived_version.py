@@ -11,8 +11,8 @@ from idleonwikibot.core.export.images import Category
 from idleonwikibot.core.sprites.grouping import NO_WORLD as _NO_WORLD
 from idleonwikibot.core.sprites.grouping import sprite_folder
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.repos.places import key_of
-from idleonwikibot.repos.renamed import current_keyed
+from idleonwikibot.repos._core.places import key_of
+from idleonwikibot.repos._core.renamed import current_keyed
 
 if TYPE_CHECKING:
     from idleonwikibot.core.store.archive import Archive
@@ -139,8 +139,8 @@ class ArchivedVersion:
             for, which is 73% of them: the game ships far more pictures than it
             ships data about, and a category invented for those would be a guess.
         """
-        from idleonwikibot.repos.overrides import bound_asset_families
-        from idleonwikibot.repos.registry import by_name
+        from idleonwikibot.repos._core.overrides import bound_asset_families
+        from idleonwikibot.repos._core.registry import by_name
 
         if not self.holds(Artefact.DATA):
             return {}
@@ -299,7 +299,7 @@ def _category_of(repo: str, by_name: Any) -> str:
     already reported by the loader; failing the whole image export over it would
     lose 17,440 pictures to one stale line of TOML.
     """
-    from idleonwikibot.repos.places import folder_of
+    from idleonwikibot.repos._core.places import folder_of
 
     try:
         return folder_of(by_name(repo))

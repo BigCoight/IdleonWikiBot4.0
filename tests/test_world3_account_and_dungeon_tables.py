@@ -12,32 +12,44 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
-from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
-from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
-from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
-from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
-from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
-from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
-from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
-from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
-from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
-from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
-from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
-from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
-from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
-from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
+from idleonwikibot.models._core.types import GameText
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.character_slots.character_slot_repo import (
+    CharacterSlotRepo,
+)
+from idleonwikibot.repos.account.tome.tome_bonus_repo import TomeBonusRepo
+from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
+    EventShopUpgradeRepo,
+)
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
+from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
+    RandomEventRewardRepo,
+)
+from idleonwikibot.repos.npcs.dialogue_line_repo import DialogueLineRepo
+from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
+from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
+    TalentLibraryVipRepo,
+)
+from idleonwikibot.repos.world_1.dungeons.dungeon_job_repo import DungeonJobRepo
+from idleonwikibot.repos.world_1.dungeons.dungeon_room_repo import DungeonRoomRepo
+from idleonwikibot.repos.world_1.forge.forge_upgrade_repo import ForgeUpgradeRepo
+from idleonwikibot.repos.world_2.alchemy.alchemy_vial_level_repo import (
+    AlchemyVialLevelRepo,
+)
+from idleonwikibot.repos.world_2.bonus_ballot.ballot_bonus_repo import BallotBonusRepo
+from idleonwikibot.repos.world_2.obols.obol_slot_repo import ObolSlotRepo
+from idleonwikibot.repos.world_3.construction.construction_cog_boost_area_repo import (
     ConstructionCogBoostAreaRepo,
 )
-from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
+from idleonwikibot.repos.world_3.construction.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )
-from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
+from idleonwikibot.repos.world_3.pen_pals.pen_pals_bonus_repo import PenPalsBonusRepo
+from idleonwikibot.repos.world_3.worship.worship_wave_repo import WorshipWaveRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.repos.world_7.meritocracy.meritocracy_bonus_repo import (
+    MeritocracyBonusRepo,
+)
 
 
 @pytest.fixture(scope="module")

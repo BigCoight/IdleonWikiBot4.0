@@ -7,15 +7,16 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.misc import card_set_repo, map_repo
-from idleonwikibot.repos.misc.card_set_repo import CardSetRepo
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5 import sailing_island_repo
-from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
-from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.cards.card_sets import card_set_repo
+from idleonwikibot.repos.cards.card_sets.card_set_repo import CardSetRepo
+from idleonwikibot.repos.general.maps import map_repo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.world_5.sailing import sailing_island_repo
+from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
 
 
 def _problems(version: Version, repository: str) -> list[str]:
@@ -67,7 +68,7 @@ def test_a_map_fought_for_an_ignored_enemy_is_reported(
 def test_harp_names_past_the_pictures_are_reported(
     cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from idleonwikibot.repos.world5.hole import harp_note_repo
+    from idleonwikibot.repos.world_5.the_caverns.the_harp import harp_note_repo
 
     held = overrides.load("hole_tables")
     monkeypatch.setattr(harp_note_repo, "load", lambda name: {"harp_notes": [*held["harp_notes"], "Extra Note"]})
@@ -91,7 +92,7 @@ def test_no_build_contradicts_a_recorded_index(extracted: Callable[[str], Versio
 
 def test_a_moved_entry_is_reported(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.core.wiki import override_claims
-    from idleonwikibot.repos.overrides import SectionIndex
+    from idleonwikibot.repos._core.overrides import SectionIndex
 
     version = extracted("1.23")
     moved = SectionIndex("HolesInfo", 21, "SedimentMax", "content", first="not the first")
@@ -114,11 +115,11 @@ def test_a_real_value_past_the_threshold_is_reported(extracted: Callable[[str], 
     from idleonwikibot.core.wiki import override_claims
 
     entry = {
-        "repo": "idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo:GrimoireUpgradeRepo",
+        "repo": "idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo:GrimoireUpgradeRepo",
         "field": "max_level",
         "sentinels": [12],
     }
-    key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
+    key = "idleonwikibot.subjects.world_6.grimoire.grimoire:NO_HIGHEST_LEVEL"
     with mock.patch.object(override_claims, "declared", lambda: {key: entry}):
         assert override_claims.sentinel_claims(extracted("1.23"))
 

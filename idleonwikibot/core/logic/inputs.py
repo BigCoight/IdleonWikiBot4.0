@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.nodes import own_text
-from idleonwikibot.repos.overrides import PROPOSED, LogicInput, logic_inputs
+from idleonwikibot.repos._core.overrides import PROPOSED, LogicInput, logic_inputs
 
 #: Marks a name nobody has confirmed. Plain text, so it survives a copy-paste
 #: out of a wiki page; colour alone would not.

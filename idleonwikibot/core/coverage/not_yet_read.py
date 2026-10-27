@@ -43,7 +43,7 @@ from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Written beside a build's export, read by the app's two pages and the report.
 NOT_YET_READ_FILE = "not_yet_read.json"
@@ -351,7 +351,7 @@ def _unread_sections(
 
 def _declared(version: Version) -> set[str]:
     """Every section of this build some repository declares, prefixes expanded."""
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     found: set[str] = set()
     prefixes: list[str] = []
@@ -398,8 +398,8 @@ def _unread_columns(
 def _unnamed_columns(
     version: Version, reads: ColumnReads, previous: _Previous
 ) -> list[UnnamedColumn]:
-    from idleonwikibot.models.base import ASKED_KEY, COLUMN_KEY
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.models._core.base import ASKED_KEY, COLUMN_KEY
+    from idleonwikibot.repos._core.registry import all_repositories
 
     found = []
     for repo_class in all_repositories():

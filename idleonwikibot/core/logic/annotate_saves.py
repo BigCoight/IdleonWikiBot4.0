@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.repos.overrides import PROPOSED, SaveIndex, save_indexes, save_spans
+from idleonwikibot.repos._core.overrides import (
+    PROPOSED,
+    SaveIndex,
+    save_indexes,
+    save_spans,
+)
 
 #: A read of the player's save at one or more literal slots, however deep. The
 #: chain stops at the first bracket holding anything but a number, so

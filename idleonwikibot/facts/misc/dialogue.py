@@ -44,7 +44,7 @@ from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedCons
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.run_rule import term_name
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The call that opens the dialogue box.
 DIALOGUE = "_customBlock_DialogueETC"

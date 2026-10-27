@@ -36,7 +36,7 @@ from idleonwikibot.core.wiki import (
 )
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, root_of
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: One page: the title it is filed under, and its wikitext.
 Page = tuple[str, str]
@@ -147,7 +147,7 @@ def _record_omitted(export: WikiExport) -> None:
 
 
 def _repository(name: str) -> type:
-    from idleonwikibot.repos.registry import by_name
+    from idleonwikibot.repos._core.registry import by_name
 
     found: type = by_name(name)
     return found

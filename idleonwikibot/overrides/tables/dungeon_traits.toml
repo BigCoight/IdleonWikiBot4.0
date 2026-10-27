@@ -6,7 +6,7 @@
 # `TraitDescriptions` is a flat list of 28 trait descriptions and nothing else.
 # The grouping into nine sets, the name of each set and the rank requirement are
 # all the game's UI, not its data -- 3.0 carried them as nine hand-written blocks
-# of Python, which is exactly the pattern `repos/overrides.py` exists to end.
+# of Python, which is exactly the pattern `repos/_core/overrides.py` exists to end.
 #
 # ## Adding or changing a set
 #

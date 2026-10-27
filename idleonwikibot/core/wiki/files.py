@@ -30,7 +30,7 @@ from PIL import Image
 
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.files_client import bare_file
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 #: The namespace embargo pages live in (the project namespace, `IdleOn:`).
 PROJECT_NAMESPACE = 4

@@ -31,9 +31,9 @@ from PIL import Image
 
 from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
 from idleonwikibot.core.wiki.world_maps import Picture
-from idleonwikibot.models.misc.font_glyph import FontGlyph
-from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo, glyph_key
 
 #: A character the game's own text never writes as a letter: CJK ideographs and
 #: kana, where every glyph font keeps its pictures. A data page holding one that

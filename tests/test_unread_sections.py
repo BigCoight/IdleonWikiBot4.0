@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.tools.reports import unread_sections
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def test_every_declared_section_counts_as_read(
@@ -18,7 +18,7 @@ def test_every_declared_section_counts_as_read(
 ) -> None:
     # A repository that reads two sections must mark both, or the sweep reports
     # a table as unread because whoever reads it also reads something else.
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     read = unread_sections.sections_read(newest())
     for repo in all_repositories():
@@ -74,8 +74,8 @@ def test_the_skill_names_the_game_ships_agree_with_the_enum(
     # reserves 0 for the class level, which is not a skill. And `Choppin` is the
     # game's word in its skill panels where `Chopping` is its word in this list
     # -- both are the game's, so the enum keeps the one it already has.
-    from idleonwikibot.models.enums.exp_type import ExpType
-    from idleonwikibot.repos.misc.skill_repo import SkillRepo
+    from idleonwikibot.models.npcs.exp_type import ExpType
+    from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 
     shipped = [str(skill.name) for skill in SkillRepo.load(newest()).as_list]
     spelled_differently = {"Choppin": "Chopping"}
@@ -91,8 +91,8 @@ def test_the_game_ships_more_skills_than_the_enum_names(
 ) -> None:
     # Ten in the enum, twenty in the game. Recorded so the gap is a known one
     # rather than a surprise the next time a level requirement names skill 14.
-    from idleonwikibot.models.enums.exp_type import ExpType
-    from idleonwikibot.repos.misc.skill_repo import SkillRepo
+    from idleonwikibot.models.npcs.exp_type import ExpType
+    from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 
     named = len(SkillRepo.load(newest()).by_key)
     assert named > len(ExpType) - 1

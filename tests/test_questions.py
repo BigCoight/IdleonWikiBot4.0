@@ -22,8 +22,8 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
     nested_placeholders,
     unnamed_columns,
 )
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.overrides import save_verdicts
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.overrides import save_verdicts
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
         tmp_path,
         copy=("section_indexes", "save_containers", "written_questions"),
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake_overrides)
+    monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a
     # child of them, so pointing the tool at a fixture tree has to say both.
     monkeypatch.setattr(finders, "REPORTS", tmp_path / "reports")
@@ -426,8 +426,8 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
     # whichever happened to be written first -- a plausible-looking wrong answer
     # rather than an admitted gap.
     from idleonwikibot.core.tools.reports.unnamed_columns import section_of
-    from idleonwikibot.models.base import Model
-    from idleonwikibot.repos.base import Repository
+    from idleonwikibot.models._core.base import Model
+    from idleonwikibot.repos._core.base import Repository
 
     class Silent(Repository[Model]):
         sections = ("First", "Second")
@@ -441,8 +441,8 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
 
 def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
     from idleonwikibot.core.tools.reports.unnamed_columns import section_of
-    from idleonwikibot.models.base import Model
-    from idleonwikibot.repos.base import Repository
+    from idleonwikibot.models._core.base import Model
+    from idleonwikibot.repos._core.base import Repository
 
     class Wrong(Repository[Model]):
         sections = ("First", "Second")

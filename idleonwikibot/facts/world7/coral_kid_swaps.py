@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A swap: the upgrade drawn, the companion owned, the phrase and its replacement.
 SWAP = "$_ == $upgrade && Companions($companion) == 1 && (this._DT1 = engine.replace(this._DT1, $phrase, $replacement))"

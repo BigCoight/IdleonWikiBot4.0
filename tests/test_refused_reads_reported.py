@@ -20,11 +20,17 @@ from idleonwikibot.core.wiki import update_checks, update_day
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.effect_notes import fill_note
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
-from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
-from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_fill_repo import (
+    JellyUpgradeFillRepo,
+)
+from idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo import (
+    MineheadUpgradeFillRepo,
+)
+from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
+    SushiUpgradeFillsRepo,
+)
 
 PLANTED = refused_problem("SushiUpgradeFillsRepo", "row 36", ValueError("`Spelunk[60]` is not bound"))
 

@@ -15,7 +15,7 @@ import pytest
 from idleonwikibot.core.wiki import numbers
 from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure, whole_or_float
 from idleonwikibot.core.wiki.values import reading
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.registry import all_repositories
 
 #: The range the changelog actually publishes, measured over every consecutive
 #: pair of the 52 captures: 1e-12 at the small end and 1e66 at the large. Each

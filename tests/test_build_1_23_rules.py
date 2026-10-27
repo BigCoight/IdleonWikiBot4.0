@@ -15,18 +15,22 @@ from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
-from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
-from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
+from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
+    SailingShipFrameFacts,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
+)
 
 
 def rows(cut_source: Source, repository: type[Repository]) -> list:  # type: ignore[type-arg]
@@ -59,7 +63,7 @@ def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_
 
 
 def test_the_construction_page_names_what_lifts_a_tiny_cog_s_start(cut_source: Source) -> None:
-    from idleonwikibot.subjects.construction import _tiny_cogs
+    from idleonwikibot.subjects.world_3.construction.construction import _tiny_cogs
 
     start = _tiny_cogs(cut_source)["start"]
     assert start["square"] == {"name": "Adequate Sized, Actually", "perLevel": 50.0, "maxLevel": 2}
@@ -121,7 +125,9 @@ def test_the_last_ship_frame_waits_on_the_square_and_the_unlock(cut_source: Sour
 
 
 def test_the_menagerie_adds_two_named_legend_talents(cut_source: Source) -> None:
-    from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
+    from idleonwikibot.repos.world_7.legend_talents.legend_talent_repo import (
+        LegendTalentRepo,
+    )
 
     talents = {one.name: one for one in rows(cut_source, LegendTalentRepo)}
     assert len([name for name in talents if name != "filler"]) == 42
@@ -134,7 +140,9 @@ def test_the_menagerie_adds_two_named_legend_talents(cut_source: Source) -> None
 def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(cut_source: Source) -> None:
     import json
 
-    from idleonwikibot.subjects.talent_book_library import TalentBookLibrary
+    from idleonwikibot.subjects.talents.talent_book_library.talent_book_library import (
+        TalentBookLibrary,
+    )
 
     most = json.loads(TalentBookLibrary(cut_source, cut_source.version.version).page().text)["_tables"]["levels"]["values"]["most"]
     assert most["sources"]["artifact"] == {"name": "Fury Relic", "each": 25, "times": 7}
@@ -143,7 +151,7 @@ def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(cut_source:
 def test_a_legend_talent_shows_the_menagerie_max_level_and_the_unlock_that_adds_it(cut_source: Source) -> None:
     import json
 
-    from idleonwikibot.subjects.legend_talents import LegendTalents
+    from idleonwikibot.subjects.world_7.legend_talents.legend_talents import LegendTalents
 
     rows = {r["name"]: r for r in json.loads(LegendTalents(cut_source, cut_source.version.version).page().text)["_tables"]["talents"]["rows"]}
     # Raised by the Menagerie alone, and by a Research Grid square and the Menagerie.

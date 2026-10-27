@@ -28,8 +28,8 @@ from idleonwikibot.core.logic.dispatch import (
 from idleonwikibot.core.logic.report import Decipherer, _wrap
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rewrite_base import plain_number
-from idleonwikibot.repos import overrides
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.version import Version
 
 BUNDLE = b"""
 r._customBlock_Demo = function (e) {
@@ -775,7 +775,7 @@ class TestSectionIndexAnnotation:
                 'index = 42\nname = "BellCosts"\n'
             },
         )
-        monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+        monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
         overrides.forget_everything_read()
 
         directory = tmp_path / "sections" / "1.19"
@@ -830,7 +830,7 @@ class TestSaveIndexAnnotation:
                 'evidence = "test"\n'
             },
         )
-        monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
+        monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake)
         overrides.forget_everything_read()
 
         (tmp_path / "sections" / "1.19").mkdir(parents=True)

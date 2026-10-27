@@ -216,7 +216,7 @@ def test_the_shipped_port_map_verifies_against_the_real_repositories() -> None:
     # from the map's own keys. What it does check for real is the half that can
     # silently mislead: every rename target exists in 4.0 and declares the
     # section the map claims they share.
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     claim = load_map()
     named = {
@@ -256,12 +256,12 @@ def test_the_generator_still_writes_the_same_files(
             entries=12,
         )
     )
-    model = (tmp_path / "models/world1/bribe.py").read_text(encoding="utf-8")
+    model = (tmp_path / "models/world_1/bribes/bribe.py").read_text(encoding="utf-8")
     assert "name: DisplayText = column(0)" in model
     assert "cost: Count = column(1)" in model
     assert 'match_on = "name"' in model
 
-    repo = (tmp_path / "repos/world1/bribe_repo.py").read_text(encoding="utf-8")
+    repo = (tmp_path / "repos/world_1/bribes/bribe_repo.py").read_text(encoding="utf-8")
     assert 'sections = ("BribeDescriptions",)' in repo
     assert "self.add(str(row.name), row)" in repo
 
@@ -294,8 +294,8 @@ def test_generated_files_import_from_the_package(
         )
     )
     written = [
-        tmp_path / "models/world1/bribe.py",
-        tmp_path / "repos/world1/bribe_repo.py",
+        tmp_path / "models/world_1/bribes/bribe.py",
+        tmp_path / "repos/world_1/bribes/bribe_repo.py",
     ]
     for path in written:
         source = path.read_text(encoding="utf-8")

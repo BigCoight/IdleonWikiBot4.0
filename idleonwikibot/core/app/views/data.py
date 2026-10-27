@@ -15,8 +15,8 @@ from idleonwikibot.core.app.views.common import (
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.registry import by_name
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.registry import by_name
 
 # ----------------------------------------------------------------------
 # data browser

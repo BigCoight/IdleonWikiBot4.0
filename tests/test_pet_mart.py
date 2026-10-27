@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.pet_mart import PetMart, recorded_gaps
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.account.pet_mart.pet_mart import PetMart, recorded_gaps
 
 
 def test_a_gap_counts_only_where_every_day_between_was_recorded() -> None:

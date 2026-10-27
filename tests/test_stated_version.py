@@ -219,7 +219,7 @@ class TestNothingReadsTheSectionByRowNumber:
     #: handed, not a row of the section.
     HOLDERS = (
         "idleonwikibot/core/store/stated_version.py",
-        "idleonwikibot/repos/misc/rando_list_repo.py",
+        "idleonwikibot/repos/plumbing/game_lists/rando_list_repo.py",
     )
 
     @pytest.mark.parametrize("module", HOLDERS)

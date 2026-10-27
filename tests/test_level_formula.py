@@ -7,7 +7,7 @@ import math
 
 from idleonwikibot.core.wiki.cost_formula import at, folded
 from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos._core.rule_text import level_formula
 
 #: The game's base-10 logarithm, as the bundle writes it.
 GET_LOG = GameRule(name="getLOG", inputs=("e",), statements=(), expression="Math.log(Math.max(e,1))/2.30259")

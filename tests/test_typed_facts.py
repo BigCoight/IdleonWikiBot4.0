@@ -13,16 +13,16 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, WHOLE_FILE, Fact, On
 from idleonwikibot.core.extract.facts_pass import _merged
 from idleonwikibot.facts.registry import DuplicateFact, all_facts, discover
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.published import published
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
 
 DECLARED = '''
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class Found(Model):

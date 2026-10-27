@@ -26,7 +26,7 @@ from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Text
 from idleonwikibot.facts.shapes.pattern import matches as matched
 from idleonwikibot.facts.shapes.pattern import pattern
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The shop's list, whose screen holds the picks.
 SHOP = "WeeklySHOP"

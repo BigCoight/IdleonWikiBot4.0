@@ -8,36 +8,58 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
-from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
-from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
-from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
-from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
+    ArcaneCrystalStepFacts,
+)
+from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
+from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
+from idleonwikibot.repos.talents.family_bonuses.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
-from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
+from idleonwikibot.repos.world_1.dungeons.dungeon_party_drop_facts import (
+    DungeonPartyDropFacts,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )
-from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
-from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
-from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
-from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
-from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyLevelFacts
-from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
+from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
+from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
+    PostOfficeStreakFacts,
+)
+from idleonwikibot.repos.world_3.construction.refinery_salt_rank_repo import (
+    RefinerySaltRankRepo,
+)
+from idleonwikibot.repos.world_3.equinox.equinox_bar_facts import EquinoxBarFacts
+from idleonwikibot.repos.world_4.breeding.breeding_egg_rarity_facts import (
+    BreedingEggRarityFacts,
+)
+from idleonwikibot.repos.world_4.breeding.breeding_heart_facts import BreedingHeartFacts
+from idleonwikibot.repos.world_4.breeding.breeding_shiny_level_facts import (
+    BreedingShinyLevelFacts,
+)
+from idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts import CookingKitchenFacts
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
-from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
+from idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
-from idleonwikibot.repos.world5.gaming_fertilizer_repo import GamingFertilizerRepo
-from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
-from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
-from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
-from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
+from idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_fertilizer_repo import (
+    GamingFertilizerRepo,
+)
+from idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts import (
+    GamingSeashellRankFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_chest_tier_facts import (
+    SailingChestTierFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
+    SailingShipFrameFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts import (
+    SailingSlotCostFacts,
+)
 
 
 def test_liquid_shop(cut_build: Version) -> None:

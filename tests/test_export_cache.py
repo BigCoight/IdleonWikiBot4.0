@@ -10,8 +10,8 @@ import pytest
 
 from idleonwikibot.core.export import run
 from idleonwikibot.core.export.run import export_all
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
 from tests.test_export import WidgetRepo
 
 

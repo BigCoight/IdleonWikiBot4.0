@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.repos.talent.active_talent_repo import ActiveTalentRepo, move_key
-from idleonwikibot.repos.talent.talent_repo import TalentRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.talents.active_talent_repo import ActiveTalentRepo, move_key
+from idleonwikibot.repos.talents.talent_repo import TalentRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -96,8 +96,8 @@ def test_the_three_tables_it_joins_are_still_published_themselves() -> None:
     # question of its own -- the attack moves keyed by move name are what a
     # reader with a move in hand has -- and a consumer importing one by name
     # keeps working.
-    from idleonwikibot.repos.talent.talent_detail_repo import TalentDetailRepo
-    from idleonwikibot.repos.talent.talent_enhancement_repo import (
+    from idleonwikibot.repos.talents.talent_detail_repo import TalentDetailRepo
+    from idleonwikibot.repos.talents.talent_enhancement_repo import (
         TalentEnhancementRepo,
     )
 

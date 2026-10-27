@@ -24,8 +24,8 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, PictureSource, picture_source
 from idleonwikibot.core.store.sprites.find import Sheet, find_sheets
 from idleonwikibot.core.text import file_stem
-from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
-from idleonwikibot.repos.places import key_of
+from idleonwikibot.repos._core.overrides import sprite_grids, unfilled_grids
+from idleonwikibot.repos._core.places import key_of
 
 #: ``sprite-2-158`` -- a sprite id and the sheet's place among that sprite's
 #: files. The same shape `repos.misc.asset_repo` names by; here it is only used

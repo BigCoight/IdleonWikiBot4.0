@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.changelog_page.marking import marking
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
-from idleonwikibot.subjects.shared import without_phrases
+from idleonwikibot.subjects._core.shared import without_phrases
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)

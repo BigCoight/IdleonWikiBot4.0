@@ -11,11 +11,11 @@ import pytest
 
 from idleonwikibot.core.export import references as references_module
 from idleonwikibot.core.export.references import check_references, references
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.never_shown import NeverShown
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.never_shown import NeverShown
+from idleonwikibot.repos._core.version import Version
 
 
 class Pet(Model):

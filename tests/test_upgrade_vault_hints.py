@@ -14,8 +14,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.upgrade_vault_hints import read_upgrade_vault_hints
-from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 
 FIRST = 'this._DT1="These_talent_points_are_just_for_the_1st_Tab."'
 CLASS = 'a.engine.getGameAttribute("CharacterClass")'

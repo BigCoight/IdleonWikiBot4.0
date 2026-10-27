@@ -11,11 +11,11 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking
-from idleonwikibot.subjects.breeding import Breeding
-from idleonwikibot.subjects.laboratory import Laboratory, both
-from idleonwikibot.subjects.the_rift import TheRift, task
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_4.breeding.breeding import Breeding
+from idleonwikibot.subjects.world_4.cooking import cooking
+from idleonwikibot.subjects.world_4.laboratory.laboratory import Laboratory, both
+from idleonwikibot.subjects.world_4.rift.the_rift import TheRift, task
 
 
 def test_cooking_is_declared_once() -> None:
@@ -130,7 +130,7 @@ def test_the_mainframe_board_places_every_node_and_jewel(cut: Callable[..., Vers
 
 def test_no_bubble_left_behind_names_the_bubbles_it_levels(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.laboratory import Laboratory
+    from idleonwikibot.subjects.world_4.laboratory.laboratory import Laboratory
 
     build = cut(0)
     rows = {one["name"]: one for one in Laboratory(Source.for_version(build), build.version).node_rows()}

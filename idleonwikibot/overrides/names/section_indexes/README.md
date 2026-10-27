@@ -9,7 +9,7 @@ evidence, the enclosing function alone is weaker.
 
 **One file per section.** `HolesInfo.toml` holds every entry whose
 `section = "HolesInfo"`, and no other file may hold one. They are read back as
-one list, so nothing above `repos/overrides/` can tell there is more than one
+one list, so nothing above `repos/_core/overrides/` can tell there is more than one
 file. What the split buys is that a regeneration touching `HolesInfo` cannot
 rewrite the file holding `RANDOlist`.
 

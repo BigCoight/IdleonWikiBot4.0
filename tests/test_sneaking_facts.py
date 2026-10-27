@@ -18,15 +18,21 @@ from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
 from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
 from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
 from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
-from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
-from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
-from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
-from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
+from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
+    SneakingMasteryScaling,
+)
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_order_repo import (
+    JadeEmporiumOrderRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_floor_repo import SneakingFloorRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_loot_repo import (
+    SneakingMasteryLootRepo,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_scaling_facts import (
     SneakingMasteryScalingFacts,
 )
-from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 RANK = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[231])'
 

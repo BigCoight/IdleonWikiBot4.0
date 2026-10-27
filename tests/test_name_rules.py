@@ -6,10 +6,10 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import name_rules
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.item.item_detail import ItemDetail
-from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.overrides import wiki_names
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.items.item_detail import ItemDetail
+from idleonwikibot.repos._core.overrides import wiki_names
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 
 def _item(key: str, name: str, kind: str = "Fish", category: str = "None") -> ItemDetail:

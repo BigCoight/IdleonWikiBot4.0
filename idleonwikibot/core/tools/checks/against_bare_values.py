@@ -53,7 +53,7 @@ from idleonwikibot.core.tools.checks.statements import Budget, Draws, Store, run
 from idleonwikibot.core.tools.checks.value_bundle import Names, convert, engine_classes
 from idleonwikibot.core.tools.checks.value_eval import Undecidable, evaluate, leaves
 from idleonwikibot.core.tools.checks.value_page import Unsupported, parse
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: How many environments each rule is tried under. A precedence error survives
 #: one set of values often enough to matter -- `a + b * c` and `(a + b) * c`

@@ -7,7 +7,7 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def page_of(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

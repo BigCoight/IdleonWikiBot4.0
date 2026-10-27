@@ -235,8 +235,8 @@ TODO: say what this is, and why it is worth a model of its own.
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, Flag, Numeric  # noqa: F401
+from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.types import Count, DisplayText, Flag, Numeric  # noqa: F401
 
 
 class {args.name}(Model):
@@ -259,8 +259,8 @@ def _repo(args: argparse.Namespace, place: str) -> str:
 from __future__ import annotations
 
 from idleonwikibot.models.{args.area}.{module} import {args.name}
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.places import Place
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.places import Place
 
 
 class {args.name}Repo(Repository[{args.name}]):
@@ -297,7 +297,7 @@ from pathlib import Path
 
 from idleonwikibot.models.{args.area}.{module} import {args.name}  # noqa: F401
 from idleonwikibot.repos.{args.area}.{module}_repo import {args.name}Repo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Row 0 of the real section, verbatim. A literal rather than the 36 MB bundle,
 #: which is how every fixture in this suite works.

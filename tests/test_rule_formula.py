@@ -26,28 +26,26 @@ from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import (
-    arcade,
-    atom_collider,
-    breeding_tables,
-    bubba,
-    dungeon_items,
-    farming,
-    grimoire,
-    minehead,
-    minigames,
-    orion,
-    poppy,
-    royal_armory,
-    sneaking,
-    sushi_station,
-    tesseract,
-    upgrade_vault,
-    windwalker,
-)
-from idleonwikibot.subjects.caverns import camp, workshop
-from idleonwikibot.subjects.spelunking import shop
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.account.minigames import minigames
+from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
+from idleonwikibot.subjects.world_1.dungeons import dungeon_items
+from idleonwikibot.subjects.world_1.orion import orion
+from idleonwikibot.subjects.world_2.arcade import arcade
+from idleonwikibot.subjects.world_2.poppy import poppy
+from idleonwikibot.subjects.world_3.atom_collider import atom_collider
+from idleonwikibot.subjects.world_3.bubba import bubba
+from idleonwikibot.subjects.world_4.breeding import breeding_tables
+from idleonwikibot.subjects.world_5.the_caverns import camp, workshop
+from idleonwikibot.subjects.world_6.compass import windwalker
+from idleonwikibot.subjects.world_6.farming import farming
+from idleonwikibot.subjects.world_6.grimoire import grimoire
+from idleonwikibot.subjects.world_6.royal_armory import royal_armory
+from idleonwikibot.subjects.world_6.sneaking import sneaking
+from idleonwikibot.subjects.world_6.tesseract import tesseract
+from idleonwikibot.subjects.world_7.minehead import minehead
+from idleonwikibot.subjects.world_7.spelunking import shop
+from idleonwikibot.subjects.world_7.sushi_station import sushi_station
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

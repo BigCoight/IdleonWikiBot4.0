@@ -13,8 +13,10 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.talent_max_routes import read_talent_max_routes
-from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
+    TalentBookRepo,
+)
 
 MAX = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 TASKS = 'c.asNumber(a.engine.getGameAttribute("Tasks")[2][0|c.asNumber(this._GenINFO[2])][0|this._TriggerNUM])'

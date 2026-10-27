@@ -13,10 +13,10 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.enums.slot_comparison import SlotComparison
-from idleonwikibot.models.misc.roll_outcome import AccountTest
-from idleonwikibot.repos.misc import event_box_counts as counts
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import AccountTest
+from idleonwikibot.models.account.guild_bonuses.slot_comparison import SlotComparison
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.events import event_box_counts as counts
 from idleonwikibot.subjects.events import page as events
 from idleonwikibot.subjects.events.boxes import box_table
 

@@ -39,8 +39,8 @@ from idleonwikibot.core.tools.labelling.labels import (
 )
 from idleonwikibot.core.tools.labelling.render import model_source
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.registry import all_repositories, by_name
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.registry import all_repositories, by_name
 
 #: How many of a section's rows the page shows as a table.
 ROWS_SHOWN = 40

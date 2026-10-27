@@ -16,15 +16,15 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
     read_spelunking_auto_mode,
 )
-from idleonwikibot.models.world7.spelunking.auto_mode import (
+from idleonwikibot.models.world_7.spelunking.auto_mode import (
     AutoElixirWhen,
     AutoFlagSource,
 )
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.spelunking.spelunking_auto_mode_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.spelunking.spelunking_auto_mode_repo import (
     SpelunkingAutoModeRepo,
 )
-from idleonwikibot.subjects.spelunking import page as spelunking_page
+from idleonwikibot.subjects.world_7.spelunking import page as spelunking_page
 
 GA = "a.engine.getGameAttribute"
 G = "this._GenINFO"

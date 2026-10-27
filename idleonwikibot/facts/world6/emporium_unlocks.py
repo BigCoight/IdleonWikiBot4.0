@@ -33,7 +33,7 @@ from idleonwikibot.facts.shapes.anchors import (
 )
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.links import climb
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 COUNT = Int(0, 10**6)
 #: An upgrade owned: ``1 == Ninja("EmporiumBonus", n, 0)``, or ``round(n + i)`` in a loop.

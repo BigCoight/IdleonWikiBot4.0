@@ -38,8 +38,8 @@ from idleonwikibot.core.extract.facts import (
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.misc.windwalker_rules import WindwalkerRules
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.world_6.compass.windwalker_rules import WindwalkerRules
+from idleonwikibot.repos._core.places import Place
 
 #: An abomination's row, and a Compass upgrade's row and level.
 TITAN = "CustomLists.h.Titans[$titan]"

@@ -11,9 +11,9 @@ from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.birthday_gift import BIRTHDAY_GIFT
-from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.birthday_card import BirthdayCard
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
+from idleonwikibot.subjects.events.birthday_card import BirthdayCard
 
 N = 'a.engine.getGameAttribute("DummyNumber")'
 SET = "a.engine.gameAttributes.h."

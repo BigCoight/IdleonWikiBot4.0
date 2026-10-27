@@ -32,7 +32,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A line of the chain: the chain is the one holding it.
 PENDANT = "You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one."

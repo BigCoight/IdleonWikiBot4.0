@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     BonusShape,
     BonusVerdict,
     _bonus_field,

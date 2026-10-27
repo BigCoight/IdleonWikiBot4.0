@@ -18,10 +18,10 @@ from idleonwikibot.core.cli import new_subject, wiki_preview
 from idleonwikibot.core.wiki import draft_guess
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import SubjectDraft
-from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
-from idleonwikibot.subjects.divinity import Divinity
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_5.divinity.divinity_style_repo import DivinityStyleRepo
+from idleonwikibot.subjects.world_5.divinity.divinity import Divinity
 
 
 def test_a_draft_has_a_column_per_field_with_row_0_beside_it(cut: Callable[..., Version]) -> None:

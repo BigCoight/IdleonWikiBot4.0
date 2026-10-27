@@ -52,7 +52,7 @@ from idleonwikibot.core.extract.code_shapes import (
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.spelunking_auto_elixirs import elixir_rules
 from idleonwikibot.facts.world7.table_rules import function_body
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The cave's behaviour: the delve, its Auto button and its elixirs.
 CAVE = "scripts.ActorEvents_713"

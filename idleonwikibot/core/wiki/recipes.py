@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.item.recipe import Recipe
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.models.world_1.anvil.recipe import Recipe
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 
 #: How many ingredients a slot's template has room for.
 SLOTS = 4

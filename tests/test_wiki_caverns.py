@@ -9,9 +9,9 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.caverns import layers, villagers
-from idleonwikibot.subjects.caverns.page import Caverns, _payload
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_5.the_caverns import layers, villagers
+from idleonwikibot.subjects.world_5.the_caverns.page import Caverns, _payload
 
 
 def _exp(villager: int, reaching: int) -> int:
@@ -121,7 +121,7 @@ def test_jar_and_note_prices_follow_their_rules(page: dict[str, Any]) -> None:
 
 def test_the_bell_s_ring_bonuses_and_clean_odds(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.caverns import buff_caverns
+    from idleonwikibot.subjects.world_5.the_caverns import buff_caverns
 
     source = Source.for_version(cut())
     bonuses = buff_caverns.bell_bonus_rows(source)
@@ -131,6 +131,6 @@ def test_the_bell_s_ring_bonuses_and_clean_odds(cut: Callable[..., Version]) -> 
 
 def test_the_harp_s_note_shares_and_opal_odds(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.caverns import buff_caverns
+    from idleonwikibot.subjects.world_5.the_caverns import buff_caverns
 
     assert buff_caverns.harp_rows(Source.for_version(cut()))["rules"] == {"divisor": 4, "opalBase": 0.2}

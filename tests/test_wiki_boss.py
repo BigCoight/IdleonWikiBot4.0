@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.boss import _labels, _payload, _reward
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.enemies.bosses.boss import _labels, _payload, _reward
 
 
 def test_the_difficulty_labels_are_what_the_game_s_names_add() -> None:

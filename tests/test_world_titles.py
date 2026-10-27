@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki import world_titles
-from idleonwikibot.repos.places import world_names
+from idleonwikibot.repos._core.places import world_names
 
 
 def test_every_world_is_named_by_places() -> None:

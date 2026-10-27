@@ -18,7 +18,7 @@ from idleonwikibot.core.harness.environment import _assemble
 from idleonwikibot.core.harness.inject import NoScope, receivers, scope_offset
 from idleonwikibot.core.save.state import Fragment
 from idleonwikibot.core.tools.checks.oracle import unwrap
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: A bundle the shape the real one is: an outer function that declares nothing,
 #: an inner one that declares the receiver, and a rule hung on it.

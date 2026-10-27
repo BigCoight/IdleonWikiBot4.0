@@ -7,9 +7,14 @@ from collections.abc import Callable
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.screen_formulas import enclosing
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_names
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.fractal_island_bonus_facts import FractalIslandBonusFacts
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import (
+    StatBonusRepo,
+    stat_names,
+)
+from idleonwikibot.repos.world_2.island_expeditions.fractal_island_bonus_facts import (
+    FractalIslandBonusFacts,
+)
 
 
 def test_a_site_reads_the_expression_around_its_term() -> None:

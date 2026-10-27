@@ -12,22 +12,38 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
-from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
-from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
-from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
-from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
-from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
-from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
-from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
-from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
-from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
-from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
-from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
+from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import OrionUpgradeRepo
+from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+    AlchemyBubbleRepo,
+)
+from idleonwikibot.repos.world_2.poppy.poppy_bonus_repo import PoppyBonusRepo
+from idleonwikibot.repos.world_3.bubba.bubba_bonus_repo import BubbaBonusRepo
+from idleonwikibot.repos.world_3.bubba.bubba_gift_repo import BubbaGiftRepo
+from idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo import (
+    TomeEpilogueBonusRepo,
+)
+from idleonwikibot.repos.world_7.coral_reef.coral_kid.coral_kid_upgrade_repo import (
+    CoralKidUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.coral_reef.coral_reef_fish_repo import CoralReefFishRepo
+from idleonwikibot.repos.world_7.coral_reef.dancing_coral.dancing_coral_upgrade_repo import (
+    DancingCoralUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.minehead.minehead_opponent_repo import (
+    MineheadOpponentRepo,
+)
+from idleonwikibot.repos.world_7.research.research_posty_note_repo import (
+    ResearchPostyNoteRepo,
+)
+from idleonwikibot.repos.world_7.research.research_shape_repo import ResearchShapeRepo
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_promotion_repo import (
+    ClamworksPromotionRepo,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
+    ClamworksUpgradeRepo,
+)
 
 
 class TestMineheadOpponents:

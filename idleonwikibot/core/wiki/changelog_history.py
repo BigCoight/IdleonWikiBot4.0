@@ -52,7 +52,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE
 from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of
-from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos._core.names import NameSource
 
 #: Where the History footer's pages live.
 HISTORY = "Module:History"

@@ -16,16 +16,16 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.card.card_repo import CardRepo
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
+from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
+from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 
 def monster(name: str) -> dict[str, object]:
@@ -158,8 +158,8 @@ class TestOptIn:
     def test_a_repository_that_does_not_opt_in_is_left_alone(self) -> None:
         # The two that already resolve their own names must stay untouched, and
         # so must every repository whose key is not an internal id at all.
-        from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-        from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+        from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
+        from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
         assert MonsterRepo.names_from is None
         assert ItemDetailRepo.names_from is None
@@ -170,7 +170,7 @@ class TestOptIn:
         # Resolving into a model with no `display_name` would leave the export
         # exactly as it was and report success, which is the quiet failure this
         # project refuses. It is a code mistake, so it raises rather than warns.
-        from idleonwikibot.models.common.component import Component
+        from idleonwikibot.models._core.common.component import Component
 
         class Nowhere(Repository[Component]):
             sections = ("CompanionDB",)
@@ -188,7 +188,7 @@ class TestEveryOptInIsCoherent:
         # Pins the pair. The opt-in is two lines in two files -- a field on the
         # model and a namespace on the repository -- and adding one without the
         # other is the obvious way to get this wrong.
-        from idleonwikibot.repos.registry import all_repositories
+        from idleonwikibot.repos._core.registry import all_repositories
 
         for repo_cls in all_repositories():
             if repo_cls.names_from is None:
@@ -200,7 +200,7 @@ class TestEveryOptInIsCoherent:
         # A cheap guard against the 52-id trap reaching a new repository: a
         # repository of monsters asking the item namespace would resolve, and
         # resolve wrongly, on exactly those ids.
-        from idleonwikibot.repos.registry import all_repositories
+        from idleonwikibot.repos._core.registry import all_repositories
 
         expected = {
             "CompanionRepo": NameSource.MONSTER,

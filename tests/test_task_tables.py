@@ -11,19 +11,29 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.enums.weekly_shop_section import WeeklyShopSection
-from idleonwikibot.repos.misc.task_repo import TaskRepo
-from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
-from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
-from idleonwikibot.repos.world4.breeding_pet_stat_repo import BreedingPetStatRepo
-from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
-    SpelunkingChapterRepo,
+from idleonwikibot.models.world_2.weekly_battles.weekly_shop_section import (
+    WeeklyShopSection,
 )
-from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+    TaskShopUpgradeRepo,
+)
+from idleonwikibot.repos.account.tasks.task_repo import TaskRepo
+from idleonwikibot.repos.account.tasks.task_unlock_repo import TaskUnlockRepo
+from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
+    PostOfficeOrderRepo,
+)
+from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
+    WeeklyBossShopRepo,
+)
+from idleonwikibot.repos.world_4.breeding.breeding_pet_stat_repo import (
+    BreedingPetStatRepo,
+)
+from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
     SpelunkingDiscoveryRepo,
+)
+from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
+    SpelunkingChapterRepo,
 )
 
 BuildVersion = Callable[..., Version]

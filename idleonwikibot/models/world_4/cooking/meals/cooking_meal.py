@@ -1,0 +1,31 @@
+"""Meal."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from idleonwikibot.models._core.base import column
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.types import DisplayText, Numeric
+
+
+class CookingMeal(BonusCurved):
+    """One Meal row."""
+
+    name: DisplayText = column(0)
+    cooking_req: Numeric = column(1)
+    bonus_qty: Numeric = column(2)
+    bonus_text: DisplayText = column(3)
+    description: DisplayText = column(4)
+    bonus_key: DisplayText = column(5)
+
+    class Meta:
+        width = 6
+        match_on = "name"
+        hide = ("bonus_key",)
+
+    def render(self) -> str:
+        return str(self.name)
+
+    #: ``level × MealINFO[r][2]`` (``TalentCalc(-6)``).
+    level_times: ClassVar[str] = "bonus_qty"

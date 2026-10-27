@@ -13,12 +13,12 @@ import pytest
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.talents.talent_enhancement_threshold_facts import (
     TalentEnhancementThresholdFacts,
 )
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.talent import (
+from idleonwikibot.subjects.talents.talent import (
     ENHANCEMENT_MARKS,
     ENHANCEMENT_RULE,
     TALENTS,

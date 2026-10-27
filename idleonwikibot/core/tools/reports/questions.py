@@ -116,7 +116,7 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
     nested_placeholders,
     unnamed_columns,
 )
-from idleonwikibot.repos.overrides import (
+from idleonwikibot.repos._core.overrides import (
     save_verdicts,
 )
 

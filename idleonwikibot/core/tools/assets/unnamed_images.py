@@ -53,13 +53,13 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.core.export.images import SCALE_SUFFIX
 from idleonwikibot.core.tools.assets.asset_families import MIN_MEMBERS
-from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
-from idleonwikibot.models.misc.asset import Asset
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.misc.asset_repo import RESOURCE_NAMED, AssetRepo
-from idleonwikibot.repos.overrides import bound_asset_families
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.plumbing.assets.asset import Asset
+from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides import bound_asset_families
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.assets.asset_repo import RESOURCE_NAMED, AssetRepo
 
 #: Where the report goes. Prose for a human, beside the other tools' output.
 REPORT = paths.REPORTS_ROOT / "unnamed-images.md"

@@ -27,8 +27,8 @@ from typing import Any
 
 from idleonwikibot.core.logic.annotate import resolvers
 from idleonwikibot.core.logic.rules import RuleRecord
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.registry import all_repositories
 
 #: ``Section[42]``, but not ``save.Section[42]``.
 _INDEX_READ = re.compile(r"(?<!save\.)\b(\w+)\[")

@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: How many of a row's values to show. Enough to tell a description table from a
 #: table of coordinates, few enough to stay on one line.
@@ -74,7 +74,7 @@ def sections_read(version: str | Version) -> set[str]:
             tables and calls the difference unread. A label is read from
             the checkout's sections; a ``Version`` from wherever it was opened.
     """
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     found: set[str] = set()
     prefixes: list[str] = []
@@ -109,7 +109,7 @@ def extracted_sections(version: str | Version) -> set[str]:
 
 def widths_by_model() -> dict[int, list[str]]:
     """Fixed row widths to the models that read them."""
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     found: dict[int, list[str]] = {}
     for repo in all_repositories():

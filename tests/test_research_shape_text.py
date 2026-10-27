@@ -16,12 +16,12 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.research_shape_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.research.research_shape_repo import (
     ResearchShapeRepo,
     multiplier_info,
 )
-from idleonwikibot.subjects.research import Research
+from idleonwikibot.subjects.world_7.research.research import Research
 
 BONUS = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.Research[5][0|c.asNumber(this._GenINFO[6])])'
 

@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from idleonwikibot.core.tools.labelling.labels import TableLabels
 
 #: The import ``parallel`` builds read their columns through.
-IN_STEP_IMPORT = "from idleonwikibot.repos.entries import in_step"
+IN_STEP_IMPORT = "from idleonwikibot.repos._core.entries import in_step"
 
 
 @dataclass(slots=True)

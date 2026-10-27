@@ -32,7 +32,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
 )
 from idleonwikibot.core.tools.assets.asset_families import Family
-from idleonwikibot.repos.overrides import FamilyBinding, asset_families
+from idleonwikibot.repos._core.overrides import FamilyBinding, asset_families
 
 SUBJECT = "asset family"
 

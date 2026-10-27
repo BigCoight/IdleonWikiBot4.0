@@ -34,7 +34,7 @@ from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: A tier's boost: one draw, then the area and the stat drawn, under the tier's test.
 BOOSTS = Collect(

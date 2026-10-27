@@ -16,17 +16,23 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
-from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
-from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
-from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
-from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
-from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
-from idleonwikibot.subjects.birthday_card import BirthdayCard
-from idleonwikibot.subjects.royal_armory import royal_armory_rows
-from idleonwikibot.subjects.royal_guardian import RoyalGuardian
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.events.birthday_card_repo import BirthdayCardRepo
+from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.world_6.orblet_market.orblet_glorification_repo import (
+    OrbletGlorificationRepo,
+)
+from idleonwikibot.repos.world_6.orblet_market.orblet_market_price_repo import (
+    OrbletMarketPriceRepo,
+)
+from idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts import (
+    OutpostCommandRankFacts,
+)
+from idleonwikibot.repos.world_6.royal_armory.royal_outpost_repo import RoyalOutpostRepo
+from idleonwikibot.repos.world_6.royal_statues.royal_statue_repo import RoyalStatueRepo
+from idleonwikibot.subjects.all_systems.royal_guardian import RoyalGuardian
+from idleonwikibot.subjects.events.birthday_card import BirthdayCard
+from idleonwikibot.subjects.world_6.royal_armory.royal_armory import royal_armory_rows
 
 
 def test_royal_statues_are_named_from_their_pictures_and_priced_by_their_rule(

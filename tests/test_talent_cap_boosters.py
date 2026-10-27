@@ -14,8 +14,8 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.talent_cap_boosters import TALENT_CAP_BOOSTERS
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.talent import talent_rows
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.talents.talent import talent_rows
 
 CAP = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 

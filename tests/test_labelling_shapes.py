@@ -25,7 +25,7 @@ from idleonwikibot.core.tools.labelling.shapes import (
     presets,
     rows,
 )
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: `Hints` on 1.22, two worlds cut to their first rows: worlds, then `[title, text]`.
 HINTS = [

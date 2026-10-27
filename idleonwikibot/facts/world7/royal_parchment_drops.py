@@ -16,7 +16,9 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
-from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
+from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
+    RoyalParchmentDrops,
+)
 
 ROYAL_PARCHMENT_DROPS = Fact(
     name="royal_parchment_drops",

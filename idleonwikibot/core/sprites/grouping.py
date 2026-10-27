@@ -31,7 +31,7 @@ companions too. Each sheet is written once, so:
 
 from __future__ import annotations
 
-from idleonwikibot.repos.overrides import sprite_groups
+from idleonwikibot.repos._core.overrides import sprite_groups
 
 #: The folder for a monster with no group, no world and no companion entry.
 #: Underscored like ``_other/`` and ``_loose/``: not one of the game's own names.

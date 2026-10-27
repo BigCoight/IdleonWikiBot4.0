@@ -52,8 +52,8 @@ from idleonwikibot.facts.shapes.links import (
     read_on,
     subject_of,
 )
-from idleonwikibot.models.enemy.class_drops import ClassDrops
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.talents.classes.class_drops import ClassDrops
+from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number(-1e12, 1e12)
 #: Each quantity curve, the fullest first: ``[max(least,] pow(max(1, t[ - after])[ / divide], power)[)]``.

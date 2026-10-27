@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
 
-from idleonwikibot.repos import places
-from idleonwikibot.repos.places import ALL_SYSTEMS, Place, PlaceError, resolve
-from idleonwikibot.repos.registry import all_repositories, by_name
-from idleonwikibot.repos.renamed import current_key
+from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
+from idleonwikibot.repos._core import places
+from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, PlaceError, resolve
+from idleonwikibot.repos._core.registry import all_repositories, by_name
+from idleonwikibot.repos._core.renamed import current_key
 
 
 def test_every_repository_has_a_place_the_taxonomy_lists() -> None:
@@ -59,30 +61,6 @@ def test_an_archived_key_is_read_under_todays_folder() -> None:
     assert current_key("Old/Folder/NoSuchRepo") == "Old/Folder/NoSuchRepo"
 
 
-def _one_in(area: str) -> tuple[str, str]:
-    """A repository of a non-shared system in ``area``, and that system."""
-    for one in all_repositories():
-        placed = places.place_of(one)
-        if placed.area.name == area and not placed.area.shared:
-            return one.__name__, placed.system
-    raise AssertionError(area)
-
-
-def test_a_subject_is_filed_under_the_system_it_reads_most() -> None:
-    (a, system_a), (b, _) = _one_in("World 1"), _one_in("World 2")
-    items = places.folder_of(by_name("ItemRepo"))
-    assert places.area(items.partition("/")[0]).shared
-    assert places.subject_place([a, a, b, "ItemRepo", "NoSuchFacts"]) == ("World 1", system_a)
-    assert places.subject_place([a, b]) == ("World 1", system_a)
-    assert places.subject_place(["ItemRepo"])[0] == items.partition("/")[0]
-    assert places.subject_place([]) == (ALL_SYSTEMS, ALL_SYSTEMS)
-
-
-def test_three_systems_read_evenly_are_all_systems() -> None:
-    picked = [_one_in(f"World {n}")[0] for n in (1, 2, 3)]
-    assert places.subject_place(picked) == (ALL_SYSTEMS, ALL_SYSTEMS)
-
-
 def _traces() -> list[Path]:
     root = Path(__file__).resolve().parents[1]
     found = sorted((root / "generated" / "exported").glob("*/wiki/_reads.json"))
@@ -90,14 +68,52 @@ def _traces() -> list[Path]:
     return found or sorted(main.glob("*/wiki/_reads.json"))
 
 
+def _declared() -> dict[str, Place | None]:
+    """Each subject module's declared place, by module name; a subject in a package's
+    module also under its package, the module a page's trace names."""
+    found: dict[str, Place | None] = {}
+    for one in declared():
+        found[one.__module__] = one.place
+        found.setdefault(one.__module__.rpartition(".")[0], one.place)
+    for build in BUILDERS:
+        found[build.__module__] = getattr(sys.modules[build.__module__], "PLACE", None)
+    return found
+
+
+def test_every_subject_declares_a_place_the_taxonomy_lists() -> None:
+    wrong = []
+    for module, place in _declared().items():
+        if not isinstance(place, Place):
+            wrong.append(f"{module}: no place")
+        elif place.system != ALL_SYSTEMS:
+            try:
+                resolve(place)
+            except PlaceError as error:
+                wrong.append(f"{module}: {error}")
+    assert wrong == []
+
+
+#: Pages that read their system's rows from another system's repository, each with how.
+READ_THROUGH_ANOTHER = {
+    "Module:Stamps/data.json": "a stamp is an item: the page reads ItemRepo's stamp rows",
+    "Module:PackMule/data.json": "the Pack Mule's bag is the anvil's recipes and the tasks it unlocks",
+}
+
+
 @pytest.mark.parametrize("trace", _traces()[-1:], ids=lambda one: one.parent.parent.name)
-def test_every_traced_subject_page_has_a_place(trace: Path) -> None:
-    pages = json.loads(trace.read_text(encoding="utf-8"))["pages"]
-    assert pages
-    for read in pages.values():
-        area, system = places.subject_place(read["repositories"])
-        if area != ALL_SYSTEMS:
-            assert system in places.area(area).systems
+def test_a_subject_page_reads_a_repository_of_its_declared_system(trace: Path) -> None:
+    read = json.loads(trace.read_text(encoding="utf-8"))
+    system_of = {one.__name__: places.place_of(one).system for one in all_repositories()}
+    declared_by = _declared()
+    wrong = []
+    for page, module in read["modules"].items():
+        place = declared_by.get(module)
+        if place is None or place.system == ALL_SYSTEMS or page in READ_THROUGH_ANOTHER:
+            continue
+        systems = {system_of[name] for name in read["pages"].get(page, {}).get("repositories", ()) if name in system_of}
+        if place.system not in systems:
+            wrong.append(f"{page} declares {place.system}, reads {sorted(systems)}")
+    assert wrong == []
 
 
 def _squashed(text: str) -> str:

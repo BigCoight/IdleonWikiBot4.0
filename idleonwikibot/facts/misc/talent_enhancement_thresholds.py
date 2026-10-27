@@ -21,7 +21,7 @@ from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBlock
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The game's block holding the tests, and the rule a stat reads an enhancement through.
 BLOCK = "TalentEnh"

@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 from idleonwikibot import paths
 from idleonwikibot.core.store.sprites.export import DETECTED, OVERRIDDEN, SpriteExport
-from idleonwikibot.repos.overrides import unfilled_grids
+from idleonwikibot.repos._core.overrides import unfilled_grids
 
 #: Where the grid report goes. Prose for a human, beside the other reports.
 REPORT = paths.REPORTS_ROOT / "sprite-grids.md"

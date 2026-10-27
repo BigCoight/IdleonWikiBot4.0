@@ -23,7 +23,7 @@ from idleonwikibot.core.wiki.table import (
     Notes,
     Table,
 )
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 if TYPE_CHECKING:
     from idleonwikibot.core.wiki.subject_declare import _Declaring

@@ -7,7 +7,7 @@ import pytest
 from idleonwikibot.core.wiki import cost_checks, update_day
 from idleonwikibot.core.wiki.rule_formula import reads
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 
 def _extracted() -> list[str]:

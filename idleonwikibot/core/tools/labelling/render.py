@@ -57,7 +57,7 @@ def model_source(labels: TableLabels) -> str:
     """The model module."""
     used = sorted({one.type for one in labels.exported()} & set(IMPORTED_TYPES))
     imports = (
-        f"from idleonwikibot.models.types import {', '.join(used)}\n" if used else ""
+        f"from idleonwikibot.models._core.types import {', '.join(used)}\n" if used else ""
     )
     fields = level_lines(labels)
     for one in labels.exported():
@@ -69,7 +69,7 @@ def model_source(labels: TableLabels) -> str:
     return (
         f'"""One row of `{labels.section}`."""\n\n'
         "from __future__ import annotations\n\n"
-        "from idleonwikibot.models.base import Model, column\n"
+        "from idleonwikibot.models._core.base import Model, column\n"
         f"{imports}\n\n"
         f"class {labels.name}(Model):\n"
         f"{docstring(labels.about)}\n\n"
@@ -114,12 +114,12 @@ def repository_source(labels: TableLabels) -> str:
     made = build(labels)
     imports = [
         *_import(f"idleonwikibot.models.{labels.area}.{module}", labels.name),
-        "from idleonwikibot.repos.base import Repository",
-        "from idleonwikibot.repos.places import Place",
+        "from idleonwikibot.repos._core.base import Repository",
+        "from idleonwikibot.repos._core.places import Place",
         *made.imports,
     ]
     if labels.never_shown:
-        imports.append("from idleonwikibot.repos.never_shown import NeverShown")
+        imports.append("from idleonwikibot.repos._core.never_shown import NeverShown")
     body = [
         f"class {labels.repository}(Repository[{labels.name}]):",
         f'    sections = ("{labels.section}",)',
@@ -175,7 +175,7 @@ def test_source(labels: TableLabels, data: Any) -> str:
         "from pathlib import Path",
         "",
         *_import(f"idleonwikibot.repos.{labels.area}.{module}_repo", labels.repository),
-        "from idleonwikibot.repos.version import Version",
+        "from idleonwikibot.repos._core.version import Version",
         "",
         "#: The smallest section holding row 0 of the real one, verbatim.",
         f"SECTION = {json.dumps(held, ensure_ascii=False)}",

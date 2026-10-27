@@ -24,7 +24,7 @@ from pathlib import Path
 
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos.overrides import load, path_of
+from idleonwikibot.repos._core.overrides import load, path_of
 
 NAME = "asset_files"
 

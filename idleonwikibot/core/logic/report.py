@@ -14,8 +14,8 @@ from idleonwikibot.core.logic.inputs import names_for, shown_inputs
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.simplify import rename_hoists, simplify_counted
 from idleonwikibot.core.logic.spans import Spans
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.version import Version
 
 
 def readable_names() -> dict[str, str]:

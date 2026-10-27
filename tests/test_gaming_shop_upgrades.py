@@ -7,11 +7,11 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.rule_text import level_formula
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import (
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo import (
     GamingShopUpgradeRepo,
     value_at,
 )
@@ -69,7 +69,7 @@ def test_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
 
 def test_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.gaming import Gaming
+    from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
 
     tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     imports = {one["name"]: one for one in tables["imports"]["rows"]}
@@ -93,7 +93,7 @@ def test_a_test_of_the_level_is_written_as_the_calculators_choice() -> None:
 
 def test_snail_and_crowns(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.gaming import Gaming
+    from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
 
     tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     snails = {one["level"]: one for one in tables["snails"]["rows"]}
@@ -109,7 +109,7 @@ def test_snail_and_crowns(cut: Callable[..., Version]) -> None:
 def test_calculator_lines_read_as_the_words_do(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki import cost_formula
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.gaming import Gaming
+    from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
 
     tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     rat = {one["number"]: one for one in tables["kingRat"]["rows"]}

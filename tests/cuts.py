@@ -27,7 +27,7 @@ from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT as HISTORY
 from idleonwikibot.core.extract.fact_history import load
 from idleonwikibot.core.extract.facts import FACTS_SECTION
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Every cut: one folder per build, shared by the modules that read it, and
 #: which builds each module reads. The rows and files the tests look up in a

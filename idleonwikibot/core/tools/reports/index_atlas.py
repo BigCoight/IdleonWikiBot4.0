@@ -30,8 +30,8 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
-from idleonwikibot.repos.overrides import CONFIRMED, path_of, shared_index_names
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.overrides import CONFIRMED, path_of, shared_index_names
+from idleonwikibot.repos._core.version import Version
 
 ROOT = paths.REPO_ROOT
 

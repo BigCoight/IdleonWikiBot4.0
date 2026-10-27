@@ -44,8 +44,11 @@ from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Int, Number, Strings, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
 from idleonwikibot.facts.shapes.variants import Variants
-from idleonwikibot.models.world7.armory_fills import ArmoryFills, MarbleDrops
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models.world_6.royal_armory.armory_fills import (
+    ArmoryFills,
+    MarbleDrops,
+)
+from idleonwikibot.repos._core.places import Place
 
 #: The row a drawn shelf holds, as the chain tests it.
 ROW = "CustomLists.h.Research[43][round(this._GenINFO[196] + $_)]"

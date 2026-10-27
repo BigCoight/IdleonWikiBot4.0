@@ -174,8 +174,8 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
-from idleonwikibot.models.base import Model
-from idleonwikibot.repos.places import Place
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The string the reader starts from.
 ANCHOR = Literal({json.dumps(string, ensure_ascii=False)})

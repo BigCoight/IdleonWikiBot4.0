@@ -47,7 +47,7 @@ from idleonwikibot.core.tools.checks.absurdity import _arguments
 from idleonwikibot.core.tools.checks.oracle import Game, compare
 from idleonwikibot.core.tools.checks.value_eval import Undecidable
 from idleonwikibot.core.tools.checks.value_page import Unsupported
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Why a rule could not be compared, in the order a reader should meet them.
 ORDER = (

@@ -30,8 +30,8 @@ from idleonwikibot.core.store.fingerprint import (
     digest_json,
     digest_text,
 )
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.version import Version
 
 #: Raised when what an entry holds, or how its key is made, changes.
 FORMAT = 1

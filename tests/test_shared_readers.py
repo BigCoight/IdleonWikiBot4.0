@@ -11,7 +11,7 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_reads import raises, text_or_blank
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.tools.checks import output_compare, review_measure
-from idleonwikibot.models.types import GameText, spaced
+from idleonwikibot.models._core.types import GameText, spaced
 
 
 def _expression(code: str) -> tuple[Node, bytes]:

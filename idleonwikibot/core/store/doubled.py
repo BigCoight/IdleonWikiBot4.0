@@ -23,7 +23,7 @@ from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos._core.overrides import load
 
 NAME = "doubled_pictures"
 
@@ -32,11 +32,11 @@ def _lore_bosses(version: str, sections_root: Path = SECTIONS_ROOT) -> int:
     """How many tunnels have a lore boss: a rock at the tunnel's boss depth. The game
     names tunnels past its last one (``Name11``) with no rocks in them."""
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.repos.version import Version
-    from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+    from idleonwikibot.repos._core.version import Version
+    from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
         SpelunkingDiscoveryRepo,
     )
-    from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
+    from idleonwikibot.repos.world_7.spelunking.spelunking_tunnel_repo import (
         SpelunkingTunnelRepo,
     )
 

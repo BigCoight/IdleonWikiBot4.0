@@ -1,0 +1,69 @@
+"""The passive bonuses a dungeon run can roll."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from idleonwikibot.models._core.base import Model, held
+from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.types import DisplayText
+
+
+class DungeonPassive(BonusCurved):
+    """One passive: what it does, and how it grows.
+
+    The effect's text uses `@` where a line breaks, which is the game's own
+    marker and not part of the name.
+    """
+
+    effect: DisplayText = at(0)
+    #: How the bonus grows with its level: the game's own function and the two
+    #: arguments it takes. Gathered rather than spread across three fields,
+    #: because what a coefficient means depends on the function beside it --
+    #: `x2` is a rate under `add` and an interval under `intervalAdd`.
+    scaling: Scaling | None = held(x1=1, x2=2, func=3)
+    #: The amount's unit: `%` for a percentage, the game's blank `_` for a flat
+    #: amount.
+    unit: DisplayText = at(4)
+    #: The key the game totals the bonus under: `DungeonCalc("BonusCalcs")`
+    #: writes `DungeonStatsA[stat_key]`, and `DungeonStat` reads it back
+    #: (`maxHp`, `critChance`, `EXP`).
+    stat_key: DisplayText = at(5)
+    #: The passive's place in its source's list, the index the game reads it by
+    #: (``FlurboShop(k)`` is the Flurbo shop's passive ``k``); set by the repository.
+    position: int = 0
+
+    class Meta:
+        width = 6
+        match_on = "effect"
+        hide = ("position", "stat_key")
+
+    def render(self) -> str:
+        return str(self.effect)
+
+    #: The passive's scaling.
+    scaled_by: ClassVar[str] = "scaling"
+
+
+class DungeonPassiveSet(Model):
+    """The passives one source offers.
+
+    Two sources, two sections: `DungPassiveStats` is the dungeon's own and
+    `DungPassiveStats2` is the Flurbo shop's. They are the same shape, so the
+    source is the key rather than a field on every row.
+    """
+
+    source: str
+    passives: list[DungeonPassive] = []
+    #: The most level the source's passives can be bought to (the
+    #: ``dungeon_passive_caps`` code fact); None on a build read before it.
+    max_level: int | None = None
+
+    class Meta:
+        match_on = "source"
+        hide = ("source",)
+
+    def render(self) -> str:
+        return f"{self.source}: {len(self.passives)} passives"

@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Rec
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Strings, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 
 class BellActionsRecord(Model):

@@ -12,7 +12,7 @@ from PIL import Image
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.wiki import sailing_map
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.models.world5.sailing_island import SailingIsland
+from idleonwikibot.models.world_5.sailing.sailing_island import SailingIsland
 
 RED, GREEN, BLUE, WHITE = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255), (255,) * 4
 

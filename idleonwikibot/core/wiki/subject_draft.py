@@ -40,8 +40,8 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.draft_schema import KINDS, TABLE, Option, options_of
 from idleonwikibot.core.wiki.part import Field, Noted, Part
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos import registry
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos._core import registry
+from idleonwikibot.repos._core.base import Repository
 
 
 @dataclass

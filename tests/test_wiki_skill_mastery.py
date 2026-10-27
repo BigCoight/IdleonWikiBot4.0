@@ -8,13 +8,15 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
-from idleonwikibot.repos.world4.rift_skill_mastery_facts import RiftSkillMasteryFacts
-from idleonwikibot.subjects import skill_mastery
+from idleonwikibot.repos.world_4.rift.skill_mastery.rift_skill_mastery_facts import (
+    RiftSkillMasteryFacts,
+)
+from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.subjects.world_4.rift.skill_mastery import skill_mastery
 
 
 class _Repo:

@@ -18,10 +18,13 @@ from typing import Any
 import pytest
 from conftest import NOT_EXTRACTED
 
-from idleonwikibot.models.misc.text_mark_readout import MarkVerdict, TextMarkReadout
-from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
+from idleonwikibot.models.plumbing.text.text_mark_readout import (
+    MarkVerdict,
+    TextMarkReadout,
+)
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
 
 #: The build every count below is measured on.
 #: The four, and what each carries. Measured on 1.21: 20 purposes, 151 marks.

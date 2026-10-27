@@ -7,18 +7,18 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.repos.arcade.arcade_bonus import ArcadeBonus
-from idleonwikibot.repos.combined import (
+from idleonwikibot.repos._core.combined import (
     Combined,
     Join,
     combined_repositories,
     recompose,
     source_names,
 )
-from idleonwikibot.repos.loader import Loader
-from idleonwikibot.repos.places import key_of
-from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.places import key_of
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_2.arcade.arcade_bonus import ArcadeBonus
 
 
 @pytest.mark.parametrize("combined", combined_repositories(), ids=lambda repo: repo.__name__)
@@ -50,8 +50,10 @@ def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources
 
 
 def test_a_field_two_sources_hold_is_refused() -> None:
-    from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
-    from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+    from idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo import (
+        ArcadeBonusCostRepo,
+    )
+    from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 
     with pytest.raises(TypeError, match="index is also held"):
         type("Clash", (Combined,), {"primary": ArcadeBonusCostRepo, "joins": (Join(ArcadeBonusCostRepo),),

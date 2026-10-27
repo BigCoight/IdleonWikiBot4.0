@@ -10,14 +10,18 @@ import pytest
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
-from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import run
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (
+    MenagerieUnlockRepo,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo import (
+    ClamworksFillRepo,
+)
+from idleonwikibot.repos.world_7.the_clamworks.clamworks_scurge_upgrade_repo import (
     ClamworksScurgeUpgradeRepo,
 )
-from idleonwikibot.repos.world7.menagerie_rules import run
-from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
-from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.world_7.the_clamworks.clamworks import Clamworks
 
 
 def test_the_scurgeworks_has_nine_upgrades_with_the_games_costs_and_levels(cut: Callable[..., Version]) -> None:

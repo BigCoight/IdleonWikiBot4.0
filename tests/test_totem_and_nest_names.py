@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
+from idleonwikibot.repos.world_3.worship.worship_totem_repo import WorshipTotemRepo
 
 
 def test_totems_are_named_by_the_list_and_their_achievements(cut: Callable[..., Version]) -> None:
@@ -28,7 +28,7 @@ def test_each_catching_node_is_named_by_its_nest(cut: Callable[..., Version]) ->
 
 
 def test_each_enhancer_tier_is_named_by_its_item(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.dungeons import Dungeons
+    from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 
     rows = Dungeons(Source.for_version(build := cut()), build.version).enhancer_rows()
     assert {one["tier"]: one["type_name"] for one in rows} == {

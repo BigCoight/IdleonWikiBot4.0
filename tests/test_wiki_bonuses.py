@@ -14,10 +14,10 @@ from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.row_patterns import cased as _cased
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
-from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.bonuses import (
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
+from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.all_systems.bonuses import (
     System,
     _Bonus,
     _curve,

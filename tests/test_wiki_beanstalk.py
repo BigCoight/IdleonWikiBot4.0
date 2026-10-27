@@ -7,8 +7,8 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.beanstalk import Beanstalk
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.world_6.sneaking.beanstalk import Beanstalk
 
 
 def test_beanstalk_foods_and_stacks(cut: Callable[..., Version]) -> None:
@@ -31,7 +31,7 @@ def test_beanstalk_foods_and_stacks(cut: Callable[..., Version]) -> None:
 
 
 def test_the_golden_food_multiplier_is_a_named_stat_with_its_sources(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     stat = Source.for_version(cut(1)).repo(StatBonusRepo).get("GoldFoodBonuses.GfoodBonusMULTI")
     assert stat is not None and stat.name == "Golden Food Bonus"

@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.item.vendor_buy_price import VENDOR_BUY_PRICE
-from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.vendors import Vendors, vendor_file
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.items.vendors.vendors import Vendors, vendor_file
 
 SELL = 'c.asNumber(a.engine.getGameAttribute("ItemDefinitionsGET").h[t].h.sellPrice)'
 

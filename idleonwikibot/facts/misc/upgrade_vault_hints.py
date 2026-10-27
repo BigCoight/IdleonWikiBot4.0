@@ -28,7 +28,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 #: The first arm's hint: the run of arms is the expression holding it.
 FIRST_HINT = "These_talent_points_are_just_for_the_1st_Tab."

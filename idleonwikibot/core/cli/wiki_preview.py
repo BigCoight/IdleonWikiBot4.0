@@ -59,7 +59,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_draft import SubjectDraft, subject_class
 from idleonwikibot.core.wiki.update_plan import SENDS, State
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: Where a page title is read on the wiki.
 ARTICLE = "https://idleon.wiki/wiki/"

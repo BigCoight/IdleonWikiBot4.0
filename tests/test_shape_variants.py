@@ -11,7 +11,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
-from idleonwikibot.models.base import Model
+from idleonwikibot.models._core.base import Model
 
 OLD = b'function f(){var a="CogSm";for(d=0;9>d;d++)b+=1}'
 NEW = b'function f(){var a="CogSm";for(d=0,e=Math.round(9+g(21));e>d;d++)b+=1}'

@@ -142,7 +142,7 @@ def test_an_upload_takes_each_wanted_sprite_once_under_its_rules_name(tmp_path: 
 
 
 def test_every_rule_names_a_repository_and_fields_a_rule_takes() -> None:
-    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos._core.registry import all_repositories
 
     known = {one.__name__ for one in all_repositories()}
     assert set(pi.rules()) <= known
@@ -158,8 +158,8 @@ def _builds() -> list[str]:
     reason="no build has an images export on this disk: run `python -m idleonwikibot images --version N`"))])
 def test_every_sprite_rule_finds_its_sprite_on_every_row(label: str) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.repos.registry import all_repositories
-    from idleonwikibot.repos.version import Version
+    from idleonwikibot.repos._core.registry import all_repositories
+    from idleonwikibot.repos._core.version import Version
 
     written = json.loads((EXPORTED_ROOT / label / "images" / "_index.json").read_text(encoding="utf-8"))["written"]
     source = Source.for_version(Version(label))

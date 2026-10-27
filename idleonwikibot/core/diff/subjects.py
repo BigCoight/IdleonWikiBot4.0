@@ -34,19 +34,23 @@ from pydantic import ValidationError
 from idleonwikibot.core.wiki.curves import curve_text
 from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.values import reading
-from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.common.level_curve import LevelCurve
-from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.enemy.class_drops import TypeRange
-from idleonwikibot.models.enemy.drop import Drop
-from idleonwikibot.models.enums.component_kind import ComponentKind
-from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.models.formula import DECAY_KNEE, describe, is_known
-from idleonwikibot.models.misc.roll_outcome import RollRange
-from idleonwikibot.models.misc.tempest_drops import DustRange
-from idleonwikibot.models.numbers import positional as number
-from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
-from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
+from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.component_kind import ComponentKind
+from idleonwikibot.models._core.drop_kind import DropKind
+from idleonwikibot.models._core.formula import DECAY_KNEE, describe, is_known
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollRange
+from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.models.enemies.numbers import positional as number
+from idleonwikibot.models.enemies.tempest_drops import DustRange
+from idleonwikibot.models.talents.classes.class_drops import TypeRange
+from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
+    SneakingMasteryScaling,
+)
+from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
+    MenagerieCostGrowth,
+)
 
 #: What the game calls money in a drop table, and what a reader calls it.
 COINS = "Coins"

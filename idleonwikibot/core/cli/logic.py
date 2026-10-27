@@ -65,7 +65,7 @@ from idleonwikibot.core.logic.residue import RESIDUE_FILE, counts
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.overrides import save_indexes
+from idleonwikibot.repos._core.overrides import save_indexes
 
 #: What ``--markdown`` reports as it goes. Without it, nothing is staged: the
 #: command prints one function, or the list of them, in seconds.

@@ -60,7 +60,7 @@ def _draft_path(root: Path, name: str) -> Path:
 
 def repositories() -> list[dict[str, Any]]:
     """Every repository a table can draw, with its model's fields: the picker's list."""
-    from idleonwikibot.repos import registry
+    from idleonwikibot.repos._core import registry
 
     out = []
     for repo in sorted(registry.all_repositories(), key=lambda one: one.__name__):
@@ -78,8 +78,8 @@ def _shown(value: Any) -> str:
 def repository(sections_root: Path, label: str, name: str) -> dict[str, Any]:
     """One repository on one build: the first guess at its table, and rows 0 to 4 of each field."""
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.repos import registry
-    from idleonwikibot.repos.version import Version
+    from idleonwikibot.repos._core import registry
+    from idleonwikibot.repos._core.version import Version
 
     repo = registry.by_name(name)
     source = Source.for_version(Version(label, sections_root))

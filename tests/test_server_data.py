@@ -32,10 +32,14 @@ from idleonwikibot.core.server.bridge import (
 )
 from idleonwikibot.core.server.firestore import decode_document
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
-from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
-from idleonwikibot.repos.server.tournament_level_up_repo import TournamentLevelUpRepo
-from idleonwikibot.repos.server.tournament_shop_item_repo import TournamentShopItemRepo
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
+from idleonwikibot.repos.plumbing.server.tournament_level_up_repo import (
+    TournamentLevelUpRepo,
+)
+from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import (
+    TournamentShopItemRepo,
+)
 
 KEPT = snapshot.firebase_path(SERVER_ARCHIVE_ROOT, recorded().firebase)
 

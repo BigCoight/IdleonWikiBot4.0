@@ -17,7 +17,7 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
-from idleonwikibot.repos.version import Version
+from idleonwikibot.repos._core.version import Version
 
 #: The subjects every run builds.
 BUILT = [one for one in data_pages.declared() if not one.on_request]

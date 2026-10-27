@@ -23,11 +23,11 @@ naming, not a thing to publish.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.enemy.enemy import Enemy
-from idleonwikibot.models.item.specific.base_item import BaseItem
-from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.models.enemies.enemy import Enemy
+from idleonwikibot.models.items.base_item import BaseItem
+from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 
 #: Things the game registers that are not things a page is about. Typed one at a
 #: time, because the game marks none of them: `EXP` and `COIN` are counters, the
