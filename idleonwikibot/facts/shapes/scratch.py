@@ -21,10 +21,10 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.pushed import push_at, pushed_at
+from idleonwikibot.core.extract.pushed import push_at, pushed_at, pushes_from
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
 
 
@@ -88,6 +88,41 @@ class Pushed:
         if not isinstance(literal, str):
             raise FactNotFound(f"_GenINFO[{index}] is pushed `{literal!r}`, not a text to split")
         return literal.split(self.split)
+
+
+@dataclass(frozen=True, slots=True)
+class Pushes:
+    """The literals pushed to one list from this push on: the hole is the first
+    push's value, ``first``, and the pushes to the same list that follow it
+    (:func:`core.extract.pushed.pushes_from`). ``skip`` leaves out the first
+    entries; ``words`` takes only a run of words, and refuses any other run, so
+    the pattern matches the list the fact wants.
+    """
+
+    first: str
+    skip: int = 0
+    words: bool = False
+
+    def read(self, node: Canon) -> list[Any]:
+        raise HoleRefused("a run of pushes needs the bundle's tree")
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Any]:
+        argument = root.descendant_for_byte_range(node.start, node.end)
+        call = argument.parent.parent if argument is not None and argument.parent is not None else None
+        if call is None or call.type != "call_expression":
+            raise HoleRefused("not the value of a push")
+        try:
+            pushed = pushes_from(call, source)
+        except FactNotFound as error:
+            raise HoleRefused(str(error)) from error
+        if not pushed or pushed[0] != self.first:
+            raise HoleRefused(f"a run that does not start with {self.first!r}")
+        if self.words and not (len(pushed) > 1 and all(isinstance(one, str) and one.replace("_", "").isalnum() for one in pushed)):
+            raise HoleRefused("a run that is not of words")
+        return pushed[self.skip:]
+
+    def describe(self) -> str:
+        return f"a run of pushes from {self.first!r}"
 
 
 def resolved(

@@ -177,7 +177,7 @@ class Pieces:
                 exactly once.
         """
         values: dict[str, Any] = {}
-        for found in self.found(trees, source):
+        for found in self.found(trees, source, root):
             for name, value in resolved(found.values, found.spans, self.holes, source, root).items():
                 # A hole two pieces name is one value read twice: the screen
                 # that shows a rule must show the rule's own numbers.
@@ -194,7 +194,7 @@ class Pieces:
         rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
         return assembled(values, self.holes, rows, self.checks, self.layout, self.agree)
 
-    def found(self, trees: list[Canon], source: bytes = b"") -> list[Found]:
+    def found(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> list[Found]:
         """Each piece's one match, in order.
 
         Raises:
@@ -207,7 +207,7 @@ class Pieces:
         known: dict[str, Any] = {}
         for index, piece in enumerate(self.pieces):
             try:
-                one = read_piece(piece, self.holes, trees, index, source, known)
+                one = read_piece(piece, self.holes, trees, index, source, known, root)
             except PieceRefused as error:
                 error.matched = found
                 raise
@@ -239,6 +239,7 @@ def read_piece(
     index: int = 0,
     source: bytes = b"",
     known: Mapping[str, Any] | None = None,
+    root: Node | None = None,
 ) -> Found:
     """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
     A match whose holes disagree with ``known`` -- what earlier pieces read
@@ -249,7 +250,7 @@ def read_piece(
             naming the holes.
     """
     p = pattern(piece_pattern(piece))
-    found, refused = candidates(p, holes, trees, source)
+    found, refused = candidates(p, holes, trees, source, root)
     if known and not isinstance(piece, Each):
         # A hole an earlier piece read is that code here too.
         found = [one for one in found if all(one.values[k] == v for k, v in known.items() if k in one.values)]
@@ -311,7 +312,7 @@ def _complete(piece: Each, values: Mapping[str, list[Any]], known: Mapping[str, 
 
 
 def candidates(
-    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon], source: bytes = b""
+    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon], source: bytes = b"", root: Node | None = None
 ) -> tuple[list[Found], list[str]]:
     """Every match of ``p`` whose holes read, and why each other match did not."""
     found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
@@ -332,7 +333,7 @@ def candidates(
                 continue
             for binding in matches(p, node):
                 try:
-                    values = read_holes(binding, holes, source)
+                    values = read_holes(binding, holes, source, root)
                 except HoleRefused as error:
                     refused.append(str(error))
                     continue
@@ -342,10 +343,13 @@ def candidates(
     return list(found.values()), refused
 
 
-def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"") -> dict[str, Any]:
+def read_holes(
+    binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"", root: Node | None = None
+) -> dict[str, Any]:
     """Each hole's value from the code it matched; a hole that reads the code as
     written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.written.Formula`)
-    is given the bundle.
+    is given the bundle, and one that reads the code around it
+    (:class:`~facts.shapes.scratch.Pushes`) the bundle's tree.
 
     Raises:
         HoleRefused: If a hole's code is not its type, naming the hole.
@@ -354,8 +358,14 @@ def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = 
     for name, node in binding.items():
         try:
             hole = holes[name]
+            around = getattr(hole, "read_in", None)
             reading = getattr(hole, "read_from", None)
-            values[name] = reading(node, source) if reading is not None else hole.read(node)
+            if around is not None:
+                if root is None:
+                    raise HoleRefused("code around it, and no bundle tree was given")
+                values[name] = around(node, source, root)
+            else:
+                values[name] = reading(node, source) if reading is not None else hole.read(node)
         except HoleRefused as error:
             raise HoleRefused(f"hole {name} holds {error}") from error
     for name, node in binding.items():

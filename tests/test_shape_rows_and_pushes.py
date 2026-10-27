@@ -217,3 +217,20 @@ def test_a_rule_set_reads_each_rule_where_it_is_written_and_names_the_one_missin
     assert record == {"block": "", "rules": {"pick": {"inputs": [], "statements": [], "expression": "Math.max(1,Math.min(10,Math.floor(3*u.x)))"}}}
     _record, refused = read(RuleSet({"none": ExpressionRule("nothing", (("Nowhere",),))}))  # type: ignore[arg-type]
     assert refused["probe"].startswith("none: nothing: 0 expressions match")
+
+
+def test_a_run_of_pushes_is_read_from_its_first_and_another_run_is_not_a_match() -> None:
+    from idleonwikibot.facts.shapes.scratch import Pushes
+
+    source = BUNDLE.replace(
+        "this._GenINFO.push(7)}",
+        'this._GenINFO.push(7),this._DL.push("Null"),this._DL.push("Big"),this._DL.push("Huge"),'
+        'this._DL2.push("Null"),this._DL2.push(4)}',
+    )
+    record, refused = read(Pieces(
+        anchor=Literal("Null"),
+        pieces=("this._DL.push($sizes)",),
+        holes={"sizes": Pushes("Null", skip=1, words=True)},
+    ), source)
+    assert refused == {}
+    assert record == {"sizes": ["Big", "Huge"]}
