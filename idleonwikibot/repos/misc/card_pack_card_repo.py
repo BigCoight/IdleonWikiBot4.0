@@ -75,7 +75,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
             amounts: dict[str, set[float | None]] = defaultdict(set)
             for at in range(count):
                 for one in outcomes:
-                    cards = _cards(one)
+                    cards = pack_cards(one)
                     if not cards or not self._holds(pack, one, at):
                         continue
                     for card in cards:
@@ -141,7 +141,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
         return highest + 1
 
 
-def _cards(one: RollOutcome) -> list[str]:
+def pack_cards(one: RollOutcome) -> list[str]:
     """The card an outcome names, or every member of its set less the excepted."""
     if one.item:
         return [str(one.item)]

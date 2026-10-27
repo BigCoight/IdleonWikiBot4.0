@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.misc.card_pack_card_repo import pack_cards
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.overrides import save_indexes
@@ -57,18 +58,6 @@ PASS_TEST = re.compile(r"[!=]=(?:" + "|".join(PASS_COUNTERS) + r")\b")
 def _holds(test: str, at: int) -> bool:
     bindings = {**NEW_ACCOUNT, **dict.fromkeys(PASS_COUNTERS, at)}
     return bool(run_rule(test, bindings=bindings))
-
-
-def _cards(one: RollOutcome) -> list[str]:
-    if one.item:
-        return [str(one.item)]
-    if one.family is None or one.family_low is None or one.family_high is None:
-        return []
-    return [
-        f"{one.family}{at}"
-        for at in range(int(one.family_low), int(one.family_high) + 1)
-        if f"{one.family}{at}" not in one.family_except
-    ]
 
 
 def _player_tests(one: RollOutcome) -> list[str]:
@@ -181,7 +170,7 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
         states: dict[str, dict[tuple[str, ...], float]] = defaultdict(lambda: defaultdict(float))
         reads: set[str] = set()
         for one in outcomes:
-            cards = _cards(one)
+            cards = pack_cards(one)
             reads.update(_depends_on(source, test) for test in _player_tests(one))
             if all(_holds(test, at) for test in one.states):
                 for card in cards:
@@ -201,7 +190,7 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
              "given": _given(cards_held, card, given[card], chance.get(card, 0.0)),
              **({"states": [{"when": [_atom(source, test) for test in tested], "chance": share}
                             for tested, share in states[card].items()]} if states.get(card) else {})}
-            for card in dict.fromkeys([c for one in here for c in _cards(one)])
+            for card in dict.fromkeys([c for one in here for c in pack_cards(one)])
             if chance.get(card, 0.0) > 0 and source.item_name(card) != card
         ]
         same = next((one for one in found if one["cards"] == rows), None)
