@@ -34,6 +34,24 @@ The target is per file, not per list: each subject and repository is gone throug
 
 **Game knowledge spelled in more than one place is hardcoding too.** The maintainer's example (2026-10-27): `subjects/arcade.py`'s `_arcade_curve` maps the game's scaling functions (`add`, `decay`, `intervalAdd`) to a `Module:PerLevel` curve by hand. The same game knowledge is written three more times: `models/formula.py` (the evaluator, one lambda per function), `models/common/level_curve.py` (`LevelCurve` from a function name), and `core/wiki/curves.py` (`scaling_curve`, which says `intervalAdd` has no notation while Arcade publishes one; the copies already disagree). The fix: the game's scaling functions are known in one place (`models/formula.py` with `LevelCurve` built from it), a row's curve is its model's `bonus_curve` (`BonusCurved`), and one writer in `core/wiki/curves.py` turns a `LevelCurve` into the `Module:PerLevel` shape. Every subject publishes through it; `_arcade_curve`, `scaling_curve`'s own mapping and `bonuses.py`'s `intervalAdd` branch go. Search the package for every other spelling of a game function name, stat code, scaling kind or screen label outside its one home, and fold each the same way.
 
+**The hardcoding patterns, measured in `models/`, `repos/` and `subjects/` (2026-10-27), each with its one home.** The extended guard reports each pattern's count per area before and after.
+
+| Pattern | Count | Home instead |
+| --- | ---: | --- |
+| Typed numbers (module constants and inline values) | 370 declared, 3,118 inline package-wide | read, derived, or one constants file per place |
+| Copied game formulas | 28 in `ported_rules.toml` | rules facts the subject evaluates |
+| Game vocabulary spelled again (scaling functions, stat codes, screen labels) | e.g. 4 copies of the scaling functions | its one home (`models/formula.py`, the stat names, the screen's fact) |
+| Wiki file names typed (`"X.png"`) | 141 | the picture index (`PictureIndex`), never a typed file |
+| Regex over game text | 118 | a shape or the syntax tree where it reads code; one shared text reader where it reads a description |
+| Typed lists of names or labels (4+) | 76 | a section or fact; a wiki choice once, in its place |
+| Typed lookup tables (dicts of names) | 24 | a section, a fact, or one override file with evidence |
+| An id prefix tested (`startswith("Cards")`) | 16 | the item's own type or kind from the item data |
+| Nested numeric indexes into a table (`row[3][12]`) | 14 | `section_indexes` names, through the repository |
+| Time units typed (60, 3600, 86400) | 10 | one units module |
+| Wiki pages or anchors typed (`"Alchemy#Liquid_Shop"`) | 2+ | the page names override, or the place's page |
+| A specific game id compared | 1+ | a property of the row, never its id |
+| Lua modules typing game facts (world names, headers, captions) | see register H5 | a published list the module reads |
+
 What to do:
 
 - **The guard covers everything.** Extend `core/tools/checks/constants_scan.py` from module-level numbers in `subjects/` and `repos/` to every layer (`core/`, `facts/`, `models/`) and to inline literals in a value position (an argument, a comparison, a return, an arithmetic operand). A code anchor (a literal a shape matches in the game's code) is its own kind. Report the count per kind before changing anything.
