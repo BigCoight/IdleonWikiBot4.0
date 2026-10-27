@@ -92,6 +92,9 @@ TALENT_BOOK_CONDITIONS = Fact(
     name="talent_book_conditions",
     at=WHOLE_FILE,
     about="what the code checks before it hands a talent book over: a chat phrase, a kill, an island",
-    read=Join({"chat": CHAT, "kills": KILLS, "islands": ISLANDS}),
+    read=Join(
+        {"chat": CHAT, "kills": KILLS, "islands": ISLANDS},
+        some="no chat phrase, kill or island hands a talent book over",
+    ),
     gives=TalentBookConditionsRecord,
 )

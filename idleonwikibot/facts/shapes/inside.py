@@ -134,6 +134,8 @@ class Every(Around):
     covers: tuple[str, str] | None = None
     flat: bool = False
     distinct: bool = False
+    #: The one row, read once or more alike: other rows refuse.
+    one: bool = False
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
@@ -146,6 +148,11 @@ class Every(Around):
             rows = [row for at, row in enumerate(rows) if row not in rows[:at]]
         if self.flat:
             rows = [value for row in rows for value in row.values()]
+        if self.one:
+            once = [row for at, row in enumerate(rows) if row not in rows[:at]]
+            if len(once) != 1:
+                raise HoleRefused(f"`{text(node)[:60]}` holds {len(once)} ways of {self.describe()}, wanted one")
+            return once[0]
         if self.covers is not None:
             self._covered(node, {(code.start, code.end) for _row, binding in read for code in binding.values()})
         if len(rows) < self.least:
@@ -224,3 +231,26 @@ class Readings(Around):
 
     def describe(self) -> str:
         return "the code read as " + ", ".join(self.holes)
+
+
+@dataclass(frozen=True, slots=True)
+class Handed(Around):
+    """The hole's code handed, as the bundle's syntax, to ``reader`` -- a reader of
+    the extraction library called ``reader(code, behaviour, source)`` with the
+    prototype of the behaviour ``behaviour`` names: a reading the shapes do not
+    hold, kept where it is."""
+
+    reader: Any
+    behaviour: str
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+        # Imported here: the behaviours are read from the bundle's whole tree.
+        from idleonwikibot.core.extract.code_literals import behaviour_prototype
+
+        code = root.descendant_for_byte_range(node.start, node.end)
+        if code is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is in no node of the bundle")
+        return self.reader(code, behaviour_prototype(root, source, self.behaviour), source)
+
+    def describe(self) -> str:
+        return f"code read by {getattr(self.reader, '__name__', 'a reader')}"

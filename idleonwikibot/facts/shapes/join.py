@@ -55,8 +55,17 @@ class InBranch:
     block: str
     key: str
     read: Reader
+    #: The expression the branch returns as the dispatch scan finds it
+    #: (:func:`core.extract.code_literals.branch_value`), a branch the scan
+    #: refuses refused.
+    returned: bool = False
 
     def __call__(self, node: Node, source: bytes) -> Record:
+        if self.returned:
+            # Imported here: the dispatch scan reads the logic corpus's names.
+            from idleonwikibot.core.extract.code_literals import branch_value
+
+            return self.read(branch_value(function_body(node, source, self.block), source, self.key), source)
         return self.read(self.body(node, source), source)
 
     def body(self, node: Node, source: bytes) -> Node:
@@ -85,6 +94,8 @@ class Join:
     flat: bool = False
     #: Parts whose record is laid into the record in the part's place.
     spread: tuple[str, ...] = ()
+    #: Where given, the refusal when every part reads empty.
+    some: str | None = None
 
     def __call__(self, node: Node, source: bytes) -> Record:
         read: dict[str, Any] = {}
@@ -93,6 +104,8 @@ class Join:
                 read[name] = part(node, source)
             except FactNotFound as error:
                 raise FactNotFound(f"{name}: {error}") from error
+        if self.some is not None and not any(read.values()):
+            raise FactNotFound(self.some)
         if self.spread:
             read = {key: value for name, part in read.items()
                     for key, value in (part.items() if name in self.spread else [(name, part)])}
