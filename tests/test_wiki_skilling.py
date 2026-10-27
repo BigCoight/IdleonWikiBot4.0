@@ -10,7 +10,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
-from idleonwikibot.subjects import skilling
+from idleonwikibot.subjects.general.skills import skilling
 
 
 def _page(version: Version) -> dict[str, Any]:

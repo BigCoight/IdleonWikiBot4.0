@@ -48,15 +48,15 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
+from idleonwikibot.repos.general.maps.scene_picture_repo import ScenePictureRepo
+from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
-from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
-from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.subjects.area import PLACEHOLDERS
+from idleonwikibot.subjects.general.maps.area import PLACEHOLDERS
 
 #: Layout actors that are the map itself, not something placed on it.
 SCENERY_ONLY = frozenset({"Backgrounds", "StaticBG"})

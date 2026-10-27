@@ -8,7 +8,7 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import portal_requirements
+from idleonwikibot.subjects.general.maps import portal_requirements
 
 
 def test_the_portal_requirements_page_is_listed_once() -> None:
@@ -43,7 +43,9 @@ def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(cut: Callabl
 
 
 def test_every_character_lock_is_on_its_areas_row(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
+    from idleonwikibot.repos.general.maps.map_character_lock_repo import (
+        MapCharacterLockRepo,
+    )
 
     source = Source.for_version(cut(1))
     locks = {int(key): one.characters for key, one in source.repo(MapCharacterLockRepo).items()}

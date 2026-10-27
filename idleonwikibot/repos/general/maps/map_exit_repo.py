@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.misc.scene_portals import SCENE_PORTALS
-from idleonwikibot.models.misc.map_exit import MapExit
+from idleonwikibot.models.general.maps.map_exit import MapExit
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 
 #: How far a portal may stand from the exit it serves: the scene makes it a few
 #: pixels off the place `_PortalsXY` lists.

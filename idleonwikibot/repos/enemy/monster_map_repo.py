@@ -7,8 +7,8 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 
 
 class MonsterMapRepo(Repository[MapData]):

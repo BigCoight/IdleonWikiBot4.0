@@ -10,7 +10,7 @@ from idleonwikibot.models.world7.royal_outpost import RoyalOutpost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 
 #: The tables the rules read: every map's details, the kills set map by map,

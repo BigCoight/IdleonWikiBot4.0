@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any, TypeVar
 
-from idleonwikibot.models.misc.map_layout import (
+from idleonwikibot.models.general.maps.map_layout import (
     MapCreatedActor,
     MapLayer,
     MapLayout,

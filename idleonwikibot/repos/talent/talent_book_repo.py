@@ -70,13 +70,13 @@ from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.item.item_source_repo import (
     RESOURCES_SECTION,
     SCENE_PREFIX,
     SCENES_SECTION,
     rolled_chance,
 )
-from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo

@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.misc.scene_monsters import SCENE_PICTURES
-from idleonwikibot.models.misc.scene_monster import ScenePicture
+from idleonwikibot.models.general.maps.scene_monster import ScenePicture
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 
 
 class ScenePictureRepo(Repository[ScenePicture]):

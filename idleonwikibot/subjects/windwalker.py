@@ -44,13 +44,13 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_rules import CompassRules
 from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.

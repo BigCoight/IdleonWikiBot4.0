@@ -33,7 +33,7 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.weeklyboss.weekly_battle_rules import WeeklyBattleRules
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo

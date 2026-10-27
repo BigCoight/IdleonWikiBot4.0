@@ -19,15 +19,17 @@ from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
     EventShopUpgradeRepo,
 )
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
+from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
+    RandomEventRewardRepo,
+)
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
-from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo

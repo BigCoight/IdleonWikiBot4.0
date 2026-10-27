@@ -15,7 +15,7 @@ from idleonwikibot.models.npcs.npc_place import PlacementEvidence
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
-from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.npcs.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.subjects._core.shared import name_key

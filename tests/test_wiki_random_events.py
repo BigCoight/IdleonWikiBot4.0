@@ -9,7 +9,7 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.random_events import RandomEvents
+from idleonwikibot.subjects.general.random_events.random_events import RandomEvents
 
 
 def test_the_random_events_page_is_listed_once() -> None:

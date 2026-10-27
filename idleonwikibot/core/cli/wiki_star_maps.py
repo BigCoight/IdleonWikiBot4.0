@@ -39,7 +39,7 @@ from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.world_maps import Picture
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )

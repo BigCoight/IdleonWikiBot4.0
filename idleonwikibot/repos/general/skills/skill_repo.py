@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.skill import Skill
+from idleonwikibot.models.general.skills.skill import Skill
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

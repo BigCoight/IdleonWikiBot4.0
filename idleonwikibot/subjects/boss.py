@@ -51,7 +51,7 @@ from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
 from idleonwikibot.subjects._core.shared import multiplier
 

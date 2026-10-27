@@ -8,8 +8,8 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
-from idleonwikibot.subjects import worlds
+from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
+from idleonwikibot.subjects.general.maps import worlds
 
 
 def _areas(version: Version) -> dict[str, list[dict[str, Any]]]:

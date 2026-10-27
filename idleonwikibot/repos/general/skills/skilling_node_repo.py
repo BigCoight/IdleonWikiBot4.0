@@ -7,13 +7,13 @@ from collections.abc import Callable
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import HARVEST_RULES
-from idleonwikibot.models.world1.skilling_node import SkillingNode
+from idleonwikibot.models.general.skills.skilling_node import SkillingNode
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
 
 CHANCE = "ChanceToHarvest"
 

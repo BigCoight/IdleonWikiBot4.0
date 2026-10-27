@@ -8,11 +8,9 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import (
-    skilling,
-    star_signs,
-)
+from idleonwikibot.subjects import star_signs
 from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.general.skills import skilling
 from idleonwikibot.subjects.mechanics import Mechanics
 from idleonwikibot.subjects.research import Research
 

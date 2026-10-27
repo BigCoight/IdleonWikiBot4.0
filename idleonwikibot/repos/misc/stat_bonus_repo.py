@@ -37,7 +37,7 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import all_repositories
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 
 #: A rule is a stat when this many of its own terms read game rows. One is
 #: enough: Gaming's evolution chance reads one row (a crop scientist bonus)

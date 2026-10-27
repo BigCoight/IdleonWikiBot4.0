@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models.misc.map_name import MapName
+from idleonwikibot.models.general.maps.map_name import MapName
 
 
 class SceneSpawn(Model):

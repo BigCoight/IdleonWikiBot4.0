@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
+from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 
 

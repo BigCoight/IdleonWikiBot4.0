@@ -18,8 +18,8 @@ from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo

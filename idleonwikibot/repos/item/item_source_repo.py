@@ -60,6 +60,11 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
+    RandomEventRewardRepo,
+)
+from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
@@ -79,9 +84,7 @@ from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
-from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
@@ -89,7 +92,6 @@ from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
-from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,

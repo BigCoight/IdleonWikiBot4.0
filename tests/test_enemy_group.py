@@ -25,9 +25,9 @@ from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.enemy_nav_repo import EnemyNavRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
+from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 
 BuildVersion = Callable[..., Version]
 

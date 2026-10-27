@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -111,8 +111,8 @@ def test_the_tables_it_joins_are_still_published_themselves() -> None:
     # carrying nine other fields, and a consumer importing one of these by name
     # keeps working.
     from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
-    from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-    from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
+    from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+    from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 
     # The scene join is optional: a build older than `MapMainNPC` has maps and
     # no scenes.

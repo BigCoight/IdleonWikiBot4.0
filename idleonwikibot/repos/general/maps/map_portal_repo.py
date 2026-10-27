@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.misc.map_info import MapInfo
+from idleonwikibot.models.general.maps.map_info import MapInfo
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

@@ -20,8 +20,8 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )

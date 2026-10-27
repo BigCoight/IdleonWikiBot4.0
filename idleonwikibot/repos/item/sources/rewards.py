@@ -24,9 +24,11 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
+    from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
+        RandomEventRewardRepo,
+    )
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
     from idleonwikibot.repos.item.sources import Found, Namer
-    from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
     from idleonwikibot.repos.talent.talent_repo import TalentRepo

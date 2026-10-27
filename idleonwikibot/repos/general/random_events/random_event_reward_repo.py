@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.random_event_reward import RandomEventReward
+from idleonwikibot.models.general.random_events.random_event_reward import (
+    RandomEventReward,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo

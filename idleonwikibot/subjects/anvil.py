@@ -34,6 +34,7 @@ from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSo
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.anvil_recipe_source_repo import (
@@ -41,7 +42,6 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     AnvilRecipeSourceRepo,
 )
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
-from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.subjects._core.shared import chance_text
 

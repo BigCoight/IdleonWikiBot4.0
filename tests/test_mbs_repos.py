@@ -10,9 +10,9 @@ import pytest
 
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.behaviour_repo import BehaviourRepo
 from idleonwikibot.repos.misc.game_attribute_repo import GameAttributeRepo
-from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 
 MAP = {
     "id": 3,

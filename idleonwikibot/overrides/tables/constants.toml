@@ -549,57 +549,57 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_exit_repo:NEAR"
+key = "idleonwikibot.repos.general.maps.map_exit_repo:NEAR"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_exit_repo:NO_REQUIREMENT"
+key = "idleonwikibot.repos.general.maps.map_exit_repo:NO_REQUIREMENT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:CROWD"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:CROWD"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:DRAWN_BELOW"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:DRAWN_BELOW"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:LABEL"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:LABEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_UNLOCK_ONLY"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:LABEL_UNLOCK_ONLY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_WIDTH"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:LABEL_WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.map_portal_repo:MapPortalRepo"
+check = "idleonwikibot.repos.general.maps.map_portal_repo:MapPortalRepo"
 note = "layout: the repository records a problem when a build's list or row does not have this width"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_X"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:LABEL_X"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_Y"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:LABEL_Y"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.map_portal_repo:PORTALS"
+key = "idleonwikibot.repos.general.maps.map_portal_repo:PORTALS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -846,7 +846,7 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world1.skilling_node_repo:MORE_ITEMS"
+key = "idleonwikibot.repos.general.skills.skilling_node_repo:MORE_ITEMS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1647,7 +1647,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.area:PICTURE"
+key = "idleonwikibot.subjects.general.maps.area:PICTURE"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1891,7 +1891,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.portal_requirements:LOCKED_PORTAL"
+key = "idleonwikibot.subjects.general.maps.portal_requirements:LOCKED_PORTAL"
 kind = "pending"
 
 [[constant]]

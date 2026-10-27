@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.map_name import MapName
+from idleonwikibot.models.general.maps.map_name import MapName
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
