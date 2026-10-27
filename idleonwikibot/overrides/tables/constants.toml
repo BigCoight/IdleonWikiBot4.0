@@ -244,19 +244,19 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.item.card_drop_chance_repo:DUNGEON_CHANCE"
+key = "idleonwikibot.repos.cards.card_drop_chance_repo:DUNGEON_CHANCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CARDS"
+key = "idleonwikibot.repos.cards.card_drop_chance_repo:POOL_CARDS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CHANCES"
+key = "idleonwikibot.repos.cards.card_drop_chance_repo:POOL_CHANCES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -358,7 +358,7 @@ check = "idleonwikibot.repos.misc.ballot_bonus_repo:BallotBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.card_pack_card_repo:PASS_PROBE"
+key = "idleonwikibot.repos.cards.card_packs.card_pack_card_repo:PASS_PROBE"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 

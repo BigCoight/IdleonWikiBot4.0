@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.card_packs import CARD_PACKS
 from idleonwikibot.facts.roll_leaf import outcome_fields
-from idleonwikibot.models.misc.card_pack_outcome import CardPackOutcome
+from idleonwikibot.models.cards.card_packs.card_pack_outcome import CardPackOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 

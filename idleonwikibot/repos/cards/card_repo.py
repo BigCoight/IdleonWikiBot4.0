@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.card.card import Card
+from idleonwikibot.models.cards.card import Card
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import card_sets, is_placeholder

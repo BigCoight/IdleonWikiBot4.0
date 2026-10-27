@@ -29,11 +29,11 @@ from idleonwikibot.models.item.specific.weapon_item import WeaponItem
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
 )
-from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
 from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo

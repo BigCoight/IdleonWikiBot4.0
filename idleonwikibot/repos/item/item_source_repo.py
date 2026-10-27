@@ -45,7 +45,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
+from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
@@ -57,7 +59,6 @@ from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
-from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.sources import (
@@ -71,7 +72,6 @@ from idleonwikibot.repos.item.sources.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
-from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
 from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo

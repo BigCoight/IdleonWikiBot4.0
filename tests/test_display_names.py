@@ -20,7 +20,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo

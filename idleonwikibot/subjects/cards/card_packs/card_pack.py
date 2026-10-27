@@ -39,9 +39,9 @@ from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos._core.overrides import save_indexes
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.card.card_repo import CardRepo
-from idleonwikibot.repos.misc.card_pack_card_repo import pack_cards
-from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
+from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import pack_cards
+from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.subjects._core.shared import chance_text
 

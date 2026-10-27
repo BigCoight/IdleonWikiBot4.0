@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.item.card_drop_chance import CardDropChance
+from idleonwikibot.models.cards.card_drop_chance import CardDropChance
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 
 #: Which lists of a `FishPools` entry hold the cards and their chances. The

@@ -20,7 +20,7 @@ from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
     from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
-    from idleonwikibot.repos.card.card_repo import CardRepo
+    from idleonwikibot.repos.cards.card_repo import CardRepo
     from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
     from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
     from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo

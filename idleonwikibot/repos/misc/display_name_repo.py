@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
-from idleonwikibot.models.card.card import Card
+from idleonwikibot.models.cards.card import Card
 from idleonwikibot.models.misc.display_name import DecidedBy, DisplayName
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader

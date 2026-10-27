@@ -46,7 +46,7 @@ from idleonwikibot.repos._core.overrides import (
 )
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules import EnemyRules

@@ -8,12 +8,12 @@ from typing import Any
 
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.models.misc.card_pack_card import CardPackCard
+from idleonwikibot.models.cards.card_packs.card_pack_card import CardPackCard
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
+from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 

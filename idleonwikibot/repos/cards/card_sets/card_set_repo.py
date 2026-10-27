@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.misc.card_set import CardSet
+from idleonwikibot.models.cards.card_sets.card_set import CardSet
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import card_sets
 from idleonwikibot.repos._core.places import Place

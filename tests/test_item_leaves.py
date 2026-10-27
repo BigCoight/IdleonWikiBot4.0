@@ -17,9 +17,9 @@ import pytest
 from idleonwikibot.models.item.trap_box import TrapBox
 from idleonwikibot.repos._core.places import world_names
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
-from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
