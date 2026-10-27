@@ -25,6 +25,9 @@ The maintainer, 2026-10-27, on `arcade_beyond`: a subject's validation and build
 - **Joins rename clashing fields** (`Join(..., rename=…)`).
 - **Proven per subject** with `output-compare`; tests follow `standards/merge_review.md` ("How a worker tests").
 
+- **Row models sit at the top of their subject's file** (maintainer, 2026-10-27): no `rows.py` in every folder. A subject file past 400 lines splits into modules named for what they hold (`arcade_bonus_rows.py`), never `rows.py`.
+- **No `Any` in a row model** (maintainer): every field a real type; a curve is a `LevelCurve` or its typed published shape.
+
 ## Order
 
 Built first on three subjects (Arcade, a table-heavy one, a bonus list) and shown to the maintainer for sign-off; then one subject per commit.
