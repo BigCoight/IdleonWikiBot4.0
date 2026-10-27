@@ -30,7 +30,7 @@ from idleonwikibot.repos._core.overrides import maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
-from idleonwikibot.repos.misc.star_chart_constellation_repo import (
+from idleonwikibot.repos.world_1.star_signs.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )
 

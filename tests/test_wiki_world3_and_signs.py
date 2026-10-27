@@ -8,7 +8,7 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import star_signs
+from idleonwikibot.subjects.world_1.star_signs import star_signs
 from idleonwikibot.subjects.worship import Worship, _prayers
 
 

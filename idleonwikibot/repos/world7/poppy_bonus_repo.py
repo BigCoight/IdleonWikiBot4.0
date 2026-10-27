@@ -6,7 +6,7 @@ from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world7.poppy_bonus import PoppyBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world7.orion_bonus_repo import PANEL
+from idleonwikibot.repos.world_1.orion.orion_bonus_repo import PANEL
 
 #: The `Owlz` rows holding Poppy's bonuses. The panel draws rows 9 to 16: row 9
 #: is the fish rate, and the seven after it are the bonuses the game's

@@ -15,13 +15,15 @@ from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
-    from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
     from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
-    from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
     from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
+    from idleonwikibot.repos.world_1.anvil.anvil_production_repo import (
+        AnvilProductionRepo,
+    )
+    from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+    from idleonwikibot.repos.world_1.forge.forge_material_repo import ForgeOreRepo
 
 
 def recipes(anvil_recipes: AnvilRecipeRepo, found: Found) -> None:

@@ -163,7 +163,7 @@ def titlecase(text: str) -> str:
     ``capwords`` capitalises the first *character* of each word, which is right
     here: changing it to the first letter would turn ``4th Anniversary`` into
     ``4Th Anniversary`` in 324 exported strings. Callers whose text starts with
-    punctuation strip it first -- see `models/item/statue.py`.
+    punctuation strip it first -- see `models/world_1/statues/statue.py`.
     """
     return string.capwords(despace(text))
 

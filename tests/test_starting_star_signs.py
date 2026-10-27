@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
 SIGNS = 'a.engine.getGameAttribute("StarSignsUnlocked")'
 

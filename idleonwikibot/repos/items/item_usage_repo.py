@@ -12,9 +12,7 @@ from idleonwikibot.models.items.uses import ItemUsage, ItemUses
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import (
     VIALS,
     AlchemyBubbleRepo,
@@ -29,6 +27,8 @@ from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
+from idleonwikibot.repos.world_1.anvil.anvil_point_cost_facts import AnvilPointCostFacts
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 
 
 def _vials_cauldron(drawn: CauldronNamesRecord | None) -> str:

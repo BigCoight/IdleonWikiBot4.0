@@ -256,12 +256,12 @@ def test_the_generator_still_writes_the_same_files(
             entries=12,
         )
     )
-    model = (tmp_path / "models/world1/bribe.py").read_text(encoding="utf-8")
+    model = (tmp_path / "models/world_1/bribes/bribe.py").read_text(encoding="utf-8")
     assert "name: DisplayText = column(0)" in model
     assert "cost: Count = column(1)" in model
     assert 'match_on = "name"' in model
 
-    repo = (tmp_path / "repos/world1/bribe_repo.py").read_text(encoding="utf-8")
+    repo = (tmp_path / "repos/world_1/bribes/bribe_repo.py").read_text(encoding="utf-8")
     assert 'sections = ("BribeDescriptions",)' in repo
     assert "self.add(str(row.name), row)" in repo
 
@@ -294,8 +294,8 @@ def test_generated_files_import_from_the_package(
         )
     )
     written = [
-        tmp_path / "models/world1/bribe.py",
-        tmp_path / "repos/world1/bribe_repo.py",
+        tmp_path / "models/world_1/bribes/bribe.py",
+        tmp_path / "repos/world_1/bribes/bribe_repo.py",
     ]
     for path in written:
         source = path.read_text(encoding="utf-8")

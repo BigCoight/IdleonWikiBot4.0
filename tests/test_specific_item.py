@@ -14,12 +14,12 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.models._core.definition import ItemDefinition, MissingBlock
-from idleonwikibot.models.item.statue import StatueData
 from idleonwikibot.models.items.armour_item import ArmourItem
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.keychain_item import KeychainItem
 from idleonwikibot.models.items.obol_item import ObolItem
 from idleonwikibot.models.items.stone_item import StoneItem
+from idleonwikibot.models.world_1.statues.statue import StatueData
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo

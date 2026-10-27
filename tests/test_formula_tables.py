@@ -12,7 +12,6 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
     ArcaneCrystalStepFacts,
 )
-from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
@@ -40,6 +39,9 @@ from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashell
 from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
 from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
 from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
+from idleonwikibot.repos.world_1.dungeons.dungeon_party_drop_facts import (
+    DungeonPartyDropFacts,
+)
 
 
 def test_liquid_shop(cut_build: Version) -> None:

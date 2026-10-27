@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.dungeons.flurbo_shop_locks import read_flurbo_shop_locks
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.dungeons import Dungeons
+from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 
 ROW = "c.asNumber(this._GenINFO[84])"
 CHAIN = (f'4>{ROW}?this._DT="Honestly":9>{ROW}?this._DT="Max_Lv_"+Math.round(60+10*({ROW}-4))+"+_first":'

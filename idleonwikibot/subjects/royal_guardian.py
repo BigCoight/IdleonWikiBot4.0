@@ -33,15 +33,15 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
-from idleonwikibot.repos.item.statue import Statue
-from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
-from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 from idleonwikibot.repos.world7.orblet_market_upgrade import OrbletMarketUpgrade
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
+from idleonwikibot.repos.world_1.statues.statue import Statue
+from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.world_1.statues.statue_repo import StatueRepo
 
 #: Where the Orblet Shop's rule stops flooring its price.
 FLOORED_BELOW = 1e6

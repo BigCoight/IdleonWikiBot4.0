@@ -69,7 +69,6 @@ from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
@@ -95,6 +94,9 @@ from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionF
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
+from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
+    DungeonFlurboShopRepo,
+)
 
 #: The item every talent book is.
 BOOK = "TalentBook1"

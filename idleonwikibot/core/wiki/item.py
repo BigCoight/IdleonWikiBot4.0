@@ -37,10 +37,10 @@ from idleonwikibot.models.items.stone_item import StoneItem
 from idleonwikibot.models.items.tool_item import ToolItem
 from idleonwikibot.models.items.weapon_item import WeaponItem
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.items.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.world_1.anvil.anvil_production_repo import AnvilProductionRepo
 
 #: Which template opens the page, for the kinds that are not an item box.
 HEADS: dict[str, str] = {

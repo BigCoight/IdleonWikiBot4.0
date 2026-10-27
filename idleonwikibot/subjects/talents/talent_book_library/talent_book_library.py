@@ -34,11 +34,11 @@ from idleonwikibot.repos.items.equipment_sets.equipment_set_repo import Equipmen
 from idleonwikibot.repos.talents.talent_book_library.talent_book_level_facts import (
     TalentBookLevelFacts,
 )
-from idleonwikibot.repos.world1.bribe_repo import BribeRepo
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
+from idleonwikibot.repos.world_1.bribes.bribe_repo import BribeRepo
 from idleonwikibot.subjects.atom_collider import _cap as atom_most
 
 #: An artifact's tiers past the first, each multiplying its main bonus by one more.

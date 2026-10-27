@@ -9,7 +9,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.owl_upgrade import OwlUpgrade, upgrade_from_row
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world7.orion_upgrade_repo import POPPY_STARTS_AT
+from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import POPPY_STARTS_AT
 
 
 class PoppyUpgradeRepo(Repository[OwlUpgrade]):

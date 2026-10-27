@@ -24,11 +24,11 @@ from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 
 #: A colosseum chest, by the game's own id: the tier is a letter and the trailing
 #: digit is which colosseum drops it.

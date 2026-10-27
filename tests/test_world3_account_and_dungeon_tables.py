@@ -18,8 +18,6 @@ from idleonwikibot.repos.account.character_slots.character_slot_repo import (
     CharacterSlotRepo,
 )
 from idleonwikibot.repos.account.tome.tome_bonus_repo import TomeBonusRepo
-from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
-from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
     EventShopUpgradeRepo,
 )
@@ -28,7 +26,6 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
-from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
@@ -46,6 +43,9 @@ from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
+from idleonwikibot.repos.world_1.dungeons.dungeon_job_repo import DungeonJobRepo
+from idleonwikibot.repos.world_1.dungeons.dungeon_room_repo import DungeonRoomRepo
+from idleonwikibot.repos.world_1.forge.forge_upgrade_repo import ForgeUpgradeRepo
 
 
 @pytest.fixture(scope="module")

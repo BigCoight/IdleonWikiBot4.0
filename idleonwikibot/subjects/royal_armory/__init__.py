@@ -18,11 +18,11 @@ from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.item.statue import Statue
-from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
 from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
+from idleonwikibot.repos.world_1.statues.statue import Statue
+from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.subjects._core.shared import name_key, price
 from idleonwikibot.subjects.royal_armory.fills import Shelves, filled
 

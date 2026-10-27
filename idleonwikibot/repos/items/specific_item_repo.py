@@ -31,15 +31,15 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
-    DungeonKeychainBonusRepo,
-)
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
-from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
-from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 from idleonwikibot.repos.items.storage_order_repo import StorageOrderRepo
+from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo import (
+    DungeonKeychainBonusRepo,
+)
+from idleonwikibot.repos.world_1.stamps.stamp_description_repo import StampDescriptionRepo
+from idleonwikibot.repos.world_1.statues.statue_repo import StatueRepo
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.

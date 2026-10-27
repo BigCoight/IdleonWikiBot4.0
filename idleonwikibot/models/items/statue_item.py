@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Self
 
 from idleonwikibot.models._core.definition import ItemDefinition
-from idleonwikibot.models.item.statue import StatueData
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.bonus_item import BonusItem
+from idleonwikibot.models.world_1.statues.statue import StatueData
 
 
 class StatueItem(BonusItem):

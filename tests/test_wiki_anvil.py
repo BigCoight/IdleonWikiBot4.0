@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import anvil
+from idleonwikibot.subjects.world_1.anvil import anvil
 
 
 def _recipe(tabs: list[dict[str, Any]], item: str) -> dict[str, Any]:

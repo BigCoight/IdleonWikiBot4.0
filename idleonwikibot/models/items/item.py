@@ -6,10 +6,10 @@ from pydantic import SerializeAsAny
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, ShippedName
-from idleonwikibot.models.item.recipe import Recipe
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
 from idleonwikibot.models.items.item_source import ItemSource
+from idleonwikibot.models.world_1.anvil.recipe import Recipe
 
 
 class Item(Model):

@@ -22,12 +22,12 @@ from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRep
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
-from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
-from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
+from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
+from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import OrionUpgradeRepo
 
 
 class TestMineheadOpponents:

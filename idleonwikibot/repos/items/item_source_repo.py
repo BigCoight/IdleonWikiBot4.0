@@ -52,11 +52,6 @@ from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
-from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
-    DungeonKeychainBonusRepo,
-)
-from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
@@ -69,8 +64,6 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.items import crafted, drops, opened, rewards, shops
@@ -81,13 +74,11 @@ from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
-from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
@@ -100,6 +91,17 @@ from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
 )
+from idleonwikibot.repos.world_1.anvil.anvil_production_repo import AnvilProductionRepo
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.world_1.dungeons.dungeon_kill_facts import DungeonKillFacts
+from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
+    DungeonFlurboShopRepo,
+)
+from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo import (
+    DungeonKeychainBonusRepo,
+)
+from idleonwikibot.repos.world_1.forge.forge_material_repo import ForgeOreRepo
+from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]

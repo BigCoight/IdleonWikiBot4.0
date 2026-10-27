@@ -20,12 +20,6 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
         TaskShopUpgradeRepo,
     )
-    from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import (
-        DungeonFlurboShopRepo,
-    )
-    from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
-        DungeonKeychainBonusRepo,
-    )
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
     from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -34,6 +28,12 @@ if TYPE_CHECKING:
         AlchemyLiquidShopCostRepo,
     )
     from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
+    from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
+        DungeonFlurboShopRepo,
+    )
+    from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo import (
+        DungeonKeychainBonusRepo,
+    )
 
 #: The weekly boss shop's two halves. Only the second sells items -- the first is
 #: interface skins whose `internal_name` is `UImain_a` and not an item at all --

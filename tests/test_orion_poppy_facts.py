@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world7.mega_rewards import read_mega_rewards
 from idleonwikibot.facts.world7.orion_poppy_bonuses import read_bonuses
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
-from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
+from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts
+from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
 
 ACCOUNT = 'a.engine.getGameAttribute("OptionsListAccount")'
 MULTIPLIERS = '(1+m._customBlock_Thingies("LegendPTS_bonus",26,0)/100)'

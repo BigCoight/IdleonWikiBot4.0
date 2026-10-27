@@ -13,13 +13,13 @@ from collections.abc import Callable
 from idleonwikibot.models._core.tiered_upgrade import TieredUpgrade, VaultUpgrade
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.misc.star_chart_constellation_repo import (
-    StarChartConstellationRepo,
-)
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world_1.star_signs.star_chart_constellation_repo import (
+    StarChartConstellationRepo,
+)
 
 BuildVersion = Callable[..., Version]
 

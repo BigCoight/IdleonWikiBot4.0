@@ -10,7 +10,6 @@ from __future__ import annotations
 from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
-from idleonwikibot.repos.dungeons.dungeon_item_repo import DungeonItemRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_trial_repo import WorshipTrialRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
@@ -19,7 +18,10 @@ from idleonwikibot.repos.world5.hole.monument_repo import MonumentRepo
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
-from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
+from idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo import (
+    DungeonItemRepo,
+)
+from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import OrionUpgradeRepo
 
 
 class TestWorshipTrials:

@@ -40,11 +40,11 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
 from idleonwikibot.repos._core.reads import Reads, recording
-from idleonwikibot.subjects import item_recipe
 from idleonwikibot.subjects.enemies import enemy
 from idleonwikibot.subjects.items import item, item_extras, item_source, item_uses
 from idleonwikibot.subjects.npcs import npc, npc_dialogue
 from idleonwikibot.subjects.npcs.quests import quest
+from idleonwikibot.subjects.world_1.anvil import item_recipe
 
 #: What a page this project may send has to be called. The wiki's own
 #: convention for a Lua module's data, and the check below leans on it.

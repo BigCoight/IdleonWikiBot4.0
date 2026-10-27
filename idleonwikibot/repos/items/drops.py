@@ -21,7 +21,6 @@ from idleonwikibot.models.items.item_source import ItemSource
 if TYPE_CHECKING:
     from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
     from idleonwikibot.repos.cards.card_repo import CardRepo
-    from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
     from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
     from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
     from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
@@ -29,6 +28,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
+    from idleonwikibot.repos.world_1.dungeons.dungeon_kill_facts import DungeonKillFacts
 
 #: The drop kinds that name an item. A card is an item -- `CardsA0` is in the
 #: item tables -- but a coin, a link to another table and the packed codes for a

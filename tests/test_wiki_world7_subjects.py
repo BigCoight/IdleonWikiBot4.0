@@ -19,9 +19,9 @@ from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.coral_reef import CoralReef
 from idleonwikibot.subjects.legend_talents import LegendTalents
 from idleonwikibot.subjects.minehead import Minehead
-from idleonwikibot.subjects.orion import Orion
 from idleonwikibot.subjects.poppy import Poppy
 from idleonwikibot.subjects.research import Research
+from idleonwikibot.subjects.world_1.orion.orion import Orion
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.

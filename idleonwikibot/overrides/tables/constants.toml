@@ -38,142 +38,142 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_CHANCE"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:CARD_CHANCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_VALUE"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:CARD_VALUE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:COINS"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:COINS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT1"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:CREDIT1"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT2"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:CREDIT2"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:DAMAGE"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:DAMAGE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:HEALTH"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:HEALTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:ITEM_CHANCE"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo:ITEM_CHANCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BASE"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:BASE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BONUS"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:BONUS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:DESC"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:DESC"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:INCREMENT"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:INCREMENT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:LEVEL_TEXT"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:LEVEL_TEXT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:MAX_LEVEL"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:MAX_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:NAME"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_item_repo:RARITY"
+key = "idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo:RARITY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_party_drop_facts:SIZES"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_party_drop_facts:SIZES"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:BACKGROUND"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:BACKGROUND"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:PASS"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:PASS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:SCORES"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:SCORES"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:UNREACHABLE"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:UNREACHABLE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:VIEW"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW_WIDTH"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:VIEW_WIDTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.dungeons.dungeon_room_repo:WAZAM"
+key = "idleonwikibot.repos.world_1.dungeons.dungeon_room_repo:WAZAM"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -633,31 +633,31 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.star_sign_repo:UI_COST"
+key = "idleonwikibot.repos.world_1.star_signs.star_sign_repo:UI_COST"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.star_sign_repo:UI_INDEX"
+key = "idleonwikibot.repos.world_1.star_signs.star_sign_repo:UI_INDEX"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.star_sign_repo:UI_PREVIOUS"
+key = "idleonwikibot.repos.world_1.star_signs.star_sign_repo:UI_PREVIOUS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.star_sign_repo:UI_X"
+key = "idleonwikibot.repos.world_1.star_signs.star_sign_repo:UI_X"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.star_sign_repo:UI_Y"
+key = "idleonwikibot.repos.world_1.star_signs.star_sign_repo:UI_Y"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1572,19 +1572,19 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.orion_bonus_repo:ORION_BONUS_ROWS"
+key = "idleonwikibot.repos.world_1.orion.orion_bonus_repo:ORION_BONUS_ROWS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.orion_bonus_repo:PANEL"
+key = "idleonwikibot.repos.world_1.orion.orion_bonus_repo:PANEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.orion_upgrade_repo:POPPY_STARTS_AT"
+key = "idleonwikibot.repos.world_1.orion.orion_upgrade_repo:POPPY_STARTS_AT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1720,7 +1720,7 @@ kind = "wiki-choice"
 note = "how many promotions the wiki's table draws past the game's rows"
 
 [[constant]]
-key = "idleonwikibot.subjects.colosseum:PER_ROW"
+key = "idleonwikibot.subjects.world_1.colosseum.colosseum:PER_ROW"
 kind = "wiki-choice"
 note = "how many monsters a row of the wiki's wave table holds, as the waves screen lays them out"
 
@@ -1746,7 +1746,7 @@ key = "idleonwikibot.subjects.coral_reef:PILLAR"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.dungeon:NO_CARD"
+key = "idleonwikibot.subjects.world_1.dungeons.dungeon:NO_CARD"
 kind = "pending"
 
 [[constant]]
@@ -1762,7 +1762,7 @@ key = "idleonwikibot.subjects.farming:EXOTIC_HALF"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.forging:EXAMPLE_BARS"
+key = "idleonwikibot.subjects.world_1.forge.forging:EXAMPLE_BARS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 

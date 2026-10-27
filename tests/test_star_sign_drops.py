@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.star_sign_drops import read_star_sign_drops
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
 KEY = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.StarSigns.h.{})'
 NUMBER = 'a.engine.getGameAttribute("DummyNumber")'

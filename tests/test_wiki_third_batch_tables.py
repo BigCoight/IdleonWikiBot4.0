@@ -8,11 +8,11 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import star_signs
 from idleonwikibot.subjects.account.character_slots.mechanics import Mechanics
 from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.general.skills import skilling
 from idleonwikibot.subjects.research import Research
+from idleonwikibot.subjects.world_1.star_signs import star_signs
 
 
 def test_constellations(cut: Callable[..., Version]) -> None:

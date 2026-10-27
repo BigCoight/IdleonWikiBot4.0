@@ -9,7 +9,7 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.dungeon_items import DungeonItems, _items
+from idleonwikibot.subjects.world_1.dungeons.dungeon_items import DungeonItems, _items
 
 
 def test_the_subject_is_declared_once() -> None:

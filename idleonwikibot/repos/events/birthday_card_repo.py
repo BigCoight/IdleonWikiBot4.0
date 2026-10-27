@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.facts.item.birthday_card import BIRTHDAY_CARD
 from idleonwikibot.models.events.birthday_card_drop import BirthdayCardDrop
-from idleonwikibot.models.item.anvil_recipe_source import RecipeSourceKind
+from idleonwikibot.models.world_1.anvil.anvil_recipe_source import RecipeSourceKind
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
-from idleonwikibot.repos.item.anvil_recipe_source_repo import (
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_source_repo import (
     RECIPE_ITEM,
     AnvilRecipeSourceRepo,
 )

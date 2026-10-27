@@ -28,7 +28,7 @@ def test_each_catching_node_is_named_by_its_nest(cut: Callable[..., Version]) ->
 
 
 def test_each_enhancer_tier_is_named_by_its_item(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.dungeons import Dungeons
+    from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 
     rows = Dungeons(Source.for_version(build := cut()), build.version).enhancer_rows()
     assert {one["tier"]: one["type_name"] for one in rows} == {

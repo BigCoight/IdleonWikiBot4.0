@@ -6,8 +6,8 @@ from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
 from idleonwikibot.models.account.merit_shops.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
+from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 
 #: The respawn merits, by shop and position, and the `RANDOlist` entry naming
 #: the monsters each covers. `MonsterRespawnTimeReset` divides those monsters'
