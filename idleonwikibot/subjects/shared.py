@@ -6,6 +6,15 @@ subject's module.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+from idleonwikibot.repos.server.tournament_shop_history_repo import (
+    TournamentShopHistoryRepo,
+)
+
+if TYPE_CHECKING:
+    from idleonwikibot.core.wiki.subject import Subject
+
 import math
 import re
 from fractions import Fraction
@@ -13,6 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -229,3 +239,9 @@ def cost_item(items: ItemRepo, prefix: str, cost_type: float) -> dict[str, str]:
     item_id = f"{prefix}{int(cost_type)}"
     item = items.get(item_id)
     return {"id": item_id, "name": spaced(item.display_name) if item is not None else item_id}
+
+
+def tournament_shop_update(subject: Subject) -> dict[str, Any]:
+    """How often the Tournament shop's readings are taken and the newest one
+    (:mod:`core.wiki.schedule`). A subject's ``update_values``."""
+    return update_values(one.taken for one in subject.source.repo(TournamentShopHistoryRepo).as_list)
