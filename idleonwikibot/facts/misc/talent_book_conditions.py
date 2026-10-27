@@ -37,8 +37,8 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.models._core.base import Model
 
 BOOK = "TalentBook1"
-NUMBER = Number(0, 1e12)
-COUNT = Int(0, 10**9)
+NUMBER = Number()
+COUNT = Int()
 #: A phrase compared, as typed or upper-cased.
 PHRASES = (("$phrase == $_._ChatBubbleText", {"phrase": Text()}),
            ("$phrase == $_._ChatBubbleText.toUpperCase()", {"phrase": Text()}))

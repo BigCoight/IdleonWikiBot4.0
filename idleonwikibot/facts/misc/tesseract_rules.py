@@ -62,9 +62,9 @@ TESSERACT_RULES = Fact(
             Same('100 * ($cosmos_base + ArcaneType("ArcaneUpgBonus", 40, 0) / 100)'),
         ),
         holes={
-            "prisma_base": Number(0, 1e9), "prisma_growth": Number(0, 100), "prisma_mult_cap": Number(0, 1000),
-            "prisma_mult_base": Number(0, 1000), "charge_floor": Number(0, 1e6), "charge_start": Number(0, 1e6),
-            "charge_bonus_cap": Number(0, 1e6), "tenteyecle_talent": Int(0, 10_000), "cosmos_base": Number(0, 1e6),
+            "prisma_base": Number(), "prisma_growth": Number(), "prisma_mult_cap": Number(),
+            "prisma_mult_base": Number(), "charge_floor": Number(), "charge_start": Number(),
+            "charge_bonus_cap": Number(), "tenteyecle_talent": Int(), "cosmos_base": Number(),
         },
         record=_record,
     ),

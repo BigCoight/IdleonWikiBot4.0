@@ -132,6 +132,8 @@ class Pieces:
     #: The record from the holes' values, given in the order ``holes`` lists
     #: them; None is the values themselves.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    #: Holes read to confirm the code, and left out of the record.
+    checks: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
@@ -139,6 +141,8 @@ class Pieces:
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+        if set(self.checks) - set(self.holes):
+            raise ValueError(f"checks names {sorted(set(self.checks) - set(self.holes))}, which are not holes")
         for piece in self.pieces:
             if isinstance(piece, Each) and piece.arms is not None and piece.arms not in holes_in(pattern(piece.pattern)):
                 raise ValueError(f"arms names {piece.arms}, which is not a hole of {piece.pattern!r}")
@@ -181,6 +185,8 @@ class Pieces:
         }
         record: dict[str, Any] = {}
         for name, hole in self.holes.items():
+            if name in self.checks:
+                continue
             piece = rows.get(name)
             if piece is not None and piece.into is not None:
                 if piece.into not in record:

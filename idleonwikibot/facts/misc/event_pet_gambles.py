@@ -31,7 +31,7 @@ from idleonwikibot.models._core.base import Model
 #: Where both screens read the crystals and the tries.
 SCREENS = (Name("getMyStars"), Name("getCompanionGuarantee"))
 STARS = "round(max(0, engine.getMyStars()))"
-COUNT, NUMBER = Int(0, 99999), Number(0, 1e9)
+COUNT, NUMBER = Int(), Number()
 
 WISH_COST = f"$$$ && {STARS} >= $cost && (this._GenINFO[$at] = engine.getCompanionGuarantee($box), $$$)"
 #: The wish: its cost, its odds and its tries left.

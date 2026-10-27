@@ -55,13 +55,13 @@ from idleonwikibot.models._core.base import Model
 #: The event that grants a bucket's reward.
 GRANTS = "_customEvent_PachiStuff2"
 
-AT = Number(0, 1)
-ITEM = ("givReward($name, $qty, $$$)", {"name": Text(), "qty": Int(0, 10**9)})
+AT = Number()
+ITEM = ("givReward($name, $qty, $$$)", {"name": Text(), "qty": Int()})
 #: An item picked by the branch's own draw: ``.35>this._DN3?...givReward("StonePremSTR"``.
 BELOW = ("$at > $_._DN3", {"at": AT})
 #: An item picked by a fresh draw: ``.08>c.randomFloat()?...givReward("StampC4"``.
 FRESH = ("$at > random.randomFloat()", {"at": AT})
-SLOT = ("OptionsListAccount[$slot] = $_", {"slot": Int(0, 10**4)})
+SLOT = ("OptionsListAccount[$slot] = $_", {"slot": Int()})
 PORTAL = ("$_._TRIGGEREDtext = $portal", {"portal": Text()})
 #: A picture the branch places on the board instead of granting at once.
 PLACED = ("addImgInst($picture)", {"picture": Text()})

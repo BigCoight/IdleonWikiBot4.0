@@ -47,7 +47,7 @@ SNEAKING_UPGRADE_OPEN = Fact(
     about="the Ninja Knowledge upgrade open from the start, and the level a prerequisite needs",
     read=Collect(
         "$open == $row || Ninja[103][CustomLists.h.NinjaUpg[$row][9]] >= $level",
-        holes={"open": Int(0, 99), "row": Code(), "level": Int(1, 99)},
+        holes={"open": Int(), "row": Code(), "level": Int()},
         anchor=Name("NinjaUpg"),
         record=_record,
     ),

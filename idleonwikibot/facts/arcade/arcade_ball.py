@@ -45,8 +45,8 @@ def _ball(at: int) -> str:
 
 
 X = "this._UIinventory11[12][this._DN].get_x() / a.SCALE"
-NUMBER = Number(-1e12, 1e12)
-COUNT = Int(0, 10**6)
+NUMBER = Number()
+COUNT = Int()
 KICKED = f"({_ball(3)} = $speed, {_ball(4)} = $_, {_ball(5)}[0] = $time)"
 KICK_HOLES = {"speed": NUMBER, "time": NUMBER}
 

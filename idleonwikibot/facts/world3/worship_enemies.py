@@ -87,15 +87,15 @@ WORSHIP_ENEMIES = Fact(
             "sizes": read_sizes,
             "skull": Pieces(
                 (Same('"StatusSkull" + min(this._DummyList[1], $cap)'),),
-                holes={"cap": Int(1, 999)}, anchor=Literal("StatusSkull"),
+                holes={"cap": Int()}, anchor=Literal("StatusSkull"),
             ),
             "soul": Pieces(
                 (Same('DropSomething($prefix + round(WorshipStuff("TrialType", $$$) + $from), $$$)'),),
-                holes={"prefix": Text(), "from": Int(0, 99)}, anchor=Literal("TrialType"),
+                holes={"prefix": Text(), "from": Int()}, anchor=Literal("TrialType"),
             ),
             "tower": Pieces(
                 (Same("CustomLists.h.TowerInfo[this._DummyList[0] + $from][0]"),),
-                holes={"from": Int(0, 999)}, anchor=Name("TowerInfo"),
+                holes={"from": Int()}, anchor=Name("TowerInfo"),
             ),
         },
         record=_record,

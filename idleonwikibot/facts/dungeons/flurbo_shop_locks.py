@@ -105,7 +105,7 @@ def _line(consequence: Node, source: bytes) -> dict[str, object]:
     if len(parts) == 3 and parts[0].type == "string" and parts[2].type == "string" and len(rounds) == 1:
         arguments = nodes.field(rounds[0], "arguments").named_children
         found = matches(pattern(LEVEL), canonical_of(arguments[0])) if len(arguments) == 1 else []
-        holes = {"base": Int(0, 99999), "from": Int(0, 999), "step": Int(0, 99999)}
+        holes = {"base": Int(), "from": Int(), "step": Int()}
         read = next((values for one in found if (values := _holes(one, holes)) is not None), None)
         if read is not None:
             base, step, start = read["base"], read["step"], read["from"]

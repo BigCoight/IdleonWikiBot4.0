@@ -31,7 +31,7 @@ MEDAL_SEEDS = Fact(
             " Lv0[16] >= CustomLists.h.SeedInfo[n][4] && (FarmUpg[0] = n, this._GenINFO[54] = 0); break } }",
             'FarmingStuffs("MedalSeedsAvailable", 0, 0) >= 1 && $$$ && (FarmUpg[0] = $medal, this._GenINFO[54] = 0)',
         ),
-        holes={"cap": Int(1, 1000), "tunnel": Int(0, 100), "levelled": Int(1, 100), "medal": Int(0, 100)},
+        holes={"cap": Int(), "tunnel": Int(), "levelled": Int(), "medal": Int()},
     ),
     gives=MedalSeeds,
 )

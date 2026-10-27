@@ -33,14 +33,14 @@ from idleonwikibot.models._core.max_level_rules import MenagerieMaxLevels
 CORAL = Pieces(
     ('MenagerieStuff("UnlockOwned", $unlock, 0) == 1 && CustomLists.h.CoralReef[$coral][1] == $from',
      "CustomLists.h.CoralReef[$coral][1] = $to"),
-    holes={"unlock": Int(0, 99), "coral": Int(0, 99), "from": Int(1, 999), "to": Text()},
+    holes={"unlock": Int(), "coral": Int(), "from": Int(), "to": Text()},
     anchor=Literal("ReefBGtop.png"),
 )
 
 #: A pet's shiny level counts up to a base plus a Menagerie unlock's levels.
 SHINY = Pieces(
     ('round($base + $times * MenagerieStuff("UnlockOwned", $unlock, 0))',),
-    holes={"base": Int(1, 999), "times": Int(1, 999), "unlock": Int(0, 99)},
+    holes={"base": Int(), "times": Int(), "unlock": Int()},
     anchor=Literal("SpecialPassives"),
 )
 

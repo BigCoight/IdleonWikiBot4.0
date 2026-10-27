@@ -36,7 +36,7 @@ DIVINITY_BLESSING_SCALE = Fact(
         "Divinity", "BlesssBonus",
         Pieces(
             ("$god == t ? $_ : $_", "min($high, max($low, $_))"),
-            holes={"god": Int(0, 99), "low": Number(0, 1e3), "high": Number(0, 1e3)},
+            holes={"god": Int(), "low": Number(), "high": Number()},
         ),
     ),
     gives=DivinityBlessingScale,

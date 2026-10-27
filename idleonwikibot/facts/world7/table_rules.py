@@ -440,7 +440,7 @@ KILLROY_RULE = Fact(
 #: The anvil's purchase with monster drops: it buys only below this many points.
 ANVIL_CAP = Collect(
     "$cap > AnvilPAstats[2] && $buys",
-    holes={"cap": Int(0, 999999), "buys": Within('RunCodeOfType("Costs2TypeAnvilPA")', {})},
+    holes={"cap": Int(), "buys": Within('RunCodeOfType("Costs2TypeAnvilPA")', {})},
     anchor=Literal("Costs2TypeAnvilPA"),
     least=0,
 )

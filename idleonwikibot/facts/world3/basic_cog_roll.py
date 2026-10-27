@@ -84,7 +84,7 @@ BASIC_COG_ROLL = Fact(
             Each("this._DummyText = $text"),
         ),
         holes={
-            "level": Int(0, 10_000), "tier": Int(0, 10), "prefix": Text(), "most": Int(0, 100),
+            "level": Int(), "tier": Int(), "prefix": Text(), "most": Int(),
             "code": Text(), "suffix": Text(), "text": Text(),
         },
         record=_record,

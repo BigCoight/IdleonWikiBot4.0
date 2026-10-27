@@ -29,10 +29,10 @@ TASKS = Pieces(
         Each('if ($first == WeeklyBoss("BossTask", 0)) { return ceil(getLOG($_)) }', least=0),
         Each('$task == WeeklyBoss("BossTask", 0) ? ceil(getLOG($_)) : $_'),
     ),
-    holes={"first": Int(0, 200), "task": Int(0, 200)},
+    holes={"first": Int(), "task": Int()},
 )
 #: ``getLOG``: ``Math.log(Math.max(e, 1)) / divisor``.
-GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number(1, 10)}))
+GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number()}))
 
 
 def _record(parts: dict[str, Any]) -> Record:

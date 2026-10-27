@@ -40,7 +40,7 @@ FARMING_RULES = Fact(
             "$linear ? CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $$$ : $_",
             "CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $most / (FarmRank[2][$_] + $half) * $$$",
         ),
-        holes={"linear": Cases(), "most": Number(0, 1e6), "half": Number(0, 1e9)},
+        holes={"linear": Cases(), "most": Number(), "half": Number()},
         record=_record,
     ),
     gives=FarmingRulesRecord,

@@ -28,12 +28,12 @@ from idleonwikibot.models._core.base import Model
 
 #: An upgrade's level.
 LV = "Breeding[2][$_]"
-NUMBER = Number(0, 1e6)
+NUMBER = Number()
 
 #: Each shape an upgrade's bonus is written in.
 SHAPES = OneOf((
     ("one_plus_achievement", f"({LV} * $scale + 1) * min($most, max(1, AchieveStatus($achievement) * $step + 1))",
-     {"scale": NUMBER, "most": NUMBER, "achievement": Int(0, 9999), "step": NUMBER}),
+     {"scale": NUMBER, "most": NUMBER, "achievement": Int(), "step": NUMBER}),
     ("power", f"ceil(pow({LV}, $power) * $scale)", {"power": NUMBER, "scale": NUMBER}),
     ("one_plus", f"{LV} * $scale + 1", {"scale": NUMBER}),
     ("linear", f"{LV} * $scale", {"scale": NUMBER}),
@@ -48,13 +48,13 @@ BONUSES = PerBranch(
 
 #: ``PetUpgMaxLV``: the upgrades a Minehead bonus raises the most level of.
 RAISED = Pieces(
-    (Each('$_ == $raised ? Minehead($$$) + $$$ : $_'),), holes={"raised": Int(0, 999)}, anchor=Literal("PetUpgMaxLV"),
+    (Each('$_ == $raised ? Minehead($$$) + $$$ : $_'),), holes={"raised": Int()}, anchor=Literal("PetUpgMaxLV"),
 )
 
 #: The screen's lock: an upgrade opens at ``step`` Breeding levels each, ``late_step`` more past ``late_from``.
 LOCK = Pieces(
     (Same("!(Lv0[11] < this._DN1 * $step + max(0, this._DN1 - $late_from) * $late_step)"),),
-    holes={"step": Int(0, 999), "late_from": Int(0, 999), "late_step": Int(0, 999)}, anchor=Name("_DN1"),
+    holes={"step": Int(), "late_from": Int(), "late_step": Int()}, anchor=Name("_DN1"),
 )
 
 

@@ -45,7 +45,7 @@ SET = (
     ' right: (_) @value) @set (#eq? @p "{}"))'
 )
 #: Where the screen reads a choice's reward.
-REWARD = Within("CustomLists.h.HolesInfo[32][this._DN2 + $offset]", {"offset": Int(0, 999)})
+REWARD = Within("CustomLists.h.HolesInfo[32][this._DN2 + $offset]", {"offset": Int()})
 
 
 def _value(node: Canon, w: float) -> float:

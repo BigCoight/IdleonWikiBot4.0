@@ -44,7 +44,7 @@ CLAMWORKS_NAMES = Fact(
         Pieces(
             anchor=Literal("Clam_Cost"),
             pieces=('"" + $names.split($by)[round(this._DRI + 9 * this._GenINFO[$page])]',),
-            holes={"names": Text(), "by": Text(), "page": Int(0, 999)},
+            holes={"names": Text(), "by": Text(), "page": Int()},
             record=_record,
         ),
         # One page of upgrades.

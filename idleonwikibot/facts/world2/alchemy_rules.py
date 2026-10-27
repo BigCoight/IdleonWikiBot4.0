@@ -73,9 +73,9 @@ ALCHEMY_RULES = Fact(
             Same("round($against - CustomLists.h.AlchemyVialItemsPCT[$_])"),
         ),
         holes={
-            "at": Int(0, 100), "fixed": Number(0, 1e9), "scale": Number(0, 1e6), "shift": Number(0, 1e6),
-            "power": Number(0, 100), "growth": Number(0, 100), "level": Code(), "liquid": Number(0, 1e6),
-            "most": Number(0, 1e6), "dice": Number(1, 1e6), "against": Number(1, 1e6),
+            "at": Int(), "fixed": Number(), "scale": Number(), "shift": Number(),
+            "power": Number(), "growth": Number(), "level": Code(), "liquid": Number(),
+            "most": Number(), "dice": Number(), "against": Number(),
         },
         record=_record,
     ),

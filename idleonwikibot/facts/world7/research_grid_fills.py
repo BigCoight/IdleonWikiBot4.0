@@ -42,7 +42,7 @@ from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
 
 #: The squares a grid has room for, as a hole's range.
-SQUARES = Int(0, 9999)
+SQUARES = Int()
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -91,16 +91,16 @@ ARCTIS = (
 HOLES: dict[str, HoleType] = {
     "at": Named(),
     "scaled": SQUARES,
-    "scale": Number(1, 1e6),
+    "scale": Number(),
     "talents": Strings(),
     "raising": SQUARES,
     "square": SQUARES,
-    "companion": Int(0, 9999),
+    "companion": Int(),
     "owned": Text(),
     "other": Text(),
-    "all_bonus": Int(1, 1000),
+    "all_bonus": Int(),
     "cell": Named(),
-    "width": Int(2, 1000),
+    "width": Int(),
     "last": SQUARES,
 }
 
@@ -129,8 +129,8 @@ RESEARCH_GRID_FILLS = Fact(
                 "last_talents": Strings(),
                 "last_raising": SQUARES,
                 "menagerie_talents": Words(),
-                "menagerie_unlock": Int(0, 99),
-                "menagerie_levels": Int(1, 999),
+                "menagerie_unlock": Int(),
+                "menagerie_levels": Int(),
             },
             record=_record,
         ),

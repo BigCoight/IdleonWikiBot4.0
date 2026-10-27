@@ -39,9 +39,9 @@ from idleonwikibot.models._core.base import Model
 #: A tier's boost: one draw, then the area and the stat drawn, under the tier's test.
 BOOSTS = Collect(
     "$chance > random.randomFloat() && $boost",
-    holes={"chance": Number(0, 1), "boost": Code()},
+    holes={"chance": Number(), "boost": Code()},
     anchor=Name("_dummynumber3"),
-    tests=(("this._dummynumber == $tier", {"tier": Int(0, 9)}),),
+    tests=(("this._dummynumber == $tier", {"tier": Int()}),),
 )
 #: The cog naming: each tier's name by its digit, each area's name by its code, the last area's name.
 NAMING = Literal("Average_Cog")

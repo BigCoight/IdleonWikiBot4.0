@@ -20,7 +20,7 @@ SKILL_ICONS = Fact(
     read=Pieces(
         anchor=Literal("ClassIcons"),
         pieces=('this._ClassIcon = addImgInst("ClassIcons" + (ExpType + $offset) + ".png")',),
-        holes={"offset": Int(0, 1000)},
+        holes={"offset": Int()},
     ),
     gives=SkillIcons,
 )

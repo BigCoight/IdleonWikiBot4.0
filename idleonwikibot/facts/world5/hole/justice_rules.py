@@ -55,10 +55,10 @@ CASES = Name("HolesInfo")
 CASES_AT = "62"
 #: Cases drawn from all of them.
 ANY = "random.randomInt(0, round(CustomLists.h.HolesInfo[62].length - 1))"
-RANGE = ("random.randomInt($from, $to)", {"from": Int(0, 10**6), "to": Int(0, 10**6)})
+RANGE = ("random.randomInt($from, $to)", {"from": Int(), "to": Int()})
 #: The letters loop's slot formula: its base, its step and the size of a step's group.
-FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(0, 10**6), "step": Int(0, 10**6),
-                                                              "size": Int(1, 10**6)})
+FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(), "step": Int(),
+                                                              "size": Int()})
 #: How far after the letters the slot formula is written.
 FORMULA_WITHIN = 400
 COMPARISONS = ("===", "!==", "==", "!=", "<=", ">=", "<", ">")
@@ -502,7 +502,7 @@ def _case_slot(picker: Node) -> int:
     """The slot the redraw draws into: the case being heard."""
     tree = canonical_of(picker)
     for one in sorted(tree.walk(), key=lambda node: node.start):
-        found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int(0, 10**6)})
+        found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int()})
         if found is not None:
             return int(found["slot"])
     raise FactNotFound("the Justice picker draws no case from all of them")

@@ -41,7 +41,7 @@ RESEARCH_SHAPE_TEXT = Fact(
             'this._DT1 = $head + $_.replace("" + NotateNumber(1 + CustomLists.h.Research[5][$_] / $per, "MultiplierInfo"),'
             ' "#", "") + $tail',
         ),
-        holes={"head": Text(), "tail": Text(), "per": Number(0, 1e6)},
+        holes={"head": Text(), "tail": Text(), "per": Number()},
         record=_record,
     ),
     gives=ResearchShapeTextRecord,

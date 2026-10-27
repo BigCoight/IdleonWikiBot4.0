@@ -36,7 +36,7 @@ from idleonwikibot.models._core.base import Model
 
 #: The spices' sum, the window's width and the spices counted, as the branch keeps them.
 X, W, C = (f"DNSM.h.CookinPossibleRecpsDN{n}" for n in (1, 2, 3))
-NUMBER = Int(0, 9999)
+NUMBER = Int()
 
 #: ``PossibleRecipes2``: each spice's meal, the sum's bands, the window and the last meal.
 POSSIBLE = InBranch("CookingR", "PossibleRecipes2", Pieces(
@@ -56,8 +56,8 @@ POSSIBLE = InBranch("CookingR", "PossibleRecipes2", Pieces(
 #: ``CookingFireREQ``: the last meal's fire, capped, then grown past the cap.
 FIRE = InBranch("CookingR", "CookingFireREQ", Pieces(
     (f"pow($fire_growth, max(0, {X} - $over)) * CustomLists.h.MealINFO[min($fire_cap, {X})][$fire_column] * $fire_times",),
-    holes={"fire_growth": Number(0, 1e6), "over": NUMBER, "fire_cap": NUMBER, "fire_column": NUMBER,
-           "fire_times": Number(0, 1e6)},
+    holes={"fire_growth": Number(), "over": NUMBER, "fire_cap": NUMBER, "fire_column": NUMBER,
+           "fire_times": Number()},
 ))
 
 #: ``CookingNewRecipeOdds``: each meal's odds, from one list.

@@ -26,8 +26,8 @@ from idleonwikibot.models._core.base import Model
 #: The branch that gives the highest book level.
 BRANCH = "maxBookLv"
 
-INDEX = {"index": Int(0, 9999)}
-LEVELS = {"levels": Int(0, 9999), "index": Int(0, 9999)}
+INDEX = {"index": Int()}
+LEVELS = {"levels": Int(), "index": Int()}
 
 #: Each kind of term, by the name the record gives it.
 KINDS: tuple[tuple[str, str, dict[str, Any]], ...] = (
@@ -36,7 +36,7 @@ KINDS: tuple[tuple[str, str, dict[str, Any]], ...] = (
     ("atom", "min(Atoms[$index], 1) * $levels", LEVELS),
     ("achievement", "min($levels, max(0, AchieveStatus($index) * $_))", LEVELS),
     ("salt_lick", "SaltLick($index)", INDEX),
-    ("merit", "CustomLists.h.TaskShopDesc[$shop][$row][11] * Tasks[2][$_][$_]", {"shop": Int(0, 99), "row": Int(0, 99)}),
+    ("merit", "CustomLists.h.TaskShopDesc[$shop][$row][11] * Tasks[2][$_][$_]", {"shop": Int(), "row": Int()}),
 )
 
 #: ``"maxBookLv" == e ? Math.round(<base> + <terms>) : ...``.

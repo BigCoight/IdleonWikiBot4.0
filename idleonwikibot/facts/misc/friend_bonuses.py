@@ -30,7 +30,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
-NUMBER = Number(0, 1e9)
+NUMBER = Number()
 CURVE = {"cap": NUMBER, "level": NUMBER, "half": NUMBER, "floor": NUMBER, "base": NUMBER}
 #: The level read, capped: ``Math.min(level_cap, Math.max(0, L))``.
 LEVEL = "min($level, max(0, $_))"
@@ -47,8 +47,8 @@ QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(
 SHARES = InBranch("Thingies", "FriendBonusXtraMulti", Pieces(
     ("$sum / 100 + 1",),
     holes={"sum": Terms(kinds=(
-        ("Companions($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
-        ("CompLV2($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
+        ("Companions($companion) * $percent", {"companion": Int(), "percent": NUMBER}),
+        ("CompLV2($companion) * $percent", {"companion": Int(), "percent": NUMBER}),
     ))},
 ))
 

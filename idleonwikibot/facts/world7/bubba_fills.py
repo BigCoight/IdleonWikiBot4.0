@@ -59,9 +59,9 @@ BUBBA_FILLS = Fact(
             ),
         ),
         holes={
-            "pats_cap": Number(0, 1000),
-            "happiness_half": Number(0, 1e6),
-            "happiness_most": Number(0, 1e6),
+            "pats_cap": Number(),
+            "happiness_half": Number(),
+            "happiness_most": Number(),
             "discounts": Cases(),
         },
         record=_record,

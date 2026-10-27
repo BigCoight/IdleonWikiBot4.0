@@ -32,8 +32,8 @@ AVAILABLE = InBranch("AtomCollider", "AtomsAvailableAtAll", Pieces(
 MAX_LEVEL = InBranch("AtomCollider", "AtomMaxLv", Pieces(
     ("round($sum)",),
     holes={"sum": Terms(kinds=(
-        ("$call * $times", {"call": Called(), "times": Int(1, 9999)}),
-        ("$times * $call", {"call": Called(), "times": Int(1, 9999)}),
+        ("$call * $times", {"call": Called(), "times": Int()}),
+        ("$times * $call", {"call": Called(), "times": Int()}),
         ("$call", {"call": Called()}),
     ))},
 ))

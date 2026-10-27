@@ -8,17 +8,11 @@ so upgrade ``t`` needs Research level
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.core.extract.facts import Block, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"base": holes["base"], "step": holes["step"], "every": holes["every"], "every_2": holes["every_2"]}
 
 
 class MineheadRulesRecord(Model):
@@ -38,10 +32,13 @@ MINEHEAD_RULES = Fact(
         anchor=Literal("UpgLvREQ"),
         pieces=("$base + ($step * $upgrade + (floor($upgrade / $every) + floor($upgrade / $every_2)))",),
         holes={
-            "base": Number(0, 1e6), "step": Number(0, 1e6), "every": Number(1, 1e6), "every_2": Number(1, 1e6),
+            "base": Number(),
+            "step": Number(),
+            "every": Number(),
+            "every_2": Number(),
             "upgrade": Code(),
         },
-        record=_record,
+        checks=('upgrade',),
     ),
     gives=MineheadRulesRecord,
 )

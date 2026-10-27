@@ -37,7 +37,7 @@ _BRANCH = Pieces(
         Each("DummyNumber = $level"),
         "DummyText = $prefix + DummyNumber",
     ),
-    holes={"hours": Number(0, 1e4), "talent": Int(0, 10000), "level": Int(1, 20), "prefix": Text()},
+    holes={"hours": Number(), "talent": Int(), "level": Int(1, 20), "prefix": Text()},
 )
 
 

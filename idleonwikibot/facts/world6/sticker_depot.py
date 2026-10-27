@@ -61,7 +61,7 @@ STICKER_DEPOT = Fact(
             f'{DEPOT}.push(addImgInst($farmed + this._DRI + ".png"))',
             Each(f'Summoning("EventShopOwned", $shop, 0) == 1 && ({DEPOT}.push(addImgInst($sprite)), $$$)'),
         ),
-        holes={"farmed": Text(), "shop": Int(0, 1000), "sprite": Text()},
+        holes={"farmed": Text(), "shop": Int(), "sprite": Text()},
         record=_record,
     ),
     gives=StickerDepotRecord,

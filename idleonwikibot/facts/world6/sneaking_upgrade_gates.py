@@ -24,7 +24,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
 
-NUMBER = Int(0, 999)
+NUMBER = Int()
 
 
 def _record(found: list[dict[str, Any]]) -> Record:

@@ -26,7 +26,7 @@ from idleonwikibot.models._core.base import Model
 
 #: A bubble's total, as its readers name it.
 BUBBLES = "DNSM.h.AlchBubbles.h"
-NUMBER = Number(-1e9, 1e9)
+NUMBER = Number()
 
 
 @dataclass(frozen=True, slots=True)

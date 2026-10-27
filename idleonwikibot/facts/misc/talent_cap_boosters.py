@@ -23,8 +23,8 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Terms
 from idleonwikibot.models._core.base import Model
 
-TALENT = {"bonus": Int(0, 9), "talent": Int(0, 9999)}
-BUBBLE = {**TALENT, "cauldron": Int(0, 99), "bubble": Int(0, 999)}
+TALENT = {"bonus": Int(), "talent": Int()}
+BUBBLE = {**TALENT, "cauldron": Int(), "bubble": Int()}
 
 #: A raised cap: a base and the talents adding to it, each one of three kinds.
 CAP = Terms(kinds=(
@@ -84,7 +84,7 @@ TALENT_CAP_BOOSTERS = Fact(
     at=WHOLE_FILE,
     about="the talents that raise another talent's highest level",
     read=Collect(
-        RAISED, holes={"raised": Int(0, 9999), "cap": CAP}, anchor=Literal("SkillLevelsMAX"), record=_record,
+        RAISED, holes={"raised": Int(), "cap": CAP}, anchor=Literal("SkillLevelsMAX"), record=_record,
     ),
     gives=TalentCapBoostersRecord,
 )

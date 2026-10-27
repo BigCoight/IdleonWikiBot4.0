@@ -42,13 +42,13 @@ CHOICES: tuple[tuple[str, dict[str, HoleType]], ...] = (
     (
         "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)]"
         " + max(0, min(round($tierCap + MenagerieStuff(\"UnlockOwned\", $capUnlock, 0)), $_))",
-        {"capUnlock": Int(0, 99)},
+        {"capUnlock": Int()},
     ),
     ("\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))", {}),
 )
 #: The holes before and after the loop's own, in the record's order.
-BEFORE: dict[str, HoleType] = {"startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999), "climbs": Int(1, 20)}
-AFTER: dict[str, HoleType] = {"climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20)}
+BEFORE: dict[str, HoleType] = {"startCap": Int(), "gridBonus": Int(), "jellyBonus": Int(), "climbs": Int()}
+AFTER: dict[str, HoleType] = {"climbChance": Chance(), "lastKind": Int(), "tierCap": Int()}
 
 #: The climbing loop, newest form first, with the holes only it reads.
 LOOPS: tuple[tuple[str, dict[str, HoleType]], ...] = (
@@ -63,7 +63,7 @@ LOOPS: tuple[tuple[str, dict[str, HoleType]], ...] = (
         "for ($_, $_, $limit = round($climbs + MenagerieStuff(\"UnlockOwned\", $climbUnlock, 0));"
         " $limit > $_ && $climbChance > random.randomFloat(); $_)"
         " DummyNumber2 = round(DummyNumber2 + 1)",
-        {"climbUnlock": Int(0, 99), "limit": Named()},
+        {"climbUnlock": Int(), "limit": Named()},
     ),
     (
         "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"

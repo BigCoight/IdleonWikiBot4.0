@@ -32,6 +32,6 @@ stays identical.
 
 ## Proof
 
-Each conversion is checked with `extract --facts-only` on 1.24, 1.22 and 1.00,
+Each conversion is checked with `extract --facts-only` on the archived 1.24, 1.22 and 1.00 bundles (`--archive-root` as an absolute path: a relative one, run from a code copy, reads the Steam build for every label),
 run from a copy of `main`'s code and again from the branch's. The two
 `_customblocks.json` files are compared fact by fact.

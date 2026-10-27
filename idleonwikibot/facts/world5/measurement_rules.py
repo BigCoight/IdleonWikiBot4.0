@@ -42,7 +42,7 @@ GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divi
 #: ``MeasurementMulti``: ``x`` scaled by ``low`` below ``below``, then by ``high`` more.
 MULTI = InBranch("Holes", "MeasurementMulti", Pieces(
     ("$below > $x ? $x * $low / $per + 1 : (($x - $below) * $high + $x * $low) / $per + 1",),
-    holes={"below": Number(0, 1e6), "x": Code(), "low": Number(0, 1e6), "high": Number(0, 1e6), "per": Number(1, 1e6)},
+    holes={"below": Number(), "x": Code(), "low": Number(), "high": Number(), "per": Number()},
 ))
 
 

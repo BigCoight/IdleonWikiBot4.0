@@ -80,7 +80,7 @@ PET_MART_RULES = Fact(
             Each("engine.contains(this._GenINFO[194], engine.getShopData()[$slot][0]) || (this._GenINFO[192] = 0)", arms="slot"),
             "$least > engine.getCompanionInfoMe().length && (this._GenINFO[192] = 0)",
         ),
-        holes={"badges": Percents(), "slot": Int(0, 99), "least": Int(1, 9999)},
+        holes={"badges": Percents(), "slot": Int(), "least": Int()},
         record=_record,
     ),
     gives=PetMartRulesRecord,

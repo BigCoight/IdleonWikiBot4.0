@@ -53,7 +53,7 @@ from idleonwikibot.facts.shapes.links import (
 )
 from idleonwikibot.models.talents.classes.class_drops import ClassDrops
 
-NUMBER = Number(-1e12, 1e12)
+NUMBER = Number()
 #: Each quantity curve, the fullest first: ``[max(least,] pow(max(1, t[ - after])[ / divide], power)[)]``.
 CURVES = tuple(
     (f"max($least, {curve})" if least else curve)
@@ -66,7 +66,7 @@ CURVES = tuple(
 #: A Wind Walker's medallion: the monsters a list names, and the item's text.
 MEDALLION = Collect(
     "$$$ && engine.contains(CustomLists.h.RANDOlist[$list], $_) && (DummyText3 = $item, $$$)",
-    holes={"list": Int(0, 999), "item": Text()}, anchor=Literal("TempestMedallionDropChance"),
+    holes={"list": Int(), "item": Text()}, anchor=Literal("TempestMedallionDropChance"),
 )
 #: A Wind Walker's Novadust: the item it drops.
 NOVADUST = Collect(
@@ -129,7 +129,7 @@ def _quantities(chain: Canon, key: str, block: str, type_key: str) -> list[dict[
     node = chain
     while node.kind == "ternary" and len(node.children) == 3:
         test, arm, rest = node.children
-        found = read_on(f'{block}("{type_key}", $_, 0) >= $type', test, {"type": Int(0, 99)})
+        found = read_on(f'{block}("{type_key}", $_, 0) >= $type', test, {"type": Int()})
         if found is None:
             break
         steps.append(_step(arm, found["type"], key))
@@ -184,7 +184,7 @@ def _read_roll(tests: list[Canon], loop: Canon) -> dict[str, Any] | None:
         if (found := read_on("$_.indexOf($fragment) == -1", part, {"fragment": Text()})) is not None
     ]
     excluded_map = next((found["map"] for part in tests
-                         if (found := read_on("CurrentMap != $map", part, {"map": Int(0, 9999)})) is not None), None)
+                         if (found := read_on("CurrentMap != $map", part, {"map": Int()})) is not None), None)
     return {"chance": chance, "most": most, "excluded": excluded, "excluded_map": excluded_map, "item_prefix": item}
 
 

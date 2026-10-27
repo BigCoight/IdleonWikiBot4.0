@@ -12,17 +12,11 @@ the territory table holds a row no spice comes from (``BRuh``, a boss fight).
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"offset": holes["offset"], "per": holes["per"]}
 
 
 class CookingSpicesRecord(Model):
@@ -44,8 +38,12 @@ COOKING_SPICES = Fact(
             Same('Territory[$_][3] = "CookingSpice" + $_'),
             "round($place + floor(($place + $offset) / $per))",
         ),
-        holes={"offset": Number(0, 10_000), "per": Int(1, 10_000), "place": Code()},
-        record=_record,
+        holes={
+            "offset": Number(),
+            "per": Int(),
+            "place": Code(),
+        },
+        checks=('place',),
     ),
     gives=CookingSpicesRecord,
 )

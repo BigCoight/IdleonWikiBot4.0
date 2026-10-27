@@ -52,8 +52,8 @@ from idleonwikibot.models.enemies.tempest_drops import TempestDrops
 
 #: The dispatch function every rule here is a branch of.
 BLOCK = "Windwalker"
-NUMBER = Number(-1e12, 1e12)
-COUNT = Int(0, 9999)
+NUMBER = Number()
+COUNT = Int()
 
 
 def _branch(root: Node, source: bytes, key: str) -> Node:

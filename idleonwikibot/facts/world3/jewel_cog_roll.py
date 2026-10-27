@@ -65,8 +65,8 @@ JEWEL_COG_ROLL = Fact(
             '$names.split(" ")[engine.replace($_, "CogCry", "")]',
         ),
         holes={
-            "climbs": Int(1, 100), "climbChance": Chance(), "rowChance": Chance(), "columnChance": Chance(),
-            "boostLow": Int(0, 10_000), "boostHigh": Int(0, 10_000), "boostStep": Int(0, 10_000),
+            "climbs": Int(), "climbChance": Chance(), "rowChance": Chance(), "columnChance": Chance(),
+            "boostLow": Int(), "boostHigh": Int(), "boostStep": Int(),
             "names": Words(" ", least=2), "tier": Code(),
         },
         record=_record,

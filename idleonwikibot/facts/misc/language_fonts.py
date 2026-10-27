@@ -32,6 +32,6 @@ LANGUAGE_FONTS = Fact(
     name="language_fonts",
     at=Block("LANGUAGEfont"),
     about="the fonts the game writes a translated text in",
-    read=Pieces(pieces=(Each("$_.getFont($font)"),), holes={"font": Int(0, 100_000)}, record=_record),
+    read=Pieces(pieces=(Each("$_.getFont($font)"),), holes={"font": Int()}, record=_record),
     gives=LanguageFontsRecord,
 )

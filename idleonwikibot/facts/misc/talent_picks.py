@@ -20,12 +20,12 @@ SKILL = Pieces(
     anchor=Name("KMexpreq"),
     pieces=("DNSM.h.KMexpreq = random.randomInt($first_skill, $last_skill)",
             "1 - GetTalentNumber(1, $skill_talent) / 100"),
-    holes={"first_skill": Int(0, 30), "last_skill": Int(0, 30), "skill_talent": Int(0, 999)},
+    holes={"first_skill": Int(), "last_skill": Int(), "skill_talent": Int()},
 )
 GOD = Pieces(
     anchor=Literal("God_Not_Unlocked"),
     pieces=(Same("SkillLevels[$god_talent] - $digits * floor(SkillLevels[$god_talent] / $digits)"),),
-    holes={"god_talent": Int(0, 999), "digits": Int(2, 100)},
+    holes={"god_talent": Int(), "digits": Int()},
 )
 
 

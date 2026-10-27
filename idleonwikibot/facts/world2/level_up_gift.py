@@ -61,8 +61,8 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGif
 FIRST = "EquipmentHats21"
 TEXT = "this._DummyText"
 ROLL = "this._DummyNumber4"
-NUMBER = Number(0, 1e12)
-COUNT = Int(0, 10**6)
+NUMBER = Number()
+COUNT = Int()
 
 #: A condition's pattern, its holes in the order its value lists them, and what it is named.
 CONDITIONS: tuple[tuple[str, tuple[str, ...], str], ...] = (

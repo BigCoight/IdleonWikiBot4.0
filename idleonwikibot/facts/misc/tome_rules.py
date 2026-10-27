@@ -34,8 +34,8 @@ from idleonwikibot.models._core.base import Model
 
 #: The Tome's points, as the screen keeps them.
 POINTS = 'PixelHelperActor[4].behaviors.getBehavior("ActorEvents_229")._GenInfo[84]'
-NUMBER = Number(0, 1e9)
-INDEX = Int(0, 9999)
+NUMBER = Number()
+INDEX = Int()
 
 #: A bonus's formula: a coefficient times the floored, offset, divided points to a power.
 FORMULAS = (

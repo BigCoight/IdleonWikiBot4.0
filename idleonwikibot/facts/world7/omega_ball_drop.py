@@ -34,7 +34,7 @@ OMEGA_BALL_DROP = Fact(
                 ' DropSomething("ArcBallOmega", 1, 0, 0, 0, $_, 0, $_, $_))'
             ),
         ),
-        holes={"map": Int(0, 999), "unlock": Int(0, 99), "found": Int(0, 999)},
+        holes={"map": Int(), "unlock": Int(), "found": Int()},
         record=lambda holes: dict(holes),
     ),
     gives=OmegaBallDrop,

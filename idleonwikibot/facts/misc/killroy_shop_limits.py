@@ -34,7 +34,7 @@ KILLROY_SHOP_LIMITS = Fact(
         anchor=Literal("balls..._Come_back_next_week!"),
         pieces=("$limit <= OptionsListAccount[$slot] && (this._DummyText = \"Hey_now!_I've_only_got_so_many\", $$$)",
                 "$offer == this._Qinfo[7] && (this._DummyText = $_, $_)"),
-        holes={"offer": Int(0, 99), "limit": Int(1, 9999), "slot": Int(0, 9999)},
+        holes={"offer": Int(), "limit": Int(), "slot": Int()},
     ),
     gives=KillroyShopLimitRecord,
 )

@@ -37,7 +37,7 @@ PATTERNS = (
     f"{RANK} * $by",
     f"Math.pow($by, {RANK})",
 )
-HOLES: dict[str, HoleType] = {"by": Code(), "from": Int(0, 10_000), "scale": Number(0, 10_000)}
+HOLES: dict[str, HoleType] = {"by": Code(), "from": Int(), "scale": Number()}
 #: The rank ``Divinity[25]`` holds at the first God Rank: ten gods pleased.
 GODS = 10
 #: A rule is a custom block: ``<behaviour>._customBlock_<block>``.

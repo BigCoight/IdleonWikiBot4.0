@@ -79,8 +79,8 @@ GAMING_LAYOUT = Fact(
             ),
         ),
         holes={
-            "per_row": Number(0, 100), "shift": Number(-1000, 1000), "step": Number(-1000, 1000),
-            "page": Int(1, 1000), "columns": Int(1, 100), "place": Code(), "row": Code(),
+            "per_row": Number(), "shift": Number(), "step": Number(),
+            "page": Int(), "columns": Int(), "place": Code(), "row": Code(),
         },
         record=_record,
     ),

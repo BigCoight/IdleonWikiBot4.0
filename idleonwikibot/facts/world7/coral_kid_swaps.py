@@ -41,7 +41,7 @@ CORAL_KID_SWAPS = Fact(
     about="the Coral Kid upgrades whose text the screen changes for a companion's owner",
     read=Collect(
         SWAP,
-        holes={"upgrade": Int(0, 999), "companion": Int(0, 999), "phrase": Text(), "replacement": Text()},
+        holes={"upgrade": Int(), "companion": Int(), "phrase": Text(), "replacement": Text()},
         anchor=Name("_customBlock_Companions"),
         record=_record,
     ),

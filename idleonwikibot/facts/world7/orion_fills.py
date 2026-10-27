@@ -46,8 +46,8 @@ ORION_FILLS = Fact(
         holes={
             "per_level": Words(),
             "upgrade": Named(),
-            "discount_per_level": Number(0, 100),
-            "restart_base": Number(1, 100),
+            "discount_per_level": Number(),
+            "restart_base": Number(),
         },
         record=_record,
     ),

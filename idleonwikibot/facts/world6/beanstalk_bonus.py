@@ -62,7 +62,7 @@ BEANSTALK_BONUS = Fact(
             Each("DNSM.h.GfoodBonus = DNSM.h.GfoodBonus + $bonus"),
             "getLOG(1 + 1000 * pow(10, Ninja[104][$place])) / 2.14",
         ),
-        holes={"list": Int(0, 1000), "stride": Int(1, 100), "offset": Int(0, 100), "bonus": Raw(), "place": Code()},
+        holes={"list": Int(), "stride": Int(), "offset": Int(), "bonus": Raw(), "place": Code()},
         record=_record,
     ),
     gives=BeanstalkBonusRulesRecord,

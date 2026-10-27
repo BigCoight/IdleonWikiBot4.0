@@ -40,7 +40,7 @@ from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
 
 #: An upgrade's level, as the rules read it.
 LV = "OptionsListAccount[round($_ + 427)]"
-NUMBER = Number(0, 1e12)
+NUMBER = Number()
 
 #: ``CoralKidUpgCost``: the first upgrades grow the cost by their own factor per level; the ones the
 #: Menagerie adds cost ``(2 * (t - first) + c) ** (t - first)``, grown per level by a factor of their own.
@@ -50,14 +50,14 @@ COST = InBranch("Thingies", "CoralKidUpgCost", Variants((Pieces(
      f" : $_ < $first ? $base * pow($position, $_) * pow($growth, {LV})"
      f" : ($_ == $late || $_ == $later) ? pow(($_ - $first) * 2 + $step_late, $_ - $first) * pow($growth_late, {LV_NEW})"
      f" : pow(($_ - $first) * 2 + $step, $_ - $first) * pow($growth_new, {LV_NEW})",),
-    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER,
-           "first": Int(1, 99), "late": Int(0, 99), "later": Int(0, 99), "step_late": Int(0, 99), "step": Int(0, 99),
+    holes={"special": Int(), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER,
+           "first": Int(), "late": Int(), "later": Int(), "step_late": Int(), "step": Int(),
            "growth_late": NUMBER, "growth_new": NUMBER},
 ), Pieces(
     # Six upgrades, each growing by its own factor per level.
     (f"$_ == $special ? $base * pow($position, $_) * pow($special_growth, {LV})"
      f" : $base * pow($position, $_) * pow($growth, {LV})",),
-    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER},
+    holes={"special": Int(), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER},
 ))))
 
 #: ``CoralKidUpgBonus``: each upgrade's bonus, linear in its level or a curve.
@@ -69,10 +69,10 @@ BONUS = OneOf((
     ("one", LV, {}),
     ("curve", f"{LV} / ({LV} + $half) * $most", {"half": NUMBER, "most": NUMBER}),
     # The upgrades the Menagerie adds read their level from a place of their own.
-    ("linear", "round(OptionsListAccount[$at] * $per)", {"at": Int(0, 9999), "per": NUMBER}),
-    ("one", "round(OptionsListAccount[$at])", {"at": Int(0, 9999)}),
+    ("linear", "round(OptionsListAccount[$at] * $per)", {"at": Int(), "per": NUMBER}),
+    ("one", "round(OptionsListAccount[$at])", {"at": Int()}),
     ("curve", "round(OptionsListAccount[$at] * $most / (OptionsListAccount[$at] + $half))",
-     {"at": Int(0, 9999), "half": NUMBER, "most": NUMBER}),
+     {"at": Int(), "half": NUMBER, "most": NUMBER}),
 ))
 BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=lambda read: {"read": read}))
 
@@ -80,7 +80,7 @@ BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=l
 UNLOCKS = Pieces((Same("this._GenINFO[118] = $unlocks"),), holes={"unlocks": Text()}, anchor=Name("_DivPTS"))
 FIRST = Pieces(
     ("Divinity[24] >= $cost", Same("Divinity[24] = Divinity[24] - $cost, $chance > random.randomFloat()")),
-    holes={"cost": NUMBER, "chance": Number(0, 1)}, anchor=Literal("Divinity"),
+    holes={"cost": NUMBER, "chance": Number()}, anchor=Literal("Divinity"),
 )
 SHRINE = Pieces(
     (Same("$_ >= 18 && Spelunk[4][6] > $_ - 18 ? round($sum) : $_"),),

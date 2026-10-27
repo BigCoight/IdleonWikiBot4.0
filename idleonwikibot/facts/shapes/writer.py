@@ -127,10 +127,11 @@ def _annotation(value: Any) -> str:
 
 
 def _hole_type(one: HoleOffer) -> str:
-    if one.type == "Int":
-        return f"Int({int(one.low or 0)}, {int(one.high or 0)})"
-    if one.type == "Number":
-        return f"Number({float(one.low or 0)!r}, {float(one.high or 0)!r})"
+    """The hole's declaration: a bound only where the capture gave one."""
+    if one.type in {"Int", "Number"}:
+        cast = int if one.type == "Int" else float
+        bounds = [repr(None if bound is None else cast(bound)) for bound in (one.low, one.high)]
+        return f"{one.type}({', '.join(bounds)})" if one.low is not None or one.high is not None else f"{one.type}()"
     if one.type == "Words":
         return 'Words(" ")'
     return f"{one.type}()"

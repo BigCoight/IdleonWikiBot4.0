@@ -138,7 +138,7 @@ def _fight_counts(root: Node, source: bytes, branches: list[tuple[Canon, Canon]]
     """``{stone: fights}`` of one copy of the count's branches."""
     fights: dict[str, int] = {}
     for test, arm in branches:
-        stone = read_on("$stone == $_", test, {"stone": Int(0, 999)})
+        stone = read_on("$stone == $_", test, {"stone": Int()})
         number = number_of(arm)
         constant = read_on("Thingies($constant, 0, 0)", arm, {"constant": Text()})
         if stone is None or (number is None and constant is None):

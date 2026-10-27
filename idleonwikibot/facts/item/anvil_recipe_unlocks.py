@@ -51,7 +51,7 @@ from idleonwikibot.models._core.base import Model
 #: The attribute a recipe's state is kept in.
 STATUS = "AnvilCraftStatus"
 #: A recipe computed in a loop: ``Math.round(base + s + Math.floor(s / 3))``.
-COMPUTED = ("round($base + $s + floor($s / 3))", {"base": Int(0, 10**6), "s": Code()})
+COMPUTED = ("round($base + $s + floor($s / 3))", {"base": Int(), "s": Code()})
 #: How far before a call its condition is looked for.
 REACH = 700
 #: How far after a loop's head its recipe drop may be.

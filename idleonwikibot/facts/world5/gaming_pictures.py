@@ -52,7 +52,7 @@ SEASHELL_PICTURES = Fact(
         pieces=(
             f'"GamingItem3_" + min($cap, min($singles, {RANK}) + floor(max(0, ({RANK} - $past) / $every))) + ".png"',
         ),
-        holes={"cap": Int(1, 1000), "singles": Int(0, 1000), "past": Int(0, 1000), "every": Int(1, 1000)},
+        holes={"cap": Int(), "singles": Int(), "past": Int(), "every": Int()},
         record=_record,
     ),
     gives=SeashellPicturesRecord,

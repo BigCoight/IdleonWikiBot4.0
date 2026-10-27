@@ -110,3 +110,17 @@ def test_keyed_without_rows_is_refused_at_declaration() -> None:
 def test_a_screen_no_behaviour_names_refuses_saying_so() -> None:
     _record, refused = read(Pieces(anchor=Screen((Name("Nowhere"),)), pieces=("GiveItem($a, $_)",), holes={"a": Text()}))
     assert refused["probe"].endswith("is in no behaviour of this build")
+
+
+def test_a_check_hole_must_read_and_is_left_out_of_the_record() -> None:
+    shape = Pieces(
+        anchor=SHOP,
+        pieces=(Each("KillsLeft[$map] && (Level = $level)", into="ladder"), 'GiveItem("Cap" + this._GenINFO[$at], $_)'),
+        holes={"map": Int(), "level": Int(), "at": Int(2, 2)},
+        checks=("at",),
+    )
+    record, refused = read(shape)
+    assert refused == {}
+    assert list(record) == ["ladder"]
+    _record, refused = read(shape, BUNDLE.replace('"Cap"+this._GenINFO[2]', '"Cap"+this._GenINFO[1]'))
+    assert "hole at holds" in refused["probe"]
