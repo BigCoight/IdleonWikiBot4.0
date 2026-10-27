@@ -331,3 +331,21 @@ def test_a_chain_of_limits_a_rule_with_its_locals_and_a_closed_list() -> None:
         "f(){Pick=.5>Roll.h.A?1:.1>Roll.h.A?2:3}",
     )
     assert "rising" in refused["probe"]
+
+
+def test_a_loop_that_breaks_is_written_from_its_counter_and_an_absent_value_reads_none() -> None:
+    from idleonwikibot.facts.shapes.composite import Within
+    from idleonwikibot.facts.shapes.written import Loop
+
+    record, refused = read(
+        Pieces(
+            pieces=("for ($$$; $_; ) { $$$loop }", Each("if ($word == Pick) { $$$set } else { $$$ }", into="rows", spread=("set",))),
+            holes={"loop": Loop(), "word": Text(), "set": Within("Entry = $entry", {"entry": Int()}, absent=True)},
+        ),
+        'f(){for(q=1,e=0;5>e;){var s=e++;if(3<s)break}if("a"==Pick){Entry=2}else if("b"==Pick){Other=1}else{}}',
+    )
+    assert refused == {}
+    assert record == {
+        "loop": "for(e=0;5>e;){var s=e++;if(3<s)break}",
+        "rows": [{"word": "a", "entry": 2}, {"word": "b", "entry": None}],
+    }

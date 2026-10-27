@@ -154,3 +154,45 @@ class Spliced:
 
     def describe(self) -> str:
         return "code of " + ", ".join(name for _code, name in self.names)
+
+
+@dataclass(frozen=True, slots=True)
+class Loop:
+    """The ``for`` loop whose body this hole is, written as a statement a rule
+    runs: ``for(<counter's start>;<test>;<step>){<body>}``, the initializer cut
+    to the assignment that starts its counter (the minifier folds earlier
+    statements into it). A loop whose body does not ``break`` refuses: the
+    loop wanted stops on what it finds.
+    """
+
+    def read(self, node: Canon) -> str:
+        raise HoleRefused("a loop needs the bundle's tree")
+
+    def read_in(self, node: Canon, source: bytes, root: Any) -> str:
+        body = root.descendant_for_byte_range(node.start, node.end)
+        while body is not None and body.type != "statement_block":
+            body = body.parent
+        loop = body.parent if body is not None else None
+        if loop is None or loop.type != "for_statement" or loop.child_by_field_name("body") != body:
+            raise HoleRefused("not a loop's body")
+        if not _breaks(body):
+            raise HoleRefused("a loop that never breaks")
+        start, test = loop.child_by_field_name("initializer"), loop.child_by_field_name("condition")
+        if start is None or test is None:
+            raise HoleRefused("a loop without a start or a test")
+        last = start.named_children[-1] if start.type == "sequence_expression" else start
+        if last.type != "assignment_expression":
+            raise HoleRefused("a loop whose start is not its counter's")
+        step = loop.child_by_field_name("increment")
+
+        def raw(one: Any) -> str:
+            return source[one.start_byte : one.end_byte].decode("utf-8", "replace") if one is not None else ""
+
+        return f"for({raw(last)};{raw(test).rstrip(';')};{raw(step)}){raw(body)}"
+
+    def describe(self) -> str:
+        return "a loop that breaks"
+
+
+def _breaks(node: Any) -> bool:
+    return node.type == "break_statement" or any(_breaks(one) for one in node.named_children)

@@ -24,7 +24,7 @@ from idleonwikibot.core.extract.facts import (
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.dialogue import read_dialogue
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.cog_areas import read_cog_areas
+from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
 
 
@@ -137,7 +137,7 @@ def test_a_cog_area_word_is_read_through_a_folded_condition() -> None:
         'else if("row"==this._GenINFO[15])f()}',
     ).encode()
     tree = parse(source)
-    assert read_cog_areas(tree.root_node, source)["areas"] == [
+    assert COG_BOOST_AREAS.read(tree.root_node, source)["areas"] == [
         {"word": "adjacent", "entry": 0},
         {"word": "diagonal", "entry": 1},
         {"word": "row", "entry": None},

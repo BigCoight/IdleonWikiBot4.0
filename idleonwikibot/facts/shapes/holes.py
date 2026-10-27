@@ -211,9 +211,11 @@ class Raw:
     """Any code, read as the bundle writes it: a rule stored to be run
     (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch
     report compares build to build. With ``inputs``, read as a rule:
-    ``{"inputs": [the minifier's locals it reads], "expression": text}``."""
+    ``{"inputs": [the minifier's locals it reads], "expression": text}``.
+    ``uncast`` drops the ``0|`` the minifier writes to make an index whole."""
 
     inputs: bool = False
+    uncast: bool = False
 
     def read(self, node: Canon) -> str:
         raise HoleRefused("a raw hole needs the bundle it was matched in")
@@ -222,6 +224,8 @@ class Raw:
         if not source:
             raise HoleRefused("a raw hole needs the bundle it was matched in")
         written = source[node.start : node.end].decode("utf-8", "replace")
+        if self.uncast:
+            written = written.removeprefix("0|")
         if not self.inputs:
             return written
         locals_ = sorted(

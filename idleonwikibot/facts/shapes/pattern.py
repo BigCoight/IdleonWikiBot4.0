@@ -164,6 +164,10 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
         if t.kind == "name" and _CODE_LOCAL.fullmatch(t.label):
             yield from _hole(f"${_LOCAL_KEY}{p.label}", t, bound)
         return
+    if p.kind == "block" and t.kind == "empty" and all(one.kind == "name" and one.label == REST for one in p.children):
+        # `else { $$$ }` is any else, or none.
+        yield bound
+        return
     if p.kind != t.kind or p.label != t.label:
         if t.kind == "seq" and p.kind != "seq" and t.children:
             yield from _match(p, t.children[-1], bound)

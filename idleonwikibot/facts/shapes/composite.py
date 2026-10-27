@@ -151,10 +151,12 @@ class OneOf:
 @dataclass(frozen=True, slots=True)
 class Within:
     """The holes of the first code inside this code, in the code's order, that
-    matches ``pattern`` and whose holes read."""
+    matches ``pattern`` and whose holes read. With ``absent``, code holding none
+    reads each hole as None: a branch that may set the value or not."""
 
     pattern: str
     holes: Mapping[str, Any]
+    absent: bool = False
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -170,6 +172,8 @@ class Within:
                 if values is not None:
                     del values["kind"]
                     return values
+        if self.absent:
+            return dict.fromkeys(self.holes)
         raise HoleRefused(f"`{text(node)[:60]}` holds no `{self.pattern[:40]}`")
 
     def describe(self) -> str:
