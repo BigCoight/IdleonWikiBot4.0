@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import pytest
+
 from idleonwikibot.core.tools.checks import constants_scan as scan
+
+pytestmark = pytest.mark.guard
 
 
 def test_every_typed_number_is_declared_and_every_declaration_holds() -> None:

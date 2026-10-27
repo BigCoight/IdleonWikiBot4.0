@@ -7,7 +7,11 @@ shrinks. A later duplicate that is folded into a helper adds a row here.
 
 from __future__ import annotations
 
+import pytest
+
 from idleonwikibot.core.tools.checks import habits
+
+pytestmark = pytest.mark.guard
 
 #: (name, regex over the code lines, files where it may appear, the helper to use)
 BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (

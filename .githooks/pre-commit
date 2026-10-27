@@ -1,0 +1,8 @@
+#!/bin/sh
+# Installed by `python -m idleonwikibot install-hooks`. Refuses a commit that breaks a guard.
+top=$(git rev-parse --show-toplevel)
+common=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+for py in "$top/.venv/Scripts/python.exe" "$top/.venv/bin/python" "$common/.venv/Scripts/python.exe" "$common/.venv/bin/python"; do
+  [ -x "$py" ] && exec "$py" -m idleonwikibot precommit
+done
+exec python -m idleonwikibot precommit

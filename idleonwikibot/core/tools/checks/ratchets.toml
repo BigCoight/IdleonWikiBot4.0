@@ -1,0 +1,30 @@
+# Limits of the ratchets that have no exception list in a guard test. Each only
+# moves down: tests/test_ratchets.py fails a measured number above its limit, and
+# one below it until the limit is lowered. Print the numbers with `health`.
+# `any:<folder>` is the uses of `Any` under a folder of the package.
+[limit]
+long_functions = 83
+pending_constants = 57
+ported_formulas = 28
+hand_readers = 204
+known_failures = 0
+"any:core/app" = 105
+"any:core/bonuses" = 19
+"any:core/cli" = 12
+"any:core/coverage" = 24
+"any:core/diff" = 76
+"any:core/export" = 54
+"any:core/extract" = 223
+"any:core/harness" = 14
+"any:core/logic" = 41
+"any:core/naming" = 2
+"any:core/save" = 18
+"any:core/server" = 35
+"any:core/sprites" = 2
+"any:core/store" = 73
+"any:core/tools" = 229
+"any:core/wiki" = 360
+"any:facts" = 369
+"any:models" = 38
+"any:repos" = 446
+"any:subjects" = 1069
