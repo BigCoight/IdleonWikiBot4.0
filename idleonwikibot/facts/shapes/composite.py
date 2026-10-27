@@ -122,13 +122,15 @@ class OneOf:
     """Code that is one of several kinds, read as the first kind -- ``(name,
     pattern, holes)`` -- whose pattern matches it and whose holes read:
     ``{"kind": name, **holes}``, the name under ``key`` (left out where None).
-    A pattern that is one hole takes the whole code. With ``spread``, the holes
-    are laid out in the order the kind declares them, the mapping each hole
-    ``spread`` names laid into the record. Code no kind reads refuses."""
+    A pattern that is one hole takes the whole code. With ``spread`` (or
+    ``ordered``), the holes are laid out in the order the kind declares them,
+    the mapping each hole ``spread`` names laid into the record. Code no kind
+    reads refuses."""
 
     kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
     key: str | None = "kind"
     spread: tuple[str, ...] = ()
+    ordered: bool = False
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -144,7 +146,7 @@ class OneOf:
                 if values is not None:
                     del values["kind"]
                     hold(binding)
-                    if self.spread:
+                    if self.spread or self.ordered:
                         values = {key: value for hole in holes if hole in values
                                   for key, value in (values[hole].items() if hole in self.spread else [(hole, values[hole])])}
                     return values if self.key is None else {self.key: name, **values}

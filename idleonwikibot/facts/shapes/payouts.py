@@ -113,10 +113,15 @@ class Drops(Around):
 
 @dataclass(frozen=True, slots=True)
 class Raised(Around):
-    """The account slots the code raises by a literal, by slot (:func:`core.extract.code_reads.raises`)."""
+    """The account slots the code raises by a literal, by slot (:func:`core.extract.code_reads.raises`);
+    of a run of code, each item's raises summed."""
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, float]:
-        return raises(syntax_of(node, root), source)
+        found: dict[str, float] = {}
+        for one in node.children if node.kind in {"block", "seq"} else (node,):
+            for slot, added in raises(syntax_of(one, root), source).items():
+                found[slot] = found.get(slot, 0) + added
+        return found
 
     def describe(self) -> str:
         return "the account slots it raises"
@@ -232,3 +237,18 @@ def _added(value: Node, slot: int, source: bytes) -> Node:
         return value
     reads = [account_slot(one["s"], source) for one in matches(left, "((subscript_expression) @s)")]
     return right if slot in reads else value
+
+
+@dataclass(frozen=True, slots=True)
+class Box(Around):
+    """An item the code drops, as :func:`box_of` names it: ``{"item": ...}`` or
+    ``{"item_from": "Event_BoxDrop"}``; anything else refuses."""
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, str]:
+        found = box_of(syntax_of(node, root), source)
+        if found is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is no item or event box")
+        return found
+
+    def describe(self) -> str:
+        return "an item or the event's box"

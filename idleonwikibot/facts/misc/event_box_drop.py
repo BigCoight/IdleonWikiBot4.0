@@ -24,8 +24,15 @@ numbers.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.box_drop import EventBoxDrop
+from typing import Any
+
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.composite import Entry, OneOf, Within
+from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
+from idleonwikibot.facts.shapes.inside import Every, Items, Readings
+from idleonwikibot.facts.shapes.payouts import Box, Place, Raised, SlotSets
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
 
@@ -86,10 +93,68 @@ class EventBoxDropRecord(Model):
     item: str | None = None
 
 
+#: The kill handler's chain: the gates, the roll, the drop and what it does
+#: beside, then the tokens dropped beside the roll on any kill the gates pass.
+CHAIN = (
+    "$$${gates} && (random.randomInt(1, $one_in) == 1 && (DropSomething($box, $$$), $$$on_drop, "
+    "$at == OptionsListAccount[$slot] && $raises), $$$tokens)"
+)
+#: A roll's bound, ``max(a, round(b * floor(L / c) + ...) + a)``, ``L`` the level or the level held under a cap.
+BOUND = OneOf((
+    ("steps", "max($at_least, round($steps) + $base)", {
+        "at_least": Int(), "base": Int(),
+        "steps": Every("floor($level / $per_levels) * $times", {
+            "times": Int(), "per_levels": Int(),
+            "level": OneOf((("capped", "min($cap, Lv0[0])", {"cap": Number()}), ("level", "Lv0[0]", {})), key=None),
+        }, shared=("level",), into="steps"),
+    }),
+    ("other", "$_", {}),
+), key=None)
+
+
+def _terms(bound: dict[str, Any]) -> dict[str, Any] | None:
+    """The bound's numbers, where it is the steps' shape and starts where it floors."""
+    if not bound or bound["at_least"] != bound["base"]:
+        return None
+    cap = bound["steps"]["level"].get("cap")
+    return {"at_least": bound["at_least"], "base": bound["base"], "steps": bound["steps"]["steps"],
+            **({"level_cap": cap} if cap is not None else {})}
+
+
+def _record(values: dict[str, Any]) -> Record:
+    """The drop's record, its bound's numbers read from its shape."""
+    return {**values, "one_in_terms": _terms(values["one_in_terms"])}
+
+
 EVENT_BOX_DROP = Fact(
     name="event_box_drop",
     at=WHOLE_FILE,
     about="the event box monsters drop: its gates, roll, daily cap and the tokens beside it",
-    read=EventBoxDrop(),
+    read=Pieces(
+        (CHAIN.format(gates="gates"), CHAIN.format(gates="gated")),
+        {
+            "gates": Readings({"place": Place(), "gates": Items(Raw())}),
+            "one_in": Readings({"one_in": Raw(uncast=True), "one_in_terms": BOUND}),
+            # The daily cap and the level the gates hold the drop to.
+            "gated": Readings({
+                "caps": Items(OneOf((("cap", "$below > OptionsListAccount[$slot]", {"slot": Int(), "below": Int()}),),
+                                    key=None, ordered=True), skip=True),
+                "level_above": Entry(Within("Lv0[0] > $level_above", {"level_above": Int()}, absent=True), "level_above"),
+            }),
+            "box": Box(),
+            "on_drop": Raised(),
+            "at": Int(), "slot": Int(), "raises": Raised(),
+            # Each token beside the roll, and the test that withholds it.
+            "tokens": Items(Readings({
+                "item": Entry(Within("DropSomething($item, $$$)", {"item": Text()}), "item"),
+                "unless": Entry(OneOf((("unless", "$unless || $_", {"unless": Raw()}),), key=None), "unless"),
+                "sets": SlotSets(),
+            }), skip=True),
+        },
+        anchor=Name("_customBlock_eventStatus"),
+        layout={"at_cap": ("slot", "at", "raises")},
+        spread=("gates", "one_in", "gated", "box"),
+        record=_record,
+    ),
     gives=EventBoxDropRecord,
 )

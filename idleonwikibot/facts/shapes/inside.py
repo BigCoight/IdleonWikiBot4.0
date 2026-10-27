@@ -254,3 +254,25 @@ class Handed(Around):
 
     def describe(self) -> str:
         return f"code read by {getattr(self.reader, '__name__', 'a reader')}"
+
+
+@dataclass(frozen=True, slots=True)
+class Items(Around):
+    """Each item of a run (a block, a sequence, or the code alone) read by
+    ``hole``, as a list in order; with ``skip``, an item it refuses is left out."""
+
+    hole: Any
+    skip: bool = False
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Any]:
+        found: list[Any] = []
+        for one in node.children if node.kind in {"block", "seq"} else (node,):
+            try:
+                found.append(read_hole(self.hole, one, source, root))
+            except HoleRefused:
+                if not self.skip:
+                    raise
+        return found
+
+    def describe(self) -> str:
+        return f"each item read as {self.hole.describe()}"
