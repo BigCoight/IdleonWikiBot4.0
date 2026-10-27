@@ -2,11 +2,10 @@
 
 A worker does not re-run `main` to see whether a failure listed here is its own: it is not. A failure not listed here, in a test the branch touches, is the branch's. The list only shrinks; a new failure on `main` is fixed the same day or becomes the next task ([`standards/merge_review.md`](../.claude/standards/merge_review.md), "Keeping it this way").
 
-Measured by one full run on `main` at `0c512460` (2026-10-27): 491 failed, 8,801 passed, 6 skipped. Since then `6474a94e` fixed the 5 unnamed-capture tests.
+Measured by one full run on `main` at `0c512460` (2026-10-27): 491 failed, 8,801 passed, 6 skipped. Since then `6474a94e` fixed the 5 unnamed-capture tests, and `facts-history` rebuilt on a settled `main` (`af1196f0`) cleared all 401 fact-invariant failures (1,088 pass).
 
 | Tests | Count | Cause | Fixed by |
 | --- | ---: | --- | --- |
-| `test_fact_invariants.py` (history, every later build, newest build, value fits) | 401 | Stale data, not code: facts added or changed since the facts history was last built ("`<fact>` has no history: run `facts-history --only <fact>`"). | Running `facts-history` (about an hour, started by the maintainer); W108 makes the guard tell data from code. |
 | `test_export.py::TestRegistry::test_every_registered_repository_builds` | 54 | A repository a fact publishes builds empty on a build and records no problem (`ClamworksClassExpFacts` on 1.24, `EnemyRules` on 1.00, …). | W101 fixed the class on its last merge (`cd83fc4b`); `EnemyRules` on 1.00 still builds empty with no problem: W107 (its fact). |
 | `test_wiki_npc_store.py` (npc, quest, dialogue rows) | 3 | Row keys not passed to their store templates. | W102 (row models and their store calls). |
 | `test_a_run_says_what_it_has.py` (half-extracted build) | 2 | The conftest's extraction check changed shape. | W108. |
