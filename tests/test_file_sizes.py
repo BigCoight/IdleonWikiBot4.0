@@ -17,6 +17,10 @@ import ast
 import warnings
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.guard
+
 LIMIT = 400
 FUNCTION_LIMIT = 60
 ROOT = Path(__file__).resolve().parent.parent

@@ -1,0 +1,35 @@
+# The guard suite and ruff on every push and pull request. A red check on main is
+# visible on the repository; a contributor's pull request is checked before merge.
+# No secret is used, so a pull request from a fork may run it.
+name: guards
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Ruff on the whole package
+        run: ruff check idleonwikibot tests
+      - name: Guard suite
+        run: python -m idleonwikibot guards
+      - name: Ratchets
+        run: python -m idleonwikibot health

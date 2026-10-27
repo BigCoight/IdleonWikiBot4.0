@@ -18,6 +18,8 @@ from idleonwikibot.repos.world_5.sailing import sailing_island_repo
 from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
 
+pytestmark = pytest.mark.guard
+
 
 def _problems(version: Version, repository: str) -> list[str]:
     return version.problems_by_repository().get(repository, [])

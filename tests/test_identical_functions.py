@@ -9,7 +9,11 @@ functions' ``path:name``, and only shrinks.
 
 from __future__ import annotations
 
+import pytest
+
 from idleonwikibot.core.tools.checks import review_measure
+
+pytestmark = pytest.mark.guard
 
 EXCEPTIONS: tuple[tuple[str, ...], ...] = ()
 

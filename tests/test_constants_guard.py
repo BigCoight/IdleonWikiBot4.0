@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import ast
 
+import pytest
+
 from idleonwikibot.core.tools.checks import constants_scan as scan
 from idleonwikibot.core.tools.checks.constants_scan import Declared
+
+pytestmark = pytest.mark.guard
 
 #: Module-level numbers with no declaration, per layer. Each layer only shrinks; `subjects/`
 #: and `repos/` are exact.

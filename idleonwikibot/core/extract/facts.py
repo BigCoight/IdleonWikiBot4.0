@@ -36,6 +36,11 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.overrides.constants import bot_parameter
+
+#: How a refusal shows what it matched: characters of each match, and how many matches.
+SHOWN_CHARS = bot_parameter(60, why="a refusal line stays short")
+SHOWN_MATCHES = bot_parameter(6, why="a refusal lists a few matches, not all")
 
 if TYPE_CHECKING:
     pass
@@ -178,7 +183,7 @@ def exactly_one[T](found: Collection[T], what: str) -> T:
     if len(found) == 1:
         return next(iter(found))
     plain = all(isinstance(one, str | int | float | tuple) for one in found)
-    shown = ", ".join(sorted(repr(one)[:60] for one in found)[:6]) if plain else ""
+    shown = ", ".join(sorted(repr(one)[:SHOWN_CHARS] for one in found)[:SHOWN_MATCHES]) if plain else ""
     raise FactNotFound(f"{what} matched {len(found)} times, wanted 1" + (f": {shown}" if shown else ""))
 
 

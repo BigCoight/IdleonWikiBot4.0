@@ -21,6 +21,8 @@ A restructure (a move, a split, a rename) merges alone, proven by identical outp
 
 ## The gate's tests
 
+They carry the `guard` marker and run with `python -m idleonwikibot guards` (about 45 seconds). `install-hooks` makes git run them, with ruff and mypy on the staged files, before every commit; the `guards` workflow runs them and ruff on every push and pull request. `health` prints every ratchet beside its limit; `tests/test_ratchets.py` fails one that rose or a limit left above its number.
+
 A branch passes `tests/test_library.py` (the catalogue is current), `tests/test_banned_patterns.py` (a pattern with a helper is not written out again), `tests/test_identical_functions.py` (no two functions share a body) and `tests/test_package_habits.py` (no new private import across modules, upward import, dead function, `Wiki._call` outside the client, `print()` in library code or broad `except`). Each lists today's cases in an exception list that only shrinks; a new case is fixed with the helper its failure names, never added to a list.
 
 ## How a worker tests
@@ -53,12 +55,13 @@ A worker reports in one message:
 ```
 <task> READY <branch> <head> tested <hash>
 Logs: .claude/logs/<task>.md
+Health: <output of `health`, before and after>
 Duplication: <each place the branch copies a pattern it found, or none>
 ```
 
 ## Keeping it this way
 
 - **Ratchets only move one way.** The size list, the `Any` counts, the identical-function and private-import exception lists, pending constants, ported formulas and known failures shrink; a branch that grows one fails.
-- **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure. A new failure on `main` is fixed the same day or becomes the next task.
+- **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure; `known-failures <junit.xml>` names the failures of a full run that the list does not. A new failure on `main` is fixed the same day or becomes the next task.
 - **The master's commits pass the same gate.** No direct commit to `main` skips the hook or the guard suite.
 - **A health check every ten merges.** The master runs `health`, compares it with the last, and files a review-only task (as W97 was) when a number rose or a new pattern appears in the workers' logs. No milestones: the check is by merge count.

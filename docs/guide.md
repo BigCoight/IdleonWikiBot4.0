@@ -190,6 +190,46 @@ Writes `docs/library.md`: every shared function and class by the need it answers
 python -m idleonwikibot library
 ```
 
+### `health`
+
+Prints every number the ratchets hold beside its limit: files over 400 lines, functions over 60, `Any` per folder, identical-function groups, private imports, layer breaks, pending constants, ported formulas, hand-written fact readers (Python files under `facts/` outside `shapes/`), known failures on `main`. Exits 1 when a number is over its limit. Paste its output in every ready message, before and after.
+
+```bash
+python -m idleonwikibot health
+```
+
+### `known-failures`
+
+Reads a JUnit report of one full run (`pytest -q --junitxml=<file>`) and prints the failures whose test file `tests/KNOWN_FAILURES.md` does not name; exits 1 when there are any. The list itself is kept by hand, grouped by cause with the task that fixes each group, and `health` counts its Count column. A worker never re-runs `main` to compare against a listed failure.
+
+```bash
+python -m idleonwikibot known-failures junit.xml
+```
+
+### `guards`
+
+Runs the guard suite: the test files marked `guard`, the static checks that need no generated data (about 45 seconds). The commit hook and the `guards` workflow run the same command.
+
+```bash
+python -m idleonwikibot guards
+```
+
+### `install-hooks`
+
+Points git at `.githooks/`, once per clone. Every commit then runs `precommit`: ruff and mypy on the staged Python files, then the guard suite. A commit that breaks a guard is refused.
+
+```bash
+python -m idleonwikibot install-hooks
+```
+
+### `precommit`
+
+What the git hook runs; the same gate by hand on the staged files.
+
+```bash
+python -m idleonwikibot precommit
+```
+
 ### `move-places`
 
 Puts every repository, model and subject module under its place in `places.toml`:

@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from collections import Counter
 
+import pytest
+
 from idleonwikibot.core.tools.checks import habits
+
+pytestmark = pytest.mark.guard
 
 PRIVATE_IMPORTS: dict[str, int] = {
     "core/app/handlers_view.py": 1,

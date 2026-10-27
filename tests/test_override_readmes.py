@@ -9,6 +9,8 @@ import pytest
 from idleonwikibot.core.tools.reports import override_readmes
 from idleonwikibot.paths import OVERRIDES_DIR
 
+pytestmark = pytest.mark.guard
+
 
 @pytest.mark.parametrize("folder", sorted(override_readmes.CLAIMS))
 def test_a_folder_readme_is_what_its_headers_render(folder: str) -> None:

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import pytest
+
 from idleonwikibot.core.tools import library
+
+pytestmark = pytest.mark.guard
 
 
 def test_the_catalogue_is_current() -> None:
