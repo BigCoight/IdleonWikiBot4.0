@@ -27,11 +27,13 @@ A branch passes `tests/test_library.py` (the catalogue is current), `tests/test_
 
 ## How a worker tests
 
-Tests are run for what a change touches, not to be safe:
+Tests are run for what a change touches, not to be safe, and **never waited on** (the maintainer, 2026-10-28):
 
-- **After each change:** ruff and mypy on the touched files, and the test module of what was changed.
-- **Once per piece of work** (a subject, an area, a restructure), before its commit: `output-compare`, once.
-- **At a handoff and at ready:** the touched test files of the whole branch, once.
+- **Tests run in the background.** Start them (`run_in_background`) and go on with the next piece of work; read the result when it comes. A worker never sits idle on a test run, and never re-runs tests after each small edit.
+- **Batch changes before testing.** Make the whole piece (a subject, a rule, a split), then test it once. ruff and mypy on the touched files are the per-edit check; they take seconds.
+- **Run in this process for a few files** (the default; `-n auto` only for many files): worker start-up costs more than a small file takes.
+- **Once per piece of work** (a subject, an area, a restructure), before its commit: the touched test files and `output-compare`, once, in the background.
+- **Waiting is only for the last thing**: the run before the ready message, or a result the next step truly depends on.
 - **Never the full suite**, and no slow, unrelated test re-run after every edit.
 
 ## The worker's two logs

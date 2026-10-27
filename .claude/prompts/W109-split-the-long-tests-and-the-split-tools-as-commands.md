@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W109 — Split the long tests, and the split tools as commands |
+| **Task** | W109 — Fast tests, the long ones split, and the split tools as commands |
 | **Brief** | [`.claude/tasks/W109-split-the-long-tests-and-the-split-tools-as-commands.md`](../tasks/W109-split-the-long-tests-and-the-split-tools-as-commands.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **After W108** (both edit the test files). |
+| **Size** | **L** |
+| **Status** | **Ready** (W108 merged). |
 
 **Why this model.** Sonnet 5.5: W101 wrote the tools and the list; what is left is turning scratch tools into tested commands and splitting test files by what they test.
 
-**Why this effort.** `high`: 22 files split with the test count proven unchanged. M: one session.
+**Why this effort.** `high`: the speed work is measurement-led (`--durations` before and after, a shared scan per session, fixtures in place of `generated/`), and 22 files split with the test count proven unchanged. L: speed first, then the splits; it may take two sessions. Sonnet stays: the work is measuring and moving tests, not designing library pieces.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W109 — Split the long tests, and the split tools as commands
+TASK: W109 — Fast tests, the long ones split, and the split tools as commands
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W109-split-the-long-tests-and-the-split-tools-as-commands.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -108,7 +108,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      maintainer's rule. Run the test files for the modules and subjects you
      changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
-   - While iterating: `pytest tests/test_<what you touched>.py -n0`.
+   - **Never wait on tests**: run them in the background and go on with the next piece; test a whole piece once, never after each small edit; wait only for the last run before ready (`standards/merge_review.md`, "How a worker tests").
 
 8. FINISH. Only if step 7 passed.
    - **`git branch --show-current` must say `task-W109`.**

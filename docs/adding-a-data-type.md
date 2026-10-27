@@ -397,7 +397,7 @@ on one). A test of a real build checks one of two things:
   cut is written by running the module against a real build:
 
   ```bash
-  .venv/Scripts/python -m pytest tests/test_x.py -n0 --cut-fixtures
+  .venv/Scripts/python -m pytest tests/test_x.py --cut-fixtures
   ```
 
   Cutting again is deliberate, and the module's values are checked against
