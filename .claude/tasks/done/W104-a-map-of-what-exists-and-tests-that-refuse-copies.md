@@ -10,6 +10,12 @@ RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-
 - **It cannot drift.** A test regenerates it and fails if `docs/library.md` differs.
 - **Banned patterns, each naming its seam.** A test with one table: a pattern (a regex over the package), where it is allowed, and the helper to use instead, in the failure message. Start with `.replace("_", " ")` outside `models/types.py` → `spaced()`, a `'%.10g'` / `.10g` number format → `numbers.figure`, a hand-typed world name → `places.world_names()`, and the pairs W98, W100 and W101 folded. Each later duplicate adds a row.
 - **No new identical functions.** `review-measure` as a test: a function whose normalised body equals another's fails, apart from a named exception list that only shrinks (what W101 leaves, ideally none).
+- **The same kind of guard for the package's other habits** (measured 2026-10-27), each a test that fails on a new case, with today's cases fixed or in an exception list that only shrinks:
+  - no import of another module's private `_name` (113 today): a shared function gets a public name where it belongs;
+  - the layers hold: `models` ← `repos` / `facts` ← `subjects` ← `core/cli`, `core/tools`, and inside `core/` the order W106 sets (its cycles listed in the exception list until W106 breaks them) (13 breaks today, e.g. `models/formula.py` importing upward, `repos/misc/event_box_fold.py` importing `core.wiki`, `core/cli` importing subjects);
+  - no dead function (about 84 defined and never called, e.g. `_despace`, `call_for`, `states_effect`, `is_craftable`): deleted after a check that nothing reaches them by name;
+  - no `Wiki._call` outside the client (22 today): a named client method per kind of call, so pacing, retries and the safety refusals have one door;
+  - no `print()` in library code outside commands (28) and no bare `except Exception` (17): a command reports, a library returns or raises.
 - **The pointers.** `CLAUDE.md` and each `.claude/rules/*.md` say: before writing a helper, search `docs/library.md`. `standards/merge_review.md` adds the three tests to the gate. The dispatch prompt template names `docs/library.md` in READ for every task.
 
 READ: `idleonwikibot/core/tools/checks/review_measure.py`; `CLAUDE.md`; `.claude/rules/`; `tests/test_file_sizes.py` (the shape of an exception list that only shrinks).

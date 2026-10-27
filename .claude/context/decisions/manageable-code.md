@@ -39,6 +39,6 @@ The maintainer, 2026-10-26: "The job isn't to get the work done, it's to get the
 | E2 subjects' place | **A subject declares its place**, as a repository does, checked against what it reads; the folder follows the declaration. |
 | F1, G3 `item-pages/`, `.claude/scratch/`, the finished `drafts-<task>` folders | **Dropped**; git history keeps them. |
 | F2, F3 `reports/`, `outside_data/` | **Both folded**: the question list into `idleonwikibot/reports/`; `outside_data/` under `tests/fixtures/`, the commands that read it given the new path. |
-| F4 `wiki/` | Kept (the register: needed, its rule enforced). |
+| F4 `wiki/` | Kept as a mirror of only the pages the bot owns or edits, organised by place (`wiki/<area>/<system>/`), refreshed by `wiki-pull` with a drift check (2026-10-27, superseding "kept as is"). |
 | G1, G2 docs | The register's shape: `CLAUDE.md` at most 80 lines with the seams, area rules naming theirs; the maintainer reviews it at merge. |
 | O3 game-held overrides | A row equal to the game's text is dropped; the rest stay with evidence and a per-build check; each file's outcome listed at merge. |

@@ -36,15 +36,6 @@ def despace(text: str) -> str:
     return result.strip()
 
 
-def _despace(value: Any) -> Any:
-    """Validator form of :func:`despace`, tolerant of non-strings.
-
-    Anything that is not a string is passed through so that pydantic raises a
-    proper error naming the field rather than this guessing.
-    """
-    if not isinstance(value, str):
-        return value
-    return despace(value)
 
 
 def _numeric(value: Any) -> Any:

@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W102 — Only the overrides and constants that must exist |
+| **Task** | W102 — Every subject rebuilt once: no hardcoding, typed rows, joins in repositories |
 | **Brief** | [`.claude/tasks/W102-only-the-overrides-and-constants-that-must-exist.md`](../tasks/W102-only-the-overrides-and-constants-that-must-exist.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **After W101.** Start it in a fresh session once W101 is merged. |
+| **Status** | **After W101 and W104.** |
 
 **Why this model.** Opus: telling a game value from a code anchor, a bot parameter or a wiki choice across 3,000 literals and 2,000 constants, and finding the read for each game value, is judgement per value.
 
@@ -22,9 +22,18 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W102 — Only the overrides and constants that must exist
+TASK: W102 — Every subject rebuilt once: no hardcoding, typed rows, joins in repositories
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W102-only-the-overrides-and-constants-that-must-exist.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
+
+0. KNOW WHAT EXISTS before writing anything.
+   - `CLAUDE.md` (the seams: the one place each kind of thing is done) and the
+     `.claude/rules/` file of every area you touch.
+   - `docs/library.md` (from W104 on): every shared function by need ("we have this already").
+     Search it before writing a helper; a copy of one fails the merge.
+   - `.claude/logs/README.md`: what earlier tasks found was "likely needed
+     elsewhere" and not yet shared. If your task needs one, build it shared.
+   - Write your own two logs as you go (`standards/merge_review.md`).
 
 1. READ the guide whole, then the brief, then the files the brief names.
    - Read the guide and the brief from the main checkout's paths above.

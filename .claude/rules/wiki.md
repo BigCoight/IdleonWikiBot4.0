@@ -9,6 +9,8 @@ paths:
 
 **Seam:** all wiki I/O goes through `core/wiki/client.py` (`revisions`, `rendered_with`, `edit`, `upload`, `purge`), `sandbox_write.py` (`wiki-sandbox --write`), `handover.py`, `maintenance.py` (`wiki-purge`, `wiki-check`) and `files.py` (`wiki-files`). The full rules are `.claude/standards/wiki_editing.md`.
 
+**Before writing a helper:** search `docs/library.md` (every shared function by need). A copy of one fails `tests/test_banned_patterns.py`, `tests/test_identical_functions.py` or `tests/test_package_habits.py`, each naming the helper to use.
+
 **Check:** `action=parse` of every changed page with no `class="error"`; a dry run listing every page and its diff before any send.
 
 - No wiki write, purge or upload without the maintainer's go for that change, shown with its diff first.

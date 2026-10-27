@@ -13,9 +13,23 @@ Read the diff (`git diff main...<branch>`), not the change note alone.
 | **No unneeded constants** | A literal that the code could read (a count, a list, an index, a label) or that only one caller uses and could take as an argument. Needed constants live in one place per subject, named. |
 | **Small files** | A Python file over 400 lines, or a function over about 60. Split by what it does, not by line count. Named exceptions live in one list in the size test. |
 | **Placed where it belongs** | A model, repository or subject outside its place (`area/system/`, from `places.toml`). |
+| **Docs follow the code** | A command, helper, seam, rule or layout the branch changed is not updated, in the same branch, in `docs/` (`commands.md`, `guide.md`), `CLAUDE.md`, the area rules and the standards; `docs/library.md` not regenerated (`library`). |
 | **The worker's logs** | The two logs below are missing, or name something the branch should have abstracted itself. |
 
 A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.
+
+## The gate's tests
+
+A branch passes `tests/test_library.py` (the catalogue is current), `tests/test_banned_patterns.py` (a pattern with a helper is not written out again), `tests/test_identical_functions.py` (no two functions share a body) and `tests/test_package_habits.py` (no new private import across modules, upward import, dead function, `Wiki._call` outside the client, `print()` in library code or broad `except`). Each lists today's cases in an exception list that only shrinks; a new case is fixed with the helper its failure names, never added to a list.
+
+## How a worker tests
+
+Tests are run for what a change touches, not to be safe:
+
+- **After each change:** ruff and mypy on the touched files, and the test module of what was changed.
+- **Once per piece of work** (a subject, an area, a restructure), before its commit: `output-compare`, once.
+- **At a handoff and at ready:** the touched test files of the whole branch, once.
+- **Never the full suite**, and no slow, unrelated test re-run after every edit.
 
 ## The worker's two logs
 
@@ -40,3 +54,10 @@ A worker reports in one message:
 Logs: .claude/logs/<task>.md
 Duplication: <each place the branch copies a pattern it found, or none>
 ```
+
+## Keeping it this way
+
+- **Ratchets only move one way.** The size list, the `Any` counts, the identical-function and private-import exception lists, pending constants, ported formulas and known failures shrink; a branch that grows one fails.
+- **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure. A new failure on `main` is fixed the same day or becomes the next task.
+- **The master's commits pass the same gate.** No direct commit to `main` skips the hook or the guard suite.
+- **A health check every ten merges.** The master runs `health`, compares it with the last, and files a review-only task (as W97 was) when a number rose or a new pattern appears in the workers' logs. No milestones: the check is by merge count.

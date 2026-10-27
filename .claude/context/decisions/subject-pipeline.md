@@ -1,0 +1,30 @@
+# Subjects declare; loading, checking, joining and writing each have one home
+
+The maintainer, 2026-10-27, on `arcade_beyond`: a subject's validation and building are to be abstracted, not brute-forced. The design below was reviewed for its flaws before it was adopted; the rulings are the maintainer's.
+
+## The four stages
+
+| Stage | Home | Rule |
+| --- | --- | --- |
+| Load | repositories, facts, typed override loaders | An override file loads into a typed model (`OverrideRow`), keyed, one row shape per file (two shapes are two variants). Loading checks the shape only; it needs no build. |
+| Check | declared requirements on repositories, Views and overrides; override claims | Run once per build by the base class, never in a subject. A check that needs a build (an `ItemId` exists, evidence holds) is an override claim, per build, and applies only to the builds it names. A subject never raises `FactMissing`. |
+| Join | **Combined** (W87) for game data that belongs together, seen by the changelog and History; **View** for a join a page needs, built only for the build being sent, never stored or diffed | A page's override and presentation joins are Views. |
+| Shape | the subject: a `Table` over a repository or View, and a row model | No loops, lookups, casts or formatting in a subject. A subject method only derives a display-only column from a typed row. |
+
+## Rulings
+
+- **Page joins are Views, not combined repositories** (maintainer). An override edit never shows in the changelog as a game change, and old builds are never re-read through today's overrides.
+- **A failed requirement does what it declares** (maintainer): `page` holds the page, `row` drops the row and reports it, `warn` publishes and flags it. Every outcome is listed at the top of a dry run and of `update`'s summary.
+- **The row model is the one source** (maintainer): its fields carry their column options (header, size, sort, notes, filters) and `Table` reads them. The Lua field test reads the same model.
+
+## Rules that follow from the review
+
+- **Data pages stay data.** A row field's type says what a value is (`Amount`, `Chance`, `Multiplier`, `ItemId`, `Curve`); the Python writer only normalises it (whole or float, never an exponent). The module keeps choosing `{{Numdisplay}}` and the rest; every data page stays byte-identical.
+- **No wiki words below subjects.** A repository or View yields `ItemId`; the subject's row model turns it into the item's page and name through the item data (its `name`, `page`, `picture`).
+- **Not every page is a table.** Declared page kinds (Table, Board, Calculator, a page of other subjects); any page still built by a function is named in one exception list with why.
+- **Joins rename clashing fields** (`Join(..., rename=…)`).
+- **Proven per subject** with `output-compare`; tests follow `standards/merge_review.md` ("How a worker tests").
+
+## Order
+
+Built first on three subjects (Arcade, a table-heavy one, a bonus list) and shown to the maintainer for sign-off; then one subject per commit.
