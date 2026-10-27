@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.store.labels import InvalidLabel, release_order
 from idleonwikibot.core.wiki.row import Row
@@ -17,7 +17,7 @@ from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_currencies
 
 
-class _Shown(Row):
+class _Shown(Row[BaseModel]):
     order: int
     max_bonus: float | None
     history: list[int] = []

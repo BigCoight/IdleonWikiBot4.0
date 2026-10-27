@@ -20,14 +20,15 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.types import ItemId
 
 
-class Row(BaseModel):
-    """A row of a table a subject publishes."""
+class Row[S: BaseModel](BaseModel):
+    """A row of a table a subject publishes, made from ``S``, a View's or a repository's row (``Row[BaseModel]`` for
+    a row only ever nested in another)."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", alias_generator=to_camel, populate_by_name=True,
                               arbitrary_types_allowed=True)
 
     @classmethod
-    def of(cls, one: BaseModel, source: Source) -> Self:
+    def of(cls, one: S, source: Source) -> Self:
         """The row for one of the table's source rows: its fields of the same names. A row model
         with a display-only column of its own derives it here, from the typed row."""
         return cls.model_validate(one, from_attributes=True)

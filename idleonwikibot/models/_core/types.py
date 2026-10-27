@@ -312,3 +312,6 @@ class ItemId(str):
 
 #: A probability already written as a fraction, 0 to 1: a draw's chance, an item's share of one.
 Chance = Annotated[float, Field(ge=0, le=1)]
+
+#: An amount of something: a price, a total cost, the size of a bonus.
+Amount = Numeric

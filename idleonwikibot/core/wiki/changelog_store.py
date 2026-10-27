@@ -31,7 +31,6 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -39,9 +38,13 @@ from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import (
     MISSING,
     ExportDiff,
-    FieldChange,
     RepoDiff,
-    RowChange,
+)
+from idleonwikibot.core.diff.stored_change import (
+    ABSENT,
+    FORMAT,
+    Stored,
+    file_name,
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.entry import Artefact
@@ -59,46 +62,6 @@ from idleonwikibot.core.wiki.changelog_page.page import (
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos._core.overrides import wiki_names
-
-#: The stored change's own layout. A file written at another is compared again.
-FORMAT = 1
-
-#: How a field one side lacks is written, since JSON has no absent value.
-_ABSENT = {"$missing": True}
-
-
-def root_of(exported_root: Path) -> Path:
-    """Where the stored changes live: beside the exported builds, never inside one."""
-    return exported_root.parent / "history" / "changes"
-
-
-def file_name(old: str, new: str) -> str:
-    return f"{old}__{new}.json"
-
-
-@dataclass
-class Stored:
-    """One build pair's comparison, as drawing needs it and nothing more."""
-
-    old: str
-    new: str
-    mode: str
-    #: The code digest of the run that compared the pair.
-    code: str
-    diff: ExportDiff
-    #: Each repository's row count on each build, by class name.
-    rows_before: dict[str, int]
-    rows_after: dict[str, int] = field(default_factory=dict)
-    #: Each build's recorded problems by repository; ``None`` where it kept none.
-    problems_before: dict[str, list[str]] | None = None
-    problems_after: dict[str, list[str]] | None = None
-    #: The code facts the older build failed to read whose anchors its code lacks.
-    absent_before: list[str] = field(default_factory=list)
-    #: Every name the drawing looked up in the newer build (``item:<id>`` ...).
-    names: dict[str, str] = field(default_factory=dict)
-    #: The newer build's rows a ``name`` rule read: ``Folder/Repo -> key -> row``.
-    rows: dict[str, dict[str, Any]] = field(default_factory=dict)
-    format: int = FORMAT
 
 
 class _Recorded:
@@ -270,11 +233,7 @@ def draw(stored: Stored, pictures: PictureIndex | None = None) -> Built:
 
 
 def _value(value: Any) -> Any:
-    return _ABSENT if value is MISSING else value
-
-
-def _read_value(value: Any) -> Any:
-    return MISSING if value == _ABSENT else value
+    return ABSENT if value is MISSING else value
 
 
 def to_json(stored: Stored) -> dict[str, Any]:
@@ -310,55 +269,12 @@ def to_json(stored: Stored) -> dict[str, Any]:
     }
 
 
-def from_json(payload: Mapping[str, Any]) -> Stored:
-    repos = [
-        RepoDiff(
-            name=name,
-            category=one["category"],
-            added=list(one["added"]),
-            removed=list(one["removed"]),
-            changed=[
-                RowChange(key, tuple(FieldChange(f, _read_value(b), _read_value(a)) for f, b, a in fields))
-                for key, fields in one["changed"]
-            ],
-            unchanged=one["unchanged"],
-            only_in=one["only_in"],
-            rows=dict(one["rows"]),
-            order=list(one["order"]),
-        )
-        for name, one in payload["repos"].items()
-    ]
-    return Stored(
-        old=payload["old"],
-        new=payload["new"],
-        mode=payload["mode"],
-        code=payload["code"],
-        diff=ExportDiff(payload["old"], payload["new"], repos),
-        rows_before=dict(payload["rows_before"]),
-        rows_after=dict(payload["rows_after"]),
-        problems_before=payload["problems_before"],
-        problems_after=payload["problems_after"],
-        absent_before=list(payload["absent_before"]),
-        names=dict(payload["names"]),
-        rows={key: dict(rows) for key, rows in payload["rows"].items()},
-        format=payload["format"],
-    )
-
-
 def save(root: Path, stored: Stored) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     path = root / file_name(stored.old, stored.new)
     text = json.dumps(to_json(stored), ensure_ascii=False, separators=(",", ":"))
     path.write_text(text + "\n", encoding="utf-8", newline="\n")
     return path
-
-
-def load(root: Path, old: str, new: str) -> Stored | None:
-    """The pair's stored change, or ``None`` where none is stored."""
-    path = root / file_name(old, new)
-    if not path.is_file():
-        return None
-    return from_json(json.loads(path.read_text(encoding="utf-8")))
 
 
 def kept(report: Changelog, names: Names, root: Path) -> Stored:

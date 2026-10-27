@@ -13,7 +13,7 @@ UNDECLARED = {
     "core/app": 19, "core/bonuses": 1, "core/cli": 12, "core/coverage": 6, "core/diff": 12,
     "core/export": 10, "core/extract": 25, "core/harness": 2, "core/logic": 22, "core/naming": 10,
     "core/save": 3, "core/server": 4, "core/sprites": 12, "core/store": 24, "core/tools": 65,
-    "core/wiki": 61, "facts": 51, "models": 14,
+    "core/wiki": 60, "facts": 51, "models": 14,
 }
 #: Inline numbers in a value position (not a code anchor, not a section column), per layer.
 #: Each is read or named; the counts only shrink.

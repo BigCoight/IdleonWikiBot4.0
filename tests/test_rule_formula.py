@@ -150,7 +150,7 @@ def _levels(row: dict[str, Any], levels: str | int) -> int:
 
 PAGES = (
     CostPage(arcade.ARCADE_COST_READ, lambda source: [
-        {"costFormula": arcade.arcade_cost(source, one.order - 1).formula, "costToMax": one.cost_to_max,
+        {"costFormula": arcade.ArcadeBonusRow.of(one, source).cost_formula, "costToMax": one.cost_to_max,
          "maxLevel": one.max_level} for one in source.repo(ArcadeShopBonusView).as_list],
              "costFormula", "costToMax", "maxLevel"),
     CostPage(dungeon_items.COST, dungeon_items._items, "costFormula", None, "maxLevel"),

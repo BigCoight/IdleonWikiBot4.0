@@ -10,6 +10,7 @@ from typing import Any, cast
 import pytest
 
 from idleonwikibot.core.diff import data as data_diff
+from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.diff.data import diff_keyed
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
@@ -67,7 +68,7 @@ def test_a_stored_change_draws_the_page_the_comparison_drew(tmp_path: Path) -> N
     assert stored.diff.repos and {one.name for one in stored.diff.repos} == {"CardRepo"}
     path = store.save(tmp_path / "changes", stored)
     assert path.name == "1.22__1.23.json"
-    back = store.load(tmp_path / "changes", "1.22", "1.23")
+    back = stored_change.load(tmp_path / "changes", "1.22", "1.23")
     assert back is not None
     assert store.draw(back).page == store.draw(stored).page
     assert store.draw(stored).tables == 1
@@ -94,7 +95,7 @@ def test_an_absent_field_survives_the_file(tmp_path: Path) -> None:
     changed = next(row for row in stored.diff.repos[0].changed)
     absent = [one for one in changed.fields if one.shape_only]
     payload = json.loads(json.dumps(store.to_json(stored)))
-    again = store.from_json(payload).diff.repos[0].changed[0]
+    again = stored_change.from_json(payload).diff.repos[0].changed[0]
     assert [one.shape_only for one in again.fields] == [one.shape_only for one in changed.fields]
     assert absent and len(absent) == sum(one.shape_only for one in again.fields)
 

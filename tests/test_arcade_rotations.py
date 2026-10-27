@@ -8,10 +8,10 @@ import pytest
 
 from idleonwikibot import paths
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.wiki import changelog_store
-from idleonwikibot.core.wiki.changelog_store import Stored
+from idleonwikibot.core.diff.stored_change import Stored, root_of
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.text_marks import Unit, leading_mark
+from idleonwikibot.repos._core import earlier_values
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_2.arcade.arcade import Arcade
 
@@ -33,7 +33,7 @@ def _reworded_trapping(old: str, new: str) -> Stored:
 
 def test_an_earlier_wording_comes_from_the_stored_change(
         cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(changelog_store, "load", lambda _root, old, new: _reworded_trapping(old, new))
+    monkeypatch.setattr(earlier_values, "load", lambda _root, old, new: _reworded_trapping(old, new))
     source = Source.for_version(cut(1))
     rows = Arcade(source, "").rows_of(Arcade.bonuses)
     # The six rows the game fills with `who knows` have no name or picture yet.
@@ -48,7 +48,7 @@ def test_an_earlier_wording_comes_from_the_stored_change(
 
 
 def test_a_bonus_history_holds_only_earlier_wordings(newest: Callable[[], Version]) -> None:
-    if not changelog_store.root_of(paths.EXPORTED_ROOT).is_dir():
+    if not root_of(paths.EXPORTED_ROOT).is_dir():
         pytest.skip("no stored changes in this checkout")
     rows = Arcade(Source.for_version(newest()), "").rows_of(Arcade.bonuses)
     assert rows
