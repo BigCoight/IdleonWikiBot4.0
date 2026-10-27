@@ -28,6 +28,9 @@ Measured 2026-10-27: 58 commands in 60 modules under `core/cli/`. The `wiki-*` f
   - **Commands are thin**: `core/cli/` (61 modules, 10,700 lines, importing `core/wiki` 100 times) holds argument parsing and reporting only; the work it does moves to the package it belongs to.
 - `docs/commands.md` and the guide follow; `docs/library.md` (W104) regenerates.
 
+- **Long functions in `core/`** (W101's L4 list, and the 54 `core/` rows of the size list) are split with the reorganisation.
+- **The app's slow routes** (`tests/test_app_crawl_archive.py::test_every_route_answers_in_under_two_seconds_once_warm`): `/facts` 17.0 s, `/facts?fact=card_packs` 24.3 s, `/facts/code?fact=bubba_cost_rule` 18.5 s, `/find?q=AccountWideQuestRepo` 17.5 s: find what the facts view and find rebuild per request, and build it once.
+
 READ: `idleonwikibot/core/cli/__init__.py` (the parser); `docs/commands.md`; `.claude/standards/wiki_editing.md`'s command references.
 
 TOUCH: `idleonwikibot/core/**`, `idleonwikibot/subjects/**` (page builders moving in), the `wiki/` readers, `wiki/**`, `docs/**`, `tests/**`, `.claude/standards/`.

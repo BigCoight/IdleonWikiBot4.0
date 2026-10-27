@@ -16,6 +16,8 @@ Measured 2026-10-27 (238 fact files): 96 facts hand-write a `read_...` function,
 - **The 96 hand-written readers** become declarations where a shape fits; one that cannot is named in a short list with why.
 - Each fact proven by the facts output being identical (`extract --facts-only` on the newest build and two older ones, compared); tests per `standards/merge_review.md` ("How a worker tests").
 
+- **Long functions in facts** (W101's L4 list) are split here, as each fact becomes declarative.
+
 READ: `docs/library.md`; `idleonwikibot/facts/shapes/` (`pieces.py`, `pattern.py`, `holes.py`, `anchors.py`); `idleonwikibot/core/extract/facts.py`; `facts/world5/hole/justice_endings.py` (the target shape); `facts/weeklyboss/weekly_shop_picks.py` (the example to convert first).
 
 TOUCH: `idleonwikibot/facts/**`, `idleonwikibot/core/extract/facts.py`, `idleonwikibot/core/extract/code_literals.py`, `tests/**`.

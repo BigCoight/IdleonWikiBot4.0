@@ -110,6 +110,8 @@ Measured 2026-10-27, each fixed while the subject's repositories are open:
 - **At a handoff and at ready:** the touched test files of the whole branch, once.
 - Never the full suite. A test that is slow and unrelated to the change is not run to "be safe".
 
+- **Long functions in this layer** (W101's L4 list, `tests/test_file_sizes.py`): those in subjects, repositories and models are split here, by what their parts do.
+
 READ: `idleonwikibot/core/tools/checks/constants_scan.py`; `idleonwikibot/overrides/tables/constants.toml`; the override folders' READMEs; `idleonwikibot/facts/shapes/`; `idleonwikibot/core/logic/run_rule.py`.
 
 TOUCH: `idleonwikibot/**`, `tests/**`.

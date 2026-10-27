@@ -7,7 +7,7 @@ Measured by one full run on `main` at `0c512460` (2026-10-27): 491 failed, 8,801
 | Tests | Count | Cause | Fixed by |
 | --- | ---: | --- | --- |
 | `test_fact_invariants.py` (history, every later build, newest build, value fits) | 401 | Stale data, not code: facts added or changed since the facts history was last built ("`<fact>` has no history: run `facts-history --only <fact>`"). | Running `facts-history` (about an hour, started by the maintainer); W108 makes the guard tell data from code. |
-| `test_export.py::TestRegistry::test_every_registered_repository_builds` | 54 | A repository a fact publishes builds empty on a build and records no problem (`ClamworksClassExpFacts` on 1.24, `EnemyRules` on 1.00, …). | W101's next step: the fact-made repositories become written classes that record a problem when their fact holds nothing. |
+| `test_export.py::TestRegistry::test_every_registered_repository_builds` | 54 | A repository a fact publishes builds empty on a build and records no problem (`ClamworksClassExpFacts` on 1.24, `EnemyRules` on 1.00, …). | W101 fixed the class on its last merge (`cd83fc4b`); `EnemyRules` on 1.00 still builds empty with no problem: W107 (its fact). |
 | `test_wiki_npc_store.py` (npc, quest, dialogue rows) | 3 | Row keys not passed to their store templates. | W102 (row models and their store calls). |
 | `test_a_run_says_what_it_has.py` (half-extracted build) | 2 | The conftest's extraction check changed shape. | W108. |
 | `test_port_coverage.py` | 2 | The port generator's output and imports after the move. | W101. |
