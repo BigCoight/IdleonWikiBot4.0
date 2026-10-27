@@ -16,7 +16,7 @@ from typing import Any
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.world_2.arcade.arcade_currency import ArcadeCurrency
+from idleonwikibot.models._core.currency import CountedCurrency
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
@@ -133,7 +133,7 @@ def table_claims(version: Version) -> list[str]:
 
 
 #: Override files whose rows carry :class:`Evidence`: the file, its table and its rows' shape.
-EVIDENCED: tuple[tuple[str, str, Any], ...] = (("arcade_currencies", "currency", ArcadeCurrency),)
+EVIDENCED: tuple[tuple[str, str, Any], ...] = (("arcade_currencies", "currency", CountedCurrency),)
 
 
 def evidence_claims(version: Version) -> list[str]:

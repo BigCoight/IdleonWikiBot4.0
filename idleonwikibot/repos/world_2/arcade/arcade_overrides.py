@@ -4,14 +4,14 @@ build rewords the shop at."""
 from __future__ import annotations
 
 from idleonwikibot.core.store.labels import release_order
-from idleonwikibot.models.world_2.arcade.arcade_currency import ArcadeCurrency
+from idleonwikibot.models._core.currency import CountedCurrency
 from idleonwikibot.models.world_2.arcade.arcade_rotation import ArcadeRotation
 from idleonwikibot.repos._core.overrides.rows import override_rows
 
 
-def arcade_currencies() -> tuple[ArcadeCurrency, ...]:
+def arcade_currencies() -> tuple[CountedCurrency, ...]:
     """``overrides/names/arcade_currencies.toml``."""
-    return override_rows("arcade_currencies", "currency", ArcadeCurrency)
+    return override_rows("arcade_currencies", "currency", CountedCurrency)
 
 
 def arcade_rotations() -> tuple[ArcadeRotation, ...]:

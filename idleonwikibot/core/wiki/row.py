@@ -5,7 +5,7 @@ written from it: a misspelt field is a type error, not a key no module reads. A 
 the Python spelling of its key (``max_bonus`` publishes ``maxBonus``). **A field at its declared
 default is left out** of the row (no items, no history, no note); a field with no default is always
 written, None as null. An
-:class:`ItemId` is published as the item's name, a curve as ``Module:PerLevel``'s shape.
+:class:`ItemId` is published as the item's name, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.types import ItemId
 
 
@@ -66,6 +67,8 @@ def _published(value: Any, item_name: Callable[[str], str]) -> Any:
         return value.published(item_name)
     if isinstance(value, ItemId):
         return item_name(value)
+    if isinstance(value, Currency):
+        return value.published_as(item_name)
     if isinstance(value, (list, tuple)):
         return [_published(one, item_name) for one in value]
     return value

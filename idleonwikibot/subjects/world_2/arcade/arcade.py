@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.text_marks import Unit
 from idleonwikibot.models._core.types import Amount, Chance, ItemId
 from idleonwikibot.repos._core.places import Place
@@ -27,7 +28,6 @@ from idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo import (
     STAMP,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_page_views import (
-    ArcadeBeyondStep,
     ArcadeBeyondView,
     ArcadeBucketReward,
     ArcadeBucketView,
@@ -135,18 +135,13 @@ class ArcadeOddsRow(Row):
     items: list[ArcadeOddsItemRow] = []
 
 
-class ArcadeBeyondRow(Row[ArcadeBeyondStep]):
+class ArcadeBeyondRow(Row):
     """A level past the gold balls: its price, its currency and the bonus's multiplier there."""
 
     level: int
     price: Amount
-    currency: ItemId | str
+    currency: Currency
     multiplier: float
-
-    @classmethod
-    def of(cls, one: ArcadeBeyondStep, source: Source) -> Self:
-        return cls(level=one.level, price=one.price, multiplier=one.multiplier,
-                   currency=ItemId(one.item) if one.item else str(one.name))
 
 
 class Arcade(Subject):

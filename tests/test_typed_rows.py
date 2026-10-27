@@ -7,11 +7,7 @@ from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.store.labels import InvalidLabel, release_order
 from idleonwikibot.core.wiki.row import Row
-from idleonwikibot.models.world_2.arcade.arcade_currency import (
-    ArcadeCurrency,
-    ArcadeCurrencyItem,
-    ArcadeCurrencyNamed,
-)
+from idleonwikibot.models._core.currency import CountedCurrency, CountedItem, CountedName
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_currencies
@@ -32,12 +28,12 @@ def test_a_row_publishes_its_fields_by_their_keys_leaving_defaults_out() -> None
 
 def test_an_override_file_loads_into_its_variants() -> None:
     rows = arcade_currencies()
-    assert rows and all(isinstance(one, ArcadeCurrencyItem | ArcadeCurrencyNamed) for one in rows)
-    assert {type(one) for one in rows} == {ArcadeCurrencyItem, ArcadeCurrencyNamed}
+    assert rows and all(isinstance(one, CountedItem | CountedName) for one in rows)
+    assert {type(one) for one in rows} == {CountedItem, CountedName}
     with pytest.raises(ValidationError):
         from pydantic import TypeAdapter
 
-        TypeAdapter(ArcadeCurrency).validate_python({"counter": 1, "name": "x"})
+        TypeAdapter(CountedCurrency).validate_python({"counter": 1, "name": "x"})
 
 
 def test_a_view_is_never_exported() -> None:
