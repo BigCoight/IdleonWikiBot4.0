@@ -37,13 +37,9 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.frame_replay import shown
 from idleonwikibot.core.store.npcs import LONGEST_HOLD, frame_rules
-from idleonwikibot.core.tools.scenes.map_picture import (
-    Loaded,
-    _entry,
-    actor_frames,
-    load_maps,
-    render,
-)
+from idleonwikibot.core.tools.scenes.map_picture.loading import Loaded, _entry, load_maps
+from idleonwikibot.core.tools.scenes.map_picture.paste import actor_frames
+from idleonwikibot.core.tools.scenes.map_picture.render import render
 from idleonwikibot.models.misc.frame_rules import FrameRules
 from idleonwikibot.paths import GENERATED_ROOT
 from idleonwikibot.repos.overrides import load

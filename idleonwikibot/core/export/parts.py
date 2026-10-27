@@ -17,7 +17,8 @@ from idleonwikibot.core.export.json_export import export_repository
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import TsPlan, ts_plan
 from idleonwikibot.models.base import Model
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.reads import Reads, recording
 from idleonwikibot.repos.registry import by_name
 from idleonwikibot.repos.version import Version

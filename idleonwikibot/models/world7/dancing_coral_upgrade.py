@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -36,6 +38,5 @@ class DancingCoralUpgrade(BonusCurved):
     def render(self) -> str:
         return f"{self.shrine}: {self.bonus}"
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: The bonus is the level times this.
+    level_times: ClassVar[str] = "bonus_per_level"

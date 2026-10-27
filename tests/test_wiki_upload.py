@@ -16,19 +16,19 @@ import pytest
 
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.cli.common import api_for
-from idleonwikibot.core.diff import changelog, presentation
-from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
-from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
-from idleonwikibot.core.wiki import (
-    changelog_page,
-    changes,
-    client,
-    handover,
-    omit,
-    trees,
-    upload,
+from idleonwikibot.core.diff.changelog.pages import (
+    FieldLine,
+    Page,
+    PageNote,
+    PatchPages,
+    RowLine,
 )
+from idleonwikibot.core.diff.changelog.patch import build
+from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.diff.presentation.model_style import style_for
+from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
+from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
+from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE, data_title
 
 VERSION = "1.20d"
 
@@ -180,10 +180,10 @@ def test_an_upload_does_not_happen_without_the_flag(
     # to be the one that cannot do harm.
     never = _NeverAsked()
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.Wiki", lambda api: never
+        "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: never
     )
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.sections_for",
+        "idleonwikibot.core.cli.wiki_upload.sections_for",
         lambda archive, version, root: (written, _Resolved()),
     )
     code = main(
@@ -204,10 +204,10 @@ def test_a_dry_run_records_what_it_would_have_written(
     written: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+        "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: _NeverAsked()
     )
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.sections_for",
+        "idleonwikibot.core.cli.wiki_upload.sections_for",
         lambda archive, version, root: (written, _Resolved()),
     )
     main(
@@ -278,7 +278,7 @@ def changelog_written(tmp_path: Path) -> Path:
     """A written changelog tree, as `wiki-changes` leaves one."""
     root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
     root.mkdir(parents=True)
-    (root / changelog_page.DATA_FILE).write_text(
+    (root / DATA_FILE).write_text(
         json.dumps({"old": "1.20b", "new": VERSION, "areas": []}), encoding="utf-8"
     )
     changes.write_pair(root, "1.20b", VERSION, "at the time")
@@ -288,9 +288,9 @@ def changelog_written(tmp_path: Path) -> Path:
 def _changes_run(
     monkeypatch: pytest.MonkeyPatch, wiki: object, root: Path, *rest: str
 ) -> int:
-    monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wiki)
+    monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: wiki)
     monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki.resolve",
+        "idleonwikibot.core.cli.wiki_upload.resolve",
         lambda archive, version: (None, _Resolved()),
     )
     return main(
@@ -350,10 +350,10 @@ class TestTheConfirmation:
 
         monkeypatch.setattr("builtins.input", unanswerable)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+            "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: _NeverAsked()
         )
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         code = main(
@@ -395,9 +395,9 @@ class TestTheConfirmation:
 
         wrote = _Wrote()
         monkeypatch.setattr("builtins.input", never)
-        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wrote)
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: wrote)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         monkeypatch.setenv(upload.USER_VAR, "Bot@upload")
@@ -446,9 +446,9 @@ class TestWhichWikiARunTalksTo:
             asked.append(api)
             return _NeverAsked()
 
-        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", remember)
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", remember)
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         code = main(["wiki-upload", "--exported-root", str(written)])
@@ -464,7 +464,7 @@ class TestTheHubPage:
         # never needs an edit.
         assert changes.hub_text("1.23") == "{{#invoke:Changelog|build|1.23}}\n"
         assert changes.hub_title("1.23") == "Changelog/1.23"
-        assert changelog_page.data_title("1.23") == "Module:Changelog/1.23/data.json"
+        assert data_title("1.23") == "Module:Changelog/1.23/data.json"
 
     def test_it_is_written_once_and_never_edited(self) -> None:
         # A hub that exists says what this one would say. Editing it could only
@@ -741,8 +741,8 @@ class TestAPageIsNotAScreen:
         long = "A description the game ships that runs well past seventy characters "
         long += "and then keeps going for a while yet."
         diff = _one_field_changed("description", "short", long)
-        whole = changelog.build(diff, None, "1.19", "1.20", value_limit=None)
-        cut = changelog.build(diff, None, "1.19", "1.20")
+        whole = build(diff, None, "1.19", "1.20", value_limit=None)
+        cut = build(diff, None, "1.19", "1.20")
         assert "…" not in changes.page_text(whole.data[0])
         assert long in changes.page_text(whole.data[0])
         assert "…" in changes.page_text(cut.data[0])
@@ -759,7 +759,7 @@ class TestAPageIsNotAScreen:
             {"components": [{"item": "Coral5", "quantity": 2, "kind": "Item"}]},
         )
         text = changes.page_text(
-            changelog.build(diff, None, "1.19", "1.20", value_limit=None).data[0]
+            build(diff, None, "1.19", "1.20", value_limit=None).data[0]
         )
         assert '{"item"' not in text
         # The side a new value has nothing on is left blank rather than struck
@@ -776,7 +776,7 @@ class TestAPageIsNotAScreen:
             slug="SlabItemOrderRepo",
             title="Slab Item Sort",
             rows=[RowLine(kind="added", title="Fudd Hat", key="EquipmentHats141")],
-            notes=(changelog.PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
+            notes=(PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
         )
         text = changes.page_text(page)
         assert "303" not in text
@@ -839,7 +839,7 @@ class TestWhichRowsShareAHeading:
     def test_the_item_model_declares_its_type_as_the_kind(self) -> None:
         # The declaration is the whole mechanism, and a model losing it would
         # only show up as a page quietly ungrouping.
-        style = presentation.style_for("SpecificItemRepo")
+        style = style_for("SpecificItemRepo")
         assert style.kind_field == "Type"
         assert style.kind_of({"Type": "Pendant"}) == "Pendant"
         assert style.kind_of({"Type": None}) == ""
@@ -897,7 +897,7 @@ class TestWhatAPageIsCalled:
             ("ItemUsageRepo", "Item Usage"),
         ):
             assert changes.page_name(repository) == heading
-            assert presentation.style_for(repository).title == heading
+            assert style_for(repository).title == heading
 
     def test_a_repository_this_build_no_longer_has_still_gets_a_name(self) -> None:
         # An archived export names repositories this build has moved past, and

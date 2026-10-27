@@ -21,7 +21,6 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import pacific_date
-from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.pet_mart_rules import PET_MART_RULES
 from idleonwikibot.models.server.tournament_level_up_history import (
@@ -40,6 +39,7 @@ from idleonwikibot.repos.server.tournament_level_up_history_repo import (
 from idleonwikibot.repos.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
+from idleonwikibot.subjects.shared import tournament_shop_update
 
 #: The two counters, as the game's own screens name them.
 SHOP = "Pet Mart"
@@ -128,9 +128,7 @@ class PetMart(Subject):
     def _no_rows(self) -> list[dict[str, Any]]:
         return []
 
-    def update_values(self) -> dict[str, Any]:
-        """How often the readings are taken and the newest one (:mod:`core.wiki.schedule`)."""
-        return update_values(one.taken for one in self.source.repo(TournamentShopHistoryRepo).as_list)
+    update_values = tournament_shop_update
 
     @functools.cached_property
     def _days(self) -> dict[str, list[Offered]]:

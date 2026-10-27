@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.core.app.views import picker_versions
+from idleonwikibot.core.app.views.common import picker_versions
 from idleonwikibot.core.coverage.not_yet_read import NOT_YET_READ_FILE, NotYetRead, load
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry

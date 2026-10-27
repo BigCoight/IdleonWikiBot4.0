@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
@@ -99,6 +101,5 @@ class SushiStationUpgrade(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: The bonus is the level times this.
+    level_times: ClassVar[str] = "bonus_per_level"

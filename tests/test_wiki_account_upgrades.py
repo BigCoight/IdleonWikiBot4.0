@@ -9,7 +9,7 @@ import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version

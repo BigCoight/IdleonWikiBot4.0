@@ -18,6 +18,7 @@ import re
 import string
 from typing import Any
 
+from idleonwikibot.core.wiki.numbers import exact
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOffer
@@ -134,11 +135,6 @@ def day(iso: str) -> str:
     """``2026-09-18`` as ``September 18, 2026``."""
     year, month, date = iso.split("-")
     return f"{MONTHS[int(month) - 1]} {int(date)}, {year}"
-
-
-def exact(value: float) -> str:
-    """A price in full, with separators."""
-    return f"{int(value):,}" if float(value).is_integer() else f"{value:,}"
 
 
 def lines(text: str) -> str:

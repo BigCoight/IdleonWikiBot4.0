@@ -43,9 +43,13 @@ from typing import Any
 
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.report import AT_THE_TIME
-from idleonwikibot.core.wiki import changelog_page, changes, upload
-from idleonwikibot.core.wiki.client import BATCH, Wiki
+from idleonwikibot.core.wiki import changes, upload
+from idleonwikibot.core.wiki.changelog_page.page import held_written
+from idleonwikibot.core.wiki.changelog_page.page import written as changelog_page_written
+from idleonwikibot.core.wiki.changelog_page.titles import data_title
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.data_page import JSON_MODEL
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
 
@@ -145,12 +149,12 @@ def changelog_drafts(wiki: Wiki, exported_root: Path, label: str) -> Plan:
             f"publish. Re-derive both builds: python -m idleonwikibot wiki-changes <old> {label}"
         )
     hub = changes.hub_title(label)
-    data = changelog_page.data_title(label)
-    written = changelog_page.written(tree_root, label)
+    data = data_title(label)
+    written = changelog_page_written(tree_root, label)
     omitted = upload.omitted_pages(root_of(version_root))
     plan = Plan("changelog", label)
     plan.held = [f"{title}: {why}" for title, why in omitted.items()]
-    plan.held += [f"{name}: {why}" for name, why in changelog_page.held_written(tree_root).items()]
+    plan.held += [f"{name}: {why}" for name, why in held_written(tree_root).items()]
     sent = [(title, text) for title, text in written if title not in omitted]
     live = read_all(wiki, [title for title, _ in sent])
     for title, text in sent:

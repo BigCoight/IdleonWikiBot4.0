@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.base import held
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
@@ -59,9 +61,8 @@ class GameClass(BonusCurved):
     #: What the family bonus's ``}`` is at each level.
     second_curve: LevelCurve | None = None
 
-    def own_curve(self) -> LevelCurve | None:
-        """``FormatBonuses(level, func, x1, x2)`` over the family scaling."""
-        return LevelCurve.of(self.family_scaling)
+    #: ``FormatBonuses(level, func, x1, x2)`` over the family scaling.
+    scaled_by: ClassVar[str] = "family_scaling"
 
     def other_curves(self) -> dict[str, LevelCurve | None]:
         """The curves of the row's other marks, by field."""

@@ -5,12 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.scene_code import (
-    EVENT,
-    Question,
-    find_event,
-    find_scene_arrangement,
-)
+from idleonwikibot.core.extract.scene_code.arrangement import find_scene_arrangement
+from idleonwikibot.core.extract.scene_code.events import find_event
+from idleonwikibot.core.extract.scene_code.questions import EVENT, Question
 
 
 def bundle(statements: str, identifier: int = 3) -> bytes:

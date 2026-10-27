@@ -27,8 +27,9 @@ import difflib
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import client, handover, upload
+from idleonwikibot.core.wiki import handover, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.read_client import BATCH
 
 #: What the edit summary says. Named so a wiki's history shows where a page came
 #: from without anybody having to ask.
@@ -95,8 +96,8 @@ def run_wiki_pages(args: argparse.Namespace) -> int:
     try:
         # `read_many` refuses more than the wiki's own per-request limit rather
         # than truncating, and the folder is already over it.
-        for at in range(0, len(titles), client.BATCH):
-            current.update(wiki.read_many(titles[at : at + client.BATCH]))
+        for at in range(0, len(titles), BATCH):
+            current.update(wiki.read_many(titles[at : at + BATCH]))
     except WikiError as error:
         return fail(error)
 

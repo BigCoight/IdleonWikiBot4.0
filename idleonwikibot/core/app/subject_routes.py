@@ -33,7 +33,8 @@ from http import HTTPStatus
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.app import jobs, preparing, runner, views
+from idleonwikibot.core.app import jobs, preparing, runner
+from idleonwikibot.core.app.views.versions import version_choices
 from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.cli import new_subject
 from idleonwikibot.core.wiki import draft_schema
@@ -126,7 +127,7 @@ class SubjectRoutes(WorkRoutes):
         root = self.server.repo_root
         if parts == ["subjects", "new"]:
             saved = sorted(one.stem for one in drafts(root).glob("*.json")) if drafts(root).is_dir() else []
-            self._page("subject_builder.html", versions=views.version_choices(self.server.archive),
+            self._page("subject_builder.html", versions=version_choices(self.server.archive),
                        saved=saved, posts=POSTS)
         elif parts[:2] == ["subjects", "rendered"] and len(parts) == 3:
             self._rendered(root, parts[2])

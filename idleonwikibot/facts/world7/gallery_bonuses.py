@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
     written,
 )
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
 from idleonwikibot.models.base import Model

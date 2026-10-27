@@ -23,7 +23,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 

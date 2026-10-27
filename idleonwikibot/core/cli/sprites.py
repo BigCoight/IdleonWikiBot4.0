@@ -33,7 +33,8 @@ from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.coins import export_version_coins
 from idleonwikibot.core.store.doubled import export_doubled
@@ -43,7 +44,8 @@ from idleonwikibot.core.store.npcs import (
     export_version_npcs,
     export_version_scenery,
 )
-from idleonwikibot.core.store.sprites import export_version_sprites, write_report
+from idleonwikibot.core.store.sprites.export import export_version_sprites
+from idleonwikibot.core.store.sprites.report import write_report
 from idleonwikibot.core.tools.scenes.animated_crop import export_version_cuts
 
 

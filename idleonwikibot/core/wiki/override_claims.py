@@ -13,8 +13,10 @@ from collections import Counter
 from string import capwords
 from typing import Any
 
+from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
@@ -24,10 +26,17 @@ from idleonwikibot.repos.version import Version
 
 
 def index_claims(version: Version) -> list[str]:
-    """Each entry a repository reads by name that this build no longer holds as recorded."""
+    """Each entry a repository reads by name that this build no longer holds as recorded.
+
+    An entry named by a rule (``evidence = "rule"``) is claimed only on a build whose code
+    names that rule: an older build that predates the rule predates its entry too.
+    """
     out: list[str] = []
+    code = _code(version)
     for one in section_index_names():
         if one.first is None or not version.has_section(one.section):
+            continue
+        if one.evidence == "rule" and one.name.encode() not in code:
             continue
         section = version.section(one.section)
         where = f"{one.section}[{one.index}] ({one.name})"
@@ -39,6 +48,15 @@ def index_claims(version: Version) -> list[str]:
         if held != one.first:
             out.append(f"{where}: starts with {held!r}, recorded as {one.first!r}")
     return out
+
+
+def _code(version: Version) -> bytes:
+    """The game code ``version`` was extracted from, out of the archive.
+
+    Raises:
+        KeyError: When the build's manifest names no bundle.
+    """
+    return Archive(ARCHIVE_ROOT).read_bundle(str(version.manifest()["sha256"]))
 
 
 def _load(path: str) -> Any:

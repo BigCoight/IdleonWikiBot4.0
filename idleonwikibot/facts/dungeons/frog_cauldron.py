@@ -33,7 +33,8 @@ from idleonwikibot.core.extract.code_literals import (
     tokens,
     unwrapped,
 )
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.code_shapes import operator_of
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -143,14 +144,9 @@ def _enclosing_and(node: Node, source: bytes) -> Node | None:
     parent = node.parent
     while parent is not None and parent.type == "parenthesized_expression":
         parent = parent.parent
-    if parent is not None and parent.type == "binary_expression" and _operator(parent, source) == "&&":
+    if parent is not None and parent.type == "binary_expression" and operator_of(parent, source) == "&&":
         return parent
     return None
-
-
-def _operator(node: Node, source: bytes) -> str:
-    operator = node.child_by_field_name("operator")
-    return text_of(operator, source) if operator is not None else ""
 
 
 def _compared_string(condition: Node | None, source: bytes) -> str | None:

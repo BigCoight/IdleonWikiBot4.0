@@ -26,26 +26,22 @@ annotated with its real type, mypy and your editor know what ``self.details`` is
 
 from __future__ import annotations
 
-import re
 import sys
 import typing
 from abc import ABC, abstractmethod
 from types import CodeType
-from typing import Any, Literal, cast, get_type_hints
-
-from pydantic import BaseModel, ValidationError
+from typing import Any, Literal, get_type_hints
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
-from idleonwikibot.core.logic import new_account
-from idleonwikibot.core.logic.run_rule import ReadsSave, refused_problem
-from idleonwikibot.facts.rules import GameRule, Rules
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.never_shown import NeverShown
-from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.reads import Reads, note_fact, note_repository, recording
+from idleonwikibot.repos.repository_facts import _FactReads
+from idleonwikibot.repos.repository_rows import _Rows
+from idleonwikibot.repos.repository_sections import _SectionReads
 from idleonwikibot.repos.version import Version
 
 #: Where a repository's rows come from, as the export stamps it.
@@ -57,19 +53,12 @@ from idleonwikibot.repos.version import Version
 #: ``hand``     the project's own files, and nothing the game ships
 type Source = Literal["table", "code", "server", "derived", "hand"]
 
+
 #: The sections the server pass writes.
 SERVER_SECTIONS = frozenset({"_server_vars", "_server_vars_history", "_server_tournament"})
 
 
-class DependencyCycle(Exception):
-    """Repositories depend on each other in a loop."""
-
-    def __init__(self, chain: list[str]) -> None:
-        self.chain = chain
-        super().__init__("Repository dependency cycle: " + " -> ".join(chain))
-
-
-class Repository[T: Model](ABC):
+class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
     """Builds models for one kind of game data.
 
     Subclasses declare the sections they read, any repositories they depend on as
@@ -182,8 +171,6 @@ class Repository[T: Model](ABC):
     def __repr__(self) -> str:
         return f"{type(self).__name__}({self.version.version!r}, {len(self)} items)"
 
-    def __len__(self) -> int:
-        return len(self._items)
 
     # ------------------------------------------------------------------
     # Building
@@ -196,112 +183,6 @@ class Repository[T: Model](ABC):
         Called once by the loader, after dependencies are assigned.
         """
 
-    def resolved_sections(self) -> tuple[str, ...]:
-        """The sections to read for this version.
-
-        Usually just ``sections``. When ``section_prefix`` is set, the version is
-        asked what it actually has, so a module the game adds later is picked up
-        without a code change.
-
-        Raises:
-            SectionNotFound: If a prefix matches nothing.
-        """
-        if self.section_prefix is None:
-            return self.sections
-        matched = [
-            name
-            for name in self.version.available_sections()
-            if name.startswith(self.section_prefix)
-        ]
-        if not matched:
-            raise SectionNotFound(f"{self.section_prefix}*", self.version.version)
-        return tuple(sorted(matched, key=_natural_key))
-
-    def section(self, name: str | None = None) -> Any:
-        """Load one of this repository's sections.
-
-        Args:
-            name: Section to load. Defaults to the first resolved one.
-
-        Raises:
-            SectionNotFound: If the section is missing for this version.
-                Returning an empty string here loses the section silently.
-        """
-        if name is None:
-            resolved = self.resolved_sections()
-            if not resolved:
-                raise TypeError(
-                    f"{type(self).__name__} declares no sections; pass a name."
-                )
-            name = resolved[0]
-        return self.version.section(name)
-
-    def fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
-        """The record ``fact`` holds for this build, as its model, or ``None``; the ask is recorded."""
-        held = self._read_fact(fact)
-        # A retired fact with no record is the game's removal, not a break: the page may send.
-        retired = (
-            held is None
-            and fact.retired_in is not None
-            and self.version.has_section(FACTS_SECTION)
-            and self.version.section(FACTS_SECTION).get(fact.name) is None
-        )
-        note_fact(fact.name, held is not None or retired)
-        return held
-
-    def _read_fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
-        """The record ``fact`` holds for this build, as its model, or ``None``.
-
-        **A build extracted before a fact existed has no record of it**, and is
-        not wrong for that; a build whose code moved has the facts section
-        without the record, which is. The first answers ``None`` quietly, the
-        second records a problem -- so a table short of its code-held column is
-        always either explained by the build's age or reported. A fact the game
-        retired (``Fact.retired_in``) has no record from that build on, and
-        answers ``None`` quietly too. A record that no longer fits its model is
-        reported the same way.
-        """
-        if not self.version.has_section(FACTS_SECTION):
-            return None
-        held = self.version.facts_read
-        if fact.name not in held:
-            record = self.version.section(FACTS_SECTION).get(fact.name)
-            if record is None:
-                if fact.retired_in is None:
-                    self._fact_missing(fact.name)
-                return None
-            try:
-                held[fact.name] = fact.gives.model_validate(record)
-            except ValidationError as error:
-                self.version.problem(
-                    f"{type(self).__name__}: {fact.name} does not fit "
-                    f"{fact.gives.__name__}: {error}"
-                )
-                return None
-        return cast(M, held[fact.name])
-
-    def _fact_missing(self, name: str) -> None:
-        """Record once per repository that this build's facts lack ``name``."""
-        said = (
-            f"{type(self).__name__}: {name} is not in {FACTS_SECTION}; "
-            f"the extract stage could not read it from this build's code"
-        )
-        if said not in self.version.warnings:
-            self.version.problem(said)
-
-    def rules[R: Rules](self, fact: Fact[R]) -> dict[str, GameRule] | None:
-        """Every rule ``fact`` holds, ready to run, by branch key; ``None`` as :meth:`fact`."""
-        found = self.fact(fact)
-        return None if found is None else found.all()
-
-    def rule[R: Rules](self, fact: Fact[R], key: str) -> GameRule | None:
-        """The rule ``key`` of ``fact``, ready to run; ``None`` as :meth:`fact`.
-
-        Raises:
-            KeyError: If the fact holds no such branch.
-        """
-        found = self.fact(fact)
-        return None if found is None else found.rule(key)
 
     @classmethod
     def data_source(cls) -> Source:
@@ -331,100 +212,12 @@ class Repository[T: Model](ABC):
             return "server"
         return kinds.pop() if len(kinds) == 1 else "derived"
 
-    def refused(self, what: str, error: Exception) -> None:
-        """Report that a rule run for ``what`` (``row 6``) was refused, naming the term; a :class:`ReadsSave` is the row's own answer.
-
-        **Every catch of** :class:`RuleRefused` **ends here or re-raises**, so a
-        read that broke is listed on the checklist and holds the repository off
-        the changelog, never published as a removed value.
-        """
-        if not isinstance(error, ReadsSave):
-            self.version.problem(refused_problem(type(self).__name__, what, error))
 
     # ------------------------------------------------------------------
     # Contents. Both views preserve the order the game declared things in,
     # which matters: some data is positional and the TypeScript export is a list.
     # ------------------------------------------------------------------
 
-    def add(self, key: str, value: T) -> None:
-        """Record a model under a key, and in order.
-
-        Placeholder rows -- ``FILLER``, ``UNDER CONSTRUCTION`` and friends -- are
-        added to the ordered view only. The game indexes into these arrays, so
-        dropping a placeholder outright would shift every later entry; but keying
-        them serves nothing, and several rows sharing the name ``FILLER`` would
-        collide with each other.
-        """
-        if self._never_shown(value):
-            return
-        self._resolve_name(key, value)
-        # Both of the skip cases below still append: the ordered view has to hold
-        # every row the game shipped, or indexes into it stop lining up.
-        if self.is_placeholder(key, value):
-            self._items.append(value)
-            return
-        if key in self._by_key:
-            self.version.problem(
-                f"{type(self).__name__}: duplicate key {key!r}; keeping the first "
-                f"in the keyed view, both in the ordered one"
-            )
-            self._items.append(value)
-            return
-        self._by_key[key] = value
-        self._items.append(value)
-
-    def append(self, value: T) -> None:
-        """Record a model that has no meaningful key."""
-        if self._never_shown(value):
-            return
-        self._items.append(value)
-
-    def append_named(self, key: str, value: T) -> None:
-        """Record an ordered-only model that still has an id worth naming.
-
-        `MonsterMapRepo` is the case: an enemy appearing on a second map is a real
-        row with a real monster id, but it must not take the key the first one
-        holds. Without this it would be the same monster, named in the keyed
-        export and unnamed in the ordered one.
-        """
-        if self._never_shown(value):
-            return
-        self._resolve_name(key, value)
-        self._items.append(value)
-
-    def _never_shown(self, value: T) -> bool:
-        """Whether a declaration in :attr:`never_shown` leaves this row out."""
-        return any(one.matches(value) for one in self.never_shown)
-
-    def _resolve_name(self, key: str, value: T) -> None:
-        """Fill in ``display_name`` from the game's own tables, if opted in.
-
-        Done here rather than at each construction site so that one resolver
-        serves every repository and no row can be missed by an edit that forgets
-        it -- and done *before* the placeholder and duplicate branches in
-        :meth:`add`, because those rows still reach the ordered export.
-
-        Raises:
-            TypeError: If a repository names a source but its model has nowhere
-                to put the answer. Silently resolving into nothing would leave
-                the export exactly as it was and report success.
-        """
-        if self.names_from is None:
-            return
-        if "display_name" not in type(value).model_fields:
-            raise TypeError(
-                f"{type(self).__name__} sets names_from={self.names_from.value!r}, "
-                f"but {type(value).__name__} has no `display_name` field to hold "
-                f"the resolved name."
-            )
-        # Imported here rather than at module scope: that repository is built
-        # on this class. Reached through the loader, so a repository that put
-        # itself in its own name source is caught as a cycle rather than
-        # deadlocking -- which is how the one real cycle here was found.
-        from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-
-        resolver = Loader.for_version(self.version).get(DisplayNameRepo)
-        value.display_name = resolver.resolved(self.names_from, key)  # type: ignore[attr-defined]
 
     @classmethod
     def key_namespace(cls) -> NameSource | None:
@@ -436,51 +229,6 @@ class Repository[T: Model](ABC):
         """
         return cls.keys_are or cls.names_from
 
-    def is_placeholder(self, key: str, value: T) -> bool:
-        """Whether this entry is padding rather than content.
-
-        Override where a repository's padding is not recognisable from its key.
-        """
-        return is_placeholder(key)
-
-    def get(self, key: str) -> T | None:
-        return self._by_key.get(key)
-
-    def require(self, key: str) -> T:
-        """Fetch by key, failing loudly if absent.
-
-        Printing a warning and returning an empty string instead puts a missing
-        item on the wiki as blank text.
-
-        Raises:
-            KeyError: If the key is absent, naming the repository and the version.
-        """
-        try:
-            return self._by_key[key]
-        except KeyError:
-            raise KeyError(
-                f"{type(self).__name__} has no entry {key!r} in version "
-                f"{self.version.version}"
-            ) from None
-
-    def at(self, index: int) -> T:
-        return self._items[index]
-
-    def contains(self, key: str) -> bool:
-        return key in self._by_key
-
-    @property
-    def by_key(self) -> dict[str, T]:
-        """Keyed view, in insertion order."""
-        return dict(self._by_key)
-
-    @property
-    def as_list(self) -> list[T]:
-        """Ordered view. The TypeScript export uses this."""
-        return list(self._items)
-
-    def items(self) -> list[tuple[str, T]]:
-        return list(self._by_key.items())
 
     # ------------------------------------------------------------------
     # Loading
@@ -628,74 +376,3 @@ _NOT_DEPENDENCIES = {
 }
 
 
-def _natural_key(name: str) -> tuple[object, ...]:
-    """Sort `X`, `X2`, `X10` in that order rather than `X`, `X10`, `X2`."""
-    return tuple(
-        int(part) if part.isdigit() else part
-        for part in re.split(r"(\d+)", name)
-        if part
-    )
-
-
-class Loader:
-    """Builds repositories in dependency order, once each per version."""
-
-    def __init__(self, version: Version) -> None:
-        self.version = version
-        self._built: dict[type[Repository[Any]], Repository[Any]] = {}
-        self._building: list[str] = []
-        #: What each built repository read: its dependencies, sections and code facts.
-        self.repo_reads: dict[str, Reads] = {}
-
-    @classmethod
-    def for_version(cls, version: Version) -> Loader:
-        """Reuse one loader per version, so repositories are shared not rebuilt."""
-        existing = getattr(version, "_loader", None)
-        if isinstance(existing, cls):
-            return existing
-        loader = cls(version)
-        version._loader = loader  # type: ignore[attr-defined]
-        return loader
-
-    def get(self, repo_cls: type[Repository[Any]]) -> Any:
-        """Return the built instance of ``repo_cls``, building it if needed.
-
-        Raises:
-            DependencyCycle: If the repository is already being built further up
-                this call, with the whole chain in the message.
-        """
-        name = repo_cls.__name__
-        note_repository(name)
-        if repo_cls in self._built:
-            return self._built[repo_cls]
-
-        if name in self._building:
-            raise DependencyCycle([*self._building, name])
-        self._building.append(name)
-        own = Reads()
-        try:
-            with recording(own), new_account.recording(boundary=True) as filled:
-                instance = repo_cls(self.version)
-                for attribute, dependency in repo_cls.dependencies().items():
-                    setattr(instance, attribute, self.get(dependency))
-                for attribute, dependency in repo_cls.optional_dependencies().items():
-                    present = dependency(self.version).sections_present()
-                    setattr(instance, attribute, self.get(dependency) if present else None)
-                instance.build()
-            for term in filled:
-                self.version.problem(new_account.filled_problem(name, term))
-        finally:
-            self._building.pop()
-            self.repo_reads[name] = own
-
-        self._built[repo_cls] = instance
-        return instance
-
-    def built(self) -> list[Repository[Any]]:
-        """Everything built so far, in the order it finished building."""
-        return list(self._built.values())
-
-    @property
-    def building(self) -> list[str]:
-        """The repositories being built now, outermost first, by class name."""
-        return list(self._building)

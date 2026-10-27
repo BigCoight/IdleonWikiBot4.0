@@ -40,7 +40,8 @@ from idleonwikibot.core.logic.handlers import (
     ruled_blocks,
 )
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.repos.version import Version
 

@@ -197,7 +197,7 @@ def test_a_pages_room_is_the_cap_less_its_size_without_the_call_and_the_margin()
 
 def test_one_call_per_article_and_an_entitys_kind_wins_on_a_system_page() -> None:
     from idleonwikibot.core.cli.wiki_history_calls import call, plan, with_call
-    from idleonwikibot.core.wiki.client import Revision
+    from idleonwikibot.core.wiki.read_client import Revision
 
     index: dict[str, Any] = {"system": {"Shop": {}, "Arcade": {}, "Bubba": {}}, "item": {"Shop": {}}}
     live = {
@@ -212,7 +212,7 @@ def test_one_call_per_article_and_an_entitys_kind_wins_on_a_system_page() -> Non
 
 def test_an_entity_page_needs_its_kinds_infobox() -> None:
     from idleonwikibot.core.cli.wiki_history_calls import plan
-    from idleonwikibot.core.wiki.client import Revision
+    from idleonwikibot.core.wiki.read_client import Revision
 
     index: dict[str, Any] = {"enemy": {"Node": {}, "Copper Ore": {}, "Gone": {}}}
     live = {"Node": Revision(1, "x", "{{NodeInfobox}}"), "Copper Ore": Revision(2, "x", "{{ItemInfobox}}"), "Gone": None}

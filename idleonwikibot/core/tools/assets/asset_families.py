@@ -39,7 +39,8 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.models.misc.asset import split_family
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.overrides import bound_asset_families
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version

@@ -9,7 +9,9 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core import cli
-from idleonwikibot.core.store.archive import Archive, LabelConflict, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archive_edits import LabelConflict
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.blobs import BlobMismatch, BlobStore
 from idleonwikibot.core.store.capture import CaptureError, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry

@@ -1,6 +1,6 @@
 # What each entry of a ragged section holds
 
-CHECKED BY: `core.wiki.override_claims.index_claims` on every update: each entry a repository reads by name is still where its `first` says.
+CHECKED BY: `core.wiki.override_claims.index_claims` on every update: each entry a repository reads by name is still where its `first` says; an entry a rule names is claimed only on the builds whose code names the rule.
 
 A shipped table whose rows are different widths has no header, so
 `HolesInfo[42]` is a number with no name. Worked out by finding where the game

@@ -73,7 +73,8 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.overrides import shared_identities
 from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories

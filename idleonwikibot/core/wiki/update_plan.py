@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
-from idleonwikibot.core.wiki.client import Revision
 from idleonwikibot.core.wiki.data_page import DataPage
+from idleonwikibot.core.wiki.read_client import Revision
 
 
 class State(Enum):

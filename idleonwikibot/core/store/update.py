@@ -39,16 +39,17 @@ from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_b
 from idleonwikibot.core.logic.handler_pages import write_handler_export
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.event_shop import Unfiled, unfiled
+from idleonwikibot.core.store.images import archived_pak
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
-    _archived_pak,
     needs_rederiving,
     rederive_pair,
 )
@@ -77,12 +78,8 @@ from idleonwikibot.core.store.update_report import (
     load_report,
     write_report,
 )
-from idleonwikibot.core.wiki import (
-    changelog_page,
-    changelog_store,
-    changes,
-    picture_index,
-)
+from idleonwikibot.core.wiki import changelog_store, changes, picture_index
+from idleonwikibot.core.wiki.changelog_page.page import held_written, write
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
@@ -340,7 +337,7 @@ def run_update(
         progress(result.named.render())
     result.label = label
 
-    pak = _archived_pak(archive, existing) if archived is not None and existing is not None \
+    pak = archived_pak(archive, existing) if archived is not None and existing is not None \
         else _load_pak(pak_path, progress)
     build = Build(
         label=label, archive=archive, sections_root=sections_root, exported_root=exported_root,
@@ -533,7 +530,7 @@ def held_back(build: Build) -> list[str]:
     if report is not None:
         reasons += [f"fact refused: {name}" for name in sorted(report.refused_facts)]
         reasons += [f"repository failed: {name}" for name in sorted(report.failed_repositories)]
-    reasons += [f"repository held: {name} ({why})" for name, why in sorted(changelog_page.held_written(build.changes).items())]
+    reasons += [f"repository held: {name} ({why})" for name, why in sorted(held_written(build.changes).items())]
     return reasons
 
 
@@ -674,4 +671,4 @@ def _wiki_pages(
         built = changelog_store.draw(stored, pictures)
     except ValueError:
         return root, []
-    return root, [changelog_page.write(root, built)]
+    return root, [write(root, built)]

@@ -10,7 +10,8 @@ import pytest
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
-from idleonwikibot.repos.base import DependencyCycle, Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.loader import DependencyCycle, Loader
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 

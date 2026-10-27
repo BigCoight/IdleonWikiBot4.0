@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.bonuses.stacking import term_stacking
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.version import Version
 

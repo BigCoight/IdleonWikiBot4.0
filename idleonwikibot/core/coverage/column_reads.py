@@ -198,7 +198,7 @@ def _record_share(label: str, sections_root: Path | None, names: list[str]) -> _
 
 
 def _record(label: str, sections_root: Path | None, names: list[str]) -> ColumnReads:
-    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.loader import Loader
     from idleonwikibot.repos.registry import all_repositories
 
     wanted = set(names)

@@ -16,7 +16,9 @@ from idleonwikibot.core.logic.run_rule import (
     refused_problem,
     run_rule,
 )
-from idleonwikibot.core.wiki import changelog_page, update_checks, update_day
+from idleonwikibot.core.wiki import update_checks, update_day
+from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.version import Version
@@ -53,15 +55,15 @@ class TestTheChecklistAndTheChangelog:
         assert reads == [filled]
 
     def test_a_planted_refusal_holds_the_repository(self) -> None:
-        name = sorted(changelog_page.gameplay())[0]
+        name = sorted(gameplay())[0]
         planted = refused_problem(name, "row 36", ValueError("`Spelunk[60]` is not bound"))
-        held = changelog_page.held([name], {}, {name: [planted]}, {name: 22}, {name: 22}, "old", "new")
+        held = changelog_page_held([name], {}, {name: [planted]}, {name: 22}, {name: 22}, "old", "new")
         assert name in held
 
     def test_a_new_account_read_does_not_hold_it(self) -> None:
-        name = sorted(changelog_page.gameplay())[0]
+        name = sorted(gameplay())[0]
         filled = filled_problem(name, "Spelunk[52]")
-        assert changelog_page.held([name], {}, {name: [filled]}, {name: 22}, {name: 22}, "old", "new") == {}
+        assert changelog_page_held([name], {}, {name: [filled]}, {name: 22}, {name: 22}, "old", "new") == {}
 
 
 class TestPlayerState:

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -35,6 +37,5 @@ class FarmingSticker(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """This much a sticker."""
-        return LevelCurve.per_level(self.value_per_sticker)
+    #: This much a sticker.
+    level_times: ClassVar[str] = "value_per_sticker"

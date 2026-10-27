@@ -16,7 +16,7 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node, branch_rule
 from idleonwikibot.models.base import Model

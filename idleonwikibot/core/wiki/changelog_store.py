@@ -15,7 +15,7 @@ apart:
   build's code does not hold, the names and rows the drawing looked up in the
   newer build, and the digest of the code that compared it.
 - **Drawing** (:func:`draw`) builds the page from a stored change alone,
-  holding back the repositories :func:`changelog_page.held` names. It never
+  holding back the repositories :func:`changelog_page_held` names. It never
   reads a capture and never compares, so a restructure (a moved area, a joined
   table, a hidden or renamed field, a hold rule) redraws every build in
   seconds.
@@ -35,7 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.diff import changelog
+from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import (
     MISSING,
     ExportDiff,
@@ -47,7 +47,15 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.report import Changelog
-from idleonwikibot.core.wiki import changelog_page
+from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT
+from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
+from idleonwikibot.core.wiki.changelog_page.page import (
+    Built,
+    data_page,
+    places_with_rows,
+    problems_of,
+    row_counts,
+)
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos.overrides import wiki_names
@@ -198,7 +206,7 @@ def store(report: Changelog, names: Names) -> Stored:
     diff = report.result(Artefact.DATA)
     if not isinstance(diff, ExportDiff):
         raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
-    old, new = changelog_page.problems_of(report.old), changelog_page.problems_of(report.new)
+    old, new = problems_of(report.old), problems_of(report.new)
     bundle = b""
     if report.old.has_bundle and report.old.archive:
         bundle = report.old.archive.read_bundle(report.old.entry.sha256)
@@ -206,7 +214,7 @@ def store(report: Changelog, names: Names) -> Stored:
         found.group(1)
         for lines in (old or {}).values()
         for line in lines
-        if (found := changelog_page.UNREAD_FACT.search(line))
+        if (found := UNREAD_FACT.search(line))
     }
     stored = Stored(
         old=report.old.label,
@@ -214,8 +222,8 @@ def store(report: Changelog, names: Names) -> Stored:
         mode=report.mode,
         code=code_digest(),
         diff=_touched(diff),
-        rows_before=changelog_page.row_counts(report.old),
-        rows_after=changelog_page.row_counts(report.new),
+        rows_before=row_counts(report.old),
+        rows_after=row_counts(report.new),
         problems_before=old,
         problems_after=new,
         absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
@@ -232,18 +240,18 @@ def store(report: Changelog, names: Names) -> Stored:
 
 def _drawn(
     stored: Stored, pictures: PictureIndex | None, names: Names, export: Mapping[str, Any]
-) -> changelog_page.Built:
-    pages = changelog.build(stored.diff, None, stored.old, stored.new, value_limit=None, names=names)
+) -> Built:
+    pages = build(stored.diff, None, stored.old, stored.new, value_limit=None, names=names)
     touched = [one.name for one in stored.diff.repos]
     absent = frozenset(stored.absent_before)
-    held = changelog_page.held(
+    held = changelog_page_held(
         touched, stored.problems_before or {}, stored.problems_after or {}, stored.rows_before,
         stored.rows_after, stored.old, stored.new, old_lacks=lambda fact: fact in absent,
     )
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
-    built = changelog_page.data_page(
+    built = data_page(
         pages, stored.diff, held, export, pictures, arrived, names,
-        changelog_page.places_with_rows(stored.rows_before),
+        places_with_rows(stored.rows_before),
     )
     built.unchecked = [
         label for label, found in ((stored.old, stored.problems_before), (stored.new, stored.problems_after))
@@ -252,7 +260,7 @@ def _drawn(
     return built
 
 
-def draw(stored: Stored, pictures: PictureIndex | None = None) -> changelog_page.Built:
+def draw(stored: Stored, pictures: PictureIndex | None = None) -> Built:
     """The build's data page from its stored change alone: no capture read, nothing compared."""
     return _drawn(stored, pictures, _Replayed(stored.names), stored.rows)
 

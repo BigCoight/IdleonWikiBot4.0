@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -42,6 +44,5 @@ class BellBonus(BonusCurved):
     def render(self) -> str:
         return f"{self.description} ({self.value})"
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × HolesInfo[59][2t+1]`` (``Holes("BellBonuss")``)."""
-        return LevelCurve.per_level(self.value)
+    #: ``level × HolesInfo[59][2t+1]`` (``Holes("BellBonuss")``).
+    level_times: ClassVar[str] = "value"

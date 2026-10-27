@@ -32,7 +32,7 @@ from pathlib import Path
 
 from idleonwikibot import paths
 from idleonwikibot.models.base import Model
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories

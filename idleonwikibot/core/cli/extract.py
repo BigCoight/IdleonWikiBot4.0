@@ -38,7 +38,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.facts.registry import all_facts
 
 #: What a full extraction reports. It discovers its candidates as it walks the

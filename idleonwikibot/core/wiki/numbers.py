@@ -272,3 +272,8 @@ def _ceiled(digits: str, dropped: int) -> Decimal:
         return Decimal(digits)
     kept, rest = digits[:-dropped] or "0", digits[-dropped:]
     return Decimal(kept) + (1 if rest.strip("0") else 0)
+
+
+def exact(value: float) -> str:
+    """An exact figure in full, with separators: a price the reader pays."""
+    return f"{int(value):,}" if float(value).is_integer() else f"{value:,}"

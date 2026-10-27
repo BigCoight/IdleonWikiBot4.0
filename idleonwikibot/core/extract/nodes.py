@@ -56,10 +56,25 @@ def unwrapped(node: Node) -> Node:
 
 
 def walk(node: Node) -> Iterator[Node]:
-    """The node, then every node under it, each parent before its children in order."""
-    yield node
-    for child in node.children:
-        yield from walk(child)
+    """The node, then every node under it, each parent before its children in order.
+
+    Walked with a stack rather than by recursion, so a deep tree cannot reach the
+    recursion limit.
+    """
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        yield one
+        stack.extend(reversed(one.children))
+
+
+def every_node(node: Node) -> Iterator[Node]:
+    """The node and every node under it, for a search that needs each once and no order."""
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        yield current
+        stack.extend(current.children)
 
 
 def conjoined(node: Node) -> list[Node]:

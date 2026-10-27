@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models.numbers import positional as number
 
 #: Kinds whose row may carry the table it belongs to. A sub-table reference is
 #: the exception: it names another table, and saying which table names it would
@@ -32,7 +32,12 @@ TAKES_TABLE = frozenset(
 )
 
 
-def _talent_index(quantity: int) -> int:
+def talent_index(quantity: int) -> int:
+    """Which talent a talent book drop grants.
+
+    The game packs the number into the quantity: the first digit says how many
+    digits after it are the index itself.
+    """
     packed = str(quantity)
     width = int(packed[0]) if packed[:1].isdigit() else 0
     return int(packed[1 : width + 1] or 0)
@@ -63,7 +68,7 @@ def _body(drop: Drop, source: Source) -> str:
     if drop.kind is DropKind.Coin:
         return f"{{{{DropTable/coin|{number(drop.quantity)}|{chance}"
     if drop.kind is DropKind.Talent:
-        talent = source.talent_at(_talent_index(int(drop.quantity)))
+        talent = source.talent_at(talent_index(int(drop.quantity)))
         return f"{{{{DropTable/talent|{talent}|{chance}"
     if drop.kind is DropKind.Recipe:
         tab = int(drop.item.removeprefix("SmithingRecipes") or 0)

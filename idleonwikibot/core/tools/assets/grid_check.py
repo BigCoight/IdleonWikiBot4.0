@@ -44,7 +44,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
-from idleonwikibot.core.store.sprites import Sheet, sheets
+from idleonwikibot.core.store.sprites.find import Sheet, sheets
 from idleonwikibot.repos.overrides import path_of
 
 #: The file the answers go into.

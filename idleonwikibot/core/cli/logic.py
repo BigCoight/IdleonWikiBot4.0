@@ -62,7 +62,8 @@ from idleonwikibot.core.logic.handler_pages import PAGES, write_handler_export
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.logic.residue import RESIDUE_FILE, counts
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.overrides import save_indexes
 

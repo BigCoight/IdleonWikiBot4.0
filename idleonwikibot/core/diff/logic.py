@@ -23,8 +23,10 @@ from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
 
-from idleonwikibot.core.diff import reading, structure
+from idleonwikibot.core.diff import reading
 from idleonwikibot.core.diff.canonical import mask, normalise, unbracketed
+from idleonwikibot.core.diff.structure.edits import edits as structure_edits
+from idleonwikibot.core.diff.structure.terms import Context
 from idleonwikibot.core.diff.whole import (
     MarkedRow,
     changes,
@@ -406,7 +408,7 @@ class RuleChange:
     after: str
     #: The rest of the patch, which a reading needs: the new build's rules
     #: (whether a call is a switch) and which of them are new.
-    context: structure.Context | None = field(default=None, compare=False, repr=False)
+    context: Context | None = field(default=None, compare=False, repr=False)
 
     @property
     def name(self) -> str:
@@ -490,8 +492,8 @@ class RuleChange:
         term whatever their brackets. The two token routes are the fallback for
         a rule the parser cannot read.
         """
-        context = self.context or structure.Context(rule=self.name)
-        tree = structure.edits(self.before, self.after, context)
+        context = self.context or Context(rule=self.name)
+        tree = structure_edits(self.before, self.after, context)
         if tree:
             return _paired(_dedupe(tree))
         edits = self.edits()
@@ -732,7 +734,7 @@ def diff_rules(
         function, _, rule = name.partition(".")
         change = RuleChange(
             function, rule, old[name], new[name],
-            context=structure.Context(rules=new, fresh=fresh_rules, rule=name),
+            context=Context(rules=new, fresh=fresh_rules, rule=name),
         )
         if unbracketed(old[name]) == unbracketed(new[name]):
             result.rebracketed.append(change)

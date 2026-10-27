@@ -26,9 +26,10 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from idleonwikibot.core.wiki import parse, prose, prose_file, scrape, template
-from idleonwikibot.core.wiki.client import BATCH, Wiki, WikiError
+from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.npc import quest_row
 from idleonwikibot.core.wiki.prose_drift import Change, classify
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.scrape import Outcome, PageProse, Target
 from idleonwikibot.repos.overrides import load
 

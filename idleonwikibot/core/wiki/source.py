@@ -17,11 +17,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.wiki import name_rules
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -141,13 +142,8 @@ class Source:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
 
-    def card_name(self, internal: str) -> str:
-        """The name a reader knows a card by, from the item id the game drops.
-
-        Takes the item id -- `CardsZ27` -- because that is what a drop table
-        holds. The resolver files a card under both that and its own `Z27`.
-        """
-        return self.named(NameSource.ITEM, internal)
+    #: A card's name: a card's id is read as an item's.
+    card_name = item_name
 
     def enemy_name(self, internal: str) -> str:
         """The name a reader knows a monster by, from the game's own id.

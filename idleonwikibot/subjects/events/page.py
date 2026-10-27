@@ -36,7 +36,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
-from idleonwikibot.core.wiki.numbers import figure, whole_or_float
+from idleonwikibot.core.wiki.numbers import exact, figure, whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
 from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
@@ -129,11 +129,6 @@ def _item(name: str) -> str:
 def _amount_text(value: float) -> str:
     """An amount in running text, as {{Numdisplay}} draws it."""
     return "{{Numdisplay|" + f"{value:.10f}".rstrip("0").rstrip(".") + "}}"
-
-
-def exact(value: float) -> str:
-    """An exact figure in full, with separators: a price the reader pays."""
-    return f"{int(value):,}" if float(value).is_integer() else f"{value:,}"
 
 
 def ordinal(number: int) -> str:

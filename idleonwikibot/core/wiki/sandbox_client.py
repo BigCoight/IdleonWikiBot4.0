@@ -18,6 +18,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.errors import Refused, WikiError
 from idleonwikibot.core.wiki.ledger import Entry, Ledger, unaccounted
+from idleonwikibot.core.wiki.wiki_calls import WikiCalls
 
 #: The namespaces a sandbox may be in, as MediaWiki numbers them.
 USER_NAMESPACE = 2
@@ -43,7 +44,7 @@ PROTECTED = (
 )
 
 
-class SandboxCalls:
+class SandboxCalls(WikiCalls):
     """The deletion calls of the wiki client."""
 
     #: Supplied by :class:`~idleonwikibot.core.wiki.client.Wiki`.
@@ -51,14 +52,6 @@ class SandboxCalls:
     account: str
     rights: frozenset[str]
     ledger: Ledger | None
-
-    def _call(
-        self,
-        data: dict[str, str],
-        post: bool = False,
-        upload: tuple[str, bytes] | None = None,
-    ) -> dict[str, Any]:
-        raise NotImplementedError
 
 
     def sandbox(self) -> str:

@@ -37,7 +37,8 @@ from typing import Any
 
 from idleonwikibot.core.cli.common import add_api, add_exported_root, api_for, fail
 from idleonwikibot.core.wiki import changelog_history, upload
-from idleonwikibot.core.wiki.client import Revision, Wiki, WikiError
+from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.read_client import Revision
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 
 #: The infoboxes an entity's own article carries, by the index's kind. A

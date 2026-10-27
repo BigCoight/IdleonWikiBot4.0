@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 import math
 from collections.abc import Callable
 from typing import Any
@@ -385,11 +384,7 @@ class Talent(Subject):
 
     talents = Table("_talents_rows", key="id", notes=False)
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

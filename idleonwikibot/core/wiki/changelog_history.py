@@ -41,12 +41,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Names
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.wiki import changelog_page, changes
-from idleonwikibot.core.wiki.client import BATCH, INCLUDE_CAP, Wiki
+from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay
+from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE
+from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.names import NameSource
 
@@ -257,7 +261,7 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], lis
     entity's display template, named as the changelog names it: the game's
     name for the row, or a card's own name where the item table gives none.
     """
-    published = changelog_page.gameplay()
+    published = gameplay()
     found: dict[tuple[str, str], list[tuple[str, str]]] = {}
     for path, rows in data.items():
         repo = path.rpartition("/")[2]
@@ -430,7 +434,7 @@ def from_archive(
     upto = order[: order.index(newest.label) + 1] if newest.label in order else order
     pages = []
     for label in reversed(upto):
-        path = folder_of(exported_root / label, Tree.CHANGES) / changelog_page.DATA_FILE
+        path = folder_of(exported_root / label, Tree.CHANGES) / DATA_FILE
         if path.is_file():
             pages.append(json.loads(path.read_text(encoding="utf-8")))
     history = build(pages).with_entities(entities(newest.read(Artefact.DATA), names))

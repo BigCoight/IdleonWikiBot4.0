@@ -13,7 +13,6 @@ cased and split into columns is the module's business (``Module:SkillMastery``).
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
@@ -108,11 +107,7 @@ class SkillMastery(Subject):
     construct = Table("_construct_rows", key="level", notes=False)
     sneak = Table("_sneak_rows", key="rank", notes=False)
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

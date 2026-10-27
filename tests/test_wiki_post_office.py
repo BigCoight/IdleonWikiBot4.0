@@ -8,7 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.post_office import PostOffice, _boxes
 

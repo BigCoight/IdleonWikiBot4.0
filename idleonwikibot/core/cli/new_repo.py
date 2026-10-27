@@ -36,7 +36,8 @@ from typing import Any
 
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.text import snake
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 

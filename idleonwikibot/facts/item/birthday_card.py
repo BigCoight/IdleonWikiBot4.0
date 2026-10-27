@@ -30,7 +30,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.rolls import RollReader, tested_statements
+from idleonwikibot.core.extract.rolls.reader import RollReader
+from idleonwikibot.core.extract.rolls.tested import tested_statements
 from idleonwikibot.facts.misc.event_boxes import INVENTORY, INVENTORY_ORDER
 from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.models.base import Model

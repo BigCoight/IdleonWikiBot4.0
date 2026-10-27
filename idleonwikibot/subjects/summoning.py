@@ -17,7 +17,6 @@
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
@@ -101,11 +100,7 @@ class Summoning(Subject):
     battles = Table("_battles_rows", key="name", notes=False)
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

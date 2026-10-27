@@ -33,7 +33,8 @@ from typing import Any
 from idleonwikibot.core.extract.mbs import TYPE_KEY, MbsError, read_mbs
 from idleonwikibot.core.extract.mbs_resources import Art
 from idleonwikibot.core.extract.mbs_types import Typedefs
-from idleonwikibot.core.extract.scene_code import Arrangement, Creation
+from idleonwikibot.core.extract.scene_code.arrangement import Arrangement
+from idleonwikibot.core.extract.scene_code.creations import Creation
 
 #: The root type of a ``scene-<id>.mbs``.
 SCENE = "MbsScene"

@@ -24,6 +24,7 @@ does and what MediaWiki stores.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.prose import Prose, for_npc
 from idleonwikibot.core.wiki.source import Source
@@ -96,22 +97,10 @@ def component(part: Component, source: Source) -> str:
         tab = int(part.item.removeprefix("SmithingRecipes") or 0)
         return f"{source.recipe_at(tab, int(part.quantity) + 1)} Recipe"
     if part.kind is ComponentKind.Talent:
-        return template.inline("Talentbook", source.talent_at(_talent_index(part)))
+        return template.inline("Talentbook", source.talent_at(talent_index(part.quantity)))
     count = "" if part.quantity < 0 else f"{part.quantity}x"
     return count + template.inline("ItemDisplay", source.item_name(part.item))
 
-
-def _talent_index(part: Component) -> int:
-    """Which talent a talent book grants.
-
-    The game packs three numbers into the quantity: how many digits the talent's
-    own number takes, that number, and how many levels it grants. Read in that
-    order rather than by fixed width, because the talent number has outgrown
-    three digits once already.
-    """
-    packed = str(part.quantity)
-    width = int(packed[0]) if packed[:1].isdigit() else 0
-    return int(packed[1 : width + 1] or 0)
 
 
 #: The sign for each comparison word a `Custom` quest's condition carries. The

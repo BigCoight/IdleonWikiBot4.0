@@ -32,7 +32,8 @@ from idleonwikibot.models.misc.stat_bonus import (
     StatBonusTarget,
     StatBonusTerm,
 )
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.places import Place

@@ -45,13 +45,8 @@ def jewel_icon(number: int) -> str:
     return f"assets/data/ConsoleJwl{number}.png"
 
 
-def node_file(name: str) -> str:
-    """A node's picture on the wiki."""
-    return f"Laboratory Mainframe {name}.png"
-
-
-def jewel_file(name: str) -> str:
-    """A jewel's picture on the wiki."""
+def mainframe_file(name: str) -> str:
+    """A node's or a jewel's picture on the wiki: both are named for the Laboratory Mainframe."""
     return f"Laboratory Mainframe {name}.png"
 
 
@@ -84,13 +79,13 @@ def node(images: ImageIndex, number: int, name: str, inset: int) -> Picture:
     framed = _open(images, FRAME)
     framed.alpha_composite(_open(images, node_icon(number)), (inset, inset))
     how = f"the node's icon inside its frame, {inset} px in, as the mainframe screen attaches them"
-    return Picture(node_file(name), png_bytes(framed, optimize=True), (FRAME, node_icon(number)), how, SOURCE)
+    return Picture(mainframe_file(name), png_bytes(framed, optimize=True), (FRAME, node_icon(number)), how, SOURCE)
 
 
 def jewel(images: ImageIndex, number: int, name: str) -> Picture:
     """A jewel's own picture."""
     key = jewel_icon(number)
-    return Picture(jewel_file(name), png_bytes(_open(images, key), optimize=True), (key,), "the game's own picture", SOURCE)
+    return Picture(mainframe_file(name), png_bytes(_open(images, key), optimize=True), (key,), "the game's own picture", SOURCE)
 
 
 def prism(images: ImageIndex) -> Picture:

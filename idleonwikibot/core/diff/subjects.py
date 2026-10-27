@@ -32,7 +32,8 @@ from typing import Any, Protocol
 from pydantic import ValidationError
 
 from idleonwikibot.core.wiki.curves import curve_text
-from idleonwikibot.core.wiki.values import number, reading
+from idleonwikibot.core.wiki.drops import talent_index
+from idleonwikibot.core.wiki.values import reading
 from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
@@ -43,6 +44,7 @@ from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.formula import DECAY_KNEE, describe, is_known
 from idleonwikibot.models.misc.roll_outcome import RollRange
 from idleonwikibot.models.misc.tempest_drops import DustRange
+from idleonwikibot.models.numbers import positional as number
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
 
@@ -138,17 +140,6 @@ class Subject:
             object.__setattr__(self, "argument", self.shown)
 
 
-def _talent_index(quantity: int) -> int:
-    """Which talent a talent book drop grants.
-
-    The game packs the number into the quantity: the first digit says how many
-    digits after it are the index itself.
-    """
-    packed = str(quantity)
-    width = int(packed[0]) if packed[:1].isdigit() else 0
-    return int(packed[1 : width + 1] or 0)
-
-
 def _quantity(drop: Drop) -> str:
     """``1100000x `` where a drop gives many, and nothing where it gives one."""
     return f"{reading(drop.quantity)}x " if float(drop.quantity) != 1 else ""
@@ -202,7 +193,7 @@ def _drop_said(drop: Drop, names: Names) -> Subject:
     if drop.kind is DropKind.SubTable:
         return Subject(said=f"{drop.item}{chance}")
     if drop.kind is DropKind.Talent:
-        talent = names.talent_at(_talent_index(int(drop.quantity)))
+        talent = names.talent_at(talent_index(int(drop.quantity)))
         return Subject(said=f"{talent}{chance}")
     if drop.kind is DropKind.Recipe:
         tab = int(drop.item.removeprefix("SmithingRecipes") or 0)

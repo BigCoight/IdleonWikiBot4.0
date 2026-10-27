@@ -147,16 +147,6 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
             return {}
         return {(cauldron, index): value for index, value in enumerate(chances)}
 
-    @property
-    def vial_thresholds(self) -> list[int]:
-        """How many of a vial's own item each level costs. Shared by every vial.
-
-        One list rather than a field: the *n*th entry is what every vial needs
-        to reach level *n*, so carrying it on each row would be 86 copies of the
-        same fourteen numbers.
-        """
-        return [int(value) for value in self.section("AlchemyVialQTYreq")]
-
     def is_placeholder(self, key: str, value: AlchemyBubble) -> bool:
         """Recognised from the bubble's name, not from the key.
 

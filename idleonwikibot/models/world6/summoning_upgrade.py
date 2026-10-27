@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -40,6 +42,5 @@ class SummoningUpgrade(BonusCurved):
     def render(self) -> str:
         return self.name
 
-    def own_curve(self) -> LevelCurve | None:
-        """``level × SummonUPG[t][6]`` (``Summoning("SummUpgBonus")``)."""
-        return LevelCurve.per_level(self.bonus_quantity)
+    #: ``level × SummonUPG[t][6]`` (``Summoning("SummUpgBonus")``).
+    level_times: ClassVar[str] = "bonus_quantity"

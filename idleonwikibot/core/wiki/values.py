@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+from idleonwikibot.models.numbers import positional as number
+
 #: The largest integer a double holds exactly, ``2**53``.
 #:
 #: **Past it every digit written out is an artefact.** The game's own source
@@ -34,18 +36,6 @@ EXACT = 2**53
 #: can still be taken in at a glance, so that is where the line sits.
 TINY = 1e-6
 
-
-def number(value: float) -> str:
-    """A number in full, without an exponent and without trailing zeros.
-
-    Python's own repr switches to an exponent below ``0.0001``, which is where
-    most drop chances live, so the shortest exact decimal is taken and then
-    written out in full.
-    """
-    text = f"{Decimal(repr(float(value))):f}"
-    if "." not in text:
-        return text
-    return text.rstrip("0").rstrip(".") or "0"
 
 
 def scientific(value: float) -> str:

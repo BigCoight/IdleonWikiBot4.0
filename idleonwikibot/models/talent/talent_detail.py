@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText
@@ -69,9 +71,8 @@ class TalentDetail(BonusCurved):
     #: What the text's ``}`` is at each level: the second scaling.
     second_curve: LevelCurve | None = None
 
-    def own_curve(self) -> LevelCurve | None:
-        """The first scaling, what the text's ``{`` is."""
-        return LevelCurve.of(self.first)
+    #: The first scaling, what the text's ``{`` is.
+    scaled_by: ClassVar[str] = "first"
 
     def other_curves(self) -> dict[str, LevelCurve | None]:
         """The curves of the row's other marks, by field."""

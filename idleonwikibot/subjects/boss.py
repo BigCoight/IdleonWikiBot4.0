@@ -26,7 +26,6 @@
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
 from idleonwikibot.core.wiki import cost_formula
@@ -34,11 +33,11 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.values import number
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
+from idleonwikibot.models.numbers import positional as number
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -252,11 +251,7 @@ class Bosses(Subject):
     worldBosses = Table("_worldBosses_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

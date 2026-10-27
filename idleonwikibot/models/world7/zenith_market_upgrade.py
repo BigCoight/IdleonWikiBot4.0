@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
-from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -31,6 +33,5 @@ class ZenithMarketUpgrade(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """``floor(ZenithMarket[t][4] × level)`` (``Spelunk("ZenithMarketBonus")``)."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: ``floor(ZenithMarket[t][4] × level)`` (``Spelunk("ZenithMarketBonus")``).
+    level_times: ClassVar[str] = "bonus_per_level"

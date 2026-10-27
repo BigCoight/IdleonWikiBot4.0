@@ -118,3 +118,11 @@ def _span(
     ):
         last += 1
     return _render(parts[first : last + 1])
+
+
+class TokenCursor:
+    """A cursor over a list of tokens: the tokens, and the position it has read to."""
+
+    def __init__(self, tokens: list[str]) -> None:
+        self.tokens = tokens
+        self.at = 0

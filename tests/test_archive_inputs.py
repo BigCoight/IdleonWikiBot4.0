@@ -29,7 +29,9 @@ from idleonwikibot.core.export.images import (
 )
 from idleonwikibot.core.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.core.extract.runner import MANIFEST
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, LabelConflict
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archive_edits import LabelConflict
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry

@@ -1045,7 +1045,7 @@ def test_the_rewriter_finds_handlers_from_every_module() -> None:
     raw source text and count them as unknown.
     """
     for handler, module in (
-        ("_n_binary_expression", "rewrite_expressions"),
+        ("_n_binary_expression", "rewrite_operators"), ("_n_call_expression", "rewrite_expressions"),
         ("_n_if_statement", "rewrite_statements"),
         ("_index_of", "rewrite_idioms"),
         ("_node", "rewrite_base"),

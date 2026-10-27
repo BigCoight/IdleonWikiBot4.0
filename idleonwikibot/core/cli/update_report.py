@@ -23,7 +23,8 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.coverage import not_yet_read
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.update import compare_builds
 from idleonwikibot.core.store.update_report import build_report, write_report
 

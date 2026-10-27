@@ -30,6 +30,7 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.tesseract_rules_repo import TesseractRulesRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.subjects.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 999999
@@ -61,13 +62,6 @@ def cost_formula(source: Source, index: int, one: TesseractUpgrade) -> str:
 COST_ITEM = "Tach"
 
 
-def cost_item(items: ItemRepo, cost_type: float) -> dict[str, str]:
-    """The tachyon an upgrade costs: its item id and the game's name for it."""
-    item_id = f"{COST_ITEM}{int(cost_type)}"
-    item = items.get(item_id)
-    return {"id": item_id, "name": spaced(item.display_name) if item is not None else item_id}
-
-
 def rules(source: Source) -> dict[str, object] | None:
     """The code's rules for the five upgrades the screen fills from code, and Tenteyecle's name."""
     found = source.repo(TesseractRulesRepo).by_key.get("tesseract")
@@ -94,7 +88,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
             "index": index,
             "name": spaced(one.name),
             "text": spaced(one.description),
-            "cost": cost_item(items, one.cost_type),
+            "cost": cost_item(items, COST_ITEM, one.cost_type),
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,

@@ -54,7 +54,8 @@ from pathlib import Path
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.release import format_version
 from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT

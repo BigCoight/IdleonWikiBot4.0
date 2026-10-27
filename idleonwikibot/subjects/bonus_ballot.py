@@ -12,6 +12,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
+from idleonwikibot.subjects.shared import index_number
 
 #: The first entry the ballot offers.
 FIRST_OFFERED = 1
@@ -31,6 +32,4 @@ class BonusBallot(Subject):
         """Every bonus the ballot offers, entry 0 left out."""
         return [one for one in self.source.repo(BallotBonusRepo).as_list if one.index >= FIRST_OFFERED]
 
-    def number(self, one: Any) -> int:
-        """The bonus's number, as its picture is named."""
-        return int(one.index)
+    number = index_number

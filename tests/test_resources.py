@@ -27,7 +27,8 @@ from idleonwikibot.core.extract.mbs_resources import (
 )
 from idleonwikibot.core.extract.mbs_types import read_typedefs
 from idleonwikibot.core.extract.pak import Pak, resource_table
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 
 RESOURCE_TABLE = "assets/data/resources.mbs"
 

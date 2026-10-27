@@ -60,7 +60,8 @@ from idleonwikibot.models.talent.talent_book import (
     book_level,
     book_slot,
 )
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.drop_tables import DropTableReads
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
@@ -72,6 +73,7 @@ from idleonwikibot.repos.item.item_source_repo import (
     SCENES_SECTION,
     rolled_chance,
 )
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
@@ -106,7 +108,7 @@ FLURBO_TALENTS = "id_talent_books_from_flurbo"
 FLURBO_SUFFIX = " Talent"
 
 
-class TalentBookRepo(Repository[TalentBooks]):
+class TalentBookRepo(DropTableReads, Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
     sections = ("TalentOrder",)
@@ -161,11 +163,6 @@ class TalentBookRepo(Repository[TalentBooks]):
     # Routes
     # ------------------------------------------------------------------
 
-    def _monster(self, reference: str) -> tuple[str, SourceNamedBy]:
-        monster = self.monsters.get(reference)
-        if monster is None:
-            return "", SourceNamedBy.Unnamed
-        return str(monster.name), SourceNamedBy.Monster
 
     def _talent(self, slot: int | None) -> int | None:
         """The talent in a tab slot, as the game reads a book: ``TalentOrder[slot]``."""
@@ -521,14 +518,6 @@ class TalentBookRepo(Repository[TalentBooks]):
                 resolved[reference] = (str(row.name), SourceNamedBy.Scene)
         return resolved
 
-    def _table(self, section: str) -> dict[int, str]:
-        if not self.version.has_section(section):
-            return {}
-        return {
-            int(row["id"]): str(row.get("name") or "")
-            for row in self.version.section(section)
-            if row.get("id") is not None
-        }
 
 
 def _code(quantity: object) -> str:

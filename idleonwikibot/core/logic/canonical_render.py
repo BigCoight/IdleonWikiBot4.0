@@ -86,7 +86,7 @@ class _Printer:
         bracketed = _strength(node) < outer
         if bracketed:
             self.write("(")
-        getattr(self, f"_{node.kind}", self._other)(node)
+        getattr(self, f"_{node.kind}", self._call)(node)
         if bracketed:
             self.write(")")
         self.spans.append((start, self.length, node))
@@ -265,11 +265,6 @@ class _Printer:
         self.listed(params.children)
         self.write(") ")
         self._body(body)
-
-    def _other(self, node: Canon) -> None:
-        self.write(f"{node.label}(")
-        self.listed(node.children)
-        self.write(")")
 
 
 def _strength(node: Canon) -> int:

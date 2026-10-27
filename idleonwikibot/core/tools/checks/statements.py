@@ -44,6 +44,7 @@ from idleonwikibot.core.tools.checks.value_eval import (
     arith,
     evaluate,
     signature,
+    truthy,
 )
 
 #: A statement, as both sides produce it. Loose on purpose: the expression trees
@@ -377,7 +378,7 @@ def _statement(statement: Statement, store: Store, resolve: Any, budget: Budget)
         raise Break
     if kind == "if":
         for condition, body in statement[1]:
-            if _true(evaluate(condition, store, resolve)):
+            if truthy(evaluate(condition, store, resolve)):
                 _block(body, store, resolve, budget)
                 return
         _block(statement[2], store, resolve, budget)
@@ -420,7 +421,7 @@ def _loop(statement: Statement, store: Store, resolve: Any, budget: Budget) -> N
     _block(setup, store, resolve, budget)
     while True:
         budget.spend()
-        if not _true(evaluate(condition, store, resolve)):
+        if not truthy(evaluate(condition, store, resolve)):
             return
         try:
             _block(body, store, resolve, budget)
@@ -429,9 +430,3 @@ def _loop(statement: Statement, store: Store, resolve: Any, budget: Budget) -> N
         _block(step, store, resolve, budget)
 
 
-def _true(value: Any) -> bool:
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, (int, float)):
-        return value != 0
-    return bool(value)

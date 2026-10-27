@@ -43,7 +43,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.evaluate import parse_number, unescape
+from idleonwikibot.core.extract.evaluate_values import parse_number, unescape
 
 #: The operators whose operands are one list rather than a nested pair.
 FLATTENED = frozenset({"+", "*", "&&", "||"})
@@ -295,3 +295,12 @@ def unquoted(raw: str) -> str:
 
 def parsed_number(raw: str) -> float:
     return float(parse_number(raw))
+
+
+def and_parts(test: Canon) -> list[Canon]:
+    """A test's value's parts, each part of an ``&&`` on its own."""
+    if test.kind == "seq" and test.children:
+        test = test.children[-1]
+    if test.kind == "binary" and test.label == "&&":
+        return [part for one in test.children for part in and_parts(one)]
+    return [test]

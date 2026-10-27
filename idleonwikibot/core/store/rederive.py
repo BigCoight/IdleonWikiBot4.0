@@ -45,14 +45,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from idleonwikibot.core.export.run import export_all
-from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
+from idleonwikibot.core.store.images import archived_pak
 from idleonwikibot.core.store.rederived_build import BUILDING, beside, swap_in
 from idleonwikibot.core.store.rederived_cache import (
     REDERIVED,
@@ -278,7 +279,7 @@ def _run_pipeline(
         sha256=entry.sha256,
         build_id=entry.steam_build,
     )
-    pak = _archived_pak(archive, entry)
+    pak = archived_pak(archive, entry)
 
     progress(f"{entry.label}: extracting the archived bundle")
     extract_bundle(source, name, sections_root, pak=pak, workers=0)
@@ -309,18 +310,6 @@ def _run_pipeline(
         exported_root,
         into,
     )
-
-
-def _archived_pak(archive: Archive, entry: VersionEntry) -> Pak | None:
-    """The build's own pak, if it was archived.
-
-    Its absence costs the numbered asset names and every content hash, so a
-    re-derivation without one produces an ``assets.json`` that cannot be compared
-    for redrawn art. That is a smaller loss than refusing to re-derive the data,
-    which is what the exercise is usually for, so it is a gap rather than an error.
-    """
-    path = archive.pak_path(entry.sha256)
-    return Pak(data=path.read_bytes(), origin=str(path)) if path.is_file() else None
 
 
 def rederive_pair(

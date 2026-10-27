@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 from typing import Any
@@ -225,11 +224,7 @@ class SushiStation(Subject):
     sushi = Table("_sushi_rows", key="name", notes=False)
     upgrades = Table("_upgrades_rows", key="name", notes=False)
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

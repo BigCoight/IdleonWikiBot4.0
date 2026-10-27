@@ -33,7 +33,8 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
-from idleonwikibot.core.store.archive import Archive, LabelConflict
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archive_edits import LabelConflict
 from idleonwikibot.core.store.capture import CaptureError, GameInputs, capture, identify
 from idleonwikibot.core.store.naming import CannotName, derive
 from idleonwikibot.core.store.rederived_build import part_builds

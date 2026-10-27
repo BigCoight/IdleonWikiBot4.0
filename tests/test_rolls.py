@@ -11,8 +11,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.rolls import RollReader
-from idleonwikibot.core.extract.rolls import tested_statements as statements_selecting
+from idleonwikibot.core.extract.rolls.reader import RollReader
+from idleonwikibot.core.extract.rolls.tested import (
+    tested_statements as statements_selecting,
+)
 
 #: The engine attributes a roll writes, spelt as the bundle spells them.
 ITEM = "a.engine.gameAttributes.h.DummyText2"

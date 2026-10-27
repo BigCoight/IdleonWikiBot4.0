@@ -23,7 +23,8 @@ import pytest
 
 from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store import rederived_cache as cache
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import behind, needs_rederiving, rederive
 from idleonwikibot.core.store.rederived_cache import (
@@ -47,7 +48,7 @@ from idleonwikibot.paths import PACKAGE_ROOT
 #: `store/sprites.py` is reached by `sprites` alone and only when `AssetRepo`
 #: rows predate `monster`. `store/rederive.py` is the module itself.
 #:
-#: **`core/app/views.py` is deliberately absent.** The app serves what is cached
+#: **`core/app/views/` is deliberately absent.** The app serves what is cached
 #: and runs the real command through `app/runner.py` when it is not; a
 #: re-derivation inside a request handler would hold none of the locks that one
 #: holds.
@@ -55,10 +56,10 @@ MAY_REDERIVE = {
     "core/store/rederive.py",
     "core/store/rederive_early.py",
     "core/store/report.py",
-    "core/store/sprites.py",
+    "core/store/sprites/find.py",
     "core/store/update.py",
     "core/cli/changelog.py",
-    "core/cli/wiki.py",
+    "core/cli/wiki_changes.py",
 }
 
 #: The three calls that can put the pipeline over an archived bundle.
@@ -92,7 +93,7 @@ def test_the_app_reads_the_cache_and_never_starts_a_pipeline() -> None:
     # The one that would be invisible: `views` importing `rederive` and calling
     # it on a page load reads as a fast path in review and takes 288 seconds in
     # a browser, inside a handler an `update` knows nothing about.
-    assert not _calls(PACKAGE_ROOT / "core" / "app" / "views.py") & STARTS_ONE
+    assert not any(_calls(one) & STARTS_ONE for one in (PACKAGE_ROOT / "core" / "app" / "views").glob("*.py"))
 
 
 # ----------------------------------------------------------------------
@@ -470,14 +471,14 @@ def test_the_app_asks_for_a_build_rather_than_drawing_an_at_the_time_comparison(
     # The app showed `1.20d -> 1.21` with our own format 12-against-15 counted
     # as the game's and nothing on the page saying so. It now builds the
     # comparison that was opened, and the page says why it is waiting.
-    from idleonwikibot.core.app import views
+    from idleonwikibot.core.app.views import rederiving
 
     at_counters(monkeypatch, shape=15, renderer=3)
-    monkeypatch.setattr(views, "read_pair", lambda *a, **k: None)
+    monkeypatch.setattr(rederiving, "read_pair", lambda *a, **k: None)
     archive = update_archive(tmp_path, previous=12, current=15)
 
-    with pytest.raises(views.NeedsRederiving) as raised:
-        views.comparable(archive, "1.20d", "1.21")
+    with pytest.raises(rederiving.NeedsRederiving) as raised:
+        rederiving.comparable(archive, "1.20d", "1.21")
 
     pending = raised.value.pending
     assert (pending.old_label, pending.new_label) == ("1.20d", "1.21")
@@ -492,14 +493,14 @@ def test_the_app_serves_a_cached_re_derivation_and_names_the_mode(
 ) -> None:
     # The cache is the difference between 0.003 seconds and 288. Once an entry
     # exists the page is as fast as it ever was, and re-derived.
-    from idleonwikibot.core.app import views
+    from idleonwikibot.core.app.views import rederiving
 
     at_counters(monkeypatch, shape=15, renderer=3)
     archive = update_archive(tmp_path, previous=12, current=15)
     pair = (archive.by_label("1.20d"), archive.by_label("1.21"))
-    monkeypatch.setattr(views, "read_pair", lambda *a, **k: pair)
+    monkeypatch.setattr(rederiving, "read_pair", lambda *a, **k: pair)
 
-    old, new, mode = views.comparable(archive, "1.20d", "1.21")
+    old, new, mode = rederiving.comparable(archive, "1.20d", "1.21")
 
     assert (old.label, new.label) == ("1.20d", "1.21")
     assert mode == REDERIVED
@@ -511,7 +512,7 @@ def test_a_pair_this_code_wrote_is_served_without_the_cache_being_asked(
     # Nothing to re-derive, so nothing is looked for. A cache miss here would
     # send a reader to a five-minute page to rebuild the artefacts already on
     # disk beside the capture.
-    from idleonwikibot.core.app import views
+    from idleonwikibot.core.app.views import rederiving
 
     at_counters(monkeypatch, shape=15, renderer=3)
     asked: list[object] = []
@@ -519,10 +520,10 @@ def test_a_pair_this_code_wrote_is_served_without_the_cache_being_asked(
         asked.append(args)
         return
 
-    monkeypatch.setattr(views, "read_pair", remember)
+    monkeypatch.setattr(rederiving, "read_pair", remember)
     archive = update_archive(tmp_path, previous=15, current=15)
 
-    _old, _new, mode = views.comparable(archive, "1.20d", "1.21")
+    _old, _new, mode = rederiving.comparable(archive, "1.20d", "1.21")
 
     assert mode == AT_THE_TIME
     assert asked == []

@@ -33,13 +33,10 @@ the load-bearing one now that a POST to it can run ``update``.
 
 from __future__ import annotations
 
-import json
-import mimetypes
 import sys
 import threading
 import traceback
 import webbrowser
-from dataclasses import asdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -48,47 +45,37 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from idleonwikibot import paths
 from idleonwikibot.core.app import (
-    build_status,
     capture_view,
     catalogue,
-    commands,
-    coverage_view,
-    fact_code_view,
-    facts_view,
-    find,
-    handlers_view,
     jobs,
     labelling_view,
     preparing,
     render,
-    runner,
-    update_view,
-    views,
 )
+from idleonwikibot.core.app.browse_routes import BrowseRoutes
+from idleonwikibot.core.app.capture_routes import CaptureRoutes
+from idleonwikibot.core.app.changelog_routes import ChangelogRoutes
+from idleonwikibot.core.app.find_routes import FindRoutes
 from idleonwikibot.core.app.subject_routes import SubjectRoutes
+from idleonwikibot.core.app.update_routes import UpdateRoutes
 from idleonwikibot.core.app.work_routes import WorkRoutes
-from idleonwikibot.core.diff import pictures
-from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
-from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store import update_checklist
-from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
-from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.images import picture_bytes
+from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 
 TEMPLATES_ROOT = paths.TEMPLATES_ROOT
 
-#: How much of a section no repository reads the data page draws.
-RAW_ROWS = 500
-RAW_TEXT = 200_000
-#: Wider than this, with fewer rows than columns, a section is drawn turned.
-RAW_WIDE = 12
 
 NAV_SECTION = render.NAV_SECTION
 _env = render._env
 _html = render.html
 _json = render.json_bytes
 _text = render.text
+
+
+#: The first path parts :meth:`Handler._route_work` answers.
+WORK = ("jobs", "commit", "capture", "facts", "label", "commands", "subjects", "blob", "diff")
 
 
 class ArchiveServer(ThreadingHTTPServer):
@@ -148,7 +135,7 @@ class ArchiveServer(ThreadingHTTPServer):
         return labelling_view.Roots(self.sections_root, self.exported_root, self.archive.root)
 
 
-class Handler(SubjectRoutes, WorkRoutes):
+class Handler(ChangelogRoutes, BrowseRoutes, FindRoutes, UpdateRoutes, CaptureRoutes, SubjectRoutes, WorkRoutes):
     #: Narrows the base class's more general `socketserver.BaseServer` type --
     #: an `ArchiveServer` is the only kind this handler is ever attached to.
     server: ArchiveServer
@@ -211,6 +198,8 @@ class Handler(SubjectRoutes, WorkRoutes):
 
         if not parts:
             self._index(archive)
+        elif parts[0] == "api":
+            self._route_api(parts, query)
         elif parts[0] == "changelog" and len(parts) == 3:
             self._changelog_page(
                 archive, query.get("old"), query.get("new"), parts[1], parts[2]
@@ -240,32 +229,18 @@ class Handler(SubjectRoutes, WorkRoutes):
             )
         elif parts[0] == "find" and len(parts) == 1:
             self._find_page(archive, query.get("version"), query.get("q", ""))
-        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find":
-            self._api_find(archive, query.get("version"), query.get("q", ""))
-        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find-row":
-            self._api_find_row(query.get("version", ""), query.get("repo", ""), query.get("key", ""))
         elif parts[0] == "catalogue" and len(parts) == 1:
             self._catalogue_page(query.get("q", ""))
         elif parts[0] == "catalogue" and len(parts) == 2:
             self._catalogue_entry(archive, unquote(parts[1]), query.get("version"))
-        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
-            self._api_rules(archive, parts[2])
-        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "handlers":
-            self._api_handlers(archive, unquote(parts[2]))
-        elif parts[0] == "api" and len(parts) == 4 and parts[1] == "data" and parts[3] == "links":
-            self._api_data_links(archive, parts[2])
-        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
-            self._api_data(archive, parts[2])
-        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "jobs":
-            self._api_jobs()
-        elif parts[0] == "api" and len(parts) == 4 and parts[1] == "jobs" and parts[3] == "events":
-            self._events(parts[2], query)
-        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "commit":
-            self._api_commit()
-        elif parts[0] == "api" and parts[1:] == ["capture", "marks"]:
-            marks = capture_view.marks_payload(archive, query.get("version"))
-            self._send(HTTPStatus.OK, "application/json", _json(marks))
-        elif parts[0] == "jobs" and len(parts) == 1:
+        elif parts[0] in WORK:
+            self._route_work(archive, parts, query)
+        else:
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
+
+    def _route_work(self, archive: Archive, parts: list[str], query: dict[str, str]) -> None:
+        """The pages that start or show work: jobs, commits, captures, labels, commands, subjects."""
+        if parts[0] == "jobs" and len(parts) == 1:
             self._jobs_page()
         elif parts[0] == "jobs" and len(parts) == 2:
             self._job_page(parts[1])
@@ -287,7 +262,7 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._commands_page()
         elif parts[0] == "commands":
             self._command_page(archive, [unquote(p) for p in parts[1:]])
-        elif parts[0] == "subjects" or parts[:2] == ["api", "subjects"]:
+        elif parts[0] == "subjects":
             self._subjects_get(parts, query)
         elif parts[0] == "blob" and len(parts) == 2:
             self._blob(archive, parts[1])
@@ -296,398 +271,35 @@ class Handler(SubjectRoutes, WorkRoutes):
         else:
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
 
-    # ------------------------------------------------------------------
-    # pages
-    # ------------------------------------------------------------------
-
-    def _index(self, archive: Archive) -> None:
-        """The update page while an update is due or half done; the captures otherwise.
-
-        Due: a game is installed and its build is not captured. Half done: the
-        newest build with a report has a publish step not ticked.
-        """
-        status = build_status.check(archive)
-        page = coverage_view.report_page(archive, self.server.exported_root, None)
-        if page.label is not None:
-            update = self._update(page.label)
-            if (status.found and not status.up_to_date) or update.publishing_left:
-                self._send(HTTPStatus.OK, "text/html; charset=utf-8",
-                           _html("report.html", page=page, update=update, status=status,
-                                 wiki=update_view.page_url()))
-                return
-        body = _html(
-            "index.html",
-            status=status,
-            releases=views.releases(archive),
-            total=len(views.picker_versions(archive)),
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
-        held = len(views.picker_versions(archive))
-        if held < 2:
-            # Not made yet rather than not found: the next capture makes it.
-            raise FileNotFoundError(
-                f"The archive holds {held} capture(s) and a changelog compares two."
-            )
-        try:
-            context = views.changelog_context(archive, old, new)
-        except views.NeedsRederiving as pending:
-            self._rederiving(pending)
-            return
-        body = _html("changelog.html", context=context)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _rederiving(self, pending: views.NeedsRederiving) -> None:
-        """The page that builds the comparison you asked for, and shows the wait.
-
-        It does not run the pipeline itself. It renders, and its own script
-        posts the real `changelog` command to `/run` -- the one route into the
-        pipeline, which holds the single-run lock and records what it ran -- then
-        loads the comparison once that exits. So a page view cannot start a
-        rebuild that an `update` is unaware of, and what the app runs stays what
-        you would have typed.
-        """
-        body = _html("rederiving.html", pending=pending.pending)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _changelog_page(
-        self, archive: Archive, old: str | None, new: str | None, kind: str, slug: str
-    ) -> None:
-        """One repository's or one function's page of a patch.
-
-        The pair travels in the query string exactly as it does on the index, so
-        a link out of one page keeps the comparison it belongs to. A page for a
-        pair that has none is a 404 through the `KeyError` the route already
-        catches -- a page exists when something changed, so asking for one that
-        does not is asking about something this patch did not touch.
-        """
-        try:
-            context = views.changelog_page_context(archive, old, new, kind, slug)
-        except views.NeedsRederiving as pending:
-            self._rederiving(pending)
-            return
-        body = _html(
-            "changelog_page.html",
-            context=context,
-            key=views.colour_key(),
-            marks=True,
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _review_page(self, archive: Archive, version: str | None) -> None:
-        """Every proposal for one capture, worst first.
-
-        Building the table parses the whole bundle, so the first request for a
-        label is slow and the rest are not: the archive's bundle for a label
-        cannot change, so keeping the built table is keeping a fact rather than
-        caching a guess.
-        """
-        context = views.review_context(archive, version)
-        body = _html("review.html", context=context)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _rules_page(self, archive: Archive, version: str | None) -> None:
-        label = views.resolve_label(archive, version, Artefact.RULES)
-        body = _html(
-            "rules.html",
-            label=label,
-            versions=views.picker_versions(archive),
-            key=views.colour_key(),
-            marks=False,
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _handlers_page(self, archive: Archive, version: str | None) -> None:
-        """The rule browser's page over the handlers that read the game's tables."""
-        exported = self.server.exported_root
-        body = _html(
-            "rules.html",
-            kind="handlers",
-            nav_section="/handlers",
-            label=handlers_view.handler_label(archive, exported, version) or "",
-            versions=handlers_view.handler_versions(archive, exported),
-            key=views.colour_key(),
-            marks=False,
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _report_page(self, archive: Archive, version: str | None) -> None:
-        """What the last update of a build found: what broke, what is new, what changed."""
-        page = coverage_view.report_page(archive, self.server.exported_root, version)
-        update = self._update(page.label) if page.label else None
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8",
-                   _html("report.html", page=page, update=update, status=None,
-                         wiki=update_view.page_url()))
-
-    def _update_checklist_page(self, archive: Archive, version: str | None) -> None:
-        """The checklist ``update-checklist`` wrote for a build, as it wrote it."""
-        label = version or coverage_view.report_page(archive, self.server.exported_root, None).label or ""
-        path = self.server.repo_root / ".claude" / "context" / "updates" / f"{label}-checklist.md"
-        text = path.read_text(encoding="utf-8") if label and path.is_file() else ""
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8",
-                   _html("update_checklist.html", label=label, text=text, path=path.as_posix()))
-
-    def _update(self, label: str) -> update_view.UpdatePage:
-        return update_view.page(label, self.server.exported_root, self.server.repo_root, self.server.updates_root)
-
-    def _not_yet_read_page(
-        self, archive: Archive, which: str, version: str | None, new_only: bool
-    ) -> None:
-        """One of the two "Not yet read" lists, optionally only what is new."""
-        page = coverage_view.lists_page(archive, self.server.exported_root, version, new_only)
-        body = _html(f"not_yet_read_{which}.html", page=page)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _data_page(
-        self,
-        archive: Archive,
-        version: str | None,
-        repo: str | None,
-        section: str | None = None,
-    ) -> None:
-        """The data browser, optionally opened on one repository or one section.
-
-        ``section`` is where a table read in a rule lands. It names a section
-        rather than a repository because a section is not always one
-        repository -- ``Research`` is built into three -- and the page lists
-        what it found rather than choosing between them.
-        """
-        label = views.resolve_label(archive, version, Artefact.DATA)
-        reading = views.repositories_for_section(archive, label, section)
-        body = _html(
-            "data.html",
-            label=label,
-            repo=repo,
-            section=section,
-            reading_section=reading,
-            raw=self._raw_section(label, section) if section and not reading else None,
-            versions=views.picker_versions(archive),
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _raw_section(self, label: str, section: str) -> dict[str, Any] | None:
-        """A section no repository reads, as the game ships it, for the page to show.
-
-        Rows of values come back as a grid with the column numbers; any other
-        shape as indented JSON. At most :data:`RAW_ROWS` rows are drawn.
-        """
-        path = self.server.sections_root / label / f"{section}.json"
-        if not path.resolve().is_relative_to(self.server.sections_root.resolve()) or not path.is_file():
-            return None
-        content = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(content, list) and content and all(isinstance(row, list) for row in content):
-            width = max(len(row) for row in content)
-            if width > len(content) and width > RAW_WIDE:
-                # A few very long rows read better turned: one line per column.
-                turned = [
-                    [str(row[i]) if i < len(row) else "" for row in content]
-                    for i in range(min(width, RAW_ROWS))
-                ]
-                return {"rows": turned, "width": len(content), "total": width, "turned": True}
-            return {
-                "rows": [[str(cell) for cell in row] for row in content[:RAW_ROWS]],
-                "width": width,
-                "total": len(content),
-                "turned": False,
-            }
-        text = json.dumps(content, indent=1, ensure_ascii=False)
-        return {"text": text[:RAW_TEXT], "cut": len(text) > RAW_TEXT}
-
-    def _indexed(self, archive: Archive, version: str | None) -> tuple[str, list[str]]:
-        """The build a search means, and the builds that have an index."""
-        exported = self.server.exported_root
-        offered = [
-            entry.label
-            for entry in views.picker_versions(archive)
-            if (exported / entry.label / INDEX_FILE).is_file()
-        ]
-        if version:
-            archive.by_label(version)
-            return version, offered
-        if not offered:
-            raise FileNotFoundError(
-                "No build has a search index yet. "
-                "`python -m idleonwikibot export` writes one."
-            )
-        return offered[0], offered
-
-    def _find_page(self, archive: Archive, version: str | None, query: str) -> None:
-        """Find a value anywhere the game keeps one."""
-        try:
-            label, offered = self._indexed(archive, version)
-            result: find.Result | None = (
-                find.search(self.server.exported_root / label, label, query) if query.strip() else None
-            )
-            problem = ""
-        except FileNotFoundError as error:
-            label, offered, result, problem = version or "", [], None, str(error)
-        body = _html(
-            "find.html",
-            label=label,
-            versions=offered,
-            query=query,
-            result=result,
-            problem=problem,
-            forms=find.FORMS,
-            per_group=find.PER_GROUP,
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _api_find(self, archive: Archive, version: str | None, query: str) -> None:
-        label, _ = self._indexed(archive, version)
-        result = find.search(self.server.exported_root / label, label, query)
-        self._send(HTTPStatus.OK, "application/json", _json(find.as_json(result)))
-
-    def _api_find_row(self, label: str, repo: str, key: str) -> None:
-        """A row a search hit names, flattened, for the hit to open in place."""
-        directory = self.server.exported_root / label
-        if not (directory / "repo" / f"{repo}.json").resolve().is_relative_to(directory.resolve()):
-            raise KeyError(repo)
-        self._send(HTTPStatus.OK, "application/json", _json(find.row_of(directory, repo, key)))
-
-    def _catalogue_page(self, query: str) -> None:
-        body = _html(
-            "catalogue.html",
-            query=query,
-            found=catalogue.search(query),
-            total=len(catalogue.entries()),
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _catalogue_entry(self, archive: Archive, name: str, version: str | None) -> None:
-        entry = catalogue.entries()[name]  # KeyError is the 404
-        exported = self.server.exported_root
-        labels = catalogue.builds(exported)
-        label = version if version in labels else (labels[-1] if labels else "")
-        body = _html(
-            "catalogue_entry.html",
-            entry=entry,
-            label=label,
-            health=catalogue.health(exported, name),
-            reads=catalogue.reading_rules(exported, label, entry) if label else {"rules": [], "handlers": []},
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _label_page(
-        self,
-        archive: Archive,
-        version: str | None,
-        section: str | None,
-        repo: str | None,
-    ) -> None:
-        """The labelling screen on one section or repository, or the list of sections."""
-        label = views.resolve_label(archive, version, Artefact.DATA)
-        versions = views.picker_versions(archive)
-        roots = self.server.roots
-        if not section and not repo:
-            body = _html(
-                "label_list.html",
-                label=label,
-                versions=versions,
-                sections=labelling_view.section_rows(roots, label),
-            )
+    def _route_api(self, parts: list[str], query: dict[str, str]) -> None:
+        """``/api/...``: the JSON a page reads after it loads."""
+        archive = self.server.archive
+        if len(parts) == 2 and parts[1] == "find":
+            self._api_find(archive, query.get("version"), query.get("q", ""))
+        elif len(parts) == 2 and parts[1] == "find-row":
+            self._api_find_row(query.get("version", ""), query.get("repo", ""), query.get("key", ""))
+        elif len(parts) >= 3 and parts[1] == "rules":
+            self._api_rules(archive, parts[2])
+        elif len(parts) >= 3 and parts[1] == "handlers":
+            self._api_handlers(archive, unquote(parts[2]))
+        elif len(parts) == 4 and parts[1] == "data" and parts[3] == "links":
+            self._api_data_links(archive, parts[2])
+        elif len(parts) >= 3 and parts[1] == "data":
+            self._api_data(archive, parts[2])
+        elif len(parts) == 2 and parts[1] == "jobs":
+            self._api_jobs()
+        elif len(parts) == 4 and parts[1] == "jobs" and parts[3] == "events":
+            self._events(parts[2], query)
+        elif len(parts) == 2 and parts[1] == "commit":
+            self._api_commit()
+        elif parts[1:] == ["capture", "marks"]:
+            marks = capture_view.marks_payload(archive, query.get("version"))
+            self._send(HTTPStatus.OK, "application/json", _json(marks))
+        elif parts[:2] == ["api", "subjects"]:
+            self._subjects_get(parts, query)
         else:
-            body = _html(
-                "label.html",
-                label=label,
-                versions=versions,
-                context=labelling_view.page_context(roots, label, section, repo),
-            )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
 
-    def _capture_page(self, archive: Archive, query: dict[str, str]) -> None:
-        """A body drawn to click, from a rule, a handler or a string it holds."""
-        context = capture_view.page_context(archive, query) if query else {
-            "label": "", "query": {}, "error": None, "found": []}
-        body = _html("capture.html", context=context, systems=capture_view.systems(paths.REPO_ROOT))
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _fact_code_page(self, archive: Archive, query: dict[str, str]) -> None:
-        """One fact drawn on the code it reads, on one build."""
-        context = fact_code_view.page_context(archive, query, self.server.history_root)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("fact_code.html", context=context))
-
-    def _facts_page(self, fact: str | None) -> None:
-        """Every fact's history over the archived builds, or one fact's."""
-        detail = facts_view.detail(fact, self.server.history_root) if fact else None
-        body = _html("facts.html", rows=facts_view.rows(self.server.history_root), detail=detail)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    # ------------------------------------------------------------------
-    # JSON APIs the page scripts search client-side
-    # ------------------------------------------------------------------
-
-    def _api_rules(self, archive: Archive, label: str) -> None:
-        """One capture's rules laid out for the browser: seconds once, so prepared."""
-
-        def make() -> bytes:
-            context = views.rule_browser_context(archive, label)
-            return _json({"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]})
-
-        held = archive.by_label(label).path(Artefact.RULES)
-        stamp = held.stat().st_mtime if held.is_file() else None
-        body = preparing.ready(
-            "rules", (str(archive.root), label, stamp), f"Laying out the rules of {label}", make
-        )
-        self._send(HTTPStatus.OK, "application/json", body)
-
-    def _api_handlers(self, archive: Archive, label: str) -> None:
-        """One capture's handlers, or none where they were never written.
-
-        None is an answer and not a 404: the page says which command writes
-        them, which is what a reader asking needs.
-        """
-        try:
-            rows = handlers_view.handler_views(archive, self.server.exported_root, label)
-        except FileNotFoundError:
-            rows = []
-        payload = {"detailed": True, "rules": [asdict(one) for one in rows]}
-        self._send(HTTPStatus.OK, "application/json", _json(payload))
-
-    def _api_data(self, archive: Archive, label: str) -> None:
-        data = archive.by_label(label).read(Artefact.DATA)
-        self._send(HTTPStatus.OK, "application/json", _json(data))
-
-    def _api_data_links(self, archive: Archive, label: str) -> None:
-        links = views.linked_rules_by_repo(archive, label)
-        self._send(HTTPStatus.OK, "application/json", _json(links))
-
-    # ------------------------------------------------------------------
-    # commands
-    # ------------------------------------------------------------------
-
-    def _commands_page(self) -> None:
-        body = _html(
-            "commands.html",
-            groups=commands.by_group(),
-            withheld=commands.WITHHELD,
-            current=self.server.jobs.current(),
-            waiting=self.server.jobs.waiting(),
-            runs=self.server.jobs.recent_runs(),
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
-
-    def _command_page(self, archive: Archive, parts: list[str]) -> None:
-        """One command's generated form.
-
-        An unknown name is the `KeyError` `do_GET` already turns into a 404, and
-        a withheld command reports the reason it is withheld rather than reading
-        as a typo.
-        """
-        spec = commands.find(" ".join(parts))
-        # `--version` names an archived build, so the form offers the labels
-        # rather than a free text box. What
-        # each capture can actually serve goes with them: a label whose capture
-        # holds no rules is a real answer to "why did that not work", and
-        # showing it here is cheaper than finding out from a failed run.
-        body = _html(
-            "command.html",
-            spec=spec,
-            versions=views.version_choices(archive),
-            nav_section=render.section_for(f"/commands/{spec.slug}"),
-        )
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def do_POST(self) -> None:
         """Start or cancel a job, record a review decision, save labels, or commit.
@@ -737,172 +349,6 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._cancel(values)
             return
         self._run(values)
-
-    def _update_post(self, path: str, body: str) -> None:
-        """Tick a stored checklist step by hand, or file a question; JSON either way.
-
-        Measured steps are not ticked by hand: what they measure is the answer.
-        """
-        try:
-            payload = json.loads(body)
-            if not isinstance(payload, dict) or not payload:
-                raise ValueError("an empty request does nothing here")
-            if path == "/questions/add":
-                answer: dict[str, Any] = {"filed": update_view.file_question(payload)}
-            else:
-                step = str(payload.get("step", ""))
-                if step not in update_checklist.KEYS or any(
-                    one.key == step and one.measured for one in update_checklist.STEPS
-                ):
-                    raise ValueError(f"{step!r} is not a step ticked by hand")
-                label = str(payload.get("label", ""))
-                self.server.archive.by_label(label)
-                held = update_checklist.mark(label, step, payload.get("done") is True, self.server.updates_root)
-                answer = {"ticked": held.ticked}
-        except (KeyError, ValueError) as error:
-            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
-            return
-        self._send(HTTPStatus.OK, "application/json", _json(answer))
-
-    def _label(self, path: str, body: str) -> None:
-        """Preview or save the labels a labelling page posted, as JSON.
-
-        A refusal -- labels with problems, a file in the way -- is an answer,
-        not an error: it comes back with every reason, for the page to show.
-        """
-        try:
-            payload = json.loads(body)
-            roots = self.server.roots
-            if path == "/label/rows":
-                answer = labelling_view.rows_payload(roots, payload)
-            elif path == "/label/preview":
-                answer = labelling_view.preview_payload(roots, payload)
-            else:
-                answer = labelling_view.save_payload(roots, payload)
-                check = answer.pop("check", None)
-                if check is not None:
-                    job = self.server.jobs.submit("label check", check, runner.display(check))
-                    answer["job"] = job.summary()
-        except preparing.Preparing as pending:
-            self._send(HTTPStatus.SERVICE_UNAVAILABLE, "text/plain; charset=utf-8",
-                       _text(f"Still preparing: {pending.what}. Try again in a moment."))
-            return
-        except (KeyError, ValueError, jobs.Refused) as error:
-            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
-            return
-        self._send(HTTPStatus.OK, "application/json", _json(answer))
-
-    def _capture(self, path: str, body: str) -> None:
-        """Offer shapes for a selection, or save one, as JSON.
-
-        A save writes the declaration and its test into this checkout; a
-        refusal comes back with its reasons and writes nothing.
-        """
-        try:
-            payload = json.loads(body)
-            archive = self.server.archive
-            if path == "/capture/offer":
-                answer = capture_view.offer_payload(archive, payload)
-            else:
-                answer = capture_view.save_payload(archive, payload, paths.REPO_ROOT)
-        except preparing.Preparing as pending:
-            self._send(HTTPStatus.SERVICE_UNAVAILABLE, "text/plain; charset=utf-8",
-                       _text(f"Still preparing: {pending.what}. Try again in a moment."))
-            return
-        except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
-            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
-            return
-        self._send(HTTPStatus.OK, "application/json", _json(answer))
-
-    def _decide(self, values: dict[str, str]) -> None:
-        """Confirm or reject **one** proposal.
-
-        One key per request, and there is no shape of request that carries
-        several. That is the "no bulk accept" rule as an absent code path rather
-        than a remembered check: a page cannot grow a button the server will not
-        answer.
-
-        No typed confirmation: typing a label back is an act about *a whole
-        capture*, and what is being asked here
-        is already an act about one named thing with its evidence beside it. It
-        writes one entry into a file under `overrides/`, which is in git and has
-        a second copy; nothing here reaches `archive/`.
-        """
-        from idleonwikibot.core.naming.store import NotStorable
-
-        try:
-            written = views.record_decision(
-                self.server.archive,
-                values.get("version") or None,
-                values.get("subject", ""),
-                values.get("key", ""),
-                values.get("verdict", ""),
-            )
-        except (KeyError, ValueError, NotStorable, MissingArtefact) as error:
-            self._send(
-                HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error)
-            )
-            return
-        self._send(HTTPStatus.OK, "text/plain; charset=utf-8", _text(written))
-
-    # ------------------------------------------------------------------
-    # blobs
-    # ------------------------------------------------------------------
-
-    def _blob(self, archive: Archive, filename: str) -> None:
-        """One stored image, as a picture rather than as the pak stored it.
-
-        The pak keeps its contents compressed, so a blob read straight off disk
-        is a gzip stream under a `.png` name -- all 16,232 of them, which is
-        why a preview reading one directly renders nothing. `picture_bytes`
-        unpacks and caches, so the second request for the same image is a file
-        read.
-        """
-        digest, _, suffix = filename.partition(".")
-        try:
-            data = picture_bytes(
-                archive, views.image_cache(), digest, f".{suffix}" if suffix else ""
-            )
-        except (FileNotFoundError, ValueError, NotAnImage):
-            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such blob.")
-            return
-        content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
-        self._send(HTTPStatus.OK, content_type, data)
-
-    def _picture_diff(self, archive: Archive, old: str, filename: str) -> None:
-        """The third pane for one redrawn picture: where its pixels changed.
-
-        Computed rather than stored, so it cannot be a blob. A route rather
-        than a `data:` URI in the page: eighteen pictures inside one document
-        is about 1.5 MB of base64 that no browser can cache, built again on
-        every page load.
-
-        A pair of different sizes 409s rather than 404s. There is nothing
-        missing -- both pictures are here -- and what cannot be done is laying
-        one over the other; the page says so in words and never asks for this,
-        so reaching it at all means somebody typed the URL.
-        """
-        new, _, suffix = filename.partition(".")
-        suffix = f".{suffix}" if suffix else ""
-        try:
-            cache = views.image_cache()
-            data = pictures.render(
-                picture_bytes(archive, cache, old, suffix),
-                picture_bytes(archive, cache, new, suffix),
-            )
-        except (FileNotFoundError, ValueError, NotAnImage, OSError) as error:
-            if isinstance(error, pictures.Unalignable):
-                self._send(
-                    HTTPStatus.CONFLICT,
-                    "text/plain; charset=utf-8",
-                    str(error).encode("utf-8"),
-                )
-                return
-            self._send(
-                HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such pair."
-            )
-            return
-        self._send(HTTPStatus.OK, "image/png", data)
 
     # ------------------------------------------------------------------
 

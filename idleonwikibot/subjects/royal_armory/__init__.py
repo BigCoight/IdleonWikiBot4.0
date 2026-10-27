@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 from collections import defaultdict
 from fractions import Fraction
 from typing import Any
@@ -205,11 +204,7 @@ class RoyalArmory(Subject):
 
     upgrades = Table("_upgrades_rows", key="name", notes=False)
 
-    @functools.cached_property
-    def _built(self) -> dict[str, Any]:
-        found = _payload(self.source, self.version)
-        found.pop("_generated", None)
-        return found
+    built_by = _payload
 
     def _found(self) -> dict[str, Any]:
         return self._built

@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.world7.spelunking.spelunking_rules import SpelunkingRules
-from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
+from idleonwikibot.repos.rules_repository import RulesRepository
 
 #: The one row.
 ONLY = "spelunking"
 
 
-class SpelunkingRulesRepo(Repository[SpelunkingRules]):
+class SpelunkingRulesRepo(RulesRepository[SpelunkingRules]):
     """Spelunking's loose constants: character slots and run bonuses.
 
     One row, ``spelunking``. A value whose entry the build lacks is left empty and
@@ -30,11 +28,3 @@ class SpelunkingRulesRepo(Repository[SpelunkingRules]):
                 run_bonus_texts=list(self._entry("Spelunky", 2)),
             ),
         )
-
-    def _entry(self, section: str, index: int) -> list[Any]:
-        """Entry ``index`` of ``section``, or empty with a problem recorded."""
-        found: list[Any] = self.section(section)
-        if index >= len(found):
-            self.version.problem(f"{section} has no entry {index}")
-            return []
-        return list(found[index])

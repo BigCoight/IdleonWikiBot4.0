@@ -41,7 +41,7 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.core.extract.rule_expressions import find_branch
-from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
@@ -141,15 +141,6 @@ def _quantities(chain: Canon, key: str, block: str, type_key: str) -> list[dict[
     return [*steps, _step(node, 0, key)]
 
 
-def _parts(test: Canon) -> list[Canon]:
-    """A test's value's parts, each part of an ``&&`` on its own."""
-    if test.kind == "seq" and test.children:
-        test = test.children[-1]
-    if test.kind == "binary" and test.label == "&&":
-        return [part for one in test.children for part in _parts(one)]
-    return [test]
-
-
 def _down(node: Canon) -> tuple[list[Canon], Canon] | None:
     """The tests from the ``if`` ``node`` down to the loop it drops in, through
     the ``if``s it holds; None where no loop is reached."""
@@ -164,7 +155,7 @@ def _down(node: Canon) -> tuple[list[Canon], Canon] | None:
     if node.kind != "if" or len(node.children) < 2:
         return None
     found = _down(node.children[1])
-    return None if found is None else ([*_parts(node.children[0]), *found[0]], found[1])
+    return None if found is None else ([*and_parts(node.children[0]), *found[0]], found[1])
 
 
 def _switched(node: Canon, switch: str) -> bool:
@@ -172,7 +163,7 @@ def _switched(node: Canon, switch: str) -> bool:
     return any(
         part.kind == "binary" and part.label == "==" and any(number_of(one) == 1 for one in part.children)
         and any(one.kind == "call" and one.children and one.children[0].value == switch for one in part.children)
-        for part in _parts(node)
+        for part in and_parts(node)
     )
 
 

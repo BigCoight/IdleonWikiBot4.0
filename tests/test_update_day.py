@@ -15,7 +15,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
 from idleonwikibot.core.tools import new_fact
-from idleonwikibot.core.wiki import changelog_page, changes, upload
+from idleonwikibot.core.wiki import changes, upload
+from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE, data_title
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 
 
@@ -124,13 +125,13 @@ def test_a_publish_is_refused_without_the_sandbox_pass_or_after_it_moved(tmp_pat
 def _changelog_tree(tmp_path: Path, mode: str) -> Path:
     root = folder_of(tmp_path / "1.22", Tree.CHANGES)
     changes.write_pair(root, "1.21", "1.22", mode)
-    (root / changelog_page.DATA_FILE).write_text('{"old": "1.21", "new": "1.22", "areas": []}', encoding="utf-8")
+    (root / DATA_FILE).write_text('{"old": "1.21", "new": "1.22", "areas": []}', encoding="utf-8")
     return tmp_path
 
 
 def test_the_changelog_plan_holds_only_pages_that_would_change(tmp_path: Path) -> None:
     exported = _changelog_tree(tmp_path, REDERIVED)
-    data, hub = changelog_page.data_title("1.22"), changes.hub_title("1.22")
+    data, hub = data_title("1.22"), changes.hub_title("1.22")
     plan_all = publish.changelog_drafts(FakeWiki(), exported, "1.22")  # type: ignore[arg-type]
     assert [one.title for one in plan_all.drafts] == [data, hub]
     # The same value as the wiki lays it out, and a page that is only ever created.

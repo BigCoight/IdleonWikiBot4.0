@@ -37,6 +37,7 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.wiki.files import ImageIndex, open_picture
+from idleonwikibot.core.wiki.world_maps import on_picture
 from idleonwikibot.models.world5.sailing_island import SailingIsland
 
 #: The wiki's file for the map.
@@ -94,18 +95,18 @@ def compose(islands: Sequence[SailingIsland], images: ImageIndex) -> SailingMap:
     picture = open_picture(images, BACKGROUND)
     for index, sprite, at in NEW_ISLANDS:
         if index < len(islands):
-            picture.alpha_composite(open_picture(images, sprite), _onto(at))
+            picture.alpha_composite(open_picture(images, sprite), on_picture(at, BACKGROUND_AT))
             used.append(sprite)
     dock = open_picture(images, DOCK)
     used.append(DOCK)
     for island in islands:
         at = (int(island.dock_x or 0) + DOCK_OFFSET[0], int(island.dock_y or 0) + DOCK_OFFSET[1])
-        picture.alpha_composite(dock, _onto(at))
+        picture.alpha_composite(dock, on_picture(at, BACKGROUND_AT))
     digits = {str(n): open_picture(images, DIGIT.format(n)) for n in range(10)}
     used += [DIGIT.format(n) for n in range(10)]
     for number, island in enumerate(islands, start=1):
         label = _label(str(number), digits)
-        x, y = _onto((int(island.map_x or 0), int(island.map_y or 0)))
+        x, y = on_picture((int(island.map_x or 0), int(island.map_y or 0)), BACKGROUND_AT)
         picture.alpha_composite(label, (x - label.width // 2, y - label.height // 2))
     out = io.BytesIO()
     picture.save(out, format="PNG")
@@ -139,10 +140,6 @@ def write(drawn: SailingMap, folder: Path, version: str) -> Path:
     manifest.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
     return manifest
 
-
-def _onto(at: tuple[int, int]) -> tuple[int, int]:
-    """A point in the screen's coordinates, on the picture."""
-    return at[0] - BACKGROUND_AT[0], at[1] - BACKGROUND_AT[1]
 
 
 def _label(text: str, digits: dict[str, Image.Image]) -> Image.Image:

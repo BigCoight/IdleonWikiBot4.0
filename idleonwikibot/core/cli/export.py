@@ -40,7 +40,8 @@ from idleonwikibot.core.cli.progress import counter
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.export.validate import compare_repo, render
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.repos.places import folder_of

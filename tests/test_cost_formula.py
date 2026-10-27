@@ -18,7 +18,8 @@ from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, expanded
+from idleonwikibot.core.wiki.subject import FactMissing
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES

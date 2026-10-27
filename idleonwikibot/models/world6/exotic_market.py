@@ -74,6 +74,5 @@ Seven columns, all of them named by the developer's own notes -- whose
     def render(self) -> str:
         return str(self.name)
 
-    def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
-        return LevelCurve.per_level(self.bonus_per_level)
+    #: The bonus is the level times this.
+    level_times: ClassVar[str] = "bonus_per_level"

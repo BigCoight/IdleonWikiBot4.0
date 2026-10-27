@@ -5,44 +5,68 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.core.diff.changelog import ABSENT, FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.changelog.common import ABSENT
+from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.wiki import changelog_page as cp
+from idleonwikibot.core.wiki.changelog_page.cells import filled
+from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay, unmarked
+from idleonwikibot.core.wiki.changelog_page.page import (
+    Built,
+    data_page,
+    place,
+    places_with_rows,
+    short_name,
+    write,
+    written,
+)
+from idleonwikibot.core.wiki.changelog_page.rows import (
+    _marked_by,
+    _named,
+    system,
+    units_of,
+)
+from idleonwikibot.core.wiki.changelog_page.titles import (
+    data_title,
+    page_text,
+    page_title,
+    split,
+)
 
 CURVE = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
 
 
 def test_every_repository_is_marked_once() -> None:
-    assert cp.unmarked() == []
+    assert unmarked() == []
 
 
 def test_a_table_is_placed_by_the_registry_or_its_folder() -> None:
-    assert cp.place("JadeEmporiumOrderRepo") == ("World 6", "Sneaking", "Jade Emporium")
-    assert cp.place("NoSuchRepo", "World 5/The Caverns/The Bell") == ("World 5", "The Caverns", "The Bell")
-    assert cp.place("NoSuchRepo", "Items") == ("Items", "Items")
+    assert place("JadeEmporiumOrderRepo") == ("World 6", "Sneaking", "Jade Emporium")
+    assert place("NoSuchRepo", "World 5/The Caverns/The Bell") == ("World 5", "The Caverns", "The Bell")
+    assert place("NoSuchRepo", "Items") == ("Items", "Items")
 
 
 def test_a_table_is_named_without_its_places_words() -> None:
-    assert cp.short_name("Jade Emporium Order", ("World 6", "Sneaking", "Jade Emporium")) == "Order"
-    assert cp.short_name("Menagerie Rank", ("World 7", "Luminous Menagerie")) == "Rank"
-    assert cp.short_name("Statue Flair", ("World 1", "Statues")) == "Flair"
-    assert cp.short_name("Item", ("Items", "Items")) == "Item"
-    assert cp.short_name("Gaming Superbit", ("World 5", "Gaming", "Gaming Superbits")) == "Superbit"
+    assert short_name("Jade Emporium Order", ("World 6", "Sneaking", "Jade Emporium")) == "Order"
+    assert short_name("Menagerie Rank", ("World 7", "Luminous Menagerie")) == "Rank"
+    assert short_name("Statue Flair", ("World 1", "Statues")) == "Flair"
+    assert short_name("Item", ("Items", "Items")) == "Item"
+    assert short_name("Gaming Superbit", ("World 5", "Gaming", "Gaming Superbits")) == "Superbit"
 
 
 def test_gameplay_leaves_out_plumbing_and_code_facts() -> None:
     from idleonwikibot.repos.places import place_of
     from idleonwikibot.repos.registry import by_name
 
-    published = cp.gameplay()
+    published = gameplay()
     assert published
     assert all(place_of(by_name(one)).gameplay for one in published)
     assert not any(one.endswith("Facts") for one in published)
 
 
 def _held(old_rows: int, old: list[str], new: list[str], new_rows: int = 3) -> dict[str, str]:
-    name = sorted(cp.gameplay())[0]
-    return cp.held([name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
+    name = sorted(gameplay())[0]
+    return changelog_page_held([name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
 
 
 def test_a_repository_with_no_rows_on_the_new_build_is_held() -> None:
@@ -68,20 +92,20 @@ def test_the_older_build_counts_only_where_it_had_rows() -> None:
 
 def test_a_mark_is_filled_from_the_rows_one_curve() -> None:
     row = {"bonusCurve": CURVE, "effect": "+{% Critters"}
-    assert cp.filled("+{% Critters", row) == "+{2 per level}% Critters"
-    assert cp.filled("}x Souls", row) == "{1 + 0.02 per level}x Souls"
+    assert filled("+{% Critters", row) == "+{2 per level}% Critters"
+    assert filled("}x Souls", row) == "{1 + 0.02 per level}x Souls"
 
 
 def test_a_row_with_no_curve_or_two_keeps_its_mark() -> None:
-    assert cp.filled("+{% Critters", {"effect": "+{% Critters"}) == "+{% Critters"
-    assert cp.filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+{% Critters"
+    assert filled("+{% Critters", {"effect": "+{% Critters"}) == "+{% Critters"
+    assert filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+{% Critters"
 
 
 def _system(fields: tuple[FieldLine, ...], row: dict[str, object], slug: str = "SailingArtifactRepo") -> dict[str, object]:
     line = RowLine(kind="added", title="Moai Head", key="0", fields=fields)
     page = Page(kind="data", slug=slug, title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name=slug, added=["0"], rows={"0": row})
-    drawn = cp.system(page, repo, set())
+    drawn = system(page, repo, set())
     assert drawn is not None
     return drawn
 
@@ -117,18 +141,18 @@ def test_an_unanswered_chance_is_published_as_written_and_reported() -> None:
     undecided: set[str] = set()
     line = RowLine(kind="added", title="x", key="0", fields=(FieldLine("Drop chance", ABSENT, "0.25"),))
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
-    drawn = cp.system(page, RepoDiff(name="SailingArtifactRepo", rows={"0": {}}), undecided)
+    drawn = system(page, RepoDiff(name="SailingArtifactRepo", rows={"0": {}}), undecided)
     assert drawn is not None
     assert drawn["new"][0]["fields"] == [{"label": "Drop chance", "after": "0.25"}]
     assert undecided == {"SailingArtifactRepo.Drop chance"}
 
 
 def test_a_row_is_named_by_its_rule_or_another_repositorys_row() -> None:
-    assert cp._named("{name}, purchase {purchase}", {"name": "OBOLS", "purchase": 2}, "0:2", {}) == "OBOLS, purchase 2"
+    assert _named("{name}, purchase {purchase}", {"name": "OBOLS", "purchase": 2}, "0:2", {}) == "OBOLS, purchase 2"
     rule = {"from": "StatueRepo", "key": "statue", "format": "{name} Statue"}
     export = {"Item/StatueRepo": {"0": {"name": "Power"}}}
-    assert cp._named(rule, {"statue": 0}, "0", export) == "Power Statue"
-    assert cp._named("{missing}", {"name": "x"}, "0", {}) == ""
+    assert _named(rule, {"statue": 0}, "0", export) == "Power Statue"
+    assert _named("{missing}", {"name": "x"}, "0", {}) == ""
 
 
 def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() -> None:
@@ -142,7 +166,7 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
     slugs = ["SailingArtifactRepo", "GamingBoxRepo", "GamingSuperbitRepo"]
     pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
     diff = ExportDiff("1.22", "1.23", repos=[repo(one) for one in slugs])
-    built = cp.data_page(pages, diff, {"GamingSuperbitRepo": "builds no rows on 1.23"})
+    built = data_page(pages, diff, {"GamingSuperbitRepo": "builds no rows on 1.23"})
     assert built.page["areas"] == [{"name": "World 5", "systems": [{"name": "Sailing", "subsystems": [{
         "name": "Artifacts",
         "tables": [{
@@ -165,7 +189,7 @@ def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name="SailingArtifactRepo", rows={"0": {"name": "Moai Head"}})
     export = {"Worlds/5/SailingArtifactRepo": {"0": {"name": "Moai Head"}}}
-    drawn = cp.system(page, repo, set(), export, PictureIndex({"SailingArtifactRepo": {"0": {"file": "Moai Head.png"}}}))
+    drawn = system(page, repo, set(), export, PictureIndex({"SailingArtifactRepo": {"0": {"file": "Moai Head.png"}}}))
     assert drawn is not None
     assert drawn["new"][0]["picture"] == "Moai Head.png"
 
@@ -178,8 +202,8 @@ def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
     slugs = ["JadeEmporiumUpgrade", "ClamworksPromotionRepo", "ClamworksScurgeUpgrade", "SneakingItemRepo"]
     pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
     diff = ExportDiff("1.22", "1.23", repos=[RepoDiff(name=one, added=["a"], rows={"a": {"cost": 2}}) for one in slugs])
-    existed = cp.places_with_rows({"ClamworksPromotionRepo": 3, "SneakingItemRepo": 1})
-    built = cp.data_page(pages, diff, {}, arrived=frozenset({"ClamworksScurgeUpgrade"}), existed=existed)
+    existed = places_with_rows({"ClamworksPromotionRepo": 3, "SneakingItemRepo": 1})
+    built = data_page(pages, diff, {}, arrived=frozenset({"ClamworksScurgeUpgrade"}), existed=existed)
     drawn = {area["name"]: area["systems"] for area in built.page["areas"]}
     sneaking, = drawn["World 6"]
     assert sneaking["name"] == "Sneaking" and "arrived" not in sneaking
@@ -200,14 +224,14 @@ def test_a_field_repeating_the_rows_name_is_dropped() -> None:
 def test_a_name_rule_naming_an_empty_field_gives_way_to_the_next() -> None:
     # An order position pointing at an upgrade the game does not hold yet.
     rule = ["{upgrade}", "Upgrade {upgradeIndex}"]
-    assert cp._named(rule, {"upgrade": None, "upgradeIndex": 53}, "50", {}) == "Upgrade 53"
-    assert cp._named(rule, {"upgrade": "MSA Expander I", "upgradeIndex": 12}, "1", {}) == "MSA Expander I"
+    assert _named(rule, {"upgrade": None, "upgradeIndex": 53}, "50", {}) == "Upgrade 53"
+    assert _named(rule, {"upgrade": "MSA Expander I", "upgradeIndex": 12}, "1", {}) == "MSA Expander I"
 
 
 def test_a_row_headed_by_its_key_takes_its_own_name() -> None:
     line = RowLine(kind="added", title="NjSym3", key="NjSym3", fields=(FieldLine("Kind", ABSENT, "symbol"),))
     page = Page(kind="data", slug="SneakingItemRepo", title="Sneaking Item", rows=[line])
-    drawn = cp.system(page, RepoDiff(name="SneakingItemRepo", rows={"NjSym3": {"name": "Supra Symbol"}}), set())
+    drawn = system(page, RepoDiff(name="SneakingItemRepo", rows={"NjSym3": {"name": "Supra Symbol"}}), set())
     assert drawn is not None
     assert drawn["new"][0]["name"] == "Supra Symbol"
 
@@ -228,7 +252,7 @@ def test_game_text_has_its_breaks_drawn_and_readouts_cut() -> None:
 
 
 def test_a_bonus_a_level_fills_the_mark_where_the_row_has_no_curve() -> None:
-    assert cp.filled("}x pearl value", {"bonusPerLevel": 50}) == "{1 + 0.5 per level}x pearl value"
+    assert filled("}x pearl value", {"bonusPerLevel": 50}) == "{1 + 0.5 per level}x pearl value"
 
 
 def test_an_item_named_by_its_id_is_drawn_as_the_item() -> None:
@@ -238,7 +262,7 @@ def test_an_item_named_by_its_id_is_drawn_as_the_item() -> None:
 
     line = RowLine(kind="added", title="x", key="0", fields=(FieldLine("Item", ABSENT, "GemQ20"),))
     page = Page(kind="data", slug="GemShopItemRepo", title="Gem Shop Item", rows=[line])
-    drawn = cp.system(page, RepoDiff(name="GemShopItemRepo", rows={"0": {}}), set(), names=Named())  # type: ignore[arg-type]
+    drawn = system(page, RepoDiff(name="GemShopItemRepo", rows={"0": {}}), set(), names=Named())  # type: ignore[arg-type]
     assert drawn is not None
     assert drawn["new"][0]["fields"] == [{"label": "Item", "after": "{{ItemDisplay|Insta Operation}}"}]
 
@@ -246,15 +270,15 @@ def test_an_item_named_by_its_id_is_drawn_as_the_item() -> None:
 def test_a_fill_rule_says_what_a_names_mark_stands_for() -> None:
     rule = {"fill": "{base} (+{step} each time)"}
     row = {"base": 4000, "step": 2000}
-    assert cp._marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
-    assert cp._marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"
+    assert _marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
+    assert _marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"
 
 
 def test_a_fact_the_older_code_lacks_is_new_code_and_does_not_hold() -> None:
     problem = {"LegendTalentRepo": ["LegendTalentRepo: legend_talent_names is not in _customblocks; ..."]}
     rows = {"LegendTalentRepo": 40}
-    lacking = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: True)
-    present = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    lacking = changelog_page_held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: True)
+    present = changelog_page_held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
     assert lacking == {}
     assert present["LegendTalentRepo"].startswith("1.22: ")
 
@@ -271,39 +295,39 @@ def test_a_combined_repository_is_held_by_its_sources_problems() -> None:
     problem = {"ClamworksFillRepo": ["ClamworksFillRepo: clamworks_fills is not in _customblocks; "
                                      "the extract stage could not read it from this build's code"]}
     rows = {"ClamworksUpgrade": 9}
-    held = cp.held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    held = changelog_page_held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
     assert "ClamworksUpgrade" in held
     assert "clamworks_fills" in held["ClamworksUpgrade"]
 
 
 def test_a_split_build_sends_its_contents_and_one_page_per_area(tmp_path: Path) -> None:
-    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
-    assert [title for title, _ in cp.written(tmp_path, "1.05")] == [cp.data_title("1.05"), cp.page_title("1.05")]
-    cp.split(tmp_path, ["World 7", "Items"])
-    sent = dict(cp.written(tmp_path, "1.05"))
-    assert sent[cp.page_title("1.05")].strip() == "{{#invoke:Changelog|build|1.05|areas=pages}}"
+    write(tmp_path, Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert [title for title, _ in written(tmp_path, "1.05")] == [data_title("1.05"), page_title("1.05")]
+    split(tmp_path, ["World 7", "Items"])
+    sent = dict(written(tmp_path, "1.05"))
+    assert sent[page_title("1.05")].strip() == "{{#invoke:Changelog|build|1.05|areas=pages}}"
     assert sent["Changelog/1.05/Areas/Items"].strip() == "{{#invoke:Changelog|build|1.05|area=Items}}"
-    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
-    assert len(cp.written(tmp_path, "1.05")) == 2
+    write(tmp_path, Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert len(written(tmp_path, "1.05")) == 2
 
 
 def test_an_early_access_build_is_titled_ea() -> None:
-    assert cp.page_title("O2.35") == "Changelog/EA2.35"
-    assert cp.data_title("2021-04-02") == "Module:Changelog/EA 2021-04-02/data.json"
-    assert cp.page_text("O2.41").strip() == "{{#invoke:Changelog|build|EA2.41}}"
-    assert cp.page_title("1.20d") == "Changelog/1.20d"
+    assert page_title("O2.35") == "Changelog/EA2.35"
+    assert data_title("2021-04-02") == "Module:Changelog/EA 2021-04-02/data.json"
+    assert page_text("O2.41").strip() == "{{#invoke:Changelog|build|EA2.41}}"
+    assert page_title("1.20d") == "Changelog/1.20d"
 
 
 def test_a_table_the_older_build_could_not_build_is_held_not_new() -> None:
     problem = {"CardRepo": ["CardRepo: could not be built on this build: KeyError: 'x'"]}
-    held = cp.held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
+    held = changelog_page_held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
     assert "could not be built" in held["CardRepo"]
 
 
 def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) -> None:
-    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
-    cp.split(tmp_path, ["Items", "NPCs"], {"NPCs": {"Npc": 4, "Main Quest": 1}})
-    sent = dict(cp.written(tmp_path, "2023-04-01"))
+    write(tmp_path, Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    split(tmp_path, ["Items", "NPCs"], {"NPCs": {"Npc": 4, "Main Quest": 1}})
+    sent = dict(written(tmp_path, "2023-04-01"))
     base = "Changelog/EA 2023-04-01/Areas/NPCs"
     assert sent[base].strip().endswith("|area=NPCs|systems=pages}}")
     assert sent[f"{base}/Npc"].strip().endswith("|system=Npc|parts=4}}")
@@ -314,6 +338,6 @@ def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) 
 
 def test_an_areas_units_are_its_systems_or_its_own_tables() -> None:
     area = {"name": "Items", "systems": [{"name": "Items", "tables": [{"name": "Item", "changed": [1] * 30}]}]}
-    assert cp.units_of(area) == [("Item", 30)]
+    assert units_of(area) == [("Item", 30)]
     area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": [1] * 80}]}]}
-    assert cp.units_of(area) == [("Npc", 80)]
+    assert units_of(area) == [("Npc", 80)]

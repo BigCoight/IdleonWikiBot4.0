@@ -55,7 +55,7 @@ from idleonwikibot.core.export.images import SCALE_SUFFIX
 from idleonwikibot.core.tools.assets.asset_families import MIN_MEMBERS
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.misc.asset import Asset
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.asset_repo import RESOURCE_NAMED, AssetRepo
 from idleonwikibot.repos.overrides import bound_asset_families
 from idleonwikibot.repos.registry import all_repositories

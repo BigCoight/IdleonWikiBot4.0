@@ -19,9 +19,11 @@ from idleonwikibot.core.sprites import animate, transparent_gif
 from idleonwikibot.core.sprites.audit import Verdict, audit, choose
 from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
-from idleonwikibot.core.store.archive import ArchivedVersion
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.sprites import SpriteExport, find_sheets, write_report
+from idleonwikibot.core.store.sprites.export import SpriteExport
+from idleonwikibot.core.store.sprites.find import find_sheets
+from idleonwikibot.core.store.sprites.report import write_report
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.places import key_of
 

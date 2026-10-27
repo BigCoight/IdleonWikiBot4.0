@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.subjects.breeding import Breeding
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 from idleonwikibot.subjects.dungeons import Dungeons

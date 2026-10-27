@@ -25,7 +25,8 @@ from idleonwikibot.core.cli.resolve import add_version, bundle_for
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.rules import load_rules
 from idleonwikibot.core.naming import collect, persist, report
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.paths import REPORTS_ROOT
 
 #: How many queue rows a bare run shows. A screen, not a listing: the whole

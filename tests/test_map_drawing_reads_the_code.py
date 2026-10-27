@@ -9,15 +9,15 @@ from __future__ import annotations
 
 from PIL import Image
 
+from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.extract.maps import Actor, Map
-from idleonwikibot.core.extract.scene_code import Arrangement
-from idleonwikibot.core.tools.scenes.map_picture import (
+from idleonwikibot.core.extract.scene_code.arrangement import Arrangement
+from idleonwikibot.core.tools.scenes.map_picture.backdrops import (
     _middle_camera,
-    _on_layer,
-    _rounded,
     _slid,
-    _turned,
 )
+from idleonwikibot.core.tools.scenes.map_picture.paste import _turned
+from idleonwikibot.core.tools.scenes.map_picture.render import _on_layer
 
 
 def actor(instance: int, order: int, layer: int = 4, **fields: object) -> Actor:
@@ -169,9 +169,9 @@ class TestTheParallaxSky:
         # `Math.round` takes a half upwards and Python takes it to the nearest
         # even, so 66.5 is 67 to the game and 66 to `round`. Half a pixel on a
         # background, and free to get right.
-        assert _rounded(66.5) == 67
-        assert _rounded(67.5) == 68
-        assert _rounded(-66.5) == -66
+        assert js_round(66.5) == 67
+        assert js_round(67.5) == 68
+        assert js_round(-66.5) == -66
 
     def test_the_camera_a_still_picture_chooses_is_the_middle_one(self) -> None:
         # A parallax layer has no place on a picture of a whole map: a spot is

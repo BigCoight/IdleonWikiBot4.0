@@ -35,7 +35,12 @@ from dataclasses import dataclass
 from PIL import Image, ImageDraw, ImageFont
 
 from idleonwikibot.core.wiki import world_maps
-from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
+from idleonwikibot.core.wiki.files import (
+    ImageIndex,
+    open_picture,
+    picture_bytes,
+    png_bytes,
+)
 from idleonwikibot.core.wiki.world_maps import Picture
 
 
@@ -171,7 +176,7 @@ def icons(images: ImageIndex) -> list[Picture]:
     out = []
     for chart in CHARTS:
         for key in (chart.icon(chart.first + 1), chart.icon(chart.first + chart.cosmos)):
-            out.append(Picture(key.rsplit("/", 1)[-1], _bytes(images, key), (key,), "the game's own picture",
+            out.append(Picture(key.rsplit("/", 1)[-1], picture_bytes(images, key), (key,), "the game's own picture",
                                "the star chart screen's own picture"))
     return out
 
@@ -221,9 +226,4 @@ def _label(picture: Image.Image, text: str, centre_x: int, top: int) -> None:
     font = ImageFont.load_default(size=11)
     draw.text((centre_x, top), text, font=font, fill=INK, anchor="mt", stroke_width=2, stroke_fill=OUTLINE)
 
-
-def _bytes(images: ImageIndex, key: str) -> bytes:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return (images.root / images.written[key]).read_bytes()
 

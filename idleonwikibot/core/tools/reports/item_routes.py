@@ -34,12 +34,13 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.grants import GRANTS, SEARCHED
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.overrides import ItemRoute, RouteVerdict, item_routes
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version

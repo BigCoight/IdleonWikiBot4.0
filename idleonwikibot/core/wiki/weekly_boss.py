@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.values import number
+from idleonwikibot.models.numbers import positional as number
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 

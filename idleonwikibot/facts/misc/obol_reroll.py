@@ -29,7 +29,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import HoleRefused, Spliced
 from idleonwikibot.models.base import Model
@@ -38,15 +38,6 @@ from idleonwikibot.models.base import Model
 SKIPPED = Literal("CIRCLE_OBOL")
 #: A range's top as the code writes it, the obol's rarity as ``ID``.
 TOP = Spliced(names=(("ItemDefinitionsGET.h[$_].h.ID", "ID"),))
-
-
-def _parts(test: Canon) -> list[Canon]:
-    """A test's value, each part of an ``&&`` on its own."""
-    if test.kind == "seq" and test.children:
-        test = test.children[-1]
-    if test.kind == "binary" and test.label == "&&":
-        return [part for one in test.children for part in _parts(one)]
-    return [test]
 
 
 def _number(node: Canon) -> int | None:
@@ -69,7 +60,7 @@ def _drawn(node: Canon) -> list[int] | None:
 def _step(test: Canon | None, arm: Canon, source: bytes) -> dict[str, Any]:
     """One step: its odds, the types it skips, the text it needs, and the stat it rolls."""
     odds, skips, needs = None, [], ""
-    for part in _parts(test) if test is not None else []:
+    for part in and_parts(test) if test is not None else []:
         sides = part.children if part.kind == "binary" and len(part.children) == 2 else ()
         if part.label == "==" and sides and any(_number(one) == 1 for one in sides):
             odds = next((found for one in sides if (found := _drawn(one)) is not None), odds)

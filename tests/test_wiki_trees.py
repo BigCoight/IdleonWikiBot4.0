@@ -77,10 +77,10 @@ class TestTheUploaderIsToldWhichTreeItWalks:
 
     def _titles(self, written: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+            "idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: _NeverAsked()
         )
         monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.sections_for",
+            "idleonwikibot.core.cli.wiki_upload.sections_for",
             lambda archive, version, root: (written, _Resolved()),
         )
         main(

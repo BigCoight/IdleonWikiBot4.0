@@ -10,7 +10,10 @@ from __future__ import annotations
 from test_scene_code import bundle, scene
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.scene_code import Arrangement, find_scene_arrangement
+from idleonwikibot.core.extract.scene_code.arrangement import (
+    Arrangement,
+    find_scene_arrangement,
+)
 
 
 def arranged(statements: str, identifier: int = 3) -> dict[int, Arrangement]:

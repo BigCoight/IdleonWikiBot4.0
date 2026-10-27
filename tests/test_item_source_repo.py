@@ -24,9 +24,9 @@ from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, AlchemyShopStep
-from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo, _numbered, _unique
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.overrides import code_grant_names, worlds
 from idleonwikibot.repos.version import Version

@@ -115,7 +115,7 @@ def board(source: Source) -> dict[str, Any]:
     """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
     layout = needs(source.repo(LaboratoryRules).only(published(LAB_BOARD)), "the lab_board code fact")
     spots = source.repo(LabBoardSpotRepo).as_list
-    files = {"node": lab_board.node_file, "jewel": lab_board.jewel_file}
+    files = {"node": lab_board.mainframe_file, "jewel": lab_board.mainframe_file}
     halves = {"node": layout.node_frame, "jewel": layout.jewel_offset}
 
     def drawn(kind: str) -> list[dict[str, Any]]:

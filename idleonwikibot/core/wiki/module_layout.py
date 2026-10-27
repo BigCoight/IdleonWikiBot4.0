@@ -17,7 +17,8 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.part import Part
-from idleonwikibot.core.wiki.subject import Subject, Table, value_name
+from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject_values import value_name
 
 #: What a declaration holds that is data: kept on the data page, out of the layout.
 DATA = frozenset({"key", "rows", "filters", "range", "fields", "constant", "shared", "notes", "values"})

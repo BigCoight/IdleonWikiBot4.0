@@ -10,7 +10,8 @@ import pytest
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
-from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
+from idleonwikibot.core.extract.evaluate import Evaluator
+from idleonwikibot.core.extract.evaluate_values import parse_number, unescape
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.shims import registry_collectors
 from idleonwikibot.core.extract.values import HaxeMap, to_json
