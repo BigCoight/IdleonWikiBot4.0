@@ -38,6 +38,8 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
+from idleonwikibot.overrides.constants import bot_parameter, column
+from idleonwikibot.overrides.constants.world_6.compass import UNBOUNDED
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
@@ -60,7 +62,6 @@ from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
 SLAYERS = "Abomination"
 
 #: Most levels past which an upgrade counts as unbounded (the game writes 999999).
-UNBOUNDED = 100000
 
 
 def dust_name(items: ItemRepo, kind: int) -> str:
@@ -125,7 +126,7 @@ CAPTIONS = {"Misc": "Misc.", "Elemental": "Elemental Path", "Fighter": "Fighter 
 #: every one (the pictures are embargoed, IdleOn:Embargoes/Wind Walker). One
 #: past them, drawn with a shared picture, is drawn where the wiki has its file;
 #: the wiki has none for the Abomination Slayer upgrades.
-OWN_PICTURES = 106
+OWN_PICTURES = bot_parameter(106, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _compass_picture(row: dict[str, Any]) -> str | None:
@@ -223,7 +224,7 @@ NO_REDUCTIONS: dict[str, object] = {
 }
 
 #: The columns of an upgrade's row the rule reads: its base cost, growth and path.
-COMPASS_COLUMNS = (1, 2, 10)
+COMPASS_COLUMNS = column((1, 2, 10))
 
 
 def compass_cost(source: Source, at: int, one: Any, lists: dict[int, list[str]], most: int | None) -> RuleCost:

@@ -22,11 +22,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.overrides.constants import bot_parameter, pending
+
 #: The caverns the rules have a layer for.
-CAVERNS = 4
+CAVERNS = pending(4)
 
 #: How many layers are published for each.
-MOST_LAYER = 40
+MOST_LAYER = bot_parameter(40, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _scale(cavern: int) -> int:

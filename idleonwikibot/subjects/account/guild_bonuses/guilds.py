@@ -28,6 +28,7 @@ from idleonwikibot.core.wiki.curves import curve, scaling_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus import GuildBonus
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
@@ -40,7 +41,7 @@ from idleonwikibot.repos.account.guild_bonuses.guild_task_repo import GuildTaskR
 from idleonwikibot.repos.items.item_repo import ItemRepo
 
 #: The guild points a weekly task pays; a daily one pays less.
-WEEKLY_GP = 30
+WEEKLY_GP = pending(30)
 
 #: The name the game gives a row of its task list that is no task.
 FILLER = "Filler"

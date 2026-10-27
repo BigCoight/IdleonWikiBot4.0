@@ -144,11 +144,13 @@ build: run `facts-history` after the update.
 ### Numbers and lists the bot holds about the game
 
 No repository or subject types a number the game holds. `tests/test_constants_guard.py` fails on a
-module-level number, `range` or number list in `subjects/` or `repos/` that is not read from the
-game or declared in `overrides/tables/constants.toml` as a `game-claim` (with the callable that
-refuses a build contradicting it), a `wiki-choice`, or a `bot-parameter` (a bound of the bot's own
-search). `python -m idleonwikibot.core.tools.checks.constants_scan` drops declarations whose
-constant is gone and lists new numbers as `pending`; a pending entry only shrinks.
+module-level number, `range` or number list that is not read from the game or declared with one of
+the calls of `overrides/constants/__init__.py`: a `game_claim` (in its place's file,
+`overrides/constants/<area>/<system>.py`, with the `Check` that refuses a build contradicting it), a
+`column` (a field position in a section row), a `bot_parameter` or `wiki_choice` (with why, in the
+module that uses it), or `pending`. Code imports a game claim by name. Inline numbers are counted by
+kind (code anchor, section column, value); the values and the undeclared numbers per layer only
+shrink. `python -m idleonwikibot.core.tools.checks.constants_scan` prints the counts.
 
 A repository finds a ragged section's entry by name, `section_index("HolesInfo", "BellBonuss")`,
 never by its number: the index lives in `overrides/names/section_indexes/` alone. An entry the code

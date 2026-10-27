@@ -12,6 +12,7 @@ from idleonwikibot.facts.world7.royal_guardian_screens import COMMAND_RANK_ORDER
 from idleonwikibot.models.world_6.royal_armory.outpost_command_rank import (
     OutpostCommandRank,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -19,10 +20,10 @@ from idleonwikibot.repos._core.places import Place
 MAPS, GLORIFIED = "RoyalMaps", 12
 
 #: How far the ranks are run: far enough to see the order repeat many times.
-RANKS_RUN = 48
+RANKS_RUN = bot_parameter(48, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: More unit types than the rule could count; the rule answers 0 past its last.
-KINDS_LOOKED_FOR = 16
+KINDS_LOOKED_FOR = bot_parameter(16, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The panel's words before the list, and between its last two names. Matched
 #: against the game's text as the facts pass stored it, not against code.

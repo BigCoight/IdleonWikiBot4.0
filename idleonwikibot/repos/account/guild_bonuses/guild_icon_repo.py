@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from idleonwikibot.models.account.guild_bonuses.guild_icon import GuildIcon
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: ``["Time_Candy", "0", "5", "Blue", "Red", ...]`` -- shape, then the first and
 #: last icon number it covers, then one colour name per icon in that range.
-SHAPE, FIRST, LAST, COLOURS = 0, 1, 2, 3
+SHAPE = column(0)
+FIRST = column(1)
+LAST = column(2)
+COLOURS = column(3)
 
 
 class GuildIconRepo(Repository[GuildIcon]):

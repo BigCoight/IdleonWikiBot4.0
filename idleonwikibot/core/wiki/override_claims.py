@@ -16,6 +16,7 @@ from typing import Any
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
 from idleonwikibot.repos._core.version import Version
@@ -66,7 +67,7 @@ def _load(path: str) -> Any:
 
 def sentinel_claims(version: Version) -> list[str]:
     """Each repository field that holds a value at or beyond a typed threshold that is not one of
-    the sentinels recorded for it (``repo``, ``field`` and ``sentinels`` in ``constants.toml``).
+    the sentinels recorded for it (a ``game_claim`` checked by ``Check.SENTINEL``).
 
     The threshold is the constant itself: a "no limit" max level is any value from it up, and the
     claim is that the build writes only the recorded sentinels there. A real value that crosses
@@ -75,17 +76,17 @@ def sentinel_claims(version: Version) -> list[str]:
     out: list[str] = []
     source = Source.for_version(version)
     for key, entry in declared().items():
-        if "sentinels" not in entry:
+        if entry.check != Check.SENTINEL.name:
             continue
-        threshold: Any = _load(key)
-        allowed = {float(one) for one in entry["sentinels"]}
-        repo: Any = _load(str(entry["repo"]))
+        threshold = float(_load(key))
+        allowed = {float(one) for one in entry.sentinels}
+        repo: Any = _load(entry.repo)
         for row in source.repo(repo).as_list:
-            value = getattr(row, str(entry["field"]), None)
+            value = getattr(row, entry.field, None)
             if value is None:
                 continue
-            if float(value) >= float(threshold) and float(value) not in allowed:
-                out.append(f"{key}: {entry['repo']}.{entry['field']} holds {value}, "
+            if float(value) >= threshold and float(value) not in allowed:
+                out.append(f"{key}: {entry.repo}.{entry.field} holds {value}, "
                            f"not one of the recorded sentinels {sorted(allowed)}")
                 break
     return out

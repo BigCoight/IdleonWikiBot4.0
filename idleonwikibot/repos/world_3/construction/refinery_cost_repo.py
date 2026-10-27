@@ -4,14 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world_3.construction.refinery_cost import RefineryCost
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
 #: Columns 0-5 are item names; the quantity for column N is at N + OFFSET.
-SLOTS = 6
-OFFSET = 6
-NAME_COLUMN = 12
+SLOTS = column(6)
+OFFSET = column(6)
+NAME_COLUMN = column(12)
 EMPTY = "Blank"
 
 

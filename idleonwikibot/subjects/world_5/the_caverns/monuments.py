@@ -25,6 +25,7 @@ from idleonwikibot.models.world_5.the_caverns.monuments.monument import Monument
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward import (
     MonumentReward,
 )
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_enemy_repo import (
     BraveryEnemyRepo,
@@ -78,9 +79,9 @@ def made(source: Source) -> list[Monument]:
 DECAYS_FROM = MonumentReward.DECAYS_FROM
 
 #: Score multi per amplifier level, in hundredths (``AmpMulti``'s coefficients).
-AMP_SCORE = (11, 9, 8, 10, 8, 7, 10, 7)
+AMP_SCORE = pending((11, 9, 8, 10, 8, 7, 10, 7))
 #: Each amplifier's most levels (``AmpStoneMAX``).
-AMP_MAX = (100, 100, 20, 100, 30, 20, 24, 40)
+AMP_MAX = pending((100, 100, 20, 100, 30, 20, 24, 40))
 
 
 #: How a stacking kind reads on a reward card: summed with others, or a factor of its own.

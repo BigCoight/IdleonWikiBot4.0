@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world5.gaming_pictures import SEASHELL_PICTURES
 from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world_5.gaming.gaming_seashell_rank import GamingSeashellRank
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -16,7 +17,7 @@ RULE = "ShellRankREQ"
 #: The ranks the table holds, as the game stores them: from the first, which
 #: needs nothing, past the last picture's first rank. The rule has no ceiling.
 #: The screen shows a stored rank plus one ("Rank_" + (rank + 1)).
-RANKS = range(0, 45)
+RANKS = bot_parameter(range(0, 45), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class GamingSeashellRankFacts(Repository[GamingSeashellRank]):

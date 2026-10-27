@@ -1,30 +1,56 @@
-"""Module-level numbers in `subjects/` and `repos/` that nothing reads from the game.
+"""Typed numbers in the package that nothing reads from the game.
 
-A typed number goes stale on the next patch and nothing notices. This finds every
-module-level number, `range` and number list, so a new one fails a test unless
-it is declared in ``overrides/tables/constants.toml``.
+A typed number goes stale on the next patch and nothing notices. Every module-level number,
+``range`` and number list in the package is one of the declarations of
+``overrides/constants/__init__.py`` (a game claim with its check, a section column, a bot
+parameter or wiki choice with why, or pending), or it fails ``tests/test_constants_guard.py``.
 
-A declaration is a *game-claim* (the build holds the value; the entry names the
-check, ``module:function``, that refuses when a build contradicts it), a
-*wiki-choice* (the game has no ceiling or name; the wiki picked it), or
-*bot-parameter* (a bound, step or probe of the bot's own search, not a value of the game), or
-*pending* (listed so the guard is exact today; each is meant to be read from the
-game or declared, and the list only shrinks).
+Inline numbers (other than 0, 1, -1, 2 and 100) are counted by kind: a *code anchor* is an
+argument of a shape over the game's code (``facts/shapes``), a *section column* a model's
+``at(n)``, and every other one a *value*, which is to be read or named. The values per layer
+only shrink.
 """
 
 from __future__ import annotations
 
 import ast
-import json
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.overrides.constants import KINDS, Check
 
-ROOTS = ("subjects", "repos")
-KINDS = ("game-claim", "wiki-choice", "bot-parameter", "pending")
+#: Where game claims live: one file per place.
+CONSTANTS = "idleonwikibot.overrides.constants"
+#: Numbers too plain to name: none, one, its negation, a pair, a percentage's whole.
+PLAIN = frozenset({0, 1, -1, 2, 100})
+#: The call a model declares a section column with.
+COLUMN_CALL = "at"
 
 _COLLECTIONS = {"tuple", "list", "set", "frozenset"}
+
+
+@dataclass(frozen=True)
+class Declared:
+    """One declaration: its kind and what it says about itself."""
+
+    kind: str
+    why: str = ""
+    check: str = ""
+    repo: str = ""
+    field: str = ""
+    sentinels: tuple[float, ...] = ()
+
+
+@dataclass
+class Found:
+    """What one module holds: its undeclared typed numbers and its declarations."""
+
+    undeclared: list[str] = field(default_factory=list)
+    declared: dict[str, Declared] = field(default_factory=dict)
 
 
 def _number(node: ast.expr) -> bool:
@@ -52,95 +78,170 @@ def is_typed_number(node: ast.expr) -> bool:
     return False
 
 
-def _typed(value: ast.expr) -> bool:
-    """A typed number, or a tuple of them unpacked into several names (``A, B = 1, 2``)."""
-    return is_typed_number(value)
+def _declaring(node: ast.expr) -> str | None:
+    """The declaring call's name, where ``node`` is one."""
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in KINDS:
+        return node.func.id
+    return None
 
 
-def scan_source(source: str, module: str) -> list[str]:
-    """The ``module:NAME`` keys of the typed numbers assigned at module level."""
-    found: list[str] = []
-    for node in ast.parse(source).body:
-        targets: list[ast.expr] = []
-        value: ast.expr | None = None
+def _declared(call: ast.Call) -> Declared:
+    said = {k.arg: k.value for k in call.keywords if k.arg}
+    check = said.get("check")
+    sentinels = said.get("sentinels")
+    return Declared(
+        kind=KINDS[_declaring(call) or ""],
+        why=ast.literal_eval(said["why"]) if "why" in said else "",
+        check=check.attr if isinstance(check, ast.Attribute) else "",
+        repo=ast.literal_eval(said["repo"]) if "repo" in said else "",
+        field=ast.literal_eval(said["field"]) if "field" in said else "",
+        sentinels=tuple(ast.literal_eval(sentinels)) if sentinels is not None else (),
+    )
+
+
+def _assignments(tree: ast.Module) -> Iterator[tuple[list[str], ast.expr]]:
+    for node in tree.body:
         if isinstance(node, ast.Assign):
             targets, value = node.targets, node.value
         elif isinstance(node, ast.AnnAssign) and node.value is not None:
             targets, value = [node.target], node.value
-        if value is None or not _typed(value):
+        else:
             continue
         for target in targets:
             names = target.elts if isinstance(target, ast.Tuple) else [target]
-            found += [f"{module}:{n.id}" for n in names if isinstance(n, ast.Name)]
+            yield [n.id for n in names if isinstance(n, ast.Name)], value
+
+
+def read_source(source: str, module: str) -> Found:
+    """The module-level typed numbers of ``source`` with no declaration, and its declarations."""
+    found = Found()
+    for names, value in _assignments(ast.parse(source)):
+        if isinstance(value, ast.Call) and _declaring(value):
+            found.declared |= {f"{module}:{name}": _declared(value) for name in names}
+        elif is_typed_number(value):
+            found.undeclared += [f"{module}:{name}" for name in names]
     return found
 
 
+def scan_source(source: str, module: str) -> list[str]:
+    """The ``module:NAME`` keys of the typed numbers assigned at module level with no declaration."""
+    return read_source(source, module).undeclared
+
+
+def _modules(package: Path) -> Iterator[tuple[str, Path]]:
+    for file in sorted(package.rglob("*.py")):
+        relative = file.relative_to(package.parent).with_suffix("")
+        yield ".".join(relative.parts).removesuffix(".__init__"), file
+
+
+@cache
+def _read(package: Path) -> tuple[Found, ...]:
+    return tuple(read_source(file.read_text(encoding="utf-8"), module) for module, file in _modules(package))
+
+
 def scan(package: Path | None = None) -> list[str]:
-    """Every typed number in ``subjects/`` and ``repos/``, as sorted ``module:NAME`` keys."""
-    package = package or paths.PACKAGE_ROOT
-    found: list[str] = []
-    for root in ROOTS:
-        for file in sorted((package / root).rglob("*.py")):
-            relative = file.relative_to(package.parent).with_suffix("")
-            module = ".".join(relative.parts).removesuffix(".__init__")
-            found += scan_source(file.read_text(encoding="utf-8"), module)
-    return sorted(found)
+    """Every module-level typed number in the package with no declaration, as sorted keys."""
+    return sorted(key for one in _read(package or paths.PACKAGE_ROOT) for key in one.undeclared)
 
 
-def declared() -> dict[str, dict[str, Any]]:
-    """The registry, by ``module:NAME``."""
-    from idleonwikibot.repos._core.overrides import load
-
-    return {str(e["key"]): e for e in load("constants").get("constant", [])}
+def declared(package: Path | None = None) -> dict[str, Declared]:
+    """Every declaration in the package, by ``module:NAME``."""
+    return {key: entry for one in _read(package or paths.PACKAGE_ROOT) for key, entry in one.declared.items()}
 
 
-def problems(found: list[str], registry: dict[str, dict[str, Any]]) -> list[str]:
-    """What is wrong between the typed numbers found and the registry."""
-    out = [f"{k}: a typed number with no entry in constants.toml" for k in found if k not in registry]
+def problems(found: list[str], registry: dict[str, Declared]) -> list[str]:
+    """What is wrong with the typed numbers found and the declarations."""
+    out = [f"{key}: a typed number with no declaration (overrides/constants)" for key in found]
     for key, entry in registry.items():
-        if key not in found:
-            out.append(f"{key}: declared but no longer in the source")
-            continue
-        kind = entry.get("kind")
-        if kind not in KINDS:
-            out.append(f"{key}: kind {kind!r} is not one of {KINDS}")
-        elif kind == "game-claim" and not _check_exists(entry.get("check", "")):
-            out.append(f"{key}: game-claim without a check that imports ({entry.get('check')!r})")
+        if entry.kind == "game-claim":
+            if entry.check not in {one.name for one in Check}:
+                out.append(f"{key}: a game claim without a Check")
+            if not key.startswith(CONSTANTS + "."):
+                out.append(f"{key}: a game claim lives in its place's file under overrides/constants")
+            if entry.check == Check.SENTINEL.name and not (entry.repo and entry.field and entry.sentinels):
+                out.append(f"{key}: a sentinel claim names its repo, field and sentinels")
+        elif entry.kind in ("bot-parameter", "wiki-choice") and not entry.why.strip():
+            out.append(f"{key}: a {entry.kind} says why")
     return out
 
 
-def _check_exists(check: str) -> bool:
-    import importlib
+@cache
+def _shape_names(package: Path) -> frozenset[str]:
+    """The public classes and functions of ``facts/shapes``: a literal in their call is an anchor."""
+    names: set[str] = set()
+    for file in (package / "facts" / "shapes").rglob("*.py"):
+        for node in ast.parse(file.read_text(encoding="utf-8")).body:
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and not node.name.startswith("_"):
+                names.add(node.name)
+    return frozenset(names)
 
-    module, _, name = check.partition(":")
-    try:
-        return callable(getattr(importlib.import_module(module), name))
-    except (ImportError, AttributeError, ValueError):
-        return False
+
+def _called(node: ast.AST) -> str:
+    if isinstance(node, ast.Call):
+        return node.func.id if isinstance(node.func, ast.Name) else getattr(node.func, "attr", "")
+    return ""
 
 
-def write_registry(found: list[str], registry: dict[str, dict[str, Any]], path: Path) -> None:
-    """Rewrite ``constants.toml``: kept entries as they are, new numbers as ``pending``."""
-    head = path.read_text(encoding="utf-8").split("[[constant]]", 1)[0] if path.exists() else ""
-    lines = [head.rstrip() + "\n"] if head else []
-    for key in found:
-        entry = registry.get(key, {"kind": "pending"})
-        lines.append(f'\n[[constant]]\nkey = "{key}"\nkind = "{entry["kind"]}"')
-        for field in ("check", "note", "repo", "field"):
-            if entry.get(field):
-                lines.append(f"{field} = {json.dumps(entry[field])}")
-        if entry.get("sentinels"):
-            lines.append(f"sentinels = {list(entry['sentinels'])}")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+def inline_kinds(tree: ast.Module, shapes: frozenset[str]) -> Counter[str]:
+    """The inline numbers of ``tree`` outside module-level declarations, by kind."""
+    out: Counter[str] = Counter()
+
+    def walk(node: ast.AST, calls: tuple[str, ...]) -> None:
+        if isinstance(node, (ast.Constant, ast.UnaryOp)) and _number(node):
+            if ast.literal_eval(node) not in PLAIN:
+                kind = ("code-anchor" if any(c in shapes for c in calls)
+                        else "column" if calls and calls[-1] == COLUMN_CALL else "value")
+                out[kind] += 1
+            return
+        name = _called(node)
+        for child in ast.iter_child_nodes(node):
+            walk(child, (*calls, name) if name else calls)
+
+    for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None and (
+                _declaring(node.value) or is_typed_number(node.value)):
+            continue
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            continue
+        walk(node, ())
+    return out
+
+
+def layer_of(module: str) -> str:
+    """``core/wiki`` for a module of ``core``'s packages, else the package's top folder."""
+    parts = module.split(".")[1:]
+    return "/".join(parts[:2]) if parts and parts[0] == "core" and len(parts) > 2 else parts[0] if len(parts) > 1 else ""
+
+
+def inline_counts(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Inline numbers per layer, by kind."""
+    package = package or paths.PACKAGE_ROOT
+    shapes = _shape_names(package)
+    out: dict[str, Counter[str]] = {}
+    for module, file in _modules(package):
+        kinds = inline_kinds(ast.parse(file.read_text(encoding="utf-8")), shapes)
+        out.setdefault(layer_of(module), Counter()).update(kinds)
+    return out
+
+
+def counts(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Per layer: the module-level declarations by kind, ``undeclared``, and the inline kinds."""
+    package = package or paths.PACKAGE_ROOT
+    out = inline_counts(package)
+    for key, entry in declared(package).items():
+        out.setdefault(layer_of(key.split(":")[0]), Counter())[entry.kind] += 1
+    for key in scan(package):
+        out.setdefault(layer_of(key.split(":")[0]), Counter())["undeclared"] += 1
+    return out
 
 
 def main() -> int:
-    """``python -m idleonwikibot.core.tools.checks.constants_scan``: drop the declarations whose
-    constant is gone, list new numbers as ``pending``, print what is still pending."""
-    path = paths.OVERRIDES_DIR / "tables" / "constants.toml"
-    found = scan()
-    write_registry(found, declared(), path)
-    print(f"{len(found)} typed numbers in {path.name}")
+    """``python -m idleonwikibot.core.tools.checks.constants_scan``: the counts per layer and kind."""
+    found = counts()
+    kinds = sorted({kind for one in found.values() for kind in one})
+    print("layer".ljust(16) + "".join(kind.rjust(14) for kind in kinds))
+    for layer in sorted(found):
+        print(layer.ljust(16) + "".join(str(found[layer][kind]).rjust(14) for kind in kinds))
     return 0
 
 

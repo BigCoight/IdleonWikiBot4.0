@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import COIN_DROP
 from idleonwikibot.models.enemies.drop_count import DropCount
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_real
 from idleonwikibot.repos._core.places import Place
@@ -15,22 +16,22 @@ RULE = "DropOdds"
 
 #: The drop's chances the table holds: the coin chance of most monsters, and
 #: of the rest but a few (``MonsterDrops``' ``COIN`` rows).
-CHANCES = (0.5, 1.0)
+CHANCES = bot_parameter((0.5, 1.0), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The drop rates the table holds. Up to 5 the counts are irregular, and each
 #: rate either column changes at is here: just above 2 a 100% drop gives two,
 #: at 2.5 three; just above 4 a 50% drop gives two, at 5 three. Past that a
 #: kill gives the chance times the rate, rounded, so the rows widen to 2
 #: million.
-DROP_RATES = (1.0, 1.5, 2.0, 2.01, 2.5, 3.0, 4.0, 4.01, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 20.0, 50.0, 100.0,
-              250.0, 500.0, 1e3, 2e3, 5e3, 1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6)
+DROP_RATES = bot_parameter((1.0, 1.5, 2.0, 2.01, 2.5, 3.0, 4.0, 4.01, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 20.0, 50.0, 100.0,
+              250.0, 500.0, 1e3, 2e3, 5e3, 1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: One kill, the rule's first input.
-KILLS = 1
+KILLS = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The draw is scanned at this many points for where its outcome changes, and
 #: each change is then found to twelve places.
-SCAN = 1000
+SCAN = bot_parameter(1000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class DropCountFacts(Repository[DropCount]):

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.facts.misc.scene_portals import SCENE_PORTALS
 from idleonwikibot.models.general.maps.map_exit import MapExit
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
@@ -13,10 +14,10 @@ from idleonwikibot.repos.general.maps.map_repo import MapRepo
 
 #: How far a portal may stand from the exit it serves: the scene makes it a few
 #: pixels off the place `_PortalsXY` lists.
-NEAR = 12
+NEAR = bot_parameter(12, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The portal ID of a portal with no requirement.
-NO_REQUIREMENT = -1
+NO_REQUIREMENT = pending(-1)
 
 
 def _portal(exit_at: int, place: list[Any], portals: list[list[Any]], exits: int) -> list[Any] | None:

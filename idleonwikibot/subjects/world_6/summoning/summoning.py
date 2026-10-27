@@ -25,6 +25,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants.world_6.summoning import NO_HIGHEST_LEVEL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world_6.summoning.summoning_battle_repo import (
@@ -39,7 +40,6 @@ from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
 DOUBLERS = "Holes2.Gambit_SummoningDoublersLeft"
 
 #: The game's highest level for an upgrade that has none.
-NO_HIGHEST_LEVEL = 9999
 
 
 def _payload(source: Source, version: str) -> dict[str, Any]:

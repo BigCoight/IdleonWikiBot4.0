@@ -32,6 +32,7 @@ from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
 from idleonwikibot.facts.world7.table_rules import CLAMWORKS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
+from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -93,7 +94,7 @@ def multikill_text(rules: dict[str, GameRule], position: int, amount: float) -> 
 
 #: The promotions the table draws: past the game's rows, each further promotion
 #: raises the last row's class EXP multiplier.
-PROMOTIONS = 15
+PROMOTIONS = wiki_choice(15, why="how many promotions the wiki's table draws past the game's rows")
 
 
 

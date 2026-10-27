@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import component_for
 from idleonwikibot.models.world_4.laboratory.lab_jewels.lab_jewel import LabJewel
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: Where the three item-then-quantity cost pairs start, and how many there are.
-FIRST_COST, COST_PAIRS = 5, 3
+FIRST_COST = column(5)
+COST_PAIRS = column(3)
 
 
 class LabJewelRepo(Repository[LabJewel]):

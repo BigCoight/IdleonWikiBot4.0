@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.enemies.bosses.boss_details import BossAttack, BossDetails
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import boss_attacks, bosses, difficulties
@@ -12,11 +13,14 @@ from idleonwikibot.repos._core.places import Place
 
 #: Lists at the start of a boss's row, one per statistic, each holding the three
 #: difficulties in order.
-HEALTH, DEFENCE, EXP, KEYS = range(4)
+HEALTH = column(0)
+DEFENCE = column(1)
+EXP = column(2)
+KEYS = column(3)
 
 #: Where the per-difficulty damage lists begin. One list per difficulty, in the
 #: same order as the ladders above.
-FIRST_DAMAGE = 4
+FIRST_DAMAGE = column(4)
 
 
 class BossDetailRepo(Repository[BossDetails]):

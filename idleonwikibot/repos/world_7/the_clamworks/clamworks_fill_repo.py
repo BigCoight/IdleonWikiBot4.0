@@ -23,6 +23,7 @@ from idleonwikibot.models._core.common.level_curve import (
     levels_for,
 )
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
+from idleonwikibot.overrides.constants import bot_parameter, column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -34,14 +35,14 @@ SECTION = "Spelunky"
 #: ``Spelunky[28]`` holds each upgrade's bonus per level, the Scurgeworks' following the Pearl page's.
 PER_LEVEL = section_index("Spelunky", "ClamBonuses")
 #: The Pearl page's upgrades come first in ``Spelunky``'s lists; the Scurgeworks' follow them.
-PAGE_LENGTH = 9
+PAGE_LENGTH = column(9)
 #: Where each page keeps an upgrade's level: ``OptionsListAccount[455 + place]``, ``Menagerie[5][place]``.
-FIRST_LEVEL = 455
+FIRST_LEVEL = column(455)
 #: The levels a fill is fitted to: the game sets no most level, and a power fill leaves the range of a
 #: number (``100^level``) past 154.
-FIT_TO = 100
+FIT_TO = bot_parameter(100, why="a bound, step or probe of the bot's own search, not a value of the game")
 #: The save lists as far as a rule reads them.
-SAVE_LENGTH = 700
+SAVE_LENGTH = bot_parameter(700, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: A fill that is one number from ``Thingies`` rounded down: its rule is written out when no curve fits.
 ROUNDED = re.compile(

@@ -9,16 +9,18 @@ from idleonwikibot.models.world_2.post_office.post_office_order import (
     PostOfficeOrder,
     PostOfficePart,
 )
+from idleonwikibot.overrides.constants import column
+from idleonwikibot.overrides.constants.world_2.post_office import PART_WIDTH
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
 #: Each box's group holds its orders first, then its rewards.
-ORDERS, REWARDS = range(2)
+ORDERS = column(0)
+REWARDS = column(1)
 
 #: An order or reward line. The one row per box that is wider than this is not a
 #: line at all -- see `PostOfficeExtra`.
-PART_WIDTH = 3
 
 
 class PostOfficeOrderRepo(Repository[PostOfficeOrder]):

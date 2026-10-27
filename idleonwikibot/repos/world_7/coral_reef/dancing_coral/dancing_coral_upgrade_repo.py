@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_7.coral_reef.dancing_coral.dancing_coral_upgrade import (
     DancingCoralUpgrade,
 )
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -18,8 +19,8 @@ COSTS, BONUSES, PER_LEVEL = section_indexes(
 
 #: The `TowerInfo` row of the shrine upgrade 0 raises; upgrade *i* raises row
 #: `FIRST_SHRINE + i`. Column 0 is the shrine's name.
-FIRST_SHRINE = 18
-SHRINE_NAME = 0
+FIRST_SHRINE = column(18)
+SHRINE_NAME = column(0)
 
 
 class DancingCoralUpgradeRepo(Repository[DancingCoralUpgrade]):

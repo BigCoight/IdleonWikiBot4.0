@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world_2.poppy.poppy_bonus import PoppyBonus
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import PANEL
@@ -11,7 +12,7 @@ from idleonwikibot.repos.world_1.orion.orion_bonus_repo import PANEL
 #: The `Owlz` rows holding Poppy's bonuses. The panel draws rows 9 to 16: row 9
 #: is the fish rate, and the seven after it are the bonuses the game's
 #: `RooBonuses` rule computes, in order.
-POPPY_BONUS_ROWS = range(10, 17)
+POPPY_BONUS_ROWS = column(range(10, 17))
 
 
 class PoppyBonusRepo(Repository[PoppyBonus]):

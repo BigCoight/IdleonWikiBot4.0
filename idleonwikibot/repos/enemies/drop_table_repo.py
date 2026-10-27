@@ -6,13 +6,17 @@ from typing import Any
 
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.drop_table import DropTable
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import drop_inserts
 from idleonwikibot.repos._core.places import Place
 
 #: Columns of a drop row. Chance comes before quantity, which is the opposite of
 #: the order they read in and the easiest thing here to get wrong.
-ITEM, CHANCE, QUANTITY, QUEST = range(4)
+ITEM = column(0)
+CHANCE = column(1)
+QUANTITY = column(2)
+QUEST = column(3)
 
 
 def drop_from_row(row: list[Any]) -> Drop:

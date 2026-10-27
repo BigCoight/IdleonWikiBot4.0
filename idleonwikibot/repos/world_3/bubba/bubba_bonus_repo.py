@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_3.bubba.bubba_bonus import BubbaBonus
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -13,7 +14,7 @@ TEXTS, PER_LEVEL = section_indexes("Spelunky", "BubbaBonusTexts", "Bubbastuff")
 
 #: The first position that is a bonus. Position 0 is the meat-slice rate the
 #: same panel shows.
-FIRST_BONUS = 1
+FIRST_BONUS = column(1)
 
 
 class BubbaBonusRepo(Repository[BubbaBonus]):

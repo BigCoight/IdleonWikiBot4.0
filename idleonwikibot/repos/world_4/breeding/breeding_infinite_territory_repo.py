@@ -12,11 +12,12 @@ from idleonwikibot.models.world_4.breeding.breeding_territory_enemy import (
     ENEMY_WIDTH,
     MAX_ENEMIES,
 )
+from idleonwikibot.overrides.constants import bot_parameter, column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The column after the five enemy groups.
-X1 = 20
+X1 = column(20)
 
 #: How the game marks an enemy slot that holds no enemy. The arena draws an
 #: enemy only when its id does not begin with this.
@@ -25,7 +26,7 @@ EMPTY_SLOT = "Mob"
 
 #: The cycles each wave's health is given for: the wiki's four. The arena has
 #: no last cycle.
-CYCLES = range(4)
+CYCLES = bot_parameter(range(4), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):

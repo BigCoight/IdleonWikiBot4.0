@@ -24,9 +24,11 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.overrides.constants import bot_parameter
+
 #: The highest level the data gives the EXP for, for every villager. The rule
 #: has no cap; a page shows as many levels as it asks for, up to this.
-MOST_LEVEL = 200
+MOST_LEVEL = bot_parameter(200, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The rule's curve for each villager but the first, as a function of level.
 _CURVES: tuple[Callable[[int], float], ...] = (

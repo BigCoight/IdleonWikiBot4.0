@@ -32,6 +32,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.cooking.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world_4.cooking.meals.cooking_meal_repo import CookingMealRepo
@@ -112,7 +113,8 @@ def _chips(source: Source) -> list[dict[str, Any]]:
 
 
 #: The space the board leaves right of its furthest icon, and the step its width is rounded up to.
-BOARD_MARGIN, BOARD_STEP = 24, 100
+BOARD_MARGIN = bot_parameter(24, why="a bound, step or probe of the bot's own search, not a value of the game")
+BOARD_STEP = bot_parameter(100, why="the pixel step the drawn board widths round to")
 
 
 def board(source: Source) -> dict[str, Any]:

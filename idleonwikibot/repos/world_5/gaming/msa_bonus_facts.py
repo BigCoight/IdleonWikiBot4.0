@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world5.msa_bonuses import MSA_BONUSES
 from idleonwikibot.models.world_5.gaming.msa_bonus import MsaBonus
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -14,7 +15,7 @@ from idleonwikibot.repos._core.places import Place
 WAVES = 'PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481")._GenINFO[114]'
 
 #: Waves far enough in that every bonus is counting.
-FAR = 10_000
+FAR = bot_parameter(10_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class MsaBonusFacts(Repository[MsaBonus]):

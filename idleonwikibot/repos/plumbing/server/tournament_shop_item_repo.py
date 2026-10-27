@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.plumbing.server.tournament_shop_item import TournamentShopItem
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -12,7 +13,7 @@ from idleonwikibot.repos._core.places import Place
 TOURNAMENT = "_server_tournament"
 
 #: `CompanionDB`'s column holding the companion's id.
-COMPANION_ID = 0
+COMPANION_ID = column(0)
 
 
 def zipped(

@@ -8,6 +8,7 @@ from collections.abc import Callable
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import HARVEST_RULES
 from idleonwikibot.models.general.skills.skilling_node import SkillingNode
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
@@ -22,7 +23,7 @@ SKILLS = {"MINING": "MiningOreValue", "CHOPPIN": "ChoppinOreValue", "CATCHING": 
           "SPELUNKING": "SpelunkingOreValue"}
 
 #: The yields of more than one item a hit the table gives.
-MORE_ITEMS = (2, 3, 4)
+MORE_ITEMS = column((2, 3, 4))
 
 #: The highest efficiency searched, many times any node's defence.
 MOST = 10**15

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world_5.sailing.sailing_ship_frame import SailingShipFrame
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -17,7 +18,7 @@ GRID_SQUARE = 'ResearchStuff("Grid_Bonus",105,1)'
 UNLOCK = 'MenagerieStuff("UnlockOwned",13,0)'
 
 #: The levels the rule is run over: past every threshold it tests.
-LEVELS = range(0, 2001)
+LEVELS = bot_parameter(range(0, 2001), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class SailingShipFrameFacts(Repository[SailingShipFrame]):

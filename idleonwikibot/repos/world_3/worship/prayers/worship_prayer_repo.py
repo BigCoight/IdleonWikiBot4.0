@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.worship.prayers.worship_prayer import WorshipPrayer
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -14,7 +15,8 @@ ZONES = "td_areas"
 
 #: The two columns the row does not hand straight to the model. Every other
 #: column is declared on `WorshipPrayer` itself, so this is the whole of what is left.
-ZONE, MAX_LEVEL = 8, 9
+ZONE = column(8)
+MAX_LEVEL = column(9)
 
 
 class WorshipPrayerRepo(Repository[WorshipPrayer]):

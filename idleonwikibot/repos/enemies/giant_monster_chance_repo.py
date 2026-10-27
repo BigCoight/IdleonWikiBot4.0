@@ -7,6 +7,8 @@ from typing import Any
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import GIANT_MOB
 from idleonwikibot.models.enemies.giant_monster_chance import GiantMonsterChance
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.overrides.constants.enemies import TITANS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
@@ -16,10 +18,9 @@ from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
 RULE = "GiantMob"
 
 #: The prayer that lets giants spawn, Tachion of the Titans, by its row.
-TITANS = 5
 
 #: The giants spawned the table holds: the wiki's range. The rule has no ceiling.
-SPAWNED = range(0, 31)
+SPAWNED = bot_parameter(range(0, 31), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: What else the rule reads, held at none: prayer 18's curse, shrine 6 and the
 #: giant monster vial.

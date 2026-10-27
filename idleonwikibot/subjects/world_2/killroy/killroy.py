@@ -29,6 +29,7 @@ from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer im
     KillroyShopBonus,
     KillroySkullShopOffer,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts import (
@@ -42,7 +43,7 @@ from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo impo
 )
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
-PLACES = 9
+PLACES = bot_parameter(9, why="decimal places a worked figure is kept to, against float error")
 
 
 def curve(bonus: KillroyShopBonus) -> str:

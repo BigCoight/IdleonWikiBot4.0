@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_7.spelunking.haul import SpelunkingHaul
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -15,7 +16,7 @@ NUMBERS, COLOURS, NAMES = section_indexes(
 )
 
 #: How many slots a player fills. The game loops five when it draws them.
-SLOTS = 5
+SLOTS = pending(5)
 
 
 class SpelunkingHaulRepo(Repository[SpelunkingHaul]):

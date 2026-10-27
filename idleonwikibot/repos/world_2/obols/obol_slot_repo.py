@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_2.obols.obol_slot import ObolSlot
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The entries of `ObolXYcoords` that are slots: a character's, then the
 #: family's. Entries 2 and 3 are drawn items the level check does not read.
-PERSONAL, FAMILY = 0, 1
+PERSONAL = pending(0)
+FAMILY = pending(1)
 TABS = (PERSONAL, FAMILY)
 
 

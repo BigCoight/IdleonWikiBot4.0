@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_unlock import (
     MonumentUnlock,
 )
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -19,7 +20,7 @@ from idleonwikibot.repos.world_5.the_caverns.holes_info import (
 HOURS = section_index("HolesInfo", "MonumentUnlockHours")
 #: The bonuses, eight per monument.
 BONUSES = section_index("HolesInfo", "MonumentUnlockBonuses")
-EACH = 8
+EACH = column(8)
 
 
 class MonumentUnlockRepo(Repository[MonumentUnlock]):

@@ -6,16 +6,21 @@ import re
 from typing import Any
 
 from idleonwikibot.models.account.tasks.task import Task
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The five columns before the run of thresholds.
-NAME, DESCRIPTION, LEVEL_TEXT, POINTS_BASE, SECOND_LINE = range(5)
+NAME = column(0)
+DESCRIPTION = column(1)
+LEVEL_TEXT = column(2)
+POINTS_BASE = column(3)
+SECOND_LINE = column(4)
 
 #: What every row but one is. The exception is reported, and read as the game
 #: reads it.
-FULL_WIDTH = 15
+FULL_WIDTH = column(15)
 
 #: The leading number of a text, as the game's number conversion takes it
 #: (``2|0|Filler_lol`` is 2).

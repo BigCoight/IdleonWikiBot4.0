@@ -8,6 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
@@ -20,7 +21,7 @@ from idleonwikibot.subjects._core.uses import use_table
 
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.
-SHOP_PAGE = 4
+SHOP_PAGE = pending(4)
 
 
 class EditionRefused(ValueError):

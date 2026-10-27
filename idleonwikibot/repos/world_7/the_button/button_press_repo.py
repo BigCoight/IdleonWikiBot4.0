@@ -9,16 +9,17 @@ from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world_7.the_button.button_press import ButtonPress
+from idleonwikibot.overrides.constants import bot_parameter, column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 TASK, REQUIREMENT = "Button_Task", "Button_REQ"
 
 #: ``OptionsListAccount``'s slot counting the presses made.
-PRESSES_MADE = 594
+PRESSES_MADE = column(594)
 
 #: The presses the table holds: the wiki's range. The rules have no ceiling.
-PRESSES = range(1, 501)
+PRESSES = bot_parameter(range(1, 501), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class ButtonPressRepo(Repository[ButtonPress]):

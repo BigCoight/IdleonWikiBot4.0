@@ -17,6 +17,8 @@ from idleonwikibot.models.world_6.royal_armory.armory_fills import ArmoryFills
 from idleonwikibot.models.world_6.royal_armory.outpost_command_rank import (
     OutpostCommandRank,
 )
+from idleonwikibot.overrides.constants import pending
+from idleonwikibot.overrides.constants.world_6.royal_armory import ARMORY_NO_LIMIT
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.statues.statue import Statue
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
@@ -32,7 +34,6 @@ from idleonwikibot.subjects.world_6.royal_armory.fills import Shelves, filled
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
 #: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
-ARMORY_NO_LIMIT = 99999
 
 
 #: ``ArmoryUpgCost``, read with an upgrade's level as ``L``: the upgrade on shelf
@@ -150,7 +151,7 @@ def _filled(fills: ArmoryFills | None, shelves: Shelves, row: int) -> dict[str, 
 
 
 #: The upgrade ``MarbleDrop`` reads (``ArmoryUpgBonus`` 41): Royal Marble's row.
-MARBLE_ROW = 41
+MARBLE_ROW = pending(41)
 
 
 def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:

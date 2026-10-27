@@ -20,6 +20,7 @@ from idleonwikibot.models._core.common.component import Component, reward_kind
 from idleonwikibot.models.npcs.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
+from idleonwikibot.overrides.constants.npcs import REQUIREMENT_WIDTH
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
@@ -35,7 +36,6 @@ QUEST_KINDS = frozenset({"addLine_Custom", "addLine_ItemsAndSpaceRequired"})
 
 #: A custom requirement is four values: what it says, the target, how it
 #: compares, and where it starts.
-REQUIREMENT_WIDTH = 4
 
 #: The decoded map files, one entry per map the game ships. Read by name rather
 #: than through `MapLayoutRepo`, which cannot be built for a capture extracted

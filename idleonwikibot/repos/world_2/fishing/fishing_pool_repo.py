@@ -5,11 +5,17 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world_2.fishing.fish_pool import FishingPoolEntry
+from idleonwikibot.overrides.constants import column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The six parallel lists a pool is made of, in the order the section holds them.
-FISH, EXP, DAMAGE, EFFICIENCY, CARD, CARD_CHANCE = range(6)
+FISH = column(0)
+EXP = column(1)
+DAMAGE = column(2)
+EFFICIENCY = column(3)
+CARD = column(4)
+CARD_CHANCE = column(5)
 
 
 class FishingPoolRepo(Repository[FishingPoolEntry]):

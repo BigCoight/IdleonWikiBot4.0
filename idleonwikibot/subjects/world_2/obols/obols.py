@@ -29,6 +29,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.obols.obol_reroll_step_facts import ObolRerollStepFacts
 from idleonwikibot.repos.world_2.obols.obol_rule_repo import ObolRuleRepo
@@ -36,7 +37,7 @@ from idleonwikibot.repos.world_2.obols.obol_shape_repo import ObolShapeRepo
 from idleonwikibot.repos.world_2.obols.obol_slot_repo import ObolSlotRepo
 
 #: How far below a row's highest slot a slot still belongs to the row.
-ROW_HEIGHT = 30
+ROW_HEIGHT = bot_parameter(30, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The two tabs, by `ObolSlot.tab`.
 TABS = {0: "personal", 1: "family"}

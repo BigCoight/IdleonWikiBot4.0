@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
     DivinityOfferingCost,
 )
+from idleonwikibot.overrides.constants import bot_parameter, column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
@@ -19,15 +20,17 @@ COST, ODDS = "OfferingCost", "OfferingOdds"
 SERVER_VAR = "DivCostAfter3"
 
 #: The divines pleased the table holds: the wiki's range. The rule has no ceiling.
-PLEASED = range(0, 51)
+PLEASED = bot_parameter(range(0, 51), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: The offering tiers: ``OfferingOdds`` tests tiers 0 to 4 and answers the
 #: last arm for any other.
-TIERS = range(6)
+TIERS = bot_parameter(range(6), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: Where the rule reads the divines pleased, and where it reads an offering's
 #: tier: ``Divinity[t + 26]`` for the offering in slot ``t``.
-PLEASED_SLOT, TIER_SLOT, SLOTS = 25, 26, 40
+PLEASED_SLOT = column(25)
+TIER_SLOT = column(26)
+SLOTS = bot_parameter(40, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
