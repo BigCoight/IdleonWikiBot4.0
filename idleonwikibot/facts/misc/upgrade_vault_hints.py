@@ -18,112 +18,11 @@ setting ``this._DT1`` to a hint, and draws ``this._DT1`` when it is not
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.extract.code_literals import (
-    literal,
-    strings_equal_to,
-    text_of,
-    unwrapped,
-)
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    Record,
-    exactly_one,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Arms
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-#: The first arm's hint: the run of arms is the expression holding it.
-FIRST_HINT = "These_talent_points_are_just_for_the_1st_Tab."
-
-#: The screen's slot for the tapped row, and the one for the text it draws.
-TAPPED, TEXT = "this._GenINFO[166]", "this._DT1"
-
-#: What an arm gives where the row has no hint.
-NO_HINT = "filler"
-
-
-def read_upgrade_vault_hints(root: Node, source: bytes) -> Record:
-    """Each row's hints, by its row of ``UpgradeVault``.
-
-    Raises:
-        FactNotFound: If the first hint is not in one place, its run of arms
-            cannot be found, or two arms test one row.
-    """
-    found = strings_equal_to(root, FIRST_HINT)
-    exactly_one(found, f"{FIRST_HINT!r}")
-    run = found[0]
-    while run.parent is not None and run.type != "sequence_expression":
-        run = run.parent
-    while run.parent is not None and run.parent.type == "sequence_expression":
-        run = run.parent
-    if run.type != "sequence_expression":
-        raise FactNotFound(f"{FIRST_HINT!r} is in no run of arms")
-    hints: dict[str, list[str]] = {}
-    for rows, texts in _arms(run, source):
-        for row in rows:
-            if str(row) in hints:
-                raise FactNotFound(f"two arms test row {row}")
-            if texts != [NO_HINT]:
-                hints[str(row)] = texts
-    if not hints:
-        raise FactNotFound(f"the run of arms around {FIRST_HINT!r} gives no hint")
-    return {"hints": hints}
-
-
-def _arms(node: Node, source: bytes) -> list[tuple[list[int], list[str]]]:
-    """The arms under ``node``: the rows each tests, and the hints it gives."""
-    node = unwrapped(node)
-    if node.type == "sequence_expression":
-        return [arm for child in node.named_children for arm in _arms(child, source)]
-    rest = None
-    if node.type == "ternary_expression":
-        test, consequence = nodes.field(node, "condition"), nodes.field(node, "consequence")
-        rest = nodes.field(node, "alternative")
-    elif node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "&&":
-        test, consequence = nodes.field(node, "left"), nodes.field(node, "right")
-    else:
-        return []
-    rows = _rows(test, source)
-    arms = [(rows, _texts(consequence, source))] if rows else []
-    return arms + (_arms(rest, source) if rest is not None else [])
-
-
-def _rows(test: Node, source: bytes) -> list[int]:
-    """The rows a test compares the tapped row with, or none where it tests something else."""
-    test = unwrapped(test)
-    if test.type != "binary_expression":
-        return []
-    operator = text_of(nodes.field(test, "operator"), source)
-    left, right = nodes.field(test, "left"), nodes.field(test, "right")
-    if operator == "||":
-        both = _rows(left, source), _rows(right, source)
-        return both[0] + both[1] if all(both) else []
-    if operator in ("==", "===") and text_of(right, source) == TAPPED and left.type == "number":
-        return [int(literal(left, source))]
-    return []
-
-
-def _texts(consequence: Node, source: bytes) -> list[str]:
-    """Every hint an arm sets, in the code's order.
-
-    Raises:
-        FactNotFound: If the arm sets its text to anything but a literal.
-    """
-    texts = []
-    stack = [consequence]
-    while stack:
-        node = stack.pop()
-        if node.type == "assignment_expression" and text_of(nodes.field(node, "left"), source) == TEXT:
-            texts.append(str(literal(nodes.field(node, "right"), source)))
-            continue
-        stack.extend(reversed(node.named_children))
-    if not texts:
-        raise FactNotFound(f"an arm sets no hint: `{text_of(consequence, source)[:80]}`")
-    return texts
 
 
 class UpgradeVaultHintsRecord(Model):
@@ -137,6 +36,11 @@ UPGRADE_VAULT_HINTS = Fact(
     name="upgrade_vault_hints",
     at=WHOLE_FILE,
     about="the Upgrade Vault's hints, the line its screen writes under a tapped upgrade",
-    read=read_upgrade_vault_hints,
+    read=Pieces(
+        anchor=Literal("These_talent_points_are_just_for_the_1st_Tab."),
+        # The screen clears its text, sets it by the tapped row, then tests it was set.
+        pieces=('this._DT1 = "none", $$$hints, this._DT1 != "none"',),
+        holes={"hints": Arms("this._GenINFO[166]", "this._DT1", skip="filler")},
+    ),
     gives=UpgradeVaultHintsRecord,
 )

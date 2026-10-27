@@ -349,3 +349,18 @@ def test_a_loop_that_breaks_is_written_from_its_counter_and_an_absent_value_read
         "loop": "for(e=0;5>e;){var s=e++;if(3<s)break}",
         "rows": [{"word": "a", "entry": 2}, {"word": "b", "entry": None}],
     }
+
+
+def test_arms_read_each_tested_row_with_what_it_sets() -> None:
+    from idleonwikibot.facts.shapes.composite import Arms
+
+    record, refused = read(
+        Pieces(
+            pieces=('Text = "none", $$$hints, Text != "none"',),
+            holes={"hints": Arms("Tapped", "Text", skip="filler")},
+        ),
+        'f(){Text="none",1==Tapped&&(Text="a"),(2==Tapped||3==Tapped)?Text="b":4==Tapped?(x?Text="c":Text="d"):'
+        '9==Tapped&&(Text="filler"),Text!="none"}',
+    )
+    assert refused == {}
+    assert record == {"hints": {"1": ["a"], "2": ["b"], "3": ["b"], "4": ["c", "d"]}}

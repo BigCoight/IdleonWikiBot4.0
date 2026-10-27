@@ -194,3 +194,64 @@ class MemberOf:
 
     def describe(self) -> str:
         return f"a member of {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Arms:
+    """A run of arms, each testing ``tested == n`` (or several such joined by
+    ``||``) with ``&&`` or ``? :``, read as ``{str(n): [each literal the arm
+    assigns to ``sets``, in order]}``. Code that tests something else is no
+    arm; an arm giving only ``skip`` is left out. Two arms testing one row,
+    an arm setting no literal, or a run with no arm refuse."""
+
+    tested: str
+    sets: str
+    skip: str | None = None
+
+    def read(self, node: Canon) -> dict[str, list[str]]:
+        found: dict[str, list[str]] = {}
+        for rows, texts in self._arms(node):
+            for row in rows:
+                if str(row) in found:
+                    raise HoleRefused(f"two arms test row {row} of {self.tested}")
+                if texts != [self.skip]:
+                    found[str(row)] = texts
+        if not found:
+            raise HoleRefused(f"`{text(node)[:60]}` holds no arm testing {self.tested}")
+        return found
+
+    def _arms(self, node: Canon) -> list[tuple[list[int], list[str]]]:
+        if node.kind in {"seq", "block"}:
+            return [arm for one in node.children for arm in self._arms(one)]
+        if node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then, rest = node.children
+            rows = self._rows(test)
+            return ([(rows, self._texts(then))] if rows else []) + self._arms(rest)
+        if node.kind == "binary" and node.label == "&&" and len(node.children) == 2:  # noqa: PLR2004 -- a test and its arm
+            rows = self._rows(node.children[0])
+            return [(rows, self._texts(node.children[1]))] if rows else []
+        return []
+
+    def _rows(self, test: Canon) -> list[int]:
+        if test.kind == "binary" and test.label == "||":
+            both = [self._rows(one) for one in sorted(test.children, key=lambda one: one.start)]
+            return [row for one in both for row in one] if all(both) else []
+        if test.kind == "binary" and test.label == "==" and len(test.children) == 2:  # noqa: PLR2004 -- two sides
+            sides = {text(one): one for one in test.children}
+            number = next((one for one in test.children if one.kind == "num"), None)
+            if self.tested in sides and number is not None and isinstance(number.value, float):
+                return [int(number.value)]
+        return []
+
+    def _texts(self, arm: Canon) -> list[str]:
+        texts = [
+            str(one.children[1].value) for one in sorted(arm.walk(), key=lambda one: one.start)
+            if one.kind == "assign" and len(one.children) == 2 and text(one.children[0]) == self.sets  # noqa: PLR2004
+            and one.children[1].kind == "str"
+        ]
+        if not texts:
+            raise HoleRefused(f"an arm sets no {self.sets}: `{text(arm)[:80]}`")
+        return texts
+
+    def describe(self) -> str:
+        return f"arms testing {self.tested}"

@@ -13,7 +13,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.upgrade_vault_hints import read_upgrade_vault_hints
+from idleonwikibot.facts.misc.upgrade_vault_hints import UPGRADE_VAULT_HINTS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 
@@ -23,7 +23,7 @@ CLASS = 'a.engine.getGameAttribute("CharacterClass")'
 
 def read(arms: str) -> dict[str, object]:
     source = f'function f(e){{if(this._DT1="none",e.setFont(c.getFont(109)),{arms},"none"!=this._DT1)g()}}'.encode()
-    return read_upgrade_vault_hints(parse(source).root_node, source)
+    return UPGRADE_VAULT_HINTS.read(parse(source).root_node, source)
 
 
 def test_each_arm_gives_its_row_its_hint() -> None:
