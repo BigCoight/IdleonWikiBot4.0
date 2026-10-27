@@ -107,9 +107,10 @@ class Each:
 
 @dataclass(frozen=True, slots=True)
 class Same:
-    """A piece matched one or more times, every match reading the same values."""
+    """A piece matched one or more times, every match alike in the holes ``alike`` names (all where None)."""
 
     pattern: str
+    alike: tuple[str, ...] | None = None
 
 
 #: One piece of a shape.
@@ -282,7 +283,7 @@ def read_piece(
         )
         _complete(piece, each.values, {**(counted or {}), **(known or {})}, index)
         return each
-    if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
+    if isinstance(piece, Same) and found and len({repr([one.values[k] for k in piece.alike or one.values]) for one in found}) == 1:
         return found[0]
     if len(found) == 1 and not isinstance(piece, Each):
         return found[0]

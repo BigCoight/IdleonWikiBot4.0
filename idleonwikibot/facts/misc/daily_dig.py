@@ -18,7 +18,12 @@ way.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.dig import DailyDig
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.inside import Every, Readings
+from idleonwikibot.facts.shapes.payouts import Place, ServerPayout
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.base import Model
 
 
@@ -48,10 +53,37 @@ class DailyDigRecord(Model):
     kinds: list[Kind]
 
 
+#: The server string the dig reads, split into its fields.
+FIELDS = 'engine.getServerVarLoadString("EventFun").split(",")'
+#: A kind's test, ``n == floor(EventFun[field] / 1)``.
+KIND = f"$kind == floor({FIELDS}[$_] / 1)"
+
 DAILY_DIG = Fact(
     name="daily_dig",
     at=WHOLE_FILE,
     about="the Daily Dig: what each kind of treasure pays, by the server's EventFun fields",
-    read=DailyDig(),
+    read=Pieces(
+        (
+            Same("$n == floor($read / 1)", alike=("read",)),
+            Each(f"{FIELDS}[$fields_read]", distinct=True),
+            "(function ($$$) { $$$dig })",
+        ),
+        {
+            # Where the kinds are tested, and the one field every kind tests.
+            "read": Readings(
+                {"place": Place(), "field": Within(f"{FIELDS}[$kind_field]", {"kind_field": Int()})}, spread=("field",)
+            ),
+            "fields_read": Int(),
+            "dig": Readings({"kinds": Every(
+                (f"if ({KIND}) {{ $$$arm }} else {{ $$$ }}", f"{KIND} ? $arm : $_", f"{KIND} && $arm"),
+                {"kind": Int(), "arm": ServerPayout("EventFun")},
+                spread=("arm",),
+            )}),
+            "n": Int(),
+        },
+        anchor=Literal("EventFun"),
+        checks=("n",),
+        spread=("read", "dig"),
+    ),
     gives=DailyDigRecord,
 )

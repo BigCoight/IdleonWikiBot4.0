@@ -44,6 +44,7 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.facts.shapes.payouts import box_of
 
 
 @dataclass(frozen=True, eq=False)
@@ -63,11 +64,8 @@ class EventBoxDrop:
 #: The call that drops an item at the monster's feet.
 DROP = "_customBlock_DropSomething"
 
-#: The block that says whether an event runs, and the name block.
-STATUS, NAMES = "_customBlock_eventStatus", "_customBlock_RunCodeOfType"
-
-#: The name the box goes under from 1.09a.
-BOX_NAME = "Event_BoxDrop"
+#: The block that says whether an event runs.
+STATUS = "_customBlock_eventStatus"
 
 #: The operator that joins the gates.
 AND = "&&"
@@ -109,22 +107,6 @@ def _read(root: Node, source: bytes) -> Record:
         "tokens": _tokens(roll, source),
     }
     return record
-
-
-def box_of(item: Node, source: bytes) -> dict[str, str] | None:
-    """``{"item": …}`` for a literal item, ``{"item_from": "Event_BoxDrop"}`` for the event's box by name."""
-    item = unwrapped(item)
-    if item.type == "string":
-        value = literal(item, source)
-        return {"item": value} if isinstance(value, str) else None
-    named = matches(
-        item,
-        "((call_expression function: (member_expression property: (property_identifier) @f)"
-        ' arguments: (arguments (string (string_fragment) @key))) (#eq? @f "' + NAMES + '"))',
-    )
-    if len(named) == 1 and text_of(named[0]["key"], source) == BOX_NAME:
-        return {"item_from": BOX_NAME}
-    return None
 
 
 def _conjuncts(node: Node, source: bytes) -> list[Node]:
