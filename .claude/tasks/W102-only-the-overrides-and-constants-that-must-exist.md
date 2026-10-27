@@ -1,4 +1,4 @@
-# Task W102 — Only the overrides and constants that must exist
+# Task W102 — Every subject rebuilt once: no hardcoding, typed rows, joins in repositories
 
 **Model:** Opus · **Effort:** high · **Size:** L
 
@@ -60,11 +60,42 @@ What to do:
 - **Every override row is read, ruled or kept with its reason.** The O3 rows dropped where they equal the game's text; each `NOT CHECKABLE` file confirmed as the wiki's or the bot's choice; each checked file's rows compared with what the game now holds.
 - One world (or area) per commit; every commit proven with `output-compare`. A read that would change a page is listed, not applied, for the maintainer.
 
+## Part two: every subject publishes typed rows (was W105)
+
+The maintainer, 2026-10-27: "Subjects should have their own model"; and W102 and W105 are one pass, since both open every subject. Each subject is gone through once, for all of: its hardcoding (part one), its row models, and its joins.
+
+Measured on `main` (2026-10-27): 3,948 `Any` / `object` annotations: `dict[str, Any]` 1,160, `list[dict[str, Any]]` 787, `: Any` / `-> Any` 778, `[Any]` / `Repository[Any]` 288, `Mapping[str, Any]` 87, `object` 78. By layer: subjects 1,206, repos 597, facts 528, core/wiki 430, the rest in core.
+
+- **A row model per published table**, beside its subject in the subject's place (`subjects/<area>/<system>/`), built from the columns the table already declares (`core/wiki/subject_declare.py`, `Table`): one source for the columns, the row model and the data page's keys, not three. The subject fills the model; the data page is written from it. A misspelled field is a type error.
+- **The Lua side checked against it.** A test reads each subject module's field reads (the `one.<field>` a module draws) and fails where a module reads a field the row model does not have.
+- **Repositories typed by their model** (`Repository[Model]`, never `Repository[Any]`); **facts return their declared model** (`Fact(gives=…)`), not raw records; text and number helpers take the types they handle (`GameText | str`, `float`), not `object`.
+- **Long signatures go with the dicts.** The 47 functions taking more than 6 parameters take one typed object instead (a row model, a context), and a test keeps new ones out.
+- **The ratchet.** A test counts `Any` and bare `object` per layer and fails when a layer's count rises; the counts only shrink. Legitimate uses (the wiki API's JSON, the game code's parse tree, the JSON writer) are named in one list with why. `models/` and `repos/` reach zero first.
+- One subject (or area) per commit, each proven with `output-compare`: every data page byte-identical.
+
+## Part three: subjects only shape rows
+
+Resolving, joining and validating belong to repositories and the override loaders; a subject turns rows into its table and nothing else. The maintainer's example, `arcade_beyond` (`subjects/.../arcade.py`), does four jobs in one function: it reads an override raw (`load("arcade_currencies")`, string keys, casts), validates it by a substring search over an item serialised to JSON, joins it with the item repository, and formats numbers with a fourth copy of `whole_or_float`, raising `FactMissing` for what is an override contradicted by the build. The shape it takes:
+
+- the repository yields typed rows with the join done (`ArcadeLevelStepRepo`: `level: int`, `price: float`, `multiplier: float`, `currency: str`);
+- the override loads into a typed model once, one shape per file (two shapes become two variants), and its evidence check is an override claim run on every update, naming the field it reads;
+- a field that needs a cast at every use is a model bug, fixed in the model;
+- the subject is a comprehension over the repository into its row model.
+
+Every subject's joins, override reads and validations move into its repositories and loaders in the same pass.
+
+## How to test (the maintainer, 2026-10-27: the tasks ran a lot of useless tests after every change)
+
+- **After each change:** ruff and mypy on the touched files, and only the tests of the subject or repository changed (its own test module, found by name or by `git grep` for the module it tests). Nothing else.
+- **Once per subject or area, before its commit:** `output-compare` with `--facts`, once. Not after every edit.
+- **At a handoff and at ready:** the touched test files of the whole branch, once.
+- Never the full suite. A test that is slow and unrelated to the change is not run to "be safe".
+
 READ: `idleonwikibot/core/tools/checks/constants_scan.py`; `idleonwikibot/overrides/tables/constants.toml`; the override folders' READMEs; `idleonwikibot/facts/shapes/`; `idleonwikibot/core/logic/run_rule.py`.
 
 TOUCH: `idleonwikibot/**`, `tests/**`.
 
-NOT: moves and splits (W101, merged first).
+NOT: moves and splits (W101, merged). The Lua side of the row models is checked, not rewritten.
 
 OPEN QUESTIONS: none; a value whose kind is unclear goes to the master with its evidence.
 

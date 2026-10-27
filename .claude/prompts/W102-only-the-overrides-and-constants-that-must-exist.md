@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W102 — Only the overrides and constants that must exist |
+| **Task** | W102 — Every subject rebuilt once: no hardcoding, typed rows, joins in repositories |
 | **Brief** | [`.claude/tasks/W102-only-the-overrides-and-constants-that-must-exist.md`](../tasks/W102-only-the-overrides-and-constants-that-must-exist.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **After W101.** Start it in a fresh session once W101 is merged. |
+| **Status** | **Ready.** Start it in a fresh session. |
 
 **Why this model.** Opus: telling a game value from a code anchor, a bot parameter or a wiki choice across 3,000 literals and 2,000 constants, and finding the read for each game value, is judgement per value.
 
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W102 — Only the overrides and constants that must exist
+TASK: W102 — Every subject rebuilt once: no hardcoding, typed rows, joins in repositories
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W102-only-the-overrides-and-constants-that-must-exist.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
