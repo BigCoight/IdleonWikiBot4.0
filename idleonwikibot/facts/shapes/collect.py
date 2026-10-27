@@ -32,12 +32,17 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
-from idleonwikibot.facts.shapes.anchors import Anchor
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.inside import guard_values, in_bundle
 from idleonwikibot.facts.shapes.pattern import holes_in, pattern
-from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
+from idleonwikibot.facts.shapes.pieces import (
+    Found,
+    Scope,
+    candidates,
+    read_holes,
+    scopes_of,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,7 +87,7 @@ class Collect:
     holes: Mapping[str, HoleType]
     #: Where to look; several anchors' scopes are searched together. None
     #: looks in the node the fact is pointed at.
-    anchor: Anchor | tuple[Anchor, ...] | None = None
+    anchor: Scope = None
     by: By = None
     #: The fewest entries a build may have before the fact refuses.
     least: int = 1
