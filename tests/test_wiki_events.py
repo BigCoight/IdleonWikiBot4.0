@@ -17,8 +17,10 @@ from idleonwikibot.models.account.guild_bonuses.roll_outcome import AccountTest
 from idleonwikibot.models.account.guild_bonuses.slot_comparison import SlotComparison
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events import event_box_counts as counts
+from idleonwikibot.subjects._core import editions
+from idleonwikibot.subjects._core.boxes import box_table
+from idleonwikibot.subjects.events import box_text
 from idleonwikibot.subjects.events import page as events
-from idleonwikibot.subjects.events.boxes import box_table
 
 
 def test_the_subject_is_declared_once_and_built_on_request() -> None:
@@ -44,7 +46,7 @@ def test_a_box_states_its_lines_and_draws_its_tables() -> None:
     payload = {"currencies": [], "editions": [{"key": "Summer Break 2021", "boxes": [BOX], "uses": []}]}
     subject = events.Events(None, "1.22")  # type: ignore[arg-type]
     subject._events = payload
-    assert events.box_lines(BOX) == [
+    assert box_text.box_lines(BOX) == [
         "The 400th {{ItemDisplay|Beach Oyster}} opened gives {{ItemDisplay|Hat}} in place of the roll, once.",
         "Can't be opened in the Colosseum or in The Rift."]
     drops = subject.drop_rows()
@@ -61,7 +63,7 @@ def test_a_box_states_its_lines_and_draws_its_tables() -> None:
 
 
 def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
-    found = events.editions()
+    found = editions.editions()
     assert [f"{one['event']} {one['year']}" for one in found] == [
         "Summer Break 2021",
         "Giftmas 2021",
@@ -86,7 +88,7 @@ def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
 
 
 def test_every_prize_slot_the_editions_pay_has_a_name() -> None:
-    assert set(events.currencies()) == {"310", "324", "75", "74", "383"}
+    assert set(editions.currencies()) == {"310", "324", "75", "74", "383"}
 
 
 def on_counter(comparison: str, value: float) -> AccountTest:
@@ -120,9 +122,9 @@ def names(cut: Callable[..., Version]) -> Source:
 
 
 def edition(cut: Callable[..., Version], names: Source, key: str) -> dict[str, Any]:
-    entry = next(one for one in events.editions() if f"{one['event']} {one['year']}" == key)
+    entry = next(one for one in editions.editions() if f"{one['event']} {one['year']}" == key)
     built = Source.for_version(cut(entry["build"]))
-    return events._edition(entry, built, names, events.currencies(), [])
+    return editions._edition(entry, built, names, editions.currencies(), [])
 
 
 def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
@@ -130,12 +132,12 @@ def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
     # reads; their editions are checked as entries, and drawn where extracted.
     old = {
         f"{one['event']} {one['year']}": (one["key"], one["build"])
-        for one in events.editions()
+        for one in editions.editions()
         if one["build"].startswith("O")
     }
     assert old["Giftmas 2024"] == ("WintoOn", "O2.25")
     assert old["Summer Break 2025"] == ("SummerFRlessgo", "O2.40a")
-    assert all(one.get("key") for one in events.editions())
+    assert all(one.get("key") for one in editions.editions())
 
 
 def test_cropfall_2025(cut: Callable[..., Version], names: Source) -> None:

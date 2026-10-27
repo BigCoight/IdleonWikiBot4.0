@@ -30,79 +30,21 @@ by ``edition=``; a box's call draws what it states and each of its tables.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
-from decimal import Decimal
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
-from idleonwikibot.core.wiki.numbers import exact, figure, whole_or_float
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
-from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
-from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
-    EventShopUpgradeRepo,
+from idleonwikibot.subjects._core.editions import payload
+from idleonwikibot.subjects.events.box_text import (
+    box_item,
+    box_lines,
+    box_shape,
+    counts,
+    formula,
+    ordinal,
 )
-from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRepo
-from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
-from idleonwikibot.subjects._core.shared import chance_text
-from idleonwikibot.subjects.events.boxes import box_table
-from idleonwikibot.subjects.events.uses import use_table
-
-#: Upgrades to a page of the event shop: a page opens once the one before it is
-#: bought out.
-SHOP_PAGE = 4
-
-
-class EditionRefused(ValueError):
-    """An edition entry or build this cannot read without guessing."""
-
-
-def editions() -> list[dict[str, Any]]:
-    """The edition entries, each checked for the fields it needs.
-
-    Raises:
-        EditionRefused: An entry without its evidence, or two with one name.
-    """
-    entries = list(load("event_editions").get("edition", []))
-    seen: set[str] = set()
-    for entry in entries:
-        key = f"{entry['event']} {entry['year']}"
-        if not str(entry.get("why", "")).strip():
-            raise EditionRefused(f"{key}: no evidence for its build")
-        if key in seen:
-            raise EditionRefused(f"{key}: listed twice")
-        seen.add(key)
-    return entries
-
-
-def currencies() -> dict[str, dict[str, Any]]:
-    """What a page shows for each account slot a tier raises, by slot."""
-    out: dict[str, dict[str, Any]] = {}
-    for entry in load("event_editions").get("currency", []):
-        out[str(entry["slot"])] = {
-            key: entry[key] for key in ("name", "icon", "item", "link") if key in entry
-        }
-    return out
-
-
-def _payload(source: Source) -> dict[str, Any]:
-    """Every edition, from its own build; names from ``source``."""
-    shown = currencies()
-    not_drawn: list[str] = []
-    rows: list[dict[str, Any]] = []
-    for entry in editions():
-        edition = Source.for_version(source.version.sibling(entry["build"]))
-        rows.append(_edition(entry, edition, source, shown, not_drawn))
-    return {
-        "builds": {row["key"]: row["build"] for row in rows},
-        "notDrawn": not_drawn,
-        "currencies": [{"slot": slot, **fields} for slot, fields in shown.items()],
-        "editions": rows,
-    }
-
 
 #: The wiki's colours for the six prize tiers, best first.
 TIER_COLOURS = (
@@ -123,99 +65,6 @@ AMOUNT = col.choose(by=Field("amount_kind"), kinds={
     "range": col.amount(field="low", after="&ndash;", then=[col.amount(field="high")]),
     "one": col.amount(field="quantity"),
 })
-
-
-def _item(name: str) -> str:
-    return "{{ItemDisplay|" + name + "}}"
-
-
-def _amount_text(value: float) -> str:
-    """An amount in running text, as {{Numdisplay}} draws it."""
-    return "{{Numdisplay|" + f"{value:.10f}".rstrip("0").rstrip(".") + "}}"
-
-
-def ordinal(number: int) -> str:
-    """``1st``, ``2nd``, ``11th``, ``23rd``."""
-    if 11 <= number % 100 <= 13:
-        return f"{number}th"
-    return f"{number}" + {1: "st", 2: "nd", 3: "rd"}.get(number % 10, "th")
-
-
-def _listed(items: list[str], conjunction: str) -> str:
-    """``a``, ``a or b``, ``a, b or c``."""
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {conjunction} " + items[-1]
-
-
-def _shape(entry: dict[str, Any]) -> dict[str, Any]:
-    """An amount's fields for ``AMOUNT``."""
-    if entry.get("computed"):
-        return {"amount_kind": "varies", "quantity": None, "low": None, "high": None}
-    if entry.get("low") is not None:
-        return {"amount_kind": "range", "quantity": None, "low": entry["low"], "high": entry["high"]}
-    return {"amount_kind": "one", "quantity": entry.get("quantity"), "low": None, "high": None}
-
-
-def _shape_text(entry: dict[str, Any]) -> str:
-    if entry.get("computed"):
-        return "Varies"
-    if entry.get("low") is not None:
-        return f"{_amount_text(entry['low'])}&ndash;{_amount_text(entry['high'])}"
-    return _amount_text(entry["quantity"])
-
-
-def counts(band: dict[str, Any]) -> str:
-    """A band of box counts: "Boxes 1st&ndash;150th", "After the 400th"."""
-    parts = []
-    for span in band["counts"]:
-        if span.get("after") is not None:
-            parts.append(f"after the {ordinal(span['after'])}")
-        elif span.get("to") is None:
-            parts.append(f"{ordinal(span['from'])} on")
-        elif span["to"] == span["from"]:
-            parts.append(ordinal(span["from"]))
-        else:
-            parts.append(f"{ordinal(span['from'])}&ndash;{ordinal(span['to'])}")
-    text = ", ".join(parts)
-    return text[:1].upper() + text[1:]
-
-
-def _formula(stat: dict[str, Any]) -> str:
-    """``floor(add + mul x level^power)`` as a page writes it, the level being the character's."""
-    text = f"level<sup>{figure(stat['power'], 14)}</sup>"
-    if stat.get("mul") and stat["mul"] != 1:
-        text = f"{figure(stat['mul'], 14)} &times; {text}"
-    if stat.get("add") and stat["add"] != 0:
-        text = f"{_amount_text(stat['add'])} + {text}"
-    return f"&lfloor;{text}&rfloor;"
-
-
-def box_lines(box: dict[str, Any]) -> list[str]:
-    """What a box states beside its tables: each milestone prize, where it cannot
-    be opened, a once-per-account prize, an override roll, and a replacing prize."""
-    out = []
-    for milestone in box["milestones"]:
-        given = ", ".join(_item(one["name"]) for one in milestone["items"])
-        at = (ordinal(milestone["from"]) if milestone["to"] == milestone["from"] else
-              ordinal(milestone["from"]) + ("" if milestone["once"] else f"&ndash;{ordinal(milestone['to'])}"))
-        out.append(f"The {at} {_item(box['box'])} opened gives {given} in place of the roll"
-                   + (", once." if milestone["once"] else "."))
-    if box.get("notOpened"):
-        out.append(f"Can't be opened {_listed(box['notOpened'], 'or')}.")
-    for once in box.get("oncePerAccount", []):
-        items = [_item(one["name"]) for one in once["items"]]
-        out.append(f"The first {_item(box['box'])} opened" + (" while the event runs" if box.get("onceWhileEvent") else "")
-                   + f" gives {_shape_text(once)} of " + ("one of " + ", ".join(items) if len(items) > 1 else items[0])
-                   + " instead, once per account.")
-    if box.get("override"):
-        override = box["override"]
-        out.append(f"1 in {exact(override['oneIn'])} opened becomes a {_item(override['name'])} instead.")
-    rare = box.get("rare")
-    if rare:
-        out.append(f"{_item(rare['name'])} replaces the roll on every {ordinal(rare['every'])} {_item(box['box'])} "
-                   f"opened while fewer than {exact(rare['below'])} have been, and on 1 in {exact(rare['oneIn'])} of "
-                   f"the others, with the chance below. Winning it adds {exact(rare['adds'])} to the count, after "
-                   f"which it comes with a chance of {chance_text(rare['afterWon'])} per box.")
-    return out
 
 
 class Events(Subject):
@@ -309,7 +158,7 @@ class Events(Subject):
     def events_payload(self) -> dict[str, Any]:
         """The editions, each read from its own build (see the module)."""
         if not hasattr(self, "_events"):
-            self._events = _payload(self.source)
+            self._events = payload(self.source)
         return self._events
 
     def _boxes(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -340,7 +189,7 @@ class Events(Subject):
     def _currency(self, slot: str, plural: bool) -> str:
         shown = next(one for one in self.events_payload()["currencies"] if str(one["slot"]) == str(slot))
         if shown.get("item"):
-            return _item(shown["item"]) + ("s" if plural else "")
+            return box_item(shown["item"]) + ("s" if plural else "")
         return f"{{{{Icons|{shown['icon']}|link={shown.get('link') or ''}|text={shown['name']}}}}}"
 
     def prize_rows(self) -> list[dict[str, Any]]:
@@ -355,7 +204,7 @@ class Events(Subject):
                           for rank in tier["ribbons"]]
                 prizes += [{"kind": "amount", "quantity": one["quantity"], "label": self._currency(one["slot"], True)}
                            for one in tier["currencies"]]
-                prizes += [{"kind": "amount", "quantity": one["quantity"], "label": _item(one["name"])}
+                prizes += [{"kind": "amount", "quantity": one["quantity"], "label": box_item(one["name"])}
                            for one in tier["items"]]
                 out.append({"edition": edition["key"], "tier": tier["tier"], "prizes": prizes,
                             "chance": tier["chance"], "prize_caption": minigame.get("name") or "Prizes"})
@@ -374,7 +223,7 @@ class Events(Subject):
         for edition in self.events_payload()["editions"]:
             for use in edition["uses"]:
                 for at, row in enumerate(use["rows"], start=1):
-                    what = self._currency(row["slot"], False) if row.get("slot") else _item(row["name"])
+                    what = self._currency(row["slot"], False) if row.get("slot") else box_item(row["name"])
                     if row.get("times") is not None:
                         times = "exact"
                     elif row.get("timesLow") is not None:
@@ -384,7 +233,7 @@ class Events(Subject):
                     out.append({"edition": edition["key"], "item_id": use["itemId"], "number": at, "what": what,
                                 "chance": row["chance"], "times_kind": times, "times": row.get("times"),
                                 "times_low": row.get("timesLow"), "times_high": row.get("timesHigh")}
-                               | _shape(row))
+                               | box_shape(row))
         return out
 
     def line_rows(self) -> list[dict[str, Any]]:
@@ -409,10 +258,10 @@ class Events(Subject):
         for edition, box in self._boxes():
             for row in box["rows"]:
                 share = row["chance"] / len(row["items"]) if row.get("chance") is not None else None
-                shape = _shape(row)
+                shape = box_shape(row)
                 if row.get("byCount"):
                     shape = {"amount_kind": "bands", "quantity": None, "low": None, "high": None}
-                bands = [{"counts": counts(band)} | _shape(band) for band in row.get("byCount", [])]
+                bands = [{"counts": counts(band)} | box_shape(band) for band in row.get("byCount", [])]
                 for item in row["items"]:
                     out.append({"edition": edition["key"], "box_id": box["boxId"], "name": item["name"],
                                 "note": item.get("note"), "chance": share, "bands": bands} | shape)
@@ -422,7 +271,7 @@ class Events(Subject):
         out = []
         for edition, box in self._boxes():
             spawned = box.get("spawned") or {}
-            line = (f"The monster has {_formula(spawned['hp'])} HP and gives {_formula(spawned['exp'])} EXP, the "
+            line = (f"The monster has {formula(spawned['hp'])} HP and gives {formula(spawned['exp'])} EXP, the "
                     "level being the opening character's.") if spawned.get("hp") else None
             out += [{"edition": edition["key"], "box_id": box["boxId"], "name": one["name"], "chance": one["chance"],
                      "spawn_line": line} for one in box.get("spawns", [])]
@@ -436,122 +285,4 @@ class Events(Subject):
         """The editions as read from their builds, and what was not drawn."""
         return self.events_payload()
 
-
-def _edition(
-    entry: dict[str, Any],
-    edition: Source,
-    names: Source,
-    shown: dict[str, dict[str, Any]],
-    not_drawn: list[str],
-) -> dict[str, Any]:
-    key = f"{entry['event']} {entry['year']}"
-    row: dict[str, Any] = {
-        "key": key,
-        "event": entry["event"],
-        "year": entry["year"],
-        "build": entry["build"],
-        "ends": _ends(edition),
-    }
-    if entry.get("minigame"):
-        row["minigame"] = _minigame(key, edition, names, shown, not_drawn)
-    if entry.get("shop"):
-        row["shop"] = _shop(key, edition)
-    row["boxes"] = [box_table(edition, names, box) for box in entry.get("boxes", [])]
-    row["uses"] = [use_table(edition, names, item, shown) for item in entry.get("uses", [])]
-    return row
-
-
-def _ends(edition: Source) -> str | None:
-    """The latest epoch the build's event status tests, as UTC."""
-    running = edition.repo(RunningEventFacts).as_list
-    epochs = [one.epoch for event in running for one in event.epochs]
-    if not epochs:
-        return None
-    return datetime.fromtimestamp(max(epochs) / 1000, tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
-
-
-def _minigame(
-    key: str,
-    edition: Source,
-    names: Source,
-    shown: dict[str, dict[str, Any]],
-    not_drawn: list[str],
-) -> dict[str, Any]:
-    """The live minigame's tiers, best first.
-
-    Raises:
-        EditionRefused: No live chain, a tier without odds, or a tier raising a
-            slot no ``[[currency]]`` names.
-    """
-    tiers = sorted(
-        (one for one in edition.repo(EventMinigamePrizeFacts).as_list if one.live),
-        key=lambda one: one.tier,
-    )
-    if not tiers or any(one.chance_shown is None and one.chance is None for one in tiers):
-        raise EditionRefused(f"{key}: no live minigame with its odds in {edition.version.version}")
-    out: list[dict[str, Any]] = []
-    for one in tiers:
-        unknown = sorted(set(one.account_slots) - set(shown))
-        if unknown:
-            raise EditionRefused(f"{key} tier {one.tier}: account slots {unknown} have no currency")
-        not_drawn.extend(f"{key} tier {one.tier}: {text}" for text in one.computed)
-        out.append(
-            {
-                "tier": one.tier + 1,
-                "chance": _chance(one.chance_shown, one.chance),
-                "shown": one.chance_shown,
-                "ribbons": list(one.ribbons),
-                "currencies": [
-                    {"slot": slot, "quantity": whole_or_float(one.account_slots[slot])}
-                    for slot in shown
-                    if slot in one.account_slots
-                ],
-                "items": [
-                    {"id": item.item, "name": names.item_name(item.item), "quantity": whole_or_float(item.quantity)}
-                    for item in one.items
-                ],
-            }
-        )
-    named = [
-        event.names.get("Event_Game_Name") for event in edition.repo(RunningEventFacts).as_list
-    ]
-    game = next((name for name in named if name), None)
-    return {"name": game.replace("_", " ") if game else None, "tiers": out}
-
-
-def _shop(key: str, edition: Source) -> list[dict[str, Any]]:
-    """The lineup in the game's order, at this build's prices.
-
-    Raises:
-        EditionRefused: A lineup position naming no upgrade.
-    """
-    upgrades = {one.index: one for one in edition.repo(EventShopUpgradeRepo).as_list}
-    out: list[dict[str, Any]] = []
-    for slot in sorted(edition.repo(EventShopLineupRepo).as_list, key=lambda one: one.position):
-        upgrade = upgrades.get(slot.upgrade_index)
-        if upgrade is None:
-            raise EditionRefused(f"{key}: lineup position {slot.position} names no upgrade")
-        out.append(
-            {
-                "page": slot.position // SHOP_PAGE + 1,
-                "index": upgrade.index,
-                "name": str(upgrade.name),
-                "description": str(upgrade.description),
-                "price": int(upgrade.price),
-            }
-        )
-    return out
-
-
-def _chance(shown: str | None, chance: float | None) -> float:
-    """The chance the screen shows, as a fraction; the computed one where it shows none.
-
-    The wheel before the selector shows no odds, and its tiers carry the share of
-    the turn their slices cover.
-    """
-    if shown is not None:
-        return float(Decimal(shown.strip().rstrip("%")) / 100)
-    if chance is None:
-        raise EditionRefused("a tier with neither odds shown nor a chance")
-    return float(chance)
 

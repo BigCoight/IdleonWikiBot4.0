@@ -11,12 +11,11 @@ each cauldron, at a least level, while it is below a ceiling::
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 
 class LabBubbleLevelsRecord(Model):
@@ -55,5 +54,4 @@ LAB_BUBBLE_LEVELS = Fact(
                "below_level": Number(1, 1e9), "node": Int(0, 999)},
     ),
     gives=LabBubbleLevelsRecord,
-    publish=OneRow("bubbles", place=Place("Laboratory")),
 )

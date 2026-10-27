@@ -44,7 +44,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
@@ -52,7 +51,6 @@ from idleonwikibot.facts.shapes.holes import Called, Code, Int, Terms
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.max_level_rules import MaxLevelRules, VaultMost
-from idleonwikibot.repos._core.places import Place
 
 #: A source: a block called with a key and a number, multiplied or not, or rounded up.
 SUM = Terms(kinds=(
@@ -217,7 +215,6 @@ MAX_LEVEL_RULES = Fact(
         "market": MARKET, "column": COLUMN, "vault": VAULT, "doublers": DOUBLERS, "towers": TOWERS, "mastery": MASTERY,
     }, record=_record),
     gives=MaxLevelRules,
-    publish=OneRow("max_level_rules", place=Place("Rules")),
 )
 
 
@@ -233,5 +230,4 @@ VAULT_MOST_RULE = Fact(
         holes={"list": Int(0, 999), "adds": Int(1, 999), "shop": Int(0, 999)},
     )),
     gives=VaultMost,
-    publish=OneRow("vault_most_rule", place=Place("Rules")),
 )

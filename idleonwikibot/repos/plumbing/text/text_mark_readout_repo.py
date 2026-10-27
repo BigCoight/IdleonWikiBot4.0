@@ -14,6 +14,12 @@ from idleonwikibot.models.plumbing.text.text_mark_readout import (
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.plumbing.text.text_mark_cells import (
+    cell,
+    entries,
+    mark_count,
+    resolved,
+)
 
 #: The TOML key for each verdict. Four keys rather than one ``verdict = "..."``,
 #: because the file is edited by hand and ``unsayable = "why"`` reads as the
@@ -24,10 +30,6 @@ VERDICTS = {
     "presentation": MarkVerdict.Presentation,
     "not_a_mark": MarkVerdict.NotAMark,
 }
-
-#: Verdicts that leave the character where it was found. `Presentation` is the
-#: page's to write, as ``{`` always is; `NotAMark` was never a substitution.
-KEPT = (MarkVerdict.Presentation, MarkVerdict.NotAMark)
 
 
 class TextMarkReadoutRepo(Repository[TextMarkReadout]):
@@ -164,7 +166,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         counting their entries would give an address that moves whenever the
         game adds one.
 
-        What a row *is* differs again, and :func:`_cell` is where that is
+        What a row *is* differs again, and :func:`cell` is where that is
         settled: most are a list of columns, and some -- `Research` holds a
         separate list of strings at every index -- are the text itself.
 
@@ -172,13 +174,13 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         a purpose and a position are the two indices it takes to reach one of
         its sentences. The caller settles that; here it is one more nested one.
         """
-        found = _entries(self.section(name))
+        found = entries(self.section(name))
         if depth == 1:
             return found
         return [
             (f"{group}:{at}", row)
             for group, held in found
-            for at, row in _entries(held)
+            for at, row in entries(held)
         ]
 
     def _columns(
@@ -191,7 +193,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
             if reading is None:
                 continue
             counted = sum(
-                1 for row in rows.values() if reading.mark in _cell(row, column)
+                1 for row in rows.values() if reading.mark in cell(row, column)
             )
             if counted > int(reading.covers):
                 self.version.problem(
@@ -200,7 +202,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                     f"now on {counted}; the reading may not reach the new ones"
                 )
                 continue
-            self._hold(f"{name}[{column}]", name, column, _counted(reading, counted))
+            self._hold(f"{name}[{column}]", name, column, mark_count(reading, counted))
 
     def _purposes(self, block: dict[str, Any], name: str, rows: dict[str, Any]) -> None:
         """The readings that cover a whole purpose of a transposed section.
@@ -221,7 +223,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                 mark == reading.mark
                 for at, row in rows.items()
                 if at.partition(":")[0] == index
-                for mark, _at in marks.readings(_cell(row, 0))
+                for mark, _at in marks.readings(cell(row, 0))
             )
             if counted > int(reading.covers):
                 self.version.problem(
@@ -231,7 +233,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                 )
                 continue
             self._hold(
-                f"{name}[{index}]", name, 0, _counted(reading, counted), index
+                f"{name}[{index}]", name, 0, mark_count(reading, counted), index
             )
 
     def _rows(
@@ -260,7 +262,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
             # the one that says what happened; *the sentence was rewritten*
             # sends a reader to the wrong table.
             named = despace(
-                _cell(row, column if at_name is None else int(at_name))
+                cell(row, column if at_name is None else int(at_name))
             )
             if named != str(entry["named"]):
                 self.version.problem(
@@ -269,7 +271,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                 )
                 continue
             occurrence = int(reading.occurrence)
-            if (reading.mark, occurrence) not in marks.readings(_cell(row, column)):
+            if (reading.mark, occurrence) not in marks.readings(cell(row, column)):
                 self.version.problem(
                     f"{where}: the row's text has no {occurrence}"
                     f"{'st' if occurrence == 1 else 'th'} {reading.mark!r}; the "
@@ -356,65 +358,20 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
             for one in column_wide.readings:
                 for mark, occurrence in marks.readings(text):
                     if mark == one.mark:
-                        found.update(_resolved(one, occurrence))
+                        found.update(resolved(one, occurrence))
         held = self.get(f"{section}[{at}][{column}]")
         for one in held.readings if held else []:
-            found.update(_resolved(one, int(one.occurrence)))
+            found.update(resolved(one, int(one.occurrence)))
         return found
 
     def _text(self, section: str, column: int, at: str) -> str:
         """One row's text, by the address an entry writes it with."""
         held: Any = self.section(section)
         for step in at.split(":"):
-            found = dict(_entries(held))
+            found = dict(entries(held))
             if step not in found:
                 return ""
             held = found[step]
-        return _cell(held, column)
+        return cell(held, column)
 
 
-def _entries(held: Any) -> list[tuple[str, Any]]:
-    """One level of a section, as ``(address, value)``.
-
-    An array is addressed by position and an object by its own key, which is
-    what the game gives it. A section that is neither has no rows to address and
-    comes back empty rather than raising: the reading that named it is refused
-    above, where the message can say which section and which entry.
-    """
-    if isinstance(held, dict):
-        return [(str(key), value) for key, value in held.items()]
-    if isinstance(held, list):
-        return [(str(at), value) for at, value in enumerate(held)]
-    return []
-
-
-def _cell(row: Any, column: int) -> str:
-    """The text of one row, whether or not the row has columns.
-
-    Most of the game's sections are rows of columns and the text is one of them.
-    A few are not: `Research` holds a separate list at every index and each
-    entry of that list is a whole sentence, so the row **is** the text and there
-    is no column to pick. Asking for one anyway would index a character.
-    """
-    if not isinstance(row, list):
-        return str(row)
-    return str(row[column]) if column < len(row) else ""
-
-
-def _resolved(reading: TextMarkReading, at: int) -> dict[tuple[str, int], str]:
-    """One reading as the substitution it makes, or nothing where it makes none."""
-    if reading.verdict is MarkVerdict.Says:
-        return {(reading.mark, at): reading.value}
-    if reading.verdict in KEPT:
-        return {(reading.mark, at): reading.mark}
-    return {}
-
-
-def _counted(reading: TextMarkReading, counted: int) -> TextMarkReading:
-    """A column or purpose reading as this capture holds it.
-
-    The declaration's `covers` is the newest capture's count and a ceiling on
-    every other; what a held reading carries is how many rows *this* capture
-    has, so an older capture does not claim rows it never shipped.
-    """
-    return reading.model_copy(update={"covers": counted})

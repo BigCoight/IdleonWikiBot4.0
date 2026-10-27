@@ -21,7 +21,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import (
     SHAPES,
@@ -31,6 +30,7 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
     NAMES,
     JellyObstructionRepo,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
 from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
 
 JO = "q._customBlock_JellyOperation"
@@ -170,7 +170,7 @@ def test_a_cell_past_the_owned_cap_is_kept_and_marked(build: BuildVersion) -> No
 @pytest.fixture(scope="module")
 def page(cut: Callable[..., Version]) -> dict[str, Any]:
     source = Source.for_version(cut())
-    rules = source.repo(published(JELLY_RULES)).row()
+    rules = source.repo(JellyRulesFacts).row()
     if rules is None:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
     return {"upgrades": jelly_operator.upgrade_rows(source, rules),

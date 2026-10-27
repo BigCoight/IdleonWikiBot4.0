@@ -41,10 +41,8 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world_3.construction.basic_cog_repo import (
     BasicCogBodyFacts,
@@ -70,6 +68,7 @@ from idleonwikibot.repos.world_3.construction.refinery_unlock_facts import (
 from idleonwikibot.repos.world_3.construction.tiny_cog_bonus_facts import (
     TinyCogBonusFacts,
 )
+from idleonwikibot.repos.world_3.construction.tiny_cog_roll_facts import TinyCogRollFacts
 from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
@@ -96,7 +95,7 @@ def _board(source: Source, kind: str) -> list[list[Any]]:
 
 
 def _tiny_cogs(source: Source) -> dict[str, Any]:
-    roll = source.repo(published(TINY_COG_ROLL)).row()
+    roll = source.repo(TinyCogRollFacts).row()
     roll = needs(roll, "the tiny_cog_roll code fact")
     bonuses: dict[int, dict[str, Any]] = {}
     for one in source.repo(TinyCogBonusFacts).as_list:
@@ -284,7 +283,7 @@ class Construction(Subject):
     def max_level_values(self) -> dict[str, Any]:
         """What raises each Construction tower's max level past its base, by base (``tower<base>``),
         with the towers each reaches (:mod:`core.wiki.max_levels`)."""
-        rules = self.source.repo(published(MAX_LEVEL_RULES)).row()
+        rules = self.source.repo(MaxLevelRulesFacts).row()
         if rules is None:
             return {}
         buildings = list(self.source.repo(ConstructionBuildingRepo).as_list)
@@ -298,14 +297,15 @@ class Construction(Subject):
             drawn, unread = drawn_calls(self.source, TOWER_MAX, calls)
             for one in group.sources:
                 if "atom" in one:
-                    atom = atoms[one["atom"]] if one["atom"] < len(atoms) else None
-                    sources.append({"name": said(atom.name) if atom else f"Atom {one['atom'] + 1}",
+                    at = int(one["atom"])
+                    atom = atoms[at] if at < len(atoms) else None
+                    sources.append({"name": said(atom.name) if atom else f"Atom {at + 1}",
                                     "system": "Atom Collider", "page": "Atom Collider",
                                     "perLevel": one["times"], "per": "atom level",
                                     "most": None if atom_most is None else one["times"] * atom_most})
                 elif "mastery" in one:
                     line = masteries.get(str(one["line"]))
-                    sources.append({"name": said(line.bonus).title() if line else f"Construct Mastery {one['line'] + 1}",
+                    sources.append({"name": said(line.bonus).title() if line else f"Construct Mastery {int(one['line']) + 1}",
                                     "system": "Construct Mastery", "page": "The Rift",
                                     "fixed": one["adds"], "most": one["adds"],
                                     **({"text": f"Reached at {line.level_required} total Construction levels"}
@@ -313,8 +313,8 @@ class Construction(Subject):
                 elif "later" in one:
                     sources.append({"name": "Later shrines", "system": "Spelunking", "page": "Spelunking",
                                     "fixed": one["later"], "most": one["later"],
-                                    "text": (f"Each shrine from the {one['from'] + 1}th on, while Spelunking currency "
-                                             f"{one['currency'] + 1} is more than its place past the {one['from']}th")})
+                                    "text": (f"Each shrine from the {int(one['from']) + 1}th on, while Spelunking currency "
+                                             f"{int(one['currency']) + 1} is more than its place past the {one['from']}th")})
             sources.extend(drawn)
             if unread:
                 self.source.version.problem(f"tower max level {group.base}: no game row for {', '.join(unread)}; left out")

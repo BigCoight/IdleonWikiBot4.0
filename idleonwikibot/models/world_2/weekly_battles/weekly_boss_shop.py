@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.base import column as at
+from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_2.weekly_battles.weekly_shop_section import (
     WeeklyShopSection,

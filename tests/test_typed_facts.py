@@ -9,14 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FACTS_SECTION, WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import FACTS_SECTION, WHOLE_FILE, Fact
 from idleonwikibot.core.extract.facts_pass import _merged
 from idleonwikibot.facts.registry import DuplicateFact, all_facts, discover
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.published import OneRowFacts
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
 
@@ -156,18 +156,25 @@ PUBLISHED = Fact(
     at=WHOLE_FILE,
     read=lambda node, source: {},
     gives=Published,
-    publish=OneRow("only", place=Place("Sneaking")),
 )
 
 
-def test_a_one_row_fact_publishes_a_repository_named_for_its_model(tmp_path: Path) -> None:
-    made = published(PUBLISHED)
-    assert made.__name__ == "PublishedFacts" and made.place == Place("Sneaking")
-    assert made.data_source() == "code" and published(PUBLISHED) is made
-    repo = made.load(_version(tmp_path, {"published": {"count": 2}}))
+class PublishedFacts(OneRowFacts[Published]):
+    source_fact = PUBLISHED
+    key = "only"
+    place = Place("Sneaking")
+
+
+def test_a_one_row_repository_holds_its_fact_s_record(tmp_path: Path) -> None:
+    assert PublishedFacts.data_source() == "code"
+    repo = PublishedFacts.load(_version(tmp_path, {"published": {"count": 2}}))
     assert repo.require("only") == Published(count=2)
+    assert repo.row() == Published(count=2)
 
 
-def test_published_repositories_are_in_the_registry() -> None:
-    names = {one.__name__ for one in all_repositories()}
-    assert {published(fact).__name__ for fact in all_facts() if fact.publish} <= names
+def test_every_fact_s_one_row_repository_is_in_the_registry() -> None:
+    from idleonwikibot.repos._core.published import OneRowFacts as Base
+
+    made = [one for one in all_repositories() if issubclass(one, Base)]
+    assert len(made) >= 43
+    assert all(one.source_fact in all_facts() for one in made)

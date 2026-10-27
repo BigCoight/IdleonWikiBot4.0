@@ -1754,7 +1754,7 @@ key = "idleonwikibot.subjects.world_3.equinox.equinox:NIGHTMARES"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.events.page:SHOP_PAGE"
+key = "idleonwikibot.subjects._core.editions:SHOP_PAGE"
 kind = "pending"
 
 [[constant]]
@@ -1771,7 +1771,7 @@ key = "idleonwikibot.subjects.world_5.gaming.gaming:BOG_LOG_CARDS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.world_5.gaming.gaming:UNBUYABLE"
+key = "idleonwikibot.subjects.world_5.gaming.superbits:UNBUYABLE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"

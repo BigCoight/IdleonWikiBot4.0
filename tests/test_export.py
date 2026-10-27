@@ -10,7 +10,8 @@ import pytest
 from idleonwikibot.core.export import run
 from idleonwikibot.core.export.json_export import compact, export_repository
 from idleonwikibot.core.export.run import export_all
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

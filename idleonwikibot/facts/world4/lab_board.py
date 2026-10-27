@@ -28,7 +28,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.core.extract.rule_expressions import find_branch
@@ -37,7 +36,6 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occu
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.links import climb, keyed_links, read_on
 from idleonwikibot.models.world_4.laboratory.lab_board import LabBoard
-from idleonwikibot.repos._core.places import Place
 
 COUNT = Int(0, 10**6)
 #: The block that answers ``Labb("Dist", kind, i)``.
@@ -233,5 +231,4 @@ LAB_BOARD = Fact(
     about="the Laboratory mainframe board's connection ranges, ring and placements",
     read=read_lab_board,
     gives=LabBoard,
-    publish=OneRow("board", place=Place("Laboratory")),
 )

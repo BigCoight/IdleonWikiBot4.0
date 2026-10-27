@@ -8,13 +8,12 @@ from typing import Any
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_appearance import NpcAppearance
 from idleonwikibot.models.npcs.npc_place import PlacementEvidence
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.npcs.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
@@ -31,7 +30,7 @@ def card_grants(source: Source) -> dict[str, dict[str, Any]]:
     the map's first platform (`EnemyRulesFacts`'s code drops). Elsewhere he hits
     for 999,999 instead.
     """
-    rules = source.repo(EnemyRules).only(published(ENEMY_RULES))
+    rules = source.repo(EnemyRules).only(EnemyRulesFacts)
     return {
         one.monster: {
             "card": source.card_name(one.item),

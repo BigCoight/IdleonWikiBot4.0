@@ -209,8 +209,8 @@ def test_a_drafted_fact_reads_its_own_test_bundle(tmp_path: Path, monkeypatch: p
     root = _root(tmp_path)
     drafted = new_fact.draft(root, "drafted_limit", "misc", "balls..._Come_back!", CODE, "a limit", "1.22")
     written = new_fact.write(drafted)
-    assert [one.name for one in written] == ["drafted_limit.py", "test_fact_drafted_limit.py"]
-    assert 'publish=OneRow("drafted_limit", place=Place(""))' in drafted.declaration
+    assert [one.name for one in written] == ["drafted_limit.py", "drafted_limit_record_facts.py", "test_fact_drafted_limit.py"]
+    assert written[1].parent.name == "_core" and 'place = Place("")' in drafted.repository
     # Imported under the name its test imports it by, then the test is run.
     spec = importlib.util.spec_from_file_location("idleonwikibot.facts.misc.drafted_limit", written[0])
     assert spec is not None and spec.loader is not None

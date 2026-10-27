@@ -101,7 +101,7 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
 
 
 def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import stat_names
+    from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_names
 
     # 1.23 takes the captains' loot bonus out of the additive bracket: `BoatValue` multiplies it
     # beside `LootMulti`, which holds the rest, so the multiplier has a name of its own.
@@ -113,7 +113,7 @@ def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) ->
 def test_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
     cut: Callable[..., Version],
 ) -> None:
-    from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import stat_names
+    from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_names
 
     by_name = {name: rule for rule, name in stat_names().items()}
     stats = Loader.for_version(cut()).get(StatBonusRepo).by_key

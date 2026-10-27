@@ -398,7 +398,7 @@ def _unread_columns(
 def _unnamed_columns(
     version: Version, reads: ColumnReads, previous: _Previous
 ) -> list[UnnamedColumn]:
-    from idleonwikibot.models._core.base import ASKED_KEY, COLUMN_KEY
+    from idleonwikibot.models._core.columns import ASKED_KEY, COLUMN_KEY
     from idleonwikibot.repos._core.registry import all_repositories
 
     found = []

@@ -11,12 +11,11 @@ next rarer, through the chance's own rule.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_2.arcade.omega_ball_drop import OmegaBallDrop
-from idleonwikibot.repos._core.places import Place
 
 OMEGA_BALL_DROP = Fact(
     name="omega_ball_drop",
@@ -39,5 +38,4 @@ OMEGA_BALL_DROP = Fact(
         record=lambda holes: dict(holes),
     ),
     gives=OmegaBallDrop,
-    publish=OneRow("omega_ball_drop", place=Place("Arcade")),
 )

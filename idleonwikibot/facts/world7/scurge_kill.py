@@ -6,12 +6,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.the_clamworks.scurge_kill import ScurgeKill
-from idleonwikibot.repos._core.places import Place
 
 SCURGE_KILL = Fact(
     name="scurge_kill",
@@ -27,5 +26,4 @@ SCURGE_KILL = Fact(
         record=lambda holes: dict(holes),
     ),
     gives=ScurgeKill,
-    publish=OneRow("scurge_kill", place=Place("The Clamworks")),
 )

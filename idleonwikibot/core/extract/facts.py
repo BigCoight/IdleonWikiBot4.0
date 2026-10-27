@@ -38,7 +38,7 @@ from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos._core.places import Place
+    pass
 
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -90,21 +90,6 @@ WHOLE_FILE = WholeFile()
 
 
 @dataclass(frozen=True, slots=True)
-class OneRow:
-    """Publish a fact as a repository of one row, with no class to write.
-
-    The fact's ``gives`` model is the row. The repository is named for the model,
-    ``<Model>Facts``, unless ``name`` says otherwise.
-    """
-
-    #: The row's key.
-    key: str
-    #: Its system, which also says where the export files it.
-    place: Place
-    name: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
 class Fact[M: BaseModel]:
     """One named record read out of the game's code.
 
@@ -124,8 +109,6 @@ class Fact[M: BaseModel]:
     #: ``RootModel`` where the record is a mapping keyed by data rather than
     #: by field names.
     gives: type[M]
-    #: Set to publish the fact as a repository of its own.
-    publish: OneRow | None = field(default=None)
     #: The first build whose code no longer holds the rule, where the game
     #: removed it. A refusal there is the removal, recorded as retired, not a
     #: break; the builds before it still read.

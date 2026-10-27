@@ -529,7 +529,7 @@ python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Co
 ```
 
 It writes the declaration, its record model, a one-row repository
-(`publish=OneRow(...)`) and a test. The draft's reader returns the code around
+(`OneRowFacts`, in `repos/_core/` until its place is chosen) and a test. The draft's reader returns the code around
 the string -- the largest expression holding it, at most 400 bytes -- as the
 record's one field, `code`; replace it with the values the game holds there.
 A string held more than once is refused, with each place listed. Otherwise copy

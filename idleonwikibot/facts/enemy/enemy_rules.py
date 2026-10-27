@@ -47,7 +47,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.core.extract.nodes import operator
@@ -62,7 +61,6 @@ from idleonwikibot.facts.shapes.anchors import (
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import climb, number_of, read_on
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
-from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number(-1e12, 1e12)
 COUNT = Int(0, 10**6)
@@ -317,5 +315,4 @@ ENEMY_RULES = Fact(
     about="the damage a monster deals, crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
     read=read_enemy_rules,
     gives=EnemyRules,
-    publish=OneRow("enemies", place=Place("Enemies")),
 )

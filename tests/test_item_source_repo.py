@@ -34,7 +34,8 @@ from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
 )
 from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
-from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _numbered, _unique
+from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _unique
+from idleonwikibot.repos.items.item_source_code import _numbered
 
 
 class _Version:

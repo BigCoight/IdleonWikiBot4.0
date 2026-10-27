@@ -16,7 +16,6 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.enemy.boss_rules import (
-    BOSS_RULES,
     _emperor_hit,
     _fights,
     _kills,
@@ -29,8 +28,8 @@ from idleonwikibot.models.enemies.bosses.boss_rules import (
     MeritGate,
     WorldBossSpawn,
 )
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
 GA = 'a.engine.getGameAttribute'
@@ -237,7 +236,7 @@ def test_a_kill_s_splices_are_its_crystal_first_and_its_reachable_merit_rows_las
 
 
 def test_reads_the_boss_rules(cut: Callable[..., Version]) -> None:
-    rules = published(BOSS_RULES).load(cut()).row()
+    rules = BossRulesFacts.load(cut()).row()
     assert rules is not None
     assert [one.damage_row for one in rules.fights] == [0, 1, 2, 2, 2, 2]
     assert rules.fight(4) is not None and rules.fight(4).health.times == [100, 2500, 1e6]

@@ -125,7 +125,8 @@ Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
 
 ```python
 # idleonwikibot/models/world6.py
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -456,7 +457,7 @@ is:
 ```python
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -487,7 +488,6 @@ TINY_COG_ROLL = Fact(
         record=_record,
     ),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )
 ```
 
@@ -499,8 +499,6 @@ TINY_COG_ROLL = Fact(
   of the bundle.
 - `gives` is the record's model. The extract stage validates every record
   against it and refuses, by name, one that does not fit.
-- `publish` makes the fact a repository of one row. Leave it out where a
-  repository builds rows from the record.
 - `read` is a shape (below) or, where no shape fits, a function of the pointed
   node and the bundle that returns the record. Both are the same declaration.
   **A shape first**: `/capture`, or one of the shapes below. A hand reader only
@@ -523,8 +521,19 @@ python -m idleonwikibot extract --version 1.22 --facts-only --only tiny_cog_roll
 `_customblocks.json`; the bundle's parse is most of the seven seconds. Without
 `--only`, `--facts-only` rereads every fact.
 
-**4. Export it.** `publish=OneRow(...)` made a repository named for the model,
-`TinyCogRollFacts`, with no class written:
+**4. Export it.** A repository of one row publishes the record, in its place:
+`repos/world_3/construction/tiny_cog_roll_facts.py`,
+
+```python
+class TinyCogRollFacts(OneRowFacts[TinyCogRoll]):
+    """``tiny_cog_roll``, published as one row, ``tiny_cogs``: ..."""
+
+    source_fact = TINY_COG_ROLL
+    key = "tiny_cogs"
+    place = Place("Construction")
+```
+
+Leave it out where a repository builds rows from the record (step 5).
 
 ```bash
 python -m idleonwikibot export --version 1.22 --only TinyCogRollFacts
@@ -546,8 +555,7 @@ writes `exported/1.22/repo/World 3/Construction/TinyCogRollFacts.json`:
 }
 ```
 
-Code that needs the class asks for it with the declaration:
-`source.repo(published(TINY_COG_ROLL)).row()` is the row, typed, or `None` for a
+`source.repo(TinyCogRollFacts).row()` is the row, typed, or `None` for a
 build older than the fact.
 
 **5. Or build rows from it.** A repository reads the record typed with

@@ -528,7 +528,7 @@ class _Names:
 
 def _model_source(spec: Spec, names: _Names) -> list[str]:
     """The generated model file, as lines."""
-    import_line = "from idleonwikibot.models._core.base import Model, column"
+    import_line = "from idleonwikibot.models._core.base import Model\nfrom idleonwikibot.models._core.columns import column"
     if names.helper != "column":
         import_line += " as at"
 

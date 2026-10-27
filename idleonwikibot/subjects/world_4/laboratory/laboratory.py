@@ -31,16 +31,17 @@ from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
-from idleonwikibot.facts.world4.lab_board import LAB_BOARD
-from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_4.cooking.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world_4.cooking.meals.cooking_meal_repo import CookingMealRepo
+from idleonwikibot.repos.world_4.laboratory.jewel_rules_facts import JewelRulesFacts
+from idleonwikibot.repos.world_4.laboratory.lab_board_facts import LabBoardFacts
 from idleonwikibot.repos.world_4.laboratory.lab_board_repo import LabBoardSpotRepo
 from idleonwikibot.repos.world_4.laboratory.lab_bonus_repo import LabBonusRepo
+from idleonwikibot.repos.world_4.laboratory.lab_bubble_levels_record_facts import (
+    LabBubbleLevelsRecordFacts,
+)
 from idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world_4.laboratory.laboratory_rules import LaboratoryRules
@@ -67,7 +68,7 @@ def _cost(source: Source, requirements: list[Any]) -> dict[str, Any]:
 
 
 def _node(source: Source) -> int:
-    rules = needs(source.repo(LaboratoryRules).only(published(JEWEL_RULES)), "the jewel_rules code fact")
+    rules = needs(source.repo(LaboratoryRules).only(JewelRulesFacts), "the jewel_rules code fact")
     return int(rules.node)
 
 
@@ -89,7 +90,7 @@ def _unlocked_by(source: Source) -> dict[str, str]:
 def _jewels(source: Source) -> list[dict[str, Any]]:
     """Each jewel; ``unlockedBy`` names the Tesseract upgrade that unlocks one the spinner does not sell."""
     unlocked = _unlocked_by(source)
-    rules = needs(source.repo(LaboratoryRules).only(published(JEWEL_RULES)), "the jewel_rules code fact")
+    rules = needs(source.repo(LaboratoryRules).only(JewelRulesFacts), "the jewel_rules code fact")
     node = source.repo(LabBonusRepo).as_list[rules.node]
     out = []
     for at, one in enumerate(source.repo(LabJewelRepo).as_list):
@@ -116,7 +117,7 @@ BOARD_MARGIN, BOARD_STEP = 24, 100
 
 def board(source: Source) -> dict[str, Any]:
     """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
-    layout = needs(source.repo(LaboratoryRules).only(published(LAB_BOARD)), "the lab_board code fact")
+    layout = needs(source.repo(LaboratoryRules).only(LabBoardFacts), "the lab_board code fact")
     spots = source.repo(LabBoardSpotRepo).as_list
     files = {"node": lab_board.mainframe_file, "jewel": lab_board.mainframe_file}
     halves = {"node": layout.node_frame, "jewel": layout.jewel_offset}
@@ -172,7 +173,7 @@ def both(text: str, value: float, with_node: float) -> str:
 
 def _bubble_picks(source: Source) -> dict[str, dict[str, Any]]:
     """The node that levels bubbles each day, by name: how many and which (`lab_bubble_levels`)."""
-    picks = source.repo(LaboratoryRules).only(published(LAB_BUBBLE_LEVELS))
+    picks = source.repo(LaboratoryRules).only(LabBubbleLevelsRecordFacts)
     if picks is None:
         return {}
     node = spaced(source.repo(LabBonusRepo).as_list[picks.node].name)

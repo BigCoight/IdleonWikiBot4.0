@@ -16,14 +16,13 @@ no promotion text carries its ``}`` mark.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_7.the_clamworks.clamworks_class_exp import (
     ClamworksClassExp,
 )
-from idleonwikibot.repos._core.places import Place
 
 #: The rule is in the class EXP total; the promotions screen shows the same
 #: rule, and the two must agree.
@@ -40,6 +39,5 @@ CLAMWORKS_CLASS_EXP = Fact(
         holes={"per": Number(0, 1000), "above": Number(0, 1000)},
     ),
     gives=ClamworksClassExp,
-    publish=OneRow("clamworks", place=Place("The Clamworks")),
     retired_in="1.23",
 )

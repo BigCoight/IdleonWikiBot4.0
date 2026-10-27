@@ -11,7 +11,6 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS, MARBLE_DROPS
 from idleonwikibot.facts.world7.table_rules import ARMORY_COST
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world_6.royal_armory.armory_fills import ArmoryFills
@@ -19,10 +18,11 @@ from idleonwikibot.models.world_6.royal_armory.outpost_command_rank import (
     OutpostCommandRank,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_1.statues.statue import Statue
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.world_6.royal_armory.armory_fills_facts import ArmoryFillsFacts
 from idleonwikibot.repos.world_6.royal_armory.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.world_6.royal_armory.marble_drops_facts import MarbleDropsFacts
 from idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts import (
     OutpostCommandRankFacts,
 )
@@ -94,7 +94,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     of the order, with the order's length and a glorified outpost's extra unit.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
-    fills = source.repo(RoyalArmoryRules).only(published(ARMORY_FILLS))
+    fills = source.repo(RoyalArmoryRules).only(ArmoryFillsFacts)
     ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
@@ -156,7 +156,7 @@ MARBLE_ROW = 41
 def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:
     """Each marble the kingdom's maps drop, its world and its base chance, and
     the early boost, for the Royal Marble card; nothing on a build without them."""
-    drops = source.repo(RoyalArmoryRules).only(published(MARBLE_DROPS))
+    drops = source.repo(RoyalArmoryRules).only(MarbleDropsFacts)
     if fills is None or drops is None:
         return {}
     statues = source.repo(Statue)

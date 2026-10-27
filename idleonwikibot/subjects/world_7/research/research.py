@@ -25,18 +25,19 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.research.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_5.the_caverns.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
     ResearchGridBonusRepo,
+)
+from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
+    ResearchGridFillsFacts,
 )
 from idleonwikibot.repos.world_7.research.research_lens_fill_repo import (
     ResearchLensFillRepo,
@@ -80,7 +81,7 @@ def grid_text(square: ResearchGridBonus, fills: ResearchGridFills) -> str:
 def grid(source: Source) -> dict[str, Any]:
     """The grid's shape and every named square, with its filled text and what it
     leaves out. Empty on a build extracted before the grid's fills were read."""
-    found = source.repo(published(RESEARCH_GRID_FILLS)).row()
+    found = source.repo(ResearchGridFillsFacts).row()
     if found is None:
         return {}
     talents = source.repo(LegendTalentRepo).as_list

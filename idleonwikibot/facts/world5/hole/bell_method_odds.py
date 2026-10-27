@@ -8,12 +8,11 @@ so on; an upgrade raises it, never past ``most``.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 
 class BellMethodOddsRecord(Model):
@@ -34,5 +33,4 @@ BELL_METHOD_ODDS = Fact(
         holes={"base": Chance(), "per": Number(0, 100), "most": Chance()},
     ),
     gives=BellMethodOddsRecord,
-    publish=OneRow("odds", place=Place("The Caverns", "The Bell")),
 )

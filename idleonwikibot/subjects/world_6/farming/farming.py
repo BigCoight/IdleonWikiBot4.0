@@ -44,13 +44,11 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
-from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.farming.medal_seeds import MedalSeeds
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.plumbing.rules.organic_labels_facts import OrganicLabelsFacts
 from idleonwikibot.repos.world_6.farming.exotic_market.exotic_market_upgrade_repo import (
     ExoticMarketUpgradeRepo,
 )
@@ -62,6 +60,7 @@ from idleonwikibot.repos.world_6.farming.farming_seed_repo import FarmingSeedRep
 from idleonwikibot.repos.world_6.farming.land_ranks.farming_land_rank_upgrade_repo import (
     FarmingLandRankUpgradeRepo,
 )
+from idleonwikibot.repos.world_6.farming.medal_seeds_facts import MedalSeedsFacts
 from idleonwikibot.repos.world_6.farming.stickers.farming_event_sticker_repo import (
     FarmingEventStickerRepo,
 )
@@ -120,7 +119,7 @@ def market_cost_formula(source: Source, position: int, cost: float, growth: floa
 def _medal_lore(source: Source) -> dict[str, str | None] | None:
     """The Spelunking tunnel whose lore boss opens Medal seeds (`MEDAL_SEEDS`), and that boss: the
     tunnel's discovery at its boss depth."""
-    found = source.repo(published(MEDAL_SEEDS)).row()
+    found = source.repo(MedalSeedsFacts).row()
     tunnels = source.repo(SpelunkingTunnelRepo).as_list
     if found is None or found.tunnel >= len(tunnels):
         return None
@@ -152,7 +151,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     crops = source.repo(FarmingCropRepo).as_list
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
     medal = _medal_lore(source)
-    picker = source.repo(published(MEDAL_SEEDS)).row()
+    picker = source.repo(MedalSeedsFacts).row()
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
@@ -281,7 +280,7 @@ class Farming(Subject):
     def organic_values(self) -> dict[str, Any]:
         """What an Organic Label multiplies a labelled Exotic Market upgrade's bonus and its
         levels a purchase by; nothing on a build without the labels."""
-        found = self.source.repo(published(ORGANIC_LABELS)).row()
+        found = self.source.repo(OrganicLabelsFacts).row()
         return {"bonus": found.bonus, "levels": found.levels} if found is not None else {}
 
     def _found(self) -> dict[str, Any]:

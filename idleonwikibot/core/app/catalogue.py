@@ -26,10 +26,9 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import INDEX_FILE
-from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import folder_of
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos._core.published import OneRowFacts
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: Where the wiki's Python lives; a file here that names a repository reads it.
@@ -129,16 +128,12 @@ def _wiki_identifiers(root: Path) -> dict[str, set[str]]:
 
 
 def _declarations() -> dict[str, str]:
-    """``published repository's name -> the module-level name its fact has``."""
+    """``a fact's repository's name -> the name its module imports the fact by``."""
     named: dict[str, str] = {}
-    for fact in all_facts():
-        if fact.publish is None:
-            continue
-        module = sys.modules.get(fact.read.__module__)
-        for name, value in vars(module).items() if module else ():
-            if value is fact:
-                named[published(fact).__name__] = name
-                break
+    for cls in all_repositories():
+        if issubclass(cls, OneRowFacts):
+            module = sys.modules[cls.__module__]
+            named[cls.__name__] = next(name for name, value in vars(module).items() if value is cls.source_fact)
     return named
 
 
@@ -146,7 +141,7 @@ def _declarations() -> dict[str, str]:
 def entries() -> dict[str, Entry]:
     """Every repository, by class name."""
     declared = _declarations()
-    facts = {published(fact).__name__: fact.name for fact in all_facts() if fact.publish is not None}
+    facts = {cls.__name__: cls.source_fact.name for cls in all_repositories() if issubclass(cls, OneRowFacts)}
     identifiers = _wiki_identifiers(paths.REPO_ROOT / "idleonwikibot")
     found: dict[str, Entry] = {}
     for cls in all_repositories():

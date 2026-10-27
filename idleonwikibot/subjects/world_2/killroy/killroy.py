@@ -24,17 +24,18 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.killroy_shop_limits import KILLROY_SHOP_LIMITS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer import (
     KillroyShopBonus,
     KillroySkullShopOffer,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts import (
     KillroyRoomUpgradeFacts,
+)
+from idleonwikibot.repos.world_2.killroy.killroy_shop_limit_record_facts import (
+    KillroyShopLimitRecordFacts,
 )
 from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo import (
     KillroySkullShopRepo,
@@ -83,7 +84,7 @@ def shop_bonus(bonus: KillroyShopBonus) -> dict[str, Any]:
 
 
 def offer_row(source: Source, offer: KillroySkullShopOffer) -> dict[str, Any]:
-    limit = source.repo(published(KILLROY_SHOP_LIMITS)).row()
+    limit = source.repo(KillroyShopLimitRecordFacts).row()
     return {
         "offer": offer.offer,
         "tier": offer.tier,

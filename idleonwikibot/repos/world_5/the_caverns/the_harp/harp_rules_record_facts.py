@@ -1,0 +1,17 @@
+"""The ``harp_rules`` code fact as a repository of one row."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES, HarpRulesRecord
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.published import OneRowFacts
+
+
+class HarpRulesRecordFacts(OneRowFacts[HarpRulesRecord]):
+    """``harp_rules``, published as one row, ``harp``: how the Harp's note strings share their notes
+    and how its opal chance falls.
+    """
+
+    source_fact = HARP_RULES
+    key = "harp"
+    place = Place("The Caverns", "The Harp")

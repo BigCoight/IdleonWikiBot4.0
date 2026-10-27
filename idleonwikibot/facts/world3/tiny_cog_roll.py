@@ -18,13 +18,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
-from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -88,5 +87,4 @@ TINY_COG_ROLL = Fact(
         for choice, chosen in CHOICES
     )),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )

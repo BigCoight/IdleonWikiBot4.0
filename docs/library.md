@@ -261,8 +261,6 @@ What the package already holds, by need. Search this before writing a helper: a 
 
 ## Models, repositories and subjects
 
-- `column` (`models._core.base`): Bind a field to a position in a space-separated game row
-- `held` (`models._core.base`): Bind a nested model to the columns its own fields come from
 - class `RowWidthError` (`models._core.base`): A game row was not the width its model expects
 - class `Model` (`models._core.base`): Base for every game data model
 - class `Repository` (`repos._core.base`): Builds models for one kind of game data
@@ -287,7 +285,7 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `FactMissing` (`core.wiki.subject`): A page cannot be built because a code fact (or a rule) it needs is missing from the build
 - `needs` (`core.wiki.subject`): ``value``, or ``FactMissing`` naming ``what`` when the build holds none (None or an empty list)
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
-- `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by module name
+- `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
 - class `DataPage` (`core.wiki.data_page`): One page this project owns, and where it goes
 - `layouts` (`core.wiki.module_layout`): Each table's layout: its declaration without the data, in the module's names
 - `headings_from_data` (`core.wiki.module_layout`): The ids of a table's columns whose heading the subject computes from its rows: written into a first version as the build had it, to be read from the table's values instead

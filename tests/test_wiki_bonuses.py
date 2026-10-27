@@ -17,16 +17,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.all_systems.bonuses import (
-    System,
-    _Bonus,
-    _curve,
-    _distinct,
-    _named,
-    _payload,
-    bonus_systems,
-    place_label,
-)
+from idleonwikibot.subjects._core.bonus_curves import row_curve
+from idleonwikibot.subjects._core.bonus_entries import BonusKey, _distinct
+from idleonwikibot.subjects._core.bonus_systems import System, bonus_systems, named
+from idleonwikibot.subjects.all_systems.bonus_list import place_label
+from idleonwikibot.subjects.all_systems.bonuses import _payload
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
 
@@ -40,15 +35,15 @@ def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
 def test_a_name_is_written_from_the_rows_fields() -> None:
     system = System("RiftSkillMasteryFacts", "Skill Mastery",
                     name="Skill Mastery: {skillWord} {levelRequired}", case="title")
-    assert _named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
+    assert named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
         "Skill Mastery: Mining 200")
 
 
 def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     # A post office box is three bonuses, one per slot; two ballots are told
     # apart by the stat each feeds, which is how a list names the one it means.
-    box = [_Bonus("PostOfficeBoxUpgradeRepo", "Dwarven Supplies", slot, "") for slot in (0, 2)]
-    ballots = [_Bonus("BallotBonusRepo", "7", None, "a"), _Bonus("BallotBonusRepo", "8", None, "b")]
+    box = [BonusKey("PostOfficeBoxUpgradeRepo", "Dwarven Supplies", slot, "") for slot in (0, 2)]
+    ballots = [BonusKey("BallotBonusRepo", "7", None, "a"), BonusKey("BallotBonusRepo", "8", None, "b")]
     drawn = {one: {"base": "Dwarven Supplies"} for one in box}
     drawn.update({one: {"base": "Bonus Ballot"} for one in ballots})
     feeds = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
@@ -60,9 +55,9 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
 def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
     bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
     card = System("CardRepo", "Cards", curve="bonus", counter="tier")
-    assert _curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None) == {
+    assert row_curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None) == {
         "kind": "decay", "x1": 50, "x2": 100}
-    assert _curve(card, {"bonus": 5}, None) == {"kind": "add", "per": 5, "counter": "tier"}
+    assert row_curve(card, {"bonus": 5}, None) == {"kind": "add", "per": 5, "counter": "tier"}
 
 
 def test_every_system_names_a_repository_once() -> None:
@@ -298,9 +293,9 @@ def test_a_name_an_article_uses_stays_with_the_bonus_the_formula_reads() -> None
     # A helmet's misc text is read by Class EXP, its STR by the equipment total:
     # the first keeps the item's name and the second is "(Stats)". A talent that
     # raises a max level keeps its name beside the second effect it adds to STR.
-    read = _Bonus("ItemRepo", "EquipmentHats61", None, "15% XP From Monsters")
-    worn = _Bonus("ItemRepo", "EquipmentHats61", None, "")
-    alone = _Bonus("ItemRepo", "EquipmentHats1", None, "")
+    read = BonusKey("ItemRepo", "EquipmentHats61", None, "15% XP From Monsters")
+    worn = BonusKey("ItemRepo", "EquipmentHats61", None, "")
+    alone = BonusKey("ItemRepo", "EquipmentHats1", None, "")
     drawn = {one: {"base": "Hat"} for one in (read, worn)}
     drawn[alone] = {"base": "Cap"}
     feeds = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}

@@ -6,7 +6,8 @@ from typing import Self
 
 from pydantic import model_validator
 
-from idleonwikibot.models._core.base import Model, column
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
 
 #: What the game writes in the upgrade's price column for a companion it does
