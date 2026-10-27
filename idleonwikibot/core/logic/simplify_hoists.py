@@ -216,16 +216,6 @@ def _times(statements: list[Statement], path: str) -> int:
     return "\n".join(_render(statements)).count(path)
 
 
-def _container_reads(text: str) -> list[str]:
-    """Every `root.path[...]` read, with its subscripts balanced."""
-    found: list[str] = []
-    for match in _READ_HEAD.finditer(text):
-        end = _read_end(text, match.end() - 1)
-        if end > match.start():
-            found.append(text[match.start() : end])
-    return found
-
-
 #: A pure call sitting immediately in front of a read, so the unit can take it
 #: in. `AFKcode.AnvilPA` spells `floor(save.AnvilPAselect[index])` sixteen
 #: times: naming the read alone hoists the inner 24 characters and leaves

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.server.bridge import answered_by
-from idleonwikibot.core.server.snapshot import Snapshot, firebase_path, newest
+from idleonwikibot.core.server.snapshot import Snapshot, firebase_path
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,12 +55,3 @@ def from_snapshot(snapshot: Snapshot, root: Path) -> Bridge:
         documents=snapshot.decoded(),
         taken=snapshot.to_json()["taken"],
     )
-
-
-def newest_bridge(root: Path, bundle: str | None = None) -> Bridge:
-    """The bridge from the newest snapshot, or the newest taken against one bundle.
-
-    Raises:
-        NoSnapshot: If the server archive holds none.
-    """
-    return from_snapshot(newest(root, bundle), root)

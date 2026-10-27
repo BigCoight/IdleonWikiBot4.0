@@ -220,10 +220,6 @@ class Corpus:
             )
         )
 
-    def sections_of_length(self, count: int) -> tuple[str, ...]:
-        """Every shipped section with this many rows, for a report's own use."""
-        return tuple(sorted(self._by_length.get(count, ())))
-
     def slots_of_length(self, count: int, sharing: str) -> tuple[str, ...]:
         """Save slots holding a list of this size, inside a similarly named container.
 

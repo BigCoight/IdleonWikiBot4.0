@@ -9,6 +9,8 @@ paths:
 
 **Seam:** a shape (`facts/shapes/`) declares where a value sits in the game's code; a hand reader exists only where no shape fits, and builds its record through `core/extract/code_literals.py` and `core/extract/nodes.py` (`text`, `own_text`, `field`, `operator`, `call_arguments`, `unwrapped`, `walk`). A rule's formula is read with `core/logic/run_rule.py`, never with a regex over code.
 
+**Before writing a helper:** search `docs/library.md` (every shared function by need). A copy of one fails `tests/test_banned_patterns.py`, `tests/test_identical_functions.py` or `tests/test_package_habits.py`, each naming the helper to use.
+
 **Check:** `facts-history` (about an hour) before `test_fact_invariants` passes after a change to `facts/`, `models/`, `core/extract` or `core/logic`.
 
 - New fact: `python -m idleonwikibot new-fact`; the record is typed, and a missing anchor raises `FactNotFound`, never a guess.
