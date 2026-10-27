@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
-from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 
 
 class BoxCounter(Model):

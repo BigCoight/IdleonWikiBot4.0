@@ -13,7 +13,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES, FriendCurve
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.friend_bonuses import FriendBonuses, worth
+from idleonwikibot.subjects.account.friends.friend_bonuses import FriendBonuses, worth
 
 ARM = "{n}==t?{base}*Math.min(1.5,.25+Math.min(3e4,Math.max(0,i))/(Math.min(3e4,Math.max(0,i))+12e3)*1.5)"
 NAMES = '"{%_Total_Damage,{%_Class_EXP_gain,{%_filler"'
@@ -75,7 +75,7 @@ def test_each_bonus_is_dated_by_the_builds_that_offered_it(cut: Callable[..., Ve
 
 
 def test_a_listing_names_the_last_reading_that_held_a_bonus_and_the_first_after_it_that_did_not() -> None:
-    from idleonwikibot.subjects.friend_bonuses import _listing
+    from idleonwikibot.subjects.account.friends.friend_bonuses import _listing
 
     readings = [("2026-09-28", {0, 6}), ("2026-10-14", {0, 5}), ("2026-10-16", {0, 5})]
     assert _listing(readings, 6) == ("2026-09-28", "2026-10-14")

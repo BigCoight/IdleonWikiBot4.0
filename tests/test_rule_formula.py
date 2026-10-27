@@ -36,16 +36,16 @@ from idleonwikibot.subjects import (
     farming,
     grimoire,
     minehead,
-    minigames,
     orion,
     poppy,
     royal_armory,
     sneaking,
     sushi_station,
     tesseract,
-    upgrade_vault,
     windwalker,
 )
+from idleonwikibot.subjects.account.minigames import minigames
+from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.caverns import camp, workshop
 from idleonwikibot.subjects.spelunking import shop
 

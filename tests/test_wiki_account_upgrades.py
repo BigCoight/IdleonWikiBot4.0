@@ -11,16 +11,16 @@ from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.guild_bonuses.guild_giftbox_facts import (
+    GuildGiftboxFacts,
+)
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.weeklyboss.weekly_shop_pick_facts import WeeklyShopPickFacts
-from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
-from idleonwikibot.subjects import (
-    arcade,
-    tome,
-)
-from idleonwikibot.subjects.guilds import Guilds
-from idleonwikibot.subjects.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects import arcade
+from idleonwikibot.subjects.account.guild_bonuses.guilds import Guilds
+from idleonwikibot.subjects.account.tome import tome
+from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import UpgradeVault
 from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 

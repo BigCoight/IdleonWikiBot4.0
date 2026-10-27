@@ -8,8 +8,8 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import limited_specials
-from idleonwikibot.subjects.limited_specials import LimitedSpecials
+from idleonwikibot.subjects.account.gem_shop import limited_specials
+from idleonwikibot.subjects.account.gem_shop.limited_specials import LimitedSpecials
 
 
 def test_the_subject_is_declared_once() -> None:

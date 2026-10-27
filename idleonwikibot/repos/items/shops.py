@@ -16,6 +16,10 @@ from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 
 if TYPE_CHECKING:
+    from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
+    from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+        TaskShopUpgradeRepo,
+    )
     from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import (
         DungeonFlurboShopRepo,
     )
@@ -24,9 +28,7 @@ if TYPE_CHECKING:
     )
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
-    from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
     from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-    from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
     from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
     from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
         AlchemyLiquidShopCostRepo,

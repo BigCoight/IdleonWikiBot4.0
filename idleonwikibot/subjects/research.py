@@ -31,8 +31,8 @@ from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo

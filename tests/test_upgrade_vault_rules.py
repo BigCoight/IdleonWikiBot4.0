@@ -17,8 +17,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts.misc.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.subjects.upgrade_vault import UpgradeVault, total_cost
+from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import (
+    UpgradeVault,
+    total_cost,
+)
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
 UV = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.UpgradeVault[0|t][5])'
@@ -93,7 +96,7 @@ def test_what_raises_each_upgrade_agrees_with_the_upgrades_none_of_it_reaches(ne
 def test_the_most_rule_lists_upgrades_the_vault_holds(newest: Callable[[], Version]) -> None:
     from idleonwikibot.facts.misc.max_level_rules import VAULT_MOST_RULE
     from idleonwikibot.repos._core.published import published
-    from idleonwikibot.repos.misc.upgrades.vault_most_upgrade_repo import (
+    from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
         UPGRADES,
         VaultMostUpgradeRepo,
     )

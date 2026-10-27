@@ -14,11 +14,11 @@ import pytest
 
 from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
-from idleonwikibot.models.misc.companion_odds import CompanionOdds
-from idleonwikibot.models.misc.companion_pool import CompanionPool
+from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
+from idleonwikibot.models.account.pets.companion_odds import CompanionOdds
+from idleonwikibot.models.account.pets.companion_pool import CompanionPool
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import companion
+from idleonwikibot.subjects.account.pets import companion
 
 
 class TestAPoolKnowsItsBands:
@@ -132,7 +132,7 @@ class TestThePagesThisProjectOwns:
         # 81 of the 175 rows carry the developer's own sentence saying they are
         # not in the game. Publishing those would put companions on the wiki
         # that nobody can obtain, and the wiki lists none of them either.
-        from idleonwikibot.subjects.companion import SHELVED
+        from idleonwikibot.subjects.account.pets.companion import SHELVED
 
         assert SHELVED == "Not officially in the game and may never be"
 

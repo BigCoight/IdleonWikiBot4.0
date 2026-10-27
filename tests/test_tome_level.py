@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.store.labels import OLD_SERIES, parse
-from idleonwikibot.subjects.tome import tome_level
+from idleonwikibot.subjects.account.tome.tome import tome_level
 
 #: Where `logic --markdown` leaves the rewritten rules.
 RULES = Path("generated/exported")

@@ -83,7 +83,7 @@ def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
 
 
 def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster(tmp_path: Path) -> None:
-    from idleonwikibot.subjects.tournament import raid_seasons
+    from idleonwikibot.subjects.account.tournament.tournament import raid_seasons
 
     def day(number: int, season: str, loot: list[str]) -> dict[str, Any]:
         return {"day": number, "at": "2026-10-14T06:47:34Z", "season": season, "eos": 1792353600 + int(season),
@@ -103,7 +103,7 @@ def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
     from idleonwikibot.models.plumbing.server.leaderboard_history import (
         LeaderboardHistory,
     )
-    from idleonwikibot.subjects.leaderboards import Leaderboards
+    from idleonwikibot.subjects.account.tournament.leaderboards import Leaderboards
 
     def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:
         return LeaderboardHistory(board="T0", kind="tournament", index=0, day=day, place=number, name=name,
@@ -119,7 +119,7 @@ def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
 
 
 def test_a_duel_is_won_by_power_over_combined_power() -> None:
-    from idleonwikibot.subjects.raid_odds import win_chance
+    from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
 
     assert win_chance(150, 1, [50]) == 0.75
     assert win_chance(100, 1, [100]) == 0.5
@@ -130,7 +130,7 @@ def test_a_duel_is_won_by_power_over_combined_power() -> None:
 
 
 def test_a_win_is_surer_with_more_power_and_a_longer_roster_is_harder() -> None:
-    from idleonwikibot.subjects.raid_odds import win_chance
+    from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
 
     assert win_chance(4000, 20, [130.0] * 12) < win_chance(8000, 20, [130.0] * 12)
     assert win_chance(4000, 20, [130.0] * 24) < win_chance(4000, 20, [130.0] * 12)

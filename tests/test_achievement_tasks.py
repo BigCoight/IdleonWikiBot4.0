@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.tasks import Tasks
+from idleonwikibot.subjects.account.tasks.tasks import Tasks
 
 LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t]'
         '&&"FILLERZZZ_ACH"!=a.engine.getGameAttribute("CustomLists").h.RegAchieves[t][0]'

@@ -26,7 +26,9 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
+from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
+    ArcaneCrystalStepFacts,
+)
 from idleonwikibot.repos.talents.classes.master_class_task_facts import (
     MasterClassTaskFacts,
 )

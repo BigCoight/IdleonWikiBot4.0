@@ -43,7 +43,7 @@ from idleonwikibot.core.extract.facts import (
     walk,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, occurrences
-from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
+from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.repos._core.places import Place
 
 #: The array the companion screen pushes one weight per companion onto.

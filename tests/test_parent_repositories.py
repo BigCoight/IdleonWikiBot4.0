@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.dungeons.dungeon_item_repo import DungeonItemRepo
-from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_trial_repo import WorshipTrialRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo

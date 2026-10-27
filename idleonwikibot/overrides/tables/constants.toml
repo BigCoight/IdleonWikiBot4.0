@@ -346,9 +346,9 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.achievement_repo:PER_WORLD"
+key = "idleonwikibot.repos.account.achievements.achievement_repo:PER_WORLD"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.achievement_repo:AchievementRepo"
+check = "idleonwikibot.repos.account.achievements.achievement_repo:AchievementRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
@@ -363,11 +363,11 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.character_slot_repo:NEVER"
+key = "idleonwikibot.repos.account.character_slots.character_slot_repo:NEVER"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.companion_food_facts:MOST_BOXES"
+key = "idleonwikibot.repos.account.pets.companion_food_facts:MOST_BOXES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -377,7 +377,7 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.darts_wind_facts:HITS_RUN"
+key = "idleonwikibot.repos.account.minigames.darts_wind_facts:HITS_RUN"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -455,25 +455,25 @@ check = "idleonwikibot.repos.enemies.giant_monster_chance_repo:GiantMonsterChanc
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.guild_icon_repo:COLOURS"
+key = "idleonwikibot.repos.account.guild_bonuses.guild_icon_repo:COLOURS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.guild_icon_repo:FIRST"
+key = "idleonwikibot.repos.account.guild_bonuses.guild_icon_repo:FIRST"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.guild_icon_repo:LAST"
+key = "idleonwikibot.repos.account.guild_bonuses.guild_icon_repo:LAST"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.guild_icon_repo:SHAPE"
+key = "idleonwikibot.repos.account.guild_bonuses.guild_icon_repo:SHAPE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -680,85 +680,85 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:DESCRIPTION"
+key = "idleonwikibot.repos.account.tasks.task_repo:DESCRIPTION"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:FULL_WIDTH"
+key = "idleonwikibot.repos.account.tasks.task_repo:FULL_WIDTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:LEVEL_TEXT"
+key = "idleonwikibot.repos.account.tasks.task_repo:LEVEL_TEXT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:NAME"
+key = "idleonwikibot.repos.account.tasks.task_repo:NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:POINTS_BASE"
+key = "idleonwikibot.repos.account.tasks.task_repo:POINTS_BASE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.task_repo:SECOND_LINE"
+key = "idleonwikibot.repos.account.tasks.task_repo:SECOND_LINE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:DECIMAL_DISPLAY"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:DECIMAL_DISPLAY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:DESCRIPTION"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:DESCRIPTION"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:KEY_QUANTITY"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:KEY_QUANTITY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:NAME"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:SCALING"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:SCALING"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:SCORE_LINE"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:SCORE_LINE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tome_line_repo:TOTAL_VALUE"
+key = "idleonwikibot.repos.account.tome.tome_line_repo:TOTAL_VALUE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.tournament_division_repo:NAMES"
+key = "idleonwikibot.repos.account.tournament.tournament_division_repo:NAMES"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1725,11 +1725,11 @@ kind = "wiki-choice"
 note = "how many monsters a row of the wiki's wave table holds, as the waves screen lays them out"
 
 [[constant]]
-key = "idleonwikibot.subjects.companion:NOT_FOR_SALE"
+key = "idleonwikibot.subjects.account.pets.companion:NOT_FOR_SALE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.companion_repo:CompanionRepo"
+repo = "idleonwikibot.repos.account.pets.companion_repo:CompanionRepo"
 field = "upgrade_cost"
 sentinels = [9999]
 
@@ -1780,11 +1780,11 @@ field = "cost_exponent"
 sentinels = [150]
 
 [[constant]]
-key = "idleonwikibot.subjects.gemshop:UNLIMITED"
+key = "idleonwikibot.subjects.account.gem_shop.gemshop:UNLIMITED"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.misc.gem_shop_item_repo:GemShopItemRepo"
+repo = "idleonwikibot.repos.account.gem_shop.gem_shop_item_repo:GemShopItemRepo"
 field = "max_purchases"
 sentinels = [100000]
 
@@ -1798,7 +1798,7 @@ field = "max_level"
 sentinels = [999999]
 
 [[constant]]
-key = "idleonwikibot.subjects.guilds:WEEKLY_GP"
+key = "idleonwikibot.subjects.account.guild_bonuses.guilds:WEEKLY_GP"
 kind = "pending"
 
 [[constant]]
@@ -1855,7 +1855,7 @@ kind = "bot-parameter"
 note = "the pixel step the drawn board widths round to"
 
 [[constant]]
-key = "idleonwikibot.subjects.leaderboards:GRAPH_FROM"
+key = "idleonwikibot.subjects.account.tournament.leaderboards:GRAPH_FROM"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1881,12 +1881,12 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.pet_mart:BUNDLE_CENTS"
+key = "idleonwikibot.subjects.account.pet_mart.pet_mart:BUNDLE_CENTS"
 kind = "wiki-choice"
 note = "the cents the wiki writes for a bundle price the panel shows as dollars and a `*`"
 
 [[constant]]
-key = "idleonwikibot.subjects.pet_mart:GRAPH_FROM"
+key = "idleonwikibot.subjects.account.pet_mart.pet_mart:GRAPH_FROM"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1984,11 +1984,11 @@ field = "max_level"
 sentinels = [9999]
 
 [[constant]]
-key = "idleonwikibot.subjects.tasks:TASKS_PER_WORLD"
+key = "idleonwikibot.subjects.account.tasks.tasks:TASKS_PER_WORLD"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.tasks:UNLOCKS_FOR_TABS"
+key = "idleonwikibot.subjects.account.tasks.tasks:UNLOCKS_FOR_TABS"
 kind = "pending"
 
 [[constant]]
@@ -2001,17 +2001,17 @@ field = "max_level"
 sentinels = [999999]
 
 [[constant]]
-key = "idleonwikibot.subjects.tournament:LEAST_SHOWN"
+key = "idleonwikibot.subjects.account.tournament.tournament:LEAST_SHOWN"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.tournament:PET_COUNTS"
+key = "idleonwikibot.subjects.account.tournament.tournament:PET_COUNTS"
 kind = "bot-parameter"
 note = "the numbers of pets the win chances are sampled at"
 
 [[constant]]
-key = "idleonwikibot.subjects.tournament:TOTAL_POWERS"
+key = "idleonwikibot.subjects.account.tournament.tournament:TOTAL_POWERS"
 kind = "bot-parameter"
 note = "the totals of pet power the win chances are sampled at"
 

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.models.misc.roll_outcome import AccountTest
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import AccountTest
 
 #: A half-open span of whole counts; ``None`` as the end is unbounded.
 Span = tuple[int, int | None]

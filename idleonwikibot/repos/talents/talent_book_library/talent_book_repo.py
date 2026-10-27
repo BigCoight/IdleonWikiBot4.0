@@ -65,6 +65,10 @@ from idleonwikibot.repos._core.drop_tables import DropTableReads
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import code_grant_names
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+    TaskShopUpgradeRepo,
+)
+from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
@@ -77,8 +81,6 @@ from idleonwikibot.repos.items.item_source_repo import (
     SCENES_SECTION,
     rolled_chance,
 )
-from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
-from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (

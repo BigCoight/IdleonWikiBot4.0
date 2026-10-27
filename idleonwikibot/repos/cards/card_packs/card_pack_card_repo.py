@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 from idleonwikibot.models.cards.card_packs.card_pack_card import CardPackCard
-from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place

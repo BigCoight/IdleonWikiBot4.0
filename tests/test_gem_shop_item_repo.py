@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 
 
 def purchase(name: str, cost: str, x1: str) -> list[str]:

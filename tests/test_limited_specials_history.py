@@ -17,7 +17,7 @@ from idleonwikibot.core.store.capture import capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.limited_specials import lineup
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.limited_specials_history_repo import (
+from idleonwikibot.repos.account.gem_shop.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
 

@@ -42,6 +42,10 @@ from idleonwikibot.repos._core.drop_tables import DropTableReads
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+    TaskShopUpgradeRepo,
+)
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
@@ -75,11 +79,9 @@ from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
-from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
-from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo

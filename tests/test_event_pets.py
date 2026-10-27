@@ -13,7 +13,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.event_pets import EventPets
+from idleonwikibot.subjects.account.pets.event_pets import EventPets
 
 STARS = "Math.round(Math.max(0,c.asNumber(u.getMyStars())))"
 GUARANTEE = "c.asNumber(u.getCompanionGuarantee(601))"

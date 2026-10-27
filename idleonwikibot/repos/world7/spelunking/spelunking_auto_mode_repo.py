@@ -12,7 +12,7 @@ from idleonwikibot.models.world7.spelunking.auto_mode import (
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
 )

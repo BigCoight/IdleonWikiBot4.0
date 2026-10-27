@@ -36,7 +36,7 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 from idleonwikibot.repos._core.overrides import save_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import pack_cards

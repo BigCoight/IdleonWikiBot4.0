@@ -32,7 +32,7 @@ from idleonwikibot.facts.world7.table_rules import BREEDING_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world4.breeding_upgrade import BreedingUpgrade
 from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeEffect
-from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
+from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
 from idleonwikibot.repos.world4.breeding_pet_repo import BreedingPetRepo
 from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (

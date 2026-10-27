@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
 
 

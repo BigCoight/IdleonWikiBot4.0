@@ -27,9 +27,11 @@ from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, Alchemy
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
+    TaskShopUpgradeRepo,
+)
 from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _numbered, _unique
-from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 
 
 class _Version:

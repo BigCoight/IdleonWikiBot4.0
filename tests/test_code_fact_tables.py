@@ -9,12 +9,14 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.account.minigames.minigame_upgrade_facts import (
+    MinigameUpgradeFacts,
+)
+from idleonwikibot.repos.account.pets.companion_food_facts import CompanionFoodFacts
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
 from idleonwikibot.repos.dungeons.frog_chop_summon_facts import FrogChopSummonFacts
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
 from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
-from idleonwikibot.repos.misc.companion_food_facts import CompanionFoodFacts
-from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.talents.classes.master_class_task_facts import (
     MasterClassTaskFacts,

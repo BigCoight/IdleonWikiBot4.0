@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.item.shop_task_purchases import SHOP_TASK_PURCHASES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.tasks import Tasks
+from idleonwikibot.subjects.account.tasks.tasks import Tasks
 
 
 def read(body: str) -> dict[str, object]:

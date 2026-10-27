@@ -22,7 +22,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models.misc.gem_shop_item import EMPTY_SLOT, NO_ITEM, GemShopItem
+from idleonwikibot.models.account.gem_shop.gem_shop_item import (
+    EMPTY_SLOT,
+    NO_ITEM,
+    GemShopItem,
+)
 from idleonwikibot.repos._core.overrides import load
 
 #: The section holding the gem shop's grid: groups of lists of slots.
