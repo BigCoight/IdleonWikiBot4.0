@@ -82,7 +82,7 @@ from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
 from idleonwikibot.subjects.world_4.cooking import cooking
-from idleonwikibot.subjects.world_5.gaming import gaming
+from idleonwikibot.subjects.world_5.gaming import palette
 from idleonwikibot.subjects.world_7.coral_reef import coral_reef
 from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
 from idleonwikibot.subjects.world_7.the_clamworks import clamworks
@@ -348,7 +348,7 @@ def test_every_palette_level_up_formula_is_the_games_rule(cut_build: Version) ->
     rows = list(repo.as_list)
     assert len(rows) == 37
     for at, one in enumerate(rows):
-        formula = gaming.level_up_formula(one, rule)
+        formula = palette.level_up_formula(one, rule)
         columns = {6: float(one.level_up_base), 7: float(one.level_up_exponent)}
         for level in (0, 9, 60):
             game = rules["LVupChance"].run(at, 0, bindings={

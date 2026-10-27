@@ -17,7 +17,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts import (
 )
 from idleonwikibot.subjects.world_1.dungeons.dungeon import Dungeon
 from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
-from idleonwikibot.subjects.world_5.gaming import gaming
+from idleonwikibot.subjects.world_5.gaming import fertilizer, gaming
 from idleonwikibot.subjects.world_6.farming import farming
 
 
@@ -46,7 +46,7 @@ def test_gaming_lists(cut: Callable[..., Version]) -> None:
 
 def test_gaming_fertilizer_and_rank_formula(cut: Callable[..., Version]) -> None:
     source = Source.for_version(cut())
-    upgrades, server = gaming.fertilizer(source)
+    upgrades, server = fertilizer.fertilizer(source)
     # The subject refuses a formula that disagrees with the game's rule at any held
     # level, so reaching here means all three agree at every level; these pin the
     # rows a reader sees.
