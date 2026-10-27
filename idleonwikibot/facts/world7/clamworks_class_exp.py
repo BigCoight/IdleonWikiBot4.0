@@ -36,7 +36,7 @@ CLAMWORKS_CLASS_EXP = Fact(
             Same("1 + max(0, $per * (OptionsListAccount[464] - $above)) / 100"),
             Same("round(100 * (1 + $per * (OptionsListAccount[464] - $above) / 100)) / 100"),
         ),
-        holes={"per": Number(0, 1000), "above": Number(0, 1000)},
+        holes={"per": Number(), "above": Number()},
     ),
     gives=ClamworksClassExp,
     retired_in="1.23",

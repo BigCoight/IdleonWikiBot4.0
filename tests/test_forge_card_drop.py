@@ -94,7 +94,7 @@ def test_a_roll_of_another_shape_is_refused() -> None:
 
 def test_a_roll_with_no_bar_bound_is_refused() -> None:
     # Without the bound the table would promise a card from one bar.
-    with pytest.raises(FactNotFound, match="bounded"):
+    with pytest.raises(FactNotFound, match="lower bound matched 0 times"):
         read(DETAILS + STATS + inventory(ROLL.replace("3<this._dummynumber2&&", "")) + SCREEN)
 
 

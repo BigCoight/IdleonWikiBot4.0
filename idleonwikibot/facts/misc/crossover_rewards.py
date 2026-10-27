@@ -35,7 +35,13 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_reads import raises
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The branch key.
@@ -60,8 +66,7 @@ def read_crossover_rewards(root: Node, source: bytes) -> Record:
             ' (#eq? @key "' + KEY + '"))',
         )
     ]
-    if len(branches) != 1:
-        raise FactNotFound(f"{len(branches)} branches test {KEY}, not one")
+    exactly_one(branches, f"the branch testing {KEY}")
     branch = branches[0].child_by_field_name("consequence")
     assert branch is not None
     tests = [

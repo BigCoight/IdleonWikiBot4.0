@@ -13,9 +13,7 @@ the highest rank a ribbon can reach: ``max_rank``.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
@@ -23,10 +21,6 @@ from idleonwikibot.models._core.base import Model
 
 #: The ribbon's rank, a name only within the rule.
 RANK = "$rank"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {name: value for name, value in holes.items() if name != "rank"}
 
 
 class RibbonRulesRecord(Model):
@@ -61,13 +55,22 @@ RIBBON_RULES = Fact(
             Same('$_ == "RibbonsMaxLV" ? $max_rank : $_'),
         ),
         holes={
-            "base": Number(0, 1000), "pair": Int(1, 1000), "pair_base": Number(0, 1000),
-            "pair_step": Number(0, 1000), "step": Int(1, 1000), "emperor_every": Int(1, 1000),
-            "emperor_set": Text(), "emperor_share": Number(0, 1000), "dream_every": Int(1, 1000),
-            "dream": Int(0, 1000), "jelly_every": Int(1, 1000), "jelly": Int(0, 1000),
-            "max_rank": Int(1, 10_000), "rank": Code(),
+            "base": Number(),
+            "pair": Int(),
+            "pair_base": Number(),
+            "pair_step": Number(),
+            "step": Int(),
+            "emperor_every": Int(),
+            "emperor_set": Text(),
+            "emperor_share": Number(),
+            "dream_every": Int(),
+            "dream": Int(),
+            "jelly_every": Int(),
+            "jelly": Int(),
+            "max_rank": Int(),
+            "rank": Code(),
         },
-        record=_record,
+        checks=('rank',),
     ),
     gives=RibbonRulesRecord,
 )

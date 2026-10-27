@@ -7,18 +7,11 @@ so the upgrades at ``discounts`` show ``}`` as ``1 - 1/(1 + bonus/100)``.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Cases
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(values: dict[str, Any]) -> Record:
-    """``{"discounts"}``, in order."""
-    return {"discounts": sorted(values["discounts"])}
 
 
 class SummoningDiscountsRecord(Model):
@@ -36,9 +29,10 @@ SUMMONING_DISCOUNTS = Fact(
             '$discounts ? this._DT1 = engine.replace(this._DT1, "}", "" + round((1 - 1 / (Summoning("SummUpgBonus",'
             ' $_, 0) / 100 + 1)) * 10000) / 100) : $_',
         ),
-        holes={"discounts": Cases()},
+        holes={
+            "discounts": Cases(sort=True),
+        },
         anchor=Literal("SummUpgBonus"),
-        record=_record,
     ),
     gives=SummoningDiscountsRecord,
 )

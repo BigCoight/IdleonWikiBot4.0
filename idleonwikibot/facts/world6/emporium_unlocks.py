@@ -35,7 +35,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.links import climb
 from idleonwikibot.models._core.base import Model
 
-COUNT = Int(0, 10**6)
+COUNT = Int()
 #: An upgrade owned: ``1 == Ninja("EmporiumBonus", n, 0)``, or ``round(n + i)`` in a loop.
 OWNED = ('Ninja("EmporiumBonus", $upgrade, 0) == 1', {"upgrade": COUNT})
 OWNED_IN_LOOP = ('Ninja("EmporiumBonus", round($upgrade + $step), 0) == 1', {"upgrade": COUNT, "step": Code()})

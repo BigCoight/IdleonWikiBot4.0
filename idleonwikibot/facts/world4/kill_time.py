@@ -38,13 +38,13 @@ from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 SKIP = (
     "GetTalentNumber(1, $talent) > $_ && TalentEnh($enhanced) > $_ && $chance > random.randomFloat()"
     " && AFKcode($afk, $seconds)",
-    {"talent": Int(0, 10**4), "enhanced": Int(0, 10**4), "chance": Number(0, 1), "afk": Text(),
-     "seconds": Number(0, 10**6)},
+    {"talent": Int(), "enhanced": Int(), "chance": Number(), "afk": Text(),
+     "seconds": Number()},
 )
 BRANCH = ("$_ == $afk", {"afk": Text()})
 COUNTER = (
     "PixelHelperActor[$_].behaviors.getBehavior($behaviour)._GenINFO[$slot] = $_",
-    {"behaviour": Text(), "slot": Int(0, 10**4)},
+    {"behaviour": Text(), "slot": Int()},
 )
 CALL = b"_customBlock_MonsterKill("
 

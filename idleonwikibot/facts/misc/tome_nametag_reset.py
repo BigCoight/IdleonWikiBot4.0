@@ -9,17 +9,11 @@ interval ``n`` starts at ``n * seconds`` (UTC).
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"seconds": holes["seconds"]}
 
 
 class TomeNametagResetRecord(Model):
@@ -35,8 +29,9 @@ TOME_NAMETAG_RESET = Fact(
     read=Pieces(
         anchor=Literal("TimeAway"),
         pieces=("OptionsListAccount[448] = floor(TimeAway.h.GlobalTime / $seconds)",),
-        holes={"seconds": Number(1, 1e9)},
-        record=_record,
+        holes={
+            "seconds": Number(),
+        },
     ),
     gives=TomeNametagResetRecord,
 )

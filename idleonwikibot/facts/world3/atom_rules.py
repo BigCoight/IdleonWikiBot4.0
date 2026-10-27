@@ -18,7 +18,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.facts.shapes.holes import Called, Int, Terms
+from idleonwikibot.facts.shapes.composite import Called, Terms
+from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
@@ -32,8 +33,8 @@ AVAILABLE = InBranch("AtomCollider", "AtomsAvailableAtAll", Pieces(
 MAX_LEVEL = InBranch("AtomCollider", "AtomMaxLv", Pieces(
     ("round($sum)",),
     holes={"sum": Terms(kinds=(
-        ("$call * $times", {"call": Called(), "times": Int(1, 9999)}),
-        ("$times * $call", {"call": Called(), "times": Int(1, 9999)}),
+        ("$call * $times", {"call": Called(), "times": Int()}),
+        ("$times * $call", {"call": Called(), "times": Int()}),
         ("$call", {"call": Called()}),
     ))},
 ))

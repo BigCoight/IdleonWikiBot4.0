@@ -26,9 +26,14 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.core.extract.code_literals import function_body, matches, text_of
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The list the rewards are in, and the part of a box's entry that holds them.
@@ -61,8 +66,7 @@ def _pick(body: Node, source: bytes) -> Node:
         text = text_of(one["body"], source)
         if "randomInt" in text and f"{REWARDS}[" in text and "break" in text:
             found.append(one["loop"])
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} loops pick a reward with a break, not one")
+    exactly_one(found, "the loop picking a reward with a break")
     return found[0]
 
 
@@ -92,8 +96,7 @@ def _offered(loop: Node, source: bytes) -> str:
             ' arguments: (arguments (_) (_) @high) (#eq? @m "randomInt"))',
         )
     }
-    if len(bounds) != 1:
-        raise FactNotFound(f"the reward pick draws up to {sorted(bounds)}, not one bound")
+    exactly_one(bounds, "the reward pick's upper bound")
     return bounds.pop()
 
 

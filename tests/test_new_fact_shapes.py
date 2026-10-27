@@ -141,7 +141,7 @@ def test_collect_keeps_a_match_only_where_its_tests_guard_it() -> None:
 
 def test_one_of_within_and_member_of_read_a_piece_of_code() -> None:
     from idleonwikibot.core.logic.canonical import canonical
-    from idleonwikibot.facts.shapes.holes import MemberOf, OneOf, Within
+    from idleonwikibot.facts.shapes.composite import MemberOf, OneOf, Within
 
     def code(said: str) -> Any:
         return canonical(parse(said.encode()).root_node).children[0]

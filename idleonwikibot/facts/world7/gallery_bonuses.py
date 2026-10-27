@@ -26,7 +26,13 @@ from idleonwikibot.core.extract.code_literals import (
     written,
 )
 from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    Block,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.rule_expressions import branch_node
 from idleonwikibot.models._core.base import Model
 
@@ -52,8 +58,7 @@ def read_gallery_bonuses(body: Node, source: bytes) -> Record:
     chain, first = _podium_chain(trophies, source)
     podiums, otherwise = _steps(chain, source)
     defaults -= {one["multiplier"] for one in podiums} | {otherwise}
-    if len(defaults) != 1:
-        raise FactNotFound(f"a slot's default grade is {sorted(defaults)}, not one value")
+    exactly_one(defaults, "a slot's default grade")
     nametags = branch_node(body, source, "InitializeNametagBonuses")
     lists = _nametag_list(nametags, source)
     return {
@@ -80,8 +85,7 @@ def _nametag_list(node: Node, source: bytes) -> str:
         if written(one["split"], source, ("GalleryDT",), ("split",))
         and written(one["index"], source, ("Spelunk", '"', ")", "[", "17"))
     ]
-    if len(splits) != 1:
-        raise FactNotFound(f"the nametag list is split by the count {len(splits)} times, not once")
+    exactly_one(splits, "the split of the nametag list by the count")
     sets = [
         (one["list"].start_byte, str(literal(one["list"], source)))
         for one in matches(
@@ -106,8 +110,7 @@ def _podium_chain(node: Node, source: bytes) -> tuple[Node, int]:
         )
         if holds_token(one["chain"], source, PODIUM)
     ]
-    if len(found) != 1:
-        raise FactNotFound(f"the podium chain is guarded {len(found)} times, not once")
+    exactly_one(found, "the guard on the podium chain")
     return unwrapped(found[0][0]), found[0][1]
 
 

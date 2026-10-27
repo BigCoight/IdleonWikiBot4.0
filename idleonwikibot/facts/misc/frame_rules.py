@@ -24,15 +24,16 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.npcs.frame_rules import FrameRules
 
-FRAME = Int(0, 999)
-ODDS = Int(1, 1000)
-CLOCK = Int(1, 600_000)
+FRAME = Int()
+ODDS = Int()
+CLOCK = Int()
 #: A clock's handler, bound by a helper whose minified name changes from build to build.
 BIND = Code()
 SET = "this.actor.setCurrentFrame"
@@ -49,7 +50,7 @@ NPC_DRAWN = Pieces(
         '.getBehavior("ActorEvents_29")._SineTimes[this._SineTypee] * $whattsoBob + $whattsoY))',
     ),
     holes={"bobAt": FRAME, "bobOdds": ODDS, "bobTo": FRAME, "bobBack": FRAME,
-           "whattsoBob": Int(1, 100), "whattsoY": Int(0, 10_000)},
+           "whattsoBob": Int(), "whattsoY": Int()},
 )
 
 #: The checks the NPC and scenery behaviours make on their clocks.
@@ -81,12 +82,12 @@ CLOCKED = Pieces(
         "proAt": FRAME, "proTo": FRAME, "proWait": CLOCK, "proOdds": ODDS, "proBranch": FRAME, "proBack": FRAME,
         "postAt": FRAME, "postOdds": ODDS, "postTo": FRAME, "postOdds2": ODDS, "postOther": FRAME,
         "postStay": FRAME, "postEnd": FRAME, "postBack": FRAME,
-        "picStep": Int(0, 100), "picRest": FRAME, "picAt": FRAME, "picAt2": FRAME, "picOdds": ODDS,
+        "picStep": Int(), "picRest": FRAME, "picAt": FRAME, "picAt2": FRAME, "picOdds": ODDS,
         "picTo": FRAME, "picBack": FRAME,
         "anvilAt": FRAME, "anvilOdds": ODDS, "anvilBack": FRAME,
         "armAt": FRAME, "armAt2": FRAME, "armOdds": ODDS, "armTo": FRAME, "armOdds2": ODDS, "armOther": FRAME,
         "chestAt": FRAME, "chestStay": FRAME, "chestOn": FRAME, "chestEnd": FRAME, "chestBack": FRAME,
-        "spikeMap": Int(0, 10_000), "spikeAt": FRAME, "spikeStay": FRAME,
+        "spikeMap": Int(), "spikeAt": FRAME, "spikeStay": FRAME,
     },
 )
 
@@ -125,12 +126,12 @@ SCENERY3 = Pieces(
     holes={
         "buttonEvery": CLOCK, "buttonCall": BIND, "buttonRest": FRAME, "buttonEnd": FRAME, "buttonBack": FRAME,
         "buttonHeld": FRAME, "buttonPress": FRAME,
-        "coralFlag": Int(0, 10_000), "coralSecond": FRAME, "coralSecond2": FRAME, "coralSecond3": FRAME,
+        "coralFlag": Int(), "coralSecond": FRAME, "coralSecond2": FRAME, "coralSecond3": FRAME,
         "coralFirst": FRAME, "coralEnd": FRAME, "coralFirst2": FRAME, "coralEnd2": FRAME, "coralSecond4": FRAME,
-        "jellyPer": Int(1, 1000), "jellyX": Number(0, 100), "jellyY": Number(0, 100), "jellyNow": Number(0, 100),
-        "jellyOutX": Number(0, 100), "jellyOutY": Number(0, 100), "jellyOut": Number(0, 100),
+        "jellyPer": Int(), "jellyX": Number(), "jellyY": Number(), "jellyNow": Number(),
+        "jellyOutX": Number(), "jellyOutY": Number(), "jellyOut": Number(),
         "jellyOutMs": CLOCK, "jellyEvery": CLOCK,
-        "jellyBackX": Number(0, 100), "jellyBackY": Number(0, 100), "jellyBack": Number(0, 100),
+        "jellyBackX": Number(), "jellyBackY": Number(), "jellyBack": Number(),
     },
 )
 
@@ -140,7 +141,7 @@ SINE = Pieces(
     pieces=(Each("engine.runPeriodically($sineEvery, $sineCall, this.actor)"),
             "this._SintimeElapsed += $sineStep",
             "this._SineTimes[0] = round(sin(this._SintimeElapsed * 0.01745329251994278) * 100) / 100"),
-    holes={"sineEvery": CLOCK, "sineCall": BIND, "sineStep": Int(1, 360)},
+    holes={"sineEvery": CLOCK, "sineCall": BIND, "sineStep": Int()},
 )
 
 #: The shopkeepers, each checked on every draw by the scenery behaviours.
@@ -211,8 +212,7 @@ def _same(holes: dict[str, Any], *names: str) -> int:
 def _clock(every: list[int], calls: list[str], event: str) -> int:
     """The period of the one clock that runs ``event``."""
     found = [one for one, call in zip(every, calls, strict=True) if call.endswith(f"(this, this.{event})")]
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} clocks run {event}, where the code means one")
+    exactly_one(found, f"the clock running {event}")
     return found[0]
 
 

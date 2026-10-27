@@ -46,7 +46,13 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.logic.run_rule import term_name
 from idleonwikibot.models._core.base import Model
 
@@ -95,8 +101,7 @@ def _method(prototype: Node, source: bytes, name: str) -> Node:
         for one in matches(prototype, "(pair key: (property_identifier) @key value: (function_expression) @value)")
         if text_of(one["key"], source) == name
     ]
-    if len(found) != 1:
-        raise FactNotFound(f"{BEHAVIOUR} defines {name} {len(found)} times, not once")
+    exactly_one(found, f"{BEHAVIOUR}'s definition of {name}")
     return found[0]
 
 
@@ -122,8 +127,7 @@ def _wind(run: Node, source: bytes) -> dict[str, Any]:
         and WIND_X in text_of(one["c"], source)
         and WIND_Y in text_of(one["c"], source)
     ]
-    if len(rolls) != 1:
-        raise FactNotFound(f"the wind is rolled in {len(rolls)} places, not one")
+    exactly_one(rolls, "the wind's roll")
     roll = rolls[0]
     chance = _numbers_compared(field(roll, "condition"), source, "c.randomFloat()")
     then = field(roll, "consequence")
@@ -140,8 +144,7 @@ def _wind(run: Node, source: bytes) -> dict[str, Any]:
         for a, b in [(one["a"], one["b"])]
         if one["call"].start_byte >= xs[0].start_byte
     }
-    if len(factors) != 1:
-        raise FactNotFound(f"the wind's components draw {len(factors)} different factors, not one")
+    exactly_one(factors, "the factor the wind's components draw")
     factor_low, factor_high, factor_term = factors.pop()
     return {
         "every": _period(roll, source),
@@ -177,8 +180,7 @@ def _shown(prototype: Node, source: bytes) -> dict[str, Any]:
         one for one in matches(prototype, "(binary_expression left: (_) @l right: (string) @s) @all")
         if literal(one["s"], source) == MPH and text_of(one["l"], source) == DIRECTION
     ]
-    if len(labels) != 1:
-        raise FactNotFound(f"the wind's figure is drawn {len(labels)} times, not once")
+    exactly_one(labels, "the wind's figure")
     drawing = labels[0]["all"]
     while drawing.parent is not None and drawing.type != "sequence_expression":
         drawing = drawing.parent
@@ -246,8 +248,7 @@ def _rings(prototype: Node, source: bytes) -> dict[str, Any]:
         if literal(one["plus"], source) == "+" and text_of(one["points"], source).startswith("Math.round(")
         and _loop_of(one["all"]) is not None
     ]
-    if len(labels) != 1:
-        raise FactNotFound(f"the rings' points are drawn {len(labels)} times, not once")
+    exactly_one(labels, "the rings' points")
     loop = _loop_of(labels[0]["all"])
     assert loop is not None
     counts = matches(field(loop, "condition"), "(binary_expression left: (number) @n right: (identifier) @v)")

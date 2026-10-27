@@ -19,7 +19,7 @@ from idleonwikibot.models._core.base import Model
 
 #: What a purchase sets: a recipe's state, 0 being unlocked.
 STATUS = "AnvilCraftStatus"
-NUMBER = Int(0, 9999)
+NUMBER = Int()
 
 
 def _record(found: list[dict[str, Any]]) -> Record:

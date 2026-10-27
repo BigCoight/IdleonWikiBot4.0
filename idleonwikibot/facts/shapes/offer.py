@@ -81,9 +81,9 @@ class HoleOffer:
             ValueError: If the type is not one the library has.
         """
         if self.type == "Int":
-            return Int(int(self.low or 0), int(self.high or 0))
+            return Int(None if self.low is None else int(self.low), None if self.high is None else int(self.high))
         if self.type == "Number":
-            return Number(float(self.low or 0), float(self.high or 0))
+            return Number(self.low, self.high)
         if self.type == "Chance":
             return Chance()
         if self.type == "Text":

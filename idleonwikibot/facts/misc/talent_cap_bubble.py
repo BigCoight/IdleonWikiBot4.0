@@ -39,7 +39,7 @@ TALENT_CAP_BUBBLE = Fact(
         anchor=Literal("TPpete"),
         pieces=("SkillLevelsMAX[$talent] = floor(max($least, CauldronInfo[$cauldron][$bubble]"
                 " + MealBonus($meal)))",),
-        holes={"talent": Int(0, 999), "least": Int(0, 999), "cauldron": Int(0, 9), "bubble": Int(0, 99),
+        holes={"talent": Int(), "least": Int(), "cauldron": Int(), "bubble": Int(),
                "meal": Text()},
     ),
     gives=TalentCapBubbleRecord,

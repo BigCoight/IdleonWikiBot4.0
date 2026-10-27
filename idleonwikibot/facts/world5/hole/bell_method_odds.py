@@ -30,7 +30,7 @@ BELL_METHOD_ODDS = Fact(
     read=Pieces(
         anchor=Literal("BellMethodsNewODDS"),
         pieces=("min($base / max(1, $per * Holes[$_][$_] + 1) * $_, $most)",),
-        holes={"base": Chance(), "per": Number(0, 100), "most": Chance()},
+        holes={"base": Chance(), "per": Number(), "most": Chance()},
     ),
     gives=BellMethodOddsRecord,
 )

@@ -36,7 +36,7 @@ _CHAIN = Pieces(
         ' : 1 == this._GenINFO[84] ? keychainn($t1, "FlurboShop") : 2 == this._GenINFO[84] ? keychainn($t2, "FlurboShop")'
         ' : keychainn($t3, "FlurboShop"), $$$) : $_',
     ),
-    holes={"rows": Int(1, 100), **{f"t{n}": Int(0, 10) for n in range(4)}},
+    holes={"rows": Int(), **{f"t{n}": Int() for n in range(4)}},
 )
 
 

@@ -34,8 +34,8 @@ ROYAL_PARCHMENT_DROPS = Fact(
             'if ($_ == "ParchmentDouble") { return RoyalG("ArmoryUpgBonus", $double_row, 0) / 100 }',
         ),
         holes={
-            "monster": Text(), "royal_class": Int(1, 100), "item": Text(), "chance": Chance(),
-            "double_row": Int(0, 999), "other_item": Text(), "other_quantity": Int(1, 100),
+            "monster": Text(), "royal_class": Int(), "item": Text(), "chance": Chance(),
+            "double_row": Int(), "other_item": Text(), "other_quantity": Int(),
         },
     ),
     gives=RoyalParchmentDrops,

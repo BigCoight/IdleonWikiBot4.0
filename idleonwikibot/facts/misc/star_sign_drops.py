@@ -33,7 +33,7 @@ from idleonwikibot.models._core.base import Model
 KEYS = Name("StarSigns")
 #: What the keys are read from.
 READ = "DNSM.h.StarSigns.h."
-NUMBER = Number(0, 1e12)
+NUMBER = Number()
 #: The key's read, as a chance in percent.
 CHANCE = ("random.randomFloatBetween(0, 100) < $read", {"read": Code()})
 #: The key's read, as a switch.
@@ -45,7 +45,7 @@ BELOW = ("$below > DummyNumber", {"below": NUMBER})
 #: One candy picked.
 PICKED = ("DummyText = $item", {"item": Text()})
 #: The kill roll.
-ROLL = ("$_ == random.randomInt($low, $high)", {"low": Int(0, 10**12), "high": NUMBER})
+ROLL = ("$_ == random.randomInt($low, $high)", {"low": Int(), "high": NUMBER})
 #: The item the kill drops.
 DROP = ("DropSomething($item, $$$)", {"item": Text()})
 

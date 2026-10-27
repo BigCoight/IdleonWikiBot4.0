@@ -9,18 +9,12 @@ them.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import RootModel
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"Dungeon": holes["dungeon"], "Flurbo": holes["flurbo"]}
 
 
 class DungeonPassiveCapsRecord(RootModel[dict[str, int]]):
@@ -36,9 +30,11 @@ DUNGEON_PASSIVE_CAPS = Fact(
     about="the most level a Dungeon and a Flurbo passive can be bought to",
     read=Pieces(
         anchor=Literal("DungUpg"),
-        pieces=(Same("$dungeon > DungUpg[1][$_]"), Same("$flurbo > DungUpg[5][$_]")),
-        holes={"dungeon": Int(1, 10_000), "flurbo": Int(1, 10_000)},
-        record=_record,
+        pieces=(Same("$Dungeon > DungUpg[1][$_]"), Same("$Flurbo > DungUpg[5][$_]")),
+        holes={
+            "Dungeon": Int(),
+            "Flurbo": Int(),
+        },
     ),
     gives=DungeonPassiveCapsRecord,
 )

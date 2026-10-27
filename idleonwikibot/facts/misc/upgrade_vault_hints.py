@@ -27,7 +27,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The first arm's hint: the run of arms is the expression holding it.
@@ -48,8 +54,7 @@ def read_upgrade_vault_hints(root: Node, source: bytes) -> Record:
             cannot be found, or two arms test one row.
     """
     found = strings_equal_to(root, FIRST_HINT)
-    if len(found) != 1:
-        raise FactNotFound(f"{FIRST_HINT!r} is in {len(found)} places, not one")
+    exactly_one(found, f"{FIRST_HINT!r}")
     run = found[0]
     while run.parent is not None and run.type != "sequence_expression":
         run = run.parent

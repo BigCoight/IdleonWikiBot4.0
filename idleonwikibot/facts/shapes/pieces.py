@@ -30,7 +30,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.anchors import Anchor, scopes
+from idleonwikibot.facts.shapes.anchors import Anchor, Screen, scopes, screens
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
@@ -41,6 +41,8 @@ from idleonwikibot.facts.shapes.pattern import (
     nearest,
     pattern,
 )
+from idleonwikibot.facts.shapes.record import Layout, Rows, assembled
+from idleonwikibot.facts.shapes.scratch import resolved
 
 #: Kinds that are a run of statements or sequenced values, matched alike.
 RUNS = frozenset({"block", "seq"})
@@ -78,12 +80,21 @@ class Each:
     holding each arm's index: its values must be every whole number from 0 to
     the highest, each once, so a missing arm refuses. ``count`` names a hole an
     earlier piece read whose value (or its length) is how many arms there are.
+
+    **Rows.** ``into`` gives the matches as one value of that name, a list of
+    rows ``{hole: value}`` in the code's order; with ``keyed``, a mapping from
+    that hole's value to the row's other hole (or the rest of the row), where
+    matches of one key must read the same.
     """
 
     pattern: str
     least: int = 1
     arms: str | None = None
     count: str | None = None
+    into: str | None = None
+    keyed: str | None = None
+    #: A one-hole piece's values once each, from least to most.
+    distinct: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,6 +106,10 @@ class Same:
 
 #: One piece of a shape.
 type Piece = str | Each | Same
+
+#: Where a shape looks: one anchor, several together, a screen, or the node
+#: the fact is pointed at.
+type Scope = Anchor | tuple[Anchor, ...] | Screen | None
 
 
 def piece_pattern(piece: Piece) -> str:
@@ -116,10 +131,16 @@ class Pieces:
     holes: Mapping[str, HoleType]
     #: Where to look: one anchor, or several whose scopes are searched
     #: together; None looks in the node the fact is pointed at.
-    anchor: Anchor | tuple[Anchor, ...] | None = None
+    anchor: Scope = None
     #: The record from the holes' values, given in the order ``holes`` lists
     #: them; None is the values themselves.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    #: Holes read to confirm the code, and left out of the record.
+    checks: tuple[str, ...] = ()
+    #: Holes gathered under one name (:mod:`facts.shapes.record`).
+    layout: Layout = field(default_factory=dict)
+    #: Pairs of holes the code must give one value; the second is left out.
+    agree: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
@@ -127,47 +148,66 @@ class Pieces:
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+        named_here = {*self.checks, *(m for members in self.layout.values() for m in members), *(n for pair in self.agree for n in pair)}
+        if named_here - set(self.holes):
+            raise ValueError(f"checks, layout or agree name {sorted(named_here - set(self.holes))}, which are not holes")
         for piece in self.pieces:
             if isinstance(piece, Each) and piece.arms is not None and piece.arms not in holes_in(pattern(piece.pattern)):
                 raise ValueError(f"arms names {piece.arms}, which is not a hole of {piece.pattern!r}")
             if isinstance(piece, Each) and piece.count is not None and piece.count not in self.holes:
                 raise ValueError(f"count names {piece.count}, which is not a hole")
+            if isinstance(piece, Each) and piece.keyed is not None and (
+                piece.into is None or piece.keyed not in holes_in(pattern(piece.pattern))
+            ):
+                raise ValueError(f"keyed names {piece.keyed}: it must be a hole of {piece.pattern!r}, with into")
+            if isinstance(piece, Each) and piece.distinct and len(holes_in(pattern(piece.pattern))) != 1:
+                raise ValueError(f"distinct reads a one-hole piece, not {piece.pattern!r}")
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        values = self.values(scopes_of(node, source, self.anchor), source)
+        values = self.values(scopes_of(node, source, self.anchor), source, node)
         return self.record(values) if self.record is not None else values
 
-    def values(self, trees: list[Canon], source: bytes = b"") -> dict[str, Any]:
-        """Every hole's value, read from the scopes' canonical trees.
+    def values(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> dict[str, Any]:
+        """Every hole's value, read from the scopes' canonical trees; an
+        :class:`Each` with ``into`` as its rows. ``root`` is the bundle's tree,
+        which a :class:`~facts.shapes.scratch.Pushed` hole reads its push in.
 
         Raises:
             FactNotFound: If the anchor is absent, or a piece does not match
                 exactly once.
         """
         values: dict[str, Any] = {}
-        for found in self.found(trees, source):
-            for name, value in found.values.items():
+        for found in self.found(trees, source, root):
+            for name, value in resolved(found.values, found.spans, self.holes, source, root).items():
                 # A hole two pieces name is one value read twice: the screen
                 # that shows a rule must show the rule's own numbers.
                 if name in values and values[name] != value:
                     raise FactNotFound(f"hole {name} reads {values[name]!r} in one piece and {value!r} in another")
                 values[name] = value
-        # In the order the holes are declared: the record is written as read.
-        return {name: values[name] for name in self.holes}
+        return self._assembled(values)
 
-    def found(self, trees: list[Canon], source: bytes = b"") -> list[Found]:
+    def _assembled(self, values: dict[str, Any]) -> dict[str, Any]:
+        rows = [
+            Rows(tuple(holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct)
+            for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
+        ]
+        rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
+        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree)
+
+    def found(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> list[Found]:
         """Each piece's one match, in order.
 
         Raises:
             FactNotFound: As :meth:`values`.
         """
         if not trees:
-            raise FactNotFound(f"{self.anchor} is in no function of this build")
+            where = "no behaviour of this build" if isinstance(self.anchor, Screen) else "no function of this build"
+            raise FactNotFound(f"{self.anchor} is in {where}")
         found: list[Found] = []
         known: dict[str, Any] = {}
         for index, piece in enumerate(self.pieces):
             try:
-                one = read_piece(piece, self.holes, trees, index, source, known)
+                one = read_piece(piece, self.holes, trees, index, source, known, root)
             except PieceRefused as error:
                 error.matched = found
                 raise
@@ -177,8 +217,11 @@ class Pieces:
         return found
 
 
-def scopes_of(node: Node, source: bytes, anchor: Anchor | tuple[Anchor, ...] | None) -> list[Canon]:
-    """The scopes of one anchor, or of several together, each once."""
+def scopes_of(node: Node, source: bytes, anchor: Scope) -> list[Canon]:
+    """The scopes of one anchor, or of several together, each once; of a
+    :class:`~facts.shapes.anchors.Screen`, each behaviour it names."""
+    if isinstance(anchor, Screen):
+        return screens(node, source, anchor)
     if not isinstance(anchor, tuple):
         return scopes(node, source, anchor)
     held: dict[tuple[int, int], Canon] = {}
@@ -196,6 +239,7 @@ def read_piece(
     index: int = 0,
     source: bytes = b"",
     known: Mapping[str, Any] | None = None,
+    root: Node | None = None,
 ) -> Found:
     """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
     A match whose holes disagree with ``known`` -- what earlier pieces read
@@ -206,7 +250,7 @@ def read_piece(
             naming the holes.
     """
     p = pattern(piece_pattern(piece))
-    found, refused = candidates(p, holes, trees, source)
+    found, refused = candidates(p, holes, trees, source, root)
     if known and not isinstance(piece, Each):
         # A hole an earlier piece read is that code here too.
         found = [one for one in found if all(one.values[k] == v for k, v in known.items() if k in one.values)]
@@ -268,7 +312,7 @@ def _complete(piece: Each, values: Mapping[str, list[Any]], known: Mapping[str, 
 
 
 def candidates(
-    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon], source: bytes = b""
+    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon], source: bytes = b"", root: Node | None = None
 ) -> tuple[list[Found], list[str]]:
     """Every match of ``p`` whose holes read, and why each other match did not."""
     found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
@@ -289,7 +333,7 @@ def candidates(
                 continue
             for binding in matches(p, node):
                 try:
-                    values = read_holes(binding, holes, source)
+                    values = read_holes(binding, holes, source, root)
                 except HoleRefused as error:
                     refused.append(str(error))
                     continue
@@ -299,10 +343,13 @@ def candidates(
     return list(found.values()), refused
 
 
-def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"") -> dict[str, Any]:
+def read_holes(
+    binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"", root: Node | None = None
+) -> dict[str, Any]:
     """Each hole's value from the code it matched; a hole that reads the code as
-    written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.holes.Formula`)
-    is given the bundle.
+    written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.written.Formula`)
+    is given the bundle, and one that reads the code around it
+    (:class:`~facts.shapes.scratch.Pushes`) the bundle's tree.
 
     Raises:
         HoleRefused: If a hole's code is not its type, naming the hole.
@@ -311,8 +358,14 @@ def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = 
     for name, node in binding.items():
         try:
             hole = holes[name]
+            around = getattr(hole, "read_in", None)
             reading = getattr(hole, "read_from", None)
-            values[name] = reading(node, source) if reading is not None else hole.read(node)
+            if around is not None:
+                if root is None:
+                    raise HoleRefused("code around it, and no bundle tree was given")
+                values[name] = around(node, source, root)
+            else:
+                values[name] = reading(node, source) if reading is not None else hole.read(node)
         except HoleRefused as error:
             raise HoleRefused(f"hole {name} holds {error}") from error
     for name, node in binding.items():

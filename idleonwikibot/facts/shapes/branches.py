@@ -110,6 +110,17 @@ def _record(read: Branches) -> Record:
     return {"reads": ", ".join(read.reads), "keys": read.keys, "otherwise": read.otherwise}
 
 
+def _rows(read: Branches, rows: tuple[str, str]) -> Record:
+    """``read`` as rows (:attr:`PerBranch.rows`)."""
+    into, name = rows
+    def row(key: str | None, value: Any) -> dict[str, Any]:
+        number = int(key) if key is not None and key.lstrip("-").isdigit() else key
+        return {name: number, **(value if isinstance(value, dict) else {"value": value})}
+
+    listed = [row(key, value) for key, value in read.keys.items()]
+    return {into: listed + [row(None, read.otherwise)] if read.otherwise is not None else listed}
+
+
 @dataclass(frozen=True, eq=False)
 class PerBranch:
     """A reading per branch, as one record. Compared and hashed as itself."""
@@ -126,9 +137,20 @@ class PerBranch:
     #: How the code for any other key is read; None reads it as an arm.
     otherwise: Arm | None = None
     record: Callable[[Branches], Record] = field(default=_record)
+    #: Of the chains around ``holds``, the one testing this term.
+    reads: str | None = None
+    #: ``(into, key)``: the branches as ``{into: [{key: k, **reading}]}`` in the
+    #: code's order, the other key's last with ``None``; a whole-number key as a
+    #: number, a reading that is not a mapping under ``value``.
+    rows: tuple[str, str] | None = None
+    #: The record is each key's reading alone.
+    keys: bool = False
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        return self.record(self.read(node, source))
+        read = self.read(node, source)
+        if self.keys:
+            return read.keys
+        return _rows(read, self.rows) if self.rows is not None else self.record(read)
 
     def read(self, node: Node, source: bytes) -> Branches:
         """Every branch's reading.
@@ -188,7 +210,7 @@ class PerBranch:
                     continue
                 if (one.value == held) if prefix is None else prefix.holds_value(one.value):
                     chain = keyed_chain_around(tree, one.start, one.end)
-                    if chain is not None:
+                    if chain is not None and (self.reads is None or self.reads in {text(t) for t in keyed_branches(chain)[0]}):
                         found[(chain.start, chain.end)] = chain
         if len(found) != 1:
             raise FactNotFound(f"{held if prefix is None else prefix!r} sits in {len(found)} keyed chains, not one")

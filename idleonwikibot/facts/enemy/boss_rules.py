@@ -63,9 +63,9 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.enemies.bosses.boss_rules import BossRules
 
-NUMBER = Number(-1e30, 1e30)
-COUNT = Int(0, 10**6)
-DIGIT = Int(0, 9)
+NUMBER = Number()
+COUNT = Int()
+DIGIT = Int()
 #: How far past a scene's ``init`` its map and damage row are looked for.
 SCENE = 25000
 #: How far into the Emperor's hit, past a minion's test, and before a splice its parts are looked for.

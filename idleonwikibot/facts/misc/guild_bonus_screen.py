@@ -82,7 +82,7 @@ GUILD_BONUS_SCREEN = Fact(
             f'"" + round(this._GenINFO[59][{SHOWN}] + $members)',
             Each(f"$index == {SHOWN} ? 0 < SinTime($_) && (this._DummyText = $line) : $_"),
         ),
-        holes={"inverse": Int(0, 100_000), "members": Int(0, 100_000), "index": Int(0, 1000), "line": Opening()},
+        holes={"inverse": Int(), "members": Int(), "index": Int(), "line": Opening()},
         record=_record,
     ),
     gives=GuildBonusScreenRecord,

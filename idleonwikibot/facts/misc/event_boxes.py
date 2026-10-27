@@ -104,12 +104,12 @@ def read_event_boxes(root: Node, source: bytes) -> Record:
 #: others, at K-1 in max(A - B x boxes opened, F), and adds to the count when
 #: won: the Easter egg's Bunny Ears, the 2021 Summer Cooler's Summer Shell, the
 #: Phone Box's Apple Launch Hat. Each test is one ``if`` of the branch.
-NUMBER = Number(0, 1e12)
-EVERY = ("$_ % $every == 0", {"every": Int(1, 10**6)})
+NUMBER = Number()
+EVERY = ("$_ % $every == 0", {"every": Int()})
 FLAG = ("$flag = $below > $_", {"flag": Code(), "below": NUMBER})
 ONE_IN = ("$flag || 1 == random.randomInt(1, $one_in)", {"flag": Code(), "one_in": NUMBER})
 HITS = ("$hits > random.randomInt(1, max($base - $step * $_, $floor))",
-        {"hits": Int(0, 10**6), "base": NUMBER, "step": NUMBER, "floor": NUMBER})
+        {"hits": Int(), "base": NUMBER, "step": NUMBER, "floor": NUMBER})
 ADDS = ("$_ = $_ + $adds", {"adds": NUMBER})
 PRIZE = ("DummyText2 = $item", {"item": Text()})
 

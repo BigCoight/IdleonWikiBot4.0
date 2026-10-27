@@ -81,6 +81,8 @@ class Join:
     parts: Mapping[str, Reader]
     #: The record from each part's record, by name; None is that itself.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    #: The parts' records as one, in the parts' order; a key two parts give refuses.
+    flat: bool = False
 
     def __call__(self, node: Node, source: bytes) -> Record:
         read: dict[str, Any] = {}
@@ -89,4 +91,12 @@ class Join:
                 read[name] = part(node, source)
             except FactNotFound as error:
                 raise FactNotFound(f"{name}: {error}") from error
+        if self.flat:
+            merged: dict[str, Any] = {}
+            for name, part in read.items():
+                twice = sorted(set(merged) & set(part))
+                if twice:
+                    raise FactNotFound(f"{name} gives {twice}, which an earlier part gives")
+                merged.update(part)
+            read = merged
         return self.record(read) if self.record is not None else read

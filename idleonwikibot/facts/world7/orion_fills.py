@@ -14,23 +14,11 @@ upgrade's index is whatever the minifier names it, the same in ``}`` and ``@``.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_1.orion.orion_fills import OrionFills
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    """``{"per_level", "discount_per_level", "restart_base"}``."""
-    return {
-        "per_level": [float(one) for one in holes["per_level"]],
-        "discount_per_level": holes["discount_per_level"],
-        "restart_base": holes["restart_base"],
-    }
-
 
 ORION_FILLS = Fact(
     name="orion_fills",
@@ -44,12 +32,12 @@ ORION_FILLS = Fact(
             Same('pow(round($restart_base + $_ * Summoning("OwlMegafeather", 6, 0)), $_)'),
         ),
         holes={
-            "per_level": Words(),
+            "per_level": Words(numbers=True),
+            "discount_per_level": Number(),
+            "restart_base": Number(),
             "upgrade": Named(),
-            "discount_per_level": Number(0, 100),
-            "restart_base": Number(1, 100),
         },
-        record=_record,
+        checks=("upgrade",),
     ),
     gives=OrionFills,
 )

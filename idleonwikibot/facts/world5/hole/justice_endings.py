@@ -12,18 +12,12 @@ The record: ``{"none": text, "chests": text}``, the game's literals as written.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import RootModel
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"none": holes["none"], "chests": holes["chests"]}
 
 
 class JusticeEndingsRecord(RootModel[dict[str, str]]):
@@ -38,7 +32,6 @@ JUSTICE_ENDINGS = Fact(
         anchor=Literal("NoRewards!"),
         pieces=('Object.prototype.hasOwnProperty.call($_, "NoRewards!") ? $_ = $none : $_ = $chests',),
         holes={"none": Text(), "chests": Text()},
-        record=_record,
     ),
     gives=JusticeEndingsRecord,
 )

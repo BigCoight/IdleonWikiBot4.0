@@ -41,7 +41,14 @@ from idleonwikibot.core.extract.code_literals import (
     written,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+    walk,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The inventory's behaviour, which takes bars out of the forge and rolls.
@@ -171,8 +178,7 @@ def _roll(prototype: Node, source: bytes) -> dict[str, Any]:
         )
         if holds_token(one["test"], source, "CardChanceBONUS")
     ]
-    if len(found) != 1:
-        raise FactNotFound(f"{INVENTORY}: {len(found)} card rolls on CardChanceBONUS, not one")
+    exactly_one(found, f"{INVENTORY}: the card roll on CardChanceBONUS")
     test = found[0]
     product, draw = unwrapped(field(test, "left")), unwrapped(field(test, "right"))
     shape = f"`{text_of(test, source)[:120]}` is not bonus * moved ^ p > randomInt(1, size)"
@@ -242,8 +248,7 @@ def _more_than(test: Node, moved: str, source: bytes) -> int:
         bound, subject = unwrapped(field(node, "left")), unwrapped(field(node, "right"))
         if bound.type == "number" and text_of(subject, source) == moved:
             bounds.add(literal(bound, source))
-    if len(bounds) != 1:
-        raise FactNotFound(f"the card roll is bounded below by {sorted(map(str, bounds))}, not one count")
+    exactly_one(bounds, "the card roll's lower bound")
     found = bounds.pop()
     if not isinstance(found, int):
         raise FactNotFound(f"the card roll's bar bound {found!r} is not a count")
@@ -267,8 +272,7 @@ def _cards(prototype: Node, source: bytes, slot: str) -> list[dict[str, Any]]:
         values = [step["value"] for step in chain["steps"]]
         if chain["reads"] == slot and all(isinstance(one, str) and one.startswith("Cards") for one in values):
             found[text_of(node, source)] = chain["steps"]
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} different card choices test `{slot}`, not one")
+    exactly_one(found, f"the card choice testing `{slot}`")
     return next(iter(found.values()))
 
 
@@ -292,8 +296,7 @@ def _slots_per_tab(prototype: Node, source: bytes) -> int:
                 width = literal(field(node, "left"), source)
                 if "MenuType2TabSelected" in text_of(field(node, "right"), source):
                     found.add(width)
-    if len(found) != 1:
-        raise FactNotFound(f"the forge screen shows {sorted(map(str, found))} slots a tab, not one count")
+    exactly_one(found, "the forge screen's slots a tab")
     width = found.pop()
     if not isinstance(width, int):
         raise FactNotFound(f"the forge screen's slots a tab, {width!r}, is not a count")
@@ -318,8 +321,7 @@ def _max_levels_list(prototype: Node, source: bytes) -> int:
                 ".RANDOlist"
             ):
                 found.add(literal(field(node, "index"), source))
-    if len(found) != 1:
-        raise FactNotFound(f"the forge upgrades are capped by RANDOlist {sorted(map(str, found))}, not one")
+    exactly_one(found, "the RANDOlist cap on the forge upgrades")
     index = found.pop()
     if not isinstance(index, int):
         raise FactNotFound(f"the forge upgrades' cap list {index!r} is not an index")

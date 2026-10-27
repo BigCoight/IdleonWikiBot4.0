@@ -115,7 +115,7 @@ def kind_rule(chain: Canon) -> dict[str, Any] | None:
     number ``otherwise``; None where the chain is another shape."""
     links, node = keyed_links(chain)
     ranges = []
-    holes = {"start": Number(-1e12, 1e12), "per": Number(-1e12, 1e12), "modulo": Int(0, 9999), "most": Int(0, 9999)}
+    holes = {"start": Number(), "per": Number(), "modulo": Int(), "most": Int()}
     while node.kind == "ternary" and len(node.children) == 3:
         test, arm, rest = node.children
         start = read_on("$_ >= $start", test, holes)

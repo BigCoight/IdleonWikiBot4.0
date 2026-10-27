@@ -82,7 +82,7 @@ DIVINITY_BLESSINGS = Fact(
                 anchor=Literal("BlessingMaxLV"), around='Divinity("BlessingMaxLV", 0, 0) > $_ && $chain',
                 arm=Currency(), record=lambda read: {"keys": read.keys, "otherwise": read.otherwise},
             ),
-            "most": InBranch("Divinity", "BlessingMaxLV", Pieces(("round($most + $$$)",), holes={"most": Int(1, 9999)})),
+            "most": InBranch("Divinity", "BlessingMaxLV", Pieces(("round($most + $$$)",), holes={"most": Int()})),
         },
         record=_record,
     ),

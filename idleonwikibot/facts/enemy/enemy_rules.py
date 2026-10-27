@@ -62,8 +62,8 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import climb, number_of, read_on
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
 
-NUMBER = Number(-1e12, 1e12)
-COUNT = Int(0, 10**6)
+NUMBER = Number()
+COUNT = Int()
 #: How far after the crystal's spawn its definition is rewritten.
 REWRITE_WITHIN = 2500
 #: The monster the crystal copies, as the rewrite reads it.

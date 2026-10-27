@@ -50,7 +50,13 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The event screen's behaviour.
@@ -123,8 +129,7 @@ def _pushed(init: Node, source: bytes) -> list[Node]:
         "((assignment_expression left: (member_expression object: (this)"
         ' property: (property_identifier) @p) right: (array) @empty) (#eq? @p "_GenINFO"))',
     )
-    if len(resets) != 1:
-        raise FactNotFound(f"{SCREEN}.init empties _GenINFO {len(resets)} times, not once")
+    exactly_one(resets, f"{SCREEN}.init emptying _GenINFO")
     start = resets[0]["empty"].start_byte
     pushes = matches(
         init,

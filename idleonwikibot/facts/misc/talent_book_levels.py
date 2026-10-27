@@ -17,13 +17,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Terms, Text
+from idleonwikibot.facts.shapes.composite import Terms
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
-INDEX = Int(0, 9999)
+INDEX = Int()
 
 #: ``minBookLv``: a base, gem purchases, a bribe and an atom.
 LEAST = (
@@ -49,17 +55,16 @@ WINNER = (
 SOURCES = Terms(kinds=(
     ('Sailing("ArtifactBonus", $artifact, 0)', {"artifact": INDEX}),
     ("min($merit_most, Tasks[$_][$merit_shop][$merit_row])",
-     {"merit_most": Number(0, 1e6), "merit_shop": INDEX, "merit_row": INDEX}),
+     {"merit_most": Number(), "merit_shop": INDEX, "merit_row": INDEX}),
     ("AchieveStatus($achievement)", {"achievement": INDEX}),
     ('GetSetBonus($set, "Bonus", 0, 0)', {"set": Text()}),
-    ("Thingies($bundle, 0, 0) * $bundle_each", {"bundle": Text(), "bundle_each": Number(0, 1e6)}),
+    ("Thingies($bundle, 0, 0) * $bundle_each", {"bundle": Text(), "bundle_each": Number()}),
 ))
 
 
 def _one(terms: list[dict[str, Any]], kind: int) -> dict[str, Any]:
     found = [one for one in terms if one["kind"] == kind]
-    if len(found) != 1:
-        raise FactNotFound(f"the winner bonus has {len(found)} sources of kind {kind}, not one")
+    exactly_one(found, f"the winner bonus's source of kind {kind}")
     return found[0]
 
 
@@ -145,12 +150,12 @@ TALENT_BOOK_LEVELS = Fact(
     read=Pieces(
         (LEAST, MOST, WINNER),
         holes={
-            "least_gem": INDEX, "least_gem_each": Number(0, 1e6), "bribe": Text(), "least_atom": INDEX,
-            "least_base": Number(0, 1e6), "shop": INDEX, "row": INDEX, "most_atom": INDEX,
-            "atom_each": Number(0, 1e6), "most_artifact": INDEX, "salt": INDEX, "winner": INDEX,
-            "achievement_most": Number(0, 1e6), "achievement": INDEX, "achievement_each": Number(0, 1e6),
-            "most_base": Number(0, 1e6), "t": Code(), "charm": INDEX, "sources": SOURCES, "win_gem": INDEX,
-            "win_gem_each": Number(0, 1e6), "times": Number(0, 1e6),
+            "least_gem": INDEX, "least_gem_each": Number(), "bribe": Text(), "least_atom": INDEX,
+            "least_base": Number(), "shop": INDEX, "row": INDEX, "most_atom": INDEX,
+            "atom_each": Number(), "most_artifact": INDEX, "salt": INDEX, "winner": INDEX,
+            "achievement_most": Number(), "achievement": INDEX, "achievement_each": Number(),
+            "most_base": Number(), "t": Code(), "charm": INDEX, "sources": SOURCES, "win_gem": INDEX,
+            "win_gem_each": Number(), "times": Number(),
         },
         anchor=(Literal("minBookLv"), Literal("PristineBon")),
         record=_record,

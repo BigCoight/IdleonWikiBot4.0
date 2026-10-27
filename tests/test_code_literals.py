@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.dialogue import read_dialogue
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.cog_areas import read_cog_areas
-from idleonwikibot.facts.world6.coral_unlocks import read_coral_unlocks
+from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
 
 
 def behaviour(name: str, variable: str, methods: str) -> str:
@@ -152,7 +152,7 @@ def test_the_coral_gate_is_read_from_the_screens_test() -> None:
         ">Math.round(r-17)&&f():g()}",
     ).encode()
     tree = parse(source)
-    assert read_coral_unlocks(tree.root_node, source) == {"coral": 3, "first_row": 17}
+    assert CORAL_UNLOCKS.read(tree.root_node, source) == {"coral": 3, "first_row": 17}
 
 
 def test_last_words_are_spoken_by_the_call_that_reads_them() -> None:

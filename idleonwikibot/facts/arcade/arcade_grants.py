@@ -44,7 +44,13 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
@@ -55,13 +61,13 @@ from idleonwikibot.models._core.base import Model
 #: The event that grants a bucket's reward.
 GRANTS = "_customEvent_PachiStuff2"
 
-AT = Number(0, 1)
-ITEM = ("givReward($name, $qty, $$$)", {"name": Text(), "qty": Int(0, 10**9)})
+AT = Number()
+ITEM = ("givReward($name, $qty, $$$)", {"name": Text(), "qty": Int()})
 #: An item picked by the branch's own draw: ``.35>this._DN3?...givReward("StonePremSTR"``.
 BELOW = ("$at > $_._DN3", {"at": AT})
 #: An item picked by a fresh draw: ``.08>c.randomFloat()?...givReward("StampC4"``.
 FRESH = ("$at > random.randomFloat()", {"at": AT})
-SLOT = ("OptionsListAccount[$slot] = $_", {"slot": Int(0, 10**4)})
+SLOT = ("OptionsListAccount[$slot] = $_", {"slot": Int()})
 PORTAL = ("$_._TRIGGEREDtext = $portal", {"portal": Text()})
 #: A picture the branch places on the board instead of granting at once.
 PLACED = ("addImgInst($picture)", {"picture": Text()})
@@ -281,8 +287,7 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
         and (value := pair.child_by_field_name("value")) is not None and value.type == "function_expression"
         and (body := value.child_by_field_name("body")) is not None
     ]
-    if len(events) != 1:
-        raise FactNotFound(f"{GRANTS} is defined {len(events)} times, not once")
+    exactly_one(events, f"the definition of {GRANTS}")
     grants: dict[str, dict[str, object]] = {}
     for one in matches(events[0], NAMED):
         reward = text_of(one["id"], source)

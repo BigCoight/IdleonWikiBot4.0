@@ -1,0 +1,209 @@
+"""The rules shape: a fact whose record is game rules, each read where it is written.
+
+A rule is ``{"inputs", "statements", "expression"}``, as the subjects run it
+(:class:`~facts.rules.RuleBranch`). It is written in one of three places:
+
+- a branch of a dispatch function (:class:`BranchRule`), as
+  :func:`~core.extract.rule_expressions.branch_rule` reads it;
+- a whole function returning one value (:class:`FunctionRule`);
+- one expression inside other code, named by what it reads
+  (:class:`ExpressionRule`, :func:`sub_expression`), or by the term a pattern
+  finds in it (:class:`SiteRule`, :func:`enclosing`).
+
+:class:`RuleSet` declares a fact's rules by name: ``{"block", "rules"}``. A rule
+that is not found refuses the whole fact, or with ``alone`` only itself: the
+record is then ``{"blocks": {block: rules}, "refused": {"<block>.<name>": why}}``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import (
+    Run,
+    find_written,
+    function_body,
+    text_of,
+)
+from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.facts.shapes.anchors import Anchor, Screen, one_screen
+from idleonwikibot.facts.shapes.pattern import pattern
+from idleonwikibot.facts.shapes.pieces import candidates, scopes_of
+
+
+def function_rule(body: Node, source: bytes) -> dict[str, object]:
+    """``{"inputs", "statements", "expression"}`` for a function that returns one value.
+
+    Raises:
+        FactNotFound: If the function's last statement is not a ``return`` of a value.
+    """
+    function = body.parent
+    parameters = function.child_by_field_name("parameters") if function else None
+    parts = body.named_children
+    last = parts[-1] if parts else None
+    if parameters is None or last is None or last.type != "return_statement" or not last.named_children:
+        raise FactNotFound("the function does not end in a return of a value")
+    return {
+        "inputs": [text_of(one, source) for one in parameters.named_children],
+        "statements": [text_of(one, source) for one in parts[:-1]],
+        "expression": text_of(last.named_children[0], source),
+    }
+
+
+def sub_expression(
+    root: Node, source: bytes, what: str, *runs: Run, kind: str = "call_expression", anchored: bool = True
+) -> str:
+    """The one ``kind`` of expression under ``root`` written with ``runs`` of
+    leaves (see :func:`core.extract.code_literals.written`), the first starting
+    it unless not ``anchored`` -- the runs name the term by what it reads.
+    Nested matches keep the innermost: the term, not the formula around it.
+
+    Raises:
+        FactNotFound: If no expression matches, or two different ones do.
+    """
+    found = {text_of(one, source) for one in find_written(root, source, (kind,), *runs, anchored=anchored)}
+    innermost = {one for one in found if not any(other != one and other in one for other in found)}
+    if len(innermost) != 1:
+        raise FactNotFound(f"{what}: {len(innermost)} expressions match, not one")
+    return innermost.pop()
+
+
+def _parameters(body: Node, source: bytes) -> list[str]:
+    """The parameters of the function whose body is ``body``.
+
+    Raises:
+        FactNotFound: If ``body`` is not a function's body.
+    """
+    parameters = body.parent.child_by_field_name("parameters") if body.parent is not None else None
+    if parameters is None:
+        raise FactNotFound("the rule's block is not a function")
+    return [text_of(one, source) for one in parameters.named_children]
+
+
+@dataclass(frozen=True, slots=True)
+class BranchRule:
+    """The branch ``key`` of ``_customBlock_<block>``."""
+
+    block: str
+    key: str
+
+    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+        return branch_rule(function_body(root, source, self.block), source, self.key)
+
+
+@dataclass(frozen=True, slots=True)
+class FunctionRule:
+    """The whole function ``_customBlock_<block>``, returning one value."""
+
+    block: str
+
+    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+        return function_rule(function_body(root, source, self.block), source)
+
+
+@dataclass(frozen=True, slots=True)
+class ExpressionRule:
+    """One expression written with ``runs`` (:func:`sub_expression`), searched
+    in the behaviour ``within`` names, or the node the fact is pointed at. Its
+    inputs are none, or with ``parameters`` the parameters of the function the
+    fact is pointed at (a ``Block``)."""
+
+    what: str
+    runs: tuple[Run, ...]
+    kind: str = "call_expression"
+    within: Screen | None = None
+    parameters: bool = False
+
+    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+        scope = one_screen(root, source, self.within) if self.within is not None else root
+        expression = sub_expression(scope, source, self.what, *self.runs, kind=self.kind)
+        return {"inputs": _parameters(root, source) if self.parameters else [], "statements": [], "expression": expression}
+
+
+#: Calls that only wrap a value; a term inside one belongs to the expression around it.
+WRAPPERS = frozenset({"asNumber", "round", "min", "max", "floor", "ceil", "pow"})
+
+#: What a rule climbs out through.
+CLIMBED = frozenset({
+    "binary_expression", "unary_expression", "ternary_expression", "parenthesized_expression",
+    "member_expression", "subscript_expression",
+})
+
+
+def _wrapper(call: Node, source: bytes) -> bool:
+    called = call.child_by_field_name("function")
+    return called is not None and text_of(called, source).rsplit(".", 1)[-1] in WRAPPERS
+
+
+def enclosing(site: Node, source: bytes, sequence: bool = False) -> Node:
+    """The expression a rule's site sits in: out through operators, brackets and
+    value wrappers, up to a comma sequence, an assignment or another call; with
+    ``sequence``, out through the comma sequence too."""
+    node = site
+    while node.parent is not None:
+        parent = node.parent
+        if parent.type in CLIMBED or (sequence and parent.type == "sequence_expression"):
+            node = parent
+        elif parent.type == "arguments" and parent.parent is not None and _wrapper(parent.parent, source):
+            node = parent.parent
+        elif parent.type == "call_expression" and node == parent.child_by_field_name("function"):
+            node = parent
+        else:
+            break
+    return node
+
+
+@dataclass(frozen=True, slots=True)
+class SiteRule:
+    """The expression around the one match of ``wanted`` in the scopes of
+    ``anchor`` (:func:`enclosing`); with ``sequence``, the comma sequence the
+    match is a step of."""
+
+    anchor: Anchor
+    wanted: str
+    sequence: bool = False
+
+    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+        found, _refused = candidates(pattern(self.wanted), {}, scopes_of(root, source, self.anchor), source)
+        spans = sorted({(one.node.start, one.node.end) for one in found})
+        sites = [node for start, end in spans if (node := root.descendant_for_byte_range(start, end)) is not None]
+        if len(sites) != 1:
+            raise FactNotFound(f"{self.wanted} occurs {len(sites)} times")
+        return {"inputs": [], "statements": [], "expression": text_of(enclosing(sites[0], source, self.sequence), source).strip()}
+
+
+#: Where one rule is written.
+type RulePart = BranchRule | FunctionRule | ExpressionRule | SiteRule
+
+
+@dataclass(frozen=True, eq=False)
+class RuleSet:
+    """A fact's rules by name: ``{"block": block, "rules": {name: rule}}``.
+    Compared and hashed as itself, as a reader function is."""
+
+    rules: Mapping[str, RulePart]
+    #: The dispatch function the rules belong to; empty for whole functions.
+    block: str = ""
+    #: Each rule refuses alone, and the fact only when none is found.
+    alone: bool = False
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        read: dict[str, Any] = {}
+        refused: dict[str, str] = {}
+        for name, part in self.rules.items():
+            try:
+                read[name] = part.read(node, source)
+            except FactNotFound as error:
+                if not self.alone:
+                    raise FactNotFound(f"{name}: {error}") from error
+                refused[f"{self.block}.{name}"] = str(error)
+        if not self.alone:
+            return {"block": self.block, "rules": read}
+        if not read:
+            raise FactNotFound(f"none of the {self.block} rules is in this build")
+        return {"blocks": {self.block: read}, "refused": refused}

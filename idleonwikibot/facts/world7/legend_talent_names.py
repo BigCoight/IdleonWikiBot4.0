@@ -50,7 +50,7 @@ LEGEND_TALENT_NAMES = Fact(
             ),
         ),
         holes={
-            "unlock": Int(0, 99), "first": Int(0, 99), "second": Int(0, 99), "first_name": Text(), "second_name": Text(),
+            "unlock": Int(), "first": Int(), "second": Int(), "first_name": Text(), "second_name": Text(),
         },
         record=_record,
     ),

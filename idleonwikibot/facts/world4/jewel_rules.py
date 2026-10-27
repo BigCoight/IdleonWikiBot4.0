@@ -36,7 +36,7 @@ JEWEL_RULES = Fact(
             Same("CustomLists.h.JewelDesc[$_][12] * MainframeBonus($node) * $$$"),
             Each("$exempt == $jewel ? CustomLists.h.JewelDesc[$jewel - 100][12] : $_"),
         ),
-        holes={"node": Int(0, 100), "exempt": Int(100, 200), "jewel": Code()},
+        holes={"node": Int(), "exempt": Int(), "jewel": Code()},
         record=_record,
     ),
     gives=JewelRules,

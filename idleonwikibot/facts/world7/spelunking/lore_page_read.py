@@ -38,7 +38,14 @@ from idleonwikibot.core.extract.code_literals import (
     written,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+    walk,
+)
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.models._core.base import Model
@@ -89,8 +96,7 @@ def _test(inventory: Node, source: bytes) -> dict[str, Any]:
         )
         if written(one["test"], source, ("c", ".", "randomFloat", "(", ")", "<"), ("SpelunkChapters",), anchored=True)
     ]
-    if len(found) != 1:
-        raise FactNotFound(f"{INVENTORY}: {len(found)} tests pick a lore bonus, not one")
+    exactly_one(found, f"{INVENTORY}: the test picking a lore bonus")
     tried, fallback = unwrapped(field(found[0], "left")), unwrapped(field(found[0], "right"))
     shape = f"`{text_of(found[0], source)[:120]}` is not random < chance && pages >= column || 0 == index"
     if tried.type != "binary_expression" or operator_of(tried, source) != "&&":
@@ -112,8 +118,7 @@ def _test(inventory: Node, source: bytes) -> dict[str, Any]:
 def _loop_variable(chance: Node, source: bytes) -> str:
     """The one identifier ``Math.min(.5, (i + .5) / 4)`` reads."""
     names = {text_of(node, source) for node in walk(chance) if node.type == "identifier"} - {"Math"}
-    if len(names) != 1:
-        raise FactNotFound(f"`{text_of(chance, source)[:80]}` reads {sorted(names)}, not one loop variable")
+    exactly_one(names, f"the loop variable `{text_of(chance, source)[:80]}` reads")
     return names.pop()
 
 
@@ -176,8 +181,7 @@ def _refused_below(inventory: Node, source: bytes) -> float:
         alternative = one["if"].child_by_field_name("alternative")
         if alternative is not None and CHAPTERS in text_of(alternative, source)[:2000]:
             found.add(literal(field(unwrapped(one["test"]), "left"), source))
-    if len(found) != 1:
-        raise FactNotFound(f"{INVENTORY}: {len(found)} stack bounds refuse a page read, not one")
+    exactly_one(found, f"{INVENTORY}: the stack bound refusing a page read")
     value = found.pop()
     if isinstance(value, str):
         raise FactNotFound(f"the page read's bound {value!r} is not a number")

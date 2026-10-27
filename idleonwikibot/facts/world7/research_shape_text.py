@@ -9,17 +9,11 @@ so a shape's line is ``head``, then one plus its bonus in hundredths written as
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"head": holes["head"].replace("_", " "), "tail": holes["tail"].replace("_", " "), "per": holes["per"]}
 
 
 class ResearchShapeTextRecord(Model):
@@ -41,8 +35,11 @@ RESEARCH_SHAPE_TEXT = Fact(
             'this._DT1 = $head + $_.replace("" + NotateNumber(1 + CustomLists.h.Research[5][$_] / $per, "MultiplierInfo"),'
             ' "#", "") + $tail',
         ),
-        holes={"head": Text(), "tail": Text(), "per": Number(0, 1e6)},
-        record=_record,
+        holes={
+            "head": Text(spaced=True),
+            "tail": Text(spaced=True),
+            "per": Number(),
+        },
     ),
     gives=ResearchShapeTextRecord,
 )

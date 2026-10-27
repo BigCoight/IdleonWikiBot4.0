@@ -25,7 +25,14 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+    walk,
+)
 from idleonwikibot.models._core.base import Model
 
 METHOD = "_customEvent_AlchShopPurchase"
@@ -113,8 +120,7 @@ def read_shop_rewards(root: Node, source: bytes) -> Record:
         root,
         f'(pair key: (property_identifier) @k value: (function_expression) @f (#eq? @k "{METHOD}"))',
     )
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} definitions of {METHOD}")
+    exactly_one(found, f"the definition of {METHOD}")
     rewards: dict[str, Any] = {}
     for node in walk(found[0]["f"]):
         # A branch is `"k"==SELECTOR ? (...) : ...`, the last one `"k"==SELECTOR && (...)`.

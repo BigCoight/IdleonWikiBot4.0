@@ -44,8 +44,8 @@ from idleonwikibot.models._core.base import Model
 
 #: The farming screen's behaviour, which holds the base chances.
 FARMING = "scripts.ActorEvents_623"
-COLUMN = Int(0, 99)
-SECONDS = Number(0, 1e9)
+COLUMN = Int()
+SECONDS = Number()
 
 #: ``NextCropChance``: the seed's decay to the power of the crop, times the base.
 CHANCE = InBranch("FarmingStuffs", "NextCropChance", Pieces(
@@ -53,21 +53,21 @@ CHANCE = InBranch("FarmingStuffs", "NextCropChance", Pieces(
         'pow(FarmingStuffs("NextCropChanceDENOM", CustomLists.h.SeedInfo[FarmPlot[$p][0]][$decay], 0), FarmPlot[$p][2])',
         'PixelHelperActor[$_].behaviors.getBehavior("ActorEvents_623")._GenINFO[$index][FarmPlot[$p][0]]',
     ),
-    holes={"p": Code(), "decay": COLUMN, "index": Int(0, 999)},
+    holes={"p": Code(), "decay": COLUMN, "index": Int()},
 ))
 
 #: ``GrowthReq``: the medal seed's seconds times the growth rate, any other's grown by the seed.
 GROWTH = InBranch("FarmingStuffs", "GrowthReq", Pieces(
     ("FarmPlot[$p][0] == $medal ? FarmingStuffs(\"GrowthRate\", 0, 0) * $medal_seconds"
      " : pow($growth, FarmPlot[$p][0]) * $seconds",),
-    holes={"p": Code(), "medal": Int(0, 99), "medal_seconds": SECONDS, "growth": Number(0, 100), "seconds": SECONDS},
+    holes={"p": Code(), "medal": Int(), "medal_seconds": SECONDS, "growth": Number(), "seconds": SECONDS},
 ))
 
 #: The harvest's EXP, before its bonuses.
 EXP = Pieces(
     ("giveEXP(16, (pow($exp_seed, FarmPlot[$p][0]) * pow($exp_crop, FarmPlot[$p][2]) * FarmPlot[$p][0] * $exp_scale"
      " + $exp_base) * $$$)",),
-    holes={"p": Code(), "exp_seed": Number(0, 100), "exp_crop": Number(0, 100), "exp_scale": SECONDS, "exp_base": SECONDS},
+    holes={"p": Code(), "exp_seed": Number(), "exp_crop": Number(), "exp_scale": SECONDS, "exp_base": SECONDS},
     anchor=Name("_customBlock_giveEXP"),
 )
 

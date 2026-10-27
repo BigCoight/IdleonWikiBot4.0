@@ -58,7 +58,7 @@ DOUBLE = Pieces(
         # The talent whose cooldown the same callback may reset: the gift's own.
         "GetTalentNumber(1, $talent) > random.randomFloatBetween($_, 100)",
     ),
-    holes={"double_below": Number(0, 100), "double_times": Int(2, 100), "talent": Int(0, 999)},
+    holes={"double_below": Number(0, 100), "double_times": Int(2, 100), "talent": Int()},
 )
 
 

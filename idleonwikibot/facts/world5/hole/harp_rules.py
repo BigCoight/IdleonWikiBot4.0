@@ -32,7 +32,7 @@ HARP_RULES = Fact(
     read=Pieces(
         anchor=Literal("HarpOpalOdds"),
         pieces=("$_ / pow($divisor, $_)", "pow($opal_base, Holes[$_][$_] + 1)"),
-        holes={"divisor": Int(2, 100), "opal_base": Chance()},
+        holes={"divisor": Int(), "opal_base": Chance()},
     ),
     gives=HarpRulesRecord,
 )

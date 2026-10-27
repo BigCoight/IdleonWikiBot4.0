@@ -41,7 +41,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models._core.base import Model
 
-COUNT = Int(0, 10**6)
+COUNT = Int()
 #: A read of a talent's bonus: ``GetTalentNumber(k, t)`` or, across the account, ``getbonus2(k, t, -1)``.
 READS = ((Name("_customBlock_GetTalentNumber"), "GetTalentNumber($bonus, $talent)"),
          (Name("_customBlock_getbonus2"), "getbonus2($bonus, $talent, -1)"))
@@ -163,7 +163,7 @@ def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
             continue
         seconds = _number(args[1], source)
         own = _read(unwrapped(args[1]))
-        raised = read_on(RAISED, canonical_of(args[1]), {"seconds": Number(0, 1e12), "bonus": COUNT, "talent": COUNT})
+        raised = read_on(RAISED, canonical_of(args[1]), {"seconds": Number(), "bonus": COUNT, "talent": COUNT})
         if seconds is not None:
             read: Record = {"seconds": seconds}
         elif own is not None and own[0] == int(talent):
@@ -187,7 +187,7 @@ def _chain(node: Node, source: bytes) -> list[Record] | None:
         test = unwrapped(nodes.field(node, "condition"))
         if test.type != "binary_expression" or nodes.field(test, "operator").type != ">":
             return None
-        drawn = read_on(DRAW, canonical_of(test), {"chance": Number(-1e12, 1e12)})
+        drawn = read_on(DRAW, canonical_of(test), {"chance": Number()})
         if drawn is None:
             return None
         chance = drawn["chance"]

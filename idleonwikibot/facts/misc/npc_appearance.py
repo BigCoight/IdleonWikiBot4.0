@@ -110,7 +110,7 @@ NPC_APPEARANCE = Fact(
                 REMOVED, holes={"name": Text()}, anchor=Name("recycleActor"), whole=("condition", Condition()),
             ),
             "talks": Collect(
-                EARLY, holes={"level": Int(0, 9999)}, anchor=Prefix("Agent_L"), least=0, whole=("agent", Agent()),
+                EARLY, holes={"level": Int()}, anchor=Prefix("Agent_L"), least=0, whole=("agent", Agent()),
             ),
         },
         record=_record,

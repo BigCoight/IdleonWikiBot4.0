@@ -25,33 +25,34 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, MemberOf
+from idleonwikibot.facts.shapes.composite import MemberOf
+from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
 
 #: The attribute holding each talent's most levels.
 MAX = "SkillLevelsMAX"
-TALENT = {"talent": Int(0, 9999)}
+TALENT = {"talent": Int()}
 
 #: A merit purchase: ``per`` levels for each purchase of shop ``N``'s row.
 MERITED = f"{MAX}[$talent] = (Tasks[2][$_][$_] + $$$) * $per"
 MERIT = Collect(
     MERITED,
-    holes={**TALENT, "per": Int(0, 9999)},
+    holes={**TALENT, "per": Int()},
     anchor=Literal(MAX),
-    tests=(("this._GenINFO[2] == $shop", {"shop": Int(0, 99)}), ("this._TriggerNUM == $row", {"row": Int(0, 99)})),
+    tests=(("this._GenINFO[2] == $shop", {"shop": Int()}), ("this._TriggerNUM == $row", {"row": Int()})),
     least=0,
 )
 #: The same, wherever it is: one under no shop and row test is refused.
-ANY_MERIT = Collect(MERITED, holes={**TALENT, "per": Int(0, 9999)}, anchor=Literal(MAX), least=0)
+ANY_MERIT = Collect(MERITED, holes={**TALENT, "per": Int()}, anchor=Literal(MAX), least=0)
 #: An Upgrade Vault upgrade's bonus.
 VAULT = Collect(
-    f'{MAX}[$talent] = Summoning("VaultUpgBonus", $upgrade, 0)', holes={**TALENT, "upgrade": Int(0, 999)},
+    f'{MAX}[$talent] = Summoning("VaultUpgBonus", $upgrade, 0)', holes={**TALENT, "upgrade": Int()},
     anchor=Literal(MAX), least=0,
 )
 #: A dream cloud's level, once the cloud is completed.
 DREAM = Collect(
     f"{MAX}[$talent] = $level",
-    holes={**TALENT, "level": Int(0, 99999)},
+    holes={**TALENT, "level": Int()},
     anchor=Literal(MAX),
     tests=(("$_ == $cloud", {"cloud": MemberOf("WeeklyBoss.h")}),),
     least=0,

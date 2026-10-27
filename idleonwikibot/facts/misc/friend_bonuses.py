@@ -22,15 +22,22 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, unwrapped
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import Prefix, occurrences
 from idleonwikibot.facts.shapes.branches import PerBranch, Value
-from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms
+from idleonwikibot.facts.shapes.composite import OneOf, Terms
+from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
-NUMBER = Number(0, 1e9)
+NUMBER = Number()
 CURVE = {"cap": NUMBER, "level": NUMBER, "half": NUMBER, "floor": NUMBER, "base": NUMBER}
 #: The level read, capped: ``Math.min(level_cap, Math.max(0, L))``.
 LEVEL = "min($level, max(0, $_))"
@@ -41,14 +48,14 @@ ARM = OneOf((
     ("scaled", f"min($cap, {LEVEL} / ({LEVEL} + $half) * $scale + $floor) * $base", {**CURVE, "scale": NUMBER}),
     ("plain", f"min($cap, {LEVEL} / ({LEVEL} + $half) + $floor) * $base", CURVE),
 ))
-QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(), record=lambda read: read.keys))
+QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(), keys=True))
 
 #: ``FriendBonusXtraMulti``: one plus each companion's share, in hundredths.
 SHARES = InBranch("Thingies", "FriendBonusXtraMulti", Pieces(
     ("$sum / 100 + 1",),
     holes={"sum": Terms(kinds=(
-        ("Companions($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
-        ("CompLV2($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
+        ("Companions($companion) * $percent", {"companion": Int(), "percent": NUMBER}),
+        ("CompLV2($companion) * $percent", {"companion": Int(), "percent": NUMBER}),
     ))},
 ))
 
@@ -88,8 +95,7 @@ def read_screen(root: Node, source: bytes) -> Record:
         else:
             continue
         found.append({"texts": str(literal(string, source)).split(","), "offered": offered, "offered_by": offered_by})
-    if len(found) != 1:
-        raise FactNotFound(f"the screen's texts are pushed {len(found)} ways, not one")
+    exactly_one(found, "the push of the screen's texts")
     return found[0]
 
 

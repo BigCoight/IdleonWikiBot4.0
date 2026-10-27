@@ -50,6 +50,7 @@ from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
     Record,
+    exactly_one,
 )
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
@@ -61,8 +62,8 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGif
 FIRST = "EquipmentHats21"
 TEXT = "this._DummyText"
 ROLL = "this._DummyNumber4"
-NUMBER = Number(0, 1e12)
-COUNT = Int(0, 10**6)
+NUMBER = Number()
+COUNT = Int()
 
 #: A condition's pattern, its holes in the order its value lists them, and what it is named.
 CONDITIONS: tuple[tuple[str, tuple[str, ...], str], ...] = (
@@ -227,8 +228,7 @@ def read_level_up_gift(root: Node, source: bytes) -> Record:
         while chain.parent is not None and chain.parent.type == "parenthesized_expression":
             chain = chain.parent
         chains.append(unwrapped(chain))
-    if len(chains) != 1:
-        raise FactNotFound(f"{len(chains)} gift chains start with {FIRST}")
+    exactly_one(chains, f"the gift chain starting with {FIRST}")
     chain = chains[0]
     quest = _quest(root, source, chain)
     if quest is None:

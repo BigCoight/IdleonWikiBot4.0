@@ -36,6 +36,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototype,
     branch_value,
+    function_body,
     literal,
     matches,
     text_of,
@@ -49,9 +50,15 @@ from idleonwikibot.core.extract.code_shapes import (
     operator_of,
     statement_of,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+    walk,
+)
 from idleonwikibot.core.extract.spelunking_auto_elixirs import elixir_rules
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models._core.base import Model
 
 #: The cave's behaviour: the delve, its Auto button and its elixirs.
@@ -128,8 +135,7 @@ def _step_size(root: Node, source: bytes) -> int:
             ' right: (number) @v) (#eq? @p "STEP_SIZE"))',
         )
     }
-    if len(found) != 1:
-        raise FactNotFound(f"STEP_SIZE is set to {sorted(map(str, found))}, not one value")
+    exactly_one(found, "the value STEP_SIZE is set to")
     step = found.pop()
     if not isinstance(step, int):
         raise FactNotFound(f"STEP_SIZE {step!r} is not whole milliseconds")
@@ -160,8 +166,7 @@ def _tick(cave: Node, source: bytes) -> tuple[dict[str, Any], Node]:
         if isinstance(below, str) or below >= 0:
             continue
         found.append((node, {"counter": counter, "below": below, **_step(update, source, counter)}))
-    if len(found) != 1:
-        raise FactNotFound(f"{CAVE} runs {len(found)} Auto counters, not one")
+    exactly_one(found, f"{CAVE}'s Auto counter")
     node, tick = found[0]
     statement = node
     while statement.parent is not None and statement.type != "if_statement":
@@ -209,8 +214,7 @@ def _tier_cap(cave: Node, source: bytes, tier: str) -> int:
         right = field(node, "right")
         if text_of(bare(field(node, "left")), source) == tier and "GemItemsPurchased" in text_of(right, source):
             found.add(attribute_index(unwrapped(right), source, "GemItemsPurchased"))
-    if len(found) != 1:
-        raise FactNotFound(f"the Auto tier is capped by gem purchases {sorted(found)}, not one")
+    exactly_one(found, "the gem-purchase cap on the Auto tier")
     return found.pop()
 
 
@@ -238,8 +242,7 @@ def _resets(cave: Node, source: bytes, counter: str) -> dict[str, int]:
         elif '"CaveRockExit"' in text:
             found["after_hole"].add(int(literal(value, source)))
     for name, values in found.items():
-        if len(values) != 1:
-            raise FactNotFound(f"the Auto counter's {name} is {sorted(values)}, not one value")
+        exactly_one(values, f"the Auto counter's {name}")
     return {name: values.pop() for name, values in found.items()}
 
 
@@ -262,8 +265,7 @@ def _search(body: Node, source: bytes) -> dict[str, int]:
                 low, high = field(call, "arguments").named_children
                 if literal(low, source) == 0:
                     loops.add((literal(field(test, "left"), source), int(literal(high, source)) + 1))
-    if len(loops) != 1:
-        raise FactNotFound(f"the Auto action searches {sorted(map(str, loops))}, not one way")
+    exactly_one(loops, "the way the Auto action searches")
     tries, cells = loops.pop()
     return {
         "spot_tries": int(tries),
@@ -285,8 +287,7 @@ def _tool_list(body: Node, source: bytes, operator: str) -> int:
             continue
         if text_of(field(inner, "object"), source).endswith(".h.Spelunky"):
             found.add(literal(field(inner, "index"), source))
-    if len(found) != 1:
-        raise FactNotFound(f"the Auto swing compares {operator} Spelunky lists {sorted(map(str, found))}, not one")
+    exactly_one(found, f"the Spelunky lists the Auto swing compares with {operator}")
     index = found.pop()
     if not isinstance(index, int):
         raise FactNotFound(f"the Auto swing's tool list {index!r} is not an index")

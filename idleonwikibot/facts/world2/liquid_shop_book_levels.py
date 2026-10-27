@@ -63,9 +63,9 @@ LIQUID_SHOP_BOOK_LEVELS = Fact(
             "$climb_low, $climb_high), $top_chance > random.randomInt(1, 100) && (this._GenINFO[98] ="
             " random.randomInt($top_low, $top_high)))",
         ),
-        holes={"step": Int(1, 100), "rolls": Int(1, 1000), "dream": Code(), "climb_chance": Int(1, 99),
-               "climb_low": Int(1, 9999), "climb_high": Int(1, 9999), "top_chance": Int(1, 99),
-               "top_low": Int(1, 9999), "top_high": Int(1, 9999)},
+        holes={"step": Int(), "rolls": Int(), "dream": Code(), "climb_chance": Int(),
+               "climb_low": Int(), "climb_high": Int(), "top_chance": Int(),
+               "top_low": Int(), "top_high": Int()},
         record=_record,
     ),
     gives=LiquidShopBookLevelsRecord,

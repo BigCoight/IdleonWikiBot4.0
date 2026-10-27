@@ -38,7 +38,13 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_reads import raises
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The call that drops an item at the monster's feet.
@@ -71,8 +77,7 @@ def read_event_box_drop(root: Node, source: bytes) -> Record:
         and _status_guarded(one["drop"], source)
         and _gates(one["drop"], source)[1] is not None
     ]
-    if len(guarded) != 1:
-        raise FactNotFound(f"{len(guarded)} rolled drops are guarded by {STATUS}, not one")
+    exactly_one(guarded, f"the rolled drop guarded by {STATUS}")
     drop, item = guarded[0]["drop"], guarded[0]["item"]
     box = box_of(item, source)
     gates, roll = _gates(drop, source)

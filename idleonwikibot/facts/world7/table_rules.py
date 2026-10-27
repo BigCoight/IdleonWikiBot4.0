@@ -20,12 +20,15 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     Run,
-    find_written,
     function_body,
     matches,
-    text_of,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.rule_expressions import (
@@ -36,55 +39,15 @@ from idleonwikibot.core.extract.rule_expressions import (
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
-from idleonwikibot.facts.shapes.holes import Int, Within
-
-
-def function_rule(body: Node, source: bytes) -> dict[str, object]:
-    """``{"inputs", "statements", "expression"}`` for a function that returns one value.
-
-    Raises:
-        FactNotFound: If the function's last statement is not a ``return`` of a value.
-    """
-    function = body.parent
-    parameters = function.child_by_field_name("parameters") if function else None
-    parts = body.named_children
-    last = parts[-1] if parts else None
-    if parameters is None or last is None or last.type != "return_statement" or not last.named_children:
-        raise FactNotFound("the function does not end in a return of a value")
-    return {
-        "inputs": [text_of(one, source) for one in parameters.named_children],
-        "statements": [text_of(one, source) for one in parts[:-1]],
-        "expression": text_of(last.named_children[0], source),
-    }
-
-
-def sub_expression(
-    root: Node, source: bytes, what: str, *runs: Run, kind: str = "call_expression", anchored: bool = True
-) -> str:
-    """The one ``kind`` of expression under ``root`` written with ``runs`` of
-    leaves (see :func:`core.extract.code_literals.written`), the first starting
-    it unless not ``anchored`` -- the runs name the term by what it reads.
-    Nested matches keep the innermost: the term, not the formula around it.
-
-    Raises:
-        FactNotFound: If no expression matches, or two different ones do.
-    """
-    found = {text_of(one, source) for one in find_written(root, source, (kind,), *runs, anchored=anchored)}
-    innermost = {one for one in found if not any(other != one and other in one for other in found)}
-    if len(innermost) != 1:
-        raise FactNotFound(f"{what}: {len(innermost)} expressions match, not one")
-    return innermost.pop()
-
-
-def _functions(name: str, blocks: tuple[str, ...], about: str) -> Fact[Rules]:
-    """A fact holding whole functions, read out of the whole bundle."""
-
-    def read(root: Node, source: bytes) -> Record:
-        rules = {block: function_rule(function_body(root, source, block), source) for block in blocks}
-        return {"block": "", "rules": rules}
-
-    return Fact(name=name, about=about, at=WHOLE_FILE, read=read, gives=Rules)
-
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.rules import (
+    BranchRule,
+    ExpressionRule,
+    FunctionRule,
+    RuleSet,
+    sub_expression,
+)
 
 EQUINOX_BAR = rules_fact(
     "equinox_bar_rule", "Dreamstuff", ("BarFillReq",),
@@ -108,9 +71,12 @@ ARCANE_RULES = rules_fact(
     "arcane_rules", "ArcaneType", ("ArcaneMapMulti",),
     "the Arcane Cultist crystal's bonus by kills on the map",
 )
-LOG_RULES = _functions(
-    "log_rules", ("getLOG", "Log2"),
-    "the game's base-10 and base-2 logarithms, which its rules call",
+LOG_RULES = Fact(
+    name="log_rules",
+    about="the game's base-10 and base-2 logarithms, which its rules call",
+    at=WHOLE_FILE,
+    read=RuleSet({"getLOG": FunctionRule("getLOG"), "Log2": FunctionRule("Log2")}),
+    gives=Rules,
 )
 CAULDRON_COSTS = rules_fact(
     "cauldron_cost_rule", "CauldronStats", ("CauldronCosts",),
@@ -149,9 +115,12 @@ DUNGEON_PARTY = rules_fact(
     "dungeon_party_rule", "DungeonStat", ("DropRate_Adjust",),
     "the dungeon drop rate by party size",
 )
-COIN_DROP = _functions(
-    "coin_drop_rule", ("DropOdds",),
-    "how many of a monster's drop one kill gives, by its chance and the drop rate",
+COIN_DROP = Fact(
+    name="coin_drop_rule",
+    about="how many of a monster's drop one kill gives, by its chance and the drop rate",
+    at=WHOLE_FILE,
+    read=RuleSet({"DropOdds": FunctionRule("DropOdds")}),
+    gives=Rules,
 )
 DIVINITY_BLESSING_RULE = rules_fact(
     "divinity_blessing_rule", "Divinity", ("BlesssBonus",),
@@ -161,9 +130,12 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
-ARCADE_BONUS = _functions(
-    "arcade_bonus_rule", ("ArcadeBonus",),
-    "an arcade bonus's value by its level, with the levels past the shop's last ball price",
+ARCADE_BONUS = Fact(
+    name="arcade_bonus_rule",
+    about="an arcade bonus's value by its level, with the levels past the shop's last ball price",
+    at=WHOLE_FILE,
+    read=RuleSet({"ArcadeBonus": FunctionRule("ArcadeBonus")}),
+    gives=Rules,
 )
 SUMMONING_COSTS = rules_fact(
     "summoning_cost_rules", "Summoning",
@@ -206,30 +178,17 @@ MINIGAME_COSTS = rules_fact(
     "minigame_cost_rules", "Thingies", ("HoopsUpgCost", "DartsUpgCost"),
     "a Hoops or Darts upgrade's cost in points by its level",
 )
-def read_gem_cost(root: Node, source: bytes) -> Record:
-    """``GemCost``: a gem shop purchase's price, as the shop draws and charges it.
-
-    ``Math.round(GemItemsPurchased[info[4]] * info[7] + info[3])``, ``info``
-    the purchase's ``MTXinfo`` row (``this._PurchaseInfoList``): its count
-    slot, increment and base cost. The shop writes it three times, the same
-    expression each time.
-
-    Raises:
-        FactNotFound: If no expression, or two different ones, match.
-    """
-    cost = sub_expression(
-        root, source, "a gem purchase's price",
-        ("Math", ".", "round", "("), ("GemItemsPurchased",), ("_PurchaseInfoList", "[", "4"),
-        ("_PurchaseInfoList", "[", "7"), ("_PurchaseInfoList", "[", "3"),
-    )
-    return {"block": "", "rules": {"GemCost": {"inputs": [], "statements": [], "expression": cost}}}
-
-
 GEM_COST = Fact(
     name="gem_cost_rule",
     at=WHOLE_FILE,
     about="a gem shop purchase's price by how many were bought",
-    read=read_gem_cost,
+    read=RuleSet({
+        "GemCost": ExpressionRule(
+            "a gem purchase's price",
+            (("Math", ".", "round", "("), ("GemItemsPurchased",), ("_PurchaseInfoList", "[", "4"),
+             ("_PurchaseInfoList", "[", "7"), ("_PurchaseInfoList", "[", "3")),
+        ),
+    }),
     gives=Rules,
 )
 CORAL_COSTS = rules_fact(
@@ -294,35 +253,21 @@ WORSHIP_MOB_RULES = rules_fact(
 )
 
 
-def read_breeding_rules(root: Node, source: bytes) -> Record:
-    """Breedability's multiplier and heart, an egg's rarity's multiplier, and the shiny level's day requirement.
-
-    ``3rdMulti`` is the egg rarity's factor on the chance to breed the next pet,
-    ``1 + (.25 * rarity ** 1.4 + (rarity / 3) ** 6)`` of ``Breeding[0][0]``, once
-    the breeding screen's switch ``_GenINFO[53][1]`` is on.
-    ``SpecialPassives`` answers ``"REQ"`` with the days a shiny level needs,
-    given the level ``"Lv"`` counts; both are the one branch. ``heart`` is the
-    heart a pet's breedability draws, ``"PetBrd" + Math.min(9, Math.floor(
-    Math.pow(2ndMulti - 1, .8))) + ".png"``, taken at the breeding screen's
-    drawing (it reads the pet from ``_GenINFO[44]`` and ``[46]``). The Tome
-    counts hearts with a ``+1`` inside the cap, which is a different number.
-    """
-    body = function_body(root, source, "Breeding")
-    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")}
-    heart = sub_expression(
-        root, source, "the breedability heart",
-        ("Math", ".", "min", "(", "9", ",", "Math", ".", "floor", "(", "Math", ".", "pow", "("), ("2ndMulti",),
-        ("_GenINFO", "[", "44"), ("_GenINFO", "[", "46"),
-    )
-    rules["heart"] = {"inputs": [], "statements": [], "expression": heart}
-    return {"block": "Breeding", "rules": rules}
-
-
 BREEDING_RULES = Fact(
     name="breeding_rules",
     at=WHOLE_FILE,
     about="breedability's multiplier, an egg rarity's multiplier and the days each shiny level needs",
-    read=read_breeding_rules,
+    read=RuleSet(
+        {
+            **{key: BranchRule("Breeding", key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")},
+            "heart": ExpressionRule(
+                "the breedability heart",
+                (("Math", ".", "min", "(", "9", ",", "Math", ".", "floor", "(", "Math", ".", "pow", "("),
+                 ("2ndMulti",), ("_GenINFO", "[", "44"), ("_GenINFO", "[", "46")),
+            ),
+        },
+        block="Breeding",
+    ),
     gives=Rules,
 )
 
@@ -440,7 +385,7 @@ KILLROY_RULE = Fact(
 #: The anvil's purchase with monster drops: it buys only below this many points.
 ANVIL_CAP = Collect(
     "$cap > AnvilPAstats[2] && $buys",
-    holes={"cap": Int(0, 999999), "buys": Within('RunCodeOfType("Costs2TypeAnvilPA")', {})},
+    holes={"cap": Int(), "buys": Within('RunCodeOfType("Costs2TypeAnvilPA")', {})},
     anchor=Literal("Costs2TypeAnvilPA"),
     least=0,
 )
@@ -457,8 +402,7 @@ def read_anvil_rules(root: Node, source: bytes) -> Record:
         FactNotFound: If the branch is missing or the cap is not written once.
     """
     caps = {one.found.values["cap"] for one in ANVIL_CAP.entries(root, source)}
-    if len(caps) != 1:
-        raise FactNotFound(f"the anvil's drop purchase cap is written {len(caps)} ways, not one")
+    exactly_one(caps, "the anvil's drop purchase cap")
     body = function_body(root, source, "AnvilProduceStats")
     return {"block": "AnvilProduceStats", "rules": {"Costs2": branch_rule(body, source, "Costs2")},
             "cap": caps.pop()}

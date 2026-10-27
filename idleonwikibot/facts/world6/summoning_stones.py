@@ -35,7 +35,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Text
@@ -71,8 +77,7 @@ def read_summoning_stones(root: Node, source: bytes) -> Record:
         )
         if ENEMIES in text_of(one["value"], source)
     ]
-    if len(found) != 1:
-        raise FactNotFound(f"{len(found)} assignments choose the summoning opponent")
+    exactly_one(found, "the assignment choosing the summoning opponent")
     first: dict[str, str] = {}
     node = found[0]
     while node.type == "ternary_expression":
@@ -138,7 +143,7 @@ def _fight_counts(root: Node, source: bytes, branches: list[tuple[Canon, Canon]]
     """``{stone: fights}`` of one copy of the count's branches."""
     fights: dict[str, int] = {}
     for test, arm in branches:
-        stone = read_on("$stone == $_", test, {"stone": Int(0, 999)})
+        stone = read_on("$stone == $_", test, {"stone": Int()})
         number = number_of(arm)
         constant = read_on("Thingies($constant, 0, 0)", arm, {"constant": Text()})
         if stone is None or (number is None and constant is None):

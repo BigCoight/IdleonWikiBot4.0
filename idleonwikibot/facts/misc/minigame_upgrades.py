@@ -21,7 +21,12 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The cost rule's key for each minigame, which names it.
@@ -48,8 +53,7 @@ def read_minigame_upgrades(root: Node, source: bytes) -> Record:
     found = []
     for minigame, key in MINIGAMES.items():
         mine = [one for one in arrays if key in text_of(_statement(one), source)]
-        if len(mine) != 1:
-            raise FactNotFound(f"{minigame}: {len(mine)} upgrade arrays, not one")
+        exactly_one(mine, f"{minigame}: the upgrade array")
         texts = [literal(one, source) for one in mine[0].named_children]
         found.append({
             "minigame": minigame,
@@ -77,8 +81,7 @@ def _level_slot(statement: Node, source: bytes, minigame: str) -> int:
         )
         if holds_token(one["owner"], source, "OptionsListAccount") and text_of(one["owner"], source).endswith(ACCOUNT)
     }
-    if len(slots) != 1:
-        raise FactNotFound(f"{minigame}: the level is read at {sorted(slots)}, not one slot")
+    exactly_one(slots, f"{minigame}: the level slot")
     return slots.pop()
 
 

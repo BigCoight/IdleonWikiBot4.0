@@ -43,7 +43,13 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.code_reads import text_or_blank
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int
@@ -55,10 +61,10 @@ CASES = Name("HolesInfo")
 CASES_AT = "62"
 #: Cases drawn from all of them.
 ANY = "random.randomInt(0, round(CustomLists.h.HolesInfo[62].length - 1))"
-RANGE = ("random.randomInt($from, $to)", {"from": Int(0, 10**6), "to": Int(0, 10**6)})
+RANGE = ("random.randomInt($from, $to)", {"from": Int(), "to": Int()})
 #: The letters loop's slot formula: its base, its step and the size of a step's group.
-FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(0, 10**6), "step": Int(0, 10**6),
-                                                              "size": Int(1, 10**6)})
+FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(), "step": Int(),
+                                                              "size": Int()})
 #: How far after the letters the slot formula is written.
 FORMULA_WITHIN = 400
 COMPARISONS = ("===", "!==", "==", "!=", "<=", ">=", "<", ">")
@@ -493,8 +499,7 @@ def _picker(root: Node, source: bytes) -> tuple[Node, int, int]:
                 if every is not None and every[0] == 0:
                     found[(node.start_byte, node.end_byte)] = (node, every[1], every[2])
             node = node.parent
-    if len(found) != 1:
-        raise FactNotFound(f"the Justice picker is in {len(found)} places, not one")
+    exactly_one(found, "the Justice picker")
     return next(iter(found.values()))
 
 
@@ -502,7 +507,7 @@ def _case_slot(picker: Node) -> int:
     """The slot the redraw draws into: the case being heard."""
     tree = canonical_of(picker)
     for one in sorted(tree.walk(), key=lambda node: node.start):
-        found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int(0, 10**6)})
+        found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int()})
         if found is not None:
             return int(found["slot"])
     raise FactNotFound("the Justice picker draws no case from all of them")

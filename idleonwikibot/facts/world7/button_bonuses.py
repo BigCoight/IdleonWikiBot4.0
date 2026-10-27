@@ -20,10 +20,20 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.code_literals import (
+    function_body,
+    literal,
+    matches,
+    text_of,
+)
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.core.extract.rule_expressions import branch_node
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models._core.base import Model
 
 #: The dispatch branch that totals the bonuses, and the list it totals into.
@@ -55,14 +65,12 @@ def _slot(branch: Node, source: bytes) -> dict[str, object]:
             f' property: (property_identifier) @list) index: (_) @at) (#eq? @list "{TOTALS}"))',
         )
     }
-    if len(subscripts) != 1:
-        raise FactNotFound(f"{BRANCH} adds to {TOTALS} at {sorted(subscripts)}, not one place")
+    exactly_one(subscripts, f"the place {BRANCH} adds to {TOTALS}")
     expression = subscripts.pop()
     counters = {text_of(one["name"], source) for one in matches(
         _parsed_at(branch, source, expression), "(identifier) @name")}
     counters.discard("Math")
-    if len(counters) != 1:
-        raise FactNotFound(f"{TOTALS}[{expression}] reads {sorted(counters)}, not one counter")
+    exactly_one(counters, f"the counter {TOTALS}[{expression}] reads")
     return {"inputs": [counters.pop()], "expression": expression}
 
 

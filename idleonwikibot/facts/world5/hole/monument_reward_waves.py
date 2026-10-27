@@ -31,7 +31,8 @@ from idleonwikibot.core.extract.code_literals import literal, matches, text_of, 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Within
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 
 #: The rewards a monument rolls among, and the waves searched for each.
 REWARDS, LAST_WAVE = 10, 1000
@@ -45,7 +46,7 @@ SET = (
     ' right: (_) @value) @set (#eq? @p "{}"))'
 )
 #: Where the screen reads a choice's reward.
-REWARD = Within("CustomLists.h.HolesInfo[32][this._DN2 + $offset]", {"offset": Int(0, 999)})
+REWARD = Within("CustomLists.h.HolesInfo[32][this._DN2 + $offset]", {"offset": Int()})
 
 
 def _value(node: Canon, w: float) -> float:

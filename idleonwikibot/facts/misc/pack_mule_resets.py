@@ -50,7 +50,7 @@ PACK_MULE_RESETS = Fact(
     about="the handlers that set the Pack Mule Crafter count back to 0",
     read=Collect(
         f'TaskProgress({WORLD}, {TASK}, "total", $zero)',
-        holes={"zero": Int(0, 0)},
+        holes={"zero": Int()},
         anchor=Name("_customBlock_TaskProgress"),
         by=Method(),
         record=_record,

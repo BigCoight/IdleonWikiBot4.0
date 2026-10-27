@@ -20,7 +20,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import remembered
+from idleonwikibot.core.extract.facts import FactNotFound, remembered
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.core.logic.canonical import unquoted as string_value
 from idleonwikibot.facts.shapes.links import read_on
@@ -85,6 +85,48 @@ class Prefix:
 
 #: What a shape is anchored on.
 type Anchor = Literal | Name | Prefix
+
+
+@dataclass(frozen=True, slots=True)
+class Screen:
+    """A behaviour, by what its code names: every behaviour class whose methods
+    hold each of ``holds``. Its scope is the whole prototype, for a screen that
+    builds a value in one method and uses it in another; its pieces say which
+    of the behaviours found is the one. ``named`` is the behaviour's own name,
+    as the bundle declares it (``scripts.ActorEvents_38``).
+    """
+
+    holds: tuple[Anchor, ...] = ()
+    named: str | None = None
+
+
+def screen_prototypes(root: Node, source: bytes, screen: Screen) -> list[Node]:
+    """Each behaviour prototype ``screen`` names, in the code's order."""
+    # Imported here: the behaviours are read from the bundle's whole tree.
+    from idleonwikibot.core.extract.code_literals import behaviour_prototypes
+
+    found = [
+        methods for name, methods in behaviour_prototypes(root, source).items()
+        if screen.named in {None, name} and all(occurrences(methods, source, anchor) for anchor in screen.holds)
+    ]
+    return sorted(found, key=lambda one: one.start_byte)
+
+
+def screens(root: Node, source: bytes, screen: Screen) -> list[Canon]:
+    """The canonical tree of each behaviour prototype ``screen`` names."""
+    return [canonical_of(one) for one in screen_prototypes(root, source, screen)]
+
+
+def one_screen(root: Node, source: bytes, screen: Screen) -> Node:
+    """The one behaviour prototype ``screen`` names.
+
+    Raises:
+        FactNotFound: If it names other than one behaviour.
+    """
+    found = screen_prototypes(root, source, screen)
+    if len(found) != 1:
+        raise FactNotFound(f"{screen} matched {len(found)} behaviours, wanted 1")
+    return found[0]
 
 
 def anchors_in(reader: object) -> list[Anchor]:

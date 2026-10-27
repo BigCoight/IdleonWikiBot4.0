@@ -12,19 +12,13 @@ the second. The record: ``{"first": 16, "all": 40}``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"first": holes["first"], "all": holes["all"]}
 
 
 class JarCollectiblePagesRecord(Model):
@@ -48,8 +42,10 @@ JAR_COLLECTIBLE_PAGES = Fact(
                 " else { for ($_ = 0; $first > $_; ) { $$$ } }"
             ),
         ),
-        holes={"all": Int(1, 10_000), "first": Int(1, 10_000)},
-        record=_record,
+        holes={
+            "first": Int(),
+            "all": Int(),
+        },
     ),
     gives=JarCollectiblePagesRecord,
 )

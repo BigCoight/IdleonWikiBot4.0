@@ -28,7 +28,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
@@ -52,8 +58,7 @@ def read_flurbo_shop_locks(root: Node, source: bytes) -> Record:
             the row and a line.
     """
     found = strings_equal_to(root, PENDANT)
-    if len(found) != 1:
-        raise FactNotFound(f"{PENDANT!r} is in {len(found)} places, not one")
+    exactly_one(found, f"{PENDANT!r}")
     chain = found[0]
     while chain.parent is not None and not _tests_row(chain, source):
         chain = chain.parent
@@ -105,7 +110,7 @@ def _line(consequence: Node, source: bytes) -> dict[str, object]:
     if len(parts) == 3 and parts[0].type == "string" and parts[2].type == "string" and len(rounds) == 1:
         arguments = nodes.field(rounds[0], "arguments").named_children
         found = matches(pattern(LEVEL), canonical_of(arguments[0])) if len(arguments) == 1 else []
-        holes = {"base": Int(0, 99999), "from": Int(0, 999), "step": Int(0, 99999)}
+        holes = {"base": Int(), "from": Int(), "step": Int()}
         read = next((values for one in found if (values := _holes(one, holes)) is not None), None)
         if read is not None:
             base, step, start = read["base"], read["step"], read["from"]

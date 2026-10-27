@@ -34,13 +34,13 @@ from idleonwikibot.models.plumbing.rules.organic_labels import OrganicLabels
 #: The labelled upgrade's bonus, multiplied where its list holds it.
 BONUS = InBranch("FarmingStuffs", "ExoticBonusQTY", Pieces(
     ("engine.contains(Spelunk[$list], i) && (DNSM.h.ExoticFarmBon[i] = $bonus * DNSM.h.ExoticFarmBon[i])",),
-    holes={"list": Int(0, 999), "bonus": Number(1, 99)},
+    holes={"list": Int(), "bonus": Number()},
 ))
 
 #: The levels a purchase gives, multiplied before rounding up where the list holds the upgrade.
 LEVELS = InBranch("FarmingStuffs", "ExoticLVQTY", Pieces(
     ("engine.contains(Spelunk[$list], i) ? ceil($levels * $_ * $_ * $_) : ceil($_)",),
-    holes={"list": Int(0, 999), "levels": Number(1, 99)},
+    holes={"list": Int(), "levels": Number()},
 ))
 
 

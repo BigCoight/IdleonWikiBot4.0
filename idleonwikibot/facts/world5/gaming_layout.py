@@ -15,11 +15,9 @@ before it, above it, is bought).
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
@@ -28,13 +26,6 @@ from idleonwikibot.models._core.base import Model
 #: The Palette colour's place, and the Superbits page's row of ``GamingUpg``.
 PLACE = "$place"
 ROW = "$row"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {
-        "palette": {"per_row": holes["per_row"], "shift": holes["shift"], "step": holes["step"]},
-        "superbits": {"page": holes["page"], "columns": holes["columns"]},
-    }
 
 
 class GamingLayoutPalette(Model):
@@ -79,10 +70,11 @@ GAMING_LAYOUT = Fact(
             ),
         ),
         holes={
-            "per_row": Number(0, 100), "shift": Number(-1000, 1000), "step": Number(-1000, 1000),
-            "page": Int(1, 1000), "columns": Int(1, 100), "place": Code(), "row": Code(),
+            "per_row": Number(), "shift": Number(), "step": Number(),
+            "page": Int(), "columns": Int(), "place": Code(), "row": Code(),
         },
-        record=_record,
+        layout={"palette": ("per_row", "shift", "step"), "superbits": ("page", "columns")},
+        checks=("place", "row"),
     ),
     gives=GamingLayoutRecord,
 )

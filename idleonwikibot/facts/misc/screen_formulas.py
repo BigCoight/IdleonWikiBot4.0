@@ -19,14 +19,10 @@ comma sequence, an assignment, or a call's arguments.
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.misc.stat_formulas import StatFormulasRecord
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal
-from idleonwikibot.facts.shapes.pattern import pattern
-from idleonwikibot.facts.shapes.pieces import candidates, scopes_of
+from idleonwikibot.facts.shapes.rules import RuleSet, SiteRule
 
 #: The block the rules are filed under.
 BLOCK = "Screen"
@@ -58,75 +54,14 @@ SITES: dict[str, tuple[Anchor, str]] = {
 #: Rules whose site is one step of a comma sequence: the rule is the whole sequence.
 SEQUENCES = frozenset({"RibbonRankBonus"})
 
-#: Calls that only wrap a value; a term inside one belongs to the expression around it.
-WRAPPERS = frozenset({"asNumber", "round", "min", "max", "floor", "ceil", "pow"})
-
-#: What a rule climbs out through.
-CLIMBED = frozenset({
-    "binary_expression", "unary_expression", "ternary_expression", "parenthesized_expression",
-    "member_expression", "subscript_expression",
-})
-
-
-def _wrapper(call: Node, source: bytes) -> bool:
-    called = call.child_by_field_name("function")
-    return called is not None and text_of(called, source).rsplit(".", 1)[-1] in WRAPPERS
-
-
-def enclosing(site: Node, source: bytes, sequence: bool = False) -> Node:
-    """The expression a rule's site sits in: out through operators, brackets and
-    value wrappers, up to a comma sequence, an assignment or another call; with
-    ``sequence``, out through the comma sequence too."""
-    node = site
-    while node.parent is not None:
-        parent = node.parent
-        if parent.type in CLIMBED or (sequence and parent.type == "sequence_expression"):
-            node = parent
-        elif parent.type == "arguments" and parent.parent is not None and _wrapper(parent.parent, source):
-            node = parent.parent
-        elif parent.type == "call_expression" and node == parent.child_by_field_name("function"):
-            node = parent
-        else:
-            break
-    return node
-
-
-def _sites(root: Node, source: bytes, anchor: Anchor, wanted: str) -> list[Node]:
-    """Each place the site's pattern matches, as the syntax tree's node."""
-    found, _refused = candidates(pattern(wanted), {}, scopes_of(root, source, anchor), source)
-    spans = sorted({(one.node.start, one.node.end) for one in found})
-    sites = []
-    for start, end in spans:
-        node = root.descendant_for_byte_range(start, end)
-        if node is not None:
-            sites.append(node)
-    return sites
-
-
-def read_screen_formulas(root: Node, source: bytes) -> Record:
-    """Each site's rule; a site the build lacks, or holds twice, is refused by name.
-
-    Raises:
-        FactNotFound: If no site is found at all.
-    """
-    rules: dict[str, object] = {}
-    refused: dict[str, str] = {}
-    for name, (anchor, wanted) in SITES.items():
-        sites = _sites(root, source, anchor, wanted)
-        if len(sites) != 1:
-            refused[f"{BLOCK}.{name}"] = f"{wanted} occurs {len(sites)} times"
-            continue
-        expression = text_of(enclosing(sites[0], source, name in SEQUENCES), source).strip()
-        rules[name] = {"inputs": [], "statements": [], "expression": expression}
-    if not rules:
-        raise FactNotFound("screen formulas: none of the sites is in this build")
-    return {"blocks": {BLOCK: rules}, "refused": refused}
-
-
 SCREEN_FORMULAS = Fact(
     name="screen_formulas",
     at=WHOLE_FILE,
     about="stats the game computes inline in a screen's or an event's code",
-    read=read_screen_formulas,
+    read=RuleSet(
+        {name: SiteRule(anchor, wanted, name in SEQUENCES) for name, (anchor, wanted) in SITES.items()},
+        block=BLOCK,
+        alone=True,
+    ),
     gives=StatFormulasRecord,
 )

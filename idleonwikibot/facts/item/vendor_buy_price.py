@@ -9,17 +9,11 @@ price bribe takes its share off.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    return {"multiplier": holes["multiplier"], "bribe": holes["bribe"]}
 
 
 class VendorBuyPriceRecord(Model):
@@ -40,8 +34,10 @@ VENDOR_BUY_PRICE = Fact(
             'if ($_ == "BuyPrice") { return $multiplier * ItemDefinitionsGET.h[$_].h.sellPrice'
             ' * (1 - GetBribeBonus($bribe) / 100) }',
         ),
-        holes={"multiplier": Number(0, 1e6), "bribe": Text()},
-        record=_record,
+        holes={
+            "multiplier": Number(),
+            "bribe": Text(),
+        },
     ),
     gives=VendorBuyPriceRecord,
 )

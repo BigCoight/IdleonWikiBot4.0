@@ -10,9 +10,7 @@ share one, and no picture past ``cap`` is drawn.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -20,19 +18,6 @@ from idleonwikibot.models._core.base import Model
 
 #: The seashell's rank as the screen reads it.
 RANK = "GamingSprout[28][2]"
-
-
-def _record(holes: dict[str, Any]) -> Record:
-    """The holes as the record, once the single pictures end where the shared start.
-
-    Raises:
-        FactNotFound: If the two thresholds differ.
-    """
-    if holes["singles"] != holes["past"]:
-        raise FactNotFound(
-            f"the seashell's single pictures end at {holes['singles']} and the shared ones start past {holes['past']}"
-        )
-    return {"cap": holes["cap"], "singles": holes["singles"], "every": holes["every"]}
 
 
 class SeashellPicturesRecord(Model):
@@ -52,8 +37,8 @@ SEASHELL_PICTURES = Fact(
         pieces=(
             f'"GamingItem3_" + min($cap, min($singles, {RANK}) + floor(max(0, ({RANK} - $past) / $every))) + ".png"',
         ),
-        holes={"cap": Int(1, 1000), "singles": Int(0, 1000), "past": Int(0, 1000), "every": Int(1, 1000)},
-        record=_record,
+        holes={"cap": Int(), "singles": Int(), "past": Int(), "every": Int()},
+        agree=(("singles", "past"),),
     ),
     gives=SeashellPicturesRecord,
 )

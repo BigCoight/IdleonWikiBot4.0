@@ -28,7 +28,13 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    Block,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The loot lists, ``NinjaInfo[FIRST_LIST + floor]``.
@@ -87,8 +93,7 @@ def read_mastery_loot(root: Node, source: bytes) -> Record:
         raise FactNotFound(
             "no splice into a loot list sits under a Sneak Mastery rank test"
         )
-    if len(slots) != 1:
-        raise FactNotFound(f"the rank tests read account slots {sorted(slots)}")
+    exactly_one(slots, "the account slot the rank tests read")
     return {"rank_slot": slots.pop(), "loot": _paired(found)}
 
 

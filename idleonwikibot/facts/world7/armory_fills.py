@@ -39,8 +39,9 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.holes import Int, Number, Strings, Text, Words
+from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_6.royal_armory.armory_fills import (
@@ -60,9 +61,9 @@ CURVE = (
     '/ (max(1, RoyalG("TotalStatz", 4, 0) - $offset{0}) + $half{0})'
 )
 
-ROWS = Int(0, 999)
+ROWS = Int()
 #: A constant a formula is built on.
-CONSTANT = Number(0, 1e9)
+CONSTANT = Number()
 
 
 def _outposting(holes: dict[str, Any]) -> Record:
@@ -172,23 +173,23 @@ CONSTANTS = Pieces(
         Same("1 / ($marble_base + $marble_growth * pow($_, 2))"),
     ),
     holes={
-        "all_recruited": Int(0, 999),
+        "all_recruited": Int(),
         "kind_by_level": Words(","), "world_by_level": Words(","), "kinds": Strings(),
         "outpost_names": Strings(),
-        "choice": Int(0, 9), "offset": Int(0, 999), "half": Int(1, 9999), "most": Number(0, 1000),
-        "choice_one": Int(0, 9), "offset_one": Int(0, 999), "half_one": Int(1, 9999),
-        "rank_head": Text(), "step_from": Int(0, 999), "rank_tail": Text(),
+        "choice": Int(), "offset": Int(), "half": Int(), "most": Number(),
+        "choice_one": Int(), "offset_one": Int(), "half_one": Int(),
+        "rank_head": Text(), "step_from": Int(), "rank_tail": Text(),
         "rate": Text(), "first": ROWS,
         "rate_units": Strings(),
-        "unit": Int(0, 9), "unit_row": ROWS,
-        "peacetime_rate": Int(0, 99), "peacetime_divisor": CONSTANT,
+        "unit": Int(), "unit_row": ROWS,
+        "peacetime_rate": Int(), "peacetime_divisor": CONSTANT,
         "worker_base": CONSTANT, "guard_base": CONSTANT,
         "militia_base": CONSTANT, "militia_row": ROWS,
         "support_base": CONSTANT, "support_row": ROWS,
         "savage_base": CONSTANT, "savage_row": ROWS,
         "purify_base": CONSTANT, "grade_bonus": CONSTANT,
-        "parchment_row": ROWS, "parchment_chance": Number(0, 1), "surplus_row": ROWS,
-        "recycle_cap": Number(0, 1), "marble_base": CONSTANT, "marble_growth": CONSTANT,
+        "parchment_row": ROWS, "parchment_chance": Number(), "surplus_row": ROWS,
+        "recycle_cap": Number(), "marble_base": CONSTANT, "marble_growth": CONSTANT,
     },  # fmt: skip
 )
 
@@ -229,11 +230,11 @@ MARBLE_DROPS = Fact(
                 " * max(1, $early - RoyalG[3][5])",
                 "DropSomething($item_stem + floor(CurrentMap / $map_span), $$$)",
             ),
-            holes={"map_span": Int(1, 1000), "early": Number(1, 10000), "item_stem": Text(), **scale},
+            holes={"map_span": Int(), "early": Number(), "item_stem": Text(), **scale},
             record=lambda holes: {name: holes[name] for name in ("map_span", "early", "item_stem", "scale") if name in holes},
         )
         # The roll as written, then with a factor on it (1.20c to 1.21).
-        for factor, scale in (("", {}), ("$scale * ", {"scale": Number(0, 1000)}))
+        for factor, scale in (("", {}), ("$scale * ", {"scale": Number()}))
     )),
     gives=MarbleDrops,
 )

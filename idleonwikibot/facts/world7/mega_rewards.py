@@ -37,7 +37,13 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
 )
 from idleonwikibot.core.extract.code_shapes import operands_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    exactly_one,
+)
 from idleonwikibot.models._core.base import Model
 
 #: The word each screen draws after a reward's name, and the record it is filed under.
@@ -57,13 +63,11 @@ def read_mega_rewards(root: Node, source: bytes) -> Record:
     for suffix, owner in KINDS.items():
         drawn = strings_equal_to(root, suffix)
         behaviours = {enclosing_behaviour(prototypes, one) for one in drawn}
-        if len(behaviours) != 1:
-            raise FactNotFound(f"{suffix} is drawn by {len(behaviours)} behaviours")
+        exactly_one(behaviours, f"the behaviour drawing {suffix}")
         prototype = prototypes[behaviours.pop()]
         pushed = _pushed(prototype, source)
         names_at = _split_entries(prototype, source, ",", near=drawn)
-        if len(names_at) != 1:
-            raise FactNotFound(f"{suffix}: the drawing splits _GenINFO entries {sorted(names_at)} by commas")
+        exactly_one(names_at, f"{suffix}: the _GenINFO entry the drawing splits by commas")
         at = names_at.pop()
         names = _entry(pushed, at, suffix).split(",")
         descriptions = _entry(pushed, at + 1, suffix).split("|")
