@@ -33,12 +33,6 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 )
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
-    BreedingUpgradeEffectFacts,
-)
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
-    CookingMealLevelCostRepo,
-)
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import GamingPaletteRuleFacts
@@ -53,10 +47,14 @@ from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrime
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
 )
+from idleonwikibot.repos.world_4.breeding.breeding_upgrade_effect_facts import (
+    BreedingUpgradeEffectFacts,
+)
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
+    CookingMealLevelCostRepo,
+)
 from idleonwikibot.subjects import (
-    breeding_tables,
     clamworks,
-    cooking,
     coral_reef,
     gaming,
     jelly_operator,
@@ -70,6 +68,8 @@ from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
+from idleonwikibot.subjects.world_4.breeding import breeding_tables
+from idleonwikibot.subjects.world_4.cooking import cooking
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

@@ -28,10 +28,12 @@ from idleonwikibot.facts.world7.menagerie_max_levels import MENAGERIE_MAX_LEVELS
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
+    top_tier_times,
+)
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")

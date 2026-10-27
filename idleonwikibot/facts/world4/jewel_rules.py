@@ -19,7 +19,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
-from idleonwikibot.models.world4.jewel_rules import JewelRules
+from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
 from idleonwikibot.repos._core.places import Place
 
 

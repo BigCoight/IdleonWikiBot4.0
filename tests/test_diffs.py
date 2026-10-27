@@ -906,7 +906,7 @@ def test_a_name_the_annotator_learned_is_not_a_change() -> None:
 
 
 def test_every_crucible_bonus_is_named_from_its_own_row(newest: Callable[[], Version]) -> None:
-    from idleonwikibot.repos.world4.breeding_arena_bonus_repo import (
+    from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo import (
         BreedingArenaBonusRepo,
     )
 

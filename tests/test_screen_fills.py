@@ -356,7 +356,7 @@ def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
 
 
 def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.laboratory import _jewels
+    from idleonwikibot.subjects.world_4.laboratory.laboratory import _jewels
 
     jewels = {one["name"]: one for one in _jewels(Source.for_version(cut()))}
     assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"

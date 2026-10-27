@@ -9,9 +9,6 @@ the keyed one, and the assertions say which view they count.
 from __future__ import annotations
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
-    BreedingInfiniteTerritoryRepo,
-)
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
@@ -23,6 +20,9 @@ from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
+from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
+    BreedingInfiniteTerritoryRepo,
+)
 
 
 class TestGamingMutations:

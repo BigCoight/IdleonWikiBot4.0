@@ -21,7 +21,6 @@ from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUp
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
-from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
 from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
@@ -30,6 +29,9 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
 from idleonwikibot.repos.world_2.poppy.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world_3.bubba.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world_3.bubba.bubba_gift_repo import BubbaGiftRepo
+from idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo import (
+    TomeEpilogueBonusRepo,
+)
 
 
 class TestMineheadOpponents:

@@ -21,7 +21,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
-from idleonwikibot.models.world4.lab_rotation import LabRotation
+from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation
 from idleonwikibot.repos._core.places import Place
 
 SLOT = "this._GenINFO[102][i]"

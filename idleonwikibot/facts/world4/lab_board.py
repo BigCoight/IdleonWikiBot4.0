@@ -36,7 +36,7 @@ from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.links import climb, keyed_links, read_on
-from idleonwikibot.models.world4.lab_board import LabBoard
+from idleonwikibot.models.world_4.laboratory.lab_board import LabBoard
 from idleonwikibot.repos._core.places import Place
 
 COUNT = Int(0, 10**6)

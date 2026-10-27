@@ -46,8 +46,6 @@ from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
-from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts
 from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
@@ -60,6 +58,8 @@ from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
 )
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.repos.world_4.laboratory.lab_bonus_repo import LabBonusRepo
+from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.subjects.sailing import COUNT_COLUMN, ISLAND_COUNTS, islands
 
 #: The data page's key for each floor figure.

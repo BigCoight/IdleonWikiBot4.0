@@ -20,7 +20,6 @@ from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
 )
 from idleonwikibot.repos.account.tasks.task_repo import TaskRepo
 from idleonwikibot.repos.account.tasks.task_unlock_repo import TaskUnlockRepo
-from idleonwikibot.repos.world4.breeding_pet_stat_repo import BreedingPetStatRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
     SpelunkingChapterRepo,
 )
@@ -32,6 +31,9 @@ from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
 )
 from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
     WeeklyBossShopRepo,
+)
+from idleonwikibot.repos.world_4.breeding.breeding_pet_stat_repo import (
+    BreedingPetStatRepo,
 )
 
 BuildVersion = Callable[..., Version]

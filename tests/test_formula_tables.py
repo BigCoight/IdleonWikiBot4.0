@@ -17,13 +17,6 @@ from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterCh
 from idleonwikibot.repos.talents.family_bonuses.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
-from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
-from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyLevelFacts
-from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
-from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
-    CookingMealLevelCostRepo,
-)
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
@@ -46,6 +39,17 @@ from idleonwikibot.repos.world_3.construction.refinery_salt_rank_repo import (
     RefinerySaltRankRepo,
 )
 from idleonwikibot.repos.world_3.equinox.equinox_bar_facts import EquinoxBarFacts
+from idleonwikibot.repos.world_4.breeding.breeding_egg_rarity_facts import (
+    BreedingEggRarityFacts,
+)
+from idleonwikibot.repos.world_4.breeding.breeding_heart_facts import BreedingHeartFacts
+from idleonwikibot.repos.world_4.breeding.breeding_shiny_level_facts import (
+    BreedingShinyLevelFacts,
+)
+from idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts import CookingKitchenFacts
+from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
+    CookingMealLevelCostRepo,
+)
 
 
 def test_liquid_shop(cut_build: Version) -> None:

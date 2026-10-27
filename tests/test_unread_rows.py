@@ -53,7 +53,7 @@ def test_the_crucible_source_starts_at_the_first_crucible_rank() -> None:
     """The source reads Crucible bonus i as rank i plus the Arena's count: that count is where the repository's
     Crucible rows begin, on every extracted build that has them."""
     from idleonwikibot.repos._core.version import Version
-    from idleonwikibot.repos.world4.breeding_arena_bonus_repo import (
+    from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo import (
         BreedingArenaBonusRepo,
     )
 

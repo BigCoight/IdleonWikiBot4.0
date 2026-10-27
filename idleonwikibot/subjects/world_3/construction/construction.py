@@ -45,9 +45,6 @@ from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
-    RiftConstructMasteryFacts,
-)
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
@@ -76,6 +73,9 @@ from idleonwikibot.repos.world_3.construction.refinery_unlock_facts import (
 )
 from idleonwikibot.repos.world_3.construction.tiny_cog_bonus_facts import (
     TinyCogBonusFacts,
+)
+from idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts import (
+    RiftConstructMasteryFacts,
 )
 
 

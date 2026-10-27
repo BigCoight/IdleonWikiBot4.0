@@ -63,7 +63,9 @@ from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
 from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
-from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
+from idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo import (
+    TomeEpilogueBonusRepo,
+)
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
 #: Tome Epilogue's bonuses, Pillar Coral's Sneaking's upgrades.

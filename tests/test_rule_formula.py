@@ -28,7 +28,6 @@ from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import (
-    breeding_tables,
     farming,
     grimoire,
     minehead,
@@ -48,6 +47,7 @@ from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
+from idleonwikibot.subjects.world_4.breeding import breeding_tables
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

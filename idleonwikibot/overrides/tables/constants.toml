@@ -1088,132 +1088,132 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_egg_rarity_facts:RARITIES"
+key = "idleonwikibot.repos.world_4.breeding.breeding_egg_rarity_facts:RARITIES"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_heart_facts:HEARTS"
+key = "idleonwikibot.repos.world_4.breeding.breeding_heart_facts:HEARTS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_BREEDABILITY"
+key = "idleonwikibot.repos.world_4.breeding.breeding_heart_facts:MOST_BREEDABILITY"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_MULTI"
+key = "idleonwikibot.repos.world_4.breeding.breeding_heart_facts:MOST_MULTI"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_heart_facts:PET"
+key = "idleonwikibot.repos.world_4.breeding.breeding_heart_facts:PET"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_heart_facts:WORLD"
+key = "idleonwikibot.repos.world_4.breeding.breeding_heart_facts:WORLD"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_infinite_territory_repo:CYCLES"
+key = "idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo:CYCLES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_infinite_territory_repo:X1"
+key = "idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo:X1"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_pet_stat_repo:WORLD_GROUPS"
+key = "idleonwikibot.repos.world_4.breeding.breeding_pet_stat_repo:WORLD_GROUPS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.breeding_shiny_level_facts:BEFORE_MENAGERIE"
+key = "idleonwikibot.repos.world_4.breeding.breeding_shiny_level_facts:BEFORE_MENAGERIE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_kitchen_facts:FIRE"
+key = "idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts:FIRE"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_kitchen_facts:KITCHENS"
+key = "idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts:KITCHENS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_kitchen_facts:LUCK"
+key = "idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts:LUCK"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_kitchen_facts:SPEED"
+key = "idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts:SPEED"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_meal_level_cost_repo:CAUSTICOLUMN"
+key = "idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo:CAUSTICOLUMN"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_recipe_repo:REQUIREMENT"
+key = "idleonwikibot.repos.world_4.cooking.cooking_recipe_repo:REQUIREMENT"
 kind = "game-claim"
-check = "idleonwikibot.repos.world4.cooking_recipe_repo:CookingRecipeRepo"
+check = "idleonwikibot.repos.world_4.cooking.cooking_recipe_repo:CookingRecipeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.cooking_recipe_repo:SLOTS"
+key = "idleonwikibot.repos.world_4.cooking.cooking_recipe_repo:SLOTS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.lab_bonus_repo:LAB_WIDTH"
+key = "idleonwikibot.repos.world_4.laboratory.lab_bonus_repo:LAB_WIDTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.lab_chip_repo:FIRST_REQUIREMENT"
+key = "idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo:FIRST_REQUIREMENT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.lab_chip_repo:REQUIREMENTS"
+key = "idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo:REQUIREMENTS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.lab_jewel_repo:COST_PAIRS"
+key = "idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo:COST_PAIRS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.lab_jewel_repo:FIRST_COST"
+key = "idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo:FIRST_COST"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.rift_bonus_repo:STRIDE"
+key = "idleonwikibot.repos.world_4.rift.rift_bonus_repo:STRIDE"
 kind = "game-claim"
-check = "idleonwikibot.repos.world4.rift_bonus_repo:RiftBonusRepo"
+check = "idleonwikibot.repos.world_4.rift.rift_bonus_repo:RiftBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world4.rift_level_repo:MOST_LEVELS"
+key = "idleonwikibot.repos.world_4.rift.rift_level_repo:MOST_LEVELS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1636,13 +1636,13 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:MAXIMUM"
+key = "idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo:MAXIMUM"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:THRESHOLD"
+key = "idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo:THRESHOLD"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1664,13 +1664,13 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.breeding_tables:DNA"
+key = "idleonwikibot.subjects.world_4.breeding.breeding_tables:DNA"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.subjects.breeding_tables:MEAL"
+key = "idleonwikibot.subjects.world_4.breeding.breeding_tables:MEAL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1734,7 +1734,7 @@ field = "upgrade_cost"
 sentinels = [9999]
 
 [[constant]]
-key = "idleonwikibot.subjects.cooking:MASTERY_POINTS"
+key = "idleonwikibot.subjects.world_4.cooking.cooking:MASTERY_POINTS"
 kind = "pending"
 
 [[constant]]
@@ -1833,24 +1833,24 @@ kind = "bot-parameter"
 note = "decimal places a worked figure is kept to, against float error"
 
 [[constant]]
-key = "idleonwikibot.subjects.lab_rotation:CHIP_ONE"
+key = "idleonwikibot.subjects.world_4.laboratory.lab_rotation:CHIP_ONE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.lab_rotation:CHIP_TWO"
+key = "idleonwikibot.subjects.world_4.laboratory.lab_rotation:CHIP_TWO"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.lab_rotation:JEWEL"
+key = "idleonwikibot.subjects.world_4.laboratory.lab_rotation:JEWEL"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.laboratory:BOARD_MARGIN"
+key = "idleonwikibot.subjects.world_4.laboratory.laboratory:BOARD_MARGIN"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.laboratory:BOARD_STEP"
+key = "idleonwikibot.subjects.world_4.laboratory.laboratory:BOARD_STEP"
 kind = "bot-parameter"
 note = "the pixel step the drawn board widths round to"
 
