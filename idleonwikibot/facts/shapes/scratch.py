@@ -18,6 +18,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
     enclosing_behaviour,
+    pushed_lists,
     text_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound
@@ -39,7 +40,9 @@ class Pushed:
     another entry. ``index`` also gives the index itself, under that name.
     ``skip`` leaves out a pushed list's first entries: the place a list keeps
     before its first real one. ``whole`` reads each pushed number as a whole
-    number, as ``1e4`` is written for ``10000``.
+    number, as ``1e4`` is written for ``10000``. ``onto`` reads the literals
+    pushed onto ``_GenINFO[n]`` itself, in order, where the behaviour builds a
+    list in place (:func:`core.extract.code_literals.pushed_lists`).
     """
 
     split: str | None = None
@@ -48,6 +51,7 @@ class Pushed:
     index: str | None = None
     skip: int = 0
     whole: bool = False
+    onto: bool = False
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -67,6 +71,8 @@ class Pushed:
         if holder is None:
             raise FactNotFound(f"byte {at} is outside the bundle")
         prototype = prototypes[enclosing_behaviour(prototypes, holder)]
+        if self.onto:
+            return pushed_lists(prototype, source, (index,))[index]
         if self.code or self.shaped is not None:
             value = push_at(prototype, index).child_by_field_name("arguments")
             pushed = value.named_children[0] if value is not None and value.named_children else None

@@ -148,18 +148,6 @@ def _in_else_of_a_pushing_if(node: Node, pushes: list[Node]) -> bool:
     return False
 
 
-def read_by_the_behaviour(prototype: Node, source: bytes, index: int) -> bool:
-    """Whether the prototype's own code reads ``this._GenINFO[index]``."""
-    return any(
-        text_of(one["at"], source) == str(index)
-        for one in matches(
-            prototype,
-            "((subscript_expression object: (member_expression object: (this)"
-            f' property: (property_identifier) @list) index: (number) @at) (#eq? @list "{SCRATCH}"))',
-        )
-    )
-
-
 def pushes_from(call: Node, source: bytes) -> list[Literal]:
     """The literal ``call`` pushes, and those of the pushes to the same list
     that follow it, in a comma sequence or as statements, up to the first thing
