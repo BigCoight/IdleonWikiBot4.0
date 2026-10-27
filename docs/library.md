@@ -132,6 +132,7 @@ What the package already holds, by need. Search this before writing a helper: a 
 - `screen_prototypes` (`facts.shapes.anchors`): Each behaviour prototype ``screen`` names, in the code's order
 - `screens` (`facts.shapes.anchors`): The canonical tree of each behaviour prototype ``screen`` names
 - `one_screen` (`facts.shapes.anchors`): The one behaviour prototype ``screen`` names
+- `anchors_in` (`facts.shapes.anchors`): Every anchor a reader names, however deeply its shapes nest it
 - `occurrences` (`facts.shapes.anchors`): Every node under ``within`` that is ``anchor``, in the code's order
 - `scope_of` (`facts.shapes.anchors`): The innermost function holding ``node`` -- for a method's name, the method -- or ``within`` where that is smaller or there is none
 - `around` (`facts.shapes.anchors`): The largest expression holding ``node`` -- ``node`` itself at least -- no longer than ``limit`` bytes, without leaving the statement or function it is in
