@@ -12,6 +12,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
+from idleonwikibot.subjects.shared import index_number
 
 #: The first entry that is a bonus.
 FIRST_BONUS = 1
@@ -31,6 +32,4 @@ class MultiMeritocracy(Subject):
         """Every bonus, the placeholder entry 0 left out."""
         return [one for one in self.source.repo(MeritocracyBonusRepo).as_list if one.index >= FIRST_BONUS]
 
-    def number(self, one: Any) -> int:
-        """The bonus's number, as its picture is named."""
-        return int(one.index)
+    number = index_number

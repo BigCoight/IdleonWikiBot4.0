@@ -208,3 +208,8 @@ def chance_text(value: float | None) -> str:
     else:
         text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
     return "{{Chancedisplay|" + text + "}}"
+
+
+def index_number(_subject: object, one: Any) -> int:
+    """A row's number, as its picture is named: its index. A subject's ``number``."""
+    return int(one.index)
