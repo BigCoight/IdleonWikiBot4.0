@@ -183,14 +183,22 @@ class Within:
 @dataclass(frozen=True, slots=True)
 class MemberOf:
     """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
-    with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``."""
+    with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``. With ``numbered``, a
+    member named that and a number from 0 (``d_4``), read as the number counted
+    from 1."""
 
     of: str
+    numbered: str | None = None
 
-    def read(self, node: Canon) -> str:
+    def read(self, node: Canon) -> Any:
         if node.kind != "member" or len(node.children) != 1 or text(node.children[0]) != self.of:
             raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
-        return node.label
+        if self.numbered is None:
+            return node.label
+        number = node.label.removeprefix(self.numbered)
+        if not node.label.startswith(self.numbered) or not number.isdigit():
+            raise HoleRefused(f"{node.label} is not {self.numbered} and a number")
+        return int(number) + 1
 
     def describe(self) -> str:
         return f"a member of {self.of}"

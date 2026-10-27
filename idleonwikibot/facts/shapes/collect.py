@@ -31,6 +31,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
+from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
@@ -92,6 +93,9 @@ class Collect:
     #: holding it (:func:`guarded_by`). A match one test finds no guard for is
     #: no entry; each test's holes join the entry's.
     tests: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: With ``tests``, a match a test guards nowhere refuses the fact, rather
+    #: than being no entry.
+    guarded: bool = False
     #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
     #: set, else ``[values, ...]``; None is that itself.
     record: Callable[[Any], Record] | None = field(default=None)
@@ -143,7 +147,11 @@ class Collect:
                 found.setdefault((match.node.start, match.node.end), match)
         root = _root(node)
         if self.tests:
-            found = {span: one for span, one in ((span, self._tested(match, root, source)) for span, match in found.items()) if one}
+            tested = {span: self._tested(match, root, source) for span, match in found.items()}
+            unguarded = [match for span, match in found.items() if tested[span] is None]
+            if self.guarded and unguarded:
+                raise FactNotFound(f"`{text(unguarded[0].node)[:80]}` sits under no guard the tests name")
+            found = {span: one for span, one in tested.items() if one is not None}
         listed = [found[span] for span in sorted(found)]
         prototypes = (
             remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
@@ -228,3 +236,27 @@ def _root(node: Node) -> Node:
     while node.parent is not None:
         node = node.parent
     return node
+
+
+@dataclass(frozen=True, eq=False)
+class Kinds:
+    """Several collections' entries as one list in the code's order:
+    ``{into: [{"kind": name, field: value, ...}]}``, each kind's fields in the
+    order it names them. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If no kind has an entry, or a collection refuses.
+    """
+
+    kinds: Mapping[str, tuple[Collect, tuple[str, ...]]]
+    into: str
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        found = [
+            (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
+            for name, (collect, fields) in self.kinds.items()
+            for one in collect.entries(node, source)
+        ]
+        if not found:
+            raise FactNotFound(f"no entry of {', '.join(self.kinds)}")
+        return {self.into: [row for _at, row in sorted(found, key=lambda pair: pair[0])]}
