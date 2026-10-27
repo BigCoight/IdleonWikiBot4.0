@@ -108,3 +108,6 @@ archive-old/
 
 # One-off scripts and outputs. Never committed; a tool the docs name lives in the package.
 .claude/scratch/
+
+# The guard checks' parsed-file cache.
+.guard_cache/

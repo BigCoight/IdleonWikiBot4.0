@@ -112,10 +112,10 @@ def _assignments(tree: ast.Module) -> Iterator[tuple[list[str], ast.expr]]:
             yield [n.id for n in names if isinstance(n, ast.Name)], value
 
 
-def read_source(source: str, module: str) -> Found:
+def read_source(source: str, module: str, tree: ast.Module | None = None) -> Found:
     """The module-level typed numbers of ``source`` with no declaration, and its declarations."""
     found = Found()
-    for names, value in _assignments(ast.parse(source)):
+    for names, value in _assignments(tree or ast.parse(source)):
         if isinstance(value, ast.Call) and _declaring(value):
             found.declared |= {f"{module}:{name}": _declared(value) for name in names}
         elif is_typed_number(value):
@@ -135,8 +135,19 @@ def _modules(package: Path) -> Iterator[tuple[str, Path]]:
 
 
 @cache
+def _per_module(package: Path) -> tuple[tuple[str, Found, Counter[str]], ...]:
+    """Each module's declarations and inline kinds, from one parse of it."""
+    shapes = _shape_names(package)
+    rows = []
+    for module, file in _modules(package):
+        source = file.read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        rows.append((module, read_source(source, module, tree), inline_kinds(tree, shapes)))
+    return tuple(rows)
+
+
 def _read(package: Path) -> tuple[Found, ...]:
-    return tuple(read_source(file.read_text(encoding="utf-8"), module) for module, file in _modules(package))
+    return tuple(found for _module, found, _kinds in _per_module(package))
 
 
 def scan(package: Path | None = None) -> list[str]:
@@ -216,10 +227,8 @@ def layer_of(module: str) -> str:
 def inline_counts(package: Path | None = None) -> dict[str, Counter[str]]:
     """Inline numbers per layer, by kind (``inline value``, ``inline column``, ``inline code-anchor``)."""
     package = package or paths.PACKAGE_ROOT
-    shapes = _shape_names(package)
     out: dict[str, Counter[str]] = {}
-    for module, file in _modules(package):
-        kinds = inline_kinds(ast.parse(file.read_text(encoding="utf-8")), shapes)
+    for module, _found, kinds in _per_module(package):
         out.setdefault(layer_of(module), Counter()).update({f"inline {kind}": n for kind, n in kinds.items()})
     return out
 
