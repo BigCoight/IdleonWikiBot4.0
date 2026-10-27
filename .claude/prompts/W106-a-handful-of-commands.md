@@ -26,6 +26,15 @@ TASK: W106 — A handful of commands, and the master's scripts as commands
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W106-a-handful-of-commands.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
+0. KNOW WHAT EXISTS before writing anything.
+   - `CLAUDE.md` (the seams: the one place each kind of thing is done) and the
+     `.claude/rules/` file of every area you touch.
+   - `docs/library.md` (from W104 on): every shared function by need ("we have this already").
+     Search it before writing a helper; a copy of one fails the merge.
+   - `.claude/logs/README.md`: what earlier tasks found was "likely needed
+     elsewhere" and not yet shared. If your task needs one, build it shared.
+   - Write your own two logs as you go (`standards/merge_review.md`).
+
 1. READ the guide whole, then the brief, then the files the brief names.
    - Read the guide and the brief from the main checkout's paths above.
    - Measure before believing anything, including the brief's own numbers.

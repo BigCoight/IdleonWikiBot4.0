@@ -612,6 +612,8 @@ phase 0.
 
 ## Standardised sub-agent prompt template
 
+**Every prompt opens with step 0, KNOW WHAT EXISTS** (`CLAUDE.md`'s seams, the area rules, `docs/library.md`, the logs' "likely needed elsewhere" list in `.claude/logs/README.md`), before it reads its brief.
+
 **Every task is reviewed at merge against [`standards/merge_review.md`](standards/merge_review.md), and every worker writes its two logs (hardcoded; likely needed elsewhere) named there** (decision: [`context/decisions/manageable-code.md`](context/decisions/manageable-code.md)). Every prompt names both files.
 
 **Prompts are written to files, not composed at dispatch time.** Every task has
