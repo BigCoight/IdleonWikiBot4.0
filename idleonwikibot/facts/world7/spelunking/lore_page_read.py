@@ -27,7 +27,12 @@ from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.facts.shapes.one.lore_pages import LorePageRead
+from idleonwikibot.facts.shapes.anchors import Screen
+from idleonwikibot.facts.shapes.composite import Within
+from idleonwikibot.facts.shapes.holes import Int, Named, Number, Raw
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.rules import BranchRule
 from idleonwikibot.models._core.base import Model
 
 
@@ -50,10 +55,36 @@ class LorePageReadRecord(Model):
     levels_gained: RuleBranch
 
 
+#: A chapter's row of bonuses, ``SpelunkChapters[chapter]``.
+CHAPTER = "CustomLists.h.SpelunkChapters[$_]"
+
 LORE_PAGE_READ = Fact(
     name="lore_page_read",
     at=WHOLE_FILE,
     about="what reading a stack of Spelunky Pages raises: the tries, the page counts, the fallback",
-    read=LorePageRead(),
+    read=Join(
+        {
+            "test": Pieces(
+                (
+                    # Each try, last bonus first, or the fallback whenever it is reached.
+                    f"$expression > random.randomFloat() && ItemQuantity[$_] >= {CHAPTER}"
+                    f"[round({CHAPTER}.length - ($input + $tried_from_end))][$pages_column] || $fallback_bonus == round($_)",
+                    # The stack size below which a read is refused, before the chapters are read.
+                    Same("if ($refused_below > ItemQuantity[$_]) { $$$ } else { $$$chapters }", alike=("refused_below",)),
+                ),
+                {
+                    "expression": Raw(), "input": Named(), "pages_column": Int(), "tried_from_end": Int(),
+                    "fallback_bonus": Int(), "refused_below": Number(),
+                    "chapters": Within("CustomLists.h.SpelunkChapters", {}),
+                },
+                anchor=Screen(named="scripts.ActorEvents_38"),
+                layout={"try_chance": ("input", "expression")},
+                checks=("chapters",),
+            ),
+            "daily_reads": BranchRule("Spelunk", "MaxDailyPageReads"),
+            "levels_gained": BranchRule("Spelunk", "PageReadingLVgains"),
+        },
+        spread=("test",),
+    ),
     gives=LorePageReadRecord,
 )

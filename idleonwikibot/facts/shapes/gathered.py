@@ -5,9 +5,11 @@ number written as a string.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any
 
-from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, number_of
 
 
@@ -166,3 +168,28 @@ class Spelled:
 
     def describe(self) -> str:
         return "a number written as a string"
+
+
+@dataclass(frozen=True, slots=True)
+class Parts:
+    """A test of parts joined by ``joined`` (``||`` or ``&&``), each read by
+    ``pattern``'s one hole, as the list of their values in the code's order:
+    ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType``
+    reads ``["a", "b"]``. A part the pattern does not read refuses."""
+
+    pattern: str
+    holes: Mapping[str, Any]
+    joined: str = "||"
+
+    def read(self, node: Canon) -> list[Any]:
+        # Imported here: links read patterns, which parse with the shapes' own names.
+        from idleonwikibot.facts.shapes.links import read_on, tests_of
+
+        parts = tests_of(node) if self.joined == "||" else tuple(and_parts(node))
+        found = [read_on(self.pattern, part, self.holes) for part in parts]
+        if any(one is None for one in found):
+            raise HoleRefused(f"`{text(node)[:60]}` has a part that is not `{self.pattern[:40]}`")
+        return [value for one in found if one is not None for value in one.values()]
+
+    def describe(self) -> str:
+        return f"parts of {self.pattern} joined by {self.joined}"

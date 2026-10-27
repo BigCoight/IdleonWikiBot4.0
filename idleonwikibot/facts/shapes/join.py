@@ -83,6 +83,8 @@ class Join:
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
     #: The parts' records as one, in the parts' order; a key two parts give refuses.
     flat: bool = False
+    #: Parts whose record is laid into the record in the part's place.
+    spread: tuple[str, ...] = ()
 
     def __call__(self, node: Node, source: bytes) -> Record:
         read: dict[str, Any] = {}
@@ -91,6 +93,9 @@ class Join:
                 read[name] = part(node, source)
             except FactNotFound as error:
                 raise FactNotFound(f"{name}: {error}") from error
+        if self.spread:
+            read = {key: value for name, part in read.items()
+                    for key, value in (part.items() if name in self.spread else [(name, part)])}
         if self.flat:
             merged: dict[str, Any] = {}
             for name, part in read.items():

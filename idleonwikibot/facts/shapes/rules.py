@@ -118,6 +118,10 @@ class BranchRule:
     def read(self, root: Node, source: bytes) -> dict[str, Any]:
         return branch_rule(function_body(root, source, self.block), source, self.key)
 
+    def __call__(self, root: Node, source: bytes) -> dict[str, Any]:
+        """The rule, as a part of a :class:`~facts.shapes.join.Join`."""
+        return self.read(root, source)
+
 
 @dataclass(frozen=True, slots=True)
 class FunctionRule:

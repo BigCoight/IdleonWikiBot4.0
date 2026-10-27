@@ -85,6 +85,9 @@ class Every(Around):
     **Shared.** The holes ``shared`` names must read alike in every row: they
     are read once, beside the rows under ``into``.
 
+    **Flat.** With ``flat``, rows of one hole are read as that hole's values;
+    with ``distinct``, a row read again is left out.
+
     **Covers.** ``covers`` is a pattern and one of its holes: wherever it
     matches, that hole's code must be a hole of some row, so a piece of the
     list that no row reads refuses rather than being left out.
@@ -99,6 +102,8 @@ class Every(Around):
     shared: tuple[str, ...] = ()
     into: str = "rows"
     covers: tuple[str, str] | None = None
+    flat: bool = False
+    distinct: bool = False
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
@@ -107,6 +112,10 @@ class Every(Around):
             for found in self._rows(wanted, one, source, root)
         ]
         rows = [row for row, _binding in read]
+        if self.distinct:
+            rows = [row for at, row in enumerate(rows) if row not in rows[:at]]
+        if self.flat:
+            rows = [value for row in rows for value in row.values()]
         if self.covers is not None:
             self._covered(node, {(code.start, code.end) for _row, binding in read for code in binding.values()})
         if len(rows) < self.least:

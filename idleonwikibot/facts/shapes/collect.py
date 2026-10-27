@@ -98,6 +98,10 @@ class Collect:
     #: With ``tests``, a match a test guards nowhere refuses the fact, rather
     #: than being no entry.
     guarded: bool = False
+    #: Tests read as ``tests`` are, whose holes read None where no guard is one.
+    optional: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: Each entry's holes in the order ``holes`` and then the tests declare them.
+    in_order: bool = False
     #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
     #: under and the other parameters' values that skip it
     #: (:func:`facts.shapes.dispatch.dispatch_key`).
@@ -108,8 +112,8 @@ class Collect:
 
     def __post_init__(self) -> None:
         named = {name for one in self.alternatives() for name in holes_in(pattern(one))}
-        named |= {name for test, _holes in self.tests for name in holes_in(pattern(test))}
-        typed = set(self.holes) | {name for _test, holes in self.tests for name in holes}
+        named |= {name for test, _holes in (*self.tests, *self.optional) for name in holes_in(pattern(test))}
+        typed = set(self.holes) | {name for _test, holes in (*self.tests, *self.optional) for name in holes}
         untyped = sorted(named - typed)
         unused = sorted(set(self.holes) - named)
         if untyped or unused:
@@ -153,7 +157,7 @@ class Collect:
                     match = Found(match.node, {**match.values, name: value}, {**match.spans, name: ((match.node.start, match.node.end),)})
                 found.setdefault((match.node.start, match.node.end), match)
         root = _root(node)
-        if self.tests:
+        if self.tests or self.optional:
             tested = {span: self._tested(match, root, source) for span, match in found.items()}
             unguarded = [match for span, match in found.items() if tested[span] is None]
             if self.guarded and unguarded:
@@ -185,7 +189,7 @@ class Collect:
             return None
         held = [canonical_of(one) for one in guarded_by(at, source)]
         values, spans = dict(match.values), dict(match.spans)
-        for test, holes in self.tests:
+        for test, holes in (*self.tests, *self.optional):
             wanted = pattern(test)
             read = None
             for guard in held:
@@ -197,6 +201,9 @@ class Collect:
                     break
                 if read is not None:
                     break
+            if read is None and (test, holes) in self.optional:
+                values.update(dict.fromkeys(holes))
+                continue
             if read is None:
                 return None
             values.update(read[0])
@@ -205,6 +212,10 @@ class Collect:
 
     def grouped(self, entries: list[Entry]) -> Any:
         """The entries' values, grouped where ``by`` is set."""
+        if self.in_order:
+            order = [*self.holes, *(name for _test, holes in (*self.tests, *self.optional) for name in holes)]
+            entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in order}, one.found.spans), one.group)
+                       for one in entries]
         if self.by is None:
             return [one.found.values for one in entries]
         groups: dict[str, list[dict[str, Any]]] = {}

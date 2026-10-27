@@ -20,7 +20,13 @@ is read by a pattern on its canonical tree.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.talent_books import TalentBookConditions
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.composite import Entry, OneOf
+from idleonwikibot.facts.shapes.gathered import Parts
+from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
+from idleonwikibot.facts.shapes.inside import Every
+from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.models._core.base import Model
 
 
@@ -35,11 +41,57 @@ class TalentBookConditionsRecord(Model):
     islands: list[dict[str, object]]
 
 
+BOOK = Literal("TalentBook1")
+#: A chat phrase unlocking a talent: the phrase as typed, beside its upper-cased copy or alone,
+#: where the talent is not yet unlocked.
+UNLOCKED = "{ if (SkillLevelsMAX[$talent] == -1) { $$$ } else { $$$ } $$$ } else { $$$ }"
+CHAT = Collect(
+    (
+        f"if ($_._ChatBubbleText.toUpperCase() == $_ || $phrase == $_._ChatBubbleText) {UNLOCKED}",
+        f"if ($phrase == $_._ChatBubbleText || $_) {UNLOCKED}",
+        f"if ($phrase == $_._ChatBubbleText) {UNLOCKED}",
+    ),
+    {"talent": Int(), "phrase": Text()},
+    anchor=Name("_ChatBubbleText"),
+    least=0,
+    in_order=True,
+)
+#: A kill drop: the monsters tested (or every monster but those), a merit row
+#: bought, a chance grown per purchase, and two books split evenly.
+DROPS = (
+    "Tasks[2][$shop][$row] > 0 && $$$ && $chance * (1 + $per_purchase * Tasks[2][$_][$_] / 100) > random.randomFloat()"
+    " && $codes"
+)
+KILLS = Collect(
+    (f"$monsters && {DROPS}", f"$monsters || ($$$, {DROPS})"),
+    {
+        "codes": Every('DropSomething("TalentBook1", $code + $_, $$$)', {"code": Text()}, flat=True, least=2),
+        "monsters": Entry(OneOf((
+            ("tested", "$monsters", {"monsters": Parts("$_._MonsterType == $monster", {"monster": Text()})}),
+            ("all but", "$monsters", {"monsters": Parts("$_._MonsterType != $monster", {"monster": Text()}, joined="&&")}),
+        ), key=None), "monsters"),
+        "shop": Int(), "row": Int(), "chance": Number(), "per_purchase": Int(),
+    },
+    anchor=BOOK,
+    least=0,
+    in_order=True,
+)
+#: An island's shop: the book in the branch testing the island, behind a chance or not.
+ISLANDS = Collect(
+    'DropSomething("TalentBook1", $code, $$$)',
+    {"code": Raw()},
+    anchor=BOOK,
+    tests=(("$island == $_._GenINFO[1]", {"island": Int()}),),
+    optional=(("$chance > random.randomFloat()", {"chance": Number()}),),
+    least=0,
+    in_order=True,
+)
+
 #: What the code checks before it hands a talent book over.
 TALENT_BOOK_CONDITIONS = Fact(
     name="talent_book_conditions",
     at=WHOLE_FILE,
     about="what the code checks before it hands a talent book over: a chat phrase, a kill, an island",
-    read=TalentBookConditions(),
+    read=Join({"chat": CHAT, "kills": KILLS, "islands": ISLANDS}),
     gives=TalentBookConditionsRecord,
 )
