@@ -1754,7 +1754,7 @@ key = "idleonwikibot.subjects.world_3.equinox.equinox:NIGHTMARES"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.events.page:SHOP_PAGE"
+key = "idleonwikibot.subjects.events.editions:SHOP_PAGE"
 kind = "pending"
 
 [[constant]]
