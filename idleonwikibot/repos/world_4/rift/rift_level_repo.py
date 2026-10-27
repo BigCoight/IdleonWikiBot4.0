@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world4.rift_screen import RIFT_SCREEN
 from idleonwikibot.facts.world7.table_rules import RIFT_RULES
 from idleonwikibot.models.world_4.rift.rift_level import RiftBonusDetail, RiftLevel
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.overrides import section_indexes
@@ -26,7 +27,7 @@ TEXTS, MONSTERS, TASKS = section_indexes(
 PROGRESS = "{"
 
 #: The most levels searched for a bonus's opening level.
-MOST_LEVELS = 1000
+MOST_LEVELS = bot_parameter(1000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _bindings(lists: Any, at: int) -> dict[str, Any]:

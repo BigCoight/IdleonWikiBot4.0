@@ -24,10 +24,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import curve, scaling_curve
+from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus import GuildBonus
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
@@ -40,7 +42,7 @@ from idleonwikibot.repos.account.guild_bonuses.guild_task_repo import GuildTaskR
 from idleonwikibot.repos.items.item_repo import ItemRepo
 
 #: The guild points a weekly task pays; a daily one pays less.
-WEEKLY_GP = 30
+WEEKLY_GP = pending(30)
 
 #: The name the game gives a row of its task list that is no task.
 FILLER = "Filler"
@@ -75,7 +77,7 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
     if scaling is None:
         return {}
     out: dict[str, Any] = {}
-    drawn = scaling_curve(scaling.func, scaling.x1, scaling.x2)
+    drawn = fitted_curve(LevelCurve.of(scaling))
     if drawn is not None:
         out["curve"] = drawn
     if screen is None:

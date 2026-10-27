@@ -3,16 +3,15 @@
 from __future__ import annotations
 
 from idleonwikibot.models.talents.talent_tree import TalentTree
+from idleonwikibot.overrides.constants.talents import PER_CLASS, PER_SPECIAL, SPECIAL_TABS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 
 #: How many talents a class tab shows, and how many a special tab shows. Both
 #: are the game's layout and neither is stated anywhere in the data.
-PER_CLASS, PER_SPECIAL = 15, 13
 
 #: How many special tabs follow the class tabs.
-SPECIAL_TABS = 5
 
 #: The game's blank, used for a class slot it has not filled.
 BLANK = "_"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_7.coral_reef.coral_reef_fish import CoralReefFish
+from idleonwikibot.overrides.constants.world_7.coral_reef import NO_MAP
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -12,7 +13,6 @@ SPELUNKY_ROW = section_index("Spelunky", "CoralReefFishSpelunkyRow")
 DELIMITER = ","
 
 #: The map the game gives a fish it has not placed.
-NO_MAP = 999
 
 
 class CoralReefFishRepo(Repository[CoralReefFish]):

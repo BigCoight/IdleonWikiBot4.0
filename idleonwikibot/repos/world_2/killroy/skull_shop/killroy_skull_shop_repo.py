@@ -38,20 +38,25 @@ from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer im
     KillroyShopReward,
     KillroySkullShopOffer,
 )
+from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import readable
 
-DESCRIPTION, PRICE, DROPS, REWARD, QUANTITY = range(5)
+DESCRIPTION = section_column(0)
+PRICE = section_column(1)
+DROPS = section_column(2)
+REWARD = section_column(3)
+QUANTITY = section_column(4)
 
 
 #: The purchases the examples are worked at.
-EXAMPLE_PURCHASES = 100
+EXAMPLE_PURCHASES = bot_parameter(100, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: Where a bonus is checked against ``base + gain · L / (half + L)``. Wide, so
 #: a rule of another shape cannot agree by chance.
-CHECKED_AT = (0, 1, 2, 7, 50, 333, 5000)
+CHECKED_AT = bot_parameter((0, 1, 2, 7, 50, 333, 5000), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The one value each tier's rule reads besides the tier before it: the Rift
 #: level for the second row, the Billroy errand's step for the third.
@@ -61,7 +66,7 @@ TIER_READS: dict[str, tuple[str, int]] = {
 }
 
 #: The highest value searched for a tier's opening.
-TIER_SEARCHED_TO = 10_000
+TIER_SEARCHED_TO = bot_parameter(10_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: How a bonus is written in a reader's term, ``v``.
 BONUS_SYMBOL = "v"

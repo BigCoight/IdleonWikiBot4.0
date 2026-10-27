@@ -203,7 +203,10 @@ class Subject(_Checks):
         """
         if isinstance(table.rows, str):
             return list(getattr(self, table.rows)())
-        return [one for _key, one in self.source.repo(table.rows).items()]
+        rows = [one for _key, one in self.source.repo(table.rows).items()]
+        if isinstance(table, Table) and table.row is not None:
+            return [table.row.of(one, self.source).published(self.source.item_name) for one in rows]
+        return rows
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:

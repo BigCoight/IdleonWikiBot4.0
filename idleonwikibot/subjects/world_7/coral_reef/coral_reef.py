@@ -47,6 +47,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
@@ -82,7 +83,8 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts i
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
 #: Tome Epilogue's bonuses, Pillar Coral's Sneaking's upgrades.
-ANEMONE, PILLAR = 2, 3
+ANEMONE = pending(2)
+PILLAR = pending(3)
 
 #: A coral the game has not written yet: one word and an ellipsis (``Orange...``).
 PLACEHOLDER = re.compile(r"^\w+\.\.\.$")

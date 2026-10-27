@@ -5,20 +5,24 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.world_1.dungeons.dungeon_room import DungeonRoom
+from idleonwikibot.overrides.constants import pending, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: Positions of a `DungPlatforms` row the repository reads itself; the model
 #: binds the rest.
-VIEW, SCORES = 4, 6
+VIEW = section_column(4)
+SCORES = section_column(6)
 
 #: Position `VIEW` is six numbers; the sixth picks the backdrop.
-VIEW_WIDTH, BACKGROUND = 6, 5
+VIEW_WIDTH = section_column(6)
+BACKGROUND = section_column(5)
 #: Position `SCORES` is the Wazam threshold, then the Pass threshold.
-WAZAM, PASS = 0, 1
+WAZAM = section_column(0)
+PASS = section_column(1)
 
 #: The game's "unreachable" score, on the entry and boss-portal rooms.
-UNREACHABLE = 999
+UNREACHABLE = pending(999)
 
 
 class DungeonRoomRepo(Repository[DungeonRoom]):

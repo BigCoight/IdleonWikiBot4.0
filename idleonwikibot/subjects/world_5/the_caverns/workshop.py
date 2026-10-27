@@ -30,6 +30,7 @@ from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade impor
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade,
 )
+from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
     CosmoUpgradeRepo,
 )
@@ -44,14 +45,14 @@ from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo impo
 from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
 
 #: The most schematics the game ever offers (``SchematicsAvailable``).
-MOST_SCHEMATICS = 105
+MOST_SCHEMATICS = bot_parameter(105, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: Where the Fountain's currencies start among the Hole's resources.
-FOUNTAIN_CURRENCIES = 30
+FOUNTAIN_CURRENCIES = pending(30)
 
 #: How many of each group's majiks the game has made (``CosmoUpgCoded``): the
 #: rest are "Confused Bonus" rows that do nothing.
-MAJIKS_MADE = (5, 7, 7)
+MAJIKS_MADE = pending((5, 7, 7))
 
 #: The majik whose bonus compounds rather than adds, as its repository row holds it.
 COMPOUNDING = CosmoUpgrade.COMPOUNDING
@@ -217,7 +218,7 @@ def _fountain_dollar(fill: Any) -> dict[str, Any]:
 
 
 #: Upgrades on each of the Cove's two pages, Crystal then Jeweled.
-COVE_PAGE = 12
+COVE_PAGE = pending(12)
 #: The name the game gives a Cove upgrade it has not made.
 UNMADE_COVE = "IDK_Broh"
 

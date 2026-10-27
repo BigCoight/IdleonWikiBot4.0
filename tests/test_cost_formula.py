@@ -16,7 +16,7 @@ import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
-from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.curves import fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
@@ -31,6 +31,7 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
@@ -77,7 +78,6 @@ from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.enemies.bosses import boss
 from idleonwikibot.subjects.talents.classes import classes
-from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
@@ -210,17 +210,17 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     for label in _extracted_builds():
         version = Version(label)
         try:
-            rows = arcade.arcade_shop_rows(Source.for_version(version), history=False)
+            rows = Source.for_version(version).repo(ArcadeShopBonusView).as_list
         except (FactMissing, SectionNotFound):
             continue
         scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
-        assert sum(1 for row in rows if row["curve"]) == sum(1 for one in scalings if one is not None), label
+        assert sum(1 for row in rows if fitted_curve(row.curve)) == sum(1 for one in scalings if one is not None), label
         for row, scaling in zip(rows, scalings, strict=True):
-            if row["curve"] is None:
+            if (drawn := fitted_curve(row.curve)) is None:
                 continue
             for level in (0, 50, 99):
-                got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
-                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row["bonus"], level)
+                got = CURVE_VALUE[drawn["kind"]](drawn, level)
+                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row.bonus, level)
         checked += 1
     if not checked:
         pytest.skip("no extracted build's sections hold what the Arcade page reads")

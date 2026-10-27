@@ -9,13 +9,14 @@ from idleonwikibot.facts.arcade.arcade_level_currencies import ARCADE_LEVEL_CURR
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
 from idleonwikibot.models.world_2.arcade.arcade_level_step import ArcadeLevelStep
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The terms each rule reads a bonus's level from.
 COST_LEVEL, BONUS_LEVEL = "ArcadeUpg[t]", "ArcadeUpg[e]"
 #: The bonus the shared levels are read on: they test the level alone.
-FIRST = 0
+FIRST = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class ArcadeLevelStepRepo(Repository[ArcadeLevelStep]):

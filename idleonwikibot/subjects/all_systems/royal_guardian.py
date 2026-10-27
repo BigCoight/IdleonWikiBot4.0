@@ -30,6 +30,7 @@ from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
@@ -50,7 +51,7 @@ from idleonwikibot.repos.world_6.royal_armory.royal_outpost_repo import RoyalOut
 from idleonwikibot.repos.world_6.royal_statues.royal_statue_repo import RoyalStatueRepo
 
 #: Where the Orblet Shop's rule stops flooring its price.
-FLOORED_BELOW = 1e6
+FLOORED_BELOW = bot_parameter(1e6, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _statues(source: Source) -> list[dict[str, Any]]:

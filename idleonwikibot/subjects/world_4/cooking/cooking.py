@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world_4.cooking.cooking_mastery.cooking_mastery_repo import (
@@ -82,7 +83,7 @@ def _times(value: float) -> float:
 
 
 #: The yellow points a meal's multiplier is drawn to.
-MASTERY_POINTS = 20
+MASTERY_POINTS = pending(20)
 
 #: The clause of a flavour's hover that reads the player's own progress back
 #: (", which is currently $ ladles used"): a page has no player to read.

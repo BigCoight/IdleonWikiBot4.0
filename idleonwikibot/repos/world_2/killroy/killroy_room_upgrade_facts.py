@@ -34,6 +34,7 @@ from idleonwikibot.models.world_2.killroy.killroy_room_upgrade import (
     KillroyRoomTerm,
     KillroyRoomUpgrade,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.overrides import load
@@ -48,17 +49,17 @@ POSITION = "n"
 
 #: A level far enough out to tell a formula that stops rising from one that
 #: does not.
-FAR = 1_000_000
+FAR = bot_parameter(1_000_000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: Where a formula is checked for a constant step per level.
-STEPS_CHECKED_AT = (3, 10, 100, 1000)
+STEPS_CHECKED_AT = bot_parameter((3, 10, 100, 1000), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: Decimal places a worked number is kept to: past them is floating-point noise
 #: (``0.105`` worked as ``0.10500000000000001``).
-PLACES = 12
+PLACES = bot_parameter(12, why="decimal places the bot rounds a fitted value to")
 
 #: How many drops a count-dependent item is run over to find its order.
-CYCLE_SEARCHED = 200
+CYCLE_SEARCHED = bot_parameter(200, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class KillroyRoomUpgradeFacts(Repository[KillroyRoomUpgrade]):

@@ -5,10 +5,14 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.models.npcs.quests.quest_name import QuestName
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
-TITLE, NPC, DIFFICULTY, DIALOGUE_INDEX = range(4)
+TITLE = section_column(0)
+NPC = section_column(1)
+DIFFICULTY = section_column(2)
+DIALOGUE_INDEX = section_column(3)
 
 #: The game's blank. One whole row of the section is four of these.
 BLANK = "f"

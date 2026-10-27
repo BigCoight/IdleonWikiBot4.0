@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation as Rule
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.laboratory.lab_chips.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
@@ -33,7 +34,9 @@ from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade im
     JadeEmporiumUpgrade,
 )
 
-CHIP_ONE, CHIP_TWO, JEWEL = 1, 2, 3
+CHIP_ONE = pending(1)
+CHIP_TWO = pending(2)
+JEWEL = pending(3)
 
 
 def rule(source: Source) -> Rule:

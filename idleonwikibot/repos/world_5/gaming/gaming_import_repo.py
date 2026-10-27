@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.gaming.gaming_import import GamingImport
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
@@ -15,7 +16,8 @@ EFFECTS = "gaming_import_effect"
 BONUSES = "gaming_import_bonus_desc"
 
 #: Columns of a `GamingBoxes` row that price the import.
-COST_MANTISSA, COST_EXPONENT = 1, 2
+COST_MANTISSA = section_column(1)
+COST_EXPONENT = section_column(2)
 
 #: The name the game gives the unfinished tenth import, whose box is
 #: `Empty_Box`. Kept in the ordered view, where the game indexes by position.

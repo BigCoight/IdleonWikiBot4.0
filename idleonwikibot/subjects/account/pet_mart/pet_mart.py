@@ -28,6 +28,7 @@ from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
 from idleonwikibot.models.plumbing.server.tournament_shop_history import (
     TournamentShopHistory,
 )
+from idleonwikibot.overrides.constants import bot_parameter, wiki_choice
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_evolving_bundle_repo import (
     GemShopEvolvingBundleRepo,
@@ -50,7 +51,7 @@ SHOP = "Pet Mart"
 LEVEL_UPS = "Pet Mart+"
 
 #: How many recorded days a graph waits for: fewer give a share too noisy to draw.
-GRAPH_FROM = 30
+GRAPH_FROM = bot_parameter(30, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: A day's offer, from either history.
 Offered = TournamentShopHistory | TournamentLevelUpHistory
@@ -61,7 +62,7 @@ PICTURE = "{name} Idle.gif"
 BUNDLE_ORDER = "GemEvoOrder"
 #: The cents of a bundle's price: the panel draws a `*` after the dollars, which the Gem Shop's
 #: other prices show as .99.
-BUNDLE_CENTS = 0.99
+BUNDLE_CENTS = wiki_choice(0.99, why="the cents the wiki writes for a bundle price the panel shows as dollars and a `*`")
 #: How the game's own text opens for a companion it has not released.
 UNRELEASED = "Not officially in the game"
 CURRENCY = "x {{ItemDisplay|Pet Crystal}}"

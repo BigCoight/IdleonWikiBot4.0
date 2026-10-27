@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.coral_fills import CORAL_FILLS
 from idleonwikibot.facts.world7.table_rules import CORAL_SHARE_RULES
 from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world_7.coral_reef.coral_reef_fill import CoralReefFill
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -24,7 +25,7 @@ THINGIES_AT_NONE = frozenset({"ClamWorkBonus"})
 LEVELS = "Spelunk[13]"
 
 #: The levels a fill is run at to tell whether it is so much per level.
-TRIED = (1, 2, 3, 7)
+TRIED = bot_parameter((1, 2, 3, 7), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def per_level(expression: str, coral: int) -> float | None:

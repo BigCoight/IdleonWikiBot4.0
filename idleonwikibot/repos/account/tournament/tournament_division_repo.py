@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models.account.tournament.tournament_division import TournamentDivision
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The ``TournyStuff`` row naming the divisions, lowest first.
-NAMES = 13
+NAMES = section_column(13)
 
 #: What pads the row past the divisions the game has.
 PADDING = "_"

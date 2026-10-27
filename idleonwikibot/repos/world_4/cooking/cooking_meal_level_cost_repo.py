@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import COOKING_RULES
 from idleonwikibot.models.world_4.cooking.cooking_meal_level_cost import (
     CookingMealLevelCost,
 )
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
@@ -18,7 +19,7 @@ from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import 
 RULE, MOST = "CookingMenuMealCosts", "CookingMealMaxLVlol"
 
 #: The artifact whose bonus raises every meal's highest level: Causticolumn.
-CAUSTICOLUMN = 17
+CAUSTICOLUMN = section_column(17)
 
 #: How the game multiplies an artifact's bonus at each tier past the first:
 #: it tests the tier's text, "The artifact's main bonus is doubled!", and

@@ -156,8 +156,10 @@ class Table:
     written once into a new module's first version (``wiki-module``).
 
     Args:
-        rows: The repository whose rows it draws, or the name of a subject
+        rows: The repository or View whose rows it draws, or the name of a subject
             method returning them (filtered, joined, ordered).
+        row: The table's row model (``core/wiki/row.py``): each of ``rows``' rows becomes one
+            (``Row.of``), and the data page is written from it.
         key: The field naming a row: what notes match and a level box is named by.
         columns: The parts drawn, in order; none for a table its module lays out.
         fields: For a data-only table: fields each row publishes beyond a
@@ -232,6 +234,7 @@ class Table:
     rows: type[Any] | str
     _: KW_ONLY
     key: str
+    row: type[Any] | None = None
     columns: Sequence[Part] = ()
     fields: Sequence[str] = ()
     files: Mapping[str, str | Callable[[Any], str | None]] = dataclasses.field(default_factory=dict)

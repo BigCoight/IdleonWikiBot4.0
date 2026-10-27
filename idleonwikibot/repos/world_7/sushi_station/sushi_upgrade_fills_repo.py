@@ -18,6 +18,7 @@ from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.world_7.sushi_station.sushi_upgrade_fills import (
     SushiUpgradeFill,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import fitted
@@ -29,10 +30,10 @@ from idleonwikibot.repos.world_7.menagerie_doublers import doubled_by, doubler_n
 SECTION = "SushiUPG"
 
 #: The row of the save that holds each upgrade's level: ``Sushi[2][row]``.
-LEVEL = 2
+LEVEL = bot_parameter(2, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: The row of the save that holds the station's counts, which "You have" readouts show.
-COUNTS = 4
+COUNTS = bot_parameter(4, why="the save slot the bot binds the station's own count to when it runs the game's rule")
 
 #: The ``SushiStuff`` branches a fill may call whose value reads the station's
 #: own progress -- the knowledge every sushi has built, the sparks its

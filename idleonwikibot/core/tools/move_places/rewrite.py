@@ -1,7 +1,7 @@
 """Moving modules and rewriting every name of their paths.
 
 A module's path is named as a dotted module (imports, function-local imports, patch
-strings, ``constants.toml``'s keys, the reads trace) and as a file path (tests reading
+strings, the constants' ``module:NAME`` keys, the reads trace) and as a file path (tests reading
 source, the manual). Both are rewritten whole: ``idleonwikibot.repos.world5.x`` and
 ``repos/world5/x.py``, never a longer name they begin. ``from <package> import <module>``
 of a moved module is split into one import per new package.

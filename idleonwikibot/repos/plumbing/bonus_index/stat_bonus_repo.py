@@ -32,6 +32,7 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     StatBonusTarget,
     StatBonusTerm,
 )
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
@@ -46,7 +47,7 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
 #: A rule is a stat when this many of its own terms read game rows. One is
 #: enough: Gaming's evolution chance reads one row (a crop scientist bonus)
 #: besides the save's upgrade levels, and is still a stat a player looks up.
-LEAST_SOURCES = 1
+LEAST_SOURCES = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 @dataclass(frozen=True, slots=True)

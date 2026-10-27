@@ -35,6 +35,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.enemies.bosses.boss_rules import BossFight, BossRules
 from idleonwikibot.models.enemies.numbers import positional as number
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import (
     bosses,
     difficulties,
@@ -61,7 +62,7 @@ FIRST = "Normal"
 IMAGES = ("{page} (boss).png", "{page} (Chaotic boss).png", "{page} (Nightmare boss).png")
 
 #: How many showdowns the table lists: two cycles of rewards.
-CYCLES = 2
+CYCLES = bot_parameter(2, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 def _labels(names: list[str]) -> list[str]:

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models.account.character_slots.character_slot import CharacterSlot
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
 #: The game's "this slot never opens by level". Not a level.
-NEVER = 99999
+NEVER = pending(99999)
 
 
 class CharacterSlotRepo(Repository[CharacterSlot]):

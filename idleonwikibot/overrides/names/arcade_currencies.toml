@@ -1,4 +1,4 @@
-# CHECKED BY: `subjects.arcade` on every run: each counter is one the `arcade_level_currencies` fact reads, its item is in the build, and the evidence item still says the quoted text.
+# CHECKED BY: `ArcadeBeyondView` on every run (each counter the `arcade_level_currencies` fact reads has an entry, and its item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text).
 #
 # The Arcade Shop's currencies past its gold balls, by `OptionsListAccount` counter.
 #
@@ -14,17 +14,16 @@
 #   item           the item the counter counts, where the game holds one: its
 #                  name is read from the item, and the item must exist.
 #   name           where no item holds it: the name as the game's text writes it.
-#   evidence_item  with `name`: an item whose record (as `ItemRepo` reads it,
-#                  spaces for underscores) must hold `evidence_text`;
-#   evidence_text  the page is refused when the build stops saying it.
+#   evidence       with `name`: `item`, an item whose `field` (a dotted path on
+#                  the item as `ItemRepo` reads it, spaces for underscores) must
+#                  hold `text`; a build that stops saying it is listed on update.
 #
 # A counter the code fact names with no entry here refuses the Arcade page.
 
 [[currency]]
 counter = 324
 name = "Cosmic Ball"
-evidence_item = "Quest120"
-evidence_text = "Cosmic Balls"
+evidence = { item = "Quest120", field = "specific.description", text = "Cosmic Balls" }
 
 [[currency]]
 counter = 625

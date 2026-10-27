@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.enemies.map_scene import MapScene, MapTransition
+from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos._core.places import Place
@@ -13,7 +14,7 @@ from idleonwikibot.repos._core.places import Place
 BLANK, NO_NODES = "_", "Na"
 
 #: A transition is a map index and the scene name it leads to.
-TRANSITION_WIDTH = 2
+TRANSITION_WIDTH = section_column(2)
 
 
 class MapSceneRepo(Repository[MapScene]):

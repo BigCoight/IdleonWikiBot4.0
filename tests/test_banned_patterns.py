@@ -135,7 +135,6 @@ EXCEPTIONS: dict[str, dict[str, int]] = {
         "subjects/world_1/dungeons/dungeons.py": 2,
         "subjects/world_1/stamps/stamps.py": 2,
         "subjects/world_1/star_signs/star_signs.py": 2,
-        "subjects/world_2/arcade/arcade.py": 1,
         "subjects/world_2/island_expeditions/islands.py": 1,
         "subjects/world_6/farming/farming.py": 1,
         "subjects/world_6/royal_armory/fills.py": 1,

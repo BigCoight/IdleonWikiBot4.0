@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.items.storage_order import StorageOrder
+from idleonwikibot.overrides.constants.items import ORDERED_GROUPS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
@@ -12,7 +13,6 @@ from idleonwikibot.repos._core.places import Place
 #: capacity ladder -- 16- and 17-column rows of numbers that have nothing to do
 #: with ordering. **Named rather than read by bare index**, so the third cannot
 #: be picked up by accident.
-ORDERED_GROUPS = (0, 1)
 
 
 class StorageOrderRepo(Repository[StorageOrder]):

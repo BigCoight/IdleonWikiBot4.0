@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world_4.breeding.breeding_heart import BreedingHeart
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_real
 from idleonwikibot.repos._core.places import Place
@@ -17,14 +18,16 @@ UNLOCKED = 'PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548")._GenIN
 
 #: The pet the multiplier is run for, world 0 pet 0: every pet's is the same
 #: formula of its own breedability.
-WORLD, PET = 0, 0
+WORLD = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
+PET = bot_parameter(0, why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: The hearts: the image index is capped by the rule's ``Math.min(9, ...)``.
-HEARTS = range(0, 10)
+HEARTS = bot_parameter(range(0, 10), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 #: The search bounds: every heart's multiplier is below the first, and its
 #: breedability below the second.
-MOST_MULTI, MOST_BREEDABILITY = 1e3, 1e12
+MOST_MULTI = bot_parameter(1e3, why="a bound, step or probe of the bot's own search, not a value of the game")
+MOST_BREEDABILITY = bot_parameter(1e12, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class BreedingHeartFacts(Repository[BreedingHeart]):

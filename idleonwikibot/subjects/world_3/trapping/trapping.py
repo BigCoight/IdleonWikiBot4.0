@@ -20,6 +20,7 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo import (
@@ -27,7 +28,7 @@ from idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo import (
 )
 
 #: A tier's time is in seconds.
-SECONDS_PER_MINUTE = 60
+SECONDS_PER_MINUTE = bot_parameter(60, why="seconds in a minute: a unit")
 
 
 def _boxes(source: Source) -> list[dict[str, Any]]:
@@ -66,7 +67,9 @@ def _payload(source: Source) -> dict[str, Any]:
 
 #: A tier of five days or more is written in days, below that in hours, below
 #: an hour in minutes; to two places, the game's own times not being round.
-DAYS_FROM, HOUR, DAY = 7200, 60, 1440
+DAYS_FROM = bot_parameter(7200, why="the length from which a time is written in days rather than hours")
+HOUR = bot_parameter(60, why="minutes in an hour: a unit")
+DAY = bot_parameter(1440, why="minutes in a day: a unit")
 
 #: The multipliers a box can touch, and their labels; a box shows those above 0
 #: on any of its tiers.

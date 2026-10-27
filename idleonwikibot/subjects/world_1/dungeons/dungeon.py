@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.numbers import figure as written
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
@@ -43,7 +44,7 @@ from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo 
 )
 
 #: ``card_value`` of a monster with no card.
-NO_CARD = -1
+NO_CARD = pending(-1)
 
 
 def _enemies(source: Source) -> list[dict[str, Any]]:

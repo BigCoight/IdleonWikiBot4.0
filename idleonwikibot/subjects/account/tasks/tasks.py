@@ -25,6 +25,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.account.achievements.achievement_task_facts import ONLY as COUNT
@@ -43,7 +44,7 @@ from idleonwikibot.repos.items.vendors.shop_task_purchase_facts import (
 from idleonwikibot.repos.items.vendors.vendor_price_facts import ONLY, VendorPriceFacts
 
 #: How many of a world's rows are tasks; the rest are its daily tasks.
-TASKS_PER_WORLD = 8
+TASKS_PER_WORLD = pending(8)
 
 #: The item id a gem reward carries in `TaskUnlocks`. On such a row the
 #: second field holds how many gems rather than an anvil tab.
@@ -52,7 +53,7 @@ GEMS = "PremiumGem"
 #: The unlocks each anvil tab from the second on needs: the task board's own
 #: list (`_GenINFO[20]` of `ActorEvents_312`, `7 22 60 90 106 119 999 999`).
 #: The board reads the first six; `999` is a sentinel and is not published.
-UNLOCKS_FOR_TABS = (7, 22, 60, 90, 106, 119)
+UNLOCKS_FOR_TABS = pending((7, 22, 60, 90, 106, 119))
 
 
 def merits(tier: int) -> int:

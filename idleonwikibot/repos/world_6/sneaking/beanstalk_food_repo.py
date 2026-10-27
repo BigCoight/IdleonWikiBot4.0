@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world6.beanstalk_bonus import BEANSTALK_BONUS
 from idleonwikibot.facts.world7.table_rules import LOG_RULES
 from idleonwikibot.models.world_6.sneaking.beanstalk_food import BeanstalkFood
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -18,7 +19,7 @@ LOG10 = "getLOG"
 #: The stack tiers: the Gold Food Beanstalk opens 10,000, Supersized Gold
 #: Beanstacking 100,000, and Sad Urie's rock 1 million. The rule's stack is
 #: ``1e3 * 10^tier``.
-TIERS = (1, 2, 3)
+TIERS = bot_parameter((1, 2, 3), why="an argument or range the bot chooses when it runs the game's rule or samples a table")
 
 
 class BeanstalkFoodRepo(Repository[BeanstalkFood]):
