@@ -36,28 +36,6 @@ Each conversion is checked with `extract --facts-only` on the archived 1.24, 1.2
 run from a copy of `main`'s code and again from the branch's. The two
 `_customblocks.json` files are compared fact by fact.
 
-## Hand readers kept, and why
-
-A reader stays a function when its record needs logic that no declared piece
-holds, and that logic serves only this fact. Each stays until a second fact
-needs the same piece.
-
-- `dungeon_ranks`: the value is the asset manifest's (the rank icons it ships), not the code's.
-- `bell_actions`: tells its two lists apart by what they hold (the texts carry `{`).
-- `flurbo_keychains`: tiers are counted from 1 where the code counts from 0, checked against the branch's row count.
-- `away_candy_talent`: the items run one past the highest band, which the code reaches by adding 1 after the bands.
-- `egg_rules`, `killroy_rule`, `harvest_rules`: a rule's inputs are read from the code of another rule or the expression's own text.
-- `anvil_rules`: a rule beside a cap the code writes in several places.
-- `obol_rules`: two of its rules are the arguments of one draw.
-
-## Convert later: each needs a piece not yet built
-
-- `companion_odds`: a chain per food tier as rows that carry their tier and a nested list, with the rising-thresholds check (row-level layout).
-- `cog_areas`, `upgrade_vault_hints`: branches keyed by a word or a row, read as rows (a keyed-branch reader for string and `||` tests).
-- `talent_max_routes`: several `Collect` readings as one list of tagged routes, in the code's order.
-- `minigame_upgrades`: the upgrade texts are an array literal indexed inside a longer assignment that the canonical tree does not present as the old reader reads it by text; the minigame names (`Hoops`, `Darts`) are typed beside their cost keys.
-- `skill_mastery`: its lists sit at `_GenINFO` positions typed by hand (95 to 113), and its lines come from running the screen's drawing (a list found by the code that reads it, and a drawing runner).
-
 ## One-off logic stays a function
 
 Ruled by the maintainer, 2026-10-27, after the first readers were converted. A
@@ -66,3 +44,48 @@ second fact shares stays a function. It is listed below with its reason, and
 uses the shared helpers (screens, pushes, rules, the standard refusal wording,
 no invented bounds). A one-off declared piece adds about as much code to the
 library as it removes from the fact.
+
+## The readers kept as functions
+
+These 76 modules keep a hand reader, because no second fact shares its logic.
+Each uses the shared pieces where they fit (`exactly_one`, screens, rule sets,
+pushes). Each moves to a shape when a second fact needs the same logic.
+
+**The record is what the game's code does when run.** These follow a code path,
+run a drawing, or lay out a board, as the game would:
+`arcade_ball`, `darts_rules`, `killroy_room_rules`, `killroy_shop_rules`,
+`justice_rules`, `boss_rules`, `enemy_rules`, `spelunking_auto_mode`,
+`skill_mastery` (its lists sit at `_GenINFO` positions typed by hand, 95 to 113),
+`kill_time`, `obol_reroll`, `frog_cauldron`, `event_minigames`,
+`forge_card_drop`, `lab_board`, `flag_board`.
+
+**A roll tree, picked out by item-specific logic.** The roll reader reads the
+draws; the fact picks which branch, loop or handler holds them:
+`card_packs`, `event_boxes`, `item_uses`, `event_box_drop`, `random_event_loot`,
+`crossover_rewards`, `daily_dig`, `class_drops`, `star_sign_drops`,
+`boost_cog_roll`, `level_up_gift`, `birthday_gift`, `event_pet_gambles`,
+`companion_legacy_odds`, `companion_odds` (a byte window and typed counts),
+`sneaking_mastery_loot`, `summoning_stones`, `alchemy_shop_rewards`,
+`mega_rewards`.
+
+**Several readings joined, or read, by this fact's own rule:**
+`tempest_drops`, `friend_bonuses`, `crop_rules`, `armory_fills`,
+`royal_guardian_screens`, `event_state`, `scene_monsters`, `scene_portals`,
+`dialogue`, `talent_bonus_rules`, `talent_book_conditions`,
+`anvil_recipe_unlocks`, `emporium_unlocks`, `equinox_upgrade_max`,
+`god_rank_terms`, `talent_max_routes`, `monument_reward_waves`,
+`upgrade_vault_rules`, `gallery_bonuses`, `orion_poppy_bonuses`,
+`button_bonuses`, `lore_page_read`, `sneaking_mastery_scaling`,
+`colosseum_chests`, `flurbo_shop_locks`, `dungeon_kills`, `arcade_grants`,
+`post_office_rewards`, `msa_bonuses`, `island_expeditions` (its lists at
+positions typed by hand), `fractal_island`, `star_sign_keys`,
+`minigame_upgrades`, `cog_areas`, `upgrade_vault_hints`. Also `table_rules`'
+`egg_rules`, `killroy_rule(s)`, `anvil_rules` and `harvest_rules`: a rule's
+inputs are read from another rule or from the expression's text.
+
+**One-off arithmetic or another source:**
+`flurbo_keychains` (tiers from 1 where the code counts from 0, checked against
+the row count), `bell_actions` (tells its lists apart by content),
+`away_candy_talent` (the items run one past the highest band),
+`dungeon_ranks` (the asset manifest, not the code), `obol_rules` (two rules are
+one draw's arguments).

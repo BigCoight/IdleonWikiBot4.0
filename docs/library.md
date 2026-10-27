@@ -128,8 +128,9 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Name` (`facts.shapes.anchors`): A name the compiler keeps: a block (``_customBlock_X``), a property
 - class `Prefix` (`facts.shapes.anchors`): A string literal in the code that starts with ``value``: a text whose end the game rewords from build to build
 - class `Screen` (`facts.shapes.anchors`): A behaviour, by what its code names: every behaviour class whose methods hold each of ``holds``
-- `screens` (`facts.shapes.anchors`): The canonical tree of each behaviour prototype holding all of ``screen.holds``
-- `anchors_in` (`facts.shapes.anchors`): Every anchor a reader names, however deeply its shapes nest it
+- `screen_prototypes` (`facts.shapes.anchors`): Each behaviour prototype ``screen`` names, in the code's order
+- `screens` (`facts.shapes.anchors`): The canonical tree of each behaviour prototype ``screen`` names
+- `one_screen` (`facts.shapes.anchors`): The one behaviour prototype ``screen`` names
 - `occurrences` (`facts.shapes.anchors`): Every node under ``within`` that is ``anchor``, in the code's order
 - `scope_of` (`facts.shapes.anchors`): The innermost function holding ``node`` -- for a method's name, the method -- or ``within`` where that is smaller or there is none
 - `around` (`facts.shapes.anchors`): The largest expression holding ``node`` -- ``node`` itself at least -- no longer than ``limit`` bytes, without leaving the statement or function it is in
@@ -154,6 +155,12 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Entry` (`facts.shapes.collect`): One match: where it is, what its holes read, and the group it is in
 - class `Collect` (`facts.shapes.collect`): A pattern read everywhere the anchor's scopes reach, as one record
 - `guarded_by` (`facts.shapes.collect`): Every test the code passes to reach ``node`` (:func:`core.extract.guards.guards`, those it passes as written, not negated), and the condition of each loop holding it, innermost first
+- class `Called` (`facts.shapes.composite`): A call of a dispatch block with a key and a number, ``Block("key", n)`` with any further arguments ``0``: ``{"block", "bonus", "number"}``
+- class `Terms` (`facts.shapes.composite`): A sum read term by term, in the code's order: ``{"base", "terms"}``, the base the sum of its number terms (None where there is none), each other term the holes of the first of ``kinds`` -- ``(pattern, holes)`` -- it matches, with ``"kind"`` its place in ``kinds``; a pattern that is one hole (``"$call"``) takes the whole term
+- class `Strings` (`facts.shapes.composite`): An array of string literals, read as their values in order
+- class `OneOf` (`facts.shapes.composite`): Code that is one of several kinds, read as the first kind -- ``(name, pattern, holes)`` -- whose pattern matches it and whose holes read: ``{"kind": name, **holes}``
+- class `Within` (`facts.shapes.composite`): The holes of the first code inside this code, in the code's order, that matches ``pattern`` and whose holes read
+- class `MemberOf` (`facts.shapes.composite`): A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8`` with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``
 - `dollar` (`facts.shapes.fills`): ``{"dollar": {key: value}}``: the record of a screen that fills ``$``
 - class `Start` (`facts.shapes.fills`): One match of the start: its subjects, and the code that follows it
 - class `Fills` (`facts.shapes.fills`): A screen's fills, read after its start
@@ -172,12 +179,6 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Cases` (`facts.shapes.holes`): The whole numbers one term is tested against: ``G == 4 || G == 18 || G == 26`` reads ``[4, 18, 26]``, in the code's order (``||`` keeps it); a single ``G == 4`` reads ``[4]``
 - class `Members` (`facts.shapes.holes`): A run of assignments to members of one object, read as the members' names in order: ``(StarSignsUnlocked.h.The_Buff_Guy = 1, ...)`` with ``of="StarSignsUnlocked.h"`` reads ``["The_Buff_Guy", ...]``
 - class `FirstSentence` (`facts.shapes.holes`): The first text the code assigns to ``target`` that is a sentence -- at least ``least`` characters, with a lower-case letter -- in the code's order; None where it assigns none
-- class `Called` (`facts.shapes.holes`): A call of a dispatch block with a key and a number, ``Block("key", n)`` with any further arguments ``0``: ``{"block", "bonus", "number"}``
-- class `Terms` (`facts.shapes.holes`): A sum read term by term, in the code's order: ``{"base", "terms"}``, the base the sum of its number terms (None where there is none), each other term the holes of the first of ``kinds`` -- ``(pattern, holes)`` -- it matches, with ``"kind"`` its place in ``kinds``; a pattern that is one hole (``"$call"``) takes the whole term
-- class `Strings` (`facts.shapes.holes`): An array of string literals, read as their values in order
-- class `OneOf` (`facts.shapes.holes`): Code that is one of several kinds, read as the first kind -- ``(name, pattern, holes)`` -- whose pattern matches it and whose holes read: ``{"kind": name, **holes}``
-- class `Within` (`facts.shapes.holes`): The holes of the first code inside this code, in the code's order, that matches ``pattern`` and whose holes read
-- class `MemberOf` (`facts.shapes.holes`): A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8`` with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record
@@ -222,12 +223,25 @@ What the package already holds, by need. Search this before writing a helper: a 
 - `scopes_of` (`facts.shapes.pieces`): The scopes of one anchor, or of several together, each once; of a :class:`~facts.shapes.anchors.Screen`, each behaviour it names
 - `read_piece` (`facts.shapes.pieces`): The one match of ``piece`` in ``trees``; for :class:`Each`, every match
 - `candidates` (`facts.shapes.pieces`): Every match of ``p`` whose holes read, and why each other match did not
-- `read_holes` (`facts.shapes.pieces`): Each hole's value from the code it matched; a hole that reads the code as written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.written.Formula`) is given the bundle
+- `read_holes` (`facts.shapes.pieces`): Each hole's value from the code it matched; a hole that reads the code as written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.written.Formula`) is given the bundle, and one that reads the code around it (:class:`~facts.shapes.scratch.Pushes`) the bundle's tree
+- class `Rows` (`facts.shapes.record`): One ``Each`` piece's holes, and how the record holds its matches
+- `assembled` (`facts.shapes.record`): The record from ``values``, as the module docstring lays it out
+- `used_slot` (`facts.shapes.rolls`): The code of the slot ``item`` is tested against, read from ``slot_from``
+- class `ItemRoll` (`facts.shapes.rolls`): What using ``item`` draws: ``{key: item, "outcomes": [leaf, ...]}``
+- `function_rule` (`facts.shapes.rules`): ``{"inputs", "statements", "expression"}`` for a function that returns one value
+- `sub_expression` (`facts.shapes.rules`): The one ``kind`` of expression under ``root`` written with ``runs`` of leaves (see :func:`core.extract.code_literals.written`), the first starting it unless not ``anchored`` -- the runs name the term by what it reads
+- class `BranchRule` (`facts.shapes.rules`): The branch ``key`` of ``_customBlock_<block>``
+- class `FunctionRule` (`facts.shapes.rules`): The whole function ``_customBlock_<block>``, returning one value
+- class `ExpressionRule` (`facts.shapes.rules`): One expression written with ``runs`` (:func:`sub_expression`), searched in the behaviour ``within`` names, or the node the fact is pointed at
+- `enclosing` (`facts.shapes.rules`): The expression a rule's site sits in: out through operators, brackets and value wrappers, up to a comma sequence, an assignment or another call; with ``sequence``, out through the comma sequence too
+- class `SiteRule` (`facts.shapes.rules`): The expression around the one match of ``wanted`` in the scopes of ``anchor`` (:func:`enclosing`); with ``sequence``, the comma sequence the match is a step of
+- class `RuleSet` (`facts.shapes.rules`): A fact's rules by name: ``{"block": block, "rules": {name: rule}}``
 - class `BranchOf` (`facts.shapes.run`): The branch ``key`` of the dispatch function the fact is pointed at
 - class `Count` (`facts.shapes.run`): The inputs ``0`` to ``n - 1``, ``n`` the whole number a branch returns
 - class `Outcome` (`facts.shapes.run`): One run: the inputs it was given, in order, and the value it gave
 - class `Run` (`facts.shapes.run`): Code run once per combination of its inputs, as one record
 - class `Pushed` (`facts.shapes.scratch`): The value the behaviour pushed at the index this hole holds
+- class `Pushes` (`facts.shapes.scratch`): The literals pushed to one list from this push on: the hole is the first push's value, ``first``, and the pushes to the same list that follow it (:func:`core.extract.pushed.pushes_from`)
 - `resolved` (`facts.shapes.scratch`): One match's values, each :class:`Pushed` hole read as its push (each of a list, at its own span), and its index kept where the hole names one
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
