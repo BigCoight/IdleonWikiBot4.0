@@ -73,6 +73,10 @@ Measured on `main` (2026-10-27): 3,948 `Any` / `object` annotations: `dict[str, 
 - **The ratchet.** A test counts `Any` and bare `object` per layer and fails when a layer's count rises; the counts only shrink. Legitimate uses (the wiki API's JSON, the game code's parse tree, the JSON writer) are named in one list with why. `models/` and `repos/` reach zero first.
 - One subject (or area) per commit, each proven with `output-compare`: every data page byte-identical.
 
+## The design it starts from
+
+[`context/decisions/subject-pipeline.md`](../context/decisions/subject-pipeline.md): load, check, join (Combined for game data, View for a page's joins) and shape, each with one home; the maintainer's rulings and the rules from the design's review. **Build it first on three subjects** (Arcade with `arcade_beyond`, a table-heavy subject, a bonus list), show the maintainer the before and after of each for sign-off, then roll out one subject per commit.
+
 ## Part three: subjects only shape rows
 
 Resolving, joining and validating belong to repositories and the override loaders; a subject turns rows into its table and nothing else. The maintainer's example, `arcade_beyond` (`subjects/.../arcade.py`), does four jobs in one function: it reads an override raw (`load("arcade_currencies")`, string keys, casts), validates it by a substring search over an item serialised to JSON, joins it with the item repository, and formats numbers with a fourth copy of `whole_or_float`, raising `FactMissing` for what is an override contradicted by the build. The shape it takes:
