@@ -177,6 +177,8 @@ class Words:
     numbers: bool = False
     #: A list closed by a separator: the empty item after it is no item.
     closed: bool = False
+    #: The item the list must open with: the one list of its kind.
+    first: str | None = None
 
     def read(self, node: Canon) -> list[Any]:
         if node.kind != "str" or not isinstance(node.value, str):
@@ -184,6 +186,8 @@ class Words:
         items = node.value.split(self.separator)
         if self.closed and items and items[-1] == "":
             items.pop()
+        if self.first is not None and items[0] != self.first:
+            raise HoleRefused(f"{node.label[:60]} does not open with {self.first!r}")
         if len(items) < self.least:
             raise HoleRefused(f"{node.label[:60]} splits into {len(items)}, fewer than {self.least}")
         if self.numbers:
