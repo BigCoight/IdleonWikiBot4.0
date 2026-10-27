@@ -10,10 +10,10 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.currency import CountedItem, Currency
 from idleonwikibot.models._core.earlier_value import EarlierValue
 from idleonwikibot.models._core.text_marks import Unit, leading_mark, reworded
 from idleonwikibot.models._core.types import Amount, Chance, Count, ItemId, Numeric
-from idleonwikibot.models.world_2.arcade.arcade_currency import ArcadeCurrencyItem
 from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
 from idleonwikibot.repos._core.earlier_values import earlier_values
 from idleonwikibot.repos._core.places import Place
@@ -162,22 +162,18 @@ class ArcadeOddsTotal(Model):
 
 class ArcadeBeyondStep(Model):
     """One level every bonus reaches past its gold ball levels: its price, the currency the
-    price is taken from (an item, or a name the game writes where no item holds it) and what the
-    bonus is multiplied by there."""
+    price is taken from, and what the bonus is multiplied by there."""
 
     level: Count
     price: Amount
+    currency: Currency
     multiplier: Numeric
-    #: The item the currency counter counts, where one does.
-    item: str | None = None
-    #: The currency's name where no item holds it.
-    name: str | None = None
 
     class Meta:
         match_on = "level"
 
     def render(self) -> str:
-        return f"{self.level}: {self.price:g} of {self.item or self.name}, x{self.multiplier:g}"
+        return f"{self.level}: {self.price:g} of {self.currency.item or self.currency.name}, x{self.multiplier:g}"
 
 
 class ArcadeShopBonusView(View[ArcadeShopBonus]):
@@ -291,11 +287,8 @@ class ArcadeBeyondView(View[ArcadeBeyondStep]):
             if entry is None:
                 self.version.problem(f"arcade_currencies names no counter {step.currency}")
                 return
-            if isinstance(entry, ArcadeCurrencyItem) and self.item_list.get(entry.item) is None:
+            if isinstance(entry, CountedItem) and self.item_list.get(entry.item) is None:
                 self.version.problem(f"arcade_currencies: counter {step.currency} names {entry.item}, not in this build")
                 return
             self.add(str(step.level), ArcadeBeyondStep(
-                level=step.level, price=step.price, multiplier=step.multiplier,
-                item=entry.item if isinstance(entry, ArcadeCurrencyItem) else None,
-                name=None if isinstance(entry, ArcadeCurrencyItem) else entry.name,
-            ))
+                level=step.level, price=step.price, currency=entry.currency, multiplier=step.multiplier))
