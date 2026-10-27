@@ -223,7 +223,9 @@ class Subject(_Checks):
             return list(getattr(self, table.rows)())
         rows = [one for _key, one in self.source.repo(table.rows).items()]
         if isinstance(table, Table) and table.row is not None:
-            return [table.row.of(one, self.source).published(self.source.item_name) for one in rows]
+            # A column table's columns read the row's own fields; a data-only table's rows are published.
+            made = [table.row.of(one, self.source) for one in rows]
+            return made if table.columns else [one.published(self.source.item_name) for one in made]
         return rows
 
 
