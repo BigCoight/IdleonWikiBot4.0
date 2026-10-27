@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
-from idleonwikibot.facts.misc.upgrade_vault_rules import read_vault_rules
+from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
@@ -44,7 +44,7 @@ def rules(tests: str) -> bytes:
 
 def test_the_groups_the_tiers_and_the_cost_growth_are_read() -> None:
     source = rules(f"32>t?{LV}*{UV}*{mastery(32)}:61>t?{LV}*{UV}*{mastery(61)}:0")
-    assert read_vault_rules(parse(source).root_node, source) == {
+    assert UPGRADE_VAULT_RULES.read(parse(source).root_node, source) == {
         "plain": [1, 32],
         "special": {"0": {"mastery": 32, "extra": [[1.0, 25.0], [2.0, 50.0]], "every": None}},
         "ranges": [[32, 32], [61, 61]],
@@ -56,7 +56,7 @@ def test_the_groups_the_tiers_and_the_cost_growth_are_read() -> None:
 def test_a_test_that_is_not_a_position_is_refused() -> None:
     source = rules(f"t<5?{LV}*{UV}:0")
     with pytest.raises(FactNotFound):
-        read_vault_rules(parse(source).root_node, source)
+        UPGRADE_VAULT_RULES.read(parse(source).root_node, source)
 
 
 def test_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
