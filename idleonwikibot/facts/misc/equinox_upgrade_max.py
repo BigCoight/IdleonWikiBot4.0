@@ -21,120 +21,38 @@ An upgrade the chain names in no arm takes its own most levels alone.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.extract.code_literals import (
-    literal,
-    strings_equal_to,
-    text_of,
-    unwrapped,
-)
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    Record,
-    exactly_one,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Terms
+from idleonwikibot.facts.shapes.holes import Int, Ordinal
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 
-#: The branch of ``Dreamstuff`` that gives an upgrade's most levels.
-BRANCH = "UpgMaxLV"
+#: An upgrade's most levels: its own, and what each kind of addition adds.
+SUM = Terms(
+    (
+        ('Dreamstuff("CloudBonus", $cloud) * $times', {"cloud": Ordinal(), "times": Int()}),
+        ('Dreamstuff("CloudBonus", $cloud)', {"cloud": Ordinal()}),
+        ('Summoning("WinBonus", $win, 0)', {"win": Int()}),
+        ('GamingStatType("SuperBitType", $bit, 0) * $times', {"bit": Int(), "times": Int()}),
+        ('GamingStatType("SuperBitType", $bit, 0)', {"bit": Int()}),
+        ("CustomLists.h.DreamUpg[t][2]", {}),
+    )
+)
 
-#: The three kinds of addition, by the call and its first argument.
-CLOUD = ("_customBlock_Dreamstuff", "CloudBonus")
-WIN = ("_customBlock_Summoning", "WinBonus")
-BIT = ("_customBlock_GamingStatType", "SuperBitType")
 
-
-def read_equinox_upgrade_max(root: Node, source: bytes) -> Record:
-    """Each named upgrade's additions, by its number as text.
-
-    Raises:
-        FactNotFound: If the branch is not found once, an arm tests no number,
-            or an addition is not one of the three kinds.
-    """
-    branches = [one for one in strings_equal_to(root, BRANCH) if _is_branch_test(one, source)]
-    exactly_one(branches, f'`if ("{BRANCH}" == e) return ...`')
-    statement = branches[0]
-    while statement.type != "if_statement":
-        if statement.parent is None:
-            raise FactNotFound(f"the {BRANCH} test is in no if statement")
-        statement = statement.parent
-    returned = nodes.field(statement, "consequence")
-    if returned.type != "return_statement" or not returned.named_children:
-        raise FactNotFound(f"the {BRANCH} branch returns nothing")
-    upgrades: dict[str, dict[str, object]] = {}
-    arm = unwrapped(returned.named_children[0])
-    while arm.type == "ternary_expression":
-        upgrade = _tested(nodes.field(arm, "condition"), source)
-        upgrades[str(upgrade)] = _additions(nodes.field(arm, "consequence"), source)
-        arm = unwrapped(nodes.field(arm, "alternative"))
-    if not upgrades:
-        raise FactNotFound(f"the {BRANCH} branch names no upgrade")
+def _upgrades(values: dict[str, Any]) -> Record:
+    """Each upgrade's additions: clouds as ``[cloud number, levels]``, the win bonus, the super bit."""
+    upgrades: dict[str, dict[str, Any]] = {}
+    for upgrade, read in values["upgrades"].items():
+        terms = read["terms"]
+        clouds = [[one["cloud"], one.get("times", 1)] for one in terms if "cloud" in one]
+        win = next((one["win"] for one in terms if "win" in one), None)
+        bit = next(([one["bit"], one.get("times", 1)] for one in terms if "bit" in one), None)
+        upgrades[str(upgrade)] = {"clouds": clouds, "win_bonus": win, "super_bit": bit}
     return {"upgrades": upgrades}
-
-
-def _is_branch_test(string: Node, source: bytes) -> bool:
-    test = string.parent
-    return (test is not None and test.type == "binary_expression"
-            and text_of(nodes.field(test, "operator"), source) in ("==", "===")
-            and test.parent is not None and test.parent.type == "parenthesized_expression"
-            and test.parent.parent is not None and test.parent.parent.type == "if_statement")
-
-
-def _tested(condition: Node, source: bytes) -> int:
-    condition = unwrapped(condition)
-    if condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) in ("==", "==="):
-        for side in (nodes.field(condition, "left"), nodes.field(condition, "right")):
-            if side.type == "number":
-                return int(literal(side, source))
-    raise FactNotFound(f"an arm tests no upgrade number: `{text_of(condition, source)[:80]}`")
-
-
-def _additions(expression: Node, source: bytes) -> dict[str, object]:
-    """An arm's additions: clouds as ``[cloud number, levels]``, the win bonus, the super bit."""
-    clouds: list[list[int]] = []
-    win: int | None = None
-    bit: list[int] | None = None
-    for call in _calls(expression):
-        callee = text_of(nodes.field(call, "function"), source).split(".")[-1]
-        # The upgrade's own levels are read through the engine's accessors and rounded.
-        if not callee.startswith("_customBlock_"):
-            continue
-        arguments = list(nodes.field(call, "arguments").named_children)
-        kind = (callee, literal(arguments[0], source) if arguments else None)
-        times = _times(call, source)
-        if kind == CLOUD:
-            clouds.append([int(literal(arguments[1], source)) + 1, times])
-        elif kind == WIN:
-            win = int(literal(arguments[1], source))
-        elif kind == BIT:
-            bit = [int(literal(arguments[1], source)), times]
-        else:
-            raise FactNotFound(f"an addition is none of the three kinds: `{text_of(call, source)[:80]}`")
-    return {"clouds": clouds, "win_bonus": win, "super_bit": bit}
-
-
-def _calls(node: Node) -> list[Node]:
-    found, stack = [], [node]
-    while stack:
-        one = stack.pop()
-        if one.type == "call_expression":
-            found.append(one)
-        stack.extend(reversed(one.named_children))
-    return found
-
-
-def _times(call: Node, source: bytes) -> int:
-    """The number a call is multiplied by, 1 where it stands alone."""
-    parent = call.parent
-    if parent is not None and parent.type == "binary_expression" and text_of(nodes.field(parent, "operator"), source) == "*":
-        other = nodes.field(parent, "left") if nodes.field(parent, "right") == call else nodes.field(parent, "right")
-        if other.type == "number":
-            return int(literal(other, source))
-    return 1
 
 
 class EquinoxUpgradeMaxRecord(Model):
@@ -148,6 +66,16 @@ EQUINOX_UPGRADE_MAX = Fact(
     name="equinox_upgrade_max",
     at=WHOLE_FILE,
     about="what raises each Equinox upgrade's most levels: dream clouds, a summoning win bonus, a super bit",
-    read=read_equinox_upgrade_max,
+    read=Pieces(
+        anchor=Literal("UpgMaxLV"),
+        pieces=(
+            # Every arm, so an arm whose additions are of no kind read refuses.
+            Each("$arm == t ? round($_) : $_"),
+            Each("$upgrade == t ? round($sum) : $_", into="upgrades", keyed="upgrade", count="arm"),
+        ),
+        holes={"arm": Int(), "upgrade": Int(), "sum": SUM},
+        checks=("arm",),
+        record=_upgrades,
+    ),
     gives=EquinoxUpgradeMaxRecord,
 )

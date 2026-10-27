@@ -79,7 +79,8 @@ class Each:
     code changed returns a short list and refuses nothing. ``arms`` names a hole
     holding each arm's index: its values must be every whole number from 0 to
     the highest, each once, so a missing arm refuses. ``count`` names a hole an
-    earlier piece read whose value (or its length) is how many arms there are.
+    earlier piece read whose value (or its length) is how many arms there are:
+    an earlier :class:`Each` that matches every arm counts those a stricter one reads.
 
     **Rows.** ``into`` gives the matches as one value of that name, a list of
     rows ``{hole: value}`` in the code's order; with ``keyed``, a mapping from
@@ -214,14 +215,15 @@ class Pieces:
             raise FactNotFound(f"{self.anchor} is in {where}")
         found: list[Found] = []
         known: dict[str, Any] = {}
+        # What earlier Each pieces read, which a later one's count may name.
+        counted: dict[str, Any] = {}
         for index, piece in enumerate(self.pieces):
             try:
-                one = read_piece(piece, self.holes, trees, index, source, known, root)
+                one = read_piece(piece, self.holes, trees, index, source, known, root, counted)
             except PieceRefused as error:
                 error.matched = found
                 raise
-            if not isinstance(piece, Each):
-                known.update(one.values)
+            (counted if isinstance(piece, Each) else known).update(one.values)
             found.append(one)
         return found
 
@@ -249,6 +251,7 @@ def read_piece(
     source: bytes = b"",
     known: Mapping[str, Any] | None = None,
     root: Node | None = None,
+    counted: Mapping[str, Any] | None = None,
 ) -> Found:
     """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
     A match whose holes disagree with ``known`` -- what earlier pieces read
@@ -273,7 +276,7 @@ def read_piece(
             {name: [one.values[name] for one in found] for name in listed},
             {name: tuple(span for one in found for span in one.spans[name]) for name in listed},
         )
-        _complete(piece, each.values, known or {}, index)
+        _complete(piece, each.values, {**(counted or {}), **(known or {})}, index)
         return each
     if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
         return found[0]
