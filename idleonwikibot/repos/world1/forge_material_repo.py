@@ -9,7 +9,7 @@ from idleonwikibot.models._core.type_gen import TypeGen
 from idleonwikibot.models.world1.forge_material import ForgeOil, ForgeOre
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX
+from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX
 
 #: The forge names a bar ``<ore id>`` and this.
 BAR = "Bar"

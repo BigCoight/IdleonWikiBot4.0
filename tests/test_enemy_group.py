@@ -27,7 +27,7 @@ from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemies.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
+from idleonwikibot.repos.items.det_drops_repo import DetDropsRepo
 
 BuildVersion = Callable[..., Version]
 

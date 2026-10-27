@@ -45,7 +45,7 @@ from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_rules import CompassRules
 from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade

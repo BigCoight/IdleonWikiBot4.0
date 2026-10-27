@@ -27,7 +27,7 @@ from idleonwikibot.facts.world7.table_rules import ARCANE_COST
 from idleonwikibot.models._core.tiered_upgrade import TesseractUpgrade
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.tesseract_rules_repo import TesseractRulesRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo

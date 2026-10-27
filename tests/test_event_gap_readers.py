@@ -22,7 +22,7 @@ from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFac
 from idleonwikibot.repos.events.daily_dig_facts import DailyDigFacts
 from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
-from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
+from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
 

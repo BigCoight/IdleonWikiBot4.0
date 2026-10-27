@@ -71,7 +71,7 @@ from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRe
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
-from idleonwikibot.repos.item.item_source_repo import (
+from idleonwikibot.repos.items.item_source_repo import (
     RESOURCES_SECTION,
     SCENE_PREFIX,
     SCENES_SECTION,

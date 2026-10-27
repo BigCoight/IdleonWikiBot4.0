@@ -29,7 +29,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
 from idleonwikibot.repos.world3.worship_enemy_repo import (
     WorshipEnemyRepo,

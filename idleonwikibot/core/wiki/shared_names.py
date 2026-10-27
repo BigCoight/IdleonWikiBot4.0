@@ -17,7 +17,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 
 

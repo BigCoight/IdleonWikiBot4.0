@@ -20,7 +20,7 @@ from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 

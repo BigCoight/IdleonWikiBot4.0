@@ -42,7 +42,7 @@ from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.

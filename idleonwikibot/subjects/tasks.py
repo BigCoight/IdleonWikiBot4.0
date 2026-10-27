@@ -26,9 +26,11 @@ from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
-from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
+from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.vendors.shop_task_purchase_facts import (
+    ShopTaskPurchaseFacts,
+)
+from idleonwikibot.repos.items.vendors.vendor_price_facts import ONLY, VendorPriceFacts
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.achievement_task_facts import ONLY as COUNT
 from idleonwikibot.repos.misc.achievement_task_facts import AchievementTaskFacts

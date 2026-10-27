@@ -13,7 +13,7 @@ from idleonwikibot.models.events.event_box_table import (
     BoxRow,
     EventBoxTable,
 )
-from idleonwikibot.repos.item.timely_source_repo import _given, _paid
+from idleonwikibot.repos.items.timely_source_repo import _given, _paid
 
 
 def prizes(boxes: list[dict[str, object]], tiers: list[dict[str, object]]) -> dict[str, object]:

@@ -25,8 +25,8 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.talent_book_levels import TalentBookLevelsRecord
 from idleonwikibot.models.world6.sneaking_item import SneakingPristineCharm
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.items.equipment_sets.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
-from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.talents.talent_book_library.talent_book_level_facts import (

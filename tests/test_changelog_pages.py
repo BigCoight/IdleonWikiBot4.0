@@ -890,7 +890,7 @@ def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
     # so resolving its own rows through the resolver would ask the resolver to
     # build itself. It says where its keys live and names them from the block it
     # already parses.
-    from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+    from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
     assert ItemDetailRepo.names_from is None
     assert ItemDetailRepo.key_namespace() is NameSource.ITEM

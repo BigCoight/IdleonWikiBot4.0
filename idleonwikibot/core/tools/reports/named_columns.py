@@ -39,7 +39,7 @@ from idleonwikibot import paths
 from idleonwikibot.core.tools.reports.unnamed_columns import PLACEHOLDER, row_models
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
-from idleonwikibot.models.item.specific.stamp_item import StampData
+from idleonwikibot.models.items.stamp_item import StampData
 from idleonwikibot.models.world2.post_office_order import PostOfficeExtra
 from idleonwikibot.models.world7.spelunking.chapter import SpelunkingChapterBonus
 from idleonwikibot.repos._core.base import Repository

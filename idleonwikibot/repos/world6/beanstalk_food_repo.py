@@ -10,7 +10,7 @@ from idleonwikibot.facts.world7.table_rules import LOG_RULES
 from idleonwikibot.models.world6.beanstalk_food import BeanstalkFood
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 
 RULE = "Beanstalk"
 LOG10 = "getLOG"

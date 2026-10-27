@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.enums.use_kind import UseKind
+from idleonwikibot.models.items.use_kind import UseKind
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
+from idleonwikibot.repos.items.item_usage_repo import ItemUsageRepo
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 
 

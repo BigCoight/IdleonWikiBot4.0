@@ -21,7 +21,7 @@ from idleonwikibot.models._core.bag_type import BagType
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.class_type import ClassType
 from idleonwikibot.models._core.types import Count, Numeric, despace
-from idleonwikibot.models.item.item_detail import ItemDetail
+from idleonwikibot.models.items.item_detail import ItemDetail
 
 
 class MissingBlock(ValueError):

@@ -30,7 +30,7 @@ from typing import Any
 from idleonwikibot.core.extract.errors import StaleSection
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
-from idleonwikibot.models.item.item_detail import ItemDetail
+from idleonwikibot.models.items.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset, split_family
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
@@ -44,7 +44,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
-from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 #: ``sprite-204-7``, ``background-228-0``, ``sound-717``. The trailing number is
 #: a frame or animation index and varies; the resource id is the first one.

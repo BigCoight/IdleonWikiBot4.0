@@ -46,7 +46,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import load, maps_per_world
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, place_of, world_names
 from idleonwikibot.repos._core.registry import all_repositories
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (

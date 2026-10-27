@@ -22,8 +22,8 @@ from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
-from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
+from idleonwikibot.repos.items.storage_order_repo import StorageOrderRepo
 
 
 def write(directory: Path, **sections: object) -> None:

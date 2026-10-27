@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
 
 BONES = frozenset({"Bone0", "Bone1", "Bone2", "Bone3"})
 NAMETAGS = frozenset(

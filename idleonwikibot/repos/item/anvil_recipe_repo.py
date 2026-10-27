@@ -7,7 +7,7 @@ from idleonwikibot.models.item.recipe import DetailedComponent, DetailedRecipe, 
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 
 class AnvilRecipeRepo(Repository[Recipe]):

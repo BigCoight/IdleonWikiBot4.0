@@ -13,10 +13,10 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.bonusmap.etc_bonus_repo import EtcBonusRepo
 from idleonwikibot.repos.cards.card_bonus_repo import CardBonusRepo
 from idleonwikibot.repos.cards.card_sets.card_set_bonus_repo import CardSetBonusRepo
 from idleonwikibot.repos.dungeons.dungeon_trait_repo import DungeonTraitRepo
+from idleonwikibot.repos.items.etc_bonus_repo import EtcBonusRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
 from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 

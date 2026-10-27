@@ -42,7 +42,7 @@ from idleonwikibot.core.wiki.prose import for_npc
 from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 
 #: Seconds between requests. Not a rate limit anybody imposed -- it is what

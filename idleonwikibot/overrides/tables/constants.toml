@@ -261,31 +261,31 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.item.equipment_set_member_repo:BONUS"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo:BONUS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.equipment_set_member_repo:DETAIL"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo:DETAIL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.equipment_set_member_repo:EFFECT"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo:EFFECT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.equipment_set_member_repo:TOOLS_NEEDED"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo:TOOLS_NEEDED"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.equipment_set_member_repo:WEAPONS_NEEDED"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo:WEAPONS_NEEDED"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -304,9 +304,9 @@ key = "idleonwikibot.repos.item.obol_stack_repo:THREE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.item.storage_order_repo:ORDERED_GROUPS"
+key = "idleonwikibot.repos.items.storage_order_repo:ORDERED_GROUPS"
 kind = "game-claim"
-check = "idleonwikibot.repos.item.storage_order_repo:StorageOrderRepo"
+check = "idleonwikibot.repos.items.storage_order_repo:StorageOrderRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
@@ -408,31 +408,31 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.equipment_set_repo:ARMOUR"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:ARMOUR"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.equipment_set_repo:META"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:META"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.equipment_set_repo:META_WIDTH"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:META_WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.equipment_set_repo:EquipmentSetRepo"
+check = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:EquipmentSetRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.equipment_set_repo:TOOLS"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:TOOLS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.equipment_set_repo:WEAPONS"
+key = "idleonwikibot.repos.items.equipment_sets.equipment_set_repo:WEAPONS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"

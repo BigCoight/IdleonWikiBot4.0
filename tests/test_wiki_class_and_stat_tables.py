@@ -13,8 +13,8 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.divinity import Divinity
+from idleonwikibot.subjects.items.equipment_sets.set_bonuses import SetBonuses
 from idleonwikibot.subjects.mechanics import Mechanics
-from idleonwikibot.subjects.set_bonuses import SetBonuses
 from idleonwikibot.subjects.talents.classes.classes import Classes
 
 

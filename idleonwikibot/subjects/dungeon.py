@@ -38,7 +38,7 @@ from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
-from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 
 #: ``card_value`` of a monster with no card.
 NO_CARD = -1

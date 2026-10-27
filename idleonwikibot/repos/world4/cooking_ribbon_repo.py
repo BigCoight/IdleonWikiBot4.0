@@ -9,7 +9,7 @@ from idleonwikibot.models.world4.cooking_ribbon import CookingRibbon
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
-from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
+from idleonwikibot.repos.items.equipment_sets.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 
 

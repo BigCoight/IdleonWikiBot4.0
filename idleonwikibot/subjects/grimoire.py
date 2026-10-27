@@ -25,7 +25,7 @@ from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.subjects._core.shared import cost_item
 

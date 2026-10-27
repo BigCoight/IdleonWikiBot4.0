@@ -54,7 +54,7 @@ from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.general.maps.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
-from idleonwikibot.repos.item.vendor_repo import VendorRepo
+from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.subjects.general.maps.area import PLACEHOLDERS
 

@@ -29,7 +29,7 @@ from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
-from idleonwikibot.models.item.item_source import ItemSource, ItemSources
+from idleonwikibot.models.items.item_source import ItemSource, ItemSources
 from idleonwikibot.repos._core.registry import all_repositories
 
 
@@ -412,7 +412,7 @@ def test_a_model_with_no_sentence_is_still_written_as_its_fields() -> None:
     # quantity, so a source is not in the table: using it would hide two fields
     # with no declaration and no count.
     from idleonwikibot.core.diff.subjects import SAID
-    from idleonwikibot.models.item.item_source import ItemSource as ItemSourceModel
+    from idleonwikibot.models.items.item_source import ItemSource as ItemSourceModel
 
     assert ItemSourceModel not in SAID
 

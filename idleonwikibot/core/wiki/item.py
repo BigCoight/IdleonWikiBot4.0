@@ -20,27 +20,27 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models.enemies.numbers import positional as number
-from idleonwikibot.models.item.item import Item
-from idleonwikibot.models.item.specific.base_item import BaseItem
-from idleonwikibot.models.item.specific.bonus_item import BonusItem
-from idleonwikibot.models.item.specific.card_item import CardItem
-from idleonwikibot.models.item.specific.carry_bag_item import CarryBagItem
-from idleonwikibot.models.item.specific.chest_item import ChestItem
-from idleonwikibot.models.item.specific.desc_item import DescItem
-from idleonwikibot.models.item.specific.fishing_toolkit_item import FishingToolkitItem
-from idleonwikibot.models.item.specific.inv_bag_item import InvBagItem
-from idleonwikibot.models.item.specific.obol_item import ObolItem
-from idleonwikibot.models.item.specific.skull_item import SkullItem
-from idleonwikibot.models.item.specific.stamp_item import StampItem
-from idleonwikibot.models.item.specific.stat_item import StatItem
-from idleonwikibot.models.item.specific.stone_item import StoneItem
-from idleonwikibot.models.item.specific.tool_item import ToolItem
-from idleonwikibot.models.item.specific.weapon_item import WeaponItem
+from idleonwikibot.models.items.base_item import BaseItem
+from idleonwikibot.models.items.bonus_item import BonusItem
+from idleonwikibot.models.items.card_item import CardItem
+from idleonwikibot.models.items.carry_bag_item import CarryBagItem
+from idleonwikibot.models.items.chest_item import ChestItem
+from idleonwikibot.models.items.desc_item import DescItem
+from idleonwikibot.models.items.fishing_toolkit_item import FishingToolkitItem
+from idleonwikibot.models.items.inv_bag_item import InvBagItem
+from idleonwikibot.models.items.item import Item
+from idleonwikibot.models.items.obol_item import ObolItem
+from idleonwikibot.models.items.skull_item import SkullItem
+from idleonwikibot.models.items.stamp_item import StampItem
+from idleonwikibot.models.items.stat_item import StatItem
+from idleonwikibot.models.items.stone_item import StoneItem
+from idleonwikibot.models.items.tool_item import ToolItem
+from idleonwikibot.models.items.weapon_item import WeaponItem
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
-from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.items.det_drops_repo import DetDropsRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 
 #: Which template opens the page, for the kinds that are not an item box.
 HEADS: dict[str, str] = {

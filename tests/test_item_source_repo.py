@@ -22,13 +22,13 @@ from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
-from idleonwikibot.models.item.item_source import ItemSource
+from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, AlchemyShopStep
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
-from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo, _numbered, _unique
+from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _numbered, _unique
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 
 

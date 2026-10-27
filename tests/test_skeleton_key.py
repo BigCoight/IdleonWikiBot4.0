@@ -9,7 +9,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.skeleton_key import SkeletonKey, Unstepped, stepped
+from idleonwikibot.subjects.items.skeleton_key import SkeletonKey, Unstepped, stepped
 
 
 def test_a_stepped_amount_is_each_step_with_its_chance() -> None:

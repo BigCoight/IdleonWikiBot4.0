@@ -208,7 +208,7 @@ class TestAgainstRealData:
     def test_the_item_enum_reaches_the_typescript(
         self, cut: Callable[..., Version]
     ) -> None:
-        from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+        from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
         source = data_source(ItemDetailRepo.load(cut()))
         assert "TypeGenEnum.bOre" in source
