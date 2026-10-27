@@ -26,6 +26,12 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W104:** `habits.dead_functions` treats a name inside any package string constant or an f-string prefix as reached; dispatch by `getattr` with a computed name is only partly seen. A declared dispatch table would make it exact.
 - **W104:** `_name` imports (241) cluster in the `core/*` packages; each wants a public name where the helper belongs (W106).
 - **W104:** 45 `._call(` outside `core/wiki/client.py` want named client methods per kind of call.
+- **W107:** `Screen(named=)` (`facts/shapes/anchors.py`): the 17 hand readers that call `behaviour_prototype(root, source, "scripts.ActorEvents_N")`; a shared `one_screen` serves them when each next changes.
+- **W107:** `ItemRoll` / `used_slot` (`facts/shapes/rolls.py`): `card_packs`, `event_boxes` and `item_uses` repeat the slot test; `used_slot` is the shared form.
+- **W107:** Rows of tagged readings from several patterns, ordered by a hole: `msa_bonuses` (two gates, read with `Each`) and `talent_max_routes` (merit, vault, dream, read with `Collect`). A shared form needs both shapes to tag their rows, as `into=` and `tag=` across the pieces that share an `into`.
+- **W107:** A steps chain read as rows with a closing row: `tempest_drops`' `CompassDustQTYbase` and `companion_odds`' food tiers.
+- **W107:** The shapes in `facts/shapes/one/` (one fact each): each is a moved reader; when a second fact reads the same code, its pieces (`OpenedBoxes`, `ScoreSpawns`, `Rerolls`, `Purchases`, `SignDrops`, `VaultRules`, the scene shapes) are the first to generalise.
+- **W107:** `Values`, `Thresholds`, `Bands`, `Steps`, `Arms` (`facts/shapes/gathered.py`, `composite.py`): conditional chains read five ways. One `Chain(test=, arm=, last=)` hole could serve all five.
 
 ## Hardcoded
 
@@ -62,3 +68,9 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W104:** `FORBIDDEN_IMPORTS`, `COMMAND_FOLDERS`, `CLIENT_MODULES`, `OVERRIDDEN` in core/tools/checks/habits.py: the layer order, the commands' folders, the one client module, and the two methods reached by a library hook or `getattr(self, f"_{kind}")`. W106's core order replaces the layer table.
 - **W104:** `BANNED` rows in tests/test_banned_patterns.py: each pattern with its helper; every folded duplicate adds a row.
 - **W104:** Exception lists in tests/test_package_habits.py and test_banned_patterns.py: today's measured cases; each fix removes its row.
+- **W107:** `PICK` (`max(1, min($_, floor($$$)))`) in `idleonwikibot/facts/weeklyboss/weekly_shop_picks.py`: the shape a weekly pick's push must have. It is a check, not a value, and goes when the picks are read as rules.
+- **W107:** `reset` Int(0, 10) in `facts/world7/red_jelly_reread.py`: without it five `Menagerie[0][n] = 0` resets match; the piece needs the code around the right one, and then the bound goes.
+- **W107:** `rows` Int(4, 4) in `facts/dungeons/flurbo_keychains.py`: the branch's row count must be the four rows its chain pattern names; it goes when the chain is read as rows of any length.
+- **W107:** `MapDrops(reach=1500)` in `facts/misc/scene_monsters.py`: the drops are read by a byte window after a map test, carried over unchanged. Some results look wrong (`moonman` is guarded by `_GenINFO[72]`, not map 72); a guard-based read (`Collect(tests=)`) gives a different answer and needs the maintainer's ruling before it replaces this.
+- **W107:** `LAST_WAVE = 1000` in `facts/shapes/one/monuments.py`: how far the waves are searched for a reward's first. A search limit, not the game's; the roll should run through `core/logic/run_rule.py`, which would also replace the shape's own evaluator.
+- **W107:** `999` (the code's filler position) left out in `facts/shapes/one/vault.py`: written twice in the game's list as a placeholder.
