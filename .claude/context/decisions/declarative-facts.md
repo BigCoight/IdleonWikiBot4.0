@@ -35,3 +35,23 @@ stays identical.
 Each conversion is checked with `extract --facts-only` on the archived 1.24, 1.22 and 1.00 bundles (`--archive-root` as an absolute path: a relative one, run from a code copy, reads the Steam build for every label),
 run from a copy of `main`'s code and again from the branch's. The two
 `_customblocks.json` files are compared fact by fact.
+
+## Hand readers kept, and why
+
+A reader stays a function when its record needs logic that no declared piece
+holds, and that logic serves only this fact. Each stays until a second fact
+needs the same piece.
+
+- `dungeon_ranks`: the value is the asset manifest's (the rank icons it ships), not the code's.
+- `bell_actions`: tells its two lists apart by what they hold (the texts carry `{`).
+- `flurbo_keychains`: tiers are counted from 1 where the code counts from 0, checked against the branch's row count.
+- `away_candy_talent`: the items run one past the highest band, which the code reaches by adding 1 after the bands.
+- `egg_rules`, `killroy_rule`, `harvest_rules`: a rule's inputs are read from the code of another rule or the expression's own text.
+- `anvil_rules`: a rule beside a cap the code writes in several places.
+- `obol_rules`: two of its rules are the arguments of one draw.
+
+## Convert later: each needs a piece not yet built
+
+- `companion_odds`: a chain per food tier as rows that carry their tier and a nested list, with the rising-thresholds check (row-level layout).
+- `cog_areas`, `upgrade_vault_hints`: branches keyed by a word or a row, read as rows (a keyed-branch reader for string and `||` tests).
+- `talent_max_routes`: several `Collect` readings as one list of tagged routes, in the code's order.
