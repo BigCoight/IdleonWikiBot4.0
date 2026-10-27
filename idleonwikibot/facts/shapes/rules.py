@@ -87,6 +87,23 @@ def _parameters(body: Node, source: bytes) -> list[str]:
     return [text_of(one, source) for one in parameters.named_children]
 
 
+@dataclass(frozen=True, eq=False)
+class Parameters:
+    """A reader: ``{into: [...]}``, the parameters of the function the fact is
+    pointed at (a ``Block``), past its first ``skip``: a dispatch's inputs
+    after its key.
+
+    Raises:
+        FactNotFound: If the fact is not pointed at a function's body.
+    """
+
+    skip: int = 0
+    into: str = "inputs"
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        return {self.into: _parameters(node, source)[self.skip:]}
+
+
 @dataclass(frozen=True, slots=True)
 class BranchRule:
     """The branch ``key`` of ``_customBlock_<block>``."""

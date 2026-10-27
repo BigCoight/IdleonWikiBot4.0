@@ -121,10 +121,11 @@ class Strings:
 class OneOf:
     """Code that is one of several kinds, read as the first kind -- ``(name,
     pattern, holes)`` -- whose pattern matches it and whose holes read:
-    ``{"kind": name, **holes}``. A pattern that is one hole takes the whole code.
-    Code no kind reads refuses."""
+    ``{"kind": name, **holes}``, the name under ``key``. A pattern that is one
+    hole takes the whole code. Code no kind reads refuses."""
 
     kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
+    key: str = "kind"
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -138,8 +139,8 @@ class OneOf:
             for binding in bindings:
                 values = _read_binding(0, binding, holes, source)
                 if values is not None:
-                    values["kind"] = name
-                    return values
+                    del values["kind"]
+                    return {self.key: name, **values}
         raise HoleRefused(f"`{text(node)[:60]}` is none of {', '.join(name for name, _p, _h in self.kinds)}")
 
     def describe(self) -> str:

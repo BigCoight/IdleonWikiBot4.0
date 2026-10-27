@@ -15,12 +15,11 @@ the one giving ``"ResetFrag"``, the count the test beside them that sets ``Dummy
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.chain import Chain, ChainRead
+from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
@@ -46,37 +45,25 @@ class BirthdayGiftRecord(Model):
     talent: int
 
 
-def _bands(chain: ChainRead) -> Record:
-    return {"bands": [{"below": one.below, "item": one.value} for one in chain.steps]}
-
-
-#: The second draw, beside the bands: its threshold and the count below it.
-DOUBLE = Pieces(
-    anchor=Literal("ResetFrag"),
-    pieces=(
-        "$double_below > DummyNumber ? DummyNumber = $double_times : DummyNumber = 1",
-        # The talent whose cooldown the same callback may reset: the gift's own.
-        "GetTalentNumber(1, $talent) > random.randomFloatBetween($_, 100)",
-    ),
-    holes={"double_below": Number(0, 100), "double_times": Int(2, 100), "talent": Int()},
-)
-
-
-def read_birthday_gift(root: Node, source: bytes) -> Record:
-    """The bands and the double drop.
-
-    Raises:
-        FactNotFound: If either chain is not in the ``"Gift"`` handler.
-    """
-    bands = Chain(anchor=GIFT, holds="ResetFrag", record=_bands)(root, source)
-    double = DOUBLE(root, source)
-    return {**bands, **double}
-
-
 BIRTHDAY_GIFT = Fact(
     name="birthday_gift",
     at=WHOLE_FILE,
     about="what the It's Your Birthday! talent drops, by band of its draw, and how often twice",
-    read=read_birthday_gift,
+    read=Join(
+        {
+            "bands": Chain(anchor=GIFT, holds="ResetFrag", into="bands", value="item"),
+            # The second draw, beside the bands: its threshold and the count below it.
+            "double": Pieces(
+                anchor=GIFT,
+                pieces=(
+                    "$double_below > DummyNumber ? DummyNumber = $double_times : DummyNumber = 1",
+                    # The talent whose cooldown the same callback may reset: the gift's own.
+                    "GetTalentNumber(1, $talent) > random.randomFloatBetween($_, 100)",
+                ),
+                holes={"double_below": Number(), "double_times": Int(), "talent": Int()},
+            ),
+        },
+        flat=True,
+    ),
     gives=BirthdayGiftRecord,
 )

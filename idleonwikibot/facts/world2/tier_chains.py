@@ -20,15 +20,11 @@ each streak.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.core.extract.facts import Block, Fact
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.shapes.chain import Chain, ChainRead
+from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.rules import ExpressionRule, RuleSet
 from idleonwikibot.models._core.base import Model
-
-
-def _tiers(chain: ChainRead) -> Record:
-    return {"tiers": [{"below": one.below, "value": one.value} for one in chain.steps]}
 
 
 class Tier(Model):
@@ -49,7 +45,7 @@ SAILING_CHEST_TIERS = Fact(
     at=Block("AddChest"),
     about="the draw below which a sailing chest reaches each tier",
     # The chain that tests the rarest tier first, at a draw below 1e-8.
-    read=Chain(holds=1e-8, record=_tiers),
+    read=Chain(holds=1e-8, into="tiers"),
     gives=SailingChestTiersRecord,
 )
 

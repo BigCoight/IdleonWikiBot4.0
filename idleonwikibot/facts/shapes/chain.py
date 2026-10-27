@@ -20,7 +20,7 @@ import json
 import math
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any
 
@@ -58,13 +58,6 @@ class ChainRead:
     steps: tuple[Step, ...]
 
 
-def _default_record(chain: ChainRead) -> Record:
-    return {
-        "reads": chain.reads,
-        "steps": [{"below": one.below, "value": one.value} for one in chain.steps],
-    }
-
-
 @dataclass(frozen=True, eq=False)
 class Chain:
     """A threshold chain, run over its input. Compared and hashed as itself.
@@ -80,11 +73,15 @@ class Chain:
     anchor: Anchor | None = None
     #: A string one of its arms gives, or a number it tests or gives.
     holds: str | float | None = None
-    #: The record from the run; None is ``{"reads", "steps"}``.
-    record: Callable[[ChainRead], Record] = field(default=_default_record)
+    #: The steps alone under this name; None is ``{"reads", "steps"}``.
+    into: str | None = None
+    #: What each step names its value.
+    value: str = "value"
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        return self.record(run_chain(find_chain(node, source, self.anchor, self.holds), node, source))
+        read = run_chain(find_chain(node, source, self.anchor, self.holds), node, source)
+        steps = [{"below": one.below, self.value: one.value} for one in read.steps]
+        return {self.into: steps} if self.into is not None else {"reads": read.reads, "steps": steps}
 
 
 def find_chain(node: Node, source: bytes, anchor: Anchor | None, holds: str | float | None) -> Canon:

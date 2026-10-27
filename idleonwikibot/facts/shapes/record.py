@@ -40,6 +40,8 @@ class Rows:
     into: str
     keyed: str | None = None
     distinct: bool = False
+    #: Holes whose mapping is laid into the row, in the hole's place.
+    spread: tuple[str, ...] = ()
 
 
 def assembled(
@@ -97,7 +99,11 @@ def _gathered(rows: Rows, values: Mapping[str, Any]) -> Any:
     """
     if rows.distinct:
         return sorted(set(values[rows.names[0]]))
-    listed = [dict(zip(rows.names, one, strict=True)) for one in zip(*(values[name] for name in rows.names), strict=True)]
+    listed = [
+        {key: value for name, one in zip(rows.names, row, strict=True)
+         for key, value in (one.items() if name in rows.spread else [(name, one)])}
+        for row in zip(*(values[name] for name in rows.names), strict=True)
+    ]
     if rows.keyed is None:
         return listed
     others = [name for name in rows.names if name != rows.keyed]
