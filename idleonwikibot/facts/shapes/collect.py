@@ -35,6 +35,7 @@ from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.inside import in_bundle
 from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
 from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
 
@@ -120,7 +121,8 @@ class Collect:
         return (self.patterns,) if isinstance(self.patterns, str) else self.patterns
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        grouped = self.grouped(self.entries(node, source))
+        with in_bundle(node):
+            grouped = self.grouped(self.entries(node, source))
         return self.record(grouped) if self.record is not None else grouped
 
     def entries(self, node: Node, source: bytes) -> list[Entry]:

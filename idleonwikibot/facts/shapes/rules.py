@@ -25,6 +25,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     Run,
+    branch_value,
     find_written,
     function_body,
     matches,
@@ -33,7 +34,10 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, exactly_one
 from idleonwikibot.core.extract.rule_expressions import branch_rule
-from idleonwikibot.facts.shapes.anchors import Anchor, Screen, one_screen
+from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.facts.shapes.anchors import Anchor, Screen, canonical_of, one_screen
+from idleonwikibot.facts.shapes.holes import Text
+from idleonwikibot.facts.shapes.inside import Around, read_hole
 from idleonwikibot.facts.shapes.pattern import pattern
 from idleonwikibot.facts.shapes.pieces import candidates, scopes_of
 
@@ -273,3 +277,20 @@ class RuleSet:
         if not read:
             raise FactNotFound(f"none of the {self.block} rules is in this build")
         return {"blocks": {self.block or "": read}, "refused": refused}
+
+
+@dataclass(frozen=True, slots=True)
+class Returned(Around):
+    """What the branch of ``_customBlock_<block>`` keyed by this string returns,
+    read by ``hole``: ``Thingies("W7sumfightsunlocked", 0, 0)``'s key reads 18
+    where the block holds ``if ("W7sumfightsunlocked" == e) return 18``."""
+
+    block: str
+    hole: Any
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+        key = Text().read(node)
+        return read_hole(self.hole, canonical_of(branch_value(function_body(root, source, self.block), source, key)), source, root)
+
+    def describe(self) -> str:
+        return f"what {self.block} returns for the key"

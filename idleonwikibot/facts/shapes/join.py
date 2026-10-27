@@ -156,10 +156,11 @@ class Read:
         # Imported here: anchors and holes import the join's neighbours.
         from idleonwikibot.facts.shapes.anchors import canonical_of
         from idleonwikibot.facts.shapes.holes import HoleRefused
+        from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
+        from idleonwikibot.facts.shapes.pattern import one_reading
 
-        reading = getattr(self.hole, "read_from", None)
-        code = canonical_of(node)
         try:
-            return reading(code, source) if reading is not None else self.hole.read(code)
+            with one_reading(), in_bundle(node):
+                return read_hole(self.hole, canonical_of(node), source)
         except HoleRefused as error:
             raise FactNotFound(str(error)) from error

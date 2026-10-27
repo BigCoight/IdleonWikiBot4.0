@@ -133,7 +133,8 @@ class Chance:
 class Text:
     """A string literal, read as its value. ``choices``, when given, are the only
     values allowed. ``spaced`` reads the game's underscores as spaces;
-    ``suffix`` is an ending the literal must have, read without it;
+    ``suffix`` is an ending the literal must have, read without it, and
+    ``prefix`` a start;
     ``split_by`` names the hole holding the separator the record splits it on;
     ``numbered`` is a start the literal must have, read as the whole number
     after it (``"PodiumsOwned_Lv4"`` reads 4).
@@ -142,6 +143,7 @@ class Text:
     choices: tuple[str, ...] = ()
     spaced: bool = False
     suffix: str | None = None
+    prefix: str | None = None
     split_by: str | None = None
     numbered: str | None = None
 
@@ -155,6 +157,10 @@ class Text:
             if not value.endswith(self.suffix):
                 raise HoleRefused(f"{value[:60]} does not end with {self.suffix}")
             value = value.removesuffix(self.suffix)
+        if self.prefix is not None:
+            if not value.startswith(self.prefix):
+                raise HoleRefused(f"{value[:60]} does not start with {self.prefix}")
+            value = value.removeprefix(self.prefix)
         if self.numbered is not None:
             number = value.removeprefix(self.numbered)
             if not value.startswith(self.numbered) or not number.isdigit():

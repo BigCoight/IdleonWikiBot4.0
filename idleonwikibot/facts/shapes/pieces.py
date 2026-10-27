@@ -32,6 +32,7 @@ from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Anchor, Screen, scopes, screens
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
     Near,
@@ -177,7 +178,7 @@ class Pieces:
                 raise ValueError(f"distinct reads a one-hole piece, not {piece.pattern!r}")
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        with one_reading():
+        with one_reading(), in_bundle(node):
             values = self.values(scopes_of(node, source, self.anchor), source, node)
         return self.record(values) if self.record is not None else values
 
@@ -374,15 +375,7 @@ def read_holes(
     values: dict[str, Any] = {}
     for name, node in binding.items():
         try:
-            hole = holes[name]
-            around = getattr(hole, "read_in", None)
-            reading = getattr(hole, "read_from", None)
-            if around is not None:
-                if root is None:
-                    raise HoleRefused("code around it, and no bundle tree was given")
-                values[name] = around(node, source, root)
-            else:
-                values[name] = reading(node, source) if reading is not None else hole.read(node)
+            values[name] = read_hole(holes[name], node, source, root)
         except HoleRefused as error:
             raise HoleRefused(f"hole {name} holds {error}") from error
     for name, node in binding.items():

@@ -1,5 +1,6 @@
 """Holes that gather values from across their code: a product's number, the
-members an object's block names, a chain's limits, a subscript's indexes.
+members an object's block names, a chain's limits, a subscript's indexes, a
+number written as a string.
 """
 
 from __future__ import annotations
@@ -149,3 +150,19 @@ class Indexes:
 
     def describe(self) -> str:
         return f"a subscript of {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Spelled:
+    """A number the code writes as a string: ``"0.08"`` reads ``0.08``."""
+
+    def read(self, node: Canon) -> float:
+        if node.kind != "str" or not isinstance(node.value, str):
+            raise HoleRefused(f"`{text(node)[:60]}` is not a string")
+        try:
+            return float(node.value)
+        except ValueError as error:
+            raise HoleRefused(f"{node.value[:60]!r} is not a number") from error
+
+    def describe(self) -> str:
+        return "a number written as a string"

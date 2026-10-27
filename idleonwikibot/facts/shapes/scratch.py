@@ -46,6 +46,8 @@ class Pushed:
     list in place (:func:`core.extract.code_literals.pushed_lists`). ``of``
     names the behaviour whose push it is, where the code reads another
     behaviour's list (``getBehavior("ActorEvents_623")._GenINFO[68]``).
+    ``shift`` reads the push that many places after the index: the entry a
+    behaviour pushes right after the one its code reads.
     """
 
     split: str | None = None
@@ -57,6 +59,7 @@ class Pushed:
     real: bool = False
     onto: bool = False
     of: str | None = None
+    shift: int = 0
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -71,6 +74,7 @@ class Pushed:
             FactNotFound: If ``at`` is in no behaviour, the push is not found as
                 :mod:`core.extract.pushed` reads pushes, or is not of its shape.
         """
+        index += self.shift
         while root.parent is not None:
             # A part read inside one function still reads pushes in the whole bundle.
             root = root.parent

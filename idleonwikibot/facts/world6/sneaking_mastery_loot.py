@@ -13,7 +13,7 @@ alternating. The game adds more to them when it loads, inside
 
 so each item is a ``splice`` of its id and then of its chance into one list, under
 a rank test and, for some, a test that a character of one class is on the
-account. The list is the one the splicing variable was last set to.
+account. Every rank test reads the same account slot.
 """
 
 from __future__ import annotations
@@ -21,7 +21,10 @@ from __future__ import annotations
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import Block, Fact
-from idleonwikibot.facts.shapes.one.mastery_loot import MasteryLoot
+from idleonwikibot.facts.shapes.gathered import Spelled
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.inside import Every
+from idleonwikibot.facts.shapes.join import Read
 from idleonwikibot.models._core.base import Model
 
 
@@ -46,6 +49,15 @@ SNEAKING_MASTERY_LOOT = Fact(
     name="sneaking_mastery_loot",
     at=Block("changemonsterDEF"),
     about="the items a Sneak Mastery rank adds to the sneaking floors' loot, with their chances",
-    read=MasteryLoot(),
+    read=Read(Every(
+        "$_.NinjaInfo[$list].splice($_, 0, $item), $_.NinjaInfo[$list].splice($_, 0, $chance)",
+        {"rank_slot": Int(), "rank": Int(), "list": Int(), "item": Text(), "class_type": Int(), "chance": Spelled()},
+        tests=(("OptionsListAccount[$rank_slot] >= $rank", ("rank_slot", "rank")),),
+        optional=(('Thingies("hasClassTypeN", $class_type, 0) > 0', ("class_type",)),),
+        shared=("rank_slot",),
+        into="loot",
+        # An item spliced with no chance after it refuses.
+        covers=("$_.NinjaInfo[$_].splice($_, 0, $value)", "value"),
+    )),
     gives=SneakingMasteryLootRecord,
 )

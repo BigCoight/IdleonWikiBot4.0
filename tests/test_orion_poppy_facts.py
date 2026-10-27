@@ -55,12 +55,15 @@ def screen(fill: str) -> bytes:
     ]
     init = ",".join(f"this._GenINFO.push({one})" for one in pushes)
     draw = (
-        'this._DT1=(""+h.string(this._GenINFO[1])).split(",")[0]+"_Megafeather",'
+        # Each screen is drawn in a branch of its own; each name in the last arm
+        # of the test for a repeated reward.
+        "if(0==this._DN2){"
+        'this._DN1>9?this._DT1="":this._DT1=(""+h.string(this._GenINFO[1])).split(",")[0]+"_Megafeather",'
         'this._DT1=""+(""+h.string(this._GenINFO[2])).split("|")[0],'
-        f'this._DT1=y.replace(this._DT1,"{{",""+Math.round(10*(6+.5*(c.asNumber({ACCOUNT}[262])-10)))/10),'
-        'this._DT1=(""+h.string(this._GenINFO[4])).split(",")[0]+"_Megafish",'
+        f'this._DT1=y.replace(this._DT1,"{{",""+Math.round(10*(6+.5*(c.asNumber({ACCOUNT}[262])-10)))/10)}}else{{'
+        'this._DN1>9?this._DT1="":this._DT1=(""+h.string(this._GenINFO[4])).split(",")[0]+"_Megafish",'
         'this._DT1=""+(""+h.string(this._GenINFO[5])).split("|")[0],'
-        f"this._DT1=y.replace(this._DT1,\"{{\",{fill})"
+        f"this._DT1=y.replace(this._DT1,\"{{\",{fill})}}"
     )
     return (
         'z["scripts.ActorEvents_1"]=ma,ma.__name__="scripts.ActorEvents_1",'

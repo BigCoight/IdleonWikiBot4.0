@@ -11,6 +11,7 @@ from typing import Any
 
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.inside import read_hole
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,9 +46,7 @@ def _read_binding(kind: int, binding: Mapping[str, Canon], holes: Mapping[str, A
         for name, code in binding.items():
             if name not in holes:
                 continue
-            hole = holes[name]
-            reading = getattr(hole, "read_from", None)
-            values[name] = reading(code, source) if reading is not None else hole.read(code)
+            values[name] = read_hole(holes[name], code, source)
     except HoleRefused:
         return None
     return values
@@ -174,11 +173,13 @@ class Entry:
 class Within:
     """The holes of the first code inside this code, in the code's order, that
     matches ``pattern`` and whose holes read. With ``absent``, code holding none
-    reads each hole as None: a branch that may set the value or not."""
+    reads each hole as None: a branch that may set the value or not. With
+    ``one``, code holding more than one such match refuses."""
 
     pattern: str
     holes: Mapping[str, Any]
     absent: bool = False
+    one: bool = False
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -188,13 +189,16 @@ class Within:
         from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
 
         wanted = pattern(self.pattern)
-        for one in sorted(node.walk(), key=lambda one: (one.start, -one.end)):
-            for binding in matches(wanted, one):
-                values = _read_binding(0, binding, self.holes, source)
-                if values is not None:
-                    del values["kind"]
-                    hold(binding)
-                    return values
+        found = [(binding, values) for one in sorted(node.walk(), key=lambda one: (one.start, -one.end))
+                 for binding in matches(wanted, one)
+                 if (values := _read_binding(0, binding, self.holes, source)) is not None]
+        if self.one and len(found) > 1:
+            raise HoleRefused(f"`{text(node)[:60]}` holds {len(found)} of `{self.pattern[:40]}`, wanted one")
+        if found:
+            binding, values = found[0]
+            del values["kind"]
+            hold(binding)
+            return values
         if self.absent:
             return dict.fromkeys(self.holes)
         raise HoleRefused(f"`{text(node)[:60]}` holds no `{self.pattern[:40]}`")

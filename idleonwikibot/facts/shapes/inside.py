@@ -4,22 +4,43 @@ rows, and one code read several ways.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
-from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
+from idleonwikibot.facts.shapes.pattern import Binding, hold, matches, pattern
+
+#: The bundle's tree the current reading is in; None outside one.
+_ROOT: ContextVar[Node | None] = ContextVar("bundle_root", default=None)
 
 
-def read_hole(hole: Any, node: Canon, source: bytes, root: Node | None) -> Any:
-    """What ``hole`` reads in ``node``: given the bundle's tree where it reads
-    the code around it, the bundle where it reads the code as written."""
+@contextmanager
+def in_bundle(node: Node) -> Iterator[None]:
+    """A reading of the bundle ``node`` is in: a hole read in it, however deeply
+    another hole holds it, reads the code around it in the bundle's tree."""
+    root = node
+    while root.parent is not None:
+        root = root.parent
+    token = _ROOT.set(root)
+    try:
+        yield
+    finally:
+        _ROOT.reset(token)
+
+
+def read_hole(hole: Any, node: Canon, source: bytes, root: Node | None = None) -> Any:
+    """What ``hole`` reads in ``node``: given the bundle's tree (``root``, or the
+    reading's) where it reads the code around it, the bundle where it reads the
+    code as written."""
     around, reading = getattr(hole, "read_in", None), getattr(hole, "read_from", None)
     if around is not None:
+        root = root if root is not None else _ROOT.get()
         if root is None:
             raise HoleRefused("code around it, and no bundle tree was given")
         return around(node, source, root)
@@ -44,40 +65,119 @@ def laid_out(values: Mapping[str, Any], spread: tuple[str, ...]) -> dict[str, An
             for key, value in (read.items() if name in spread else [(name, read)])}
 
 
+#: A test a match is guarded by: its pattern, and the holes it reads.
+type Test = tuple[str, tuple[str, ...]]
+
+
 @dataclass(frozen=True, slots=True)
 class Every(Around):
     """The holes of every code inside this code that matches ``pattern`` (or the
     first of several alternatives that does) and whose holes read, as rows in
     the code's order: each row's holes in the order ``holes`` declares them, the
     mapping each hole ``spread`` names laid in. A local the pattern names is one
-    local across the rows. Fewer than ``least`` rows refuses."""
+    local across the rows. Fewer than ``least`` rows refuses.
+
+    **Guards.** Each of ``tests`` is a test the match must be guarded by (an
+    ``if``, ``&&`` or conditional on the way to it, or a loop's condition,
+    nearest first), its holes read there; one of ``optional`` reads its holes as
+    None where nothing guards the match with it.
+
+    **Shared.** The holes ``shared`` names must read alike in every row: they
+    are read once, beside the rows under ``into``.
+
+    **Covers.** ``covers`` is a pattern and one of its holes: wherever it
+    matches, that hole's code must be a hole of some row, so a piece of the
+    list that no row reads refuses rather than being left out.
+    """
 
     pattern: str | tuple[str, ...]
     holes: Mapping[str, Any]
     spread: tuple[str, ...] = ()
     least: int = 1
+    tests: tuple[Test, ...] = ()
+    optional: tuple[Test, ...] = ()
+    shared: tuple[str, ...] = ()
+    into: str = "rows"
+    covers: tuple[str, str] | None = None
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> list[dict[str, Any]]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
-        rows: list[dict[str, Any]] = []
-        for one in sorted(node.walk(), key=lambda one: (one.start, -one.end)):
-            row = self._row(wanted, one, source, root)
-            if row is not None:
-                rows.append(row)
+        read: list[tuple[dict[str, Any], Binding]] = [
+            found for one in sorted(node.walk(), key=lambda one: (one.start, -one.end))
+            for found in self._rows(wanted, one, source, root)
+        ]
+        rows = [row for row, _binding in read]
+        if self.covers is not None:
+            self._covered(node, {(code.start, code.end) for _row, binding in read for code in binding.values()})
         if len(rows) < self.least:
             raise HoleRefused(f"`{text(node)[:60]}` holds {len(rows)} of {self.describe()}, fewer than {self.least}")
-        return rows
+        if not self.shared:
+            return rows
+        alike = {repr([row[name] for name in self.shared]) for row in rows}
+        if len(alike) > 1:
+            raise HoleRefused(f"the rows read {', '.join(self.shared)} {len(alike)} ways")
+        first = rows[0] if rows else dict.fromkeys(self.shared)
+        return {**{name: first[name] for name in self.shared},
+                self.into: [{k: v for k, v in row.items() if k not in self.shared} for row in rows]}
 
-    def _row(self, wanted: list[Canon], node: Canon, source: bytes, root: Node) -> dict[str, Any] | None:
+    def _covered(self, node: Canon, spans: set[tuple[int, int]]) -> None:
+        """Refuse a match of ``covers`` whose hole no row reads.
+
+        Raises:
+            HoleRefused: Naming the code left out.
+        """
+        assert self.covers is not None
+        wanted, hole = pattern(self.covers[0]), self.covers[1]
+        for one in node.walk():
+            for binding in matches(wanted, one):
+                code = binding[hole]
+                if (code.start, code.end) not in spans:
+                    raise HoleRefused(f"`{text(code)[:60]}` is read by no row")
+
+    def _rows(
+        self, wanted: list[Canon], node: Canon, source: bytes, root: Node
+    ) -> list[tuple[dict[str, Any], Binding]]:
+        """Every match at ``node`` whose holes read, of the first alternative that has one."""
         for one in wanted:
+            rows: list[tuple[dict[str, Any], Binding]] = []
             for binding in matches(one, node):
                 try:
-                    values = {name: read_hole(self.holes[name], binding[name], source, root) for name in self.holes}
+                    guarded = self._guarded(binding, source, root)
+                    values = {name: guarded[name] if name in guarded else read_hole(self.holes[name], binding[name], source, root)
+                              for name in self.holes}
                 except HoleRefused:
                     continue
                 hold(binding)
-                return laid_out(values, self.spread)
-        return None
+                rows.append((laid_out(values, self.spread), binding))
+            if rows:
+                return rows
+        return []
+
+    def _guarded(self, binding: Binding, source: bytes, root: Node) -> dict[str, Any]:
+        """The holes the tests read in the guards of the match's code.
+
+        Raises:
+            HoleRefused: If a test guards it nowhere.
+        """
+        if not self.tests and not self.optional:
+            return {}
+        # Imported here: the collection shape reads pieces, which read these holes.
+        from idleonwikibot.facts.shapes.anchors import canonical_of
+        from idleonwikibot.facts.shapes.collect import guarded_by
+        from idleonwikibot.facts.shapes.links import read_on
+
+        first = min(binding.values(), key=lambda one: one.start)
+        at = root.descendant_for_byte_range(first.start, first.end)
+        held = [part for one in (guarded_by(at, source) if at is not None else []) for part in and_parts(canonical_of(one))]
+        found: dict[str, Any] = {}
+        for tests, needed in ((self.tests, True), (self.optional, False)):
+            for test, names in tests:
+                holes = {name: self.holes[name] for name in names}
+                read = next((one for guard in held if (one := read_on(test, guard, holes)) is not None), None)
+                if read is None and needed:
+                    raise HoleRefused(f"no guard of `{test[:40]}`")
+                found.update(read if read is not None else dict.fromkeys(names))
+        return found
 
     def describe(self) -> str:
         return f"every {self.pattern if isinstance(self.pattern, str) else self.pattern[0]}"

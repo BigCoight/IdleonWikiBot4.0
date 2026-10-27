@@ -15,13 +15,8 @@ from typing import Any
 
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.inside import read_hole
 from idleonwikibot.facts.shapes.links import read_on
-
-
-def read_with(hole: Any, node: Canon, source: bytes) -> Any:
-    """What ``hole`` reads in ``node``: given the bundle where it reads the code as written."""
-    reading = getattr(hole, "read_from", None)
-    return reading(node, source) if reading is not None else hole.read(node)
 
 
 def read_kind(kinds: tuple[tuple[str, Mapping[str, Any]], ...], node: Canon) -> dict[str, Any] | None:
@@ -32,6 +27,23 @@ def read_kind(kinds: tuple[tuple[str, Mapping[str, Any]], ...], node: Canon) -> 
         if found is not None:
             return {name: found[name] for name in holes if name in found}
     return None
+
+
+def keyed_rows(rows: list[dict[str, Any]], key: str) -> dict[str, Any]:
+    """``rows`` as a mapping from ``key``'s value to the row's other hole, or the
+    rest of the row where it has several.
+
+    Raises:
+        HoleRefused: If a key is read twice.
+    """
+    found: dict[str, Any] = {}
+    for row in rows:
+        name = str(row[key])
+        if name in found:
+            raise HoleRefused(f"{key} {name} is read twice")
+        rest = {k: v for k, v in row.items() if k != key}
+        found[name] = next(iter(rest.values())) if len(rest) == 1 else rest
+    return found
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,18 +83,26 @@ class Ladder:
     arm: Any
     last: Any = None
     closing: tuple[tuple[str, Any], ...] = ()
+    #: With ``into``, the rows go under that name, the last arm's mapping laid
+    #: in beside them; with ``keyed`` too, the rows are a mapping from that
+    #: hole's value to the row's other hole (or the rest of the row).
+    into: str | None = None
+    keyed: str | None = None
 
-    def read(self, node: Canon) -> list[dict[str, Any]]:
+    def read(self, node: Canon) -> Any:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+    def read_from(self, node: Canon, source: bytes) -> Any:
         rows: list[dict[str, Any]] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
             test, then, node = node.children
-            rows.append({**read_with(self.test, test, source), **read_with(self.arm, then, source)})
+            rows.append({**read_hole(self.test, test, source), **read_hole(self.arm, then, source)})
         if not rows:
             raise HoleRefused(f"`{text(node)[:60]}` is no chain")
-        return [*rows, {**dict(self.closing), **read_with(self.last or self.arm, node, source)}]
+        last = {**dict(self.closing), **read_hole(self.last or self.arm, node, source)}
+        if self.into is None:
+            return [*rows, last]
+        return {self.into: rows if self.keyed is None else keyed_rows(rows, self.keyed), **last}
 
     def describe(self) -> str:
         return f"a chain of {self.test.describe()}"
