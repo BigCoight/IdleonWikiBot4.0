@@ -7,7 +7,7 @@
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **After W101.** Start it in a fresh session once W101 is merged. |
+| **Status** | **Ready, beside W101's last session.** Merge main once W101 lands and refresh the exception lists. |
 
 **Why this model.** Sonnet 5.5: the pieces exist (`review-measure`, the size test's shape, docstrings); what is left is a generator, three tests and the pointers.
 
