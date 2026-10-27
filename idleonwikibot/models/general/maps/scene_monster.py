@@ -22,7 +22,7 @@ class SceneMonster(Model):
 
 
 class ScenePicture(Model):
-    """One picture one map's code gives an actor (`facts.misc.scene_monsters.read_scene_pictures`)."""
+    """One picture one map's code gives an actor (`facts.misc.scene_monsters.SCENE_PICTURES`)."""
 
     map: Count
     picture: str
