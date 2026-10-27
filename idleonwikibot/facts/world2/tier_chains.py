@@ -26,7 +26,7 @@ from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.chain import Chain, ChainRead
-from idleonwikibot.facts.world7.table_rules import sub_expression
+from idleonwikibot.facts.shapes.rules import sub_expression
 from idleonwikibot.models._core.base import Model
 
 

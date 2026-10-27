@@ -206,3 +206,14 @@ def test_a_pushed_list_past_its_first_place_as_whole_numbers() -> None:
     ), source)
     assert refused == {}
     assert record == {"costs": [40, 7]}
+
+
+def test_a_rule_set_reads_each_rule_where_it_is_written_and_names_the_one_missing() -> None:
+    from idleonwikibot.facts.shapes.rules import ExpressionRule, RuleSet
+
+    rules = RuleSet({"pick": ExpressionRule("the pick", (("Math", ".", "max", "(", "1"),), within=Screen(named="scripts.ActorEvents_1"))})
+    record, refused = read(rules)  # type: ignore[arg-type]
+    assert refused == {}
+    assert record == {"block": "", "rules": {"pick": {"inputs": [], "statements": [], "expression": "Math.max(1,Math.min(10,Math.floor(3*u.x)))"}}}
+    _record, refused = read(RuleSet({"none": ExpressionRule("nothing", (("Nowhere",),))}))  # type: ignore[arg-type]
+    assert refused["probe"].startswith("none: nothing: 0 expressions match")

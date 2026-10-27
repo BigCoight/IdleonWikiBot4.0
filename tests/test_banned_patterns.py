@@ -90,7 +90,6 @@ EXCEPTIONS: dict[str, dict[str, int]] = {
         "facts/world3/tiny_cog_bonus.py": 1,
         "facts/world7/armory_fills.py": 1,
         "facts/world7/research_grid_fills.py": 2,
-        "facts/world7/research_shape_text.py": 1,
         "models/_core/definition.py": 1,
         "repos/account/tome/tome_line_repo.py": 1,
         "repos/general/skills/skill_repo.py": 1,

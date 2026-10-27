@@ -14,44 +14,35 @@ Three rules, stored to be run:
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import behaviour_prototype, function_body
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
-from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.world7.table_rules import sub_expression
+from idleonwikibot.facts.shapes.anchors import Screen
+from idleonwikibot.facts.shapes.rules import BranchRule, ExpressionRule, RuleSet
 
 #: The companion screen's behaviour.
 COMPANIONS = "scripts.ActorEvents_577"
-
-
-def read_companion_food(root: Node, source: bytes) -> Record:
-    """``{"block", "rules": {"cost", "odds", "progress"}}``.
-
-    Raises:
-        FactNotFound: If a rule is not found once.
-    """
-    block = function_body(root, source, "RunCodeOfType")
-    progress = sub_expression(
-        behaviour_prototype(root, source, COMPANIONS), source, "the food tiers' progress",
-        ("1", "==", "Math", ".", "round"), ("OptionsListAccount", '"', ")", "[", "351"), ("getTotalBoxesOpened",),
-        kind="ternary_expression",
-    )
-    return {
-        "block": "RunCodeOfType",
-        "rules": {
-            "cost": branch_rule(block, source, "COMP_foodCost"),
-            "odds": branch_rule(block, source, "COMP_foodtypeOdds"),
-            "progress": {"inputs": [], "statements": [], "expression": progress},
-        },
-    }
 
 
 COMPANION_FOOD = Fact(
     name="companion_food",
     at=WHOLE_FILE,
     about="the companion banners' treat prices and the tiers their progress reaches",
-    read=read_companion_food,
+    read=RuleSet(
+        {
+            "cost": BranchRule("RunCodeOfType", "COMP_foodCost"),
+            "odds": BranchRule("RunCodeOfType", "COMP_foodtypeOdds"),
+            "progress": ExpressionRule(
+                "the food tiers' progress",
+                (
+                    ("1", "==", "Math", ".", "round"),
+                    ("OptionsListAccount", '"', ")", "[", "351"),
+                    ("getTotalBoxesOpened",),
+                ),
+                kind="ternary_expression",
+                within=Screen(named=COMPANIONS),
+            ),
+        },
+        block="RunCodeOfType",
+    ),
     gives=Rules,
 )

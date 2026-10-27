@@ -20,10 +20,14 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    function_body,
+    literal,
+    matches,
+    text_of,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models._core.base import Model
 
 #: The dispatch branch that totals the bonuses, and the list it totals into.

@@ -26,10 +26,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.world7.table_rules import (
-    function_rule,
-    sub_expression,
-)
+from idleonwikibot.facts.shapes.rules import function_rule, sub_expression
 
 
 def read_obol_rules(root: Node, source: bytes) -> Record:
