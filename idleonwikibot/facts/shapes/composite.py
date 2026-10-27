@@ -96,12 +96,23 @@ class Terms:
 
 @dataclass(frozen=True, slots=True)
 class Strings:
-    """An array of string literals, read as their values in order."""
+    """An array of string literals, read as their values in order. ``holding``
+    is a text one of them must hold, ``lacking`` one none may: two lists of one
+    screen told apart by what they say."""
+
+    holding: str | None = None
+    lacking: str | None = None
 
     def read(self, node: Canon) -> list[str]:
-        if node.kind != "array" or not node.children or any(one.kind != "str" for one in node.children):
+        # A named run of an array's items (``[$_, $$$rest]``) is held as a block of them.
+        if node.kind not in {"array", "block"} or not node.children or any(one.kind != "str" for one in node.children):
             raise HoleRefused(f"`{text(node)[:60]}` is not an array of strings")
-        return [str(one.value) for one in node.children]
+        values = [str(one.value) for one in node.children]
+        if self.holding is not None and not any(self.holding in one for one in values):
+            raise HoleRefused(f"an array with no {self.holding!r}")
+        if self.lacking is not None and any(self.lacking in one for one in values):
+            raise HoleRefused(f"an array with {self.lacking!r}")
+        return values
 
     def describe(self) -> str:
         return "an array of strings"
@@ -111,10 +122,11 @@ class Strings:
 class OneOf:
     """Code that is one of several kinds, read as the first kind -- ``(name,
     pattern, holes)`` -- whose pattern matches it and whose holes read:
-    ``{"kind": name, **holes}``. A pattern that is one hole takes the whole code.
-    Code no kind reads refuses."""
+    ``{"kind": name, **holes}``, the name under ``key``. A pattern that is one
+    hole takes the whole code. Code no kind reads refuses."""
 
     kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
+    key: str = "kind"
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -128,8 +140,8 @@ class OneOf:
             for binding in bindings:
                 values = _read_binding(0, binding, holes, source)
                 if values is not None:
-                    values["kind"] = name
-                    return values
+                    del values["kind"]
+                    return {self.key: name, **values}
         raise HoleRefused(f"`{text(node)[:60]}` is none of {', '.join(name for name, _p, _h in self.kinds)}")
 
     def describe(self) -> str:
@@ -139,10 +151,12 @@ class OneOf:
 @dataclass(frozen=True, slots=True)
 class Within:
     """The holes of the first code inside this code, in the code's order, that
-    matches ``pattern`` and whose holes read."""
+    matches ``pattern`` and whose holes read. With ``absent``, code holding none
+    reads each hole as None: a branch that may set the value or not."""
 
     pattern: str
     holes: Mapping[str, Any]
+    absent: bool = False
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
@@ -158,6 +172,8 @@ class Within:
                 if values is not None:
                     del values["kind"]
                     return values
+        if self.absent:
+            return dict.fromkeys(self.holes)
         raise HoleRefused(f"`{text(node)[:60]}` holds no `{self.pattern[:40]}`")
 
     def describe(self) -> str:
@@ -165,16 +181,169 @@ class Within:
 
 
 @dataclass(frozen=True, slots=True)
+class Is:
+    """Whether the code matches ``pattern``: a form told apart from the others
+    one collection reads (``pow($_, $_)``)."""
+
+    pattern: str
+
+    def read(self, node: Canon) -> bool:
+        # Imported here: the pattern module parses with the shapes' own names.
+        from idleonwikibot.facts.shapes.pattern import matches, pattern
+
+        return bool(matches(pattern(self.pattern), node))
+
+    def describe(self) -> str:
+        return f"whether it is {self.pattern}"
+
+
+@dataclass(frozen=True, slots=True)
 class MemberOf:
     """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
-    with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``."""
+    with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``. With ``numbered``, a
+    member named that and a number from 0 (``d_4``), read as the number counted
+    from 1."""
 
     of: str
+    numbered: str | None = None
 
-    def read(self, node: Canon) -> str:
+    def read(self, node: Canon) -> Any:
         if node.kind != "member" or len(node.children) != 1 or text(node.children[0]) != self.of:
             raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
-        return node.label
+        if self.numbered is None:
+            return node.label
+        number = node.label.removeprefix(self.numbered)
+        if not node.label.startswith(self.numbered) or not number.isdigit():
+            raise HoleRefused(f"{node.label} is not {self.numbered} and a number")
+        return int(number) + 1
 
     def describe(self) -> str:
         return f"a member of {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Arms:
+    """A run of arms, each testing ``tested == n`` (or several such joined by
+    ``||``) with ``&&`` or ``? :``, read as ``{str(n): [each literal the arm
+    assigns to ``sets``, in order]}``. Code that tests something else is no
+    arm; an arm giving only ``skip`` is left out. Two arms testing one row,
+    an arm setting no literal, or a run with no arm refuse."""
+
+    tested: str
+    sets: str
+    skip: str | None = None
+
+    def read(self, node: Canon) -> dict[str, list[str]]:
+        found: dict[str, list[str]] = {}
+        for rows, texts in self._arms(node):
+            for row in rows:
+                if str(row) in found:
+                    raise HoleRefused(f"two arms test row {row} of {self.tested}")
+                if texts != [self.skip]:
+                    found[str(row)] = texts
+        if not found:
+            raise HoleRefused(f"`{text(node)[:60]}` holds no arm testing {self.tested}")
+        return found
+
+    def _arms(self, node: Canon) -> list[tuple[list[int], list[str]]]:
+        if node.kind in {"seq", "block"}:
+            return [arm for one in node.children for arm in self._arms(one)]
+        if node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then, rest = node.children
+            rows = self._rows(test)
+            return ([(rows, self._texts(then))] if rows else []) + self._arms(rest)
+        if node.kind == "binary" and node.label == "&&" and len(node.children) == 2:  # noqa: PLR2004 -- a test and its arm
+            rows = self._rows(node.children[0])
+            return [(rows, self._texts(node.children[1]))] if rows else []
+        return []
+
+    def _rows(self, test: Canon) -> list[int]:
+        if test.kind == "binary" and test.label == "||":
+            both = [self._rows(one) for one in sorted(test.children, key=lambda one: one.start)]
+            return [row for one in both for row in one] if all(both) else []
+        if test.kind == "binary" and test.label == "==" and len(test.children) == 2:  # noqa: PLR2004 -- two sides
+            sides = {text(one): one for one in test.children}
+            number = next((one for one in test.children if one.kind == "num"), None)
+            if self.tested in sides and number is not None and isinstance(number.value, float):
+                return [int(number.value)]
+        return []
+
+    def _texts(self, arm: Canon) -> list[str]:
+        texts = [
+            str(one.children[1].value) for one in sorted(arm.walk(), key=lambda one: one.start)
+            if one.kind == "assign" and len(one.children) == 2 and text(one.children[0]) == self.sets  # noqa: PLR2004
+            and one.children[1].kind == "str"
+        ]
+        if not texts:
+            raise HoleRefused(f"an arm sets no {self.sets}: `{text(arm)[:80]}`")
+        return texts
+
+    def describe(self) -> str:
+        return f"arms testing {self.tested}"
+
+
+@dataclass(frozen=True, slots=True)
+class Bands:
+    """A conditional chain on one value, ``limit > of ? a : limit2 > of ? b : c``,
+    read as ``[{"below": limit, **arm}, ..., {"below": None, **last}]``, each
+    arm read by ``arm`` (a hole reading a mapping, :class:`OneOf` or
+    :class:`Within`). A test on anything else, or an arm it refuses, refuses."""
+
+    of: str
+    arm: Any
+
+    def read(self, node: Canon) -> list[dict[str, Any]]:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+        reading = getattr(self.arm, "read_from", None)
+
+        def arm(code: Canon) -> dict[str, Any]:
+            return dict(reading(code, source) if reading is not None else self.arm.read(code))
+
+        bands: list[dict[str, Any]] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then, node = node.children
+            limit = test.children[0] if test.kind == "binary" and test.label == ">" and len(test.children) == 2 else None  # noqa: PLR2004
+            if limit is None or limit.kind != "num" or self.of not in text(test.children[1]):
+                raise HoleRefused(f"`{text(test)[:60]}` is not a limit on {self.of}")
+            bands.append({"below": int(limit.value) if isinstance(limit.value, float) and limit.value.is_integer() else limit.value, **arm(then)})
+        if not bands:
+            raise HoleRefused(f"`{text(node)[:60]}` is no chain on {self.of}")
+        return [*bands, {"below": None, **arm(node)}]
+
+    def describe(self) -> str:
+        return f"bands of {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Steps:
+    """A conditional chain read arm by arm: each test by ``test`` and each arm
+    by ``then`` (``(pattern, holes)``), as rows under ``into``; the last arm,
+    by ``final`` (``then`` where None), under ``last``: its one hole's value,
+    or its holes where it has several. A test or arm they do not read
+    refuses."""
+
+    test: tuple[str, Mapping[str, Any]]
+    then: tuple[str, Mapping[str, Any]]
+    into: str
+    last: str
+    final: tuple[str, Mapping[str, Any]] | None = None
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        from idleonwikibot.facts.shapes.anchors import read_wanted
+
+        rows: list[dict[str, Any]] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then = read_wanted(self.test, node.children[0]), read_wanted(self.then, node.children[1])
+            if test is None or then is None:
+                raise HoleRefused(f"`{text(node.children[0])[:60]}` is not an arm of the chain")
+            rows.append({**test, **then})
+            node = node.children[2]
+        last = read_wanted(self.final or self.then, node)
+        if not rows or not last:
+            raise HoleRefused(f"`{text(node)[:60]}` does not end the chain")
+        return {self.into: rows, self.last: next(iter(last.values())) if len(last) == 1 else last}
+
+    def describe(self) -> str:
+        return f"a chain of {self.test[0]}"

@@ -14,8 +14,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
-from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
-from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
+from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
+from idleonwikibot.facts.world6.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
 from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
 from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
@@ -52,7 +52,7 @@ def test_loot_is_read_with_its_rank_list_chance_and_class() -> None:
         f'0<m._customBlock_Thingies("hasClassTypeN",29,0)&&({splice(16, "NjGem6")},{splice(16, "0.08")})),'
         f"2<={RANK}&&({splice(14, 'NjTr20')},{splice(14, '0.15')})"
     )
-    record = read_mastery_loot(parse(source).root_node, source)
+    record = SNEAKING_MASTERY_LOOT.read(parse(source).root_node, source)
     assert record == {
         "rank_slot": 231,
         "loot": [
@@ -68,13 +68,13 @@ def test_an_item_with_no_chance_is_refused() -> None:
         f"1<={RANK}&&({splice(13, 'NjGem0')},{splice(13, 'NjGem1')},{splice(13, '0.08')})"
     )
     with pytest.raises(FactNotFound):
-        read_mastery_loot(parse(source).root_node, source)
+        SNEAKING_MASTERY_LOOT.read(parse(source).root_node, source)
 
 
 def test_a_splice_under_no_rank_test_is_not_loot() -> None:
     source = block(f"{splice(13, 'NjGem0')},{splice(13, '0.08')}")
     with pytest.raises(FactNotFound):
-        read_mastery_loot(parse(source).root_node, source)
+        SNEAKING_MASTERY_LOOT.read(parse(source).root_node, source)
 
 
 def loop(entry: int, factor: str, base: int) -> str:
@@ -86,7 +86,7 @@ def loop(entry: int, factor: str, base: int) -> str:
 
 def test_the_rescaling_is_read_per_list_with_the_first_floor_literals() -> None:
     source = block(f"{loop(3, '.01', 10)}x.h.NinjaInfo[3][0]=1;{loop(11, '.1', 11)}")
-    record = read_mastery_scaling(parse(source).root_node, source)
+    record = SNEAKING_MASTERY_SCALING.read(parse(source).root_node, source)
     assert record == {
         "rank_slot": 231,
         "lists": [

@@ -100,3 +100,66 @@ class Join:
                 merged.update(part)
             read = merged
         return self.record(read) if self.record is not None else read
+
+
+@dataclass(frozen=True, eq=False)
+class Present:
+    """``read``'s record where ``gate`` finds the code at all, else None: a
+    screen a build may not have, read whole where it does. Compared and hashed
+    as itself.
+
+    Raises:
+        FactNotFound: If the gate finds the code and ``read`` refuses it.
+    """
+
+    gate: Any
+    read: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Any:
+        return self.read(node, source) if self.gate.entries(node, source) else None
+
+
+@dataclass(frozen=True, eq=False)
+class Either:
+    """``first``'s record, or where it refuses, ``second``'s: one value a build
+    writes one way or, before a patch, another. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If both refuse, naming both.
+    """
+
+    first: Reader
+    second: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        try:
+            return self.first(node, source)
+        except FactNotFound as error:
+            try:
+                return self.second(node, source)
+            except FactNotFound as other:
+                raise FactNotFound(f"{error}; and {other}") from other
+
+
+@dataclass(frozen=True, eq=False)
+class Read:
+    """The node the part is pointed at, read whole by ``hole``: a branch's
+    expression that is one value. Compared and hashed as itself.
+
+    Raises:
+        FactNotFound: If the hole refuses the code.
+    """
+
+    hole: Any
+
+    def __call__(self, node: Node, source: bytes) -> Any:
+        # Imported here: anchors and holes import the join's neighbours.
+        from idleonwikibot.facts.shapes.anchors import canonical_of
+        from idleonwikibot.facts.shapes.holes import HoleRefused
+
+        reading = getattr(self.hole, "read_from", None)
+        code = canonical_of(node)
+        try:
+            return reading(code, source) if reading is not None else self.hole.read(code)
+        except HoleRefused as error:
+            raise FactNotFound(str(error)) from error

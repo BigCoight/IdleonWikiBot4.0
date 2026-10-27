@@ -14,7 +14,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
-    read_spelunking_auto_mode,
+    SPELUNKING_AUTO_MODE,
 )
 from idleonwikibot.models.world_7.spelunking.auto_mode import (
     AutoElixirWhen,
@@ -74,7 +74,7 @@ CAVE = (
 
 def read(code: str) -> dict[str, object]:
     source = code.encode()
-    return dict(read_spelunking_auto_mode(parse(source).root_node, source))
+    return dict(SPELUNKING_AUTO_MODE.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:

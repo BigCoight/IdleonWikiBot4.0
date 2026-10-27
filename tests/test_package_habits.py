@@ -83,7 +83,7 @@ PRIVATE_IMPORTS: dict[str, int] = {
     "core/wiki/subject_checks.py": 3,
     "core/wiki/subject_declare.py": 7,
     "core/wiki/subject_values.py": 1,
-    "facts/misc/scene_portals.py": 1,
+    "facts/shapes/scenes.py": 1,
     "repos/_core/base.py": 3,
     "repos/_core/overrides/__init__.py": 5,
     "subjects/talents/talent_book_library/talent_book_library.py": 1,

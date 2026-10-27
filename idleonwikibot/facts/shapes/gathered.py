@@ -1,0 +1,131 @@
+"""Holes that gather values from across their code: a product's number, the
+members an object's block names, a chain's limits.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.holes import HoleRefused, number_of
+
+
+@dataclass(frozen=True, slots=True)
+class Coefficient:
+    """A product's number: the product of its number terms, or ``none`` where
+    it has none (``5 * x`` reads 5; ``x * y`` reads 1)."""
+
+    none: float = 1.0
+
+    def read(self, node: Canon) -> float:
+        terms = node.children if node.kind == "binary" and node.label == "*" else (node,)
+        numbers = [number_of(one) for one in terms if one.kind == "num"]
+        if not numbers:
+            return self.none
+        product = 1.0
+        for one in numbers:
+            product *= one
+        return product
+
+    def describe(self) -> str:
+        return "a product's number"
+
+
+@dataclass(frozen=True, slots=True)
+class Keys:
+    """Every member of one object the code reads or writes, by name --
+    ``of.Name`` or ``of["57a"]`` -- each once, in the code's order. Code that
+    names none refuses."""
+
+    of: str
+
+    def read(self, node: Canon) -> list[str]:
+        named: list[tuple[int, str]] = []
+        for one in node.walk():
+            if one.kind == "member" and len(one.children) == 1 and text(one.children[0]) == self.of:
+                named.append((one.start, one.label))
+            elif one.kind == "index" and len(one.children) == 2 and text(one.children[0]) == self.of and one.children[1].kind == "str":
+                named.append((one.start, str(one.children[1].value)))
+        keys = list(dict.fromkeys(name for _at, name in sorted(named)))
+        if not keys:
+            raise HoleRefused(f"code naming no member of {self.of}")
+        return keys
+
+    def describe(self) -> str:
+        return f"the members of {self.of} it names"
+
+
+@dataclass(frozen=True, slots=True)
+class Thresholds:
+    """A chain of conditionals each testing ``limit > of``, read as its limits
+    in order: ``0.002 > Roll ? a : 0.01 > Roll ? b : c`` reads ``[0.002, 0.01]``.
+    The limits must rise, as bands of one draw do."""
+
+    of: str
+
+    def read(self, node: Canon) -> list[float]:
+        limits: list[float] = []
+        while node.kind == "ternary" and len(node.children) == 3:
+            test = node.children[0]
+            if test.kind != "binary" or test.label != ">" or text(test.children[1]) != self.of:
+                raise HoleRefused(f"`{text(test)[:60]}` is not a limit on {self.of}")
+            limits.append(number_of(test.children[0]))
+            node = node.children[2]
+        if not limits or limits != sorted(limits):
+            raise HoleRefused(f"limits {limits} on {self.of}, not a rising chain")
+        return limits
+
+    def describe(self) -> str:
+        return f"a rising chain of limits on {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Ranges:
+    """A test that a value is in one of several ranges, ``lo <= i && i <= hi
+    || ...``, read as every whole number of every range, in order."""
+
+    def read(self, node: Canon) -> list[int]:
+        terms = node.children if node.kind == "binary" and node.label == "||" else (node,)
+        found: list[int] = []
+        for term in sorted(terms, key=lambda one: one.start):
+            ends = sorted(
+                number_of(one) for side in term.children if term.kind == "binary" and term.label == "&&"
+                for one in side.children if one.kind == "num"
+            )
+            if len(ends) != 2 or not all(float(one).is_integer() for one in ends):  # noqa: PLR2004 -- a low and a high
+                raise HoleRefused(f"`{text(term)[:60]}` is not a range of whole numbers")
+            found.extend(range(int(ends[0]), int(ends[1]) + 1))
+        return found
+
+    def describe(self) -> str:
+        return "ranges of whole numbers"
+
+
+@dataclass(frozen=True, slots=True)
+class Values:
+    """A conditional chain's values, each arm's then the last, read as numbers
+    (a number or a text of one); with ``last_first``, from the last arm back:
+    a chain that tests the highest tier first, read lowest first."""
+
+    last_first: bool = False
+
+    def read(self, node: Canon) -> list[float]:
+        arms: list[Canon] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            arms.append(node.children[1])
+            node = node.children[2]
+        arms.append(node)
+        values: list[float] = []
+        for arm in arms:
+            try:
+                values.append(float(arm.value) if arm.kind in {"num", "str"} and arm.value is not None else float("nan"))
+            except ValueError as error:
+                raise HoleRefused(f"`{text(arm)[:60]}` is not a number") from error
+            if values[-1] != values[-1]:
+                raise HoleRefused(f"`{text(arm)[:60]}` is not a number")
+        if len(values) < 2:  # noqa: PLR2004 -- a chain has a test
+            raise HoleRefused(f"`{text(node)[:60]}` is no chain of values")
+        return values[::-1] if self.last_first else values
+
+    def describe(self) -> str:
+        return "a chain's values"

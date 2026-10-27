@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.talent_max_routes import read_talent_max_routes
+from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
     TalentBookRepo,
@@ -24,7 +24,7 @@ TASKS = 'c.asNumber(a.engine.getGameAttribute("Tasks")[2][0|c.asNumber(this._Gen
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(e){{{body}}}".encode()
-    return read_talent_max_routes(parse(source).root_node, source)
+    return TALENT_MAX_ROUTES.read(parse(source).root_node, source)
 
 
 def test_the_three_routes_are_read_with_their_talent() -> None:
@@ -41,12 +41,12 @@ def test_the_three_routes_are_read_with_their_talent() -> None:
 
 
 def test_a_talent_raised_by_others_is_no_route() -> None:
-    with pytest.raises(FactNotFound, match="no SkillLevelsMAX assignment"):
+    with pytest.raises(FactNotFound, match="no entry of merit, vault, dream"):
         read(f"{MAX}[10]=100+k._customBlock_GetTalentNumber(1,81);")
 
 
 def test_a_merit_outside_a_shop_test_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="no shop and row test"):
+    with pytest.raises(FactNotFound, match="no guard the tests name"):
         read(f"{MAX}[627]=5*({TASKS}+1);")
 
 

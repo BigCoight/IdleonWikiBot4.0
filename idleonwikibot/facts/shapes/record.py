@@ -6,9 +6,14 @@ is declared, not computed:
 - **rows**: an ``Each`` piece's matches as ``[{hole: value}]`` under one name,
   or keyed by one hole; ``distinct`` reads a one-hole piece's values once each,
   from least to most;
-- **layout**: holes gathered under one name, as a mapping (``("a", "b")``) or a
-  list (``["a", "b"]``);
+- **layout**: holes gathered under one name, as a mapping (``("a", "b")``), a
+  list (``["a", "b"]``), or the rows of a table whose columns the code gives as
+  lists of one length (``Columns({"text": "texts", "hours": "hours"})``);
 - **agree**: pairs of holes the code must give one value, the second left out;
+- **spread**: holes whose mapping (a composite hole's) is laid into the
+  record in the hole's place;
+- **as_long**: pairs of list holes the code must give as many entries, one
+  per row of the same table;
 - a :class:`~facts.shapes.holes.Text` with ``split_by`` split on that hole's
   value, which is left out; a :class:`~facts.shapes.scratch.Pushed` with
   ``index`` given its index first.
@@ -18,7 +23,7 @@ Holes named in ``checks`` are read to confirm the code and left out.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -26,8 +31,30 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.scratch import Pushed
 
-#: Holes gathered under one name: a mapping (a tuple of holes) or a list.
-type Layout = Mapping[str, tuple[str, ...] | list[str]]
+
+@dataclass(frozen=True, slots=True)
+class Columns:
+    """A table's rows from list holes of one length: ``{column: hole}``."""
+
+    of: Mapping[str, str]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.of.values())
+
+    def rows(self, values: Mapping[str, Any]) -> list[dict[str, Any]]:
+        """The rows, one per entry of the columns.
+
+        Raises:
+            FactNotFound: If the columns differ in length.
+        """
+        lengths = {hole: len(values[hole]) for hole in self.of.values()}
+        if len(set(lengths.values())) != 1:
+            raise FactNotFound(f"the columns {lengths} differ in length")
+        return [dict(zip(self.of, row, strict=True)) for row in zip(*(values[hole] for hole in self.of.values()), strict=True)]
+
+
+#: Holes gathered under one name: a mapping (a tuple of holes), a list, or a table.
+type Layout = Mapping[str, tuple[str, ...] | list[str] | Columns]
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,6 +65,10 @@ class Rows:
     into: str
     keyed: str | None = None
     distinct: bool = False
+    #: Holes whose mapping is laid into the row, in the hole's place.
+    spread: tuple[str, ...] = ()
+    #: Where keys matched again are listed; None refuses a key read two ways.
+    repeated: str | None = None
 
 
 def assembled(
@@ -47,13 +78,18 @@ def assembled(
     checks: Sequence[str] = (),
     layout: Layout | None = None,
     agree: Sequence[tuple[str, str]] = (),
+    as_long: Sequence[tuple[str, str]] = (),
+    spread: Sequence[str] = (),
 ) -> dict[str, Any]:
     """The record from ``values``, as the module docstring lays it out.
 
     Raises:
-        FactNotFound: If two agreeing holes read differently, or a key of a
-            keyed row reads two ways.
+        FactNotFound: If two agreeing holes read differently, two holes of one
+            table differ in length, or a key of a keyed row reads two ways.
     """
+    for first, second in as_long:
+        if len(values[first]) != len(values[second]):
+            raise FactNotFound(f"holes {first} and {second} hold {len(values[first])} and {len(values[second])} entries, wanted as many")
     for first, second in agree:
         if values[first] != values[second]:
             raise FactNotFound(f"holes {first} and {second} read {values[first]!r} and {values[second]!r}, wanted one value")
@@ -69,12 +105,20 @@ def assembled(
         if name in grouped:
             one = grouped[name]
             if one.into not in record:
-                record[one.into] = _gathered(one, values)
+                record[one.into], again = _gathered(one, values)
+                if one.repeated is not None:
+                    record[one.repeated] = again
+        elif name in spread:
+            record.update(values[name])
         elif name in placed:
             key = placed[name]
             if key not in record:
                 members = layout[key]
-                record[key] = [values[m] for m in members] if isinstance(members, list) else {m: values[m] for m in members}
+                record[key] = (
+                    members.rows(values) if isinstance(members, Columns)
+                    else [values[m] for m in members] if isinstance(members, list)
+                    else {m: values[m] for m in members}
+                )
         else:
             if isinstance(hole, Pushed) and hole.index is not None:
                 record[hole.index] = values[hole.index]
@@ -83,23 +127,33 @@ def assembled(
     return record
 
 
-def _gathered(rows: Rows, values: Mapping[str, Any]) -> Any:
-    """An ``Each`` piece's matches as rows, keyed by one hole, or distinct.
+def _gathered(rows: Rows, values: Mapping[str, Any]) -> tuple[Any, list[Any]]:
+    """An ``Each`` piece's matches as rows, keyed by one hole, or distinct;
+    and the keys matched again, each once, where ``rows.repeated`` keeps a
+    key's first match.
 
     Raises:
-        FactNotFound: If two matches of one key read differently.
+        FactNotFound: If two matches of one key read differently, and the
+            rows keep no repeats.
     """
     if rows.distinct:
-        return sorted(set(values[rows.names[0]]))
-    listed = [dict(zip(rows.names, one, strict=True)) for one in zip(*(values[name] for name in rows.names), strict=True)]
+        return sorted(set(values[rows.names[0]])), []
+    listed = [
+        {key: value for name, one in zip(rows.names, row, strict=True)
+         for key, value in (one.items() if name in rows.spread else [(name, one)])}
+        for row in zip(*(values[name] for name in rows.names), strict=True)
+    ]
     if rows.keyed is None:
-        return listed
+        return listed, []
     others = [name for name in rows.names if name != rows.keyed]
     keyed: dict[Any, Any] = {}
+    again: list[Any] = []
     for row in listed:
         value = row[others[0]] if len(others) == 1 else {name: row[name] for name in others}
         key = row[rows.keyed]
-        if key in keyed and keyed[key] != value:
+        if key in keyed and rows.repeated is not None:
+            again.extend([key] if key not in again else [])
+        elif key in keyed and keyed[key] != value:
             raise FactNotFound(f"{rows.keyed} {key!r} reads {keyed[key]!r} in one match and {value!r} in another")
         keyed.setdefault(key, value)
-    return keyed
+    return keyed, again

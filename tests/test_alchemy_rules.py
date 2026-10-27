@@ -11,8 +11,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
-from idleonwikibot.facts.world2.alchemy_shop_rewards import read_shop_rewards
-from idleonwikibot.facts.world2.level_up_gift import read_level_up_gift
+from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
+from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'
@@ -58,7 +58,7 @@ SHOP = (
 
 def test_the_shop_rewards_are_read() -> None:
     source = SHOP.encode()
-    record = read_shop_rewards(parse(source).root_node, source)
+    record = ALCHEMY_SHOP_REWARDS.read(parse(source).root_node, source)
     purchases = record["purchases"]
     assert set(purchases) == {"0", "2", "17"}
     assert purchases["2"] == {"item": "Water", "quantity": 1.0}
@@ -71,7 +71,7 @@ def test_the_shop_rewards_are_read() -> None:
 def test_a_reward_of_another_shape_is_refused() -> None:
     source = SHOP.replace('"Gold"+c.randomInt(0,1)', "pick()").encode()
     with pytest.raises(FactNotFound):
-        read_shop_rewards(parse(source).root_node, source)
+        ALCHEMY_SHOP_REWARDS.read(parse(source).root_node, source)
 
 
 R = "this._DummyNumber4"
@@ -95,7 +95,7 @@ def gift(last: str) -> bytes:
 
 def test_the_gift_is_read() -> None:
     source = gift(f'{T}="Quest25"')
-    record = read_level_up_gift(parse(source).root_node, source)
+    record = LEVEL_UP_GIFT.read(parse(source).root_node, source)
     bands = record["bands"]
     assert bands[0] == {"class_level_above": 30.0, "below": 0.0003, "items": ["EquipmentHats21"]}
     assert bands[1] == {"below": 0.32, "skill_level_below": 20.0, "below_then": 0.35, "items": ["PremiumGem"]}
@@ -112,4 +112,4 @@ def test_the_gift_is_read() -> None:
 def test_a_condition_of_another_kind_is_refused() -> None:
     source = gift(f'9==j?{T}="X":{T}="Quest25"')
     with pytest.raises(FactNotFound):
-        read_level_up_gift(parse(source).root_node, source)
+        LEVEL_UP_GIFT.read(parse(source).root_node, source)

@@ -13,50 +13,23 @@ to be run.
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
-from idleonwikibot.core.extract.evaluate_values import parse_number
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.rule_expressions import branch_node, branch_rule
+from idleonwikibot.core.extract.facts import Block, Fact
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import OneOf
+from idleonwikibot.facts.shapes.holes import Int, Raw
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.rules import Parameters
 from idleonwikibot.models._core.base import Model
 
-#: The gates, by the block they call and the key they ask it.
-GATES = {("GamingStatType", "SuperBitType"): "superbit", ("Ninja", "EmporiumBonus"): "emporium"}
-
-
-def read_msa_bonuses(body: Node, source: bytes) -> Record:
-    """``{"inputs", "bonuses": [{"index", "gate", "gate_index", "expression"}]}``.
-
-    Raises:
-        FactNotFound: If no bonus is found, or a gate is not one of ``GATES``.
-    """
-    inputs = branch_rule(body, source, "MSA_Bonus")["inputs"]
-    node = branch_node(body, source, "MSA_Bonus")
-    bonuses = []
-    for one in matches(
-        node,
-        "(if_statement condition: (parenthesized_expression (binary_expression left: (binary_expression"
-        " left: (number) @index) right: (binary_expression right: (call_expression) @gate)))"
-        " consequence: (return_statement (_) @value))",
-    ):
-        gate = one["gate"]
-        callee = gate.child_by_field_name("function")
-        arguments = gate.child_by_field_name("arguments")
-        name = text_of(callee.child_by_field_name("property") or callee, source) if callee else ""
-        args = [unwrapped(arg) for arg in arguments.named_children] if arguments else []
-        key = (name.removeprefix("_customBlock_"), text_of(args[0], source).strip('"') if args else "")
-        if key not in GATES or len(args) < 2 or args[1].type != "number":
-            raise FactNotFound(f"MSA bonus {text_of(one['index'], source)} is gated by `{text_of(gate, source)[:60]}`")
-        bonuses.append({
-            "index": int(parse_number(text_of(one["index"], source))),
-            "gate": GATES[key],
-            "gate_index": int(parse_number(text_of(args[1], source))),
-            "expression": text_of(one["value"], source),
-        })
-    if not bonuses:
-        raise FactNotFound("MSA_Bonus returns no bonus")
-    return {"inputs": inputs, "bonuses": sorted(bonuses, key=lambda one: one["index"])}
+#: What gates a bonus: a block asked a key, by the gate's name.
+GATE = OneOf(
+    (
+        ("superbit", 'GamingStatType("SuperBitType", $gate_index, $_)', {"gate_index": Int()}),
+        ("emporium", 'Ninja("EmporiumBonus", $gate_index, $_)', {"gate_index": Int()}),
+    ),
+    key="gate",
+)
 
 
 class Bonus(Model):
@@ -79,6 +52,16 @@ MSA_BONUSES = Fact(
     name="msa_bonuses",
     at=Block("GamingStatType"),
     about="the Miniature Soul Apparatus's bonuses, their gates, and their rules of total waves",
-    read=read_msa_bonuses,
+    read=Join(
+        {
+            "inputs": Parameters(skip=1),
+            "bonuses": Pieces(
+                anchor=Literal("MSA_Bonus"),
+                pieces=(Each("if ($index == $_ && 1 == $gate) return $expression", arms="index", into="bonuses", spread=("gate",)),),
+                holes={"index": Int(), "gate": GATE, "expression": Raw()},
+            ),
+        },
+        flat=True,
+    ),
     gives=MsaBonusesRecord,
 )

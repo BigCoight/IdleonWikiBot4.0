@@ -22,9 +22,9 @@ from idleonwikibot.core.extract.facts import (
     remembering,
 )
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.dialogue import read_dialogue
+from idleonwikibot.facts.misc.dialogue import DIALOGUE_LINES
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.cog_areas import read_cog_areas
+from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
 
 
@@ -137,7 +137,7 @@ def test_a_cog_area_word_is_read_through_a_folded_condition() -> None:
         'else if("row"==this._GenINFO[15])f()}',
     ).encode()
     tree = parse(source)
-    assert read_cog_areas(tree.root_node, source)["areas"] == [
+    assert COG_BOOST_AREAS.read(tree.root_node, source)["areas"] == [
         {"word": "adjacent", "entry": 0},
         {"word": "diagonal", "entry": 1},
         {"word": "row", "entry": None},
@@ -168,7 +168,7 @@ def test_last_words_are_spoken_by_the_call_that_reads_them() -> None:
         "this._DeadDialogue[c.randomInt(0,1)]),1,2)}",
     ).encode()
     tree = parse(source)
-    found = read_dialogue(tree.root_node, source)
+    found = DIALOGUE_LINES.read(tree.root_node, source)
     assert {"speaker": "Emperor", "group": "SceneEvents_136.hit", "text": "Gotcha!"} in found["lines"]
     assert {
         "speaker": "Emperor",
@@ -188,7 +188,7 @@ def test_last_words_nobody_speaks_are_refused() -> None:
     ).encode()
     tree = parse(source)
     with pytest.raises(FactNotFound, match="speaks"):
-        read_dialogue(tree.root_node, source)
+        DIALOGUE_LINES.read(tree.root_node, source)
 
 
 def test_a_list_a_captured_this_reads_is_spoken_by_that_call() -> None:
@@ -203,7 +203,7 @@ def test_a_list_a_captured_this_reads_is_spoken_by_that_call() -> None:
         "s._KingDootSays[c.randomInt(0,0)]),4,2)}",
     ).encode()
     tree = parse(source)
-    found = read_dialogue(tree.root_node, source)
+    found = DIALOGUE_LINES.read(tree.root_node, source)
     assert [one["text"] for one in found["lines"]] == ["Huh??", "Ugh..."]
     assert {one["group"] for one in found["lines"]} == {"SceneEvents_51._KingDootSays"}
 
@@ -216,7 +216,7 @@ def test_a_line_joined_round_a_term_is_kept_as_its_parts() -> None:
         'a.engine.getGameAttribute("UserInfo")[0])+",_hi!",1,2)}',
     ).encode()
     tree = parse(source)
-    found = read_dialogue(tree.root_node, source)
+    found = DIALOGUE_LINES.read(tree.root_node, source)
     assert found["spliced"] == [{
         "speaker": "Mobile_Phone", "group": "ActorEvents_358.press",
         "parts": ["Yo_", {"term": "UserInfo[0]"}, ",_hi!"],

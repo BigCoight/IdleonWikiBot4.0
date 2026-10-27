@@ -255,3 +255,113 @@ def test_exactly_one_gives_the_item_and_words_the_refusal_with_what_it_matched()
         exactly_one([7, 3], "the cap")
     with pytest.raises(FactNotFound, match=r"^the cap matched 0 times, wanted 1$"):
         exactly_one([], "the cap")
+
+
+def test_lists_told_apart_by_content_must_be_as_long_and_an_ordinal_counts_from_one() -> None:
+    from idleonwikibot.facts.shapes.composite import Strings
+    from idleonwikibot.facts.shapes.holes import Ordinal
+
+    def lists(texts: str) -> tuple[Any, dict[str, str]]:
+        return read(
+            Pieces(
+                pieces=("$titles[Pick[$at]]", "$texts[Pick[$at]]"),
+                holes={"titles": Strings(lacking="{"), "texts": Strings(holding="{"), "at": Ordinal()},
+                as_long=(("titles", "texts"),),
+            ),
+            f'f(){{q=["A","B"][Pick[0]];r=[{texts}][Pick[0]]}}',
+        )
+
+    assert lists('"a{","b{"')[0] == {"titles": ["A", "B"], "texts": ["a{", "b{"], "at": 1}
+    record, refused = lists('"a{"')
+    assert record == {}
+    assert "wanted as many" in refused["probe"]
+
+
+def test_columns_of_one_length_read_as_a_table_of_rows() -> None:
+    from idleonwikibot.facts.shapes.composite import Strings
+    from idleonwikibot.facts.shapes.record import Columns
+
+    def table(second: str) -> tuple[Any, dict[str, str]]:
+        return read(
+            Pieces(
+                pieces=("$names[Pick[0]]", "$words[Pick[1]]"),
+                holes={"names": Strings(), "words": Strings()},
+                layout={"rows": Columns({"name": "names", "word": "words"})},
+            ),
+            f'f(){{q=["A","B"][Pick[0]];r=[{second}][Pick[1]]}}',
+        )
+
+    assert table('"a","b"')[0] == {"rows": [{"name": "A", "word": "a"}, {"name": "B", "word": "b"}]}
+    assert "differ in length" in table('"a"')[1]["probe"]
+
+
+def test_a_named_run_holds_a_whole_branch_and_repeated_keys_keep_their_first() -> None:
+    from idleonwikibot.facts.shapes.gathered import Keys
+
+    record, refused = read(
+        Pieces(
+            pieces=(Each("if (Has(List, $sign)) { $$$keys }", into="signs", keyed="sign", repeated="again"),),
+            holes={"sign": Text(), "keys": Keys("Sums.h")},
+        ),
+        'f(){if(Has(List,"1")){Sums.h.A=1+Sums.h.A;Sums.h["2b"]=3}if(Has(List,"2")){Sums.h.C=1}'
+        'if(Has(List,"1")){Sums.h.D=1}if(Has(List,"3")){Other=1}}',
+    )
+    assert refused == {}
+    assert record == {"signs": {"1": ["A", "2b"], "2": ["C"]}, "again": ["1"]}
+
+
+def test_a_chain_of_limits_a_rule_with_its_locals_and_a_closed_list() -> None:
+    from idleonwikibot.facts.shapes.gathered import Thresholds
+    from idleonwikibot.facts.shapes.holes import Raw, Words
+
+    record, refused = read(
+        Pieces(
+            pieces=("Pick = $bands", "Sums[$slot] = $$$", "Names = $names"),
+            holes={"bands": Thresholds("Roll.h.A"), "slot": Raw(inputs=True), "names": Words(",", closed=True)},
+        ),
+        'f(){Pick=.1>Roll.h.A?1:.5>Roll.h.A?2:3;Sums[Math.floor(s/5)]=1;Names="a,b,"}',
+    )
+    assert refused == {}
+    assert record == {
+        "bands": [0.1, 0.5],
+        "slot": {"inputs": ["s"], "expression": "Math.floor(s/5)"},
+        "names": ["a", "b"],
+    }
+    _record, refused = read(
+        Pieces(pieces=("Pick = $bands",), holes={"bands": Thresholds("Roll.h.A")}),
+        "f(){Pick=.5>Roll.h.A?1:.1>Roll.h.A?2:3}",
+    )
+    assert "rising" in refused["probe"]
+
+
+def test_a_loop_that_breaks_is_written_from_its_counter_and_an_absent_value_reads_none() -> None:
+    from idleonwikibot.facts.shapes.composite import Within
+    from idleonwikibot.facts.shapes.written import Loop
+
+    record, refused = read(
+        Pieces(
+            pieces=("for ($$$; $_; ) { $$$loop }", Each("if ($word == Pick) { $$$set } else { $$$ }", into="rows", spread=("set",))),
+            holes={"loop": Loop(), "word": Text(), "set": Within("Entry = $entry", {"entry": Int()}, absent=True)},
+        ),
+        'f(){for(q=1,e=0;5>e;){var s=e++;if(3<s)break}if("a"==Pick){Entry=2}else if("b"==Pick){Other=1}else{}}',
+    )
+    assert refused == {}
+    assert record == {
+        "loop": "for(e=0;5>e;){var s=e++;if(3<s)break}",
+        "rows": [{"word": "a", "entry": 2}, {"word": "b", "entry": None}],
+    }
+
+
+def test_arms_read_each_tested_row_with_what_it_sets() -> None:
+    from idleonwikibot.facts.shapes.composite import Arms
+
+    record, refused = read(
+        Pieces(
+            pieces=('Text = "none", $$$hints, Text != "none"',),
+            holes={"hints": Arms("Tapped", "Text", skip="filler")},
+        ),
+        'f(){Text="none",1==Tapped&&(Text="a"),(2==Tapped||3==Tapped)?Text="b":4==Tapped?(x?Text="c":Text="d"):'
+        '9==Tapped&&(Text="filler"),Text!="none"}',
+    )
+    assert refused == {}
+    assert record == {"hints": {"1": ["a"], "2": ["b"], "3": ["b"], "4": ["c", "d"]}}

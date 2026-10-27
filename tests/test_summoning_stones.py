@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world6.summoning_stones import read_summoning_stones
+from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_6.summoning.summoning_battle_repo import (
     SummoningBattleRepo,
@@ -48,7 +48,7 @@ DEATHNOTE_LAST = (
 
 def test_each_stone_is_read_with_its_first_opponent_the_deathnote_offset_and_its_fights() -> None:
     source = choice(DEATHNOTE_LAST)
-    record = read_summoning_stones(parse(source).root_node, source)
+    record = SUMMONING_STONES.read(parse(source).root_node, source)
     assert record == {
         "first_opponent": {"0": "Pet1", "11": "babaMummy"},
         "deathnote_offset": 1,
@@ -59,19 +59,19 @@ def test_each_stone_is_read_with_its_first_opponent_the_deathnote_offset_and_its
 def test_a_count_of_fights_the_bundle_does_not_write_is_refused() -> None:
     source = choice(DEATHNOTE_LAST, fights="")
     with pytest.raises(FactNotFound):
-        read_summoning_stones(parse(source).root_node, source)
+        SUMMONING_STONES.read(parse(source).root_node, source)
 
 
 def test_a_constant_with_no_number_is_refused() -> None:
     source = choice(DEATHNOTE_LAST, fights=FIGHTS.replace("W7sumfightsunlocked", "W8sumfights"))
     with pytest.raises(FactNotFound):
-        read_summoning_stones(parse(source).root_node, source)
+        SUMMONING_STONES.read(parse(source).root_node, source)
 
 
 def test_a_last_branch_not_reading_the_deathnote_is_refused() -> None:
     source = choice(f'{CL}.SummonEnemies[0].indexOf("other")')
     with pytest.raises(FactNotFound):
-        read_summoning_stones(parse(source).root_node, source)
+        SUMMONING_STONES.read(parse(source).root_node, source)
 
 
 def test_stones_field_the_wikis_battles(

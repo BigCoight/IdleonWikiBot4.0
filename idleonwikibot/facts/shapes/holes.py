@@ -9,11 +9,15 @@ was -- is a refusal naming the hole, not a convincing wrong number.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.models._core.types import spaced
+
+#: A minifier's local, as the code holds it.
+_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
 
 
 class HoleRefused(ValueError):
@@ -36,7 +40,12 @@ class HoleType(Protocol):
         ...
 
 
-def _number(node: Canon) -> float:
+def number_of(node: Canon) -> float:
+    """A number literal's value.
+
+    Raises:
+        HoleRefused: If ``node`` is not a number.
+    """
     if node.kind != "num" or not isinstance(node.value, float):
         raise HoleRefused(f"`{text(node)[:60]}` is not a number")
     return node.value
@@ -51,7 +60,7 @@ class Int:
     high: int | None = None
 
     def read(self, node: Canon) -> int:
-        value = _number(node)
+        value = number_of(node)
         if not value.is_integer() or not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return int(value)
@@ -61,18 +70,32 @@ class Int:
 
 
 @dataclass(frozen=True, slots=True)
+class Ordinal:
+    """A whole number the code counts from 0, read as counted from 1: the
+    first tier, rank or row is 1."""
+
+    def read(self, node: Canon) -> int:
+        return Int(0).read(node) + 1
+
+    def describe(self) -> str:
+        return "a whole number from 0, read from 1"
+
+
+@dataclass(frozen=True, slots=True)
 class Number:
     """Any number, read as a float, from ``low`` to ``high`` where the game's
-    code fixes them, both included; a bound left None is no bound."""
+    code fixes them, both included; a bound left None is no bound. ``whole``
+    reads a whole value as a whole number, as the code writes ``1``."""
 
     low: float | None = None
     high: float | None = None
+    whole: bool = False
 
     def read(self, node: Canon) -> float:
-        value = _number(node)
+        value = number_of(node)
         if not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
-        return value
+        return int(value) if self.whole and value.is_integer() else value
 
     def describe(self) -> str:
         return f"a number{_bounds(self.low, self.high)}"
@@ -97,7 +120,7 @@ class Chance:
     """A probability strictly between 0 and 1."""
 
     def read(self, node: Canon) -> float:
-        value = _number(node)
+        value = number_of(node)
         if not 0 < value < 1:
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return value
@@ -111,15 +134,18 @@ class Text:
     """A string literal, read as its value. ``choices``, when given, are the only
     values allowed. ``spaced`` reads the game's underscores as spaces;
     ``suffix`` is an ending the literal must have, read without it;
-    ``split_by`` names the hole holding the separator the record splits it on.
+    ``split_by`` names the hole holding the separator the record splits it on;
+    ``numbered`` is a start the literal must have, read as the whole number
+    after it (``"PodiumsOwned_Lv4"`` reads 4).
     """
 
     choices: tuple[str, ...] = ()
     spaced: bool = False
     suffix: str | None = None
     split_by: str | None = None
+    numbered: str | None = None
 
-    def read(self, node: Canon) -> str:
+    def read(self, node: Canon) -> Any:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         if self.choices and node.value not in self.choices:
@@ -129,6 +155,11 @@ class Text:
             if not value.endswith(self.suffix):
                 raise HoleRefused(f"{value[:60]} does not end with {self.suffix}")
             value = value.removesuffix(self.suffix)
+        if self.numbered is not None:
+            number = value.removeprefix(self.numbered)
+            if not value.startswith(self.numbered) or not number.isdigit():
+                raise HoleRefused(f"{value[:60]} is not {self.numbered} and a number")
+            return int(number)
         return spaced(value) if self.spaced else value
 
     def describe(self) -> str:
@@ -144,11 +175,19 @@ class Words:
     least: int = 1
     #: Each item read as a number.
     numbers: bool = False
+    #: A list closed by a separator: the empty item after it is no item.
+    closed: bool = False
+    #: The item the list must open with: the one list of its kind.
+    first: str | None = None
 
     def read(self, node: Canon) -> list[Any]:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         items = node.value.split(self.separator)
+        if self.closed and items and items[-1] == "":
+            items.pop()
+        if self.first is not None and items[0] != self.first:
+            raise HoleRefused(f"{node.label[:60]} does not open with {self.first!r}")
         if len(items) < self.least:
             raise HoleRefused(f"{node.label[:60]} splits into {len(items)}, fewer than {self.least}")
         if self.numbers:
@@ -190,15 +229,28 @@ class Code:
 class Raw:
     """Any code, read as the bundle writes it: a rule stored to be run
     (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch
-    report compares build to build."""
+    report compares build to build. With ``inputs``, read as a rule:
+    ``{"inputs": [the minifier's locals it reads], "expression": text}``.
+    ``uncast`` drops the ``0|`` the minifier writes to make an index whole."""
+
+    inputs: bool = False
+    uncast: bool = False
 
     def read(self, node: Canon) -> str:
         raise HoleRefused("a raw hole needs the bundle it was matched in")
 
-    def read_from(self, node: Canon, source: bytes) -> str:
+    def read_from(self, node: Canon, source: bytes) -> Any:
         if not source:
             raise HoleRefused("a raw hole needs the bundle it was matched in")
-        return source[node.start : node.end].decode("utf-8", "replace")
+        written = source[node.start : node.end].decode("utf-8", "replace")
+        if self.uncast:
+            written = written.removeprefix("0|")
+        if not self.inputs:
+            return written
+        locals_ = sorted(
+            (one.start, one.label) for one in node.walk() if one.kind == "name" and _LOCAL.fullmatch(one.label)
+        )
+        return {"inputs": list(dict.fromkeys(name for _at, name in locals_)), "expression": written}
 
     def describe(self) -> str:
         return "code, as written"

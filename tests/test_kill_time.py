@@ -8,7 +8,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, remembering
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.effect_notes import kill_time_notes
-from idleonwikibot.facts.world4.kill_time import KILL_TIME, read_kill_time
+from idleonwikibot.facts.world4.kill_time import KILL_TIME
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime, KillTimeSkip
 
 GAME = 'a.engine.getGameAttribute'
@@ -33,7 +33,7 @@ BUNDLE = (
 def _read(code: str) -> KillTime:
     source = code.encode()
     with remembering():
-        return KILL_TIME.validate(read_kill_time(parse(source).root_node, source))
+        return KILL_TIME.validate(KILL_TIME.read(parse(source).root_node, source))
 
 
 def test_the_enhanced_clause_its_spends_and_its_caller_are_read() -> None:

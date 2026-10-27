@@ -12,11 +12,11 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.crossover_rewards import read_crossover_rewards
-from idleonwikibot.facts.misc.daily_dig import read_daily_dig
-from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
-from idleonwikibot.facts.misc.event_minigames import read_event_screen
-from idleonwikibot.facts.misc.item_uses import read_item_uses
+from idleonwikibot.facts.misc.crossover_rewards import CROSSOVER_REWARDS
+from idleonwikibot.facts.misc.daily_dig import DAILY_DIG
+from idleonwikibot.facts.misc.event_box_drop import EVENT_BOX_DROP
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.misc.item_uses import ITEM_USES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.events.daily_dig_facts import DailyDigFacts
@@ -69,7 +69,7 @@ KILL = (
 
 def test_the_box_drop_is_its_gates_roll_and_cap() -> None:
     source = KILL.encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert (record["place"], record["item"], record["level_above"]) == (
         "ActorEvents_1._event_KILL",
         "Quest109",
@@ -88,20 +88,20 @@ def test_the_box_drop_is_its_gates_roll_and_cap() -> None:
 def test_a_level_held_under_a_cap_is_kept_as_the_rolls_level_cap() -> None:
     capped = f"Math.min(1e4,{LEVEL})"
     source = KILL.replace(f"Math.floor({LEVEL}/", f"Math.floor({capped}/").encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert record["one_in_terms"]["level_cap"] == 10000
     assert [one["per_levels"] for one in record["one_in_terms"]["steps"]] == [25, 300]
 
 
 def test_a_roll_of_another_shape_keeps_its_text_without_terms() -> None:
     source = KILL.replace("Math.max(3,3+", "Math.max(4,3+").encode()
-    record = read_event_box_drop(parse(source).root_node, source)
+    record = EVENT_BOX_DROP.read(parse(source).root_node, source)
     assert record["one_in_terms"] is None
     assert record["one_in"].startswith("Math.max(4,")
 
 def test_a_token_beside_the_roll_is_withheld_by_its_own_test() -> None:
     source = KILL.encode()
-    tokens = read_event_box_drop(parse(source).root_node, source)["tokens"]
+    tokens = EVENT_BOX_DROP.read(parse(source).root_node, source)["tokens"]
     assert [(one["item"], one["sets"]) for one in tokens] == [("Quest111", {}), ("Quest119", {"615": 1})]
     assert tokens[1]["unless"].endswith(f"0!={SLOT.format(n=615)}")
 
@@ -123,7 +123,7 @@ def test_an_item_used_in_place_hands_out_its_rolled_slots() -> None:
         f"if({used('Quest120')}).22>c.randomFloat()?({raised(383, 1)}):({raised(324, 1)});"
         f'else if({used("Quest7")})u._customBlock_Say("hi",c.randomInt(1,3));'
     )
-    [key] = read_item_uses(parse(source).root_node, source)["items"]
+    [key] = ITEM_USES.read(parse(source).root_node, source)["items"]
     assert key["item"] == "Quest120"
     assert [(one["slot"], one["quantity"], one["chance"]) for one in key["outcomes"]] == [
         (383, 1.0, pytest.approx(0.22)),
@@ -142,7 +142,7 @@ def test_an_item_used_in_place_counts_its_loop() -> None:
         f"{gems}else for(i=0,m=c.randomInt(2,4);i<m;)s=i++,"
         'q._customBlock_DropSomething("PremiumGem",1,0,s)}'
     )
-    [envelope] = read_item_uses(parse(source).root_node, source)["items"]
+    [envelope] = ITEM_USES.read(parse(source).root_node, source)["items"]
     assert [(one["item"], one["quantity"], one["times"]) for one in envelope["outcomes"]] == [
         ("PremiumGem", 1000.0, 10),
         ("PremiumGem", 1, {"random": "randomInt", "low": 2.0, "high": 4.0}),
@@ -158,7 +158,7 @@ def test_a_crossover_tier_folded_into_its_condition_is_read() -> None:
         f"else if(8==U){{{SLOT.format(n=74)}=c.asNumber({SLOT.format(n=74)})+750,{SLOT.format(n=121)}=14}}"
         "}};"
     ).encode()
-    tiers = read_crossover_rewards(parse(source).root_node, source)["tiers"]
+    tiers = CROSSOVER_REWARDS.read(parse(source).root_node, source)["tiers"]
     assert [(one["tier"], [(d["item"], d["quantity"], d["times"]) for d in one["drops"]]) for one in tiers] == [
         (0, [("PremiumGem", 30, 10)]),
         (1, [("CardPack3", 1, 1)]),
@@ -177,7 +177,7 @@ def test_a_dig_kind_pays_by_the_server_fields() -> None:
         f'3=={kind}&&q._customBlock_DropSomething(""+x._customBlock_RunCodeOfType("Event_BoxDrop"),Math.floor({field.format(n=5)}/2))'
         "};"
     ).encode()
-    record = read_daily_dig(parse(source).root_node, source)
+    record = DAILY_DIG.read(parse(source).root_node, source)
     assert record["kind_field"] == 4
     gems, plays, boxes = record["kinds"]
     assert gems["drops"] == [{"item": "PremiumGem", "quantity": "Math.floor(EventFun[5]/25)", "times": 25}]
@@ -197,7 +197,7 @@ def test_a_ribbon_on_the_shelf_is_the_1_04_form() -> None:
         "}))}"
     )
     source = screen(LIVE, f"{READS},{chain}")
-    [ticket] = read_event_screen(parse(source).root_node, source)["chains"]
+    [ticket] = EVENT_SCREEN.read(parse(source).root_node, source)["chains"]
     assert [(one["row"], one["slots"], one["ribbons"]) for one in ticket["tiers"]] == [
         (0, {"310": 15.0}, [15]),
         (1, {"310": 5.0}, []),

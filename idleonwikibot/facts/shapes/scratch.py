@@ -18,6 +18,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
     enclosing_behaviour,
+    pushed_lists,
     text_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound
@@ -39,7 +40,12 @@ class Pushed:
     another entry. ``index`` also gives the index itself, under that name.
     ``skip`` leaves out a pushed list's first entries: the place a list keeps
     before its first real one. ``whole`` reads each pushed number as a whole
-    number, as ``1e4`` is written for ``10000``.
+    number, as ``1e4`` is written for ``10000``; ``real`` each as a number
+    that may have a fraction, as a model of hours or chances holds it. ``onto`` reads the literals
+    pushed onto ``_GenINFO[n]`` itself, in order, where the behaviour builds a
+    list in place (:func:`core.extract.code_literals.pushed_lists`). ``of``
+    names the behaviour whose push it is, where the code reads another
+    behaviour's list (``getBehavior("ActorEvents_623")._GenINFO[68]``).
     """
 
     split: str | None = None
@@ -48,6 +54,9 @@ class Pushed:
     index: str | None = None
     skip: int = 0
     whole: bool = False
+    real: bool = False
+    onto: bool = False
+    of: str | None = None
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -62,11 +71,19 @@ class Pushed:
             FactNotFound: If ``at`` is in no behaviour, the push is not found as
                 :mod:`core.extract.pushed` reads pushes, or is not of its shape.
         """
+        while root.parent is not None:
+            # A part read inside one function still reads pushes in the whole bundle.
+            root = root.parent
         prototypes = behaviour_prototypes(root, source)
         holder = root.descendant_for_byte_range(at, at)
         if holder is None:
             raise FactNotFound(f"byte {at} is outside the bundle")
-        prototype = prototypes[enclosing_behaviour(prototypes, holder)]
+        named = self.of if self.of is not None else enclosing_behaviour(prototypes, holder)
+        if named not in prototypes:
+            raise FactNotFound(f"{named} is no behaviour of this build")
+        prototype = prototypes[named]
+        if self.onto:
+            return pushed_lists(prototype, source, (index,))[index]
         if self.code or self.shaped is not None:
             value = push_at(prototype, index).child_by_field_name("arguments")
             pushed = value.named_children[0] if value is not None and value.named_children else None
@@ -81,8 +98,8 @@ class Pushed:
             if not isinstance(literal, list) or len(literal) <= self.skip:
                 raise FactNotFound(f"_GenINFO[{index}] is pushed `{literal!r}`, not a list past its first {self.skip}")
             literal = literal[self.skip:]
-        if self.whole:
-            return _whole(literal, index)
+        if self.whole or self.real:
+            return _numbers(literal, index, self.whole)
         if self.split is None:
             return literal
         if not isinstance(literal, str):
@@ -99,7 +116,7 @@ class Pushes:
     the pattern matches the list the fact wants.
     """
 
-    first: str
+    first: Any
     skip: int = 0
     words: bool = False
 
@@ -155,14 +172,15 @@ def resolved(
     return read
 
 
-def _whole(pushed: Any, index: int) -> Any:
-    """``pushed``, a number or a list of them, each as a whole number.
+def _numbers(pushed: Any, index: int, whole: bool) -> Any:
+    """``pushed``, a number or a list of them, each as a whole number or,
+    without ``whole``, as a float.
 
     Raises:
-        FactNotFound: If one is not a whole number.
+        FactNotFound: If one is not a number, or with ``whole`` not a whole one.
     """
     listed = pushed if isinstance(pushed, list) else [pushed]
-    if not all(isinstance(one, int | float) and not isinstance(one, bool) and float(one).is_integer() for one in listed):
-        raise FactNotFound(f"_GenINFO[{index}] is pushed `{pushed!r}`, not whole numbers")
-    whole = [int(one) for one in listed]
-    return whole if isinstance(pushed, list) else whole[0]
+    if not all(isinstance(one, int | float) and not isinstance(one, bool) and (not whole or float(one).is_integer()) for one in listed):
+        raise FactNotFound(f"_GenINFO[{index}] is pushed `{pushed!r}`, not {'whole ' if whole else ''}numbers")
+    read = [int(one) if whole else float(one) for one in listed]
+    return read if isinstance(pushed, list) else read[0]

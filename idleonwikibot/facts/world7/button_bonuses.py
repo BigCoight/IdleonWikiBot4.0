@@ -18,89 +18,11 @@ the font's pictures, kept as the game writes them.
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import (
-    function_body,
-    literal,
-    matches,
-    text_of,
-)
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    Record,
-    exactly_one,
-)
-from idleonwikibot.core.extract.rule_expressions import branch_node
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Raw, Words
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-
-#: The dispatch branch that totals the bonuses, and the list it totals into.
-BRANCH, TOTALS = "Button_Bonuses", "Button_Bonsuz"
-
-#: What separates the screen's names.
-SEPARATOR = ","
-
-
-def read_button_bonuses(root: Node, source: bytes) -> Record:
-    """``{"slot": {"inputs", "expression"}, "labels": [...]}``.
-
-    Raises:
-        FactNotFound: If the totals are not written through one subscript of
-            one counter, or the screen's names are not one literal string
-            drawn beside the branch.
-    """
-    body = function_body(root, source, "Minehead")
-    return {"slot": _slot(branch_node(body, source, BRANCH), source), "labels": _labels(root, source)}
-
-
-def _slot(branch: Node, source: bytes) -> dict[str, object]:
-    """The subscript every press's bonus is added at, and the counter it reads."""
-    subscripts = {
-        text_of(one["at"], source)
-        for one in matches(
-            branch,
-            "(assignment_expression left: (subscript_expression object: (member_expression"
-            f' property: (property_identifier) @list) index: (_) @at) (#eq? @list "{TOTALS}"))',
-        )
-    }
-    exactly_one(subscripts, f"the place {BRANCH} adds to {TOTALS}")
-    expression = subscripts.pop()
-    counters = {text_of(one["name"], source) for one in matches(
-        _parsed_at(branch, source, expression), "(identifier) @name")}
-    counters.discard("Math")
-    exactly_one(counters, f"the counter {TOTALS}[{expression}] reads")
-    return {"inputs": [counters.pop()], "expression": expression}
-
-
-def _parsed_at(branch: Node, source: bytes, expression: str) -> Node:
-    """The subscript node whose text is ``expression``."""
-    for one in matches(branch, "(subscript_expression index: (_) @at)"):
-        if text_of(one["at"], source) == expression:
-            return one["at"]
-    raise FactNotFound(f"{TOTALS}[{expression}] is not in {BRANCH}")
-
-
-def _labels(root: Node, source: bytes) -> list[str]:
-    """The names the Button's panel draws, by bonus index."""
-    found = []
-    for one in matches(
-        root,
-        "(for_statement initializer: (_) @start body: (_) @body)",
-    ):
-        if f'"{BRANCH}"' not in text_of(one["body"], source):
-            continue
-        for assigned in matches(
-            one["start"],
-            "(assignment_expression left: (member_expression object: (this)) right: (string) @names)",
-        ):
-            found.append(literal(assigned["names"], source))
-    if len(found) != 1 or not isinstance(found[0], str):
-        raise FactNotFound(f"the Button's panel names its bonuses {len(found)} times, not once")
-    labels = found[0].split(SEPARATOR)
-    # The string ends with a separator; the empty name after it is no bonus.
-    return labels[:-1] if labels and labels[-1] == "" else labels
 
 
 class Slot(Model):
@@ -121,6 +43,15 @@ BUTTON_BONUSES = Fact(
     name="button_bonuses",
     at=WHOLE_FILE,
     about="which bonus each press of the Button raises, and the panel's names for them",
-    read=read_button_bonuses,
+    read=Pieces(
+        anchor=Literal("Button_Bonuses"),
+        pieces=(
+            # Each press adds its bonus at the place this counter names.
+            "DNSM.h.Button_Bonsuz[$slot] = DNSM.h.Button_Bonsuz[$slot] + $$$",
+            # The panel draws each bonus's name from one packed list.
+            "for (this._DT1 = $labels, $$$; $_; ) { $$$ }",
+        ),
+        holes={"slot": Raw(inputs=True), "labels": Words(",", closed=True)},
+    ),
     gives=ButtonBonusesRecord,
 )
