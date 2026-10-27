@@ -15,6 +15,7 @@ the text is not an occurrence.
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -222,6 +223,6 @@ def canonical_of(node: Node) -> Canon:
     return remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))
 
 
-def read_wanted(wanted: tuple[str, dict[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
+def read_wanted(wanted: tuple[str, Mapping[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
     """The holes of a ``(pattern, holes)`` pair read on ``node``'s canonical tree, or None."""
     return read_on(wanted[0], node if isinstance(node, Canon) else canonical_of(node), wanted[1])

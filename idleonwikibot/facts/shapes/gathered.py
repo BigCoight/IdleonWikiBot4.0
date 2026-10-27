@@ -77,3 +77,25 @@ class Thresholds:
 
     def describe(self) -> str:
         return f"a rising chain of limits on {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Ranges:
+    """A test that a value is in one of several ranges, ``lo <= i && i <= hi
+    || ...``, read as every whole number of every range, in order."""
+
+    def read(self, node: Canon) -> list[int]:
+        terms = node.children if node.kind == "binary" and node.label == "||" else (node,)
+        found: list[int] = []
+        for term in sorted(terms, key=lambda one: one.start):
+            ends = sorted(
+                number_of(one) for side in term.children if term.kind == "binary" and term.label == "&&"
+                for one in side.children if one.kind == "num"
+            )
+            if len(ends) != 2 or not all(float(one).is_integer() for one in ends):  # noqa: PLR2004 -- a low and a high
+                raise HoleRefused(f"`{text(term)[:60]}` is not a range of whole numbers")
+            found.extend(range(int(ends[0]), int(ends[1]) + 1))
+        return found
+
+    def describe(self) -> str:
+        return "ranges of whole numbers"

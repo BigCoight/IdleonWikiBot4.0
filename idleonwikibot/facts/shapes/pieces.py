@@ -150,6 +150,8 @@ class Pieces:
     agree: tuple[tuple[str, str], ...] = ()
     #: Pairs of list holes the code must give as many entries (:mod:`facts.shapes.record`).
     as_long: tuple[tuple[str, str], ...] = ()
+    #: Holes whose mapping is laid into the record (:mod:`facts.shapes.record`).
+    spread: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
@@ -202,7 +204,7 @@ class Pieces:
             for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
         ]
         rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
-        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree, self.as_long)
+        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree, self.as_long, self.spread)
 
     def found(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> list[Found]:
         """Each piece's one match, in order.

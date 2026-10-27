@@ -10,6 +10,8 @@ exactly as the bundle is, so ``P<5`` in a pattern meets ``5>P`` in the code:
   none: ``x + $$$`` is ``x`` with any other terms, or ``x`` alone;
 - ``$$$name`` matches a run of statements as ``$$$`` does, and holds them as
   one block: ``if (c) { $$$body }`` is a whole branch, however long;
+- a block's statements and a block holding one comma sequence of them are
+  matched alike, as the minifier writes either between builds;
 - a bare name matches an identifier or a game attribute of that name;
 - **a name of one or two lower-case letters is the minifier's local** (``i``,
   ``t``, ``d``): it matches any local of one or two characters, the same local
@@ -177,8 +179,18 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
         return
     if _unordered(t):
         yield from _bag(list(p.children), list(t.children), bound)
+    elif p.kind == "block":
+        yield from _list(_items(p), _items(t), bound)
     else:
         yield from _list(list(p.children), list(t.children), bound)
+
+
+def _items(block: Canon) -> list[Canon]:
+    """A block's statements; a block holding one comma sequence, the sequence's
+    items: the minifier writes a loop's body either way between builds."""
+    if len(block.children) == 1 and block.children[0].kind == "seq":
+        return list(block.children[0].children)
+    return list(block.children)
 
 
 def lone_term(p: Canon) -> Canon | None:

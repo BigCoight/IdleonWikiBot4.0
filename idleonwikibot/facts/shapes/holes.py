@@ -132,15 +132,18 @@ class Text:
     """A string literal, read as its value. ``choices``, when given, are the only
     values allowed. ``spaced`` reads the game's underscores as spaces;
     ``suffix`` is an ending the literal must have, read without it;
-    ``split_by`` names the hole holding the separator the record splits it on.
+    ``split_by`` names the hole holding the separator the record splits it on;
+    ``numbered`` is a start the literal must have, read as the whole number
+    after it (``"PodiumsOwned_Lv4"`` reads 4).
     """
 
     choices: tuple[str, ...] = ()
     spaced: bool = False
     suffix: str | None = None
     split_by: str | None = None
+    numbered: str | None = None
 
-    def read(self, node: Canon) -> str:
+    def read(self, node: Canon) -> Any:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         if self.choices and node.value not in self.choices:
@@ -150,6 +153,11 @@ class Text:
             if not value.endswith(self.suffix):
                 raise HoleRefused(f"{value[:60]} does not end with {self.suffix}")
             value = value.removesuffix(self.suffix)
+        if self.numbered is not None:
+            number = value.removeprefix(self.numbered)
+            if not value.startswith(self.numbered) or not number.isdigit():
+                raise HoleRefused(f"{value[:60]} is not {self.numbered} and a number")
+            return int(number)
         return spaced(value) if self.spaced else value
 
     def describe(self) -> str:

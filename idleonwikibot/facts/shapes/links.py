@@ -9,6 +9,7 @@ each hole matched is logged with its span, so a trace places the values.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 from tree_sitter import Node
@@ -30,7 +31,7 @@ def number_of(node: Canon) -> float | None:
     return None
 
 
-def read_on(wanted: str, node: Canon, holes: dict[str, Any]) -> dict[str, Any] | None:
+def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any] | None:
     """The holes of the pattern ``wanted`` matched on ``node`` itself, or None
     where it does not match or a hole does not read."""
     tree = pattern(wanted)

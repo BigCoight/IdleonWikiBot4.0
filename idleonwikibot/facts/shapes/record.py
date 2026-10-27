@@ -10,6 +10,8 @@ is declared, not computed:
   list (``["a", "b"]``), or the rows of a table whose columns the code gives as
   lists of one length (``Columns({"text": "texts", "hours": "hours"})``);
 - **agree**: pairs of holes the code must give one value, the second left out;
+- **spread**: holes whose mapping (a composite hole's) is laid into the
+  record in the hole's place;
 - **as_long**: pairs of list holes the code must give as many entries, one
   per row of the same table;
 - a :class:`~facts.shapes.holes.Text` with ``split_by`` split on that hole's
@@ -77,6 +79,7 @@ def assembled(
     layout: Layout | None = None,
     agree: Sequence[tuple[str, str]] = (),
     as_long: Sequence[tuple[str, str]] = (),
+    spread: Sequence[str] = (),
 ) -> dict[str, Any]:
     """The record from ``values``, as the module docstring lays it out.
 
@@ -105,6 +108,8 @@ def assembled(
                 record[one.into], again = _gathered(one, values)
                 if one.repeated is not None:
                     record[one.repeated] = again
+        elif name in spread:
+            record.update(values[name])
         elif name in placed:
             key = placed[name]
             if key not in record:

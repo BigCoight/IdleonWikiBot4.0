@@ -314,3 +314,34 @@ class Bands:
 
     def describe(self) -> str:
         return f"bands of {self.of}"
+
+
+@dataclass(frozen=True, slots=True)
+class Steps:
+    """A conditional chain read arm by arm: each test by ``test`` and each arm
+    by ``then`` (``(pattern, holes)``), as rows under ``into``; the last arm,
+    by ``then``'s one hole, under ``last``. A test or arm they do not read
+    refuses."""
+
+    test: tuple[str, Mapping[str, Any]]
+    then: tuple[str, Mapping[str, Any]]
+    into: str
+    last: str
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        from idleonwikibot.facts.shapes.anchors import read_wanted
+
+        rows: list[dict[str, Any]] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then = read_wanted(self.test, node.children[0]), read_wanted(self.then, node.children[1])
+            if test is None or then is None:
+                raise HoleRefused(f"`{text(node.children[0])[:60]}` is not an arm of the chain")
+            rows.append({**test, **then})
+            node = node.children[2]
+        last = read_wanted(self.then, node)
+        if not rows or last is None or len(last) != 1:
+            raise HoleRefused(f"`{text(node)[:60]}` does not end the chain")
+        return {self.into: rows, self.last: next(iter(last.values()))}
+
+    def describe(self) -> str:
+        return f"a chain of {self.test[0]}"
