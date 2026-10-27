@@ -40,7 +40,12 @@ class HoleType(Protocol):
         ...
 
 
-def _number(node: Canon) -> float:
+def number_of(node: Canon) -> float:
+    """A number literal's value.
+
+    Raises:
+        HoleRefused: If ``node`` is not a number.
+    """
     if node.kind != "num" or not isinstance(node.value, float):
         raise HoleRefused(f"`{text(node)[:60]}` is not a number")
     return node.value
@@ -55,7 +60,7 @@ class Int:
     high: int | None = None
 
     def read(self, node: Canon) -> int:
-        value = _number(node)
+        value = number_of(node)
         if not value.is_integer() or not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return int(value)
@@ -85,7 +90,7 @@ class Number:
     high: float | None = None
 
     def read(self, node: Canon) -> float:
-        value = _number(node)
+        value = number_of(node)
         if not _within(value, self.low, self.high):
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return value
@@ -109,32 +114,11 @@ def _bounds(low: float | None, high: float | None) -> str:
 
 
 @dataclass(frozen=True, slots=True)
-class Coefficient:
-    """A product's number: the product of its number terms, or ``none`` where
-    it has none (``5 * x`` reads 5; ``x * y`` reads 1)."""
-
-    none: float = 1.0
-
-    def read(self, node: Canon) -> float:
-        terms = node.children if node.kind == "binary" and node.label == "*" else (node,)
-        numbers = [_number(one) for one in terms if one.kind == "num"]
-        if not numbers:
-            return self.none
-        product = 1.0
-        for one in numbers:
-            product *= one
-        return product
-
-    def describe(self) -> str:
-        return "a product's number"
-
-
-@dataclass(frozen=True, slots=True)
 class Chance:
     """A probability strictly between 0 and 1."""
 
     def read(self, node: Canon) -> float:
-        value = _number(node)
+        value = number_of(node)
         if not 0 < value < 1:
             raise HoleRefused(f"{node.label} is not {self.describe()}")
         return value
@@ -363,54 +347,6 @@ class Members:
 
     def describe(self) -> str:
         return f"assignments to members of {self.of}"
-
-
-@dataclass(frozen=True, slots=True)
-class Keys:
-    """Every member of one object the code reads or writes, by name --
-    ``of.Name`` or ``of["57a"]`` -- each once, in the code's order. Code that
-    names none refuses."""
-
-    of: str
-
-    def read(self, node: Canon) -> list[str]:
-        named: list[tuple[int, str]] = []
-        for one in node.walk():
-            if one.kind == "member" and len(one.children) == 1 and text(one.children[0]) == self.of:
-                named.append((one.start, one.label))
-            elif one.kind == "index" and len(one.children) == 2 and text(one.children[0]) == self.of and one.children[1].kind == "str":
-                named.append((one.start, str(one.children[1].value)))
-        keys = list(dict.fromkeys(name for _at, name in sorted(named)))
-        if not keys:
-            raise HoleRefused(f"code naming no member of {self.of}")
-        return keys
-
-    def describe(self) -> str:
-        return f"the members of {self.of} it names"
-
-
-@dataclass(frozen=True, slots=True)
-class Thresholds:
-    """A chain of conditionals each testing ``limit > of``, read as its limits
-    in order: ``0.002 > Roll ? a : 0.01 > Roll ? b : c`` reads ``[0.002, 0.01]``.
-    The limits must rise, as bands of one draw do."""
-
-    of: str
-
-    def read(self, node: Canon) -> list[float]:
-        limits: list[float] = []
-        while node.kind == "ternary" and len(node.children) == 3:
-            test = node.children[0]
-            if test.kind != "binary" or test.label != ">" or text(test.children[1]) != self.of:
-                raise HoleRefused(f"`{text(test)[:60]}` is not a limit on {self.of}")
-            limits.append(_number(test.children[0]))
-            node = node.children[2]
-        if not limits or limits != sorted(limits):
-            raise HoleRefused(f"limits {limits} on {self.of}, not a rising chain")
-        return limits
-
-    def describe(self) -> str:
-        return f"a rising chain of limits on {self.of}"
 
 
 @dataclass(frozen=True, slots=True)

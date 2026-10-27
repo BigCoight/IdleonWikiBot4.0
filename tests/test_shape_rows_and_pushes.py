@@ -296,7 +296,7 @@ def test_columns_of_one_length_read_as_a_table_of_rows() -> None:
 
 
 def test_a_named_run_holds_a_whole_branch_and_repeated_keys_keep_their_first() -> None:
-    from idleonwikibot.facts.shapes.holes import Keys
+    from idleonwikibot.facts.shapes.gathered import Keys
 
     record, refused = read(
         Pieces(
@@ -311,7 +311,8 @@ def test_a_named_run_holds_a_whole_branch_and_repeated_keys_keep_their_first() -
 
 
 def test_a_chain_of_limits_a_rule_with_its_locals_and_a_closed_list() -> None:
-    from idleonwikibot.facts.shapes.holes import Raw, Thresholds, Words
+    from idleonwikibot.facts.shapes.gathered import Thresholds
+    from idleonwikibot.facts.shapes.holes import Raw, Words
 
     record, refused = read(
         Pieces(

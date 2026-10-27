@@ -28,7 +28,8 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import Block, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Int, Thresholds
+from idleonwikibot.facts.shapes.gathered import Thresholds
+from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
 

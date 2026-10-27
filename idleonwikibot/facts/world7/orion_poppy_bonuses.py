@@ -15,7 +15,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
-from idleonwikibot.facts.shapes.holes import Coefficient, Int, Number
+from idleonwikibot.facts.shapes.gathered import Coefficient
+from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.base import Model
