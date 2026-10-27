@@ -11,11 +11,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.misc.event_minigames import read_event_screen
-from idleonwikibot.facts.misc.event_state import (
-    read_event_names,
-    read_event_status,
-    read_jackpot_pity,
-)
+from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRepo
@@ -92,7 +88,7 @@ def test_the_status_keeps_each_epoch_with_its_comparison() -> None:
     tree = parse(source)
     body = block_body(tree, source, "eventStatus")
     assert body is not None
-    assert read_event_status(body, source) == {
+    assert EVENT_STATUS.read(body, source) == {
         "server_keys": ["CropFun"],
         "epochs": [{"epoch": 1789974000000, "test": "1789974e6>c.asNumber(T[10])"}],
     }
@@ -107,7 +103,7 @@ def test_a_name_branch_of_two_keys_names_both() -> None:
     tree = parse(source)
     body = block_body(tree, source, "RunCodeOfType")
     assert body is not None
-    assert read_event_names(body, source)["names"] == {
+    assert EVENT_NAMES.read(body, source)["names"] == {
         "Event_EndedSentence": "Event_ends",
         "Event_EndedSentence2": "Event_ends",
         "Event_Game_Name": "Singed_Cards",
@@ -123,7 +119,7 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
         "ma.prototype=E(ta.prototype,{_event_OwlEvent:function(){"
         f"{SLOT.format(n=344)}=Math.round({SLOT.format(n=344)}-1)}}}});"
     ).encode()
-    assert read_jackpot_pity(parse(source).root_node, source) == {
+    assert JACKPOT_PITY.read(parse(source).root_node, source) == {
         "starts": [{"value": 59, "set_in": "ActorEvents_266._customBlock_OnPlayStart4"}],
         "counts_down_in": ["ActorEvents_670._event_OwlEvent"],
     }

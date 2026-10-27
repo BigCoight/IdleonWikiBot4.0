@@ -94,7 +94,7 @@ EXCEPTIONS: dict[str, dict[str, int]] = {
         "facts/shapes/cog_roll.py": 1,
         "facts/world3/jewel_cog_roll.py": 1,
         "facts/world3/tiny_cog_bonus.py": 1,
-        "facts/world7/armory_fills.py": 1,
+        "facts/shapes/armory.py": 1,
         "facts/world7/research_grid_fills.py": 2,
         "models/_core/definition.py": 1,
         "repos/account/tome/tome_line_repo.py": 1,

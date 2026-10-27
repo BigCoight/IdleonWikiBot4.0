@@ -10,6 +10,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.misc.talent_bonus_rules import TALENT_BONUS_RULES
 from idleonwikibot.facts.misc.talent_cap_bubble import TALENT_CAP_BUBBLE
 from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
 from idleonwikibot.repos._core.version import Version
@@ -55,13 +56,12 @@ def test_bounds_buffs_and_casts(cut: Callable[..., Version]) -> None:
 
 
 def test_a_bound_on_a_bonus_read_bare_elsewhere_is_not_kept() -> None:
-    from idleonwikibot.facts.misc.talent_bonus_rules import read_talent_bonus_rules
 
     source = (b"function f(){a=Math.min(4,k._customBlock_GetTalentNumber(2,483));b=k._customBlock_GetTalentNumber(1,9);"
               b"c=Math.max(1,k._customBlock_GetTalentNumber(1,9));if(0<k._customBlock_GetTalentNumber(2,483))d=1;"
               b"x._customBlock_AddBuffType(318,360);if(499==e).45>c.randomFloat()?Ye._customBlock_CastAttackofID1(451):"
               b"Ye._customBlock_CastAttackofID1(467)}")
-    record = read_talent_bonus_rules(parse(source).root_node, source)
+    record = TALENT_BONUS_RULES.read(parse(source).root_node, source)
     assert record["bounds"] == {"483": [{"bonus": 2, "most": 4.0}]}
     assert record["partial"] == ["9:1"]
     assert record["buffs"] == {"318": {"seconds": 360.0}}

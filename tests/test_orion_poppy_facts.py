@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world7.mega_rewards import read_mega_rewards
+from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts
@@ -70,7 +70,7 @@ def screen(fill: str) -> bytes:
 
 def test_each_screens_rewards_and_the_last_ones_repeat_are_read() -> None:
     source = screen(f'""+Math.round(10*(3.5+.25*(c.asNumber({ACCOUNT}[279])-12)))/10')
-    record = read_mega_rewards(parse(source).root_node, source)
+    record = MEGA_REWARDS.read(parse(source).root_node, source)
     assert record["orion"] == {
         "kind": "Megafeather",
         "names": ["Maple", "Amethyst"],
@@ -84,7 +84,7 @@ def test_each_screens_rewards_and_the_last_ones_repeat_are_read() -> None:
 def test_a_last_reward_filled_another_way_is_refused() -> None:
     source = screen('""+this._DN1')
     with pytest.raises(FactNotFound):
-        read_mega_rewards(parse(source).root_node, source)
+        MEGA_REWARDS.read(parse(source).root_node, source)
 
 
 def test_has_the_live_tables_figures(cut: Callable[..., Version]) -> None:

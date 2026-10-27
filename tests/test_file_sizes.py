@@ -79,7 +79,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/wiki/update_day.py": 528,
     "idleonwikibot/core/wiki/upload.py": 491,
     "idleonwikibot/facts/enemy/boss_rules.py": 647,
-    "idleonwikibot/facts/item/anvil_recipe_unlocks.py": 700,
+    "idleonwikibot/facts/shapes/anvil_unlocks.py": 630,
     "idleonwikibot/facts/misc/event_minigames.py": 626,
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 456,

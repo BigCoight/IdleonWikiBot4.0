@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
-from idleonwikibot.facts.world2.level_up_gift import read_level_up_gift
+from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'
@@ -95,7 +95,7 @@ def gift(last: str) -> bytes:
 
 def test_the_gift_is_read() -> None:
     source = gift(f'{T}="Quest25"')
-    record = read_level_up_gift(parse(source).root_node, source)
+    record = LEVEL_UP_GIFT.read(parse(source).root_node, source)
     bands = record["bands"]
     assert bands[0] == {"class_level_above": 30.0, "below": 0.0003, "items": ["EquipmentHats21"]}
     assert bands[1] == {"below": 0.32, "skill_level_below": 20.0, "below_then": 0.35, "items": ["PremiumGem"]}
@@ -112,4 +112,4 @@ def test_the_gift_is_read() -> None:
 def test_a_condition_of_another_kind_is_refused() -> None:
     source = gift(f'9==j?{T}="X":{T}="Quest25"')
     with pytest.raises(FactNotFound):
-        read_level_up_gift(parse(source).root_node, source)
+        LEVEL_UP_GIFT.read(parse(source).root_node, source)
