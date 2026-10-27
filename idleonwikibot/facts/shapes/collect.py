@@ -33,6 +33,7 @@ from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
+from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
 from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
@@ -96,6 +97,10 @@ class Collect:
     #: With ``tests``, a match a test guards nowhere refuses the fact, rather
     #: than being no entry.
     guarded: bool = False
+    #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
+    #: under and the other parameters' values that skip it
+    #: (:func:`facts.shapes.dispatch.dispatch_key`).
+    keyed: bool = False
     #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
     #: set, else ``[values, ...]``; None is that itself.
     record: Callable[[Any], Record] | None = field(default=None)
@@ -157,12 +162,19 @@ class Collect:
             remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
             if isinstance(self.by, Behaviour | Method) else {}
         )
+        if self.keyed:
+            listed = [self._keyed(one, root, source) for one in listed]
         entries = [Entry(one, self._group(one, root, prototypes, source)) for one in listed]
         entries = [one for one in entries if one.group is not None or self.by is None]
         if len(entries) < self.least:
             reason = f"; a match refused: {refused[0]}" if refused else ""
             raise FactNotFound(f"{len(entries)} matches, fewer than {self.least}{reason}")
         return entries
+
+    def _keyed(self, match: Found, root: Node, source: bytes) -> Found:
+        at = root.descendant_for_byte_range(match.node.start, match.node.end)
+        key, unless = dispatch_key(at, source) if at is not None else (None, [])
+        return Found(match.node, {**match.values, "key": key, "unless": unless}, match.spans)
 
     def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
         """``match`` with each test's holes added, or None where a test guards it nowhere."""

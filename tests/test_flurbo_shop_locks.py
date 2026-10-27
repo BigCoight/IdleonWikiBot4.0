@@ -13,7 +13,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.dungeons.flurbo_shop_locks import read_flurbo_shop_locks
+from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 
@@ -23,8 +23,10 @@ CHAIN = (f'4>{ROW}?this._DT="Honestly":9>{ROW}?this._DT="Max_Lv_"+Math.round(60+
 
 
 def read(chain: str) -> dict[str, object]:
-    source = f'function f(e){{1==this._DummyNumber?g():{chain}}}'.encode()
-    return read_flurbo_shop_locks(parse(source).root_node, source)
+    # An item the row may buy shows its own line; one it may not, the chain's.
+    own = f'this._DT=""+h.string(a.engine.getGameAttribute("CustomLists").h.DungFlurboShop[0|{ROW}][4])'
+    source = f'function f(e){{1==this._DummyNumber?(g(),{own}):{chain}}}'.encode()
+    return FLURBO_SHOP_LOCKS.read(parse(source).root_node, source)
 
 
 def test_each_arm_is_its_threshold_and_line_a_level_read_as_its_rule() -> None:
@@ -38,7 +40,7 @@ def test_each_arm_is_its_threshold_and_line_a_level_read_as_its_rule() -> None:
 
 
 def test_a_line_built_another_way_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="neither words"):
+    with pytest.raises(FactNotFound, match="none of words, level"):
         read(CHAIN.replace('Math.round(60+10*(' + ROW + '-4))', "g()"))
 
 

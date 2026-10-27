@@ -19,119 +19,41 @@ from __future__ import annotations
 
 from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.extract.code_literals import (
-    literal,
-    strings_equal_to,
-    text_of,
-    unwrapped,
-)
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    Record,
-    exactly_one,
-)
-from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int
-from idleonwikibot.facts.shapes.pattern import matches, pattern
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Bands, OneOf
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
 #: A line of the chain: the chain is the one holding it.
 PENDANT = "You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one."
 
-#: The selected row, and the text the chain sets.
-ROW, TEXT = "this._GenINFO[84]", "this._DT"
-
-#: A level that grows with the row: ``base + step * (row - from)``.
-LEVEL = "$base + (this._GenINFO[84] - $from) * $step"
-
-
-def read_flurbo_shop_locks(root: Node, source: bytes) -> Record:
-    """Each arm's threshold (None for the last) and line.
-
-    Raises:
-        FactNotFound: If the chain is not found once, or an arm is not a test of
-            the row and a line.
-    """
-    found = strings_equal_to(root, PENDANT)
-    exactly_one(found, f"{PENDANT!r}")
-    chain = found[0]
-    while chain.parent is not None and not _tests_row(chain, source):
-        chain = chain.parent
-    # Up through the arms before it: each a test of the row whose alternative holds this one.
-    while True:
-        above = chain.parent
-        while above is not None and above.type == "parenthesized_expression":
-            above = above.parent
-        if above is None or not _tests_row(above, source):
-            break
-        chain = above
-    if not _tests_row(chain, source):
-        raise FactNotFound(f"{PENDANT!r} is in no chain on the row")
-    arms: list[dict[str, object]] = []
-    node = chain
-    while node.type == "ternary_expression":
-        arms.append({"below": _threshold(nodes.field(node, "condition"), source)} | _line(nodes.field(node, "consequence"), source))
-        node = unwrapped(nodes.field(node, "alternative"))
-    arms.append({"below": None} | _line(node, source))
-    return {"arms": arms}
+#: An arm's line: words, or words, a level growing with the row, and more words.
+LINE = OneOf(
+    (
+        ("words", "this._DT = $text", {"text": Text()}),
+        (
+            "level",
+            "this._DT = $text + round($base + (this._GenINFO[84] - $from) * $step) + $after",
+            {"text": Text(), "base": Int(), "from": Int(), "step": Int(), "after": Text()},
+        ),
+    ),
+)
 
 
-def _tests_row(node: Node, source: bytes) -> bool:
-    """Whether a node is an arm of the chain: a conditional testing the row against a threshold."""
-    if node.type != "ternary_expression":
-        return False
-    condition = unwrapped(nodes.field(node, "condition"))
-    return (condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) == ">"
-            and ROW in text_of(nodes.field(condition, "right"), source))
-
-
-def _threshold(condition: Node, source: bytes) -> int:
-    condition = unwrapped(condition)
-    if (condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) == ">"
-            and ROW in text_of(nodes.field(condition, "right"), source)):
-        return int(literal(nodes.field(condition, "left"), source))
-    raise FactNotFound(f"an arm does not test the row: `{text_of(condition, source)[:80]}`")
-
-
-def _line(consequence: Node, source: bytes) -> dict[str, object]:
-    consequence = unwrapped(consequence)
-    if consequence.type != "assignment_expression" or text_of(nodes.field(consequence, "left"), source) != TEXT:
-        raise FactNotFound(f"an arm sets no line: `{text_of(consequence, source)[:80]}`")
-    parts = _joined(nodes.field(consequence, "right"), source)
-    texts = [part for part in parts if part.type == "string"]
-    rounds = [part for part in parts if part.type == "call_expression"]
-    if len(parts) == 1 and texts:
-        return {"text": str(literal(texts[0], source)), "level": None, "after": None}
-    if len(parts) == 3 and parts[0].type == "string" and parts[2].type == "string" and len(rounds) == 1:
-        arguments = nodes.field(rounds[0], "arguments").named_children
-        found = matches(pattern(LEVEL), canonical_of(arguments[0])) if len(arguments) == 1 else []
-        holes = {"base": Int(), "from": Int(), "step": Int()}
-        read = next((values for one in found if (values := _holes(one, holes)) is not None), None)
-        if read is not None:
-            base, step, start = read["base"], read["step"], read["from"]
-            return {"text": str(literal(parts[0], source)), "level": {"base": base, "step": step, "from": start},
-                    "after": str(literal(parts[2], source))}
-    raise FactNotFound(f"a line is neither words nor words with a level: `{text_of(consequence, source)[:120]}`")
-
-
-def _holes(binding: dict[str, Any], holes: dict[str, Int]) -> dict[str, int] | None:
-    try:
-        return {name: holes[name].read(code) for name, code in binding.items()}
-    except HoleRefused:
-        return None
-
-
-def _joined(node: Node, source: bytes) -> list[Node]:
-    """The pieces a ``+`` chain joins, in order."""
-    node = unwrapped(node)
-    if node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "+":
-        return _joined(nodes.field(node, "left"), source) + _joined(nodes.field(node, "right"), source)
-    return [node]
+def _arms(values: dict[str, Any]) -> Record:
+    """Each arm's threshold and line, its level gathered as ``{"base", "step", "from"}``."""
+    return {
+        "arms": [
+            {
+                "below": arm["below"], "text": arm["text"],
+                "level": {"base": arm["base"], "step": arm["step"], "from": arm["from"]} if arm["kind"] == "level" else None,
+                "after": arm.get("after"),
+            }
+            for arm in values["arms"]
+        ]
+    }
 
 
 class FlurboShopLocksRecord(Model):
@@ -145,6 +67,12 @@ FLURBO_SHOP_LOCKS = Fact(
     name="flurbo_shop_locks",
     at=WHOLE_FILE,
     about="the Flurbo shop's line for an item that needs the one before it",
-    read=read_flurbo_shop_locks,
+    read=Pieces(
+        anchor=Literal(PENDANT),
+        # An item the row may buy shows its own line; one it may not, the chain's.
+        pieces=('$_ ? ($$$, this._DT = "" + CustomLists.h.DungFlurboShop[this._GenINFO[84]][4]) : $arms',),
+        holes={"arms": Bands("this._GenINFO[84]", LINE)},
+        record=_arms,
+    ),
     gives=FlurboShopLocksRecord,
 )

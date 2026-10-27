@@ -181,6 +181,23 @@ class Within:
 
 
 @dataclass(frozen=True, slots=True)
+class Is:
+    """Whether the code matches ``pattern``: a form told apart from the others
+    one collection reads (``pow($_, $_)``)."""
+
+    pattern: str
+
+    def read(self, node: Canon) -> bool:
+        # Imported here: the pattern module parses with the shapes' own names.
+        from idleonwikibot.facts.shapes.pattern import matches, pattern
+
+        return bool(matches(pattern(self.pattern), node))
+
+    def describe(self) -> str:
+        return f"whether it is {self.pattern}"
+
+
+@dataclass(frozen=True, slots=True)
 class MemberOf:
     """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
     with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``. With ``numbered``, a
@@ -263,3 +280,37 @@ class Arms:
 
     def describe(self) -> str:
         return f"arms testing {self.tested}"
+
+
+@dataclass(frozen=True, slots=True)
+class Bands:
+    """A conditional chain on one value, ``limit > of ? a : limit2 > of ? b : c``,
+    read as ``[{"below": limit, **arm}, ..., {"below": None, **last}]``, each
+    arm read by ``arm`` (a hole reading a mapping, :class:`OneOf` or
+    :class:`Within`). A test on anything else, or an arm it refuses, refuses."""
+
+    of: str
+    arm: Any
+
+    def read(self, node: Canon) -> list[dict[str, Any]]:
+        return self.read_from(node, b"")
+
+    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+        reading = getattr(self.arm, "read_from", None)
+
+        def arm(code: Canon) -> dict[str, Any]:
+            return dict(reading(code, source) if reading is not None else self.arm.read(code))
+
+        bands: list[dict[str, Any]] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            test, then, node = node.children
+            limit = test.children[0] if test.kind == "binary" and test.label == ">" and len(test.children) == 2 else None  # noqa: PLR2004
+            if limit is None or limit.kind != "num" or self.of not in text(test.children[1]):
+                raise HoleRefused(f"`{text(test)[:60]}` is not a limit on {self.of}")
+            bands.append({"below": int(limit.value) if isinstance(limit.value, float) and limit.value.is_integer() else limit.value, **arm(then)})
+        if not bands:
+            raise HoleRefused(f"`{text(node)[:60]}` is no chain on {self.of}")
+        return [*bands, {"below": None, **arm(node)}]
+
+    def describe(self) -> str:
+        return f"bands of {self.of}"
