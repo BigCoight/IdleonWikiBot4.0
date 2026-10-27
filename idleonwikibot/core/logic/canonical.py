@@ -295,3 +295,12 @@ def unquoted(raw: str) -> str:
 
 def parsed_number(raw: str) -> float:
     return float(parse_number(raw))
+
+
+def and_parts(test: Canon) -> list[Canon]:
+    """A test's value's parts, each part of an ``&&`` on its own."""
+    if test.kind == "seq" and test.children:
+        test = test.children[-1]
+    if test.kind == "binary" and test.label == "&&":
+        return [part for one in test.children for part in and_parts(one)]
+    return [test]
