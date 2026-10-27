@@ -96,12 +96,22 @@ class Terms:
 
 @dataclass(frozen=True, slots=True)
 class Strings:
-    """An array of string literals, read as their values in order."""
+    """An array of string literals, read as their values in order. ``holding``
+    is a text one of them must hold, ``lacking`` one none may: two lists of one
+    screen told apart by what they say."""
+
+    holding: str | None = None
+    lacking: str | None = None
 
     def read(self, node: Canon) -> list[str]:
         if node.kind != "array" or not node.children or any(one.kind != "str" for one in node.children):
             raise HoleRefused(f"`{text(node)[:60]}` is not an array of strings")
-        return [str(one.value) for one in node.children]
+        values = [str(one.value) for one in node.children]
+        if self.holding is not None and not any(self.holding in one for one in values):
+            raise HoleRefused(f"an array with no {self.holding!r}")
+        if self.lacking is not None and any(self.lacking in one for one in values):
+            raise HoleRefused(f"an array with {self.lacking!r}")
+        return values
 
     def describe(self) -> str:
         return "an array of strings"

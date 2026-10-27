@@ -9,6 +9,8 @@ is declared, not computed:
 - **layout**: holes gathered under one name, as a mapping (``("a", "b")``) or a
   list (``["a", "b"]``);
 - **agree**: pairs of holes the code must give one value, the second left out;
+- **as_long**: pairs of list holes the code must give as many entries, one
+  per row of the same table;
 - a :class:`~facts.shapes.holes.Text` with ``split_by`` split on that hole's
   value, which is left out; a :class:`~facts.shapes.scratch.Pushed` with
   ``index`` given its index first.
@@ -47,13 +49,17 @@ def assembled(
     checks: Sequence[str] = (),
     layout: Layout | None = None,
     agree: Sequence[tuple[str, str]] = (),
+    as_long: Sequence[tuple[str, str]] = (),
 ) -> dict[str, Any]:
     """The record from ``values``, as the module docstring lays it out.
 
     Raises:
-        FactNotFound: If two agreeing holes read differently, or a key of a
-            keyed row reads two ways.
+        FactNotFound: If two agreeing holes read differently, two holes of one
+            table differ in length, or a key of a keyed row reads two ways.
     """
+    for first, second in as_long:
+        if len(values[first]) != len(values[second]):
+            raise FactNotFound(f"holes {first} and {second} hold {len(values[first])} and {len(values[second])} entries, wanted as many")
     for first, second in agree:
         if values[first] != values[second]:
             raise FactNotFound(f"holes {first} and {second} read {values[first]!r} and {values[second]!r}, wanted one value")

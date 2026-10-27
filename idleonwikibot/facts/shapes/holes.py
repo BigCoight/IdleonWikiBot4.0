@@ -61,6 +61,18 @@ class Int:
 
 
 @dataclass(frozen=True, slots=True)
+class Ordinal:
+    """A whole number the code counts from 0, read as counted from 1: the
+    first tier, rank or row is 1."""
+
+    def read(self, node: Canon) -> int:
+        return Int(0).read(node) + 1
+
+    def describe(self) -> str:
+        return "a whole number from 0, read from 1"
+
+
+@dataclass(frozen=True, slots=True)
 class Number:
     """Any number, read as a float, from ``low`` to ``high`` where the game's
     code fixes them, both included; a bound left None is no bound."""

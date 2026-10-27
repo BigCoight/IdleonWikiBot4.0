@@ -255,3 +255,23 @@ def test_exactly_one_gives_the_item_and_words_the_refusal_with_what_it_matched()
         exactly_one([7, 3], "the cap")
     with pytest.raises(FactNotFound, match=r"^the cap matched 0 times, wanted 1$"):
         exactly_one([], "the cap")
+
+
+def test_lists_told_apart_by_content_must_be_as_long_and_an_ordinal_counts_from_one() -> None:
+    from idleonwikibot.facts.shapes.composite import Strings
+    from idleonwikibot.facts.shapes.holes import Ordinal
+
+    def lists(texts: str) -> tuple[Any, dict[str, str]]:
+        return read(
+            Pieces(
+                pieces=("$titles[Pick[$at]]", "$texts[Pick[$at]]"),
+                holes={"titles": Strings(lacking="{"), "texts": Strings(holding="{"), "at": Ordinal()},
+                as_long=(("titles", "texts"),),
+            ),
+            f'f(){{q=["A","B"][Pick[0]];r=[{texts}][Pick[0]]}}',
+        )
+
+    assert lists('"a{","b{"')[0] == {"titles": ["A", "B"], "texts": ["a{", "b{"], "at": 1}
+    record, refused = lists('"a{"')
+    assert record == {}
+    assert "wanted as many" in refused["probe"]

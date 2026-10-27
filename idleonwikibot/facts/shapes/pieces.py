@@ -141,6 +141,8 @@ class Pieces:
     layout: Layout = field(default_factory=dict)
     #: Pairs of holes the code must give one value; the second is left out.
     agree: tuple[tuple[str, str], ...] = ()
+    #: Pairs of list holes the code must give as many entries (:mod:`facts.shapes.record`).
+    as_long: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
@@ -148,9 +150,9 @@ class Pieces:
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
-        named_here = {*self.checks, *(m for members in self.layout.values() for m in members), *(n for pair in self.agree for n in pair)}
+        named_here = {*self.checks, *(m for members in self.layout.values() for m in members), *(n for pair in (*self.agree, *self.as_long) for n in pair)}
         if named_here - set(self.holes):
-            raise ValueError(f"checks, layout or agree name {sorted(named_here - set(self.holes))}, which are not holes")
+            raise ValueError(f"checks, layout, agree or as_long name {sorted(named_here - set(self.holes))}, which are not holes")
         for piece in self.pieces:
             if isinstance(piece, Each) and piece.arms is not None and piece.arms not in holes_in(pattern(piece.pattern)):
                 raise ValueError(f"arms names {piece.arms}, which is not a hole of {piece.pattern!r}")
@@ -192,7 +194,7 @@ class Pieces:
             for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
         ]
         rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]
-        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree)
+        return assembled(values, self.holes, rows, self.checks, self.layout, self.agree, self.as_long)
 
     def found(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> list[Found]:
         """Each piece's one match, in order.
