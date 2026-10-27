@@ -64,11 +64,6 @@ from idleonwikibot.core.wiki.animation_files import wiki_file_of
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import CHEST, Source
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
-from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
-from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
-from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.enemy import Enemy
@@ -82,17 +77,23 @@ from idleonwikibot.repos._core.overrides import (
     worlds,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules as EnemyRulesRepository
+from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.enemies.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.enemies.scene_spawn_facts import SceneSpawnFacts
+from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.talents.classes.class_drops_facts import ClassDropsFacts
 from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
 from idleonwikibot.repos.world_6.compass.compass_rules import CompassRules
+from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
+    WindwalkerRulesFacts,
+)
 from idleonwikibot.repos.world_6.royal_armory.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.repos.world_6.royal_armory.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
@@ -286,9 +287,9 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
     roll skips; `TempestDropsFacts` holds the Wind Walker's dust, bow, ring and
     medallion rules.
     """
-    classes = source.repo(published(CLASS_DROPS)).row()
-    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
-    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
+    classes = source.repo(ClassDropsFacts).row()
+    tempest = source.repo(EnemyRulesRepository).only(TempestDropsFacts)
+    rules = source.repo(EnemyRulesRepository).only(EnemyRulesFacts)
     coins = _coins(enemy)
     if classes is None or tempest is None or coins is None:
         return []
@@ -359,8 +360,8 @@ def parchment_drops(key: str, source: Source) -> list[dict[str, Any]]:
 def _stats(
     attack: float | None, health: float, defence: float | None, exp: float | None, source: Source
 ) -> dict[str, Any]:
-    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
-    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
+    tempest = source.repo(EnemyRulesRepository).only(TempestDropsFacts)
+    rules = source.repo(EnemyRulesRepository).only(EnemyRulesFacts)
     return {
         "attack": attack,
         "health": health,
@@ -386,7 +387,7 @@ def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
 
     Empty where the build predates the boss rules.
     """
-    rules = source.repo(published(BOSS_RULES)).row()
+    rules = source.repo(BossRulesFacts).row()
     if rules is None:
         return {}, set()
     details = source.repo(BossDetailRepo)
@@ -418,8 +419,8 @@ def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
 
 
 def _weakness(coins: float | None, source: Source) -> str | None:
-    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
-    rules = source.repo(CompassRules).only(published(WINDWALKER_RULES))
+    tempest = source.repo(EnemyRulesRepository).only(TempestDropsFacts)
+    rules = source.repo(CompassRules).only(WindwalkerRulesFacts)
     if coins is None or tempest is None or rules is None or not rules.elements:
         return None
     return str(rules.elements[tempest.weakness(coins) % len(rules.elements)])
@@ -427,7 +428,7 @@ def _weakness(coins: float | None, source: Source) -> str | None:
 
 def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """Every fighting monster's row, and the shared tables' rows by table."""
-    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
+    rules = source.repo(EnemyRulesRepository).only(EnemyRulesFacts)
     # Every monster that fights, and every other one that drops anything (skill
     # nodes, colosseum chests): the shared tables' sources are all of them.
     fought = [

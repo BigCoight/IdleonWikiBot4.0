@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
     AlchemyRules as AlchemyRulesModel,
 )
 from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
+    AlchemyLevelUpGiftFacts,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts_row import AlchemyRulesFacts
 
 #: The one row's key: the primary's.
 KEY = "alchemy"
@@ -17,7 +18,7 @@ KEY = "alchemy"
 class AlchemyRules(Combined[AlchemyRulesModel]):
     """Alchemy's constants: unlock and vial rules, and the level-up gift. One row, under the primary's key."""
 
-    primary = published(ALCHEMY_RULES)
+    primary = AlchemyRulesFacts
     joins = (
-        Join(published(LEVEL_UP_GIFT), key=KEY),
+        Join(AlchemyLevelUpGiftFacts, key=KEY),
     )

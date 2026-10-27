@@ -14,14 +14,15 @@ from __future__ import annotations
 from idleonwikibot.core.wiki.cost_formula import floored_below, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.zenith_market.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.models.world_7.zenith_market.zenith_market_upgrade import (
     ZenithMarketUpgrade,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
+    ZenithMarketCostFacts,
+)
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
 )
@@ -49,7 +50,7 @@ class ZenithMarket(Subject):
 
     def rule(self) -> ZenithMarketCost | None:
         """The market's pricing rule; None on a build that has none."""
-        return self.source.repo(published(ZENITH_MARKET_COST)).row()
+        return self.source.repo(ZenithMarketCostFacts).row()
 
     def cost_formula(self, one: ZenithMarketUpgrade) -> str | None:
         found = self.rule()

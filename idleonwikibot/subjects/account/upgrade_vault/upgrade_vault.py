@@ -30,19 +30,19 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES, VAULT_MOST_RULE
 from idleonwikibot.facts.world7.table_rules import GLIMBO_COST
 from idleonwikibot.models._core.max_level_rules import VaultMax, VaultMost
 from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
     VaultMostUpgradeRepo,
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
+from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
     MineheadGlimboTradeRepo,
 )
@@ -98,12 +98,12 @@ VAULT_MAX = "Summoning.VaultUpgMaxLV"
 
 
 def _vault_rule(source: Source) -> VaultMax | None:
-    rules = source.repo(published(MAX_LEVEL_RULES)).row()
+    rules = source.repo(MaxLevelRulesFacts).row()
     return rules.vault if rules is not None else None
 
 
 def _most_rule(source: Source) -> VaultMost | None:
-    return source.repo(published(VAULT_MOST_RULE)).row()
+    return source.repo(VaultMostFacts).row()
 
 
 def _most_upgrades(source: Source) -> set[int]:

@@ -9,12 +9,11 @@ first's notes; the opal string's chance shrinks by ``opal_base`` with each opal 
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 
 class HarpRulesRecord(Model):
@@ -36,5 +35,4 @@ HARP_RULES = Fact(
         holes={"divisor": Int(2, 100), "opal_base": Chance()},
     ),
     gives=HarpRulesRecord,
-    publish=OneRow("harp", place=Place("The Caverns", "The Harp")),
 )

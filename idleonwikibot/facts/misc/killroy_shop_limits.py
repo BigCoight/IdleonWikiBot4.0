@@ -8,12 +8,11 @@ The screen refuses offer 5 (ten Arcade balls) once its weekly count reaches the 
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 
 class KillroyShopLimitRecord(Model):
@@ -38,5 +37,4 @@ KILLROY_SHOP_LIMITS = Fact(
         holes={"offer": Int(0, 99), "limit": Int(1, 9999), "slot": Int(0, 9999)},
     ),
     gives=KillroyShopLimitRecord,
-    publish=OneRow("limits", place=Place("Killroy")),
 )

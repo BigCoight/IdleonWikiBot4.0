@@ -28,7 +28,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, Name
@@ -38,7 +37,6 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
-from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's level, as the rules read it.
 LV = "OptionsListAccount[round($_ + 427)]"
@@ -161,5 +159,4 @@ CORAL_RULES = Fact(
         record=_record,
     ),
     gives=CoralRules,
-    publish=OneRow("coral", place=Place("Coral Reef")),
 )

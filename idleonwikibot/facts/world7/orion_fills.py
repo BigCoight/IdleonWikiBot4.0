@@ -16,12 +16,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_1.orion.orion_fills import OrionFills
-from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -53,5 +52,4 @@ ORION_FILLS = Fact(
         record=_record,
     ),
     gives=OrionFills,
-    publish=OneRow("orion", place=Place("Orion")),
 )

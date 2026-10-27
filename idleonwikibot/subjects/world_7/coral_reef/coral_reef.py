@@ -41,16 +41,13 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.game_math import GAME_MATH
-from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import (
     CORAL_RULE,
-    MENAGERIE_MAX_LEVELS,
 )
 from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
@@ -72,11 +69,15 @@ from idleonwikibot.repos.world_7.coral_reef.coral_reef_fish_repo import CoralRee
 from idleonwikibot.repos.world_7.coral_reef.coral_reef_upgrade_repo import (
     CoralReefUpgradeRepo,
 )
+from idleonwikibot.repos.world_7.coral_reef.coral_rules_facts import CoralRulesFacts
 from idleonwikibot.repos.world_7.coral_reef.dancing_coral.dancing_coral_upgrade_repo import (
     DancingCoralUpgradeRepo,
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
     MenagerieRules,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts import (
+    MenagerieMaxLevelsFacts,
 )
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
@@ -123,7 +124,7 @@ def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
 
 def _corals(source: Source) -> list[dict[str, Any]]:
     fills = source.repo(CoralReefFillFacts).as_list
-    unlocks = source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
+    unlocks = source.repo(MenagerieRules).only(MenagerieMaxLevelsFacts)
     raised = unlocks.rules.get(CORAL_RULE) if unlocks is not None else None
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
@@ -142,9 +143,9 @@ def _corals(source: Source) -> list[dict[str, Any]]:
                       if fill.coral == at and (drawn := fitted_curve(fill.curve)) is not None},
         }
         if at == PILLAR:
-            unlocks = [u for u in source.repo(SneakingUpgradeRepo).as_list if u.coral_level_required]
+            pillar = [u for u in source.repo(SneakingUpgradeRepo).as_list if u.coral_level_required]
             row["levels"] = [{"level": u.coral_level_required, "upgrade": spaced(u.name)}
-                             for u in sorted(unlocks, key=lambda u: u.coral_level_required or 0)]
+                             for u in sorted(pillar, key=lambda u: u.coral_level_required or 0)]
         if at == ANEMONE:
             bonuses = source.repo(TomeEpilogueBonusRepo).as_list[: int(one.max_level)]
             row["levels"] = [{"level": n + 1, "bonus": str(b.bonus)} for n, b in enumerate(bonuses)]
@@ -164,7 +165,7 @@ def _fish(source: Source) -> list[dict[str, Any]]:
 
 
 def _kid(source: Source) -> list[dict[str, Any]]:
-    rules = source.repo(published(CORAL_RULES)).row()
+    rules = source.repo(CoralRulesFacts).row()
     return [
         _with_cost({"index": one.index, "text": spaced(one.description), **kid_rules(rules, one.index),
                     **_swapped(source, one.index, str(one.description))})
@@ -188,7 +189,7 @@ def _swapped(source: Source, index: int, text: str) -> dict[str, Any]:
 
 
 def _dancing(source: Source) -> list[dict[str, Any]]:
-    rules = source.repo(published(CORAL_RULES)).row()
+    rules = source.repo(CoralRulesFacts).row()
     return [
         {"index": one.index, "cost": one.cost, "text": spaced(one.bonus),
          "perLevel": one.bonus_per_level, "curve": curve("add", per=one.bonus_per_level),
@@ -261,7 +262,7 @@ class CoralReef(Subject):
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises a coral's max level past its own (:mod:`core.wiki.max_levels`), where a build has it."""
-        unlocks = self.source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
+        unlocks = self.source.repo(MenagerieRules).only(MenagerieMaxLevelsFacts)
         if unlocks is None or CORAL_RULE not in unlocks.rules:
             # A build before the Menagerie raises nothing: the entry is there, empty.
             return {"coral": None}
@@ -280,7 +281,7 @@ class CoralReef(Subject):
         return coral_file(int(one["index"]))
 
     def _singularity_from(self) -> int | None:
-        rules = self.source.repo(published(CORAL_RULES)).row()
+        rules = self.source.repo(CoralRulesFacts).row()
         return None if rules is None else rules.kid_singularity_from
 
     def kid_rows(self) -> list[dict[str, Any]]:
@@ -308,7 +309,7 @@ class CoralReef(Subject):
         helpers = needs(kid.rules(GAME_MATH), "the game_math_rules code fact")
         stat = needs(self.source.repo(StatBonusRepo).get(TRANSMUTE_BASE), "the Transmute's base in the bonus flow")
         grant = stat.grants[0]
-        coral = needs(self.source.repo(published(CORAL_RULES)).row(), "the coral_rules code fact")
+        coral = needs(self.source.repo(CoralRulesFacts).row(), "the coral_rules code fact")
         per = needs(coral.kid_bonuses[int(grant.key)].per, "the Transmute base upgrade's amount a level")
         raised = grant.term.replace("'", '"').replace(", ", ",")
 

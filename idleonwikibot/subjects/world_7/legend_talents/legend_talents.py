@@ -30,13 +30,11 @@ from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
     LegendTalentFill,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo import (
     LegendTalentFillRepo,
 )
@@ -46,6 +44,9 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import
 )
 from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
     ResearchGridBonusRepo,
+)
+from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
+    ResearchGridFillsFacts,
 )
 from idleonwikibot.subjects.world_7.research.research import UNUSED_SQUARE
 
@@ -68,7 +69,7 @@ GRID_ANCHOR = "research-grid"
 
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     """Each talent a Research Grid square raises, by the talent's place in the game's list."""
-    grid = source.repo(published(RESEARCH_GRID_FILLS)).row()
+    grid = source.repo(ResearchGridFillsFacts).row()
     if grid is None:
         return {}
     squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}
@@ -100,7 +101,7 @@ def _menagerie_unlocks(source: Source) -> dict[int, str]:
 
 def _menagerie_extra(source: Source) -> tuple[dict[int, int], str]:
     """The Max LV each talent gains from the Menagerie, and the unlock's text."""
-    grid = source.repo(published(RESEARCH_GRID_FILLS)).row()
+    grid = source.repo(ResearchGridFillsFacts).row()
     given = grid.menagerie_legend_talents if grid is not None else None
     if given is None:
         return {}, ""

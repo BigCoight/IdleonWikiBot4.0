@@ -35,15 +35,13 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
-from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -54,6 +52,9 @@ from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
     CompassUpgradeFillRepo,
 )
 from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import GROUPS
+from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
+    WindwalkerRulesFacts,
+)
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"
@@ -70,7 +71,7 @@ def dust_name(items: ItemRepo, kind: int) -> str:
 
 def _lists(source: Source) -> dict[str, Any]:
     """The abominations, the Compass and the Tempest drops, as the module reads them."""
-    rules = source.repo(CompassRules).only(published(WINDWALKER_RULES))
+    rules = source.repo(CompassRules).only(WindwalkerRulesFacts)
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
     titans = source.repo(CompassTitanRepo).as_list
@@ -286,7 +287,7 @@ def _item(items: ItemRepo, key: str) -> dict[str, str]:
 
 def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
     """Each fighting monster's Tempest drops, by world, in the game's order."""
-    tempest = source.repo(EnemyRules).only(published(TEMPEST_DROPS))
+    tempest = source.repo(EnemyRules).only(TempestDropsFacts)
     if tempest is None or rules is None:
         return None
     worlds: dict[str, list[dict[str, Any]]] = {}

@@ -11,14 +11,11 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
-from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
-from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.world_3.construction.tiny_cog_roll_facts import TinyCogRollFacts
 from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
@@ -27,6 +24,10 @@ from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
 )
 from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
     SailingShipFrameFacts,
+)
+from idleonwikibot.repos.world_7.coral_reef.coral_rules_facts import CoralRulesFacts
+from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
+    ResearchGridFillsFacts,
 )
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     ClamworksUpgradeRepo,
@@ -38,7 +39,7 @@ def rows(cut_source: Source, repository: type[Repository]) -> list:  # type: ign
 
 
 def test_the_tiny_cog_loop_limit_is_nine_plus_a_menagerie_unlock(cut_source: Source) -> None:
-    roll = cut_source.repo(published(TINY_COG_ROLL)).row()
+    roll = cut_source.repo(TinyCogRollFacts).row()
     assert roll is not None
     assert (roll.climbs, roll.climb_unlock, roll.tier_cap) == (9, 21, 10)
     assert len(roll.tier_chances()) == 11
@@ -54,7 +55,7 @@ def test_the_unlock_adds_a_climb_and_every_chance_sums_to_one() -> None:
 
 
 def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_changes_nothing(cut_source: Source) -> None:
-    roll = cut_source.repo(published(TINY_COG_ROLL)).row()
+    roll = cut_source.repo(TinyCogRollFacts).row()
     assert roll is not None
     assert roll.tier_chances(bonus=20)[10] == pytest.approx(1 / 2560)
     most = roll.tier_chances(bonus=100 * roll.start_cap)
@@ -81,7 +82,7 @@ def test_the_clamworks_names_run_over_both_pages(cut_source: Source) -> None:
 
 
 def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menagerie_rule(cut_source: Source) -> None:
-    fills = cut_source.repo(published(RESEARCH_GRID_FILLS)).row()
+    fills = cut_source.repo(ResearchGridFillsFacts).row()
     assert fills is not None and fills.menagerie_legend_talents is not None
     assert sorted(fills.legend_talents) == ["130", "131", "132", "152"]
     assert fills.menagerie_legend_talents.unlock == 19
@@ -90,7 +91,7 @@ def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menageri
 
 
 def test_the_coral_kid_has_twelve_upgrades_each_with_a_cost_and_a_bonus(cut_source: Source) -> None:
-    rules = cut_source.repo(published(CORAL_RULES)).row()
+    rules = cut_source.repo(CoralRulesFacts).row()
     assert rules is not None
     assert len(rules.kid_bonuses) == len(rules.kid_level_growth) == len(rules.kid_cost_bases) == 12
     assert rules.kid_cost_bases[6:] == [1, 9, 121, 2197, 28561, 759375]

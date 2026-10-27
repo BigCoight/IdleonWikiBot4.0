@@ -18,6 +18,7 @@ from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts.misc.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
 from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import (
     UpgradeVault,
     total_cost,
@@ -94,15 +95,13 @@ def test_what_raises_each_upgrade_agrees_with_the_upgrades_none_of_it_reaches(ne
 
 
 def test_the_most_rule_lists_upgrades_the_vault_holds(newest: Callable[[], Version]) -> None:
-    from idleonwikibot.facts.misc.max_level_rules import VAULT_MOST_RULE
-    from idleonwikibot.repos._core.published import published
     from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
         UPGRADES,
         VaultMostUpgradeRepo,
     )
 
     source = Source.for_version(newest())
-    rule = source.repo(published(VAULT_MOST_RULE)).row()
+    rule = source.repo(VaultMostFacts).row()
     if rule is None:
         pytest.skip("the newest build's facts were read before vault_most_rule")
     assert rule.list == UPGRADES

@@ -21,13 +21,12 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
+from idleonwikibot.repos.world_1.orion.orion_fills_facts import OrionFillsFacts
 from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import OrionUpgradeRepo
 
 #: ``OwlCost``, read with an upgrade's level (``OptionsListAccount[254 + t]``) as ``L``.
@@ -73,7 +72,7 @@ class Orion(Subject):
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         """Each upgrade in the game's order, with what the screen fills its marks with."""
-        fills = self.source.repo(published(ORION_FILLS)).row()
+        fills = self.source.repo(OrionFillsFacts).row()
         out = []
         for key, one in self.source.repo(OrionUpgradeRepo).items():
             at = int(key)

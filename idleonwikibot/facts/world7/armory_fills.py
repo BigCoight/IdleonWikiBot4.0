@@ -36,7 +36,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal
@@ -48,7 +47,6 @@ from idleonwikibot.models.world_6.royal_armory.armory_fills import (
     ArmoryFills,
     MarbleDrops,
 )
-from idleonwikibot.repos._core.places import Place
 
 #: The row a drawn shelf holds, as the chain tests it.
 ROW = "CustomLists.h.Research[43][round(this._GenINFO[196] + $_)]"
@@ -213,7 +211,6 @@ ARMORY_FILLS = Fact(
     about="what the Royal Armory's upgrade texts are filled with",
     read=read_armory_fills,
     gives=ArmoryFills,
-    publish=OneRow("armory", place=Place("Royal Armory")),
 )
 
 
@@ -239,5 +236,4 @@ MARBLE_DROPS = Fact(
         for factor, scale in (("", {}), ("$scale * ", {"scale": Number(0, 1000)}))
     )),
     gives=MarbleDrops,
-    publish=OneRow("marbles", place=Place("Royal Armory")),
 )

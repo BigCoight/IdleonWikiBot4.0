@@ -19,10 +19,9 @@ from idleonwikibot.core.wiki import draft_guess, draft_schema, draft_source, sub
 from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, SubjectDraft, TableDraft
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.repos._core import registry
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 
 
 class Scale(BaseModel):
@@ -172,9 +171,9 @@ def test_a_table_refuses_an_option_a_table_does_not_take(known: None) -> None:
 
 
 def test_a_fact_repository_is_written_as_the_subjects_read_one() -> None:
-    reference, imports = draft_source.repo_reference(published(BOSS_RULES))
-    assert reference == "published(BOSS_RULES)"
-    assert "from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES" in imports
+    reference, imports = draft_source.repo_reference(BossRulesFacts)
+    assert reference == "BossRulesFacts"
+    assert imports == ["from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts"]
 
 
 def test_a_subject_name_is_a_class_name() -> None:

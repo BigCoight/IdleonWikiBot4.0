@@ -17,12 +17,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation
-from idleonwikibot.repos._core.places import Place
 
 SLOT = "this._GenINFO[102][i]"
 
@@ -64,5 +63,4 @@ LAB_ROTATION = Fact(
         record=_record,
     ),
     gives=LabRotation,
-    publish=OneRow("lab_rotation", place=Place("Laboratory")),
 )

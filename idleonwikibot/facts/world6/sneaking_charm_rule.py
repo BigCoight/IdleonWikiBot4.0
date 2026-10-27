@@ -16,12 +16,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_6.sneaking.sneaking_rules import SneakingRules
-from idleonwikibot.repos._core.places import Place
 
 #: A charm's level, and one column of its ``NjEQ`` row.
 LEVEL = "Ninja[$charm][1]"
@@ -56,5 +55,4 @@ SNEAKING_CHARM_RULE = Fact(
         record=_record,
     ),
     gives=SneakingRules,
-    publish=OneRow("sneaking", place=Place("Sneaking")),
 )

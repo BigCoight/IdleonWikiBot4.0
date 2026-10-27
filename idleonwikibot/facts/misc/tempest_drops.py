@@ -40,7 +40,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.core.extract.rule_expressions import find_branch
@@ -50,7 +49,6 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Within
 from idleonwikibot.facts.shapes.links import keyed_links, kind_rule, merged, read_on
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops
-from idleonwikibot.repos._core.places import Place
 
 #: The dispatch function every rule here is a branch of.
 BLOCK = "Windwalker"
@@ -170,5 +168,4 @@ TEMPEST_DROPS = Fact(
     about="what a monster drops in Tempest Form: dust, weapon and ring by its coins, and each drop's chance",
     read=read_tempest_drops,
     gives=TempestDrops,
-    publish=OneRow("tempest", place=Place("Enemies")),
 )

@@ -47,7 +47,6 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models._core.types import GameText, spaced
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
@@ -55,12 +54,12 @@ from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
 )
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world_7.jelly_operation.jelly_fever_facts import JellyFeverFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
     JellyObstructionRepo,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_fill_repo import (
     JellyUpgradeFillRepo,
 )
@@ -324,7 +323,7 @@ class JellyOperator(Subject):
     cellLevels = Table("cell_level_table_rows", key="level", values="box_values")
 
     def _rules(self) -> JellyRules | None:
-        return self.source.repo(published(JELLY_RULES)).row()
+        return self.source.repo(JellyRulesFacts).row()
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``only=`` (the upgrades whose levels to draw) is ``upgrade=``."""

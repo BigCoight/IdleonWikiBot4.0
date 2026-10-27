@@ -11,13 +11,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import Branch, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import Branch, Fact, Record
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Strings
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )
-from idleonwikibot.repos._core.places import Place
 
 
 def _group(listed: list[str]) -> list[int]:
@@ -53,5 +52,4 @@ MENAGERIE_COST_GROWTH = Fact(
         record=_record,
     ),
     gives=MenagerieCostGrowth,
-    publish=OneRow("menagerie", place=Place("Luminous Menagerie")),
 )

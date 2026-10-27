@@ -41,12 +41,11 @@ from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
@@ -72,7 +71,7 @@ def _bosses(source: Source, monsters: Any) -> dict[int, list[str]]:
     """
     details = source.repo(BossDetailRepo).as_list
     out: dict[int, list[str]] = {}
-    for rules in source.repo(published(BOSS_RULES)).as_list:
+    for rules in source.repo(BossRulesFacts).as_list:
         first = 0
         for fight in sorted(rules.fights, key=lambda one: one.boss):
             at, first = first, first + fight.difficulties

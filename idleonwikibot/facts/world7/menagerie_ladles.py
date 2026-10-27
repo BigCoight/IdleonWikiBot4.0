@@ -14,14 +14,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_ladles import (
     MenagerieLadles,
 )
-from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -42,5 +41,4 @@ MENAGERIE_LADLES = Fact(
         record=_record,
     ),
     gives=MenagerieLadles,
-    publish=OneRow("menagerie", place=Place("Luminous Menagerie")),
 )

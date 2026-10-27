@@ -14,13 +14,14 @@ from typing import Any
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.plumbing.server.leaderboard_history import LeaderboardHistory
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.account.tournament.tournament_division_repo import (
     TournamentDivisionRepo,
+)
+from idleonwikibot.repos.account.tournament.tournament_raid_names_record_facts import (
+    TournamentRaidNamesRecordFacts,
 )
 from idleonwikibot.repos.plumbing.server.leaderboard_history_repo import (
     LeaderboardHistoryRepo,
@@ -94,7 +95,7 @@ class Leaderboards(Subject):
     @functools.cached_property
     def _names(self) -> dict[str, str]:
         found = {f"T{one.index}": one.name for one in self.source.repo(TournamentDivisionRepo).as_list}
-        raids = self.source.repo(published(TOURNAMENT_RAID_NAMES)).row()
+        raids = self.source.repo(TournamentRaidNamesRecordFacts).row()
         for index, label in enumerate(raids.labels if raids else []):
             found[f"R{index}"] = label.title()
         return found

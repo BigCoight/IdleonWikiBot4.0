@@ -18,9 +18,8 @@ None else row.scaling.x1``, so a record no kind can publish as it stands is
 drawn without a hand method, and a row without the record has no value there.
 Inside a ``list_of``'s ``each`` a field names the entry's own field.
 
-A table over a fact's own repository (``<Model>Facts``, made by
-``repos.published``) is written ``Table(published(<FACT>), ...)``, as the
-subjects read one; the class has no module of its own to import it from.
+A table over a fact's own repository (``<Model>Facts``, a
+``repos._core.published.OneRowFacts``) names its class like any other.
 
 **A draft refuses what it cannot make**: an unknown kind or option, a missing
 required option, a value of the wrong type, each a ``ValueError`` naming the

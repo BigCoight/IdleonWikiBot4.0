@@ -27,7 +27,6 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.core.logic.canonical import Canon, text
@@ -35,7 +34,6 @@ from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
-from idleonwikibot.repos._core.places import Place
 
 SKIP = (
     "GetTalentNumber(1, $talent) > $_ && TalentEnh($enhanced) > $_ && $chance > random.randomFloat()"
@@ -134,5 +132,4 @@ KILL_TIME = Fact(
     about="kills that hand time to another screen through an enhanced talent, and what that screen spends it on",
     read=read_kill_time,
     gives=KillTime,
-    publish=OneRow("kills", place=Place("Breeding")),
 )

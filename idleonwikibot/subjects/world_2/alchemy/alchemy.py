@@ -34,11 +34,8 @@ from idleonwikibot.core.wiki.curves import scaling_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
@@ -52,8 +49,12 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.bubble_cap_facts import (
     BubbleCapFacts,
 )
+from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
+    AlchemyLevelUpGiftFacts,
+)
 from idleonwikibot.repos.world_2.alchemy.alchemy_rules import AlchemyRules
 from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import AlchemyShopRewardFacts
+from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts_row import AlchemyRulesFacts
 from idleonwikibot.repos.world_2.alchemy.alchemy_vial_level_repo import (
     AlchemyVialLevelRepo,
 )
@@ -239,7 +240,7 @@ def _band(items: ItemRepo, skills: list[str], band: dict[str, Any]) -> dict[str,
 
 
 def gift(source: Source) -> dict[str, Any] | None:
-    found = source.repo(AlchemyRules).only(published(LEVEL_UP_GIFT))
+    found = source.repo(AlchemyRules).only(AlchemyLevelUpGiftFacts)
     if found is None:
         return None
     items = source.repo(ItemRepo)
@@ -257,7 +258,7 @@ def gift(source: Source) -> dict[str, Any] | None:
 
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """The cauldrons, the shop, the vials, the sigils and the gift."""
-    rules = source.repo(AlchemyRules).only(published(ALCHEMY_RULES))
+    rules = source.repo(AlchemyRules).only(AlchemyRulesFacts)
     bubbles = cauldrons(source)
     longest = max((len(rows) for rows in bubbles.values()), default=0)
     return {

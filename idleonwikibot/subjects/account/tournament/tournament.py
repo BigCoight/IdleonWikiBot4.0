@@ -20,17 +20,18 @@ from typing import Any
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
     TournamentRaidLineup,
 )
 from idleonwikibot.models.plumbing.server.tournament_raid_loot import TournamentRaidLoot
 from idleonwikibot.models.plumbing.server.tournament_season import TournamentSeason
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.account.tournament.tournament_division_repo import (
     TournamentDivisionRepo,
+)
+from idleonwikibot.repos.account.tournament.tournament_raid_names_record_facts import (
+    TournamentRaidNamesRecordFacts,
 )
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.server.tournament_division_points_repo import (
@@ -143,7 +144,7 @@ class Tournament(Subject):
     @functools.cached_property
     def _raids(self) -> list[dict[str, Any]]:
         """Each difficulty's label and raid name, easiest first."""
-        names = self.source.repo(published(TOURNAMENT_RAID_NAMES)).row()
+        names = self.source.repo(TournamentRaidNamesRecordFacts).row()
         if names is None:
             return []
         return [

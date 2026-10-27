@@ -30,7 +30,6 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.facts.world7.table_rules import SNEAKING_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.sneaking.sneaking_item import (
@@ -44,7 +43,6 @@ from idleonwikibot.models.world_6.sneaking.sneaking_item import (
 )
 from idleonwikibot.models.world_6.sneaking.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world_4.laboratory.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo import LabJewelRepo
@@ -66,6 +64,7 @@ from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_loot_repo import (
 from idleonwikibot.repos.world_6.sneaking.sneaking_mastery_scaling_facts import (
     SneakingMasteryScalingFacts,
 )
+from idleonwikibot.repos.world_6.sneaking.sneaking_rules_facts import SneakingRulesFacts
 from idleonwikibot.repos.world_6.sneaking.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world_6.sneaking.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.subjects.world_5.sailing.sailing import (
@@ -226,7 +225,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     )
     items = source.repo(SneakingItemRepo).items()
     gear = dict(items)
-    rules = source.repo(published(SNEAKING_CHARM_RULE)).row()
+    rules = source.repo(SneakingRulesFacts).row()
     # The gemstones' labels, in the gemstones' order, as the collection draws them.
     rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
     labels = list(rando.elements) if rando is not None else []

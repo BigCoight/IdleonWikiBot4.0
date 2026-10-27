@@ -23,11 +23,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
-from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
-from idleonwikibot.facts.world7.menagerie_max_levels import MENAGERIE_MAX_LEVELS
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     top_tier_times,
 )
@@ -39,6 +37,9 @@ from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
     MenagerieRules,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts import (
+    MenagerieMaxLevelsFacts,
 )
 
 #: The fields a row holds its most levels in, as the export writes them.
@@ -171,8 +172,8 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
     A source whose row the build does not hold (code ahead of the data) is
     left out and listed in ``unread``, and reported as a problem.
     """
-    rules = needs(source.repo(published(MAX_LEVEL_RULES)).row(), "the max_level_rules code fact")
-    unlocks = source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
+    rules = needs(source.repo(MaxLevelRulesFacts).row(), "the max_level_rules code fact")
+    unlocks = source.repo(MenagerieRules).only(MenagerieMaxLevelsFacts)
     held = {**rules.rules, **(unlocks.rules if unlocks is not None else {})}[rule]
     sources, unread = drawn_calls(source, rule, held.sources)
     if unread:

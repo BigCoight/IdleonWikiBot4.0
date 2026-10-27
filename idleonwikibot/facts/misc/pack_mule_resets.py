@@ -16,14 +16,12 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.places import Place
 
 #: The task, as ``TaskProgress(world, task, ...)`` names it.
 WORLD, TASK = 0, 4
@@ -58,5 +56,4 @@ PACK_MULE_RESETS = Fact(
         record=_record,
     ),
     gives=PackMuleResetsRecord,
-    publish=OneRow("pack_mule", place=Place("Pack Mule")),
 )

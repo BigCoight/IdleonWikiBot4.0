@@ -22,10 +22,7 @@ from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
@@ -59,6 +56,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_upgrade_repo import (
 from idleonwikibot.repos.world_7.coral_reef.coral_reef_upgrade_repo import (
     CoralReefUpgradeRepo,
 )
+from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
@@ -67,6 +65,9 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import
 )
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     ClamworksUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
+    ZenithMarketCostFacts,
 )
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
@@ -270,7 +271,7 @@ def test_every_summoning_cost_formula_is_the_games_rule(cut_build: Version) -> N
 def test_every_zenith_cost_formula_is_the_games_rule(cut_build: Version) -> None:
     # The rule is read from the game's code; the formula is written from its
     # fields, so a floor line or growth read wrongly parts from it.
-    rule = published(ZENITH_MARKET_COST).load(cut_build).row()
+    rule = ZenithMarketCostFacts.load(cut_build).row()
     assert rule is not None
     for _key, one in ZenithMarketUpgradeRepo.load(cut_build).items():
         base, growth = float(one.unlock_cost), float(one.cost_exponent)
@@ -471,7 +472,7 @@ def test_every_jelly_cost_formula_is_the_games_rule(cut_build: Version) -> None:
         pytest.skip("1.22's facts predate jelly_cost_rule: extract --facts-only --version 1.22")
     none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0}
     source = Source.for_version(cut_build)
-    jelly_rules = published(JELLY_RULES).load(cut_build).row()
+    jelly_rules = JellyRulesFacts.load(cut_build).row()
     jelly_upgrades = JellyUpgradeRepo.load(cut_build).as_list
     for one in jelly_operator.upgrade_rows(source, jelly_rules):
         if one["costFormula"] is None:
@@ -499,7 +500,7 @@ def test_the_meal_level_formula_is_the_games_rule(cut_build: Version) -> None:
 def test_the_jelly_cell_formulas_are_the_rules(cut_build: Version) -> None:
     # The cell levels table draws JellyRules.exp_to_level and level x 100 /
     # divisor at its listed levels; the formulas give the same at any level.
-    rules = published(JELLY_RULES).load(cut_build).row()
+    rules = JellyRulesFacts.load(cut_build).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
     exp, damage = jelly_operator.cell_exp_formula(rules), jelly_operator.cell_damage_formula(rules)

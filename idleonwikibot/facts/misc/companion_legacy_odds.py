@@ -38,13 +38,11 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
-    OneRow,
     Record,
     walk,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, occurrences
 from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
-from idleonwikibot.repos._core.places import Place
 
 #: The array the companion screen pushes one weight per companion onto.
 WEIGHTS_ON = b"this._GenINFO[137].push("
@@ -183,5 +181,4 @@ COMPANION_LEGACY_ODDS = Fact(
     about="Legacy's per-companion weights and its five food-tier multipliers",
     read=read_legacy_odds,
     gives=CompanionLegacyOdds,
-    publish=OneRow("legacy", place=Place("Pets")),
 )

@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation as Rule
-from idleonwikibot.repos._core.published import published
+from idleonwikibot.repos.world_4.laboratory.lab_rotation_facts import LabRotationFacts
 from idleonwikibot.subjects.world_4.laboratory.lab_rotation import LabRotation, swapped
 
 RULE = Rule(
@@ -16,7 +15,7 @@ RULE = Rule(
 
 
 def test_the_roll_is_read_from_the_lab_screen(cut_source: Source) -> None:
-    assert cut_source.repo(published(LAB_ROTATION)).row() == RULE
+    assert cut_source.repo(LabRotationFacts).row() == RULE
 
 
 def test_the_first_range_always_swaps_and_the_second_only_without_bling() -> None:

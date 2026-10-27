@@ -22,7 +22,6 @@ from typing import Any
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import pacific_date
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.pet_mart_rules import PET_MART_RULES
 from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
 )
@@ -30,9 +29,11 @@ from idleonwikibot.models.plumbing.server.tournament_shop_history import (
     TournamentShopHistory,
 )
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.gem_shop.gem_shop_evolving_bundle_repo import (
     GemShopEvolvingBundleRepo,
+)
+from idleonwikibot.repos.account.pet_mart.pet_mart_rules_record_facts import (
+    PetMartRulesRecordFacts,
 )
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
@@ -162,7 +163,7 @@ class PetMart(Subject):
 
     def _badge(self, one: Offered) -> int | None:
         """The percent off the screen badges, or None where it shows no badge."""
-        rules = self.source.repo(published(PET_MART_RULES)).row()
+        rules = self.source.repo(PetMartRulesRecordFacts).row()
         shown = round(one.price / one.base_price * 100) if one.base_price else 100
         if rules is None or shown not in rules.badges:
             return None
@@ -188,7 +189,7 @@ class PetMart(Subject):
         return rows
 
     def offer_values(self) -> dict[str, Any]:
-        rules = self.source.repo(published(PET_MART_RULES)).row()
+        rules = self.source.repo(PetMartRulesRecordFacts).row()
         last = max(self._recorded, default=None)
         return {
             "day": last,
@@ -276,7 +277,7 @@ class PetMart(Subject):
         }
 
     def discount_rows(self) -> list[dict[str, Any]]:
-        rules = self.source.repo(published(PET_MART_RULES)).row()
+        rules = self.source.repo(PetMartRulesRecordFacts).row()
         rows: list[dict[str, Any]] = []
         for mart, offers in self._days.items():
             counted = [self._badge(one) for one in offers]

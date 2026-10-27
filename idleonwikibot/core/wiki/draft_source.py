@@ -14,7 +14,6 @@ where a record on the way is.
 from __future__ import annotations
 
 import json
-import sys
 from collections.abc import Mapping
 from typing import Any
 
@@ -40,23 +39,7 @@ def reader_source(path: str) -> str:
 
 
 def repo_reference(repo: type[Repository[Any]]) -> tuple[str, list[str]]:
-    """How the file names a repository, and the imports that takes.
-
-    A fact's own repository is ``published(<FACT>)``: the fact's module holds
-    the declaration, not the class.
-    """
-    from idleonwikibot.facts.registry import all_facts
-    from idleonwikibot.repos._core.published import OneRowFacts, published
-
-    if issubclass(repo, OneRowFacts):
-        fact = next((one for one in all_facts() if one.publish is not None and published(one) is repo), None)
-        # The declaration's own module: a shape's reader lives in a shared one.
-        for module in [one for name, one in sorted(sys.modules.items()) if name.startswith("idleonwikibot.facts.")]:
-            named = next((name for name, value in vars(module).items() if value is fact), None)
-            if fact is not None and named:
-                return (f"published({named})", [f"from {module.__name__} import {named}",
-                                                "from idleonwikibot.repos._core.published import published"])
-        raise ValueError(f"{repo.__name__}: no fact declaration publishes it")
+    """How the file names a repository, and the imports that takes."""
     return repo.__name__, [f"from {repo.__module__} import {repo.__name__}"]
 
 
