@@ -99,3 +99,33 @@ class Ranges:
 
     def describe(self) -> str:
         return "ranges of whole numbers"
+
+
+@dataclass(frozen=True, slots=True)
+class Values:
+    """A conditional chain's values, each arm's then the last, read as numbers
+    (a number or a text of one); with ``last_first``, from the last arm back:
+    a chain that tests the highest tier first, read lowest first."""
+
+    last_first: bool = False
+
+    def read(self, node: Canon) -> list[float]:
+        arms: list[Canon] = []
+        while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
+            arms.append(node.children[1])
+            node = node.children[2]
+        arms.append(node)
+        values: list[float] = []
+        for arm in arms:
+            try:
+                values.append(float(arm.value) if arm.kind in {"num", "str"} and arm.value is not None else float("nan"))
+            except ValueError as error:
+                raise HoleRefused(f"`{text(arm)[:60]}` is not a number") from error
+            if values[-1] != values[-1]:
+                raise HoleRefused(f"`{text(arm)[:60]}` is not a number")
+        if len(values) < 2:  # noqa: PLR2004 -- a chain has a test
+            raise HoleRefused(f"`{text(node)[:60]}` is no chain of values")
+        return values[::-1] if self.last_first else values
+
+    def describe(self) -> str:
+        return "a chain's values"
