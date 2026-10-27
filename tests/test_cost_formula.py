@@ -33,9 +33,6 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 )
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
-from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
     BreedingUpgradeEffectFacts,
 )
@@ -51,16 +48,18 @@ from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeR
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
+from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
+from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
+    PostOfficeStreakFacts,
+)
 from idleonwikibot.subjects import (
-    arcade,
     breeding_tables,
     clamworks,
     cooking,
     coral_reef,
     gaming,
     jelly_operator,
-    killroy,
-    post_office,
     zenith_market,
 )
 from idleonwikibot.subjects.account.gem_shop import gemshop
@@ -68,6 +67,9 @@ from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.enemies.bosses import boss
 from idleonwikibot.subjects.talents.classes import classes
+from idleonwikibot.subjects.world_2.arcade import arcade
+from idleonwikibot.subjects.world_2.killroy import killroy
+from idleonwikibot.subjects.world_2.post_office import post_office
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

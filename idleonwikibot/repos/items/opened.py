@@ -17,10 +17,10 @@ from idleonwikibot.models.items.item_source import ItemSource
 if TYPE_CHECKING:
     from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
     from idleonwikibot.repos.events.event_box_drop_repo import EventBoxDropRepo
-    from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
     from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
+    from idleonwikibot.repos.world_2.obols.obol_stack_repo import ObolStackRepo
 
 
 def timely(rows: TimelySourceRepo, item: Namer, found: Found) -> None:

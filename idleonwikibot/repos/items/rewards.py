@@ -18,10 +18,7 @@ from idleonwikibot.models.items.item_source import ItemSource
 if TYPE_CHECKING:
     from idleonwikibot.facts.misc.away_candy_talent import AwayCandyTalentRecord
     from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
-    from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
-    from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
-    from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
-    from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+    from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
     from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
@@ -31,10 +28,19 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
     from idleonwikibot.repos.talents.talent_repo import TalentRepo
-    from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-    from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
     from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
     from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
+    from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+        AlchemyBubbleRepo,
+    )
+    from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
+        ArcadeBucketDrawRepo,
+    )
+    from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
+    from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
+    from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
+        PostOfficeOrderRepo,
+    )
 
 #: The behaviour each named route reads, by the kinds it gives. A code grant
 #: compiled into the same behaviour is the same hand-out, unnamed, and is

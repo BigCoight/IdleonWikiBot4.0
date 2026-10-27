@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo, _three_draws
+from idleonwikibot.repos.world_2.obols.obol_stack_repo import ObolStackRepo, _three_draws
 
 
 def _enumerated(low: int, high: int, floor: int) -> float:

@@ -86,16 +86,18 @@ from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo imp
     TalentLibraryVipRepo,
 )
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
-    AlchemyLiquidShopCostRepo,
-)
-from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
-from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
     DungeonFlurboShopRepo,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import AlchemyShopRewardFacts
+from idleonwikibot.repos.world_2.island_expeditions.island_expedition_facts import (
+    IslandExpeditionFacts,
 )
 
 #: The item every talent book is.

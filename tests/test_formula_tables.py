@@ -15,14 +15,9 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
-from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.talents.family_bonuses.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
-    AlchemyLiquidShopCostRepo,
-)
-from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
 from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
@@ -41,6 +36,13 @@ from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrame
 from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
 from idleonwikibot.repos.world_1.dungeons.dungeon_party_drop_facts import (
     DungeonPartyDropFacts,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
+from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
+    PostOfficeStreakFacts,
 )
 
 

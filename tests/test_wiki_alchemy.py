@@ -7,7 +7,7 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import alchemy
+from idleonwikibot.subjects.world_2.alchemy import alchemy
 
 
 def test_the_page_is_listed_once() -> None:
@@ -74,7 +74,9 @@ def test_a_scaling_with_no_notation_has_no_curve() -> None:
 
 
 def test_the_cauldrons_are_named_from_the_screen_and_the_file() -> None:
-    from idleonwikibot.repos.world2.alchemy_bubble_repo import cauldron_names
+    from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+        cauldron_names,
+    )
 
     said: list[str] = []
     drawn = {"1": "QUICC_CAULDRON", "0": "POWER_CAULDRON", "2": "HIGH-IQ_CAULDRON", "3": "NEW_CAULDRON"}

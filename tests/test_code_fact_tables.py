@@ -13,14 +13,9 @@ from idleonwikibot.repos.account.minigames.minigame_upgrade_facts import (
     MinigameUpgradeFacts,
 )
 from idleonwikibot.repos.account.pets.companion_food_facts import CompanionFoodFacts
-from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.talents.classes.master_class_task_facts import (
     MasterClassTaskFacts,
 )
-from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
-from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
-from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
-from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
@@ -43,6 +38,19 @@ from idleonwikibot.repos.world_1.dungeons.frog_chop_summon_facts import (
     FrogChopSummonFacts,
 )
 from idleonwikibot.repos.world_1.dungeons.frog_part_facts import FrogPartFacts
+from idleonwikibot.repos.world_2.island_expeditions.island_expedition_facts import (
+    IslandExpeditionFacts,
+)
+from idleonwikibot.repos.world_2.island_expeditions.shimmer_challenge_facts import (
+    ShimmerChallengeFacts,
+)
+from idleonwikibot.repos.world_2.obols.obol_rule_repo import ObolRuleRepo
+from idleonwikibot.repos.world_2.post_office.post_office_box_cap_repo import (
+    PostOfficeBoxCapRepo,
+)
+from idleonwikibot.repos.world_2.post_office.post_office_reward_repo import (
+    PostOfficeRewardRepo,
+)
 
 
 def test_snail_ranks_are_the_gaming_screens_own_list(cut_build: Version) -> None:

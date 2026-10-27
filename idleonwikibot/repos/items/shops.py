@@ -22,17 +22,23 @@ if TYPE_CHECKING:
     )
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
-    from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-    from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-    from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
-        AlchemyLiquidShopCostRepo,
-    )
-    from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
     from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
         DungeonFlurboShopRepo,
     )
     from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo import (
         DungeonKeychainBonusRepo,
+    )
+    from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
+        AlchemyLiquidShopCostRepo,
+    )
+    from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import (
+        AlchemyShopRewardFacts,
+    )
+    from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo import (
+        KillroySkullShopRepo,
+    )
+    from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
+        WeeklyBossShopRepo,
     )
 
 #: The weekly boss shop's two halves. Only the second sells items -- the first is

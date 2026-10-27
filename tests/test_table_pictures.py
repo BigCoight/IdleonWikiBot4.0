@@ -7,7 +7,7 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.bubba import Bubba
-from idleonwikibot.subjects.post_office import PostOffice
+from idleonwikibot.subjects.world_2.post_office.post_office import PostOffice
 
 
 def test_an_override_names_a_row_s_file(cut: Callable[..., Version]) -> None:

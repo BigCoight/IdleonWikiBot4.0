@@ -7,7 +7,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import obols
+from idleonwikibot.subjects.world_2.obols import obols
 
 
 def test_reroll_chances_by_shape(cut: Callable[..., Version]) -> None:

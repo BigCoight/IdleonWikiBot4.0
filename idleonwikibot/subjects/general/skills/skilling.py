@@ -26,12 +26,12 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world_1.anvil.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world_1.forge.forge_material_repo import (
     ForgeOilRepo,
     ForgeOreRepo,
 )
+from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
 
 #: Each node skill's ``afkType``, by the page its table is on.
 PAGES = {"MINING": "Mining", "CHOPPIN": "Choppin", "CATCHING": "Catching", "SPELUNKING": "Spelunking"}

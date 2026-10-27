@@ -23,7 +23,10 @@ from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
-from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, AlchemyShopStep
+from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
+    AlchemyShopReward,
+    AlchemyShopStep,
+)
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.version import Version

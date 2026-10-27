@@ -21,16 +21,20 @@ from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
 from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
-from idleonwikibot.models.enums.bonus_reading import BonusReading
+from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.repos._core.rule_text import readable
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
-from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
     SpelunkingChapterRepo,
 )
-from idleonwikibot.subjects import killroy
+from idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts import (
+    KillroyRoomUpgradeFacts,
+)
+from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo import (
+    KillroySkullShopRepo,
+)
 from idleonwikibot.subjects.spelunking.tables import spelunking_chapter_rows
+from idleonwikibot.subjects.world_2.killroy import killroy
 
 GA = "a.engine.getGameAttribute"
 OLA = f'{GA}("OptionsListAccount")'
@@ -320,7 +324,7 @@ def test_chapter_rows_carry_their_read_chances(cut: Callable[..., Version]) -> N
 
 def test_the_ball_offer_is_limited_to_fifty_a_week(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.killroy import shop
+    from idleonwikibot.subjects.world_2.killroy.killroy import shop
 
     rows = {row["offer"]: row for row in shop(Source.for_version(cut()))}
     assert rows[5]["weeklyLimit"] == 50

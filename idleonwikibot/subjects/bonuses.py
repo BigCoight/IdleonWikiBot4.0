@@ -55,10 +55,13 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import (
     StatBonusRepo,
     stat_views,
 )
-from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
     upgrade_key,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+    VIALS,
+    AlchemyBubbleRepo,
 )
 
 

@@ -12,7 +12,9 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import (
     StatBonusRepo,
     stat_names,
 )
-from idleonwikibot.repos.world2.fractal_island_bonus_facts import FractalIslandBonusFacts
+from idleonwikibot.repos.world_2.island_expeditions.fractal_island_bonus_facts import (
+    FractalIslandBonusFacts,
+)
 
 
 def test_a_site_reads_the_expression_around_its_term() -> None:

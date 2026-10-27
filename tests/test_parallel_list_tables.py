@@ -13,13 +13,11 @@ from collections.abc import Callable
 
 from idleonwikibot.models.world6.sneaking_item import SneakingHat
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.enemies.deathnote.death_note_monster_repo import (
     DeathNoteMonsterRepo,
 )
 from idleonwikibot.repos.items.carry_capacity_repo import CarryCapacityRepo
 from idleonwikibot.repos.items.item_equip_note_repo import ItemEquipNoteRepo
-from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.talents.talent_enhancement_repo import TalentEnhancementRepo
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 from idleonwikibot.repos.world4.rift_monster_repo import RiftMonsterRepo
@@ -29,6 +27,8 @@ from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgrad
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world_1.stamps.stamp_bonus_index_repo import StampBonusIndexRepo
+from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRepo
+from idleonwikibot.repos.world_2.obols.obol_rarity_repo import ObolRarityRepo
 
 BuildVersion = Callable[..., Version]
 

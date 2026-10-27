@@ -28,14 +28,12 @@ from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects import (
-    arcade,
     atom_collider,
     breeding_tables,
     bubba,
     farming,
     grimoire,
     minehead,
-    poppy,
     royal_armory,
     sneaking,
     sushi_station,
@@ -48,6 +46,8 @@ from idleonwikibot.subjects.caverns import camp, workshop
 from idleonwikibot.subjects.spelunking import shop
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
 from idleonwikibot.subjects.world_1.orion import orion
+from idleonwikibot.subjects.world_2.arcade import arcade
+from idleonwikibot.subjects.world_2.poppy import poppy
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

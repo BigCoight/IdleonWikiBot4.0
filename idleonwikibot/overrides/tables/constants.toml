@@ -18,22 +18,22 @@
 
 
 [[constant]]
-key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:FULL_STAMP"
+key = "idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo:FULL_STAMP"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:NO_STAMP"
+key = "idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo:NO_STAMP"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.arcade.arcade_bucket_draw_repo:FIGURES"
+key = "idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo:FIGURES"
 kind = "bot-parameter"
 note = "the decimals a draw's chance is rounded to, so a difference of two short thresholds reads as written"
 
 [[constant]]
-key = "idleonwikibot.repos.arcade.arcade_level_step_repo:FIRST"
+key = "idleonwikibot.repos.world_2.arcade.arcade_level_step_repo:FIRST"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -291,16 +291,16 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.obol_stack_repo:ONE"
+key = "idleonwikibot.repos.world_2.obols.obol_stack_repo:ONE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.item.obol_stack_repo:SCALE"
+key = "idleonwikibot.repos.world_2.obols.obol_stack_repo:SCALE"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.item.obol_stack_repo:THREE"
+key = "idleonwikibot.repos.world_2.obols.obol_stack_repo:THREE"
 kind = "pending"
 
 [[constant]]
@@ -352,9 +352,9 @@ check = "idleonwikibot.repos.account.achievements.achievement_repo:AchievementRe
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.ballot_bonus_repo:WIDTH"
+key = "idleonwikibot.repos.world_2.bonus_ballot.ballot_bonus_repo:WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.misc.ballot_bonus_repo:BallotBonusRepo"
+check = "idleonwikibot.repos.world_2.bonus_ballot.ballot_bonus_repo:BallotBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
@@ -479,72 +479,72 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_prime_facts:MOST_KILLS"
+key = "idleonwikibot.repos.world_2.killroy.killroy_prime_facts:MOST_KILLS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:CYCLE_SEARCHED"
+key = "idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts:CYCLE_SEARCHED"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:FAR"
+key = "idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts:FAR"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:PLACES"
+key = "idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts:PLACES"
 kind = "bot-parameter"
 note = "decimal places the bot rounds a fitted value to"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:STEPS_CHECKED_AT"
+key = "idleonwikibot.repos.world_2.killroy.killroy_room_upgrade_facts:STEPS_CHECKED_AT"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:CHECKED_AT"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:CHECKED_AT"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DESCRIPTION"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:DESCRIPTION"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DROPS"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:DROPS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:EXAMPLE_PURCHASES"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:EXAMPLE_PURCHASES"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:PRICE"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:PRICE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:QUANTITY"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:QUANTITY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:REWARD"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:REWARD"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:TIER_SEARCHED_TO"
+key = "idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo:TIER_SEARCHED_TO"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -611,16 +611,16 @@ check = "idleonwikibot.repos.misc.meritocracy_bonus_repo:MeritocracyBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.obol_rule_repo:ACHIEVEMENT"
+key = "idleonwikibot.repos.world_2.obols.obol_rule_repo:ACHIEVEMENT"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.obol_slot_repo:FAMILY"
+key = "idleonwikibot.repos.world_2.obols.obol_slot_repo:FAMILY"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.obol_slot_repo:PERSONAL"
+key = "idleonwikibot.repos.world_2.obols.obol_slot_repo:PERSONAL"
 kind = "pending"
 
 [[constant]]
@@ -834,13 +834,13 @@ check = "idleonwikibot.repos.talents.talent_tree_repo:TalentTreeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:FIRST_TASK"
+key = "idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo:FIRST_TASK"
 kind = "game-claim"
-check = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:WeeklyBossRepo"
+check = "idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo:WeeklyBossRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:LAST_TASK"
+key = "idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo:LAST_TASK"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -852,178 +852,178 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:COST_GROWTH"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:COST_GROWTH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:DESCRIPTION"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:DESCRIPTION"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:INGREDIENTS"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:INGREDIENTS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:LIQUID_SHOP"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:LIQUID_SHOP"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:NAME"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:QUANTITIES"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:QUANTITIES"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:SCALING"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:SCALING"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:VIALS"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:VIALS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X1"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:X1"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X2"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo:X2"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo:PURCHASES"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo:PURCHASES"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_vial_repo:NAME"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_vial_repo:NAME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.alchemy_vial_repo:VIALS"
+key = "idleonwikibot.repos.world_2.alchemy.alchemy_vial_repo:VIALS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:CARD"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD_CHANCE"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:CARD_CHANCE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:DAMAGE"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:DAMAGE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:EFFICIENCY"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:EFFICIENCY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:EXP"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:EXP"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.fishing_pool_repo:FISH"
+key = "idleonwikibot.repos.world_2.fishing.fishing_pool_repo:FISH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_box_cap_repo:BONUSES"
+key = "idleonwikibot.repos.world_2.post_office.post_office_box_cap_repo:BONUSES"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:INVESTMENT_OFFSET"
+key = "idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo:INVESTMENT_OFFSET"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:KEY_OFFSET"
+key = "idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo:KEY_OFFSET"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:MAX_LEVEL_COLUMN"
+key = "idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo:MAX_LEVEL_COLUMN"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:UPGRADES"
+key = "idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo:UPGRADES"
 kind = "game-claim"
-check = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:PostOfficeBoxUpgradeRepo"
+check = "idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo:PostOfficeBoxUpgradeRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_order_repo:ORDERS"
+key = "idleonwikibot.repos.world_2.post_office.post_office_order_repo:ORDERS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_order_repo:PART_WIDTH"
+key = "idleonwikibot.repos.world_2.post_office.post_office_order_repo:PART_WIDTH"
 kind = "game-claim"
-check = "idleonwikibot.repos.world2.post_office_order_repo:PostOfficeOrderRepo"
+check = "idleonwikibot.repos.world_2.post_office.post_office_order_repo:PostOfficeOrderRepo"
 note = "layout: the repository records a problem when a build's list or row does not have this width"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_order_repo:REWARDS"
+key = "idleonwikibot.repos.world_2.post_office.post_office_order_repo:REWARDS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_reward_repo:MOST_SHIPMENTS"
+key = "idleonwikibot.repos.world_2.post_office.post_office_reward_repo:MOST_SHIPMENTS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_reward_repo:THROWN_BACK"
+key = "idleonwikibot.repos.world_2.post_office.post_office_reward_repo:THROWN_BACK"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world2.post_office_streak_facts:STREAKS"
+key = "idleonwikibot.repos.world_2.post_office.post_office_streak_facts:STREAKS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -1600,7 +1600,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.poppy_bonus_repo:POPPY_BONUS_ROWS"
+key = "idleonwikibot.repos.world_2.poppy.poppy_bonus_repo:POPPY_BONUS_ROWS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1652,7 +1652,7 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.bonus_ballot:FIRST_OFFERED"
+key = "idleonwikibot.subjects.world_2.bonus_ballot.bonus_ballot:FIRST_OFFERED"
 kind = "pending"
 
 
@@ -1802,11 +1802,11 @@ key = "idleonwikibot.subjects.account.guild_bonuses.guilds:WEEKLY_GP"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.islands:MOST"
+key = "idleonwikibot.subjects.world_2.island_expeditions.islands:MOST"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.islands:SHIMMERS"
+key = "idleonwikibot.subjects.world_2.island_expeditions.islands:SHIMMERS"
 kind = "pending"
 
 [[constant]]
@@ -1828,7 +1828,7 @@ kind = "bot-parameter"
 note = "the most levels an upgrade may have and still get a table of every level"
 
 [[constant]]
-key = "idleonwikibot.subjects.killroy:PLACES"
+key = "idleonwikibot.subjects.world_2.killroy.killroy:PLACES"
 kind = "bot-parameter"
 note = "decimal places a worked figure is kept to, against float error"
 
@@ -1876,7 +1876,7 @@ key = "idleonwikibot.subjects.multi_meritocracy:FIRST_BONUS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.obols:ROW_HEIGHT"
+key = "idleonwikibot.subjects.world_2.obols.obols:ROW_HEIGHT"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 

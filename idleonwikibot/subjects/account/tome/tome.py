@@ -35,8 +35,10 @@ from idleonwikibot.repos.account.tome.tome_rules_facts import TomeRulesFacts
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
     EventShopUpgradeRepo,
 )
-from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
+from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+    AlchemyBubbleRepo,
+)
 from idleonwikibot.subjects._core.shared import name_key
 
 #: What a bubble's text says when it grows with the Tome.

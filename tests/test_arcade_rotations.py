@@ -8,7 +8,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.arcade import _bonus_text, arcade_shop_rows
+from idleonwikibot.subjects.world_2.arcade.arcade import _bonus_text, arcade_shop_rows
 
 
 def test_a_bonus_text_is_split_into_what_it_does_and_its_unit() -> None:

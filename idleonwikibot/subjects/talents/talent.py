@@ -37,7 +37,7 @@ from idleonwikibot.repos.talents.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.talents.talent_total_bonus_facts import TalentTotalBonusFacts
 from idleonwikibot.subjects._core.shared import name_key, scaling
-from idleonwikibot.subjects.islands import island_title
+from idleonwikibot.subjects.world_2.island_expeditions.islands import island_title
 
 
 def _talent_said(text: object) -> str:

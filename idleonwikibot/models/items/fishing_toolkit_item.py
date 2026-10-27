@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Self
 
 from idleonwikibot.models._core.definition import ItemDefinition
-from idleonwikibot.models.item.fishing_toolkit import FishingToolkit
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.desc_item import DescItem
+from idleonwikibot.models.world_2.fishing.fishing_toolkit import FishingToolkit
 
 
 class FishingToolkitItem(DescItem):

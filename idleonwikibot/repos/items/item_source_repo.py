@@ -46,9 +46,6 @@ from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemR
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
 )
-from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
-from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
-from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import CardPackCardRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
@@ -64,7 +61,6 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.items import crafted, drops, opened, rewards, shops
 from idleonwikibot.repos.items.drops import ITEM_DROPS, rolled_chance
@@ -72,20 +68,9 @@ from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
-from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
-from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
-from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
-    AlchemyLiquidShopCostRepo,
-)
-from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
-from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
-from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
@@ -102,6 +87,31 @@ from idleonwikibot.repos.world_1.dungeons.keychains.dungeon_keychain_bonus_repo 
 )
 from idleonwikibot.repos.world_1.forge.forge_material_repo import ForgeOreRepo
 from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
+    AlchemyBubbleRepo,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import AlchemyShopRewardFacts
+from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
+    ArcadeBucketDrawRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
+from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
+from idleonwikibot.repos.world_2.killroy.skull_shop.killroy_skull_shop_repo import (
+    KillroySkullShopRepo,
+)
+from idleonwikibot.repos.world_2.obols.obol_rarity_repo import ObolRarityRepo
+from idleonwikibot.repos.world_2.obols.obol_rule_repo import ObolRuleRepo
+from idleonwikibot.repos.world_2.obols.obol_stack_repo import ObolStackRepo
+from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
+    PostOfficeOrderRepo,
+)
+from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
+    WeeklyBossShopRepo,
+)
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]

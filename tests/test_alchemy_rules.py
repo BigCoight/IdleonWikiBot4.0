@@ -13,7 +13,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.alchemy_shop_rewards import read_shop_rewards
 from idleonwikibot.facts.world2.level_up_gift import read_level_up_gift
-from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
+from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'
 PCT = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.AlchemyVialItemsPCT[v])'

@@ -43,7 +43,7 @@ from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.general.maps.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
-from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
+from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.subjects.general.maps.area import PLACEHOLDERS
 
 #: The portal a character lock holds shut: the map's first.
