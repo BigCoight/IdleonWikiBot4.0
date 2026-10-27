@@ -20,7 +20,7 @@ number of pushes onto the screen's picture list before it, in its setup.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.lab import LabSlots
+from idleonwikibot.facts.shapes.one.lab import LabSlots
 from idleonwikibot.models.world_4.laboratory.lab_board import LabBoard
 
 LAB_BOARD = Fact(

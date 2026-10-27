@@ -21,7 +21,7 @@ the player's name and is not read.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.crossover import CrossoverRewards
+from idleonwikibot.facts.shapes.one.crossover import CrossoverRewards
 from idleonwikibot.models._core.base import Model
 
 

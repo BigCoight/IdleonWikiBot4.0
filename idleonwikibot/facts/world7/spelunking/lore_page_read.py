@@ -27,7 +27,7 @@ from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.facts.shapes.lore_pages import LorePageRead
+from idleonwikibot.facts.shapes.one.lore_pages import LorePageRead
 from idleonwikibot.models._core.base import Model
 
 

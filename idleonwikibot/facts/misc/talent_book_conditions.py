@@ -20,7 +20,7 @@ is read by a pattern on its canonical tree.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.talent_books import TalentBookConditions
+from idleonwikibot.facts.shapes.one.talent_books import TalentBookConditions
 from idleonwikibot.models._core.base import Model
 
 

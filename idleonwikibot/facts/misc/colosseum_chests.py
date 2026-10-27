@@ -18,7 +18,7 @@ left side. A comparison of anything else is not a chest's.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.spawns import ScoreSpawns
+from idleonwikibot.facts.shapes.one.spawns import ScoreSpawns
 from idleonwikibot.models._core.base import Model
 
 

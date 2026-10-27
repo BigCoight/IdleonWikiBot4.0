@@ -21,7 +21,7 @@ All of it is literals in code, in four places:
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.frog_cauldron import FrogCauldron
+from idleonwikibot.facts.shapes.one.frog_cauldron import FrogCauldron
 from idleonwikibot.models._core.base import Model
 
 

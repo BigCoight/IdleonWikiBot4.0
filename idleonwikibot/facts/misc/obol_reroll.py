@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.rerolls import Rerolls
+from idleonwikibot.facts.shapes.one.rerolls import Rerolls
 from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
 

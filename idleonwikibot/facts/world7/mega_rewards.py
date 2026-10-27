@@ -28,7 +28,7 @@ from __future__ import annotations
 from pydantic import Field, RootModel
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.mega import MegaRewards
+from idleonwikibot.facts.shapes.one.mega import MegaRewards
 from idleonwikibot.models._core.base import Model
 
 

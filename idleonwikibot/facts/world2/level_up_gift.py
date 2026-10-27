@@ -34,7 +34,7 @@ during which every gift also drops ``also``.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.level_up import LevelUpGifts
+from idleonwikibot.facts.shapes.one.level_up import LevelUpGifts
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
 
 LEVEL_UP_GIFT = Fact(

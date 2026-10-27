@@ -25,7 +25,7 @@ matching ``RandomEventqDL2`` push, where it is a number.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.event_loot import RandomEventLoot
+from idleonwikibot.facts.shapes.one.event_loot import RandomEventLoot
 from idleonwikibot.models._core.base import Model
 
 

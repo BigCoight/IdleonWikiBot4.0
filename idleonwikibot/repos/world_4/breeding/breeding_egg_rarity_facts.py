@@ -24,7 +24,7 @@ class BreedingEggRarityFacts(Repository[BreedingEggRarity]):
     """One row per rarity, keyed by the rarity.
 
     Each column runs one term the facts pass cut out of a larger rule (see
-    :class:`facts.shapes.table_rules.EggRules`); the terms around it are
+    :class:`facts.shapes.one.table_rules.EggRules`); the terms around it are
     the player's and are not in the table.
     """
     place = Place("Breeding")

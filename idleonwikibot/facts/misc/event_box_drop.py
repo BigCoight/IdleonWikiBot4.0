@@ -25,7 +25,7 @@ numbers.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.box_drop import EventBoxDrop
+from idleonwikibot.facts.shapes.one.box_drop import EventBoxDrop
 from idleonwikibot.models._core.base import Model
 
 

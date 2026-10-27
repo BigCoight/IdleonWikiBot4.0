@@ -21,7 +21,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import Block, Fact
-from idleonwikibot.facts.shapes.mastery_loot import MasteryLoot
+from idleonwikibot.facts.shapes.one.mastery_loot import MasteryLoot
 from idleonwikibot.models._core.base import Model
 
 

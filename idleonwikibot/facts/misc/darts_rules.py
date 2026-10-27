@@ -35,7 +35,7 @@ A shape not found exactly as above is refused.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.darts import DartsRules
+from idleonwikibot.facts.shapes.one.darts import DartsRules
 from idleonwikibot.models._core.base import Model
 
 

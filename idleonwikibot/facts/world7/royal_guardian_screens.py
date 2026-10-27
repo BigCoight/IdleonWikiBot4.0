@@ -34,7 +34,7 @@ A shape not found exactly once is refused.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.royal_screens import (
+from idleonwikibot.facts.shapes.one.royal_screens import (
     CommandRankOrder,
     OrbletGlorification,
     RoyalStatues,

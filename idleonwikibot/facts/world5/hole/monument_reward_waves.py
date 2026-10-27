@@ -24,7 +24,7 @@ from __future__ import annotations
 from pydantic import RootModel
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.monuments import MonumentWaves
+from idleonwikibot.facts.shapes.one.monuments import MonumentWaves
 
 
 class MonumentRewardWavesRecord(RootModel[dict[str, list[int]]]):

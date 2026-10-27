@@ -19,7 +19,7 @@ purchase that gives no item (a bonus it raises) has no entry.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.purchases import Purchases
+from idleonwikibot.facts.shapes.one.purchases import Purchases
 from idleonwikibot.models._core.base import Model
 
 

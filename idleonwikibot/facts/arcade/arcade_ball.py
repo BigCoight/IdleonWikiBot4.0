@@ -25,7 +25,7 @@ Each rule is read by a pattern on the screen's canonical tree.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.arcade_ball import ArcadeBall
+from idleonwikibot.facts.shapes.one.arcade_ball import ArcadeBall
 from idleonwikibot.models._core.base import Model
 
 

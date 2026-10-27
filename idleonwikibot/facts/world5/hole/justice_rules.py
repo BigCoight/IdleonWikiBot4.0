@@ -38,7 +38,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.justice import JusticeRules
+from idleonwikibot.facts.shapes.one.justice import JusticeRules
 from idleonwikibot.models._core.base import Model
 
 

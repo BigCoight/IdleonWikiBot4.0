@@ -18,7 +18,7 @@ way.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.dig import DailyDig
+from idleonwikibot.facts.shapes.one.dig import DailyDig
 from idleonwikibot.models._core.base import Model
 
 

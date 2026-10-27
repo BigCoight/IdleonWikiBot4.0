@@ -40,7 +40,7 @@ and canonical trees; a scene's span is a byte range between tree nodes.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.boss_rules import BossFightRules
+from idleonwikibot.facts.shapes.one.boss_rules import BossFightRules
 from idleonwikibot.models.enemies.bosses.boss_rules import BossRules
 
 BOSS_RULES = Fact(

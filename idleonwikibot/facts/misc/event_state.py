@@ -18,7 +18,11 @@ Three small facts, each read where the game keeps it:
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Block, Fact
-from idleonwikibot.facts.shapes.event_state import EventNames, EventStatus, JackpotPity
+from idleonwikibot.facts.shapes.one.event_state import (
+    EventNames,
+    EventStatus,
+    JackpotPity,
+)
 from idleonwikibot.models._core.base import Model
 
 

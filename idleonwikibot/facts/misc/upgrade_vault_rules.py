@@ -16,7 +16,7 @@ growth per position past a point: ``Math.pow(1.1, Math.max(0, t - 61))``.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import Block, Fact
-from idleonwikibot.facts.shapes.vault import VaultRules
+from idleonwikibot.facts.shapes.one.vault import VaultRules
 from idleonwikibot.models._core.base import Model
 
 

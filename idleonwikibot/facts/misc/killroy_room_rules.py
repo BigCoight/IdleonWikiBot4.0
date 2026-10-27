@@ -36,7 +36,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.killroy_room import KillroyRoom
+from idleonwikibot.facts.shapes.one.killroy_room import KillroyRoom
 from idleonwikibot.models._core.base import Model
 
 

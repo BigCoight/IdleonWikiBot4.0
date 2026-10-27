@@ -21,17 +21,17 @@ from idleonwikibot.core.extract.rule_expressions import (
     rules_fact,
 )
 from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts.shapes.one.table_rules import (
+    AnvilRules,
+    EggRules,
+    HarvestRules,
+    KillroyRules,
+)
 from idleonwikibot.facts.shapes.rules import (
     BranchRule,
     ExpressionRule,
     FunctionRule,
     RuleSet,
-)
-from idleonwikibot.facts.shapes.table_rules import (
-    AnvilRules,
-    EggRules,
-    HarvestRules,
-    KillroyRules,
 )
 
 EQUINOX_BAR = rules_fact(

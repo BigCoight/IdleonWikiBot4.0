@@ -39,7 +39,7 @@ on the canonical tree.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.enemy_rules import MonsterRules
+from idleonwikibot.facts.shapes.one.enemy_rules import MonsterRules
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
 
 ENEMY_RULES = Fact(

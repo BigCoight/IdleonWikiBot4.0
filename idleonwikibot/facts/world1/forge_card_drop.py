@@ -25,7 +25,7 @@ it is kept so a build that adds slots is read rather than guessed.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.forge_card import ForgeCardDrop
+from idleonwikibot.facts.shapes.one.forge_card import ForgeCardDrop
 from idleonwikibot.models._core.base import Model
 
 

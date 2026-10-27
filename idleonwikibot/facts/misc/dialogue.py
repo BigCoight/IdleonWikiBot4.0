@@ -29,7 +29,7 @@ what a term stands for.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.dialogue import DialogueLines
+from idleonwikibot.facts.shapes.one.dialogue import DialogueLines
 from idleonwikibot.models._core.base import Model
 
 

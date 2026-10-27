@@ -40,7 +40,7 @@ or a call a pattern matches.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.arcade_grants import ArcadeGrants
+from idleonwikibot.facts.shapes.one.arcade_grants import ArcadeGrants
 from idleonwikibot.models._core.base import Model
 
 

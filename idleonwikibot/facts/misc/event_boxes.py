@@ -34,7 +34,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
-from idleonwikibot.facts.shapes.boxes import OpenedBoxes
+from idleonwikibot.facts.shapes.one.boxes import OpenedBoxes
 from idleonwikibot.models._core.base import Model
 
 #: The inventory's behaviour, which opens the boxes.

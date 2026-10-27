@@ -35,7 +35,7 @@ a giver is the condition that ends last in the code before its drop.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.anvil_unlocks import AnvilRecipeUnlocks
+from idleonwikibot.facts.shapes.one.anvil_unlocks import AnvilRecipeUnlocks
 from idleonwikibot.models._core.base import Model
 
 

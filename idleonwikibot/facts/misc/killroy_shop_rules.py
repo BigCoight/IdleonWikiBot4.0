@@ -30,7 +30,7 @@ from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.facts.shapes.killroy_shop import KillroyShop
+from idleonwikibot.facts.shapes.one.killroy_shop import KillroyShop
 from idleonwikibot.models._core.base import Model
 
 

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
-from idleonwikibot.facts.shapes.signs import SignDrops
+from idleonwikibot.facts.shapes.one.signs import SignDrops
 from idleonwikibot.models._core.base import Model
 
 

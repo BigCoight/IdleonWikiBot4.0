@@ -25,7 +25,7 @@ The draws are read on the canonical tree: a draw is ``p > random.randomFloat()
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.cog_roll import BoostCogRoll
+from idleonwikibot.facts.shapes.one.cog_roll import BoostCogRoll
 from idleonwikibot.models._core.base import Model
 
 

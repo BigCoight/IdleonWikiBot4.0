@@ -29,7 +29,7 @@ drops.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.class_drop import ClassDropRolls
+from idleonwikibot.facts.shapes.one.class_drop import ClassDropRolls
 from idleonwikibot.models.talents.classes.class_drops import ClassDrops
 
 CLASS_DROPS = Fact(

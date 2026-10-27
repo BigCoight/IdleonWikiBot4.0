@@ -30,7 +30,7 @@ The elixirs' rules are read by :mod:`core.extract.spelunking_auto_elixirs`.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.auto_mode import SpelunkingAutoMode
+from idleonwikibot.facts.shapes.one.auto_mode import SpelunkingAutoMode
 from idleonwikibot.models._core.base import Model
 
 
