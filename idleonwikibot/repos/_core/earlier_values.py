@@ -4,20 +4,23 @@ Where the game keeps showing an older value until a rotation turns over (the Arc
 its bonuses by rotation), a page shows each row's earlier values beside today's, each through the
 last rotation that showed it. The earlier value is the stored change's ``before`` for the build
 pair a hand-kept file names (``build``, the build ``before`` it, its ``first_rotation``): it is
-never re-derived from an older capture. **A stored change that is missing is a problem**, which
+never re-derived from an older capture, and it arrives typed as the repository's model declares the
+field (the game's text as a GameText). **A stored change that is missing is a problem**, which
 holds the page; ``wiki-changes --backfill`` stores it.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Protocol
+from typing import Annotated, Protocol
+
+from pydantic import TypeAdapter
 
 from idleonwikibot import paths
 from idleonwikibot.core.diff.stored_change import load, root_of
 from idleonwikibot.core.store.labels import release_order
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.earlier_value import EarlierValue
+from idleonwikibot.models._core.earlier_value import EarlierValue, StoredValue
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.version import Version
 
@@ -39,6 +42,8 @@ def earlier_values[M: Model](version: Version, repository: type[Repository[M]], 
     ``version`` has reached, in release order."""
     here = release_order(version.version)
     root = root_of(paths.EXPORTED_ROOT)
+    declared = repository.model_class().model_fields[field]
+    typed: TypeAdapter[StoredValue] = TypeAdapter(Annotated[(declared.annotation, *declared.metadata)] if declared.metadata else declared.annotation)
     found: dict[str, list[EarlierValue]] = {}
     for rotation in sorted(rotations, key=lambda one: release_order(one.build)):
         if release_order(rotation.build) > here:
@@ -53,7 +58,8 @@ def earlier_values[M: Model](version: Version, repository: type[Repository[M]], 
                 continue
             for change in diff.changed:
                 for one in change.fields:
-                    if one.field == field:
-                        found.setdefault(change.key, []).append(
-                            EarlierValue(through=rotation.first_rotation - 1, before=one.before, after=one.after))
+                    if one.field == field and not one.shape_only:
+                        found.setdefault(change.key, []).append(EarlierValue(
+                            through=rotation.first_rotation - 1,
+                            before=typed.validate_python(one.before), after=typed.validate_python(one.after)))
     return found

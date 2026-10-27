@@ -95,7 +95,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_changelog_hiding.py": 876,
     "tests/test_changelog_pages.py": 900,
     "tests/test_cli.py": 517,
-    "tests/test_cost_formula.py": 429,
+    "tests/test_cost_formula.py": 428,
     "tests/test_diffs.py": 902,
     "tests/test_enemy_group.py": 445,
     "tests/test_item_source_repo.py": 1006,

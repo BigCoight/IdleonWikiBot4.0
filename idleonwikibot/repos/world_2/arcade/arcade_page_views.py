@@ -7,11 +7,11 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.earlier_value import EarlierValue
-from idleonwikibot.models._core.text_marks import Unit, leading_mark
+from idleonwikibot.models._core.text_marks import Unit, leading_mark, reworded
 from idleonwikibot.models._core.types import Amount, Chance, Count, ItemId, Numeric
 from idleonwikibot.models.world_2.arcade.arcade_currency import ArcadeCurrencyItem
 from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
@@ -34,6 +34,25 @@ from idleonwikibot.repos.world_2.arcade.arcade_overrides import (
     arcade_rotations,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_reward import ArcadeReward
+
+
+class ArcadeRewording(Model):
+    """A bonus as an earlier build worded it, through the last rotation that showed it: its whole
+    sentence, and what it did and its unit where those changed."""
+
+    through: Count
+    effect: str
+    bonus: str | None = None
+    unit: Unit | None = None
+
+    @classmethod
+    def of(cls, earlier: EarlierValue) -> ArcadeRewording:
+        """The rewording one earlier value of a bonus's ``effect`` records."""
+        changed = reworded(str(earlier.before), str(earlier.after))
+        return cls(through=earlier.through, effect=str(earlier.before), bonus=changed.said, unit=changed.unit)
+
+    def render(self) -> str:
+        return f"through {self.through}: {self.effect}"
 
 
 class ArcadeShopBonus(Model):
@@ -63,8 +82,8 @@ class ArcadeShopBonus(Model):
     cost_to_max_reduced: Amount
     #: ``ArcadeCost``, which the page writes the next level's price from.
     cost_rule: GameRule
-    #: The bonus's earlier wordings (its ``effect`` before each build that reworded it).
-    earlier: list[EarlierValue] = []
+    #: The bonus's earlier wordings, each through the last rotation that showed it.
+    history: list[ArcadeRewording] = []
 
     class Meta:
         match_on = "order"
@@ -123,7 +142,7 @@ class ArcadeOddsItem(Model):
     """One item of a reward that hands out one of several, at its own expected count."""
 
     item: ItemId
-    per_launch: Numeric
+    per_launch: Amount
 
 
 class ArcadeOddsTotal(Model):
@@ -131,7 +150,7 @@ class ArcadeOddsTotal(Model):
 
     id: str
     picture: Count
-    per_launch: Numeric
+    per_launch: Amount
     items: list[ArcadeOddsItem] = []
 
     class Meta:
@@ -164,7 +183,7 @@ class ArcadeBeyondStep(Model):
 class ArcadeShopBonusView(View[ArcadeShopBonus]):
     """Each bonus of the gold ball shop, keyed by its order: its text read for its mark, its
     curve, its last gold ball level and the shop's top, and its costs (`ArcadeBonusCostRepo`).
-    **A build whose rules are missing, or whose cost rule prices no level on its own, is a
+    **A build whose cost rule is missing, or prices no level on its own, is a
     problem**, which holds the page."""
 
     place = Place("Arcade")
@@ -174,8 +193,9 @@ class ArcadeShopBonusView(View[ArcadeShopBonus]):
     steps: ArcadeLevelStepRepo
 
     def build(self) -> None:
-        cost, bonus = self.rule(ARCADE_COST, RULE), self.rule(ARCADE_BONUS, "ArcadeBonus")
-        if cost is None or bonus is None:
+        cost = self.rule(ARCADE_COST, RULE)
+        if cost is None:
+            self.version.problem(f"{type(self).__name__}: no {ARCADE_COST.name} in this build's facts")
             return
         priced_alone = exact_levels(cost.expression, LEVEL)
         if not priced_alone:
@@ -197,7 +217,7 @@ class ArcadeShopBonusView(View[ArcadeShopBonus]):
                 max_level=gold, top_level=top.level if top else gold, max_bonus=at_gold,
                 top_bonus=at_gold * top.with_companions if top and at_gold is not None else at_gold,
                 cost_to_max=spent.cost_to_max, cost_to_max_reduced=spent.cost_to_max_reduced,
-                cost_rule=cost, earlier=earlier.get(key, []),
+                cost_rule=cost, history=[ArcadeRewording.of(one) for one in earlier.get(key, [])],
             ))
 
 
