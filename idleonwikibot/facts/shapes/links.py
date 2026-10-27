@@ -169,12 +169,16 @@ class KindRule:
 @dataclass(frozen=True, slots=True)
 class Listed:
     """A hole: the links ``subject == n || ... ? kind : rest`` from its code,
-    merged (:func:`keyed_links`, :func:`merged`)."""
+    merged (:func:`keyed_links`, :func:`merged`); with ``by_number``, each
+    number tested as a whole number, by the kind it is given."""
 
     by_kind: bool = True
+    by_number: bool = False
 
-    def read(self, node: Canon) -> dict[str, list[float]]:
+    def read(self, node: Canon) -> dict[str, Any]:
         links, _rest = keyed_links(node)
+        if self.by_number:
+            return {str(int(number)): kind for kind, numbers in links for number in numbers}
         return merged(links, by_kind=self.by_kind)
 
     def describe(self) -> str:

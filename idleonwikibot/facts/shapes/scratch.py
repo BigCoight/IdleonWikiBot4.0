@@ -23,7 +23,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.pushed import push_at, pushed_at, pushes_from
-from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
@@ -188,3 +188,32 @@ def _numbers(pushed: Any, index: int, whole: bool) -> Any:
         raise FactNotFound(f"_GenINFO[{index}] is pushed `{pushed!r}`, not {'whole ' if whole else ''}numbers")
     read = [int(one) if whole else float(one) for one in listed]
     return read if isinstance(pushed, list) else read[0]
+
+
+@dataclass(frozen=True, slots=True)
+class PushedAt:
+    """The slot of ``list`` the picture ``picture`` is pushed into: how many
+    times the function holding this literal pushes onto ``list`` before it. The
+    hole's code must be that picture's literal."""
+
+    picture: str
+    list: str
+
+    def read(self, node: Canon) -> int:
+        raise HoleRefused("a pushed slot needs the bundle's tree")
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> int:
+        if node.kind != "str" or node.value != self.picture:
+            raise HoleRefused(f"`{node.label[:60]}` is not {self.picture}")
+        at = root.descendant_for_byte_range(node.start, node.end)
+        setup = at
+        while setup is not None and setup.type not in ("function_expression", "function_declaration", "method_definition"):
+            setup = setup.parent
+        if at is None or setup is None:
+            raise HoleRefused(f"{self.picture} is created outside a function")
+        tree = canonical_of(setup)
+        return sum(1 for one in tree.walk() if one.start < at.start_byte and one.kind == "method"
+                   and one.label == "push" and one.children and text(one.children[0]) == self.list)
+
+    def describe(self) -> str:
+        return f"the slot of {self.list} {self.picture} is pushed into"
