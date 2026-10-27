@@ -16,7 +16,7 @@ from idleonwikibot.facts.misc.crossover_rewards import read_crossover_rewards
 from idleonwikibot.facts.misc.daily_dig import read_daily_dig
 from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
 from idleonwikibot.facts.misc.event_minigames import read_event_screen
-from idleonwikibot.facts.misc.item_uses import read_item_uses
+from idleonwikibot.facts.misc.item_uses import ITEM_USES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.events.daily_dig_facts import DailyDigFacts
@@ -123,7 +123,7 @@ def test_an_item_used_in_place_hands_out_its_rolled_slots() -> None:
         f"if({used('Quest120')}).22>c.randomFloat()?({raised(383, 1)}):({raised(324, 1)});"
         f'else if({used("Quest7")})u._customBlock_Say("hi",c.randomInt(1,3));'
     )
-    [key] = read_item_uses(parse(source).root_node, source)["items"]
+    [key] = ITEM_USES.read(parse(source).root_node, source)["items"]
     assert key["item"] == "Quest120"
     assert [(one["slot"], one["quantity"], one["chance"]) for one in key["outcomes"]] == [
         (383, 1.0, pytest.approx(0.22)),
@@ -142,7 +142,7 @@ def test_an_item_used_in_place_counts_its_loop() -> None:
         f"{gems}else for(i=0,m=c.randomInt(2,4);i<m;)s=i++,"
         'q._customBlock_DropSomething("PremiumGem",1,0,s)}'
     )
-    [envelope] = read_item_uses(parse(source).root_node, source)["items"]
+    [envelope] = ITEM_USES.read(parse(source).root_node, source)["items"]
     assert [(one["item"], one["quantity"], one["times"]) for one in envelope["outcomes"]] == [
         ("PremiumGem", 1000.0, 10),
         ("PremiumGem", 1, {"random": "randomInt", "low": 2.0, "high": 4.0}),
