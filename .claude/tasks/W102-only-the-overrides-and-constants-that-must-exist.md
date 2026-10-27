@@ -2,7 +2,7 @@
 
 **Model:** Opus · **Effort:** high · **Size:** L
 
-GOAL: every override row and every typed value in the package exists only because it must: the game does not hold it, or it is the wiki's or the bot's own choice, named once with its reason. Everything the game holds is read from it.
+GOAL: as little hardcoding as possible in every subject and repository, and every override row and typed value in the package existing only because it must: the game does not hold it, or it is the wiki's or the bot's own choice, named once with its reason. Everything the game holds is read from it.
 
 RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-code.md), [`context/review/register.md`](../context/review/register.md) (section 2 and 3), [`standards/merge_review.md`](../standards/merge_review.md). The maintainer, 2026-10-27: "I want all overrides and constants only there if they must be there."
 
@@ -24,6 +24,14 @@ Measured on `main` after W100 (2026-10-27):
 - **No formula is copied.** Each of the 28 ported rules is evaluated from the game's own rule (`run_rule`, with the inputs the table varies, such as the layers cleared) instead of a Python copy. `ported_rules.toml` ends empty, or holds only a rule `run_rule` cannot evaluate, with why.
 - **A copy that must stay holds its page.** Where a rule's text no longer matches, the version records a problem on the repository or subject that copies it, so the data page is held (not sent) and `update`'s summary names the rule, the page and the text that changed.
 
+**The standard (the maintainer, 2026-10-27): as little hardcoding as possible in every subject and repository.** Not only numbers: a formula copied from the game (the Caverns layers), a list of names, a label, an index into a section, a count, a threshold, a column position, a unit conversion the game defines. For each, in this order:
+
+1. **Read it**: a section, a fact (a shape over the game's code), `run_rule` for a formula, a repository another subject already has.
+2. **Derive it**: from something already read (a count from a list's length, a position from a name's index, a range from the data's own bounds).
+3. **Keep it, once**: only where neither is possible, in the shared constants file of its place, named, with why the game cannot give it and the check that refuses a build contradicting it.
+
+The target is per file, not per list: each subject and repository is gone through whole, and the change note gives, per area, the typed values before and after and every one kept with its reason. A value kept twice is a finding; a value kept without a reason is a failure.
+
 What to do:
 
 - **The guard covers everything.** Extend `core/tools/checks/constants_scan.py` from module-level numbers in `subjects/` and `repos/` to every layer (`core/`, `facts/`, `models/`) and to inline literals in a value position (an argument, a comparison, a return, an arithmetic operand). A code anchor (a literal a shape matches in the game's code) is its own kind. Report the count per kind before changing anything.
@@ -41,3 +49,5 @@ NOT: moves and splits (W101, merged first).
 OPEN QUESTIONS: none; a value whose kind is unclear goes to the master with its evidence.
 
 DONE WHEN: the extended guard runs in the tests and lists no pending value; `constants.toml` is split by place with one loader; `update`'s summary lists stale constants, failed facts and wiki tables that shrank or emptied, each with its reason (tested on a build pair where one changed); the override READMEs and `constants.toml` hold only reads' fallbacks, claims with their reasons, and named choices; each world's commit names its `output-compare`; `.claude/logs/W102.md` is written; the ready message is sent in the form `standards/merge_review.md` gives.
+
+HANDOFF: this is several sessions. When a session's context runs low, stop at a green commit and write `.claude/handoff/W102.md` on the branch: the areas done (their before/after counts and `output-compare` results), the one in progress and its next step, the guard's counts per kind, the baseline commit, and anything learned. Commit, push, and send `W102 HANDOFF task-W102 <head>`.
