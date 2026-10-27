@@ -43,7 +43,9 @@ class Pushed:
     number, as ``1e4`` is written for ``10000``; ``real`` each as a number
     that may have a fraction, as a model of hours or chances holds it. ``onto`` reads the literals
     pushed onto ``_GenINFO[n]`` itself, in order, where the behaviour builds a
-    list in place (:func:`core.extract.code_literals.pushed_lists`).
+    list in place (:func:`core.extract.code_literals.pushed_lists`). ``of``
+    names the behaviour whose push it is, where the code reads another
+    behaviour's list (``getBehavior("ActorEvents_623")._GenINFO[68]``).
     """
 
     split: str | None = None
@@ -54,6 +56,7 @@ class Pushed:
     whole: bool = False
     real: bool = False
     onto: bool = False
+    of: str | None = None
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -68,11 +71,17 @@ class Pushed:
             FactNotFound: If ``at`` is in no behaviour, the push is not found as
                 :mod:`core.extract.pushed` reads pushes, or is not of its shape.
         """
+        while root.parent is not None:
+            # A part read inside one function still reads pushes in the whole bundle.
+            root = root.parent
         prototypes = behaviour_prototypes(root, source)
         holder = root.descendant_for_byte_range(at, at)
         if holder is None:
             raise FactNotFound(f"byte {at} is outside the bundle")
-        prototype = prototypes[enclosing_behaviour(prototypes, holder)]
+        named = self.of if self.of is not None else enclosing_behaviour(prototypes, holder)
+        if named not in prototypes:
+            raise FactNotFound(f"{named} is no behaviour of this build")
+        prototype = prototypes[named]
         if self.onto:
             return pushed_lists(prototype, source, (index,))[index]
         if self.code or self.shaped is not None:
