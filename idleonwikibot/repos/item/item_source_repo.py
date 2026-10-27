@@ -278,20 +278,6 @@ class ItemSourceRepo(DropTableReads, Repository[ItemSources]):
             return names[shop], SourceNamedBy.World
         return "", SourceNamedBy.Unnamed
 
-    def _table(self, section: str) -> dict[int, str]:
-        """One of Stencyl's numbered tables, as id to name.
-
-        Empty where the capture had no packed asset blob to read it out of. That
-        costs the handler names and nothing else, so it is not an error -- a
-        bundle handed over on its own has no blob beside it.
-        """
-        if not self.version.has_section(section):
-            return {}
-        return {
-            int(row["id"]): str(row.get("name") or "")
-            for row in self.version.section(section)
-            if row.get("id") is not None
-        }
 
     def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
         """Every handler this build can name, and how each name was arrived at.

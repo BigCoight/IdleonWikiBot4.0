@@ -518,14 +518,6 @@ class TalentBookRepo(DropTableReads, Repository[TalentBooks]):
                 resolved[reference] = (str(row.name), SourceNamedBy.Scene)
         return resolved
 
-    def _table(self, section: str) -> dict[int, str]:
-        if not self.version.has_section(section):
-            return {}
-        return {
-            int(row["id"]): str(row.get("name") or "")
-            for row in self.version.section(section)
-            if row.get("id") is not None
-        }
 
 
 def _code(quantity: object) -> str:
