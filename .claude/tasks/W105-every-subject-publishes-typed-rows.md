@@ -11,6 +11,7 @@ Measured on `main` (2026-10-27): 3,948 `Any` / `object` annotations: `dict[str, 
 - **A row model per published table**, beside its subject in the subject's place (`subjects/<area>/<system>/`), built from the columns the table already declares (`core/wiki/subject_declare.py`, `Table`): one source for the columns, the row model and the data page's keys, not three. The subject fills the model; the data page is written from it. A misspelled field is a type error.
 - **The Lua side checked against it.** A test reads each subject module's field reads (the `one.<field>` a module draws) and fails where a module reads a field the row model does not have.
 - **Repositories typed by their model** (`Repository[Model]`, never `Repository[Any]`); **facts return their declared model** (`Fact(gives=…)`), not raw records; text and number helpers take the types they handle (`GameText | str`, `float`), not `object`.
+- **Long signatures go with the dicts.** The 47 functions taking more than 6 parameters take one typed object instead (a row model, a context), and a test keeps new ones out.
 - **The ratchet.** A test counts `Any` and bare `object` per layer and fails when a layer's count rises; the counts only shrink. Legitimate uses (the wiki API's JSON, the game code's parse tree, the JSON writer) are named in one list with why. `models/` and `repos/` reach zero first.
 - One subject (or area) per commit, each proven with `output-compare`: every data page byte-identical.
 
