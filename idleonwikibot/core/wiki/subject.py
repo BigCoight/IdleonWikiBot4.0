@@ -207,10 +207,11 @@ class Subject(_Checks):
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:
-    """Every `Subject` subclass defined in a module under ``package``, by module name.
+    """Every `Subject` subclass defined in a module under ``package``, by page title.
 
     Only a class defined in the module it is found in counts, so a subject
-    imported by another module is published once.
+    imported by another module is published once. The order is the titles', not
+    the modules': moving a subject to another folder leaves the manifest as it was.
     """
     found: list[type[Subject]] = []
     for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=lambda i: i.name):
@@ -219,7 +220,7 @@ def discover(package: ModuleType) -> list[type[Subject]]:
             if (isinstance(value, type) and issubclass(value, Subject) and value is not Subject
                     and value.__module__ == module.__name__):
                 found.append(value)
-    return found
+    return sorted(found, key=lambda one: one.title())
 
 
 __all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
