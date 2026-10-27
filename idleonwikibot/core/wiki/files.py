@@ -286,6 +286,13 @@ def open_picture(images: ImageIndex, key: str) -> Image.Image:
     return Image.open(images.root / images.written[key]).convert("RGBA")
 
 
+def picture_bytes(images: ImageIndex, key: str) -> bytes:
+    """An exported picture's file, by its asset path, as it is on disk."""
+    if key not in images.written:
+        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
+    return (images.root / images.written[key]).read_bytes()
+
+
 def png_bytes(picture: Image.Image, optimize: bool = False) -> bytes:
     """A picture as PNG bytes."""
     out = io.BytesIO()

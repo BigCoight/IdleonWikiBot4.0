@@ -32,7 +32,12 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.core.wiki.files import ImageIndex, open_picture, png_bytes
+from idleonwikibot.core.wiki.files import (
+    ImageIndex,
+    open_picture,
+    picture_bytes,
+    png_bytes,
+)
 from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
 from idleonwikibot.repos.places import world_names
@@ -140,7 +145,7 @@ def worlds(images: ImageIndex) -> list[Picture]:
         key = BACKGROUND.format(world)
         layers = LAYERS.get(world, ())
         if not layers:
-            out.append(Picture(name, _bytes(images, key), (key,), "the game's own picture"))
+            out.append(Picture(name, picture_bytes(images, key), (key,), "the game's own picture"))
             continue
         picture = open_picture(images, key)
         for layer, at in layers:
@@ -190,12 +195,6 @@ def write(pictures: Sequence[Picture], folder: Path, version: str) -> list[Path]
         manifest.write_text(json.dumps(entry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         manifests.append(manifest)
     return manifests
-
-
-def _bytes(images: ImageIndex, key: str) -> bytes:
-    if key not in images.written:
-        raise FileNotFoundError(f"{key} is not in the images export {images.root}")
-    return (images.root / images.written[key]).read_bytes()
 
 
 def on_picture(at: tuple[int, int], origin: tuple[int, int]) -> tuple[int, int]:
