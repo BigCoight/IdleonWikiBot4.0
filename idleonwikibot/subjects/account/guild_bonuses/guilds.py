@@ -24,9 +24,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import curve, scaling_curve
+from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
@@ -76,7 +77,7 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
     if scaling is None:
         return {}
     out: dict[str, Any] = {}
-    drawn = scaling_curve(scaling.func, scaling.x1, scaling.x2)
+    drawn = fitted_curve(LevelCurve.of(scaling))
     if drawn is not None:
         out["curve"] = drawn
     if screen is None:

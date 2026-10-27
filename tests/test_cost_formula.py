@@ -210,17 +210,17 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
     for label in _extracted_builds():
         version = Version(label)
         try:
-            rows = arcade.arcade_shop_rows(Source.for_version(version), history=False)
+            rows = arcade.shop_rows(Source.for_version(version))
         except (FactMissing, SectionNotFound):
             continue
         scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
-        assert sum(1 for row in rows if row["curve"]) == sum(1 for one in scalings if one is not None), label
+        assert sum(1 for row in rows if row.curve) == sum(1 for one in scalings if one is not None), label
         for row, scaling in zip(rows, scalings, strict=True):
-            if row["curve"] is None:
+            if row.curve is None:
                 continue
             for level in (0, 50, 99):
-                got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
-                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row["bonus"], level)
+                got = CURVE_VALUE[row.curve["kind"]](row.curve, level)
+                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row.bonus, level)
         checked += 1
     if not checked:
         pytest.skip("no extracted build's sections hold what the Arcade page reads")

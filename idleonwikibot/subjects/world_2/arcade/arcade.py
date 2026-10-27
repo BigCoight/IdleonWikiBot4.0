@@ -18,17 +18,23 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import whole
-from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.store.labels import release_order
+from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.effect_notes import panel_note
+from idleonwikibot.core.wiki.row import Row
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.models.world_2.arcade.arcade_bonus import (
+    ArcadeBonus as ArcadeBonusModel,
+)
+from idleonwikibot.models.world_2.arcade.arcade_level_step import ArcadeLevelStep
+from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
+from idleonwikibot.repos.world_2.arcade.arcade_beyond_view import ArcadeBeyondView
 from idleonwikibot.repos.world_2.arcade.arcade_bonus import ArcadeBonus
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo import (
     FULL_STAMP,
@@ -44,6 +50,17 @@ from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFac
 from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.world_2.arcade.arcade_reward import ArcadeReward
+from idleonwikibot.subjects.world_2.arcade.rows import (
+    VERSIONED,
+    ArcadeBeyondRow,
+    ArcadeBonusRow,
+    ArcadeBonusVersion,
+    ArcadeBucketRow,
+    ArcadeGrantItemRow,
+    ArcadeOddsItemRow,
+    ArcadeOddsRow,
+    ArcadeRewardRow,
+)
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.
 ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)
@@ -75,21 +92,6 @@ def _gold_levels(cost: RuleCost) -> int:
     return needs(cost.first_step, "a level ArcadeCost prices on its own")
 
 
-def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
-    """The bonus at a level as a per-level curve, the shape ``Module:PerLevel`` fills from.
-
-    The game's ``add`` with no ``x2`` is ``x1`` a level, ``decay`` is
-    ``x1 × level ÷ (x2 + level)`` and ``intervalAdd`` is ``x1 + ⌊level ÷ x2⌋``;
-    every shop bonus is one of the three. Any other kind has no curve, and its
-    bonus is drawn as the game's text alone.
-    """
-    if func == "add" and not x2:
-        return {"kind": "add", "per": x1}
-    if func in ("decay", "intervalAdd"):
-        return {"kind": func, "x1": x1, "x2": x2}
-    return None
-
-
 #: A bonus's text: the mark the running game fills with the bonus's value, then
 #: its unit, then what it does. ``+{`` is a plain amount, ``+{%`` a percentage and
 #: ``}x`` a multiplier (``1 + value / 100``), which the shop shows since 1.23.
@@ -110,20 +112,8 @@ def _bonus_text(effect: str) -> tuple[str, str]:
     return found["name"].strip(), "multiplier" if unit == "x" else "percent" if unit == "%" else "flat"
 
 
-def _label_key(label: str) -> tuple[int, int, str]:
-    """A build's label in release order: ``1.20b`` after ``1.20a`` after ``1.20``."""
-    found = re.fullmatch(r"(\d+)\.(\d+)([a-z]*)", label)
-    if found is None:
-        raise ValueError(f"build label {label!r} is not a version")
-    return int(found[1]), int(found[2]), found[3]
-
-
-#: The fields of a bonus a build can change, and so the fields history keeps.
-_VERSIONED = ("bonus", "effect", "unit", "isPercent", "maxBonus", "func", "x1", "x2", "curve")
-
-
-def _history(source: Source, rows: list[dict[str, Any]]) -> None:
-    """Give each bonus a ``history``: its earlier versions and the last rotation each showed.
+def _history(source: Source, rows: list[ArcadeBonusRow]) -> list[ArcadeBonusRow]:
+    """Each bonus with its ``history``: its earlier versions and the last rotation each showed.
 
     ``overrides/wiki/arcade_rotations.toml`` names the first rotation each
     build shows. For every such build the current build has reached, the
@@ -135,23 +125,49 @@ def _history(source: Source, rows: list[dict[str, Any]]) -> None:
         ValueError: An entry has no evidence, names no build before it, or
             names builds the sections do not hold.
     """
-    entries = sorted(load("arcade_rotations").get("build", []), key=lambda one: _label_key(str(one["build"])))
-    here = _label_key(source.version.version)
+    entries = sorted(load("arcade_rotations").get("build", []), key=lambda one: release_order(str(one["build"])))
+    here = release_order(source.version.version)
+    kept: dict[int, list[ArcadeBonusVersion]] = {}
     for entry in entries:
         if not str(entry.get("why", "")).strip():
             raise ValueError(f"arcade_rotations: {entry['build']}: no evidence for its first rotation")
-        if _label_key(str(entry["build"])) > here:
+        if release_order(str(entry["build"])) > here:
             continue
-        after = arcade_shop_rows(Source.for_version(source.version.sibling(str(entry["build"]))), history=False)
-        before = arcade_shop_rows(Source.for_version(source.version.sibling(str(entry["before"]))), history=False)
+        after = shop_rows(Source.for_version(source.version.sibling(str(entry["build"]))))
+        before = shop_rows(Source.for_version(source.version.sibling(str(entry["before"]))))
         through = int(entry["first_rotation"]) - 1
         for old, new in zip(before, after, strict=False):
-            if any(old[field] != new[field] for field in _VERSIONED):
-                kept = {field: old[field] for field in _VERSIONED if old[field] != new[field]}
-                rows[int(old["order"]) - 1].setdefault("history", []).append({"through": through, **kept})
+            changed = {name: getattr(old, name) for name in VERSIONED if getattr(old, name) != getattr(new, name)}
+            if changed:
+                kept.setdefault(old.order, []).append(ArcadeBonusVersion(through=through, **changed))
+    return [row.model_copy(update={"history": kept[row.order]}) if row.order in kept else row for row in rows]
 
 
-def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any]]:
+def _shop_row(source: Source, at: int, one: ArcadeBonusModel, top: ArcadeLevelStep | None) -> ArcadeBonusRow:
+    """Bonus ``at`` of the shop, without its history."""
+    effect = str(one.effect)
+    said, unit = _bonus_text(effect)
+    curve = one.scaling
+    cost = _arcade_cost(source, at, _NO_STAMP)
+    gold = _gold_levels(cost)
+    at_gold = curve.at(gold) if curve else None
+    return ArcadeBonusRow(
+        order=at + 1, bonus=said, effect=effect, unit=unit, is_percent=1 if unit == "percent" else 0,
+        max_bonus=at_gold, max_level=gold, top_level=top.level if top else gold,
+        top_bonus=None if at_gold is None else at_gold * top.with_companions if top else at_gold,
+        cost_to_max=int(cost.total(0, gold)), cost_formula=cost.formula,
+        func=str(curve.func) if curve else "", x1=curve.x1 if curve else None, x2=curve.x2 if curve else None,
+        curve=fitted_curve(one.own_curve()),
+    )
+
+
+def shop_rows(source: Source) -> list[ArcadeBonusRow]:
+    steps = source.repo(ArcadeLevelStepRepo).as_list
+    top = steps[-1] if steps else None
+    return [_shop_row(source, at, one, top) for at, one in enumerate(source.repo(ArcadeBonus).as_list)]
+
+
+def arcadeshop_rows(source: Source) -> list[ArcadeBonusRow]:
     """Every bonus the arcade's gold ball shop sells.
 
     ``order`` counts from 1, which is what the wiki numbers its pictures by:
@@ -182,174 +198,89 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
     produces, so a page wanting the bonus at some other level has what it
     needs and cannot disagree with this one.
     """
-    rows: list[dict[str, Any]] = []
-    if history:
-        # An earlier build read for history may predate the fact; the published one may not.
-        needs(source.repo(CostRuleRepo).rule(ARCADE_BONUS, "ArcadeBonus"), "the arcade_bonus_rule code fact")
-    steps = source.repo(ArcadeLevelStepRepo).as_list
-    top = steps[-1] if steps else None
-    for at, one in enumerate(source.repo(ArcadeBonus).as_list):
-        effect = str(one.effect).replace("_", " ").strip()
-        said, unit = _bonus_text(effect)
-        curve = one.scaling
-        cost = _arcade_cost(source, at, _NO_STAMP)
-        gold = _gold_levels(cost)
-        rows.append(
-            {
-                "order": at + 1,
-                "bonus": said,
-                "effect": effect,
-                "unit": unit,
-                "isPercent": 1 if unit == "percent" else 0,
-                "maxBonus": whole(curve.at(gold)) if curve else None,
-                "maxLevel": gold,
-                "topLevel": int(top.level) if top else gold,
-                "topBonus": (whole(curve.at(gold) * float(top.with_companions)) if top else whole(curve.at(gold)))
-                if curve else None,
-                "costToMax": int(cost.total(0, gold)),
-                "costFormula": cost.formula,
-                "func": str(curve.func) if curve else "",
-                "x1": whole(curve.x1) if curve else None,
-                "x2": whole(curve.x2) if curve else None,
-                "curve": _arcade_curve(str(curve.func), whole(curve.x1), whole(curve.x2)) if curve else None,
-            }
-        )
-    if history:
-        _history(source, rows)
-    return rows
+    needs(source.repo(CostRuleRepo).rule(ARCADE_BONUS, "ArcadeBonus"), "the arcade_bonus_rule code fact")
+    return _history(source, shop_rows(source))
 
 
 def _grant(source: Source, reward_id: str, chance: float) -> dict[str, Any]:
+    """What reward ``reward_id`` hands out, as the fields of its row it fills."""
     grant = source.repo(ArcadeGrantFacts).by_key.get(reward_id)
     if grant is None:
         return {}
-    found: dict[str, Any] = {}
-    if grant.items:
-        found["items"] = [
-            {"item": source.item_name(one.item), "count": one.qty, "share": share}
-            for one, share in zip(grant.items, grant.shares(chance), strict=True)
-        ]
-    for kind in ("slots", "currencies", "gems", "money", "placed", "portal"):
-        value = getattr(grant, kind)
-        if value:
-            found[kind] = list(value) if isinstance(value, list) else value
-    return found
+    items = [ArcadeGrantItemRow(item=source.item_name(one.item), count=one.qty, share=share)
+             for one, share in zip(grant.items, grant.shares(chance), strict=True)]
+    given = grant.model_dump(include={"slots", "currencies", "gems", "money", "placed", "portal"})
+    return ({"items": items} if items else {}) | {kind: value for kind, value in given.items() if value}
 
 
-def arcade_buckets(source: Source) -> list[dict[str, Any]]:
+def arcade_buckets(source: Source) -> list[ArcadeBucketRow]:
     """Each bucket's rewards, in the order its code draws them."""
-    tiers: dict[int, list[dict[str, Any]]] = {}
+    tiers: dict[int, list[ArcadeRewardRow]] = {}
     names: dict[int, str | None] = {}
     for one in source.repo(ArcadeReward).as_list:
-        chance = float(one.chance)
         listed = None if one.listed is None else float(one.listed)
-        row: dict[str, Any] = {
-            "id": one.reward, "picture": int(one.reward[1:]) + 1,
-            "amount": one.amount, "chance": chance, **_grant(source, one.reward, chance),
-        }
-        if listed is None or not panel_rounds_to(chance, listed, f"{listed * 100:g}"):
-            row["panelNote"] = panel_note(chance, listed)
-        tiers.setdefault(int(one.tier), []).append(row)
-        names[int(one.tier)] = one.bucket
-    return [{"tier": tier, "name": names[tier], "rewards": rewards} for tier, rewards in sorted(tiers.items())]
+        filled = _grant(source, one.reward, one.chance)
+        if listed is None or not panel_rounds_to(one.chance, listed, f"{listed * 100:g}"):
+            filled["panel_note"] = panel_note(one.chance, listed)
+        tiers.setdefault(one.tier, []).append(ArcadeRewardRow(
+            id=one.reward, picture=picture_number(one.reward), amount=one.amount, chance=one.chance, **filled))
+        names[one.tier] = one.bucket
+    return [ArcadeBucketRow(tier=tier, name=names[tier], rewards=rewards) for tier, rewards in sorted(tiers.items())]
 
 
-def arcade_odds(source: Source) -> list[dict[str, Any]]:
+def arcade_odds(source: Source) -> list[ArcadeOddsRow]:
     """Each reward's expected count per ball launched, the likeliest first."""
-    rewards: dict[str, dict[str, Any]] = {}
+    totals: dict[str, float] = {}
+    items: dict[str, list[ArcadeOddsItemRow]] = {}
     for one in source.repo(ArcadeOddsRepo).as_list:
-        row = rewards.setdefault(one.reward, {"id": one.reward, "picture": int(one.reward[1:]) + 1, "perLaunch": 0.0})
-        row["perLaunch"] += float(one.per_launch)
+        totals[one.reward] = totals.get(one.reward, 0.0) + one.per_launch
         if one.item:
-            row.setdefault("items", []).append({"item": source.item_name(one.item), "perLaunch": float(one.per_launch)})
-    return sorted(rewards.values(), key=lambda row: -row["perLaunch"])
+            items.setdefault(one.reward, []).append(
+                ArcadeOddsItemRow(item=source.item_name(one.item), per_launch=one.per_launch))
+    rows = [ArcadeOddsRow(id=reward, picture=picture_number(reward), per_launch=total,
+                          **({"items": items[reward]} if reward in items else {}))
+            for reward, total in totals.items()]
+    return sorted(rows, key=lambda row: -row.per_launch)
 
 
-def arcade_beyond(source: Source) -> list[dict[str, Any]]:
+def arcade_beyond(source: Source) -> list[ArcadeBeyondRow]:
     """The levels past the gold balls, the same for every bonus: each level reached,
-    its price and currency, and what the bonus is multiplied by there.
-
-    The currency's name is read from the item its counter counts, or from
-    ``overrides/names/arcade_currencies.toml`` where no item holds it, checked
-    against the game's own text.
-
-    Raises:
-        FactMissing: A counter with no entry, an item the build lacks, or
-            evidence text the build no longer holds.
-    """
-    names = {int(one["counter"]): one for one in load("arcade_currencies").get("currency", [])}
-    items = source.repo(ItemRepo).by_key
-    rows: list[dict[str, Any]] = []
-    for step in source.repo(ArcadeLevelStepRepo).as_list:
-        entry = names.get(int(step.currency))
-        if entry is None:
-            raise FactMissing(f"arcade_currencies names no counter {step.currency}")
-        if "item" in entry:
-            if entry["item"] not in items:
-                raise FactMissing(f"arcade_currencies: counter {step.currency} names {entry['item']}, not in this build")
-            name = source.item_name(str(entry["item"]))
-        else:
-            held = items.get(str(entry["evidence_item"]))
-            if held is None or str(entry["evidence_text"]) not in held.model_dump_json():
-                raise FactMissing(f"arcade_currencies: {entry['evidence_item']} no longer says {entry['evidence_text']!r}")
-            name = str(entry["name"])
-        rows.append({"level": int(step.level), "price": whole(float(step.price)), "currency": name,
-                     "multiplier": whole(float(step.multiplier))})
-    return rows
-
-
-def _payload(source: Source, version: str) -> dict[str, Any]:
-    """The gold ball shop and the buckets."""
-    bonuses = arcade_shop_rows(source)
-    return {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "bonuses": len(bonuses),
-        },
-        "bonuses": bonuses,
-        "buckets": arcade_buckets(source),
-        "odds": arcade_odds(source),
-        "beyond": arcade_beyond(source),
-        # Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order.
-        "reducedCosts": [int(cost.total(0, _gold_levels(cost)))
-                         for cost in (_arcade_cost(source, at, _FULL_STAMP) for at in range(len(bonuses)))],
-    }
+    its price and currency, and what the bonus is multiplied by there
+    (`ArcadeBeyondView`): the currency's item's name, or the name the game writes."""
+    return [ArcadeBeyondRow(level=step.level, price=step.price, multiplier=step.multiplier,
+                            currency=source.item_name(step.item) if step.item else str(step.name))
+            for step in source.repo(ArcadeBeyondView).as_list]
 
 
 class Arcade(Subject):
-    """``Module:Arcade/data.json``'s rows as data-only tables, and its other keys as
+    """``Module:Arcade/data.json``'s rows as data-only tables, and the Gold Ball Stamp's costs as
     the values of ``values``: ``Module:Arcade`` draws them itself."""
 
     place = Place("Arcade")
 
-    bonuses = Table("_bonuses_rows", key="order", notes=False)
-    buckets = Table("_buckets_rows", key="tier", notes=False)
-    odds = Table("_odds_rows", key="id", notes=False)
-    beyond = Table("_beyond_rows", key="level", notes=False)
+    bonuses = Table("bonus_rows", key="order", notes=False)
+    buckets = Table("bucket_rows", key="tier", notes=False)
+    odds = Table("odds_rows", key="id", notes=False)
+    beyond = Table("beyond_rows", key="level", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
-    built_by = _payload
+    def bonus_rows(self) -> list[ArcadeBonusRow]:
+        return arcadeshop_rows(self.source)
 
-    def _found(self) -> dict[str, Any]:
-        return self._built
+    def bucket_rows(self) -> list[ArcadeBucketRow]:
+        return arcade_buckets(self.source)
 
-    def _bonuses_rows(self) -> list[dict[str, Any]]:
-        return list(self._found()["bonuses"])
+    def odds_rows(self) -> list[ArcadeOddsRow]:
+        return arcade_odds(self.source)
 
-    def _buckets_rows(self) -> list[dict[str, Any]]:
-        return list(self._found()["buckets"])
+    def beyond_rows(self) -> list[ArcadeBeyondRow]:
+        return arcade_beyond(self.source)
 
-    def _odds_rows(self) -> list[dict[str, Any]]:
-        return list(self._found()["odds"])
-
-    def _beyond_rows(self) -> list[dict[str, Any]]:
-        return list(self._found()["beyond"])
-
-    def _no_rows(self) -> list[dict[str, Any]]:
+    def _no_rows(self) -> list[Row]:
         return []
 
-    def _page_values(self) -> dict[str, Any]:
-        found = self._found()
-        return {name: found[name] for name in ("reducedCosts",)}
+    def _page_values(self) -> dict[str, list[int]]:
+        """Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order."""
+        bonuses = len(self.source.repo(ArcadeBonus).as_list)
+        costs = (_arcade_cost(self.source, at, _FULL_STAMP) for at in range(bonuses))
+        return {"reducedCosts": [int(cost.total(0, _gold_levels(cost))) for cost in costs]}

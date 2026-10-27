@@ -16,9 +16,11 @@ from typing import Any
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.world_2.arcade.arcade_currency import ArcadeCurrency
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
+from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -128,6 +130,27 @@ def table_claims(version: Version) -> list[str]:
     return out
 
 
+#: Override files whose rows carry :class:`Evidence`: the file, its table and its rows' shape.
+EVIDENCED: tuple[tuple[str, str, Any], ...] = (("arcade_currencies", "currency", ArcadeCurrency),)
+
+
+def evidence_claims(version: Version) -> list[str]:
+    """Each override row whose evidence item no longer says its text in the field it names."""
+    items = Source.for_version(version).repo(ItemRepo)
+    out: list[str] = []
+    for name, table, shape in EVIDENCED:
+        for row in override_rows(name, table, shape):
+            evidence = getattr(row, "evidence", None)
+            if evidence is None:
+                continue
+            said: Any = items.get(evidence.item)
+            for part in evidence.field.split("."):
+                said = getattr(said, part, None)
+            if said is None or evidence.text not in str(said):
+                out.append(f"{name}: {evidence.item}.{evidence.field} no longer says {evidence.text!r}")
+    return out
+
+
 def rename_claims(version: Version) -> list[str]:
     """Each ``[wiki_names]`` rename that parenthesises a name the build no longer gives two things."""
     names = Source.for_version(version).repo(DisplayNameRepo)
@@ -140,4 +163,5 @@ def rename_claims(version: Version) -> list[str]:
 
 def claims(version: Version) -> list[str]:
     """Every claim a build contradicts, each with where it is recorded."""
-    return index_claims(version) + sentinel_claims(version) + table_claims(version) + rename_claims(version)
+    return (index_claims(version) + sentinel_claims(version) + table_claims(version) + evidence_claims(version)
+            + rename_claims(version))

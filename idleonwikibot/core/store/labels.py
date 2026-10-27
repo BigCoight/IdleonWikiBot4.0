@@ -79,6 +79,20 @@ def parse(label: str) -> tuple[str, str] | None:
     return (match.group(1), match.group(2)) if match else None
 
 
+def release_order(label: str) -> tuple[int, int, str]:
+    """A new-series label's place in release order: ``1.20b`` after ``1.20a`` after ``1.20``.
+
+    Raises:
+        InvalidLabel: For a label that is not a new-series release (``O1.91``, a date), which
+            this order does not place.
+    """
+    found = re.fullmatch(r"(\d+)\.(\d+)([a-z]?)", label)
+    if found is None:
+        raise InvalidLabel(f"{label!r} is not a new-series build label")
+    major, minor, letter = found.groups()
+    return int(major), int(minor), letter
+
+
 def check(label: str) -> str:
     """The label, or a refusal saying what is wrong with it.
 

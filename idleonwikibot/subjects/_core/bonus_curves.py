@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
+from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -100,11 +100,7 @@ def row_curve(system: System, row: dict[str, Any], slot: int | None,
         made: dict[str, Any] | None = curve("add", per=float(found), base=base)
     elif isinstance(found, dict) and found.get("x1") is not None:
         func, x1, x2 = str(found.get("func", "")), float(found["x1"]), float(found.get("x2") or 0)
-        made = scaling_curve(func, x1, x2)
-        # The game's `intervalAdd` is x1 + floor(level / x2) (ArbitraryCode5Inputs),
-        # which Module:PerLevel draws though the shared reading leaves it out.
-        if made is None and func == "intervalAdd" and x2:
-            made = curve("intervalAdd", x1=x1, x2=x2)
+        made = fitted_curve(LevelCurve.of_scaling(func, x1, x2))
     else:
         return None
     if made is not None and _counter(system, row, slot) != "level":
