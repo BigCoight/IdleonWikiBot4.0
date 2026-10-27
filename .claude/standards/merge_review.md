@@ -50,3 +50,10 @@ A worker reports in one message:
 Logs: .claude/logs/<task>.md
 Duplication: <each place the branch copies a pattern it found, or none>
 ```
+
+## Keeping it this way
+
+- **Ratchets only move one way.** The size list, the `Any` counts, the identical-function and private-import exception lists, pending constants, ported formulas and known failures shrink; a branch that grows one fails.
+- **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure. A new failure on `main` is fixed the same day or becomes the next task.
+- **The master's commits pass the same gate.** No direct commit to `main` skips the hook or the guard suite.
+- **A health check every ten merges.** The master runs `health`, compares it with the last, and files a review-only task (as W97 was) when a number rose or a new pattern appears in the workers' logs. No milestones: the check is by merge count.
