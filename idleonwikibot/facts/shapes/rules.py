@@ -69,6 +69,18 @@ def sub_expression(
     return innermost.pop()
 
 
+def _parameters(body: Node, source: bytes) -> list[str]:
+    """The parameters of the function whose body is ``body``.
+
+    Raises:
+        FactNotFound: If ``body`` is not a function's body.
+    """
+    parameters = body.parent.child_by_field_name("parameters") if body.parent is not None else None
+    if parameters is None:
+        raise FactNotFound("the rule's block is not a function")
+    return [text_of(one, source) for one in parameters.named_children]
+
+
 @dataclass(frozen=True, slots=True)
 class BranchRule:
     """The branch ``key`` of ``_customBlock_<block>``."""
@@ -92,18 +104,21 @@ class FunctionRule:
 
 @dataclass(frozen=True, slots=True)
 class ExpressionRule:
-    """One expression written with ``runs`` (:func:`sub_expression`), with no
-    inputs of its own; searched in the behaviour ``within`` names, or the bundle."""
+    """One expression written with ``runs`` (:func:`sub_expression`), searched
+    in the behaviour ``within`` names, or the node the fact is pointed at. Its
+    inputs are none, or with ``parameters`` the parameters of the function the
+    fact is pointed at (a ``Block``)."""
 
     what: str
     runs: tuple[Run, ...]
     kind: str = "call_expression"
     within: Screen | None = None
+    parameters: bool = False
 
     def read(self, root: Node, source: bytes) -> dict[str, Any]:
         scope = one_screen(root, source, self.within) if self.within is not None else root
         expression = sub_expression(scope, source, self.what, *self.runs, kind=self.kind)
-        return {"inputs": [], "statements": [], "expression": expression}
+        return {"inputs": _parameters(root, source) if self.parameters else [], "statements": [], "expression": expression}
 
 
 #: Where one rule is written.
