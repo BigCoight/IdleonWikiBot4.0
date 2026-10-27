@@ -1,5 +1,5 @@
 """Holes that gather values from across their code: a product's number, the
-members an object's block names, a chain's limits.
+members an object's block names, a chain's limits, a subscript's indexes.
 """
 
 from __future__ import annotations
@@ -129,3 +129,23 @@ class Values:
 
     def describe(self) -> str:
         return "a chain's values"
+
+
+@dataclass(frozen=True, slots=True)
+class Indexes:
+    """A subscript of ``of``, read as the numbers it indexes by, outermost
+    first: ``StampLevel[0][22]`` with ``of="StampLevel"`` reads ``[0.0, 22.0]``."""
+
+    of: str
+
+    def read(self, node: Canon) -> list[float]:
+        found: list[float] = []
+        while node.kind == "index" and len(node.children) == 2:  # noqa: PLR2004 -- what is indexed, and by what
+            node, at = node.children
+            found.insert(0, number_of(at))
+        if not found or text(node) != self.of:
+            raise HoleRefused(f"`{text(node)[:60]}` is not a subscript of {self.of}")
+        return found
+
+    def describe(self) -> str:
+        return f"a subscript of {self.of}"

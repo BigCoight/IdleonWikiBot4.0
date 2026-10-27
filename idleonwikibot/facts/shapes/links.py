@@ -18,7 +18,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number
-from idleonwikibot.facts.shapes.pattern import is_hole, lone_term, matches, pattern
+from idleonwikibot.facts.shapes.pattern import hold, is_hole, lone_term, matches, pattern
 
 
 def number_of(node: Canon) -> float | None:
@@ -34,7 +34,8 @@ def number_of(node: Canon) -> float | None:
 
 def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any] | None:
     """The holes of the pattern ``wanted`` matched on ``node`` itself, or None
-    where it does not match or a hole does not read."""
+    where it does not match or a hole does not read; the match's locals hold
+    for the rest of the reading (:func:`~facts.shapes.pattern.hold`)."""
     tree = pattern(wanted)
     if _cannot_match(tree, node):
         return None
@@ -45,6 +46,7 @@ def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any
             continue
         for name, value in found.items():
             log(binding[name], value)
+        hold(binding)
         return found
     return None
 

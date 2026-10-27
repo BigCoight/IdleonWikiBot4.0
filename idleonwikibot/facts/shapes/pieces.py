@@ -39,6 +39,7 @@ from idleonwikibot.facts.shapes.pattern import (
     lone_term,
     matches,
     nearest,
+    one_reading,
     pattern,
 )
 from idleonwikibot.facts.shapes.record import Layout, Rows, assembled
@@ -175,7 +176,8 @@ class Pieces:
                 raise ValueError(f"distinct reads a one-hole piece, not {piece.pattern!r}")
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        values = self.values(scopes_of(node, source, self.anchor), source, node)
+        with one_reading():
+            values = self.values(scopes_of(node, source, self.anchor), source, node)
         return self.record(values) if self.record is not None else values
 
     def values(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> dict[str, Any]:

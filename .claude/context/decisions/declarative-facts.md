@@ -112,3 +112,23 @@ shape of their own under `facts/shapes/one/`, and their fact declares that shape
 The move relocates the logic without rewriting it; each such shape is a
 candidate for patterns when its fact next changes. The library catalogue lists
 `facts/shapes/one` by one line, as those shapes are not shared.
+
+## The one-fact shapes as patterns
+
+Ruled by the maintainer, 2026-10-28, before the rewrite of `facts/shapes/one/`.
+
+- **A pattern's local holds across one reading.** Once a pattern the reading
+  accepts binds a minifier's local (`i`), every later pattern of the same
+  reading matches only that code local (`facts/shapes/pattern.py`:
+  `one_reading`, `hold`). Chosen over declaring each local by what it is (a
+  handler's parameter): it needs no declaration and covers every pattern that
+  names a local. On 1.24 the gift chain's `20 > Lv0[i]` binds `i`, so
+  `$n == i` reads `4 == i` and refuses `9 == j`.
+- **`scene_monsters`' drops are read by guard**, not by a byte window after a
+  map test: a monster call is a map's drop where that map's test guards it.
+  The window gave two rows no guard holds (216 `Pet5`, a pet summon after a
+  `216 == CurrentMap &&` that guards a weapon swap; 72 `moonman`, guarded by
+  `_GenINFO[72]`) and missed the cave monsters a `216 == CurrentMap` branch
+  spawns. The changed rows on 1.24, 1.22 and 1.00 are listed with the proof,
+  beside the `== i` correction; the maps they move on the worlds subject are
+  216 and 72.

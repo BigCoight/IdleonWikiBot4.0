@@ -122,18 +122,21 @@ class Strings:
 class OneOf:
     """Code that is one of several kinds, read as the first kind -- ``(name,
     pattern, holes)`` -- whose pattern matches it and whose holes read:
-    ``{"kind": name, **holes}``, the name under ``key``. A pattern that is one
-    hole takes the whole code. Code no kind reads refuses."""
+    ``{"kind": name, **holes}``, the name under ``key`` (left out where None).
+    A pattern that is one hole takes the whole code. With ``spread``, the holes
+    are laid out in the order the kind declares them, the mapping each hole
+    ``spread`` names laid into the record. Code no kind reads refuses."""
 
     kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
-    key: str = "kind"
+    key: str | None = "kind"
+    spread: tuple[str, ...] = ()
 
     def read(self, node: Canon) -> dict[str, Any]:
         return self.read_from(node, b"")
 
     def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
         # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
+        from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
 
         for name, wanted, holes in self.kinds:
             bindings = [{wanted[1:]: node}] if _lone(wanted) else matches(pattern(wanted), node)
@@ -141,11 +144,30 @@ class OneOf:
                 values = _read_binding(0, binding, holes, source)
                 if values is not None:
                     del values["kind"]
-                    return {self.key: name, **values}
+                    hold(binding)
+                    if self.spread:
+                        values = {key: value for hole in holes if hole in values
+                                  for key, value in (values[hole].items() if hole in self.spread else [(hole, values[hole])])}
+                    return values if self.key is None else {self.key: name, **values}
         raise HoleRefused(f"`{text(node)[:60]}` is none of {', '.join(name for name, _p, _h in self.kinds)}")
 
     def describe(self) -> str:
         return "one of " + ", ".join(name for name, _pattern, _holes in self.kinds)
+
+
+@dataclass(frozen=True, slots=True)
+class Entry:
+    """The entry ``key`` of the mapping ``hole`` reads: ``Entry(Family(), "items")``
+    reads ``"X"`` as ``["X"]``."""
+
+    hole: Any
+    key: str
+
+    def read(self, node: Canon) -> Any:
+        return self.hole.read(node)[self.key]
+
+    def describe(self) -> str:
+        return f"{self.key} of {self.hole.describe()}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -163,7 +185,7 @@ class Within:
 
     def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
         # Imported here: the pattern module parses with the shapes' own names.
-        from idleonwikibot.facts.shapes.pattern import matches, pattern
+        from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
 
         wanted = pattern(self.pattern)
         for one in sorted(node.walk(), key=lambda one: (one.start, -one.end)):
@@ -171,6 +193,7 @@ class Within:
                 values = _read_binding(0, binding, self.holes, source)
                 if values is not None:
                     del values["kind"]
+                    hold(binding)
                     return values
         if self.absent:
             return dict.fromkeys(self.holes)

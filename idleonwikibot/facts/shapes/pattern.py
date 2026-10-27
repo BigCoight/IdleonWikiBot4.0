@@ -17,6 +17,9 @@ exactly as the bundle is, so ``P<5`` in a pattern meets ``5>P`` in the code:
   ``t``, ``d``): it matches any local of one or two characters, the same local
   at every place the pattern writes it. The minifier renames its locals between
   builds, so a pattern that wrote ``i`` refused every build that named it ``n``.
+  **A local holds across one reading** (:func:`one_reading`): once a pattern
+  the reading accepts binds ``i`` (:func:`hold`), every later pattern's ``i``
+  matches only that code local, so ``$n == i`` does not read ``9 == j``.
 
 **Operands canonical order sorted are matched as a set**, so ``a + b`` meets
 ``b + a``; everything else is matched in order. A sequence ``(x, v)`` met where
@@ -32,6 +35,8 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from functools import cache
 
@@ -58,6 +63,15 @@ _PATTERN_LOCAL = re.compile(r"[a-z][a-z0-9]?")
 _CODE_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
 #: How a local is bound while a pattern is matched; dropped from the binding after.
 _LOCAL_KEY = "@"
+#: The locals the current reading holds, by the pattern's name for each; None outside a reading.
+_HELD: ContextVar[dict[str, Canon] | None] = ContextVar("held_locals", default=None)
+
+
+class Bound(dict[str, Canon]):
+    """A match's holes; :attr:`locals` the minifier's locals it bound, by the
+    pattern's name for each, which a later pattern of the same reading holds to."""
+
+    locals: dict[str, Canon]
 
 
 class PatternError(ValueError):
@@ -110,18 +124,43 @@ def holes_in(node: Canon) -> list[str]:
     return found
 
 
-def matches(p: Canon, t: Canon) -> list[Binding]:
-    """Every distinct way ``p`` matches ``t`` at ``t`` itself."""
-    root = p
+@contextmanager
+def one_reading() -> Iterator[None]:
+    """One reading of the code: a local a pattern of it binds, once accepted
+    (:func:`hold`), holds for every later pattern. A reading inside another is
+    part of it."""
+    if _HELD.get() is not None:
+        yield
+        return
+    token = _HELD.set({})
+    try:
+        yield
+    finally:
+        _HELD.reset(token)
+
+
+def hold(binding: Binding) -> None:
+    """Keep the locals of a match the reading accepted, for its later patterns;
+    a binding made without matching (a lone hole's) binds none."""
+    held = _HELD.get()
+    if held is not None and isinstance(binding, Bound):
+        held.update(binding.locals)
+
+
+def matches(p: Canon, t: Canon) -> list[Bound]:
+    """Every distinct way ``p`` matches ``t`` at ``t`` itself; a local the
+    reading holds (:func:`hold`) matches only the code it holds."""
+    seed: Binding = {f"{_LOCAL_KEY}{name}": code for name, code in (_HELD.get() or {}).items()}
     if p.kind in {"block", "seq"} and t.kind in {"block", "seq"}:
         # A pattern of several statements matches a run of them, in a block or
         # a comma sequence alike: both run in the order written.
-        bindings = _list([_rest(p), *p.children, _rest(p)], list(t.children), {})
+        bindings = _list([_rest(p), *p.children, _rest(p)], list(t.children), seed)
     else:
-        bindings = _match(root, t, {})
-    unique: dict[tuple[tuple[str, bytes], ...], Binding] = {}
+        bindings = _match(p, t, seed)
+    unique: dict[tuple[tuple[str, bytes], ...], Bound] = {}
     for found in bindings:
-        one = {key: code for key, code in found.items() if not key.startswith(_LOCAL_KEY)}
+        one = Bound({key: code for key, code in found.items() if not key.startswith(_LOCAL_KEY)})
+        one.locals = {key.removeprefix(_LOCAL_KEY): code for key, code in found.items() if key.startswith(_LOCAL_KEY)}
         unique.setdefault(tuple(sorted((k, v.digest) for k, v in one.items())), one)
     written = sorted(
         {hole_name(one.label): one.start for one in p.walk() if is_hole(one) and one.label not in {ANY, REST}}.items(),
@@ -130,7 +169,7 @@ def matches(p: Canon, t: Canon) -> list[Binding]:
     return _in_code_order(list(unique.values()), [name for name, _at in written])
 
 
-def _in_code_order(bindings: list[Binding], order: list[str]) -> list[Binding]:
+def _in_code_order(bindings: list[Bound], order: list[str]) -> list[Bound]:
     """Where holes in a sorted sum could bind either way round, the way that
     reads them in the code's order: ``Dreamstuff("CloudBonus", $first) +
     Dreamstuff("CloudBonus", $second)`` reads the first-written as ``first``.
