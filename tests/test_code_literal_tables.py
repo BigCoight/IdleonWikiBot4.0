@@ -16,15 +16,15 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.npcs.dialogue_line_repo import DialogueLineRepo
-from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
-    ConstructionCogBoostAreaRepo,
-)
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
 from idleonwikibot.repos.world4.rift_skill_mastery_facts import RiftSkillMasteryFacts
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world_1.anvil.anvil_point_cost_facts import AnvilPointCostFacts
+from idleonwikibot.repos.world_3.construction.construction_cog_boost_area_repo import (
+    ConstructionCogBoostAreaRepo,
+)
 
 
 def raw(text: Any) -> str:

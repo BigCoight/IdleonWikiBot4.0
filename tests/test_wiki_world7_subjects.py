@@ -13,7 +13,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.bubba import Bubba
 from idleonwikibot.subjects.button import Button
 from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.coral_reef import CoralReef
@@ -22,6 +21,7 @@ from idleonwikibot.subjects.minehead import Minehead
 from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.world_1.orion.orion import Orion
 from idleonwikibot.subjects.world_2.poppy.poppy import Poppy
+from idleonwikibot.subjects.world_3.bubba.bubba import Bubba
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.

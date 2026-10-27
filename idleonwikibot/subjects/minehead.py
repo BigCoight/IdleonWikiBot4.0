@@ -29,7 +29,6 @@ from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
@@ -40,6 +39,9 @@ from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
 from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
+from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo import (
+    EquinoxChallengeRepo,
+)
 
 #: The bonuses ``Minehead("Mines_Opp")`` subtracts: Super Bit 66, the
 #: Equinox cloud 41 and Jade Emporium upgrade 45.

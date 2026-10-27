@@ -1,0 +1,52 @@
+"""What Bubba's upgrade texts are filled with, read out of the game's code."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.world7.bubba_fills import BUBBA_FILLS
+from idleonwikibot.models.world_3.bubba.bubba_fills import BubbaFills
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.overrides import section_index
+from idleonwikibot.repos._core.places import Place
+
+#: The one row.
+ONLY = "bubba"
+
+#: The `Spelunky` entry holding the smoke-meat multipliers.
+SMOKE_MEAT = section_index("Spelunky", "SmokeMeat_Multi")
+
+
+class BubbaFillsRepo(Repository[BubbaFills]):
+    """The numbers Bubba's upgrade texts are filled with, from
+    ``_customBlock_Bubbastuff`` and Bubba's screen: one row, ``bubba``, from the
+    ``bubba_fills`` code fact.
+
+    ``pats_cap`` caps the level term of Happi Boi's pats; ``happiness_most`` and
+    ``happiness_half`` are the most Happiness Buyer Grin adds per upgrade and
+    the level it reaches half of it at. ``discounts`` are the upgrades whose
+    ``$`` the screen shows as a discount.
+
+    A build extracted before the fact existed holds nothing here.
+    """
+
+    sections = ("Spelunky",)
+    columns_from = "_customblocks"
+    place = Place("Bubba", plumbing=True)
+
+    def build(self) -> None:
+        found = self.fact(BUBBA_FILLS)
+        if found is None:
+            return
+        spelunky = self.section("Spelunky")
+        multipliers = spelunky[SMOKE_MEAT] if len(spelunky) > SMOKE_MEAT else []
+        if not multipliers:
+            self.version.problem(
+                f"Spelunky has no entry {SMOKE_MEAT}; no smoke-meat multipliers"
+            )
+        self.add(
+            ONLY,
+            BubbaFills(
+                **as_record(found),
+                smoke_meat_multipliers=[float(one) for one in multipliers],
+            ),
+        )

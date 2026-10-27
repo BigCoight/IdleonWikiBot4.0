@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Self
 
 from idleonwikibot.models._core.definition import ItemDefinition
-from idleonwikibot.models.item.trap_box import TrapBox
 from idleonwikibot.models.items.tool_item import ToolItem
+from idleonwikibot.models.world_3.trapping.trap_box import TrapBox
 
 
 class TrapBoxItem(ToolItem):

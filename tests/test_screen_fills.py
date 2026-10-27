@@ -226,7 +226,7 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
 
 
 def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world3.basic_cog_repo import (
+    from idleonwikibot.repos.world_3.construction.basic_cog_repo import (
         BasicCogBodyFacts,
         BasicCogTierRepo,
     )

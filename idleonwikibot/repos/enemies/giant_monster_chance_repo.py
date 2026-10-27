@@ -9,7 +9,9 @@ from idleonwikibot.facts.world7.table_rules import GIANT_MOB
 from idleonwikibot.models.enemies.giant_monster_chance import GiantMonsterChance
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
+from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
+    WorshipPrayerRepo,
+)
 
 RULE = "GiantMob"
 

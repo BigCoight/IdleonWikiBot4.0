@@ -23,7 +23,13 @@ from idleonwikibot.facts.misc.stat_formulas import (
     block_rules,
     function_bodies,
 )
+from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
+from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
+from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
+    WorshipPrayerRepo,
+)
 
 DNSM = 'a.engine.getGameAttribute("DNSM")'
 
@@ -485,10 +491,6 @@ def test_a_curve_is_the_games_scaling() -> None:
 
 
 def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos._core.loader import Loader
-    from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
-    from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
-    from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
     loader = Loader.for_version(cut())
     prayer = loader.get(WorshipPrayerRepo).as_list[1]

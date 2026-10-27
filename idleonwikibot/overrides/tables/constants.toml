@@ -239,7 +239,7 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.equinox.equinox_bar_facts:LEVELS"
+key = "idleonwikibot.repos.world_3.equinox.equinox_bar_facts:LEVELS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -310,37 +310,37 @@ check = "idleonwikibot.repos.items.storage_order_repo:StorageOrderRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:EXPERIENCE"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:EXPERIENCE"
 kind = "game-claim"
-check = "idleonwikibot.repos.item.trapping_trap_box_repo:TrappingTrapBoxRepo"
+check = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:TrappingTrapBoxRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:KIND"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:KIND"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:MULTIPLIER"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:MULTIPLIER"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:QTY"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:QTY"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:SHINY"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:SHINY"
 kind = "game-claim"
-check = "idleonwikibot.repos.item.trapping_trap_box_repo:TrappingTrapBoxRepo"
+check = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:TrappingTrapBoxRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.item.trapping_trap_box_repo:TIME"
+key = "idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo:TIME"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -624,7 +624,7 @@ key = "idleonwikibot.repos.world_2.obols.obol_slot_repo:PERSONAL"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.misc.pen_pals_bonus_repo:SCORE_STEP"
+key = "idleonwikibot.repos.world_3.pen_pals.pen_pals_bonus_repo:SCORE_STEP"
 kind = "pending"
 
 [[constant]]
@@ -1028,61 +1028,61 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.construction_building_repo:COST_COLUMNS"
+key = "idleonwikibot.repos.world_3.construction.construction_building_repo:COST_COLUMNS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.construction_building_repo:QUANTITY_OFFSET"
+key = "idleonwikibot.repos.world_3.construction.construction_building_repo:QUANTITY_OFFSET"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.construction_cog_boost_area_repo:PAIR"
+key = "idleonwikibot.repos.world_3.construction.construction_cog_boost_area_repo:PAIR"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.refinery_cost_repo:NAME_COLUMN"
+key = "idleonwikibot.repos.world_3.construction.refinery_cost_repo:NAME_COLUMN"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.refinery_cost_repo:OFFSET"
+key = "idleonwikibot.repos.world_3.construction.refinery_cost_repo:OFFSET"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.refinery_cost_repo:SLOTS"
+key = "idleonwikibot.repos.world_3.construction.refinery_cost_repo:SLOTS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.worship_prayer_repo:MAX_LEVEL"
+key = "idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo:MAX_LEVEL"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.worship_prayer_repo:ZONE"
+key = "idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo:ZONE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.worship_trial_repo:FLAGS"
+key = "idleonwikibot.repos.world_3.worship.worship_trial_repo:FLAGS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world3.worship_trial_repo:NODES"
+key = "idleonwikibot.repos.world_3.worship.worship_trial_repo:NODES"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1464,7 +1464,7 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world7.bubba_bonus_repo:FIRST_BONUS"
+key = "idleonwikibot.repos.world_3.bubba.bubba_bonus_repo:FIRST_BONUS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
@@ -1750,7 +1750,7 @@ key = "idleonwikibot.subjects.world_1.dungeons.dungeon:NO_CARD"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.equinox:NIGHTMARES"
+key = "idleonwikibot.subjects.world_3.equinox.equinox:NIGHTMARES"
 kind = "pending"
 
 [[constant]]
@@ -2016,22 +2016,22 @@ kind = "bot-parameter"
 note = "the totals of pet power the win chances are sampled at"
 
 [[constant]]
-key = "idleonwikibot.subjects.trapping:DAY"
+key = "idleonwikibot.subjects.world_3.trapping.trapping:DAY"
 kind = "bot-parameter"
 note = "minutes in a day: a unit"
 
 [[constant]]
-key = "idleonwikibot.subjects.trapping:DAYS_FROM"
+key = "idleonwikibot.subjects.world_3.trapping.trapping:DAYS_FROM"
 kind = "bot-parameter"
 note = "the length from which a time is written in days rather than hours"
 
 [[constant]]
-key = "idleonwikibot.subjects.trapping:HOUR"
+key = "idleonwikibot.subjects.world_3.trapping.trapping:HOUR"
 kind = "bot-parameter"
 note = "minutes in an hour: a unit"
 
 [[constant]]
-key = "idleonwikibot.subjects.trapping:SECONDS_PER_MINUTE"
+key = "idleonwikibot.subjects.world_3.trapping.trapping:SECONDS_PER_MINUTE"
 kind = "bot-parameter"
 note = "seconds in a minute: a unit"
 

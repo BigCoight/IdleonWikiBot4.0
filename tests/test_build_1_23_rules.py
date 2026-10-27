@@ -15,7 +15,7 @@ from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
-from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
@@ -59,7 +59,7 @@ def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_
 
 
 def test_the_construction_page_names_what_lifts_a_tiny_cog_s_start(cut_source: Source) -> None:
-    from idleonwikibot.subjects.construction import _tiny_cogs
+    from idleonwikibot.subjects.world_3.construction.construction import _tiny_cogs
 
     start = _tiny_cogs(cut_source)["start"]
     assert start["square"] == {"name": "Adequate Sized, Actually", "perLevel": 50.0, "maxLevel": 2}

@@ -26,20 +26,12 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
-from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.npcs.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.talents.family_bonuses.game_class_repo import GameClassRepo
 from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
     TalentLibraryVipRepo,
 )
-from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
-    ConstructionCogBoostAreaRepo,
-)
-from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
-    ConstructionFlagRequirementRepo,
-)
-from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 from idleonwikibot.repos.world_1.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.world_1.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.world_1.forge.forge_upgrade_repo import ForgeUpgradeRepo
@@ -48,6 +40,14 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_vial_level_repo import (
 )
 from idleonwikibot.repos.world_2.bonus_ballot.ballot_bonus_repo import BallotBonusRepo
 from idleonwikibot.repos.world_2.obols.obol_slot_repo import ObolSlotRepo
+from idleonwikibot.repos.world_3.construction.construction_cog_boost_area_repo import (
+    ConstructionCogBoostAreaRepo,
+)
+from idleonwikibot.repos.world_3.construction.construction_flag_requirement_repo import (
+    ConstructionFlagRequirementRepo,
+)
+from idleonwikibot.repos.world_3.pen_pals.pen_pals_bonus_repo import PenPalsBonusRepo
+from idleonwikibot.repos.world_3.worship.worship_wave_repo import WorshipWaveRepo
 
 
 @pytest.fixture(scope="module")

@@ -28,7 +28,6 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.npcs.npc_repo import NpcRepo
     from idleonwikibot.repos.talents.talent_repo import TalentRepo
-    from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
     from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
     from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
         AlchemyBubbleRepo,
@@ -41,6 +40,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
         PostOfficeOrderRepo,
     )
+    from idleonwikibot.repos.world_3.worship.worship_totem_repo import WorshipTotemRepo
 
 #: The behaviour each named route reads, by the kinds it gives. A code grant
 #: compiled into the same behaviour is the same hand-out, unnamed, and is

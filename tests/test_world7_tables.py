@@ -13,8 +13,6 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
-from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
@@ -30,6 +28,8 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
     AlchemyBubbleRepo,
 )
 from idleonwikibot.repos.world_2.poppy.poppy_bonus_repo import PoppyBonusRepo
+from idleonwikibot.repos.world_3.bubba.bubba_bonus_repo import BubbaBonusRepo
+from idleonwikibot.repos.world_3.bubba.bubba_gift_repo import BubbaGiftRepo
 
 
 class TestMineheadOpponents:

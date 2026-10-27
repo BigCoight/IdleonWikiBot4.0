@@ -14,11 +14,9 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
 )
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
-from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.talents.family_bonuses.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
 from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
 from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyLevelFacts
@@ -44,6 +42,10 @@ from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrime
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
 )
+from idleonwikibot.repos.world_3.construction.refinery_salt_rank_repo import (
+    RefinerySaltRankRepo,
+)
+from idleonwikibot.repos.world_3.equinox.equinox_bar_facts import EquinoxBarFacts
 
 
 def test_liquid_shop(cut_build: Version) -> None:

@@ -25,10 +25,12 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.enemies.drop_table_source_repo import DropTableSourceRepo
     from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
     from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-    from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
     from idleonwikibot.repos.items.sources import Found, Namer
     from idleonwikibot.repos.world_1.dungeons.dungeon_kill_facts import DungeonKillFacts
     from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
+    from idleonwikibot.repos.world_3.trapping.trapping_critter_repo import (
+        TrappingCritterRepo,
+    )
 
 #: The drop kinds that name an item. A card is an item -- `CardsA0` is in the
 #: item tables -- but a coin, a link to another table and the packed codes for a

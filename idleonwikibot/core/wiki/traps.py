@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
+from idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo import (
+    TrappingTrapBoxRepo,
+)
 
 #: The table's own opening markup, as the wiki's pages carry it.
 HEADER = (

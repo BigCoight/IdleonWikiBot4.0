@@ -13,11 +13,12 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects import trapping, worship
-from idleonwikibot.subjects.atom_collider import AtomCollider
-from idleonwikibot.subjects.construction import Construction
-from idleonwikibot.subjects.salt_lick import SaltLick
-from idleonwikibot.subjects.worship import Worship
+from idleonwikibot.subjects.world_3.atom_collider.atom_collider import AtomCollider
+from idleonwikibot.subjects.world_3.construction.construction import Construction
+from idleonwikibot.subjects.world_3.construction.salt_lick.salt_lick import SaltLick
+from idleonwikibot.subjects.world_3.trapping import trapping
+from idleonwikibot.subjects.world_3.worship import worship
+from idleonwikibot.subjects.world_3.worship.worship import Worship
 
 
 def test_trapping_is_declared_once() -> None:

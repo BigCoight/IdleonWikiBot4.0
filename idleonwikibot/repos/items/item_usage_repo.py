@@ -13,10 +13,6 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
-from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
-from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
-from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
@@ -30,6 +26,14 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
 from idleonwikibot.repos.world_2.alchemy.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
     PostOfficeOrderRepo,
+)
+from idleonwikibot.repos.world_3.construction.construction_building_repo import (
+    ConstructionBuildingRepo,
+)
+from idleonwikibot.repos.world_3.construction.refinery_cost_repo import RefineryCostRepo
+from idleonwikibot.repos.world_3.construction.salt_lick.salt_lick_repo import SaltLickRepo
+from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
+    WorshipPrayerRepo,
 )
 
 

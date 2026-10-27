@@ -32,7 +32,6 @@ from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_2.weekly_battles.weekly_battle_rules import (
     WeeklyBattleRules,
@@ -48,6 +47,9 @@ from idleonwikibot.repos.world_2.weekly_battles.weekly_shop_pick_facts import (
     WeeklyShopPickFacts,
 )
 from idleonwikibot.repos.world_2.weekly_battles.weekly_task_repo import WeeklyTaskRepo
+from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo import (
+    EquinoxChallengeRepo,
+)
 
 #: The text the game gives a shop entry it has none for.
 FILLER = "filler"

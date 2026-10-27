@@ -61,7 +61,6 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.items import crafted, drops, opened, rewards, shops
 from idleonwikibot.repos.items.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
@@ -71,8 +70,6 @@ from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
-from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
 )
@@ -112,6 +109,9 @@ from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
 from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_shop_repo import (
     WeeklyBossShopRepo,
 )
+from idleonwikibot.repos.world_3.construction.refinery_cost_repo import RefineryCostRepo
+from idleonwikibot.repos.world_3.trapping.trapping_critter_repo import TrappingCritterRepo
+from idleonwikibot.repos.world_3.worship.worship_totem_repo import WorshipTotemRepo
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]

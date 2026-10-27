@@ -14,16 +14,18 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.models.item.trap_box import TrapBox
+from idleonwikibot.models.world_3.trapping.trap_box import TrapBox
 from idleonwikibot.repos._core.places import world_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 from idleonwikibot.repos.items.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.world_1.stamps.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.world_2.fishing.fishing_toolkit_repo import FishingToolkitRepo
+from idleonwikibot.repos.world_3.trapping.trapping_trap_box_repo import (
+    TrappingTrapBoxRepo,
+)
 
 
 def write(directory: Path, **sections: object) -> None:
