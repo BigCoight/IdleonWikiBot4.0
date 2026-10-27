@@ -97,3 +97,18 @@ reader becomes a declaration, and a piece only one fact needs is built for it.
 The list above becomes the work list. A reader stays a function only where the
 value does not come from the game's code (`dungeon_ranks` reads the asset
 manifest), and the final named list says why.
+
+## The final named list
+
+Every fact is declared. One reader stays a function, because its value is not
+in the game's code:
+
+- `dungeon_ranks`: the dungeon ranks are read from the asset manifest.
+
+How the readers were declared, for the review: most are written with patterns
+and record pieces in `facts/shapes/`. Readers whose logic no second fact shares
+(rule runners, boards, roll trees, `event_minigames`) were moved whole into a
+shape of their own under `facts/shapes/one/`, and their fact declares that shape.
+The move relocates the logic without rewriting it; each such shape is a
+candidate for patterns when its fact next changes. The library catalogue lists
+`facts/shapes/one` by one line, as those shapes are not shared.
