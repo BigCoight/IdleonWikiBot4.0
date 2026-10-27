@@ -30,17 +30,10 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
-from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
-from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
-from idleonwikibot.models._core.source_kind import SourceKind
-from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource, ItemSources
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.drop_tables import DropTableReads
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
@@ -61,9 +54,11 @@ from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
 )
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.repos.items import crafted, drops, opened, rewards, shops
+from idleonwikibot.repos.items import crafted
 from idleonwikibot.repos.items.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.items.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.items.item_source_code import _CodeRoutes
+from idleonwikibot.repos.items.item_source_routes import _Routes
 from idleonwikibot.repos.items.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.items.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
@@ -116,20 +111,8 @@ from idleonwikibot.repos.world_6.royal_armory.royal_parchment_drops_facts import
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
 
-#: How the bundle names an actor type's own behaviour and a map's own behaviour.
-#: The number in each is an id one of the game's own tables gives a name to -- a
-#: resource id in the first, a scene id in the second -- which is what makes a
-#: handler nameable at all.
-ACTOR_PREFIX = "scripts.ActorEvents_"
-SCENE_PREFIX = "scripts.SceneEvents_"
 
-#: Stencyl's own numbered tables, packed beside the bundle. Absent where a
-#: capture had no asset blob to read them out of, which costs the handler names
-#: and nothing else.
-RESOURCES_SECTION = "_resources"
-SCENES_SECTION = "_scenes"
-
-class ItemSourceRepo(DropTableReads, Repository[ItemSources]):
+class ItemSourceRepo(_CodeRoutes, _Routes, DropTableReads, Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
     An aggregator. The routes, by family (`repos/items/sources/`): a monster's
@@ -268,235 +251,10 @@ class ItemSourceRepo(DropTableReads, Repository[ItemSources]):
     # ------------------------------------------------------------------
 
 
-    def _map(self, index: str) -> tuple[str, SourceNamedBy]:
-        """The name of the map a shop stands on, by the index the shop carries."""
-        for candidate in self.maps.as_list:
-            if str(candidate.id) == index:
-                return str(candidate.name), SourceNamedBy.Map
-        return "", SourceNamedBy.Unnamed
-
-    def _world(self, shop: int) -> tuple[str, SourceNamedBy]:
-        """The world a task shop belongs to, by its position in the section.
-
-        The shops are laid out in world order and each one says which world it
-        is: one line of every shop reads "All <world> Mobs respawn". A shop
-        inserted out of order would rename every later one, which is why the
-        alignment is checked against the game's own text rather than assumed.
-        """
-        names = worlds()
-        if 0 <= shop < len(names):
-            return names[shop], SourceNamedBy.World
-        return "", SourceNamedBy.Unnamed
-
-
-    def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
-        """Every handler this build can name, and how each name was arrived at.
-
-        Two routes, and neither shows the handler itself. A person's entry in
-        `overrides/names/code_grants.toml` says what a handler is; a scene
-        handler numbers a map, and the game's own scene and map tables spell that
-        out without anybody's help.
-
-        **A written entry carries the name Stencyl's table gave its number, and
-        that is checked here.** The number is the identity and the name is the
-        evidence, so an entry whose evidence no longer matches is describing
-        something else: it is dropped with a problem recorded, never carried.
-        Where the table is absent there is nothing to check against and the entry
-        stands, for the reason :meth:`_table` gives.
-        """
-        actors = self._table(RESOURCES_SECTION)
-        scenes = self._table(SCENES_SECTION)
-        resolved: dict[str, tuple[str, SourceNamedBy]] = {}
-        for one in code_grant_names().values():
-            table = scenes if one.handler.startswith(SCENE_PREFIX) else actors
-            number = _numbered(one.handler)
-            shipped = table.get(number) if number is not None else None
-            if shipped is not None and shipped != one.actor:
-                self.version.problem(
-                    f"overrides/names/code_grants.toml calls {one.handler} "
-                    f"{one.actor!r}; the game's table now names that number "
-                    f"{shipped!r}, so the entry describes something else"
-                )
-                continue
-            resolved[one.handler] = (one.name, SourceNamedBy.Handler)
-        for reference in self._references():
-            if reference in resolved or not reference.startswith(SCENE_PREFIX):
-                continue
-            number = _numbered(reference)
-            internal = scenes.get(number, "") if number is not None else ""
-            row = self.maps.get(internal) if internal else None
-            if row is not None:
-                resolved[reference] = (str(row.name), SourceNamedBy.Scene)
-        return resolved
-
-    def _references(self) -> set[str]:
-        """Every handler `ItemCodeGrantRepo` records, once each."""
-        return {
-            str(grant.reference)
-            for entry in self.code.as_list
-            for grant in entry.grants
-        }
-
-
-    def _item(self, item: str) -> tuple[str, SourceNamedBy]:
-        """An item's display name, for a source that is an item: a box, an item used."""
-        name = self.names.resolved(NameSource.ITEM, item)
-        return (name, SourceNamedBy.Item) if name else ("", SourceNamedBy.Unnamed)
-
-
     # ------------------------------------------------------------------
     # Routes: each hands its family's function the repositories it reads
     # ------------------------------------------------------------------
 
-    def _drops(self, found: dict[str, list[ItemSource]]) -> None:
-        drops.monster_drops(self.enemies, self._monster, found)
-
-    def _drop_tables(self, found: dict[str, list[ItemSource]]) -> None:
-        drops.shared_drops(self.tables, self.sub_tables, self._monster, found)
-
-    def _fishing(self, found: dict[str, list[ItemSource]]) -> None:
-        drops.fishing(self.fishing, found)
-
-    def _shops(self, found: dict[str, list[ItemSource]]) -> None:
-        shops.vendors(self.vendors, self._map, found)
-        shops.gem_shop(self.gems, found)
-        chains = self.fact(FLURBO_KEYCHAINS)
-        if chains is None:
-            self.version.problem("flurbo_keychains was not read: the Flurbo Shop's rows are given no source")
-        else:
-            shops.flurbo_shop(self.flurbo, self.keychains, dict(enumerate(chains.tiers)), found)
-        shops.skull_shop(self.skulls, found)
-
-    def _weekly_shop(self, found: dict[str, list[ItemSource]]) -> None:
-        shops.weekly_shop(self.weekly, found)
-
-    def _task_shop(self, found: dict[str, list[ItemSource]]) -> None:
-        shops.task_shop(self.task_shop, lambda shop: self._world(int(shop)), found)
-
-    def _timely(self, found: dict[str, list[ItemSource]]) -> None:
-        opened.timely(self.timely, self._item, found)
-
-    def _item_uses(self, found: dict[str, list[ItemSource]]) -> None:
-        opened.item_uses(self.uses, self._item, found)
-
-    def _random_events(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.random_event_bosses(self.random_events, self._monster, found)
-
-    def _random_event_loot(self, found: dict[str, list[ItemSource]]) -> None:
-        loot = self.fact(RANDOM_EVENT_LOOT)
-        if loot is None:
-            self.version.problem("random_event_loot was not read: a random event boss's loot is given no source")
-            return
-        rewards.random_event_loot(loot, self._item, found)
-
-    def _worship(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.totems is not None:
-            rewards.worship(self.totems, self._map, self._item, found)
-
-    def _away_candy(self, found: dict[str, list[ItemSource]]) -> None:
-        candy = self.fact(AWAY_CANDY_TALENT)
-        if candy is None:
-            self.version.problem("away_candy_talent was not read: the talent's Time Candy is given no source")
-        elif self.talents is not None:
-            rewards.away_candy_talent(candy, self.talents, self._item, found)
-
-    def _star_sign_drops(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.signs is not None:
-            rewards.star_sign_drops(self.signs, self._item, found)
-
-    def _birthday_gift(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.gifts is not None and self.talents is not None:
-            rewards.birthday_gift(self.gifts, self.talents, self._item, found)
-
-    def _quests(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.quests(self.quests, found)
-
-    def _post_office(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.post_office(self.post, found)
-
-    def _code(self, found: dict[str, list[ItemSource]]) -> None:
-        names = self._handler_names()
-        rewards.code_grants(self.code, names, self._places(names), found)
-
-    def _places(
-        self, names: dict[str, tuple[str, SourceNamedBy]]
-    ) -> dict[str, SourceKind]:
-        """The named handlers that are places, to the kind each publishes as.
-
-        Only a handler whose name survived the evidence check counts, and a
-        `publish_as` that is no `SourceKind` is reported and ignored.
-        """
-        places: dict[str, SourceKind] = {}
-        for handler, one in code_grant_names().items():
-            if not one.publish_as or handler not in names:
-                continue
-            try:
-                places[handler] = SourceKind(one.publish_as)
-            except ValueError:
-                self.version.problem(
-                    f"overrides/names/code_grants.toml publishes {handler} as "
-                    f"{one.publish_as!r}, which is no source kind"
-                )
-        return places
-
-    def _recipes(self, found: dict[str, list[ItemSource]]) -> None:
-        crafted.recipes(self.recipes, found)
-
-    def _anvil(self, found: dict[str, list[ItemSource]]) -> None:
-        crafted.anvil_production(self.anvil, found)
-
-    def _refinery(self, found: dict[str, list[ItemSource]]) -> None:
-        crafted.refinery(self.refinery, found)
-
-    def _harvests(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.nodes is not None:
-            drops.harvests(self.nodes, self._item, found)
-
-    def _trapping(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.critters is not None:
-            drops.trapping(self.critters, self._item, found)
-
-    def _dungeon_kills(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.dungeon_kills is not None and self.cards_held is not None:
-            chances = self.card_chances.dungeon_chances if self.card_chances is not None else None
-            drops.dungeon_kills(self.dungeon_kills, self.cards_held, found, chances)
-
-    def _parchments(self, found: dict[str, list[ItemSource]]) -> None:
-        rule = self.parchments.row() if self.parchments is not None else None
-        if rule is not None:
-            drops.parchment_drops(rule, "Royal Guardian", self._monster, found)
-
-    def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.liquid_rewards is not None and self.liquid_purchases is not None:
-            shops.liquid_shop(self.liquid_rewards, self.liquid_purchases, found)
-
-    def _loot_dice(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.keychains is not None:
-            shops.loot_dice(self.keychains, self._item, found)
-
-    def _card_packs(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.cards is not None:
-            opened.card_packs(self.cards, self._item, found)
-
-    def _obol_stacks(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.stacks is not None:
-            opened.obol_stacks(self.stacks, self._item, found)
-
-    def _event_box_drops(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.box_drops is not None:
-            opened.event_box_drops(self.box_drops, found)
-
-    def _level_up_gift(self, found: dict[str, list[ItemSource]]) -> None:
-        gift = self.fact(LEVEL_UP_GIFT)
-        if gift is not None and self.bubbles is not None:
-            rewards.level_up_gift(gift, self.bubbles, found)
-
-    def _arcade(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.arcade_odds is not None and self.arcade_grants is not None:
-            rewards.arcade(self.arcade_odds, self.arcade_grants, self.arcade_draws, found)
-
-    def _crossover(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.crossover(self.crossover, found)
 
     def _forge(self, found: dict[str, list[ItemSource]]) -> None:
         if self.ores is not None:
@@ -505,20 +263,6 @@ class ItemSourceRepo(DropTableReads, Repository[ItemSources]):
     def _obol_combining(self, found: dict[str, list[ItemSource]]) -> None:
         if self.obols is not None and self.rarities is not None:
             crafted.obol_combining(self.obols, self.rarities, self._item, found)
-
-
-def _numbered(handler: str) -> int | None:
-    """The id in ``scripts.ActorEvents_124._customBlock_dungeonKill``, or None.
-
-    Split on the two separators rather than matched with an expression. The shape
-    is a known prefix, digits and a dot, and a pattern written against the game's
-    own symbols is what the tree-sitter rule exists to keep out of this codebase.
-    """
-    for prefix in (ACTOR_PREFIX, SCENE_PREFIX):
-        if handler.startswith(prefix):
-            number = handler[len(prefix) :].split(".", 1)[0]
-            return int(number) if number.isdigit() else None
-    return None
 
 
 def _unique(sources: list[ItemSource]) -> list[ItemSource]:

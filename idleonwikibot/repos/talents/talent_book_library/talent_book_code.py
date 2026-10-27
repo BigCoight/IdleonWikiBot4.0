@@ -13,12 +13,12 @@ from idleonwikibot.models.talents.talent_book_library.talent_book import (
     book_level,
     book_slot,
 )
-from idleonwikibot.repos._core.overrides import code_grant_names
-from idleonwikibot.repos.items.item_source_repo import (
+from idleonwikibot.repos._core.handler_sections import (
     RESOURCES_SECTION,
     SCENE_PREFIX,
     SCENES_SECTION,
 )
+from idleonwikibot.repos._core.overrides import code_grant_names
 
 if TYPE_CHECKING:
     from pydantic import BaseModel
