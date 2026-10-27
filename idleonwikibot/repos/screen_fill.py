@@ -20,7 +20,7 @@ entry of a list by an upgrade's level is read by :func:`list_entry`.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -143,3 +143,13 @@ def fitted(repo: Repository[Any], what: str, value_at: Callable[[int], float]) -
         except RuleRefused as error:
             repo.refused(what, error)
             return Fitted(None, None, tuple(filled))
+
+
+def curves_from_fills(rows: Iterable[Any], fills: Iterable[Any]) -> None:
+    """Set each row's ``dollar_curve`` from the screen fill at its place among ``rows``."""
+    held = {int(one.row): one for one in fills}
+    for at, one in enumerate(rows):
+        found = held.get(at)
+        if found is None:
+            continue
+        one.dollar_curve = found.curve

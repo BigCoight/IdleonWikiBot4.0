@@ -6,6 +6,7 @@ from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
+from idleonwikibot.repos.screen_fill import curves_from_fills
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 #: The entry of `Research` holding the order the interface lists upgrades in.
@@ -57,13 +58,4 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
                 self.version.problem(f"SushiUPG row {index}: {error}")
                 continue
             self.add(str(upgrade.name), upgrade)
-        self._fills()
-
-    def _fills(self) -> None:
-        """Each row's curves from the Sushi Station screen's fills, joined by its place among the keyed rows."""
-        held = {int(one.row): one for one in self.fills.as_list}
-        for at, one in enumerate(self.by_key.values()):
-            found = held.get(at)
-            if found is None:
-                continue
-            one.dollar_curve = found.curve
+        curves_from_fills(self.by_key.values(), self.fills.as_list)
