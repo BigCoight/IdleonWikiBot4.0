@@ -91,7 +91,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/repos/items/item_source_repo.py": 454,
     "idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py": 420,
     "idleonwikibot/repos/plumbing/text/text_mark_readout_repo.py": 406,
-    "idleonwikibot/repos/talents/talent_book_library/talent_book_repo.py": 528,
     "tests/conftest.py": 410,
     "tests/test_app_views.py": 844,
     "tests/test_archive.py": 441,
