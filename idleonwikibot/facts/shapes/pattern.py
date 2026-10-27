@@ -33,7 +33,6 @@ so a refusal can show the code that came closest and say what differs.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -59,8 +58,8 @@ REST = "$$$"
 Binding = dict[str, Canon]
 
 #: A minifier's local as a pattern writes it, and as the code holds it.
-_PATTERN_LOCAL = re.compile(r"[a-z][a-z0-9]?")
-_CODE_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
+_LOWER, _DIGITS = "abcdefghijklmnopqrstuvwxyz", "0123456789"
+_WORD = _LOWER + _LOWER.upper() + "_$"
 #: How a local is bound while a pattern is matched; dropped from the binding after.
 _LOCAL_KEY = "@"
 #: The locals the current reading holds, by the pattern's name for each; None outside a reading.
@@ -72,6 +71,15 @@ class Bound(dict[str, Canon]):
     pattern's name for each, which a later pattern of the same reading holds to."""
 
     locals: dict[str, Canon]
+
+
+def _is_local(label: str, first: str, second: str) -> bool:
+    return 1 <= len(label) <= 2 and label[0] in first and all(one in second for one in label[1:])  # noqa: PLR2004 -- a local's most letters
+
+
+def is_code_local(label: str) -> bool:
+    """Whether a name the code holds is a minifier's local: one or two characters."""
+    return _is_local(label, _WORD, _WORD + _DIGITS)
 
 
 class PatternError(ValueError):
@@ -201,8 +209,8 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
     if p.kind == "name" and t.kind == "attr" and p.label == t.label:
         yield bound
         return
-    if p.kind == "name" and _PATTERN_LOCAL.fullmatch(p.label):
-        if t.kind == "name" and _CODE_LOCAL.fullmatch(t.label):
+    if p.kind == "name" and _is_local(p.label, _LOWER, _LOWER + _DIGITS):
+        if t.kind == "name" and is_code_local(t.label):
             yield from _hole(f"${_LOCAL_KEY}{p.label}", t, bound)
         return
     if p.kind == "block" and t.kind == "empty" and all(one.kind == "name" and one.label == REST for one in p.children):

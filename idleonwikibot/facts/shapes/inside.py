@@ -136,6 +136,8 @@ class Every(Around):
     distinct: bool = False
     #: The one row, read once or more alike: other rows refuse.
     one: bool = False
+    #: A match whose holes refuse refuses, rather than being no row.
+    strict: bool = False
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
@@ -192,6 +194,8 @@ class Every(Around):
                     values = {name: guarded[name] if name in guarded else read_hole(self.holes[name], binding[name], source, root)
                               for name in self.holes if name in guarded or name in binding}
                 except HoleRefused:
+                    if self.strict:
+                        raise
                     continue
                 hold(binding)
                 rows.append((laid_out(values, self.spread), binding))

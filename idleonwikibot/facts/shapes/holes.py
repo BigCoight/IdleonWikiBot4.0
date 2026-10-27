@@ -9,15 +9,12 @@ was -- is a refusal naming the hole, not a convincing wrong number.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.pattern import is_code_local
 from idleonwikibot.models._core.types import spaced
-
-#: A minifier's local, as the code holds it.
-_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
 
 
 class HoleRefused(ValueError):
@@ -254,7 +251,7 @@ class Raw:
         if not self.inputs:
             return written
         locals_ = sorted(
-            (one.start, one.label) for one in node.walk() if one.kind == "name" and _LOCAL.fullmatch(one.label)
+            (one.start, one.label) for one in node.walk() if one.kind == "name" and is_code_local(one.label)
         )
         return {"inputs": list(dict.fromkeys(name for _at, name in locals_)), "expression": written}
 
