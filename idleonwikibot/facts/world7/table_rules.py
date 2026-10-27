@@ -37,6 +37,8 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import Within
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.rules import (
+    BranchRule,
+    ExpressionRule,
     FunctionRule,
     RuleSet,
     sub_expression,
@@ -171,30 +173,17 @@ MINIGAME_COSTS = rules_fact(
     "minigame_cost_rules", "Thingies", ("HoopsUpgCost", "DartsUpgCost"),
     "a Hoops or Darts upgrade's cost in points by its level",
 )
-def read_gem_cost(root: Node, source: bytes) -> Record:
-    """``GemCost``: a gem shop purchase's price, as the shop draws and charges it.
-
-    ``Math.round(GemItemsPurchased[info[4]] * info[7] + info[3])``, ``info``
-    the purchase's ``MTXinfo`` row (``this._PurchaseInfoList``): its count
-    slot, increment and base cost. The shop writes it three times, the same
-    expression each time.
-
-    Raises:
-        FactNotFound: If no expression, or two different ones, match.
-    """
-    cost = sub_expression(
-        root, source, "a gem purchase's price",
-        ("Math", ".", "round", "("), ("GemItemsPurchased",), ("_PurchaseInfoList", "[", "4"),
-        ("_PurchaseInfoList", "[", "7"), ("_PurchaseInfoList", "[", "3"),
-    )
-    return {"block": "", "rules": {"GemCost": {"inputs": [], "statements": [], "expression": cost}}}
-
-
 GEM_COST = Fact(
     name="gem_cost_rule",
     at=WHOLE_FILE,
     about="a gem shop purchase's price by how many were bought",
-    read=read_gem_cost,
+    read=RuleSet({
+        "GemCost": ExpressionRule(
+            "a gem purchase's price",
+            (("Math", ".", "round", "("), ("GemItemsPurchased",), ("_PurchaseInfoList", "[", "4"),
+             ("_PurchaseInfoList", "[", "7"), ("_PurchaseInfoList", "[", "3")),
+        ),
+    }),
     gives=Rules,
 )
 CORAL_COSTS = rules_fact(
@@ -259,35 +248,21 @@ WORSHIP_MOB_RULES = rules_fact(
 )
 
 
-def read_breeding_rules(root: Node, source: bytes) -> Record:
-    """Breedability's multiplier and heart, an egg's rarity's multiplier, and the shiny level's day requirement.
-
-    ``3rdMulti`` is the egg rarity's factor on the chance to breed the next pet,
-    ``1 + (.25 * rarity ** 1.4 + (rarity / 3) ** 6)`` of ``Breeding[0][0]``, once
-    the breeding screen's switch ``_GenINFO[53][1]`` is on.
-    ``SpecialPassives`` answers ``"REQ"`` with the days a shiny level needs,
-    given the level ``"Lv"`` counts; both are the one branch. ``heart`` is the
-    heart a pet's breedability draws, ``"PetBrd" + Math.min(9, Math.floor(
-    Math.pow(2ndMulti - 1, .8))) + ".png"``, taken at the breeding screen's
-    drawing (it reads the pet from ``_GenINFO[44]`` and ``[46]``). The Tome
-    counts hearts with a ``+1`` inside the cap, which is a different number.
-    """
-    body = function_body(root, source, "Breeding")
-    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")}
-    heart = sub_expression(
-        root, source, "the breedability heart",
-        ("Math", ".", "min", "(", "9", ",", "Math", ".", "floor", "(", "Math", ".", "pow", "("), ("2ndMulti",),
-        ("_GenINFO", "[", "44"), ("_GenINFO", "[", "46"),
-    )
-    rules["heart"] = {"inputs": [], "statements": [], "expression": heart}
-    return {"block": "Breeding", "rules": rules}
-
-
 BREEDING_RULES = Fact(
     name="breeding_rules",
     at=WHOLE_FILE,
     about="breedability's multiplier, an egg rarity's multiplier and the days each shiny level needs",
-    read=read_breeding_rules,
+    read=RuleSet(
+        {
+            **{key: BranchRule("Breeding", key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")},
+            "heart": ExpressionRule(
+                "the breedability heart",
+                (("Math", ".", "min", "(", "9", ",", "Math", ".", "floor", "(", "Math", ".", "pow", "("),
+                 ("2ndMulti",), ("_GenINFO", "[", "44"), ("_GenINFO", "[", "46")),
+            ),
+        },
+        block="Breeding",
+    ),
     gives=Rules,
 )
 
