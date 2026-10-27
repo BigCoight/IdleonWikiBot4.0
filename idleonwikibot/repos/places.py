@@ -17,13 +17,14 @@ moving a system to another world is one line there.
   server repositories are the area ``Plumbing``; a system's own fill or order
   table stays in its system with ``plumbing=True``. The changelog publishes
   neither.
-- **A subject** has no declaration: it is filed under the system it reads most
-  (:func:`subject_place`), from the repositories its page read.
+- **A subject** declares its place on its class (``place = Place("Construction")``),
+  or ``Place(ALL_SYSTEMS)`` for a page about many systems; a page built by a
+  function declares ``PLACE`` in its module. A test checks each page reads a
+  repository of the system it declares.
 """
 
 from __future__ import annotations
 
-from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
@@ -232,27 +233,3 @@ def faults(repositories: Iterable[type[Repository[Any]]]) -> list[str]:
                 if (system, sub) not in used
             ]
     return found
-
-
-def subject_place(read: Iterable[str]) -> tuple[str, str]:
-    """``(area, system)`` a subject page is filed under, from the repositories it read.
-
-    The system it reads most, when that holds at least half of its reads;
-    otherwise :data:`ALL_SYSTEMS`. Systems in shared areas count only for a
-    page that reads nothing else. A name no repository has (a code fact that is
-    not published) is not counted.
-    """
-    counted: Counter[tuple[str, str]] = Counter()
-    shared: Counter[tuple[str, str]] = Counter()
-    for name in read:
-        folder = folder_by_name(name)
-        if folder is None:
-            continue
-        area_name, _, rest = folder.partition("/")
-        system = rest.partition("/")[0] or area_name
-        (shared if area(area_name).shared else counted)[(area_name, system)] += 1
-    tally = counted or shared
-    if not tally:
-        return (ALL_SYSTEMS, ALL_SYSTEMS)
-    (top, most), total = tally.most_common(1)[0], sum(tally.values())
-    return top if most * 2 >= total else (ALL_SYSTEMS, ALL_SYSTEMS)

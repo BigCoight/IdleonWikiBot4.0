@@ -39,6 +39,7 @@ from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.misc.upgrades.vault_most_upgrade_repo import VaultMostUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 from idleonwikibot.subjects.bonuses import grant_entries
@@ -154,6 +155,8 @@ def glimbo_cost(source: Source, index: int, growth: float) -> str:
 
 class UpgradeVault(Subject):
     """The Upgrade Vault's upgrades, and Glimbo's trades that raise them."""
+
+    place = Place("Upgrade Vault")
 
     upgrades = Table("upgrade_rows", key="name", files={"upgrade_file": "Upgrade_Vault_{shown}.png"})
     glimbo = Table("glimbo_rows", key="item")

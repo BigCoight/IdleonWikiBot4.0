@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world1.forge_card_drop_repo import ForgeCardDropRepo
 
 #: The collections the examples are worked for: the fewest bars that roll, then
@@ -47,6 +48,8 @@ def _chance(chance: float) -> dict[str, Any]:
 class Forging(Subject):
     """The forge's card drop: the tabs, the Puff Puff Go multiplier by level, and the
     chance per collection for a few stack sizes."""
+
+    place = Place("Forge")
 
     # One call draws the three tables: the tabs, the multipliers, the chances.
     cards = Table("tab_rows", key="tab", notes=False, values="card_values")

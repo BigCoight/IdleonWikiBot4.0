@@ -44,6 +44,7 @@ from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.events.boxes import box_table
 from idleonwikibot.subjects.events.uses import use_table
 from idleonwikibot.subjects.shared import chance_text
@@ -220,6 +221,8 @@ class Events(Subject):
 
     Built on request: each edition is read from its own archived build, which a
     checkout holds only once extracted."""
+
+    place = Place("Events")
 
     on_request = True
 

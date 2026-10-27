@@ -14,6 +14,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import SUSHI_COST
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.sushi import Sushi
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
@@ -220,6 +221,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class SushiStation(Subject):
     """``Module:SushiStation/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:SushiStation`` draws them itself."""
+
+    place = Place("Sushi Station")
 
     sushi = Table("_sushi_rows", key="name", notes=False)
     upgrades = Table("_upgrades_rows", key="name", notes=False)

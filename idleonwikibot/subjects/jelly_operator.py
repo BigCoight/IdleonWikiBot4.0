@@ -52,6 +52,7 @@ from idleonwikibot.models.types import GameText, spaced
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world7.jelly_fever_facts import JellyFeverFacts
@@ -297,6 +298,8 @@ def _level_effect(upgrade: dict[str, Any], marks: dict[str, str]) -> str | None:
 
 class JellyOperator(Subject):
     """The Jelly Operator's upgrades and their levels, obstructions, cells and cell levels."""
+
+    place = Place("Jelly Operation")
 
     # Every upgrade in the buying order. Typed a level, its costs from the bot's
     # formula, before discounts; one capped at 0 cannot be bought.

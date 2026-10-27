@@ -91,11 +91,15 @@ from idleonwikibot.repos.overrides import (
     placeholder_names,
     worlds,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
 )
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("Enemies")
 
 #: The only monsters with a row: the ones a player fights.
 FIGHTING = "FIGHTING"

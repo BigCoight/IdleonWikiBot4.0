@@ -19,6 +19,7 @@ from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.item.statue import Statue
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
 from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
@@ -201,6 +202,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class RoyalArmory(Subject):
     """``Module:RoyalArmory/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:RoyalArmory`` draws them itself."""
+
+    place = Place("Royal Armory")
 
     upgrades = Table("_upgrades_rows", key="name", notes=False)
 

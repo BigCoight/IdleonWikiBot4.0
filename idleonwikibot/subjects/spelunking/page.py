@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.spelunking.auto import spelunking_auto_rows
 from idleonwikibot.subjects.spelunking.rocks import (
     spelunking_rows,
@@ -67,6 +68,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Spelunking(Subject):
     """``Module:Spelunking/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Spelunking`` draws them itself."""
+
+    place = Place("Spelunking")
 
     rocks = Table("_rocks_rows", key="name", notes=False)
     tunnels = Table("_tunnels_rows", key="name", notes=False)

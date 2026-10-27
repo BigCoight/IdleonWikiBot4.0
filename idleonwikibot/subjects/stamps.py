@@ -18,6 +18,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.item.specific.stamp_item import StampItem
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.places import Place
 
 #: The stamps' categories, in the order the Stamps screen shows them.
 CATEGORIES = ("Combat Stamp", "Skills Stamp", "Misc Stamp")
@@ -57,6 +58,8 @@ class Stamps(Subject):
     stamp's sources with the removals editors make; a declaration publishes
     values, and the sources are not the bot's alone to publish.
     """
+
+    place = Place("Stamps")
 
     def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:Stamps`` reads."""

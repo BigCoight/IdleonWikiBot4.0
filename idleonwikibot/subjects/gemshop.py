@@ -16,6 +16,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.card_pack import pack_summary
 from idleonwikibot.subjects.shared import name_key, says
 
@@ -188,6 +189,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Gemshop(Subject):
     """``Module:Gemshop/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Gemshop`` draws them itself."""
+
+    place = Place("Gem Shop")
 
     purchasables = Table("_purchasables_rows", key="order", notes=False)
 

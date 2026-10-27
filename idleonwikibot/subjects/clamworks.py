@@ -35,6 +35,7 @@ from idleonwikibot.facts.world7.table_rules import CLAMWORKS_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
@@ -102,6 +103,8 @@ def _class_exp(per: float, above: float, won: int) -> str:
 
 class Clamworks(Subject):
     """The Clamworks' promotions and upgrades."""
+
+    place = Place("The Clamworks")
 
     promotions = Table("promotion_rows", key="level")
     upgrades = Table("upgrade_rows", key="shown_name")

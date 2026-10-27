@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
 from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
@@ -252,6 +253,8 @@ def _ship_heads(rows: list[dict[str, Any]]) -> list[str]:
 
 class SailingShips(Subject):
     """The islands, artifacts and captains, the loot and speed upgrade tables, slots, frames and chests."""
+
+    place = Place("Sailing")
 
     # A ship upgrade kind's costs: each ship over the treasure it is paid in.
     loot = Table("loot_rows", key="upgrade", notes=False,

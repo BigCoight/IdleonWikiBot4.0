@@ -31,6 +31,7 @@ from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_evolving_bundle_repo import (
     GemShopEvolvingBundleRepo,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.server.tournament_level_up_history_repo import (
@@ -65,6 +66,8 @@ CURRENCY = "x {{ItemDisplay|Pet Crystal}}"
 
 class PetMart(Subject):
     """The Pet Mart's and Pet Mart+'s latest offer, pool and statistics, each filtered by ``mart``."""
+
+    place = Place("Pet Mart")
 
     offer = Table(
         "offer_rows", key="name", filters=("mart",), caption="Shop Day {day} ({date})",

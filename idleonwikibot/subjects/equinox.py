@@ -25,6 +25,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
@@ -35,6 +36,8 @@ NIGHTMARES = 37
 
 class Equinox(Subject):
     """The Equinox's dream upgrades, its dreams and nightmares, and its bar."""
+
+    place = Place("Equinox")
 
     upgrades = Table(
         EquinoxUpgradeRepo,

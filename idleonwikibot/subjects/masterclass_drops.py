@@ -20,6 +20,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.subjects.enemy import ARCANE, BONES, class_drops
 
@@ -66,6 +67,8 @@ def _drops(source: Source) -> dict[str, Any]:
 
 class MasterclassDrops(Subject):
     """The Death Bringer's bones and the Arcane Cultist's tachyons, monster by monster."""
+
+    place = Place("Enemies")
 
     drops = Table("_no_rows", key="key", notes=False, values="drop_values")
 

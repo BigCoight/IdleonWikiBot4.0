@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world4.cooking_mastery_repo import CookingMasteryRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
@@ -121,6 +122,8 @@ class Cooking(Subject):
 
     Every table is laid out by ``Module:Cooking``; the rows are data.
     """
+
+    place = Place("Cooking")
 
     meals = Table("meal_rows", key="name")
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")

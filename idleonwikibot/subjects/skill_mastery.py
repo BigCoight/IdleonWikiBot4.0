@@ -21,6 +21,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
@@ -101,6 +102,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class SkillMastery(Subject):
     """``Module:SkillMastery/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:SkillMastery`` draws them itself."""
+
+    place = Place("Rift", "Skill Mastery")
 
     # A skill's icon is the wiki file holding the game's ClassIcons sprite for it.
     skills = Table("_skills_rows", key="name", notes=False, files={"icon": "{skill_icon}"})

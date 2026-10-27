@@ -18,6 +18,7 @@ from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.tournament_division_repo import TournamentDivisionRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.leaderboard_history_repo import LeaderboardHistoryRepo
 
@@ -29,6 +30,8 @@ PICTURE = "{name} Idle.gif"
 
 class Leaderboards(Subject):
     """Each board's latest top three, its players' records and its top three by day, filtered by ``board``."""
+
+    place = Place("Tournament")
 
     latest = Table(
         "latest_rows", key="slot", filters=("board",), caption="{board_name}, Day {day}",

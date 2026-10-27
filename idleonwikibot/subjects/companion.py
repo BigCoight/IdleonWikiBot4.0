@@ -8,6 +8,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import name_key
 
 #: What the game writes as a companion's bonus for a row it has not released.
@@ -104,6 +105,8 @@ def _cost(cost: int | None) -> int | None:
 class Companion(Subject):
     """``Module:Companion/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Companion`` draws them itself."""
+
+    place = Place("Pets")
 
     companions = Table("_companions_rows", key="name", notes=False)
 

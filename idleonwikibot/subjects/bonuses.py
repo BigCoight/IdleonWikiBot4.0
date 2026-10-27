@@ -46,7 +46,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load, maps_per_world
-from idleonwikibot.repos.places import place_of, world_names
+from idleonwikibot.repos.places import ALL_SYSTEMS, Place, place_of, world_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
@@ -716,6 +716,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Bonuses(Subject):
     """``Module:Bonuses/data.json``'s keys as they stand: Module:Bonuses reads them by
     name, and the page has no tables."""
+
+    place = Place(ALL_SYSTEMS)
 
     def module_keys(self) -> dict[str, Any]:
         found = _payload(self.source, self.version)

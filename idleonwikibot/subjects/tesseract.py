@@ -29,6 +29,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.tesseract_rules_repo import TesseractRulesRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.subjects.shared import cost_item
 
@@ -124,6 +125,8 @@ def _dollar(index: int, rule: dict[str, Any] | None) -> dict[str, Any]:
 
 class Tesseract(Subject):
     """The Arcane Cultist's Tesseract upgrades."""
+
+    place = Place("Tesseract")
 
     upgrades = Table(
         "upgrade_rows",

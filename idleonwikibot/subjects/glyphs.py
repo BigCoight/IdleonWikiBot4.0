@@ -21,6 +21,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
+from idleonwikibot.repos.places import Place
 
 
 def _payload(source: Source, version: str) -> dict[str, Any]:
@@ -49,6 +50,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Glyphs(Subject):
     """``Module:Glyphs/data.json``'s keys as they stand: Module:GameTable reads them by
     name, and the page has no tables."""
+
+    place = Place("Text")
 
     def module_keys(self) -> dict[str, Any]:
         found = _payload(self.source, self.version)

@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
 
@@ -54,6 +55,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class TalentTab(Subject):
     """``Module:TalentTab/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:TalentTab`` draws them itself."""
+
+    place = Place("Talents")
 
     tabs = Table("_tabs_rows", key="position", notes=False)
 

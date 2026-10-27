@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
 from idleonwikibot.repos.world3.worship_enemy_repo import (
     WorshipEnemyRepo,
@@ -130,6 +131,8 @@ def prayer_range(text: str, value: float | None, most: float) -> str | None:
 
 class Worship(Subject):
     """Worship's prayers, totems, towers, and the enemies' ranks and sizes."""
+
+    place = Place("Worship")
 
     # A prayer is held at level 1 or more: its box starts there.
     prayers = Table("prayer_rows", key="name", files={"prayer_file": "{name}.png"})

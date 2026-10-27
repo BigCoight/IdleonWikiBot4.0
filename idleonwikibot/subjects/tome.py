@@ -32,6 +32,7 @@ from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRep
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.tome_rules_facts import TomeRulesFacts
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 from idleonwikibot.subjects.shared import name_key
@@ -148,6 +149,8 @@ def tome_bonuses(source: Source) -> dict[str, list[dict[str, Any]]]:
 class Tome(Subject):
     """The tome's lines and its bonuses: data-only tables, drawn by ``Module:Tome``
     itself (its Cargo store, a line's points box, the bonuses table)."""
+
+    place = Place("Tome")
 
     lines = Table("line_rows", key="nameKey", notes=False)
     bonusPages = Table("page_rows", key="bonus", notes=False)  # noqa: N815 - the module's name for the table

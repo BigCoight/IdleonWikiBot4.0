@@ -43,6 +43,7 @@ from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.
 ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)
@@ -320,6 +321,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Arcade(Subject):
     """``Module:Arcade/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Arcade`` draws them itself."""
+
+    place = Place("Arcade")
 
     bonuses = Table("_bonuses_rows", key="order", notes=False)
     buckets = Table("_buckets_rows", key="tier", notes=False)

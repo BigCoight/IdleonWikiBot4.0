@@ -42,6 +42,7 @@ from idleonwikibot.repos.misc.card_pack_card_repo import pack_cards
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.overrides import save_indexes
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card
@@ -284,6 +285,8 @@ def _payload(source: Source) -> dict[str, Any]:
 
 class CardPack(Subject):
     """Each card pack's odds per card, each card set's share and each boss card's."""
+
+    place = Place("Card Packs")
 
     # One pack's pass (pack=, and pass= mapped to the roll covering it): each
     # card it can give a new account, its chance and the amounts a pull gives.

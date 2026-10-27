@@ -42,6 +42,7 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
 
@@ -141,6 +142,8 @@ KINDS = (
 
 class PortalRequirements(Subject):
     """Every area's portal requirements, through the page's own row templates."""
+
+    place = Place("Maps")
 
     # One world's areas (world=): a table each kind, monster areas first, each
     # opened by Template:PortalRequirementsTable/head (collapsed= is the call's)

@@ -44,6 +44,7 @@ from idleonwikibot.models.world6.sneaking_item import (
 )
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
@@ -330,6 +331,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Sneaking(Subject):
     """``Module:Sneaking/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Sneaking`` draws them itself."""
+
+    place = Place("Sneaking")
 
     floors = Table("_floors_rows", key="floor", notes=False)
     twins = Table("_twins_rows", key="slot", notes=False)

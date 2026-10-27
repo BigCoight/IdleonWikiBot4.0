@@ -26,6 +26,7 @@ from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
+from idleonwikibot.repos.places import Place
 
 
 def _drops(source: Source) -> list[dict[str, Any]]:
@@ -51,6 +52,8 @@ def _payload(source: Source) -> dict[str, Any]:
 
 class Mechanics(Subject):
     """Drops a kill by drop rate, giant spawn chances, the library's VIP talents and the character slots."""
+
+    place = Place("Character Slots")
 
     drops = Table("drop_rows", key="drop_rate", notes=False)
     giants = Table("giant_rows", key="spawned", range="spawned", notes=False)

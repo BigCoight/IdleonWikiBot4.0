@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOilRepo, ForgeOreRepo
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
@@ -94,6 +95,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Skilling(Subject):
     """``Module:Skilling/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Skilling`` draws them itself."""
+
+    place = Place("Skills")
 
     fish = Table("_fish_rows", key="position", notes=False)
     anvilPoints = Table("_anvilPoints_rows", key="item", notes=False)  # noqa: N815 - the module's name for the table

@@ -33,6 +33,7 @@ from idleonwikibot.repos.misc.obol_reroll_step_facts import ObolRerollStepFacts
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.namedlist.obol_shape_repo import ObolShapeRepo
+from idleonwikibot.repos.places import Place
 
 #: How far below a row's highest slot a slot still belongs to the row.
 ROW_HEIGHT = 30
@@ -141,6 +142,8 @@ COMBINING = (("Success", "success", "chance"), ("Lost Obol", "loss", "chance"),
 
 class Obols(Subject):
     """The altar's slots, each tier's combining and fragmenting, and the reroll's chances."""
+
+    place = Place("Obols")
 
     slots = Table(
         "slot_rows",

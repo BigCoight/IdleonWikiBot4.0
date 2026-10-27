@@ -34,6 +34,7 @@ from idleonwikibot.models.world7.menagerie import (
     MenagerieRank,
     MenagerieUnlock,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_jelly_repo import (
     MenagerieJellyPanelRepo,
@@ -53,6 +54,8 @@ BOOST_PICTURE = "Menagerie Boost {number}.png"
 COUNTER = "Rank"
 class Menagerie(Subject):
     """The Luminous Menagerie's missions, unlocks, boosts and ranks. ``Module:Menagerie`` lays them out."""
+
+    place = Place("Luminous Menagerie")
 
     missions = Table(
         MenagerieMissionRepo, key="number", fields=("text", "requirement"),

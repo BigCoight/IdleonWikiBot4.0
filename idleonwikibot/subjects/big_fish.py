@@ -19,6 +19,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world7.big_fish_bonus import BigFishBonus
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.big_fish_bonus_repo import BigFishBonusRepo
 
 #: The level at which a piece of advice gives half its max, as its repository row holds it.
@@ -37,6 +38,8 @@ def _advice(source: Source) -> list[dict[str, Any]]:
 
 class BigFish(Subject):
     """Each piece of advice the Big Fish sells, in the game's order."""
+
+    place = Place("Big Fish")
 
     # A piece of advice gives max × level ÷ (half + level): { is that bonus, } a
     # multiplier the game applies as 1 + bonus ÷ 100. Its curve fills them per

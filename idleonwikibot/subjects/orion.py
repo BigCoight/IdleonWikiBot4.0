@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
@@ -53,6 +54,8 @@ def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
 
 class Orion(Subject):
     """Orion's feather upgrades, the bonuses he grants and his Megafeathers."""
+
+    place = Place("Orion")
 
     upgrades = Table("upgrade_rows", key="name", files={"image_file": "Orion Upgrade {position}.png"})
     bonuses = Table(

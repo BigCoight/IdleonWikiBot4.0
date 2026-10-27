@@ -19,6 +19,7 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.places import Place
 
 #: The wiki's pictures of each shop's vendor, where the file is not
 #: ``<shop> Vendor.gif``.
@@ -32,6 +33,8 @@ def vendor_file(shop: str) -> str:
 
 class Vendors(Subject):
     """Each shop's stock: a section per shop, a row per item in the shop's order."""
+
+    place = Place("Vendors")
 
     # Data only: Module:Vendors lays it out (a section per shop, with a picker).
     shop = Table("shop_rows", key="slot", notes=False, pictures=("vendor_file",))

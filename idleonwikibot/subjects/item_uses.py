@@ -9,7 +9,11 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import item_field
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("Items")
 
 
 def item_uses_data(source: Source, version: str) -> DataPage:

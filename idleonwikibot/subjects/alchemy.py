@@ -40,6 +40,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
@@ -266,6 +267,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Alchemy(Subject):
     """``Module:Alchemy/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Alchemy`` draws them itself."""
+
+    place = Place("Alchemy")
 
     shop = Table("_shop_rows", key="index", notes=False)
     vials = Table("_vials_rows", key="name", notes=False)

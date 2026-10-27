@@ -19,6 +19,7 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
@@ -381,6 +382,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Talent(Subject):
     """``Module:Talent/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Talent`` draws them itself."""
+
+    place = Place("Talents")
 
     talents = Table("_talents_rows", key="id", notes=False)
 

@@ -28,6 +28,7 @@ from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_book_level_facts import TalentBookLevelFacts
 from idleonwikibot.repos.world1.bribe_repo import BribeRepo
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
@@ -47,6 +48,8 @@ def js_round(value: float) -> int:
 
 class TalentBookLibrary(Subject):
     """The least and most Talent Book Library level, and what raises each."""
+
+    place = Place("Talent Book Library")
 
     levels = Table("_no_rows", key="key", notes=False, values="level_values")
 

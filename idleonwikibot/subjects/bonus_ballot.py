@@ -12,6 +12,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import index_number
 
 #: The first entry the ballot offers.
@@ -20,6 +21,8 @@ FIRST_OFFERED = 1
 
 class BonusBallot(Subject):
     """The Bonus Ballot's bonuses."""
+
+    place = Place("Bonus Ballot")
 
     bonuses = Table(
         "offered",

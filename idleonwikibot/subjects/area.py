@@ -32,6 +32,7 @@ from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )
 from idleonwikibot.repos.overrides import maps_per_world, worlds
+from idleonwikibot.repos.places import Place
 
 #: Names the game writes for a slot that is not a map yet.
 PLACEHOLDERS = frozenset({"Unused", "fillername"})
@@ -109,6 +110,8 @@ def _constellation(key: str) -> str:
 class Area(Subject):
     """``Module:Area/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Area`` draws them itself."""
+
+    place = Place("Maps")
 
     worlds = Table("_worlds_rows", key="name", notes=False)
     areas = Table("_areas_rows", key="name", notes=False)

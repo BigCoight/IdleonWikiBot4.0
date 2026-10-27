@@ -27,6 +27,7 @@ from idleonwikibot.repos.dungeons.dungeon_item_repo import (
     RARITY,
     DungeonItemRepo,
 )
+from idleonwikibot.repos.places import Place
 
 #: ``RngUpgCost``, read with an item's level as ``L``.
 COST = CostRead(DUNGEON_ITEM_COST, "RngUpgCost", "DungUpg[0][t]")
@@ -59,6 +60,8 @@ def _items(source: Source) -> list[dict[str, Any]]:
 
 class DungeonItems(Subject):
     """The dungeons' RNG items, each an {{RNGItem}} box."""
+
+    place = Place("Dungeons")
 
     # One rarity's items (rarity=). An item's { is its value: its level-1 value
     # and what each level adds, counted from level 1, computed by its own level

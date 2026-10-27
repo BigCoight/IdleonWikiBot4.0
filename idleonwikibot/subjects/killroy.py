@@ -33,6 +33,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
@@ -139,6 +140,8 @@ PRIME_DAMAGE_FORMULA = check("min(2, floor(pow(L, 0.4)) / 100)")
 class Killroy(Subject):
     """Killroy's Skull Shop, room upgrades and Killroy Prime: data-only tables,
     each drawn by ``Module:Killroy`` itself."""
+
+    place = Place("Killroy")
 
     shop = Table("shop_rows", key="offer", notes=False)
     rooms = Table("room_rows", key="slot", notes=False)

@@ -25,6 +25,7 @@ from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
 )
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.places import Place
 
 #: The name the game gives its placeholder signs, with a number after it.
 PLACEHOLDER = "Fillerz"
@@ -101,6 +102,8 @@ class StarSigns(Subject):
     """The star signs, their charts and the constellations: data-only tables, drawn
     by ``Module:StarSigns`` itself (a chart's signs as {{Starsigns/row}} calls, a
     chart as the game draws it, the constellations' table)."""
+
+    place = Place("Star Signs")
 
     signs = Table("sign_rows", key="name")
     charts = Table("chart_rows", key="chart", notes=False)

@@ -16,8 +16,12 @@ from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.subjects.shared import name_key
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("NPCs")
 
 
 def card_grants(source: Source) -> dict[str, dict[str, Any]]:

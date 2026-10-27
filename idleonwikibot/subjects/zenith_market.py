@@ -18,6 +18,7 @@ from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
@@ -29,6 +30,8 @@ def cost_formula(rule: ZenithMarketCost, base: float, growth: float) -> str:
 
 class ZenithMarket(Subject):
     """The Zenith Market's purchases."""
+
+    place = Place("Zenith Market")
 
     purchases = Table(
         ZenithMarketUpgradeRepo,

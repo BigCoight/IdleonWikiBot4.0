@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
+from idleonwikibot.repos.places import Place
 
 
 def _events(source: Source) -> list[dict[str, Any]]:
@@ -35,6 +36,8 @@ def _events(source: Source) -> list[dict[str, Any]]:
 
 class RandomEvents(Subject):
     """Each random event's boss and unique drops, in the game's order."""
+
+    place = Place("Random Events")
 
     # An event's name is the wiki's (a note's event=): its picture is named after
     # it, the boss's name where no note gives one. A note's task= fills the task.

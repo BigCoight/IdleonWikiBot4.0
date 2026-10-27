@@ -22,6 +22,7 @@ from idleonwikibot.models.misc.event_pet_era import EventPetEra
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.event_pet_history_repo import EventPetHistoryRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 
 def _editions() -> dict[str, dict[str, Any]]:
@@ -41,6 +42,8 @@ def shown_odds(era: EventPetEra, tries: int) -> float:
 
 class EventPets(Subject):
     """Each event pet gamble, by the event edition it ran in."""
+
+    place = Place("Pets")
 
     # An event page draws its own edition's: edition= chooses it.
     gambles = Table("gamble_rows", key="edition", notes="Data:Event Pets Notes", filters=("edition",))

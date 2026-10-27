@@ -26,6 +26,7 @@ from idleonwikibot.models.misc.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
@@ -72,6 +73,8 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
 
 class Grimoire(Subject):
     """The Grimoire's upgrades."""
+
+    place = Place("Grimoire")
 
     upgrades = Table("upgrade_rows", key="name", files={"image_file": "GrimoireUpg{number}.png"})
 

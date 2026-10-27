@@ -19,6 +19,7 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
 
 
@@ -36,6 +37,8 @@ def _drops(source: Source) -> list[dict[str, Any]]:
 
 class BirthdayCard(Subject):
     """The Birthday Card's drops."""
+
+    place = Place("Events")
 
     # A drop is so many of an item, or an anvil recipe.
     drops = Table("drop_rows", key="position", notes=False)

@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import BUBBA_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.bubba_upgrade import BubbaUpgrade
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
@@ -80,6 +81,8 @@ def _without(text: str, kept: Any) -> str:
 
 class Bubba(Subject):
     """Bubba's upgrades, gifts, bonuses and Megaflesh."""
+
+    place = Place("Bubba")
 
     upgrades = Table("upgrade_rows", key="name", files={"image_file": "BubbaUpgrade{number}.png"})
     gifts = Table(

@@ -31,6 +31,7 @@ from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
@@ -107,6 +108,8 @@ LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 class Research(Subject):
     """Research's observations, Posty Notes, shapes, the Grid and the lenses."""
+
+    place = Place("Research")
 
     observations = Table(
         OccurrenceRepo,

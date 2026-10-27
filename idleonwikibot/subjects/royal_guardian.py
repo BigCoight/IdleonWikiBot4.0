@@ -36,6 +36,7 @@ from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.places import ALL_SYSTEMS, Place
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 from idleonwikibot.repos.world7.orblet_market_upgrade import OrbletMarketUpgrade
@@ -165,6 +166,8 @@ def _outposts(source: Source) -> list[dict[str, Any]]:
 
 class RoyalGuardian(Subject):
     """The Royal Guardian's statues, shop, flairs and outposts."""
+
+    place = Place(ALL_SYSTEMS)
 
     # A statue's } is 1 + bonus / 100, the bonus growing from level 1.
     statues = Table("statue_rows", key="number", notes=False)

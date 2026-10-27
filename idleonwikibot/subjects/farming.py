@@ -49,6 +49,7 @@ from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
@@ -224,6 +225,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Farming(Subject):
     """``Module:Farming/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Farming`` draws them itself."""
+
+    place = Place("Farming")
 
     seeds = Table("_seeds_rows", key="name", notes=False)
     crops = Table("_crops_rows", key="id", notes=False)

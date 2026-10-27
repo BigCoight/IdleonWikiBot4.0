@@ -13,6 +13,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
 
@@ -42,6 +43,8 @@ def _first(rows: Sequence[Any], name: str, default: int) -> int:
 
 class Islands(Subject):
     """Island Expeditions' unlock costs, and Shimmer Island's challenges."""
+
+    place = Place("Island Expeditions")
 
     costs = Table(
         IslandExpeditionFacts,

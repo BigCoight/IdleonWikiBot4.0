@@ -29,6 +29,7 @@ from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
@@ -140,6 +141,8 @@ def _without_readout(text: str) -> str:
 
 class Minehead(Subject):
     """Mr Minehead's upgrades and opponents."""
+
+    place = Place("Minehead")
 
     upgrades = Table("upgrade_rows", key="name", files={"image_file": "Minehead Upgrade {position}.png"})
     opponents = Table(

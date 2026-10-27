@@ -12,6 +12,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import index_number
 
 #: The first entry that is a bonus.
@@ -20,6 +21,8 @@ FIRST_BONUS = 1
 
 class MultiMeritocracy(Subject):
     """Multi Meritocracy's bonuses."""
+
+    place = Place("Meritocracy")
 
     bonuses = Table(
         "offered",

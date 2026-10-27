@@ -26,6 +26,7 @@ from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLoot
 from idleonwikibot.models.server.tournament_season import TournamentSeason
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.tournament_division_repo import TournamentDivisionRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.server.tournament_division_points_repo import (
@@ -55,6 +56,8 @@ _UNNAMED = {"major_winner": None, "gold_winner": None, "raid_first": None}
 
 class Tournament(Subject):
     """The tournament's seasons and divisions, and each raid difficulty's loot, roster and changes."""
+
+    place = Place("Tournament")
 
     seasons = Table(
         "season_rows", key="season", caption="Seasons", form="table",

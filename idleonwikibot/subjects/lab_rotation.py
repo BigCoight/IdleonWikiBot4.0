@@ -25,6 +25,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world4.lab_rotation import LabRotation as Rule
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
@@ -62,6 +63,8 @@ def _rows(rule: Rule, names: list[str], slots: list[list[int]]) -> list[dict[str
 
 class LabRotation(Subject):
     """The Chip Repository's chips, jewels and weekly roll."""
+
+    place = Place("Laboratory")
 
     name = "Lab Rotation"
 

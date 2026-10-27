@@ -32,6 +32,7 @@ from idleonwikibot.facts.world7.table_rules import ATOM_COST
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.atom_rules_facts import ONLY, AtomRulesFacts
 
@@ -112,6 +113,8 @@ def _atoms(source: Source) -> list[dict[str, Any]]:
 
 class AtomCollider(Subject):
     """The atoms, in the collider's order, and the rules that open and cap them."""
+
+    place = Place("Atom Collider")
 
     # The atoms after the first ones open one at a time: a heading before them
     # names what opens each. A note's file= names an atom's picture, its after=

@@ -31,6 +31,7 @@ from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
 )
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
+from idleonwikibot.repos.places import Place
 
 #: A curve that is text, not a number.
 TEXT = "txt"
@@ -97,6 +98,8 @@ CURVES = ("decay", "decayMulti", "intervalAdd")
 
 class Classes(Subject):
     """The family bonuses, their breakpoints, the Arcane Cultist's crystal and the master class tasks."""
+
+    place = Place("Classes")
 
     family = Table("family_rows", key="class")
     breakpoints = Table("breakpoint_rows", key="points", filters=["class"])

@@ -66,6 +66,7 @@ from idleonwikibot.core.wiki.table import (
     Table,
     Tabs,
 )
+from idleonwikibot.repos.places import Place
 
 
 class FactMissing(LookupError):
@@ -95,11 +96,15 @@ class Subject(_Checks):
         notes: Its notes page; ``Data:<Name, spaced> Notes`` by default.
         on_request: Built only when a run names its page (``--only``): a page
             read from builds a checkout may not hold.
+        place: Where its page is filed: a system of ``places.toml``, or
+            ``Place(ALL_SYSTEMS)`` for a page about many. A test checks the page
+            reads a repository of that system.
     """
 
     name: ClassVar[str] = ""
     notes: ClassVar[str] = ""
     on_request: ClassVar[bool] = False
+    place: ClassVar[Place | None] = None
     #: The module function building the whole page's payload, for a subject whose
     #: tables read slices of one payload (:attr:`_built`).
     built_by: ClassVar[Callable[[Source, str], dict[str, Any]] | None] = None

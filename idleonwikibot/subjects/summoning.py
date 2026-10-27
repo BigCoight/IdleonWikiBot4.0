@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
@@ -94,6 +95,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Summoning(Subject):
     """``Module:Summoning/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Summoning`` draws them itself."""
+
+    place = Place("Summoning")
 
     upgrades = Table("_upgrades_rows", key="position", notes=False)
     stones = Table("_stones_rows", key="stone", notes=False)

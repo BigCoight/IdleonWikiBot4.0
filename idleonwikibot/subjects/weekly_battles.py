@@ -32,6 +32,7 @@ from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.weeklyboss.weekly_battle_rules import WeeklyBattleRules
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
@@ -112,6 +113,8 @@ def _place(at: int) -> str:
 
 class WeeklyBattles(Subject):
     """Weekly Battles' tasks, actions, Trophies and shop items."""
+
+    place = Place("Weekly Battles")
 
     tasks = Table("task_rows", key="position")
     actions = Table("action_rows", key="position", filters=("type",))

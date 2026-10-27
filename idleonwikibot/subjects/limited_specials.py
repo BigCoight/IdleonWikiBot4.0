@@ -25,6 +25,7 @@ from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOff
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.gemshop import (
     PLACEHOLDER_IDS,
     UNLIMITED,
@@ -159,6 +160,8 @@ def _costs(offer: dict[str, Any]) -> str:
 
 class LimitedSpecials(Subject):
     """Every Limited Specials period: a heading, its banner where the wiki has one, and its lineup."""
+
+    place = Place("Gem Shop")
 
     # A section a period, newest first. Typed how many are bought, an offer's
     # cost lines give the next price and the gems spent and to go: the bot's formula.

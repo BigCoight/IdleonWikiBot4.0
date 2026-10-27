@@ -34,6 +34,7 @@ from idleonwikibot.repos.misc.darts_ring_facts import DartsRingFacts
 from idleonwikibot.repos.misc.darts_streak_facts import DartsStreakFacts
 from idleonwikibot.repos.misc.darts_wind_facts import DartsWindFacts
 from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
+from idleonwikibot.repos.places import Place
 
 #: Each minigame's upgrade price, read with an upgrade's level as ``L``.
 COSTS = {
@@ -83,6 +84,8 @@ def ordinal(n: int) -> str:
 
 class Minigames(Subject):
     """The Hoops and Darts minigames' upgrades, and how Darts plays."""
+
+    place = Place("Minigames")
 
     # The screen fills { with the upgrade's level and } with 1 + level / 100.
     hoops = Table("hoops_rows", key="number")

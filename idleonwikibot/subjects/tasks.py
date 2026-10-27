@@ -34,6 +34,7 @@ from idleonwikibot.repos.misc.achievement_task_facts import AchievementTaskFacts
 from idleonwikibot.repos.misc.task_repo import TaskRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
+from idleonwikibot.repos.places import Place
 
 #: How many of a world's rows are tasks; the rest are its daily tasks.
 TASKS_PER_WORLD = 8
@@ -201,6 +202,8 @@ def _merit(world: int) -> str:
 
 class Tasks(Subject):
     """The task board: each task's tiers, the daily tasks, the merit shops and the unlocks."""
+
+    place = Place("Tasks")
 
     # One task's tiers: world= and position= choose it. The game's text: { is the
     # tier's threshold, } its word; the game's own words are linked, no fill.

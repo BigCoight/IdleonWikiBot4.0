@@ -50,6 +50,7 @@ from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFil
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
@@ -142,6 +143,8 @@ def tab_of(one: dict[str, Any]) -> str:
 
 class WindWalker(Subject):
     """The Wind Walker's abominations and Compass upgrades."""
+
+    place = Place("Compass")
 
     notes = "Data:Wind Walker Notes"
 

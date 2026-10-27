@@ -22,6 +22,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
+from idleonwikibot.repos.places import Place
 
 #: A tier's time is in seconds.
 SECONDS_PER_MINUTE = 60
@@ -85,6 +86,8 @@ def time(minutes: float) -> str:
 class Trapping(Subject):
     """The trap box types: every one on the Trapping page, and those a trap can choose
     on its item page."""
+
+    place = Place("Trapping")
 
     # Every box type, each under the trap that first unlocks it.
     boxes = Table("box_rows", key="name", notes=False, files={"image_file": "{name}.png"})

@@ -21,6 +21,7 @@ from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.button_task_repo import ButtonTaskRepo
@@ -52,6 +53,8 @@ def _presses(source: Source) -> list[dict[str, Any]]:
 
 class Button(Subject):
     """The Button's presses: each one's task and the bonus it adds."""
+
+    place = Place("The Button")
 
     # An article draws a hundred presses at a time (from=, to=). The wiki's words
     # are notes: a task's text where it corrects the game's, a bonus's name.

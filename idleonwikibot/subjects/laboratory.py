@@ -36,6 +36,7 @@ from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
@@ -180,6 +181,8 @@ def _bubble_picks(source: Source) -> dict[str, dict[str, Any]]:
 
 class Laboratory(Subject):
     """The Laboratory's mainframe nodes, jewels and chips; the board stays drawn by ``Module:Laboratory``."""
+
+    place = Place("Laboratory")
 
     # Other pages link to a node by its anchor (Laboratory#Animal_Farm). A note's
     # after= is a line under the game's text.

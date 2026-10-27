@@ -38,6 +38,7 @@ from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
 from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.places import Place
 
 #: ``card_value`` of a monster with no card.
 NO_CARD = -1
@@ -119,6 +120,8 @@ def figure(value: float | None) -> str | None:
 
 class Dungeon(Subject):
     """The dungeons' monsters' boxes, rooms, jobs, frog parts, Grandfroggers and keychains."""
+
+    place = Place("Dungeons")
 
     # A {{DungeonEnemy}} box a monster, in the order an article lists them
     # (name=, a list); its name is a note's name= where the wiki's differs. An

@@ -18,6 +18,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.misc.colosseum_repo import ColosseumRepo
+from idleonwikibot.repos.places import Place
 
 
 def _colosseums(source: Source) -> list[dict[str, Any]]:
@@ -57,6 +58,8 @@ def _merged(wave: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 class Colosseum(Subject):
     """Every colosseum's waves and chests, one colosseum a call (name=)."""
+
+    place = Place("Colosseum")
 
     waves = Table("wave_rows", key="wave", filters=("name",))
     # By score; a tie keeps the game's kinds in order. A chest's name is the

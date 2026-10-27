@@ -33,6 +33,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
@@ -127,6 +128,8 @@ SAVED = (r" for a total bonus speed of \$x", r"\s*You currently get \$ daily gua
 
 class LegendTalents(Subject):
     """The Legend Talents."""
+
+    place = Place("Legend Talents")
 
     talents = Table("talent_rows", key="name", files={"image_file": "Legend Talent {number}.png"})
 

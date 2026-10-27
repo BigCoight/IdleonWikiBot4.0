@@ -38,6 +38,7 @@ from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDr
 from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
 from idleonwikibot.repos.dungeons.dungeon_rank_facts import DungeonRankFacts
 from idleonwikibot.repos.dungeons.dungeon_trait_repo import DungeonTraitRepo
+from idleonwikibot.repos.places import Place
 
 
 def _passive(one: DungeonPassive, most: int | None) -> dict[str, Any]:
@@ -99,6 +100,8 @@ ENHANCER = "DungEnhancer"
 
 class Dungeons(Subject):
     """The Dungeon ranks, party sizes, traits, Flurbo shop and enhancers, and the passives."""
+
+    place = Place("Dungeons")
 
     # Every rank the game ships an icon for, ten to a row: the row's heading is its
     # tens, the column's its units, so rank 23 is in row 20, column 3. A grid read

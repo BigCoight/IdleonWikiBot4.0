@@ -10,12 +10,15 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.gallery_slot_grade_facts import GallerySlotGradeFacts
 from idleonwikibot.repos.world7.nametag_deposit_facts import NametagDepositFacts
 
 
 class Gallery(Subject):
     """The slot grades' multipliers and the nametag deposits'."""
+
+    place = Place("Gallery")
 
     # A multiplier is drawn as a percentage of the trophy's bonus. A slot type's
     # name is the wiki's: a note's type= on the notes page.

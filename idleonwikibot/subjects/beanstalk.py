@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.beanstalk_food_repo import BeanstalkFoodRepo
 
 #: Where a golden food's text puts its amount.
@@ -27,6 +28,8 @@ def stack(size: float) -> str:
 
 class Beanstalk(Subject):
     """The Beanstalk's foods and what each stack of one adds."""
+
+    place = Place("Sneaking")
 
     foods = Table(BeanstalkFoodRepo, key="food", fields=("position", "effect", "bonus_range", "range_join"))
     bonuses = Table(

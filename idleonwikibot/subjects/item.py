@@ -12,7 +12,11 @@ from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import item_field, name_key
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("Items")
 
 #: The scalar fields an item's kind-specific block can hold, in the order the
 #: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven

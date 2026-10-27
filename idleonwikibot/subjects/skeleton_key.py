@@ -19,6 +19,7 @@ from typing import Any
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.events.page import currencies
 
 #: The Skeleton Key's item id.
@@ -56,6 +57,8 @@ def stepped(code: str) -> list[tuple[float, float]]:
 
 class SkeletonKey(Subject):
     """What using a Skeleton Key gives."""
+
+    place = Place("Items")
 
     # A prize is an amount of a currency the use raises; the chance is per use.
     prizes = Table("prize_rows", key="position", notes=False, files={"icon_file": "{icon}.png"})

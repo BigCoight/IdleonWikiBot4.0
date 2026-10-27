@@ -44,6 +44,7 @@ from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
@@ -119,6 +120,8 @@ def god_rank_rows(source: Source) -> list[dict[str, Any]]:
 
 class Divinity(Subject):
     """Divinity's styles, offerings, links and blessings, and each god's links and blessing together (divines)."""
+
+    place = Place("Divinity")
 
     styles = Table(
         DivinityStyleRepo,

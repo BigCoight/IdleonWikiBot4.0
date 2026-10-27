@@ -53,6 +53,7 @@ from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
@@ -207,6 +208,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Worlds(Subject):
     """``Module:Worlds/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Worlds`` draws them itself."""
+
+    place = Place("Maps")
 
     areas = Table("_areas_rows", key="name", notes=False)
 

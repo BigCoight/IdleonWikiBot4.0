@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.item.recipe import Recipe
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.task_repo import TaskRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects import pack_mule_hard, pack_mule_search
 
 #: The task, by the name the game gives it.
@@ -57,6 +58,8 @@ MATERIAL = col.amount(
 
 class PackMule(Subject):
     """The recipes to craft for each level of the Pack Mule Crafter task, and the materials they take, by ``list``."""
+
+    place = Place("Pack Mule")
 
     levels = Table(
         "level_rows", key="level", caption="Levels", form="table",

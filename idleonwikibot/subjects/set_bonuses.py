@@ -15,6 +15,7 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
+from idleonwikibot.repos.places import Place
 
 
 def _sets(source: Source) -> list[dict[str, Any]]:
@@ -44,6 +45,8 @@ def _some(count: int, choices: list[str], word: str) -> dict[str, Any] | None:
 
 class SetBonuses(Subject):
     """Each set's pieces, the tools and weapons it needs, and its bonus."""
+
+    place = Place("Equipment Sets")
 
     sets = Table("set_rows", key="name", notes=False)
 

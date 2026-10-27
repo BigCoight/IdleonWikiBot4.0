@@ -60,6 +60,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_crown_facts import ONLY as CROWNS
@@ -311,6 +312,8 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 class Gaming(Subject):
     """Gaming's Superbits and Palette boards, mutations, shell ranks, Fertilizer,
     Bog Log, snails and the Palette's instructions."""
+
+    place = Place("Gaming")
 
     # One page of Superbits (page=) as the screen lays it out, six to a row.
     superbits = Table("superbit_rows", key="index", filters=("page",), notes=False)

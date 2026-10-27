@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.repos.misc.event_shop_history_repo import EventShopHistoryRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class ShopRefused(ValueError):
@@ -95,6 +96,8 @@ def _sources(upgrade: dict[str, Any]) -> list[dict[str, Any]]:
 
 class EventShop(Subject):
     """Every event shop upgrade, in the game's order."""
+
+    place = Place("Event Shop")
 
     # A note's image= names an upgrade's picture, its also= a line under the text.
     shop = Table("upgrade_rows", key="name", files={"upgrade_file": "{name}.png"})

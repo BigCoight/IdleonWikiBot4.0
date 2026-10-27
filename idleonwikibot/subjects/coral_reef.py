@@ -52,6 +52,7 @@ from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
@@ -228,6 +229,8 @@ def _without_saved(text: str) -> str:
 
 class CoralReef(Subject):
     """The reef's fish, Coral Kid's upgrades and the Dancing Corals; the corals stay drawn by the module."""
+
+    place = Place("Coral Reef")
 
     # A coral's name is the wiki's (the game draws corals only as pictures): a
     # note's coralName on the fish table.

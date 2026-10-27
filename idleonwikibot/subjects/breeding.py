@@ -42,6 +42,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 )
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
@@ -132,6 +133,8 @@ class Breeding(Subject):
 
     Every table is laid out by ``Module:Breeding``; the rows are data.
     """
+
+    place = Place("Breeding")
 
     genetics = Table("gene_rows", key="name")
     # A territory's name is the wiki's: a note's territory= on this table.

@@ -22,6 +22,7 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, number, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 
 
@@ -45,6 +46,8 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
 
 class SaltLick(Subject):
     """The Salt Lick's upgrades, in the game's order."""
+
+    place = Place("Construction", "Salt Lick")
 
     upgrades = Table("upgrade_rows", key="position")
 

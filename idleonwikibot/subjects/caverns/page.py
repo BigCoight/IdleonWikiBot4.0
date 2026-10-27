@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.caverns import (
     buff_caverns,
     camp,
@@ -75,6 +76,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Caverns(Subject):
     """``Module:Caverns/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Caverns`` draws them itself."""
+
+    place = Place("The Caverns")
 
     villagers = Table("_villagers_rows", key="villager", notes=False)
     layers = Table("_layers_rows", key="cavern", notes=False)

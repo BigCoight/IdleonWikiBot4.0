@@ -23,6 +23,7 @@ from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord, FriendC
 from idleonwikibot.models.misc.friend_bonus_era import FriendBonusEra
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.friend_bonus_history_repo import FriendBonusHistoryRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_history_repo import ServerVarHistoryRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 
@@ -83,6 +84,8 @@ def _listing(readings: list[tuple[str, set[int]]], index: int) -> tuple[str | No
 
 class FriendBonuses(Subject):
     """Every friend bonus, what it is worth by the sender's level, and when it was offered."""
+
+    place = Place("Friends")
 
     bonuses = Table("bonus_rows", key="name", notes=False, values="bonus_values")
 

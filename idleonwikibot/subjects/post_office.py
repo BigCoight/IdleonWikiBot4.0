@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.post_office_box import PostOfficeBox
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
@@ -136,6 +137,8 @@ def shipment_file(row: dict[str, Any]) -> str | None:
 
 class PostOffice(Subject):
     """The Post Office's streaks, shipments and companies; the calculator's boxes stay drawn by the module."""
+
+    place = Place("Post Office")
 
     # Any streak, from the formula: one box, over the call that starts at the first
     # listed streak (an article splits the streaks over several calls).

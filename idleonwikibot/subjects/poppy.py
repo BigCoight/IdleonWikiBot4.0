@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
@@ -71,6 +72,8 @@ def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
 
 class Poppy(Subject):
     """Poppy's fish pond upgrades, her Tar Pit's, her bonuses and her Megafish."""
+
+    place = Place("Poppy")
 
     upgrades = Table("pond_rows", key="name", files={"image_file": "Poppy_Upgrade_{position}.png"})
     tarUpgrades = Table("tar_rows", key="name", files={"image_file": "Poppy_Tar Upgrade_{position}.png"})

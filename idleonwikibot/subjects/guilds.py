@@ -31,6 +31,7 @@ from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus import GuildBonus
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
 
@@ -123,6 +124,8 @@ def _tasks(source: Source) -> list[dict[str, Any]]:
 
 class Guilds(Subject):
     """The guild bonuses, tasks and Giftbox."""
+
+    place = Place("Guild Bonuses")
 
     # Every guild bonus in the game's order. The effect is the text the screen
     # shows, its second line joined where it cuts the first; { is the bonus, }

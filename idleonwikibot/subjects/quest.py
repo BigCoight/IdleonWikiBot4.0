@@ -11,7 +11,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import name_key
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("Quests")
 
 
 def quest_rows(source: Source) -> list[dict[str, Any]]:

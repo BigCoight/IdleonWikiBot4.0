@@ -42,6 +42,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import chance_text
 
 #: The suffix the recipe items' names carry: ``Beginner Recipe``.
@@ -134,6 +135,8 @@ def unlocked_by(one: dict[str, Any]) -> str:
 class Anvil(Subject):
     """One anvil tab's recipes; the tab picker, the recipe templates and the recipe
     lookups other modules read stay in ``Module:Anvil``."""
+
+    place = Place("Anvil")
 
     # One tab's recipes (tab=; an article's tab page names its number in its
     # title). Where a recipe is unlocked: the monsters that drop it as one

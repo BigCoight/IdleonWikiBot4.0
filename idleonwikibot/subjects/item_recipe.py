@@ -8,7 +8,11 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.subjects.shared import item_field
+
+#: The place this page is filed under: ``places.toml``'s system.
+PLACE = Place("Anvil")
 
 
 def item_recipe_data(source: Source, version: str) -> DataPage:

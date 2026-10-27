@@ -50,6 +50,7 @@ from idleonwikibot.repos.overrides import (
     maps_per_world,
     worlds,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
 from idleonwikibot.subjects.shared import multiplier
@@ -246,6 +247,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
 class Bosses(Subject):
     """``Module:Bosses/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:Bosses`` draws them itself."""
+
+    place = Place("Bosses")
 
     bosses = Table("_bosses_rows", key="boss", notes=False)
     worldBosses = Table("_worldBosses_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
