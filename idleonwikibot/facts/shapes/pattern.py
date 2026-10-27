@@ -8,6 +8,8 @@ exactly as the bundle is, so ``P<5`` in a pattern meets ``5>P`` in the code:
 - ``$_`` matches any one node and keeps nothing;
 - ``$$$`` matches any number of arguments, operands or statements, including
   none: ``x + $$$`` is ``x`` with any other terms, or ``x`` alone;
+- ``$$$name`` matches a run of statements as ``$$$`` does, and holds them as
+  one block: ``if (c) { $$$body }`` is a whole branch, however long;
 - a bare name matches an identifier or a game attribute of that name;
 - **a name of one or two lower-case letters is the minifier's local** (``i``,
   ``t``, ``d``): it matches any local of one or two characters, the same local
@@ -32,7 +34,14 @@ from dataclasses import dataclass
 from functools import cache
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.logic.canonical import SYMMETRIC, Canon, canonical, stringy, text
+from idleonwikibot.core.logic.canonical import (
+    SYMMETRIC,
+    Canon,
+    canonical,
+    make,
+    stringy,
+    text,
+)
 
 #: A hole that keeps nothing.
 ANY = "$_"
@@ -81,12 +90,21 @@ def is_hole(node: Canon) -> bool:
     return node.kind == "name" and node.label.startswith("$")
 
 
+def hole_name(label: str) -> str:
+    """A hole's name: ``$name``'s, or a named run's (``$$$name``)."""
+    return label[3:] if _is_run(label) else label[1:]
+
+
+def _is_run(label: str) -> bool:
+    return label.startswith(REST) and len(label) > len(REST)
+
+
 def holes_in(node: Canon) -> list[str]:
     """The named holes of ``node``, in order, each once."""
     found: list[str] = []
     for one in node.walk():
-        if is_hole(one) and one.label not in {ANY, REST} and one.label[1:] not in found:
-            found.append(one.label[1:])
+        if is_hole(one) and one.label not in {ANY, REST} and hole_name(one.label) not in found:
+            found.append(hole_name(one.label))
     return found
 
 
@@ -104,7 +122,7 @@ def matches(p: Canon, t: Canon) -> list[Binding]:
         one = {key: code for key, code in found.items() if not key.startswith(_LOCAL_KEY)}
         unique.setdefault(tuple(sorted((k, v.digest) for k, v in one.items())), one)
     written = sorted(
-        {one.label[1:]: one.start for one in p.walk() if is_hole(one) and one.label not in {ANY, REST}}.items(),
+        {hole_name(one.label): one.start for one in p.walk() if is_hole(one) and one.label not in {ANY, REST}}.items(),
         key=lambda item: item[1],
     )
     return _in_code_order(list(unique.values()), [name for name, _at in written])
@@ -172,7 +190,7 @@ def _hole(name: str, t: Canon, bound: Binding) -> Iterator[Binding]:
     if name in {ANY, REST}:
         yield bound
         return
-    key = name[1:]
+    key = hole_name(name)
     if key in bound:
         if bound[key].digest == t.digest:
             yield bound
@@ -196,6 +214,13 @@ def _list(ps: list[Canon], ts: list[Canon], bound: Binding) -> Iterator[Binding]
     if first.kind == "name" and first.label == REST:
         for skipped in range(len(ts) + 1):
             yield from _list(others, ts[skipped:], bound)
+        return
+    if first.kind == "name" and _is_run(first.label):
+        for taken in range(len(ts) + 1):
+            run = ts[:taken]
+            block = make("block", "", run, run[0].start if run else first.start, run[-1].end if run else first.start)
+            for after in _hole(first.label, block, bound):
+                yield from _list(others, ts[taken:], after)
         return
     if not ts:
         return

@@ -65,6 +65,8 @@ class Rows:
     distinct: bool = False
     #: Holes whose mapping is laid into the row, in the hole's place.
     spread: tuple[str, ...] = ()
+    #: Where keys matched again are listed; None refuses a key read two ways.
+    repeated: str | None = None
 
 
 def assembled(
@@ -100,7 +102,9 @@ def assembled(
         if name in grouped:
             one = grouped[name]
             if one.into not in record:
-                record[one.into] = _gathered(one, values)
+                record[one.into], again = _gathered(one, values)
+                if one.repeated is not None:
+                    record[one.repeated] = again
         elif name in placed:
             key = placed[name]
             if key not in record:
@@ -118,27 +122,33 @@ def assembled(
     return record
 
 
-def _gathered(rows: Rows, values: Mapping[str, Any]) -> Any:
-    """An ``Each`` piece's matches as rows, keyed by one hole, or distinct.
+def _gathered(rows: Rows, values: Mapping[str, Any]) -> tuple[Any, list[Any]]:
+    """An ``Each`` piece's matches as rows, keyed by one hole, or distinct;
+    and the keys matched again, each once, where ``rows.repeated`` keeps a
+    key's first match.
 
     Raises:
-        FactNotFound: If two matches of one key read differently.
+        FactNotFound: If two matches of one key read differently, and the
+            rows keep no repeats.
     """
     if rows.distinct:
-        return sorted(set(values[rows.names[0]]))
+        return sorted(set(values[rows.names[0]])), []
     listed = [
         {key: value for name, one in zip(rows.names, row, strict=True)
          for key, value in (one.items() if name in rows.spread else [(name, one)])}
         for row in zip(*(values[name] for name in rows.names), strict=True)
     ]
     if rows.keyed is None:
-        return listed
+        return listed, []
     others = [name for name in rows.names if name != rows.keyed]
     keyed: dict[Any, Any] = {}
+    again: list[Any] = []
     for row in listed:
         value = row[others[0]] if len(others) == 1 else {name: row[name] for name in others}
         key = row[rows.keyed]
-        if key in keyed and keyed[key] != value:
+        if key in keyed and rows.repeated is not None:
+            again.extend([key] if key not in again else [])
+        elif key in keyed and keyed[key] != value:
             raise FactNotFound(f"{rows.keyed} {key!r} reads {keyed[key]!r} in one match and {value!r} in another")
         keyed.setdefault(key, value)
-    return keyed
+    return keyed, again

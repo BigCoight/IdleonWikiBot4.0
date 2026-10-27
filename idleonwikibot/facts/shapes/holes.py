@@ -324,6 +324,30 @@ class Members:
 
 
 @dataclass(frozen=True, slots=True)
+class Keys:
+    """Every member of one object the code reads or writes, by name --
+    ``of.Name`` or ``of["57a"]`` -- each once, in the code's order. Code that
+    names none refuses."""
+
+    of: str
+
+    def read(self, node: Canon) -> list[str]:
+        named: list[tuple[int, str]] = []
+        for one in node.walk():
+            if one.kind == "member" and len(one.children) == 1 and text(one.children[0]) == self.of:
+                named.append((one.start, one.label))
+            elif one.kind == "index" and len(one.children) == 2 and text(one.children[0]) == self.of and one.children[1].kind == "str":
+                named.append((one.start, str(one.children[1].value)))
+        keys = list(dict.fromkeys(name for _at, name in sorted(named)))
+        if not keys:
+            raise HoleRefused(f"code naming no member of {self.of}")
+        return keys
+
+    def describe(self) -> str:
+        return f"the members of {self.of} it names"
+
+
+@dataclass(frozen=True, slots=True)
 class FirstSentence:
     """The first text the code assigns to ``target`` that is a sentence -- at
     least ``least`` characters, with a lower-case letter -- in the code's order;

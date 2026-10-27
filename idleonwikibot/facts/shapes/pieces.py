@@ -98,6 +98,9 @@ class Each:
     #: Holes of ``into``'s rows whose mapping (a :class:`~facts.shapes.composite.OneOf`'s)
     #: is laid into the row.
     spread: tuple[str, ...] = ()
+    #: With ``keyed``: a key matched again keeps its first match, and the keys
+    #: matched again are listed under this name.
+    repeated: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -193,7 +196,7 @@ class Pieces:
 
     def _assembled(self, values: dict[str, Any]) -> dict[str, Any]:
         rows = [
-            Rows(tuple(holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct, piece.spread)
+            Rows(tuple(holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct, piece.spread, piece.repeated)
             for piece in self.pieces if isinstance(piece, Each) and (piece.into is not None or piece.distinct)
         ]
         rows = [one if not one.distinct else Rows(one.names, one.names[0], distinct=True) for one in rows]

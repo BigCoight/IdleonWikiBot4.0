@@ -293,3 +293,18 @@ def test_columns_of_one_length_read_as_a_table_of_rows() -> None:
 
     assert table('"a","b"')[0] == {"rows": [{"name": "A", "word": "a"}, {"name": "B", "word": "b"}]}
     assert "differ in length" in table('"a"')[1]["probe"]
+
+
+def test_a_named_run_holds_a_whole_branch_and_repeated_keys_keep_their_first() -> None:
+    from idleonwikibot.facts.shapes.holes import Keys
+
+    record, refused = read(
+        Pieces(
+            pieces=(Each("if (Has(List, $sign)) { $$$keys }", into="signs", keyed="sign", repeated="again"),),
+            holes={"sign": Text(), "keys": Keys("Sums.h")},
+        ),
+        'f(){if(Has(List,"1")){Sums.h.A=1+Sums.h.A;Sums.h["2b"]=3}if(Has(List,"2")){Sums.h.C=1}'
+        'if(Has(List,"1")){Sums.h.D=1}if(Has(List,"3")){Other=1}}',
+    )
+    assert refused == {}
+    assert record == {"signs": {"1": ["A", "2b"], "2": ["C"]}, "again": ["1"]}
