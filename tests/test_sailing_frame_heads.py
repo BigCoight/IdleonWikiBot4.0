@@ -7,7 +7,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.sailing import SailingShips
+from idleonwikibot.subjects.world_5.sailing.sailing import SailingShips
 
 
 def test_a_frame_names_its_level_and_what_else_it_waits_on(cut: Callable[..., Version]) -> None:

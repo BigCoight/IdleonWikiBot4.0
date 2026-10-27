@@ -66,7 +66,7 @@ def test_a_factor_kept_and_summed_again_joins_that_group() -> None:
 
 def test_monument_cards_say_how_each_reward_stacks(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.caverns.monuments import monument_rows
+    from idleonwikibot.subjects.world_5.the_caverns.monuments import monument_rows
 
     bravery = monument_rows(Source.for_version(cut()))[0]["rewards"]
     assert bravery[9]["stacks"].startswith("Additive")

@@ -14,9 +14,9 @@ from idleonwikibot.repos.cards.card_sets.card_set_repo import CardSetRepo
 from idleonwikibot.repos.general.maps import map_repo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.world5 import sailing_island_repo
-from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
-from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_5.sailing import sailing_island_repo
+from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
 
 
 def _problems(version: Version, repository: str) -> list[str]:
@@ -68,7 +68,7 @@ def test_a_map_fought_for_an_ignored_enemy_is_reported(
 def test_harp_names_past_the_pictures_are_reported(
     cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from idleonwikibot.repos.world5.hole import harp_note_repo
+    from idleonwikibot.repos.world_5.the_caverns.the_harp import harp_note_repo
 
     held = overrides.load("hole_tables")
     monkeypatch.setattr(harp_note_repo, "load", lambda name: {"harp_notes": [*held["harp_notes"], "Extra Note"]})

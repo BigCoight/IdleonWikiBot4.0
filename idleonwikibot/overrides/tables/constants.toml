@@ -1218,231 +1218,231 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED"
+key = "idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo:PLEASED"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED_SLOT"
+key = "idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo:PLEASED_SLOT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:SLOTS"
+key = "idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo:SLOTS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIERS"
+key = "idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo:TIERS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIER_SLOT"
+key = "idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo:TIER_SLOT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_fertilizer_repo:LEVELS"
+key = "idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_fertilizer_repo:LEVELS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_import_repo:COST_EXPONENT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_import_repo:COST_EXPONENT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_import_repo:COST_MANTISSA"
+key = "idleonwikibot.repos.world_5.gaming.gaming_import_repo:COST_MANTISSA"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_mutation_repo:MARK_POSITIONS"
+key = "idleonwikibot.repos.world_5.gaming.gaming_mutation_repo:MARK_POSITIONS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_seashell_rank_facts:RANKS"
+key = "idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts:RANKS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:ACORN_IMPORT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:ACORN_IMPORT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:CHECKED_AT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:CHECKED_AT"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:LOG_IMPORT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:LOG_IMPORT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:NEAR"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:NEAR"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:RAT_IMPORT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:RAT_IMPORT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SHOP_SIZE"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:SHOP_SIZE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SNAIL_IMPORT"
+key = "idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo:SNAIL_IMPORT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.cove_upgrade_repo:PER_PAGE"
+key = "idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo:PER_PAGE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.den_amplifier_repo:PAIR"
+key = "idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo:PAIR"
 kind = "game-claim"
-check = "idleonwikibot.repos.world5.hole.den_amplifier_repo:DenAmplifierRepo"
+check = "idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo:DenAmplifierRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:DESCRIPTION"
+key = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:DESCRIPTION"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:FIELDS"
+key = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:FIELDS"
 kind = "game-claim"
-check = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:GambitBonusRepo"
+check = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:GambitBonusRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:GROWS"
+key = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:GROWS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:NOTE"
+key = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:NOTE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:VALUE"
+key = "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo:VALUE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.jar_collectible_repo:FIELDS"
+key = "idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_repo:FIELDS"
 kind = "game-claim"
-check = "idleonwikibot.repos.world5.hole.jar_collectible_repo:JarCollectibleRepo"
+check = "idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_repo:JarCollectibleRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:APPROVE"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:APPROVE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:CHECK"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:CHECK"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:FIELDS"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:FIELDS"
 kind = "game-claim"
-check = "idleonwikibot.repos.world5.hole.justice_case_repo:JusticeCaseRepo"
+check = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:JusticeCaseRepo"
 note = "the repository records a problem when a build does not have this width, count or kind"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPC"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:NPC"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:REJECT"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:REJECT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:SCALED"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:SCALED"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:TEXT"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo:TEXT"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_reward_repo:EACH"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_repo:EACH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_unlock_repo:EACH"
+key = "idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo:EACH"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.msa_bonus_facts:FAR"
+key = "idleonwikibot.repos.world_5.gaming.msa_bonus_facts:FAR"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_island_repo:ARTIFACTS"
+key = "idleonwikibot.repos.world_5.sailing.sailing_island_repo:ARTIFACTS"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_X"
+key = "idleonwikibot.repos.world_5.sailing.sailing_island_repo:MAP_X"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_Y"
+key = "idleonwikibot.repos.world_5.sailing.sailing_island_repo:MAP_Y"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_ship_frame_facts:LEVELS"
+key = "idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts:LEVELS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:CAPTAIN"
+key = "idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts:CAPTAIN"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:SHIP"
+key = "idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts:SHIP"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:SLOTS"
+key = "idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts:SLOTS"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
@@ -1676,41 +1676,41 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.layers:CAVERNS"
+key = "idleonwikibot.subjects.world_5.the_caverns.layers:CAVERNS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.layers:MOST_LAYER"
+key = "idleonwikibot.subjects.world_5.the_caverns.layers:MOST_LAYER"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.monuments:AMP_MAX"
+key = "idleonwikibot.subjects.world_5.the_caverns.monuments:AMP_MAX"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.monuments:AMP_SCORE"
+key = "idleonwikibot.subjects.world_5.the_caverns.monuments:AMP_SCORE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.villagers:MOST_LEVEL"
+key = "idleonwikibot.subjects.world_5.the_caverns.villagers:MOST_LEVEL"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.workshop:COVE_PAGE"
+key = "idleonwikibot.subjects.world_5.the_caverns.workshop:COVE_PAGE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.workshop:FOUNTAIN_CURRENCIES"
+key = "idleonwikibot.subjects.world_5.the_caverns.workshop:FOUNTAIN_CURRENCIES"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.workshop:MAJIKS_MADE"
+key = "idleonwikibot.subjects.world_5.the_caverns.workshop:MAJIKS_MADE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.caverns.workshop:MOST_SCHEMATICS"
+key = "idleonwikibot.subjects.world_5.the_caverns.workshop:MOST_SCHEMATICS"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
@@ -1767,15 +1767,15 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.gaming:BOG_LOG_CARDS"
+key = "idleonwikibot.subjects.world_5.gaming.gaming:BOG_LOG_CARDS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.gaming:UNBUYABLE"
+key = "idleonwikibot.subjects.world_5.gaming.gaming:UNBUYABLE"
 kind = "game-claim"
 check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
 note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
-repo = "idleonwikibot.repos.world5.gaming_superbit_repo:GamingSuperbitRepo"
+repo = "idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_repo:GamingSuperbitRepo"
 field = "cost_exponent"
 sentinels = [150]
 
@@ -1913,45 +1913,45 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:CAPTAIN_SCALE"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:CAPTAIN_SCALE"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:CAPTAIN_TIERS"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:CAPTAIN_TIERS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:FLOORED_BELOW"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:FLOORED_BELOW"
 kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:LOOT"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:LOOT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:SHIPS"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:SHIPS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:SPEED"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:SPEED"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:TIER_BASE"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:TIER_BASE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:TIER_STEP"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:TIER_STEP"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:TOP_TIER_FLOOR"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:TOP_TIER_FLOOR"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.sailing:UPGRADES"
+key = "idleonwikibot.subjects.world_5.sailing.sailing:UPGRADES"
 kind = "bot-parameter"
 note = "how many upgrade levels the tables show"
 

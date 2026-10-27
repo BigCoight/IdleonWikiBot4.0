@@ -24,7 +24,7 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import sailing_map
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

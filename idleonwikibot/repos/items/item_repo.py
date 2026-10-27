@@ -12,8 +12,8 @@ from idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo import (
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
-from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.world_5.the_slab.slab_item_order_repo import SlabItemOrderRepo
 
 
 class ItemRepo(Repository[Item]):

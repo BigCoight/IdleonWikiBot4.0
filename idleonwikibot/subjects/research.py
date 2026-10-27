@@ -33,13 +33,13 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import published
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
-from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
 from idleonwikibot.repos.world7.research_lens_fill_repo import ResearchLensFillRepo
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
+from idleonwikibot.repos.world_5.the_caverns.occurrence_repo import OccurrenceRepo
 from idleonwikibot.subjects._core.shared import without_phrases
 
 #: What the grid screen fills from a save: cut to the end of the line.

@@ -13,10 +13,10 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 from idleonwikibot.subjects.world_4.breeding.breeding import Breeding
 from idleonwikibot.subjects.world_4.breeding.breeding_tables import mobs, upgrades
+from idleonwikibot.subjects.world_5.gaming.gaming import palette, superbit_text, superbits
 
 
 def test_a_worlds_mobs_unlock_one_after_another(cut_source: Source) -> None:

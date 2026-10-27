@@ -11,7 +11,9 @@ from idleonwikibot.models.world_4.cooking.cooking_meal_level_cost import (
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
+    SailingArtifactRepo,
+)
 
 RULE, MOST = "CookingMenuMealCosts", "CookingMealMaxLVlol"
 

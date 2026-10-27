@@ -14,22 +14,50 @@ import pytest
 
 from idleonwikibot.models._core.types import GameText
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
-from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
-from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
-from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
-from idleonwikibot.repos.world5.hole.cove_upgrade_repo import CoveUpgradeRepo
-from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
-from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
-from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
-from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
-from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
-from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
-from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
-from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
-from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
-from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
-from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
+from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
+    BolaiaStudyRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import CoveUpgradeRepo
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
+    GambitBonusRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_repo import (
+    JarCollectibleRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_type_repo import (
+    JarTypeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
+    HoleMeasurementRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_enemy_repo import (
+    BraveryEnemyRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_line_repo import (
+    BraveryLineRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo import (
+    JusticeCaseRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_repo import (
+    MonumentRewardRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo import (
+    MonumentUnlockRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
+    BellMethodRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo import (
+    DenAmplifierRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_string_repo import (
+    HarpStringRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_well.well_sediment_repo import (
+    WellSedimentRepo,
+)
 
 BuildVersion = Callable[..., Version]
 
@@ -209,7 +237,7 @@ class TestRules:
 def test_each_gambit_bonus_is_its_rule_at_the_pages_points(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.cost_formula import at
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.caverns.buff_caverns import gambit_rows
+    from idleonwikibot.subjects.world_5.the_caverns.buff_caverns import gambit_rows
 
     rows = gambit_rows(Source.for_version(cut(1)))
     needs = [one["points"] for one in rows]

@@ -96,7 +96,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/subjects/bonuses.py": 696,
     "idleonwikibot/subjects/enemies/enemy.py": 544,
     "idleonwikibot/subjects/events/page.py": 535,
-    "idleonwikibot/subjects/gaming.py": 517,
+    "idleonwikibot/subjects/world_5/gaming/gaming.py": 517,
     "tests/conftest.py": 410,
     "tests/test_app_views.py": 844,
     "tests/test_archive.py": 441,

@@ -86,7 +86,6 @@ from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo imp
     TalentLibraryVipRepo,
 )
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 from idleonwikibot.repos.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop_repo import (
     DungeonFlurboShopRepo,
@@ -99,6 +98,9 @@ from idleonwikibot.repos.world_2.island_expeditions.island_expedition_facts impo
     IslandExpeditionFacts,
 )
 from idleonwikibot.repos.world_3.construction.salt_lick.salt_lick_repo import SaltLickRepo
+from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
+    SailingArtifactRepo,
+)
 
 #: The item every talent book is.
 BOOK = "TalentBook1"

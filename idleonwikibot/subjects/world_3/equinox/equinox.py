@@ -26,13 +26,15 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
     TalentBookRepo,
 )
-from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 from idleonwikibot.repos.world_3.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo import (
     EquinoxChallengeRepo,
 )
 from idleonwikibot.repos.world_3.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
+from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit import (
+    GamingSuperbit,
+)
 
 #: The first challenge the game draws as a nightmare, counted from 1.
 NIGHTMARES = 37

@@ -18,7 +18,6 @@ from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.published import published
-from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
@@ -26,6 +25,9 @@ from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo impor
 )
 from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
+    SailingShipFrameFacts,
 )
 
 

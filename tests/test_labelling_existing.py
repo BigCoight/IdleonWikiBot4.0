@@ -20,8 +20,10 @@ from idleonwikibot.core.tools.labelling.existing import (
     repository_text,
 )
 from idleonwikibot.core.tools.labelling.labels import NeverShownLabel
-from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
-from idleonwikibot.repos.world5.gaming_upgrade_repo import GamingUpgradeRepo
+from idleonwikibot.repos.world_5.divinity.divinity_style_repo import DivinityStyleRepo
+from idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_upgrade_repo import (
+    GamingUpgradeRepo,
+)
 
 
 def test_a_generated_build_offers_its_key_and_a_hand_written_one_does_not() -> None:
@@ -150,7 +152,7 @@ def test_a_new_table_refuses_to_overwrite_its_files() -> None:
         one.comment = one.comment or "evidence"
     with pytest.raises(save.Refused) as refused:
         save.plan_new(labels, ["a"] * 6, {})
-    assert "idleonwikibot/models/world5/gaming_upgrade.py already exists" in refused.value.reasons
+    assert "idleonwikibot/models/world_5/gaming/gaming_fertilizer/gaming_upgrade.py already exists" in refused.value.reasons
 
 
 def test_an_existing_rename_plans_its_side_lists_and_lists_its_readers() -> None:
@@ -161,7 +163,7 @@ def test_an_existing_rename_plans_its_side_lists_and_lists_its_readers() -> None
     plan = save.plan_existing(opened, wanted, {})
     changed = set(plan.diffs())
     assert "idleonwikibot/overrides/names/renamed.toml" in changed
-    assert "idleonwikibot/models/world5/gaming_upgrade.py" in changed
+    assert "idleonwikibot/models/world_5/gaming/gaming_fertilizer/gaming_upgrade.py" in changed
     assert 'desc = "text"' in plan.after[save.RENAMED]
     assert plan.model_path == opened.model_path
 

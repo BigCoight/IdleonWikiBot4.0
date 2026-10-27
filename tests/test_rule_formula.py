@@ -39,7 +39,6 @@ from idleonwikibot.subjects import (
 )
 from idleonwikibot.subjects.account.minigames import minigames
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
-from idleonwikibot.subjects.caverns import camp, workshop
 from idleonwikibot.subjects.spelunking import shop
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
 from idleonwikibot.subjects.world_1.orion import orion
@@ -48,6 +47,7 @@ from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
+from idleonwikibot.subjects.world_5.the_caverns import camp, workshop
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

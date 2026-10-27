@@ -54,9 +54,9 @@ def test_a_reads_trace_path_finds_where_its_module_went() -> None:
     }
     assert moved_to("idleonwikibot.repos.oldplace.bell_example", current) == "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example"
     assert moved_to("idleonwikibot.repos.example_helper", current) == "idleonwikibot.repos._core.example_helper"
-    assert moved_to("idleonwikibot.subjects.caverns.page", current) is None
-    current.add("idleonwikibot.subjects.world_5.the_caverns.caverns.page")
-    assert moved_to("idleonwikibot.subjects.caverns.page", current) == "idleonwikibot.subjects.world_5.the_caverns.caverns.page"
+    assert moved_to("idleonwikibot.subjects.oldpack.page", current) is None
+    current.add("idleonwikibot.subjects.world_5.the_caverns.oldpack.page")
+    assert moved_to("idleonwikibot.subjects.oldpack.page", current) == "idleonwikibot.subjects.world_5.the_caverns.oldpack.page"
 
 
 def test_a_move_carries_the_file_its_package_and_its_importers(tmp_path: Path) -> None:

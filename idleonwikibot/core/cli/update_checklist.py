@@ -259,8 +259,10 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     no longer fit."""
     from idleonwikibot.repos._core.loader import Loader
     from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
-    from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
-    from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+    from idleonwikibot.repos.world_5.divinity.divinity_god_repo import DivinityGodRepo
+    from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
+        SailingArtifactRepo,
+    )
 
     loader = Loader.for_version(Version(found.label, args.sections_root))
     others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)

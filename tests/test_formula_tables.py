@@ -17,14 +17,6 @@ from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterCh
 from idleonwikibot.repos.talents.family_bonuses.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
-from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
-    DivinityOfferingCostRepo,
-)
-from idleonwikibot.repos.world5.gaming_fertilizer_repo import GamingFertilizerRepo
-from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
-from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
-from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
-from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
 from idleonwikibot.repos.world_1.dungeons.dungeon_party_drop_facts import (
     DungeonPartyDropFacts,
 )
@@ -49,6 +41,24 @@ from idleonwikibot.repos.world_4.breeding.breeding_shiny_level_facts import (
 from idleonwikibot.repos.world_4.cooking.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
+)
+from idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo import (
+    DivinityOfferingCostRepo,
+)
+from idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_fertilizer_repo import (
+    GamingFertilizerRepo,
+)
+from idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts import (
+    GamingSeashellRankFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_chest_tier_facts import (
+    SailingChestTierFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_ship_frame_facts import (
+    SailingShipFrameFacts,
+)
+from idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts import (
+    SailingSlotCostFacts,
 )
 
 

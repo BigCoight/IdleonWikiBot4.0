@@ -13,7 +13,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world5.measurement_rules import MEASUREMENT_RULES
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.caverns.camp import measurement_rows
+from idleonwikibot.subjects.world_5.the_caverns.camp import measurement_rows
 
 Q = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.HoleozDNm)'
 H = 'a.engine.getGameAttribute("DNSM").h.HoleozDNm'

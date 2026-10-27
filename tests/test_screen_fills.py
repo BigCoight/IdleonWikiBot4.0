@@ -183,7 +183,7 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
 
 
 def test_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
+    from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
         FountainUpgradeFillRepo,
     )
 
@@ -306,8 +306,8 @@ def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> 
 
 
 def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.caverns.buff_caverns import lamp_rows
-    from idleonwikibot.subjects.caverns.monuments import (
+    from idleonwikibot.subjects.world_5.the_caverns.buff_caverns import lamp_rows
+    from idleonwikibot.subjects.world_5.the_caverns.monuments import (
         bravery_lines,
         monument_rows,
     )
@@ -347,7 +347,7 @@ def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
 
 
 def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.subjects.caverns.monuments import amplifier_rows
+    from idleonwikibot.subjects.world_5.the_caverns.monuments import amplifier_rows
 
     rows = amplifier_rows(Source.for_version(cut()))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"

@@ -16,11 +16,11 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_bonus_repo import CardBonusRepo
 from idleonwikibot.repos.cards.card_sets.card_set_bonus_repo import CardSetBonusRepo
 from idleonwikibot.repos.items.etc_bonus_repo import EtcBonusRepo
-from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 from idleonwikibot.repos.world_1.dungeons.dungeon_trait_repo import DungeonTraitRepo
 from idleonwikibot.repos.world_4.breeding.pet_arena.breeding_arena_bonus_repo import (
     BreedingArenaBonusRepo,
 )
+from idleonwikibot.repos.world_5.the_slab.slab_item_order_repo import SlabItemOrderRepo
 
 BuildVersion = Callable[..., Version]
 

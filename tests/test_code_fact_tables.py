@@ -16,8 +16,6 @@ from idleonwikibot.repos.account.pets.companion_food_facts import CompanionFoodF
 from idleonwikibot.repos.talents.classes.master_class_task_facts import (
     MasterClassTaskFacts,
 )
-from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
-from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts
 from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
@@ -51,6 +49,10 @@ from idleonwikibot.repos.world_2.post_office.post_office_reward_repo import (
 from idleonwikibot.repos.world_4.breeding.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
+from idleonwikibot.repos.world_5.gaming.gaming_snail_rank_facts import (
+    GamingSnailRankFacts,
+)
+from idleonwikibot.repos.world_5.gaming.msa_bonus_facts import MsaBonusFacts
 
 
 def test_snail_ranks_are_the_gaming_screens_own_list(cut_build: Version) -> None:
