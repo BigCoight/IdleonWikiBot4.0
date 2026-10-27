@@ -17,15 +17,15 @@ tries made (``getCompanionGuarantee(box)``, ``n`` below):
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.pushed import siblings
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
-from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.join import Either, Join, Present
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.scratch import Pushes
 from idleonwikibot.models._core.base import Model
 
 #: Where both screens read the crystals and the tries.
@@ -41,8 +41,9 @@ WISH = Pieces(
         Same('"1_in_" + ceil($base / (round(max(0, this._GenINFO[$at])) / $divide + 1) * 10) / 10 + $$$'),
         Same("max(0, $pity - this._GenINFO[$at])"),
     ),
-    holes={"cost": COUNT, "at": COUNT, "box": COUNT, "base": NUMBER, "divide": NUMBER, "pity": COUNT},
+    holes={"box": COUNT, "cost": COUNT, "at": COUNT, "base": NUMBER, "divide": NUMBER, "pity": COUNT},
     anchor=SCREENS,
+    checks=("at",),
 )
 
 PET_BUY = (
@@ -71,62 +72,35 @@ NAMED = Pieces(
 )
 
 #: Before, the screen pushes them: ``push(null), push(0), push(<pet>), push(<cost>)``.
-PUSHED_NULL = (
-    "((call_expression function: (member_expression property: (property_identifier) @p)"
-    ' arguments: (arguments (null))) @call (#eq? @p "push"))'
+PUSHED = Pieces(
+    (Each("this._GenINFO.push(null), this._GenINFO.push($run)"),),
+    holes={"run": Pushes(0)},
+    anchor=SCREENS,
+    record=lambda values: _pushed(values["run"]),
 )
 
 
-def _wish(root: Node, source: bytes) -> Record | None:
-    if not Collect(WISH_COST, holes={"cost": COUNT, "at": COUNT, "box": COUNT}, anchor=SCREENS, least=0).entries(root, source):
-        return None
-    read = WISH(root, source)
-    return {"box": read["box"], "cost": read["cost"], "base": read["base"], "divide": read["divide"], "pity": read["pity"]}
-
-
-def _pushed(root: Node, source: bytes) -> tuple[int, int]:
-    found = set()
-    for one in matches(root, PUSHED_NULL):
-        call = one["call"]
-        function = call.child_by_field_name("function")
-        if function is None or text_of(function, source) != "this._GenINFO.push":
-            continue
-        items = siblings(call)
-        at = next((index for index, item in enumerate(items) if unwrapped(item) == call), None)
-        following = items[at + 1 : at + 4] if at is not None else []
-        values = []
-        for item in following:
-            item = unwrapped(item)
-            arguments = item.child_by_field_name("arguments") if item.type == "call_expression" else None
-            pushed = arguments.named_children if arguments is not None else []
-            values.append(text_of(pushed[0], source) if len(pushed) == 1 and pushed[0].type == "number" else None)
-        if len(values) == 3 and values[0] == "0" and values[1] is not None and values[2] is not None:
-            found.add((int(values[1]), int(values[2])))
-    if len(found) != 1:
-        raise FactNotFound(f"the event pet and its cost: {found}")
-    return found.pop()
-
-
-def _pet(root: Node, source: bytes) -> Record | None:
-    if not Collect(PET_BUY, holes={"box": COUNT}, anchor=SCREENS, least=0).entries(root, source):
-        return None
-    read = PET(root, source)
-    try:
-        named = NAMED(root, source)
-        pet, cost = int(named["pet"]), int(named["cost"])
-    except FactNotFound:
-        pet, cost = _pushed(root, source)
-    return {"box": read["box"], "pet": pet, "cost": cost, "least": read["opens"] + 1, "base": read["base"],
-            "cap": read["cap"], "divide": read["divide"], "pity": read["pity"]}
-
-
-def read_event_pet_gambles(root: Node, source: bytes) -> Record:
-    """Each gamble screen the build has.
+def _pushed(runs: list[list[Any]]) -> Record:
+    """The pet and its cost: the two numbers pushed after a ``null`` and a ``0``.
 
     Raises:
-        FactNotFound: If a screen is there but a part of it is not the shape above.
+        FactNotFound: If not one run is of that shape.
     """
-    return {"wish": _wish(root, source), "pet": _pet(root, source)}
+    found = {
+        (int(run[1]), int(run[2])) for run in runs
+        if len(run) >= 3 and all(isinstance(one, int | float) for one in run[1:3])  # noqa: PLR2004 -- 0, pet, cost
+    }
+    if len(found) != 1:
+        raise FactNotFound(f"the event pet and its cost: {found}")
+    pet, cost = found.pop()
+    return {"pet": str(pet), "cost": str(cost)}
+
+
+def _pet(parts: dict[str, Any]) -> Record:
+    """The pet screen: its box, the pet and cost, the fewest crystals that open it, its odds."""
+    read, named = parts["read"], parts["named"]
+    return {"box": read["box"], "pet": int(named["pet"]), "cost": int(named["cost"]), "least": read["opens"] + 1,
+            "base": read["base"], "cap": read["cap"], "divide": read["divide"], "pity": read["pity"]}
 
 
 class WishGamble(Model):
@@ -164,6 +138,14 @@ EVENT_PET_GAMBLES = Fact(
     name="event_pet_gambles",
     at=WHOLE_FILE,
     about="the event pet gambles: each try's cost in Pet Crystals, the odds the screen shows and the tries to a sure win",
-    read=read_event_pet_gambles,
+    read=Join(
+        {
+            "wish": Present(Collect(WISH_COST, holes={"cost": COUNT, "at": COUNT, "box": COUNT}, anchor=SCREENS, least=0), WISH),
+            "pet": Present(
+                Collect(PET_BUY, holes={"box": COUNT}, anchor=SCREENS, least=0),
+                Join({"read": PET, "named": Either(NAMED, PUSHED)}, record=_pet),
+            ),
+        },
+    ),
     gives=EventPetGamblesRecord,
 )

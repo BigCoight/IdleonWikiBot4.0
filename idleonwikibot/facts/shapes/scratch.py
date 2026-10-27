@@ -116,7 +116,7 @@ class Pushes:
     the pattern matches the list the fact wants.
     """
 
-    first: str
+    first: Any
     skip: int = 0
     words: bool = False
 
