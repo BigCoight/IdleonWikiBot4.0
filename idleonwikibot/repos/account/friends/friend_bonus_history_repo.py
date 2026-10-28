@@ -7,7 +7,7 @@ from typing import ClassVar
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
-from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES
+from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.models.account.friends.friend_bonus_era import FriendBonusEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository

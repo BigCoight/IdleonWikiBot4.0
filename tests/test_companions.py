@@ -11,12 +11,15 @@ from __future__ import annotations
 from collections.abc import Callable
 
 import pytest
+from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.models.account.pets.companion_odds import CompanionOdds
 from idleonwikibot.models.account.pets.companion_pool import CompanionPool
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.pets import companion
 
@@ -100,13 +103,13 @@ class TestFactsHeldInLogic:
         # A repository reading an empty record would hold a convincing nothing.
         # Absent means the run knows it failed and says which fact failed.
         from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, read_facts
-        from idleonwikibot.facts.misc.companion_odds import CompanionOddsRecord
+        from idleonwikibot.facts.account.pets.companion_odds import CompanionOddsRecord
 
-        def refuses(body: object, source: bytes) -> dict[str, object]:
+        def refuses(body: Node, source: bytes) -> Json:
             raise FactNotFound("the constants moved")
 
-        fact = Fact(name="made_up", about="-", at=Block("NoSuchBlock"), read=refuses, gives=CompanionOddsRecord)
-        records, refused = read_facts(_tree(), b"", (fact,))  # type: ignore[arg-type]
+        fact = Fact(name="made_up", about="-", at=Block("NoSuchBlock"), read=refuses, gives=CompanionOddsRecord, place=Place("Rules"))
+        records, refused = read_facts(_tree(), b"", (fact,))
         assert records == {}
         assert "made_up" in refused
 
@@ -114,14 +117,14 @@ class TestFactsHeldInLogic:
         # Reading element two of an unlabelled list is how a build that changes
         # shape shifts an index instead of failing.
         from idleonwikibot.core.extract.facts import Block
-        from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
+        from idleonwikibot.facts.account.pets.companion_odds import COMPANION_ODDS
         from idleonwikibot.repos._core.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
         assert COMPANION_ODDS.at == Block("RunCodeOfTypeXforThingY")
 
 
-def _tree() -> object:
+def _tree() -> Tree:
     from idleonwikibot.core.extract.locate import parse
 
     return parse(b"var a = 1;")
@@ -171,7 +174,7 @@ class TestAWeightedBanner:
     """Legacy, which the game prices per companion rather than per band."""
 
     # The game's own numbers, read off the syntax tree by
-    # `facts.misc.companion_legacy_odds`. The weights are reciprocals: 350 is
+    # `facts.account.pets.companion_legacy_odds`. The weights are reciprocals: 350 is
     # "one in 350", and the screen divides.
     WEIGHTS = [350, 100, 40, 40, 9, 9, 9, 6.62, 6.62, 6.62, 6.62]
     MULTIPLIERS = [1, 1.25, 1.6, 2, 3]

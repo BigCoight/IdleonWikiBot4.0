@@ -10,6 +10,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record, read_fact
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import ManifestError
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Seen(Model):
@@ -27,7 +28,7 @@ def _breaks(_root: Node, _source: bytes) -> Any:
 
 
 def _fact(name: str, read: Any) -> Fact[Seen]:
-    return Fact(name=name, about=name, at=WHOLE_FILE, read=read, gives=Seen)
+    return Fact(name=name, about=name, at=WHOLE_FILE, read=read, gives=Seen, place=Place("Rules"))
 
 
 def test_an_extraction_error_refuses_its_fact_and_the_others_still_read() -> None:

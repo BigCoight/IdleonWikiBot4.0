@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.models.world_7.the_clamworks.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes

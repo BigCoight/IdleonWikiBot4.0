@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.kill_time import KILL_TIME
+from idleonwikibot.facts.world_4.breeding.kill_time import KILL_TIME
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

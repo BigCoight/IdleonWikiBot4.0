@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.talent_bonus_rules import TALENT_BONUS_RULES
+from idleonwikibot.facts.talents.talent_bonus_rules import TALENT_BONUS_RULES
 from idleonwikibot.models.talents.talent_bonus_rule import (
     TalentBonusRule,
     TalentBound,

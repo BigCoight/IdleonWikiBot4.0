@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.facts.world4.ribbon_rules import RIBBON_RULES
+from idleonwikibot.facts.world_4.cooking.ribbon_rules import RIBBON_RULES
 from idleonwikibot.models.world_4.cooking.cooking_ribbon import CookingRibbon
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

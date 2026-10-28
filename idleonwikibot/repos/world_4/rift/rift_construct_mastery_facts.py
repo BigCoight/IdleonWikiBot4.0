@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.skill_mastery import SKILL_MASTERY
+from idleonwikibot.facts.world_4.rift.skill_mastery.skill_mastery import SKILL_MASTERY
 from idleonwikibot.models.world_4.rift.rift_construct_mastery import RiftConstructMastery
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -7,8 +7,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
-from idleonwikibot.facts.world7.table_rules import STACK_CAP
+from idleonwikibot.facts.items.stack_cap import STACK_CAP
+from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
+    LORE_PAGE_READ,
+)
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world_7.spelunking.elixirs.spelunking_elixir_repo import (
     SpelunkingElixirRepo,

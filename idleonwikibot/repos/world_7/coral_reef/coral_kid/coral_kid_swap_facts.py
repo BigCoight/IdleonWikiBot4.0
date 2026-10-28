@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.coral_kid_swaps import CORAL_KID_SWAPS
+from idleonwikibot.facts.world_7.coral_reef.coral_kid.coral_kid_swaps import (
+    CORAL_KID_SWAPS,
+)
 from idleonwikibot.models.world_7.coral_reef.coral_kid.coral_kid_swap import CoralKidSwap
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

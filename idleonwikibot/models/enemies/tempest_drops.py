@@ -40,7 +40,7 @@ class GearRule(Model):
 
 
 class TempestDrops(Model):
-    """The game's rules (``facts.misc.tempest_drops``), each keyed by a
+    """The game's rules (``facts.enemies.tempest_drops``), each keyed by a
     monster's coins: the quantity of its first drop."""
 
     dust_types: DustTypes

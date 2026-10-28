@@ -391,8 +391,8 @@ replaced by the values the game holds there. A string held twice is refused,
 each place listed. See [maintaining.md](maintaining.md#when-a-shape-does-not-fit).
 
 - `--string` -- the string, as the game writes it, without quotes (required).
-- `--system world3` -- the package of `facts/` it goes in. Defaults to `misc`.
-- `--about`, `--place` -- what it is, and its system (which says where the export files its row).
+- `--place Construction` -- the system whose code it reads, as `overrides/layout/places.toml` lists it (`The Caverns / The Bell` for a subsystem); the fact and its one-row repository go in that place's folder (required).
+- `--about` -- what it is, in one line.
 
 ```bash
 python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22

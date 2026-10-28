@@ -17,12 +17,13 @@ from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_
 from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
-from idleonwikibot.facts.misc.stat_formulas import (
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     STAT_FORMULAS,
     block_rules,
     function_bodies,
 )
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_1.star_signs.star_sign_keys import STAR_SIGN_KEYS
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
@@ -269,7 +270,7 @@ def test_a_branch_that_sets_values_is_kept_without_an_expression() -> None:
     source = BUNDLE.encode()
     bodies = function_bodies(parse(source).root_node, source)
     rules, _ = block_rules(bodies["SkillStats"], source, "SkillStats")
-    assert rules["AFKmine"]["expression"] is None  # type: ignore[index]
+    assert table(rules, "AFKmine")["expression"] is None
 
 
 def test_a_block_without_a_dispatch_is_one_rule_under_its_own_name() -> None:
@@ -282,13 +283,13 @@ def test_a_block_without_a_dispatch_is_one_rule_under_its_own_name() -> None:
 def test_the_fact_names_a_missing_block_and_keeps_the_rest() -> None:
     source = BUNDLE.encode()
     record = STAT_FORMULAS.read(parse(source).root_node, source)
-    assert set(record["blocks"]) == {"SkillStats", "CritChance"}
-    assert "AFKgains" in record["refused"]
+    assert set(table(record, "blocks")) == {"SkillStats", "CritChance"}
+    assert "AFKgains" in table(record, "refused")
 
 
 def test_a_star_signs_keys_are_read_in_its_bonuses_order() -> None:
     source = BUNDLE.encode()
-    record = STAR_SIGN_KEYS.read(parse(source).root_node, source)
+    record = table(STAR_SIGN_KEYS.read(parse(source).root_node, source))
     assert record["signs"] == {"4": ["MiningEff", "MultiOre"]}
 
 
@@ -298,7 +299,7 @@ def test_a_star_signs_key_read_by_a_quoted_name_is_kept() -> None:
     source = (f'function f(){{if(D.contains({DNSM}.h.StarSignsDL,"57")){{var T={DNSM}.h.StarSigns,'
               f'M=35+c.asNumber({DNSM}.h.StarSigns.h["57a"]);T.h["57a"]=M;'
               f'var S=15+c.asNumber({DNSM}.h.StarSigns.h["57b"])}}return 0}}').encode()
-    assert STAR_SIGN_KEYS.read(parse(source).root_node, source)["signs"] == {"57": ["57a", "57b"]}
+    assert table(STAR_SIGN_KEYS.read(parse(source).root_node, source))["signs"] == {"57": ["57a", "57b"]}
 
 
 def test_no_star_sign_block_refuses_the_fact() -> None:
@@ -539,7 +540,7 @@ NUMBERED = (
 
 
 def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
-    from idleonwikibot.facts.misc.stat_formulas import numeric_branches
+    from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import numeric_branches
 
     source = NUMBERED.encode()
     bodies = function_bodies(parse(source).root_node, source)

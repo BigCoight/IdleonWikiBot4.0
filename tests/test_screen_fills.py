@@ -18,8 +18,12 @@ from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, read_fa
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.shapes.values import dug, table
-from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
-from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
+from idleonwikibot.facts.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fills import (
+    ALCHEMY_BUBBLE_FILLS,
+)
+from idleonwikibot.facts.world_7.sushi_station.sushi_upgrade_fills import (
+    SUSHI_UPGRADE_FILLS,
+)
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import (
@@ -205,7 +209,9 @@ def test_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
 
 def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.misc.guild_bonus_screen import GUILD_BONUS_SCREEN
+    from idleonwikibot.facts.account.guild_bonuses.guild_bonus_screen import (
+        GUILD_BONUS_SCREEN,
+    )
 
     code = (
         # The screen is found by its bonus row, `_DummyList3`, as on 1.22.
@@ -224,7 +230,9 @@ def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
 
 def test_the_justice_endings_are_the_judges_two_lines() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.justice_endings import JUSTICE_ENDINGS
+    from idleonwikibot.facts.world_5.the_caverns.monuments.justice_endings import (
+        JUSTICE_ENDINGS,
+    )
 
     code = (b'function f(){Object.prototype.hasOwnProperty.call(e._GenINFO[143].h,"NoRewards!")'
             b'?e._GenINFO[75]="So_uh..._next_time...":e._GenINFO[75]="Well_that_was_stressful!"}')
@@ -250,7 +258,7 @@ def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) ->
 
 def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.jar_collectible_pages import (
+    from idleonwikibot.facts.world_5.the_caverns.jar_collectibles.jar_collectible_pages import (
         JAR_COLLECTIBLE_PAGES,
     )
 
@@ -262,7 +270,9 @@ def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
 
 def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.lamp_wish_costs import LAMP_WISH_COSTS
+    from idleonwikibot.facts.world_5.the_caverns.the_lamp.lamp_wish_costs import (
+        LAMP_WISH_COSTS,
+    )
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
     code = (f'function f(e,t){{if("LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
@@ -275,7 +285,7 @@ def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
 
 def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.bravery_overflow_name import (
+    from idleonwikibot.facts.world_5.the_caverns.monuments.bravery_overflow_name import (
         BRAVERY_OVERFLOW_NAME,
     )
 
@@ -288,7 +298,7 @@ def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
 
 def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.monument_reward_waves import (
+    from idleonwikibot.facts.world_5.the_caverns.monuments.monument_reward_waves import (
         MONUMENT_REWARD_WAVES,
     )
 
@@ -343,7 +353,7 @@ def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> Non
 def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
     from idleonwikibot.core.extract.code_literals import branch_value, function_body
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world5.hole.amp_debuffs import AMP_DEBUFFS
+    from idleonwikibot.facts.world_5.the_caverns.the_den.amp_debuffs import AMP_DEBUFFS
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[12][{}])'
     code = ('q._customBlock_Holes=function(e,t){if("AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0)
@@ -384,7 +394,7 @@ ORION = (
 
 
 def test_orions_fills_read_whatever_the_upgrade_index_is_named() -> None:
-    from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
+    from idleonwikibot.facts.world_1.orion.orion_fills import ORION_FILLS
 
     # 1.04 to 1.20b name the index `s` and the receiver `B`; a reader of the
     # text refused those 35 builds.

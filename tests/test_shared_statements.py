@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.stat_formulas import block_rules, function_bodies
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
+    block_rules,
+    function_bodies,
+)
+from idleonwikibot.facts.shapes.values import entries, table
 
 CODE = (
     'x._customBlock_Rates=function(e){'
@@ -16,7 +21,7 @@ CODE = (
 )
 
 
-def _rules() -> dict[str, object]:
+def _rules() -> dict[str, Json]:
     source = CODE.encode("utf-8")
     body = function_bodies(parse(source).root_node, source)["Rates"]
     rules, refused = block_rules(body, source, "Rates")
@@ -26,7 +31,7 @@ def _rules() -> dict[str, object]:
 
 def test_a_branch_carries_the_shared_total_it_reads() -> None:
     mining = _rules()["Mining"]
-    said = " ".join(mining["statements"])  # type: ignore[index]
+    said = " ".join(str(one) for one in entries(table(mining), "statements"))
     # The total and the local it is computed in, guarded by "Fighting" != e.
     assert "Shrine(8)" in said and "t.h.ALL=i" in said
     # A value the branch does not read is left out.
@@ -35,6 +40,6 @@ def test_a_branch_carries_the_shared_total_it_reads() -> None:
 
 def test_a_guard_the_key_fails_keeps_its_statement_out() -> None:
     fighting = _rules()["Fighting"]
-    said = " ".join(fighting["statements"])  # type: ignore[index]
+    said = " ".join(str(one) for one in entries(table(fighting), "statements"))
     assert "Shrine(8)" not in said
     assert ".h.ALL=0" in said

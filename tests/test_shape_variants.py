@@ -12,6 +12,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 OLD = b'function f(){var a="CogSm";for(d=0;9>d;d++)b+=1}'
 NEW = b'function f(){var a="CogSm";for(d=0,e=Math.round(9+g(21));e>d;d++)b+=1}'
@@ -23,7 +24,7 @@ class Climbs(Model):
 
 
 def _fact(read: Variants | Pieces, retired_in: str | None = None) -> Fact[Climbs]:
-    return Fact(name="climbs", about="climbs", at=WHOLE_FILE, read=read, gives=Climbs, retired_in=retired_in)
+    return Fact(name="climbs", about="climbs", at=WHOLE_FILE, read=read, gives=Climbs, retired_in=retired_in, place=Place("Rules"))
 
 
 NEWER = Pieces(("for ($_, $_ = round($climbs + g($unlock)); $_ > $_; $_) $_",), holes={"climbs": Int(0, 99), "unlock": Int(0, 99)},

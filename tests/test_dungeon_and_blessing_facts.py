@@ -6,8 +6,10 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.dungeons.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
-from idleonwikibot.facts.world5.divinity_blessings import DIVINITY_BLESSINGS
+from idleonwikibot.facts.world_1.dungeons.passive_stats.dungeon_passive_caps import (
+    DUNGEON_PASSIVE_CAPS,
+)
+from idleonwikibot.facts.world_5.divinity.divinity_blessings import DIVINITY_BLESSINGS
 
 DUNG = 'c.asNumber(a.engine.getGameAttribute("DungUpg")[{row}][0|i])'
 

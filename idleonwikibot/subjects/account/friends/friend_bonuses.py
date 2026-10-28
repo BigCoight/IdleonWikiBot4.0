@@ -19,7 +19,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord, FriendCurve
+from idleonwikibot.facts.account.friends.friend_bonuses import (
+    FriendBonusesRecord,
+    FriendCurve,
+)
 from idleonwikibot.models.account.friends.friend_bonus_era import FriendBonusEra
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.friends.friend_bonus_history_repo import (

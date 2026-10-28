@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.palette_rules import PALETTE_RULES
+from idleonwikibot.facts.world_5.gaming.gaming_palette.palette_rules import PALETTE_RULES
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette_rule import (
     GamingPaletteRule,
 )

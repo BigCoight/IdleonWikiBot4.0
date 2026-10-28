@@ -15,7 +15,8 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_6.compass.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_6.compass import windwalker
 
@@ -42,7 +43,7 @@ def code(growth: str) -> bytes:
 
 def test_the_rules_are_read() -> None:
     source = code("2.4")
-    record = WINDWALKER_RULES.read(parse(source).root_node, source)
+    record = table(WINDWALKER_RULES.read(parse(source).root_node, source))
     assert (record["hp_base"], record["hp_constant"], record["hp_growth"]) == (400.0, 123.0, 2.4)
     assert record["weakness_below"] == [
         {"below": 50.0, "element": 0}, {"below": 100.0, "element": 3},

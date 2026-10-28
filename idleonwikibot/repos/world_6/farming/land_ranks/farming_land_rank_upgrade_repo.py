@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.farming_rules import FARMING_RULES
+from idleonwikibot.facts.world_6.farming.land_ranks.farming_rules import FARMING_RULES
 from idleonwikibot.models.world_6.farming.land_ranks.farming_land_rank_upgrade import (
     FarmingLandRankUpgrade,
 )

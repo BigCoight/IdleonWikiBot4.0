@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.cavern_rules import CAVERN_RULES
+from idleonwikibot.facts.world_5.the_caverns.cavern_rules import CAVERN_RULES
 from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
 from idleonwikibot.repos._core.places import Place
 

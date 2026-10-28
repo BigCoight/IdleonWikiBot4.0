@@ -6,7 +6,7 @@ from collections.abc import Callable, Mapping
 from string import capwords
 from typing import Any
 
-from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES
+from idleonwikibot.facts.world_2.alchemy.cauldron_names import CAULDRON_NAMES
 from idleonwikibot.models._core.common.component import Component, component_for
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.types import spaced

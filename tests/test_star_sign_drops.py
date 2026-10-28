@@ -11,8 +11,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.star_sign_drops import STAR_SIGN_DROPS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_1.star_signs.star_sign_drops import STAR_SIGN_DROPS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
@@ -26,9 +28,9 @@ RING = (f'1<={KEY.format("RingDrop")}&&69==c.randomInt(1,1e6)'
         f'&&q._customBlock_DropSomething("EquipmentRings15",1,0,0,0,this._MonsterNODE);')
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(STAR_SIGN_DROPS.read(parse(source).root_node, source))
+    return table(STAR_SIGN_DROPS.read(parse(source).root_node, source))
 
 
 def test_a_candy_roll_and_a_kill_drop() -> None:

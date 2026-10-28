@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.rules import RuleBranch, RuleRefused
-from idleonwikibot.facts.world4.pet_arena_rules import PET_ARENA_RULES
+from idleonwikibot.facts._core.rules import RuleBranch, RuleRefused
+from idleonwikibot.facts.world_4.breeding.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.models.world_4.breeding.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )

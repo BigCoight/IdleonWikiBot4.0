@@ -5,9 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import exact_levels
-from idleonwikibot.facts.arcade.arcade_level_currencies import ARCADE_LEVEL_CURRENCIES
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import ARCADE_BONUS
+from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
+from idleonwikibot.facts.world_2.arcade.arcade_level_currencies import (
+    ARCADE_LEVEL_CURRENCIES,
+)
 from idleonwikibot.models.world_2.arcade.arcade_level_step import ArcadeLevelStep
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

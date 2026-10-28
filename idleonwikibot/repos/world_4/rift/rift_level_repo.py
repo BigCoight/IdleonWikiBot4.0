@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world4.rift_screen import RIFT_SCREEN
-from idleonwikibot.facts.world7.table_rules import RIFT_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_4.rift.rift_rules import RIFT_RULES
+from idleonwikibot.facts.world_4.rift.rift_screen import RIFT_SCREEN
 from idleonwikibot.models.world_4.rift.rift_level import RiftBonusDetail, RiftLevel
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.lab_rotation import LAB_ROTATION
+from idleonwikibot.facts.world_4.laboratory.lab_rotation import LAB_ROTATION
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

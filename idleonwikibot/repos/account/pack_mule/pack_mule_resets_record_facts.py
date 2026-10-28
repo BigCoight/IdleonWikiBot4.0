@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.pack_mule_resets import (
+from idleonwikibot.facts.account.pack_mule.pack_mule_resets import (
     PACK_MULE_RESETS,
     PackMuleResetsRecord,
 )

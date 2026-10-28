@@ -17,7 +17,8 @@ from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.trace import Trace, trace
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.repos._core.places import Place
 
 
 class Free(RootModel[Any]):
@@ -70,7 +71,7 @@ def test_a_refused_piece_marks_its_nearest_candidate_and_the_pieces_that_matched
 
 def test_a_threshold_chain_marks_each_threshold_with_the_value_below_it() -> None:
     code = 'function f(P){return 5>P?"A":15>P?"B":"C"}'
-    fact = Fact(name="chain_x", about="x", at=WholeFile(), read=Chain(holds="A"), gives=Free)
+    fact = Fact(name="chain_x", about="x", at=WholeFile(), read=Chain(holds="A"), gives=Free, place=Place("Rules"))
     found = traced(fact, code)
     steps = {code[one.start : one.end]: one.label for one in found.marks if one.kind == "step"}
     assert steps == {"5": 'below 5 → "A"', "15": 'below 15 → "B"'}
@@ -79,7 +80,7 @@ def test_a_threshold_chain_marks_each_threshold_with_the_value_below_it() -> Non
 
 def test_a_keyed_chain_marks_each_arm_with_its_keys() -> None:
     code = "function f(){return 1==k?10:2==k||3==k?20:30}"
-    fact = Fact(name="keyed_x", about="x", at=WholeFile(), read=Keyed(holds=10.0), gives=Free)
+    fact = Fact(name="keyed_x", about="x", at=WholeFile(), read=Keyed(holds=10.0), gives=Free, place=Place("Rules"))
     found = traced(fact, code)
     arms = {code[one.start : one.end]: one.label for one in found.marks if one.kind == "key"}
     assert arms == {"10": "1 → 10", "20": "2, 3 → 20", "30": "any other → 30"}
@@ -89,13 +90,14 @@ def test_a_fill_marks_the_arm_each_key_is_filled_in() -> None:
     fact = Fact(
         name="fills_x", about="x", at=WholeFile(), gives=Free,
         read=Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]"),
+        place=Place("Rules"),
     )
     found = traced(fact, FILLED)
     assert [one.label.split(":")[0] for one in found.marks if one.kind == "arm"] == ["2", "3", "4"]
 
 
 def test_a_hand_reader_is_shown_with_no_marks_and_its_file() -> None:
-    fact = Fact(name="hand_x", about="x", at=WholeFile(), read=lambda node, source: {}, gives=Free)
+    fact = Fact(name="hand_x", about="x", at=WholeFile(), read=lambda node, source: {}, gives=Free, place=Place("Rules"))
     found = traced(fact, ROLL)
     assert found.how == "hand" and found.marks == () and found.body is None
     assert found.reader == "tests/test_fact_trace.py"
@@ -132,7 +134,7 @@ TWO = "o.f=function(){return 5};o.g=function(){return 6;return 5}"
 
 
 def test_a_hand_readers_values_are_marked_where_a_helper_read_them() -> None:
-    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free, place=Place("Rules"))
     found = traced(fact, TWO)
     assert found.how == "hand" and found.values == 3 and found.unplaced == ()
     assert [(one.name, one.marks) for one in found.functions] == [("o.f", 1), ("o.g", 2)]
@@ -142,7 +144,7 @@ def test_a_hand_readers_values_are_marked_where_a_helper_read_them() -> None:
 
 
 def test_a_picked_function_is_drawn_with_its_own_marks() -> None:
-    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free, place=Place("Rules"))
     first = traced(fact, TWO)
     raw = TWO.encode()
     tree = parse(raw)
@@ -154,7 +156,7 @@ def test_a_picked_function_is_drawn_with_its_own_marks() -> None:
 
 
 def test_the_page_offers_each_function_holding_a_mark() -> None:
-    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free, place=Place("Rules"))
     raw = TWO.encode()
     context = {
         "name": "hand_y", "error": None, "label": "1.22", "about": "x",
@@ -167,7 +169,7 @@ def test_the_page_offers_each_function_holding_a_mark() -> None:
 
 def test_a_rules_fact_outlines_each_branch_as_a_formula_run_as_code() -> None:
     code = 'q._customBlock_X=function(e,t){if("A"==e)return 2*t;if("B"==e)return t+1;return 0};'
-    fact = rules_fact("rules_x", "X", ("A", "B"), "x")
+    fact = rules_fact("rules_x", "X", ("A", "B"), "x", place=Place("Rules"))
     found = traced(fact, code)
     assert found.how == "rules" and found.refused is None, found.refused
     assert [(code[one.start : one.end], one.label) for one in found.marks if one.kind == "rule"] == [

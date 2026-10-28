@@ -18,7 +18,7 @@ from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, fail
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT, History, update
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.facts.registry import all_facts, fact_named
+from idleonwikibot.facts._core.registry import all_facts, fact_named
 
 #: What a run reports. The histories are written as the last build is merged,
 #: so reading the builds is the whole of the wait.

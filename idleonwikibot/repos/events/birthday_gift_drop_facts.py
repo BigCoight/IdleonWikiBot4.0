@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.birthday_gift import BIRTHDAY_GIFT
+from idleonwikibot.facts.events.birthday_gift import BIRTHDAY_GIFT
 from idleonwikibot.models.events.birthday_gift_drop import BirthdayGiftDrop
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

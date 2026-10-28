@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import GIANT_MOB
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.enemies.giant_mob_rule import GIANT_MOB
 from idleonwikibot.models.enemies.giant_monster_chance import GiantMonsterChance
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.overrides.constants.enemies import TITANS

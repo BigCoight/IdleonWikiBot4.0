@@ -21,7 +21,7 @@ from typing import Any
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
+from idleonwikibot.facts.world_6.summoning.summoning_cost_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants.world_6.grimoire import NO_HIGHEST_LEVEL

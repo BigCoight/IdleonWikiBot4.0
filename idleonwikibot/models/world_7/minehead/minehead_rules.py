@@ -7,7 +7,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class MineheadRules(Model):
-    """Constants of ``_customBlock_Minehead("UpgLvREQ")`` (``facts.world7.minehead_rules``).
+    """Constants of ``_customBlock_Minehead("UpgLvREQ")`` (``facts.world_7.minehead.minehead_rules``).
 
     Upgrade ``t`` needs Research level
     ``base + step * t + floor(t / every) + floor(t / every_2)``.

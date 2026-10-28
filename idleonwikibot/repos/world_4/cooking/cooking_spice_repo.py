@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.facts.world4.cooking_spices import COOKING_SPICES
-from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES
+from idleonwikibot.facts.world_4.cooking.cooking_spices import COOKING_SPICES
+from idleonwikibot.facts.world_4.cooking.recipe_rules import RECIPE_RULES
 from idleonwikibot.models.world_4.cooking.cooking_spice import CookingSpice
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

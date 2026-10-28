@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
+from idleonwikibot.facts.enemies.bosses.boss_rules import BOSS_RULES
 from idleonwikibot.models.enemies.bosses.boss_rules import BossRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

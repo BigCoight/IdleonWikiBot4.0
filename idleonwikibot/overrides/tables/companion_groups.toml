@@ -25,7 +25,7 @@
 # it files that group's one released member, Glunko Supreme, under Exclusive.
 #
 # The pull's odds are **not** here. They are number literals inside
-# `_customBlock_RunCodeOfTypeXforThingY` and `facts/misc/companion_odds.py`
+# `_customBlock_RunCodeOfTypeXforThingY` and `facts/account/pets/companion_odds.py`
 # reads them off the syntax tree into the `_companionodds` section every
 # extraction. They were typed into this file once, by eye, and two of the
 # sixteen were wrong -- which reproduced the wiki's table for three bands out of

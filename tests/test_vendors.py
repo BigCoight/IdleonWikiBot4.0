@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.item.vendor_buy_price import VENDOR_BUY_PRICE
+from idleonwikibot.facts.items.vendors.vendor_buy_price import VENDOR_BUY_PRICE
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.items.vendors.vendors import Vendors, vendor_file
 

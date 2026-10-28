@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world3.atom_rules import ATOM_RULES
+from idleonwikibot.facts.world_3.atom_collider.atom_rules import ATOM_RULES
 from idleonwikibot.models.world_3.atom_collider.atom_rules import (
     AtomRules,
     AtomRuleSource,

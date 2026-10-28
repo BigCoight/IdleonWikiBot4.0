@@ -1,4 +1,4 @@
-"""``move-places`` -- move repositories, models and subjects to ``<layer>/<area>/<system>/``."""
+"""``move-places`` -- move repositories, models, subjects and facts to ``<layer>/<area>/<system>/``."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "subject module under its place in places.toml, rewriting every name of their paths.",
     )
     command.add_argument("--area", help="Only the moves into this area (World 5, Items, ...; _core for _core).")
+    command.add_argument("--layer", choices=planning.LAYERS, help="Only the moves of this layer.")
     command.add_argument("--apply", action="store_true", help="Move the files and rewrite their names. Default list only.")
     command.add_argument("--reads", type=Path,
                          help="Instead, rewrite this reads trace (_reads.json) to where each module now is.")
@@ -29,7 +30,7 @@ def run(args: argparse.Namespace) -> int:
         for name in sorted(set(lost)):
             print(f"not found: {name}")
         return 1 if lost else 0
-    moves = planning.plan(PACKAGE_ROOT, args.area)
+    moves = planning.plan(PACKAGE_ROOT, args.area, args.layer)
     for one in moves:
         print(f"{one.old} -> {one.new}")
     print(f"{len(moves)} moves")

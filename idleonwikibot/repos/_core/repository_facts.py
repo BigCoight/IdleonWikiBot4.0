@@ -9,7 +9,7 @@ from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.core.logic.run_rule import ReadsSave, refused_problem
-from idleonwikibot.facts.rules import GameRule, Rules
+from idleonwikibot.facts._core.rules import GameRule, Rules
 from idleonwikibot.repos._core.reads import note_fact
 from idleonwikibot.repos._core.version import Version
 

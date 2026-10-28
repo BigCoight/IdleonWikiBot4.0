@@ -11,18 +11,20 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_cap_boosters import TALENT_CAP_BOOSTERS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.talents.talent_cap_boosters import TALENT_CAP_BOOSTERS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talents.talent import talent_rows
 
 CAP = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(TALENT_CAP_BOOSTERS.read(parse(source).root_node, source))
+    return table(TALENT_CAP_BOOSTERS.read(parse(source).root_node, source))
 
 
 def test_each_kind_of_booster() -> None:

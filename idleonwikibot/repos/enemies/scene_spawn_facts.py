@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.scene_spawns import SCENE_SPAWNS
+from idleonwikibot.facts.enemies.scene_spawns import SCENE_SPAWNS
 from idleonwikibot.models.enemies.scene_spawn import SceneSpawn
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds

@@ -10,8 +10,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
-from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
+from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
+from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRepo
@@ -50,7 +51,7 @@ LETTERED = (
 
 def test_the_screen_reads_its_entries_by_push_position() -> None:
     source = screen(LIVE, f"{READS},{SCORED}")
-    record = EVENT_SCREEN.read(parse(source).root_node, source)
+    record = table(EVENT_SCREEN.read(parse(source).root_node, source))
     assert (record["lineup"], record["selector"], record["odds"]) == ([10, 7], 1, ["60%", "40%"])
 
 
@@ -62,9 +63,9 @@ def test_an_entry_never_read_back_is_refused() -> None:
 
 def test_a_chain_is_tied_to_the_selector_around_it() -> None:
     source = screen(LIVE, f"{READS},{SCORED}")
-    [chain] = EVENT_SCREEN.read(parse(source).root_node, source)["chains"]
+    [chain] = rows(EVENT_SCREEN.read(parse(source).root_node, source), "chains")
     assert (chain["method"], chain["selector"], chain["trigger"]) == ("_event_Events", 1, None)
-    best, last = chain["tiers"]
+    best, last = rows(chain, "tiers")
     assert (best["test"], best["row"], best["slots"], best["items"]) == (
         "5<=s",
         0,
@@ -76,7 +77,7 @@ def test_a_chain_is_tied_to_the_selector_around_it() -> None:
 
 def test_a_lettered_chain_takes_the_selector_that_sets_its_letter() -> None:
     source = screen(LIVE, f"{READS},{LETTERED}")
-    [chain] = EVENT_SCREEN.read(parse(source).root_node, source)["chains"]
+    [chain] = rows(EVENT_SCREEN.read(parse(source).root_node, source), "chains")
     assert (chain["trigger"], chain["selector"]) == ("l", 4)
 
 
@@ -103,7 +104,7 @@ def test_a_name_branch_of_two_keys_names_both() -> None:
     tree = parse(source)
     body = block_body(tree, source, "RunCodeOfType")
     assert body is not None
-    assert EVENT_NAMES.read(body, source)["names"] == {
+    assert table(EVENT_NAMES.read(body, source))["names"] == {
         "Event_EndedSentence": "Event_ends",
         "Event_EndedSentence2": "Event_ends",
         "Event_Game_Name": "Singed_Cards",

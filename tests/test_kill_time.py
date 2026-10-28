@@ -8,7 +8,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, remembering
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.effect_notes import kill_time_notes
-from idleonwikibot.facts.world4.kill_time import KILL_TIME
+from idleonwikibot.facts.world_4.breeding.kill_time import KILL_TIME
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime, KillTimeSkip
 
 GAME = 'a.engine.getGameAttribute'

@@ -10,8 +10,12 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world5.measurement_rules import MeasurementRulesRecord
-from idleonwikibot.facts.world7.table_rules import MEASUREMENT_COST
+from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_cost_rule import (
+    MEASUREMENT_COST,
+)
+from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_rules import (
+    MeasurementRulesRecord,
+)
 from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     UNMADE,

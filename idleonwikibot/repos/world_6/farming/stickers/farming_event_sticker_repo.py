@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.sticker_depot import STICKER_DEPOT
+from idleonwikibot.facts.world_6.farming.stickers.sticker_depot import STICKER_DEPOT
 from idleonwikibot.models.world_6.farming.stickers.farming_event_sticker import (
     FarmingEventSticker,
 )

@@ -298,7 +298,7 @@ def read_build(
     from idleonwikibot.core.extract.early_output import is_early, normalise
     from idleonwikibot.core.extract.locate import parse
     from idleonwikibot.core.store.archive import Archive
-    from idleonwikibot.facts.registry import fact_named
+    from idleonwikibot.facts._core.registry import fact_named
 
     source = (Archive() if archive_root is None else Archive(archive_root)).read_bundle(sha)
     if is_early(source):

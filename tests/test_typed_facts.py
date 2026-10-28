@@ -11,8 +11,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION, WHOLE_FILE, Fact
 from idleonwikibot.core.extract.facts_pass import _merged
-from idleonwikibot.facts.registry import DuplicateFact, all_facts, discover
-from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts._core.registry import DuplicateFact, all_facts, discover
+from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -23,13 +23,15 @@ from idleonwikibot.repos._core.version import Version
 DECLARED = '''
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Found(Model):
     count: int
 
 
-FOUND = Fact(name="{name}", about="a test", at=WHOLE_FILE, read=lambda node, source: {{"count": 1}}, gives=Found)
+FOUND = Fact(name="{name}", about="a test", at=WHOLE_FILE, read=lambda node, source: {{"count": 1}}, gives=Found,
+            place=Place("Rules"))
 '''
 
 
@@ -91,8 +93,8 @@ class Held(Model):
     count: int
 
 
-HELD = Fact(name="held", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Held)
-HELD_RULES = Fact(name="held_rules", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Rules)
+HELD = Fact(name="held", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Held, place=Place("Rules"))
+HELD_RULES = Fact(name="held_rules", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Rules, place=Place("Rules"))
 
 
 class HeldRepo(Repository[Held]):
@@ -156,6 +158,7 @@ PUBLISHED = Fact(
     at=WHOLE_FILE,
     read=lambda node, source: {},
     gives=Published,
+    place=Place("Rules"),
 )
 
 

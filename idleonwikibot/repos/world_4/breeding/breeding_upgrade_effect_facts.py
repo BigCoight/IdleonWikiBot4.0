@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.world4.breeding_upgrades import BREEDING_UPGRADES
+from idleonwikibot.facts.world_4.breeding.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.models.world_4.breeding.breeding_upgrade_effect import (
     BreedingUpgradeEffect,
 )

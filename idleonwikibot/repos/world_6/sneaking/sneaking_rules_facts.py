@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
+from idleonwikibot.facts.world_6.sneaking.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models.world_6.sneaking.sneaking_rules import SneakingRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

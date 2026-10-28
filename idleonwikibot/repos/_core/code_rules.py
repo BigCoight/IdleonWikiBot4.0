@@ -1,7 +1,7 @@
 """Searches over a game rule for the least input that reaches a value.
 
 A repository runs a rule it asks for with :meth:`repos.base.Repository.rule`
-(:class:`facts.rules.GameRule`); where a table states *where* something
+(:class:`facts._core.rules.GameRule`); where a table states *where* something
 happens rather than *how much*, it searches the rule's input for the least
 value that crosses the line.
 """

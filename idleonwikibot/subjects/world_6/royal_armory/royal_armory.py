@@ -11,7 +11,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import ARMORY_COST
+from idleonwikibot.facts.world_6.royal_armory.armory_cost_rule import ARMORY_COST
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world_6.royal_armory.armory_fills import ArmoryFills
 from idleonwikibot.models.world_6.royal_armory.outpost_command_rank import (

@@ -1,7 +1,7 @@
 """A game rule's price as a cost formula: the rule's own text, written over ``L``.
 
 A rules fact holds the expression the game returns for the price of a level
-(:mod:`facts.rules`). This module writes that expression in the calculator
+(:mod:`facts._core.rules`). This module writes that expression in the calculator
 gadget's language (:mod:`core.wiki.cost_formula`) for one row:
 
 - the **level term** the caller names (``ArcadeUpg[t]``) is ``L``;
@@ -43,7 +43,7 @@ from idleonwikibot.core.wiki.cost_formula import at, check, folded, total
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_terms import _Terms
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.rules import GameRule, Rules
+from idleonwikibot.facts._core.rules import GameRule, Rules
 
 __all__ = ["CostRead", "RuleCost", "RuleRefused", "reads", "rule_cost", "table_row"]
 

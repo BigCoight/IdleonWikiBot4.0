@@ -40,11 +40,13 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.facts.misc.game_math import GAME_MATH
-from idleonwikibot.facts.world7.menagerie_max_levels import (
+from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
+from idleonwikibot.facts.world_7.coral_reef.coral_kid.singularity_rules import (
+    SINGULARITY_RULES,
+)
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_max_levels import (
     CORAL_RULE,
 )
-from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
 from idleonwikibot.overrides.constants import pending

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
+from idleonwikibot.facts.world_1.dungeons.passive_stats.dungeon_passive_caps import (
+    DUNGEON_PASSIVE_CAPS,
+)
 from idleonwikibot.models.world_1.dungeons.passive_stats.dungeon_passive import (
     DungeonPassive,
     DungeonPassiveSet,

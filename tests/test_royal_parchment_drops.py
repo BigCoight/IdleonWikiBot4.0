@@ -6,7 +6,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world7.royal_parchment_drops import ROYAL_PARCHMENT_DROPS
+from idleonwikibot.facts.world_6.royal_armory.royal_parchment_drops import (
+    ROYAL_PARCHMENT_DROPS,
+)
 
 ACTOR = 'n.__cast(e.behaviors.getBehavior("ActorEvents_1"),B)'
 CLASS = 'a.engine.getGameAttribute("CharacterClass")'

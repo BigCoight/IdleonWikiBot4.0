@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
+from idleonwikibot.facts.world_1.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.world_1.dungeons.frog_part import FrogPart
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -11,7 +11,7 @@ from idleonwikibot.repos._core.places import Place
 class FrogPartFacts(Repository[FrogPart]):
     """``_customblocks.frog_cauldron``'s parts, keyed by the part's item id.
 
-    See :mod:`facts.dungeons.frog_cauldron` for where each column is read.
+    See :mod:`facts.world_1.dungeons.frog_cauldron` for where each column is read.
     """
     place = Place("Dungeons")
 

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world7.table_rules import ANVIL_RULES
+from idleonwikibot.facts._core.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world_1.anvil.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.facts.world_1.anvil.anvil_rules import ANVIL_RULES
 from idleonwikibot.models.world_1.anvil.anvil_point_cost import AnvilPointCost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -22,7 +22,7 @@ class AnvilPointCostFacts(Repository[AnvilPointCost]):
     """`_customblocks.anvil_point_costs`, one row per step, keyed by position.
 
     The chain is read off the game's code by the extract stage
-    (``facts.world1.anvil_points``); a step's range starts where the one before
+    (``facts.world_1.anvil.anvil_points``); a step's range starts where the one before
     it stops. ``anvil_rules`` gives each step's total and the last step's end.
     """
     place = Place("Anvil")

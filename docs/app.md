@@ -261,7 +261,7 @@ shapes that could read it, each read on the build shown:
   chain run over its input.
 
 An offer whose values a declared fact already holds says so. **Save** writes
-`idleonwikibot/facts/<system>/<name>.py` and `tests/test_fact_<name>.py` into
+`idleonwikibot/facts/<place>/<name>.py` and `tests/test_fact_<name>.py` into
 this checkout, refusing a taken name or a file in the way. The bundle is parsed
 once per build and kept while the app runs, so only the first click waits.
 

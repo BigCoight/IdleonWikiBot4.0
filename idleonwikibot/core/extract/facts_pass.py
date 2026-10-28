@@ -5,7 +5,7 @@ these are facts about a particular build that a patch can change, and a change
 should reach the patch report with everything else. Deriving them on demand
 from the installed game would answer for whatever Steam last overwrote.
 
-**What is read is what :mod:`facts` declares** (:func:`facts.registry.all_facts`):
+**What is read is what :mod:`facts` declares** (:func:`facts._core.registry.all_facts`):
 nothing lists a fact here. The records are written sorted by name, so one fact
 reread on its own (``only=``) lands where a whole pass would put it.
 """
@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact, Record, read_f
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.workers import worker_count
-from idleonwikibot.facts.registry import all_facts, fact_named
+from idleonwikibot.facts._core.registry import all_facts, fact_named
 
 __all__ = ["FACTS_SECTION", "facts_pass"]
 

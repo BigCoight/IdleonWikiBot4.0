@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.monument_reward_waves import MONUMENT_REWARD_WAVES
+from idleonwikibot.facts.world_5.the_caverns.monuments.monument_reward_waves import (
+    MONUMENT_REWARD_WAVES,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward_wave import (
     MonumentRewardWave,
 )

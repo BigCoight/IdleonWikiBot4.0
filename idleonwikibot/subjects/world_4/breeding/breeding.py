@@ -35,8 +35,8 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
-from idleonwikibot.facts.world7.menagerie_max_levels import (
+from idleonwikibot.facts.world_4.breeding.pet_arena.crucible_rules import CRUCIBLE_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_max_levels import (
     SHINY_RULE,
 )
 from idleonwikibot.models._core.types import spaced

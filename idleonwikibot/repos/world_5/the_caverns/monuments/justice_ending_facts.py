@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.justice_endings import JUSTICE_ENDINGS
+from idleonwikibot.facts.world_5.the_caverns.monuments.justice_endings import (
+    JUSTICE_ENDINGS,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_ending import (
     JusticeEnding,
 )

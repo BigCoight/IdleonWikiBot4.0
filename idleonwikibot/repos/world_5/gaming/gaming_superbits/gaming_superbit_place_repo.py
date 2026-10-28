@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.gaming_layout import GAMING_LAYOUT
+from idleonwikibot.facts.world_5.gaming.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.models.world_5.gaming.gaming_place import GamingPlace
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

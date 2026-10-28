@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.talent_enhancement_thresholds import (
+from idleonwikibot.facts.talents.talent_enhancement_thresholds import (
     TALENT_ENHANCEMENT_THRESHOLDS,
 )
 from idleonwikibot.models.talents.talent_enhancement_threshold import (

@@ -152,7 +152,9 @@ CRUCIBLE_SCAN = (
 
 def test_the_crucible_rules_are_read_from_the_arena_scan() -> None:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
+    from idleonwikibot.facts.world_4.breeding.pet_arena.crucible_rules import (
+        CRUCIBLE_RULES,
+    )
 
     record = CRUCIBLE_RULES.read(parse(CRUCIBLE_SCAN).root_node, CRUCIBLE_SCAN)
     assert record == {"unlock": 8, "arena_list": 53, "crucible_list": 115}

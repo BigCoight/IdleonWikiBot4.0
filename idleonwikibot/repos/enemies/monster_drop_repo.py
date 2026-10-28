@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
+from idleonwikibot.facts.enemies.bosses.boss_rules import BOSS_RULES
+from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.enemies.bosses.boss_rules import KillSplice
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.enemy_rules import NinjaHatRule

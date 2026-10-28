@@ -11,9 +11,13 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_1.dungeons.flurbo_shop.flurbo_shop_locks import (
+    FLURBO_SHOP_LOCKS,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_1.dungeons.dungeons import Dungeons
 
@@ -22,11 +26,11 @@ CHAIN = (f'4>{ROW}?this._DT="Honestly":9>{ROW}?this._DT="Max_Lv_"+Math.round(60+
          f'14>{ROW}?this._DT="You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one.":this._DT="Ring"')
 
 
-def read(chain: str) -> dict[str, object]:
+def read(chain: str) -> dict[str, Json]:
     # An item the row may buy shows its own line; one it may not, the chain's.
     own = f'this._DT=""+h.string(a.engine.getGameAttribute("CustomLists").h.DungFlurboShop[0|{ROW}][4])'
     source = f'function f(e){{1==this._DummyNumber?(g(),{own}):{chain}}}'.encode()
-    return FLURBO_SHOP_LOCKS.read(parse(source).root_node, source)
+    return table(FLURBO_SHOP_LOCKS.read(parse(source).root_node, source))
 
 
 def test_each_arm_is_its_threshold_and_line_a_level_read_as_its_rule() -> None:

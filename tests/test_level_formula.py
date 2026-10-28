@@ -6,7 +6,7 @@ from __future__ import annotations
 import math
 
 from idleonwikibot.core.wiki.cost_formula import at, folded
-from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.repos._core.rule_text import level_formula
 
 #: The game's base-10 logarithm, as the bundle writes it.

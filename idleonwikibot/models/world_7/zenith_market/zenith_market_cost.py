@@ -9,7 +9,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class ZenithMarketCost(Model):
-    """The game's rule (``facts.world7.zenith_market_cost``).
+    """The game's rule (``facts.world_7.zenith_market.zenith_market_cost``).
 
     Level ``LV`` of a purchase costs ``LV + base * growth ** LV``, floored while
     below ``floor_below``; ``base`` and ``growth`` are the purchase's columns

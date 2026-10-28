@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
+from idleonwikibot.facts.world_7.coral_reef.coral_rules import CORAL_RULES
 from idleonwikibot.models.world_7.coral_reef.coral_kid.coral_kid_upgrade import (
     CoralKidUpgrade,
 )

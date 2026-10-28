@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
+from idleonwikibot.facts.world_7.research.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

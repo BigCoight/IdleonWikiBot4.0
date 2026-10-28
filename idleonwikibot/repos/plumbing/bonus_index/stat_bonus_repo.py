@@ -23,8 +23,8 @@ from idleonwikibot.core.bonuses.resolve import (
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
-from idleonwikibot.facts.misc.screen_formulas import SCREEN_FORMULAS
-from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
+from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     StatBonus,
     StatBonusGrant,

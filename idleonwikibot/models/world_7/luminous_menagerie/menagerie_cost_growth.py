@@ -14,7 +14,7 @@ class MenagerieCostGrowthGroup(Model):
 
 
 class MenagerieCostGrowth(Model):
-    """``MenagerieStuff("CostExponent", 0, i)`` (``facts.world7.menagerie_cost_growth``).
+    """``MenagerieStuff("CostExponent", 0, i)`` (``facts.world_7.luminous_menagerie.menagerie_cost_growth``).
 
     A boost in one of ``groups`` grows by that group's ``growth`` a level,
     any other by ``otherwise``: its next level costs ``growth ** level`` times

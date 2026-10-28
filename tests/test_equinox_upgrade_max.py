@@ -7,24 +7,25 @@ them; the published rows on build 1.22.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Mapping
-from typing import Any
+from collections.abc import Callable
 
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.equinox_upgrade_max import EQUINOX_UPGRADE_MAX
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_3.equinox.equinox_upgrade_max import EQUINOX_UPGRADE_MAX
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_3.equinox.equinox import Equinox
 
 OWN = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.DreamUpg[0|t][2])'
 
 
-def read(arms: str) -> Mapping[str, Any]:
+def read(arms: str) -> dict[str, Json]:
     source = f'p._customBlock_Dreamstuff=function(e,t){{if("UpgMaxLV"==e)return {arms}}}'.encode()
-    return EQUINOX_UPGRADE_MAX.read(parse(source).root_node, source)
+    return table(EQUINOX_UPGRADE_MAX.read(parse(source).root_node, source))
 
 
 def test_clouds_the_win_bonus_and_the_super_bit_are_read_per_upgrade() -> None:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.talent_total_bonus import TALENT_TOTAL_BONUS
+from idleonwikibot.facts.talents.talent_total_bonus import TALENT_TOTAL_BONUS
 from idleonwikibot.models.talents.talent_bonus_rule import TalentTotalBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.measurement_rules import (
+from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_rules import (
     MEASUREMENT_RULES,
     MeasurementRulesRecord,
 )

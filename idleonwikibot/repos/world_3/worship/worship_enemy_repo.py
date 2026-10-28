@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world3.worship_enemies import WORSHIP_ENEMIES
-from idleonwikibot.facts.world7.table_rules import WORSHIP_MOB_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_3.worship.worship_enemies import WORSHIP_ENEMIES
+from idleonwikibot.facts.world_3.worship.worship_mob_rules import WORSHIP_MOB_RULES
 from idleonwikibot.models.world_3.worship.worship_enemy import WorshipEnemy, WorshipScreen
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

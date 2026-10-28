@@ -8,9 +8,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world6.emporium_unlocks import EMPORIUM_UNLOCKS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_6.sneaking.jade_emporium.emporium_unlocks import (
+    EMPORIUM_UNLOCKS,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_6.sneaking.sneaking import _payload
 
@@ -24,9 +28,9 @@ SNIPPET = (
 )
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(EMPORIUM_UNLOCKS.read(parse(source).root_node, source))
+    return table(EMPORIUM_UNLOCKS.read(parse(source).root_node, source))
 
 
 def test_a_lab_bonus_a_set_value_and_a_range() -> None:

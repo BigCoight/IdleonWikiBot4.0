@@ -5,7 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract import early_output
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.shapes.values import rows
 
 #: Enough setReserved writes to mark a bundle as early output.
 MARK = 'null!=d.Z?q.setReserved("Z",1):q.h.Z=1;' * early_output.EARLY_AT_LEAST
@@ -91,7 +92,7 @@ def test_the_box_dispatch_skips_a_not_this_box_test() -> None:
         '50>a.engine.getGameAttribute("DummyNumber")?a.engine.gameAttributes.h.DummyText2="Pearl4":'
         'a.engine.gameAttributes.h.DummyText2="PremiumGem")}});'
     ).encode()
-    boxes = EVENT_BOXES.read(parse(source).root_node, source)["boxes"]
+    boxes = rows(EVENT_BOXES.read(parse(source).root_node, source), "boxes")
     assert [(one["box"], one["trigger"]) for one in boxes] == [("Quest64", "Xmas2021")]
 
 

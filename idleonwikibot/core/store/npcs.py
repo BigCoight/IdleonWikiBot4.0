@@ -52,7 +52,7 @@ from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
-from idleonwikibot.facts.misc.frame_rules import FRAME_RULES
+from idleonwikibot.facts.npcs.frame_rules import FRAME_RULES
 from idleonwikibot.models.npcs.frame_rules import FrameRules
 
 #: What the resource table calls the actor type every NPC is drawn as. Looked up

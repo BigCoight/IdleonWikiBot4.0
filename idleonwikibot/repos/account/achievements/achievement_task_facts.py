@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
+from idleonwikibot.facts.account.achievements.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.models.account.achievements.achievement_task import AchievementTask
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

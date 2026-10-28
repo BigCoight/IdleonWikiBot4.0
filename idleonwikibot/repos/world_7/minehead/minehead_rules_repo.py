@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.world7.minehead_rules import MINEHEAD_RULES
+from idleonwikibot.facts.world_7.minehead.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.models.world_7.minehead.minehead_rules import MineheadRules
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
+from idleonwikibot.facts.world_4.laboratory.jewel_rules import JEWEL_RULES
 from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

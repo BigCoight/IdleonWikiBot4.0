@@ -14,7 +14,7 @@ class WeaknessStep(Model):
 
 
 class WindwalkerRules(Model):
-    """Constants of the game's code (``facts.misc.windwalker_rules``).
+    """Constants of the game's code (``facts.world_6.compass.windwalker_rules``).
 
     Abomination ``i`` has ``hp(i)`` HP and is weak to ``weakness(map, column)``;
     Compass upgrade level ``LV`` costs ``cost(...)``. See the fact's module for

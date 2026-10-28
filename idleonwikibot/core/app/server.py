@@ -119,7 +119,7 @@ class ArchiveServer(ThreadingHTTPServer):
         threading.Thread(target=self._warm_up, name="warm-up", daemon=True).start()
 
     def _warm_up(self) -> None:
-        from idleonwikibot.facts.registry import all_facts
+        from idleonwikibot.facts._core.registry import all_facts
         from idleonwikibot.repos._core.registry import all_repositories
 
         try:

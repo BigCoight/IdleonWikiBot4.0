@@ -8,16 +8,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from idleonwikibot.facts.misc.event_boxes import INVENTORY
-from idleonwikibot.facts.shapes.one.minigames import SCREEN
+from idleonwikibot.facts.events.event_boxes import INVENTORY
+from idleonwikibot.facts.events.minigames_reader import SCREEN
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 
 if TYPE_CHECKING:
-    from idleonwikibot.facts.misc.away_candy_talent import AwayCandyTalentRecord
-    from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
+    from idleonwikibot.facts.general.random_events.random_event_loot import (
+        RandomEventLootRecord,
+    )
+    from idleonwikibot.facts.talents.away_candy_talent import AwayCandyTalentRecord
     from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
     from idleonwikibot.repos.events.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.events.crossover_reward_facts import CrossoverRewardFacts

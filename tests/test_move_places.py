@@ -6,8 +6,9 @@ import subprocess
 from pathlib import Path
 
 from idleonwikibot.core.tools.move_places import plan as planning
-from idleonwikibot.core.tools.move_places.plan import Move, folder_path, shared_folder
+from idleonwikibot.core.tools.move_places.plan import Move, shared_folder
 from idleonwikibot.core.tools.move_places.rewrite import apply, moved_to, rewrite_text
+from idleonwikibot.repos._core.places import folder_path
 
 MOVED = {
     "idleonwikibot.repos.oldplace.bell_example": "idleonwikibot.repos.world_5.the_caverns.the_bell.bell_example",

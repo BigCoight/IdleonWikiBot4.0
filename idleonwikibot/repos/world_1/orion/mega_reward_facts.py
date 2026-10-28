@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
+from idleonwikibot.facts.world_1.orion.mega_rewards import MEGA_REWARDS
 from idleonwikibot.models.world_1.orion.mega_reward import MegaReward
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

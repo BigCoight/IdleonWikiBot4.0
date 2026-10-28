@@ -16,7 +16,7 @@ class EventMinigamePrizeItem(Model):
 class EventMinigamePrize(Model):
     """What one tier of an event minigame pays, and how likely the screen says it is.
 
-    Read off the event screen's code (``facts.misc.event_minigames``). The
+    Read off the event screen's code (``facts.events.event_minigames``). The
     build holds one prize chain per minigame, the last edition that used it;
     :attr:`live` marks the chain of the minigame the screen offers now
     (``_GenINFO[213]``), and only its tiers carry the odds the screen shows.

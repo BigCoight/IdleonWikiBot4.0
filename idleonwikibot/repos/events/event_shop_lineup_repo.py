@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
 from idleonwikibot.models.events.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

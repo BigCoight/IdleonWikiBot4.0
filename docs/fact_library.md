@@ -85,6 +85,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Arms` (`facts.shapes.composite`): A run of arms, each testing ``tested == n`` (or several such joined by ``||``) with ``&&`` or ``? :``, read as ``{str(n): [each literal the arm assigns to ``sets``, in order]}``
 - class `Bands` (`facts.shapes.composite`): A conditional chain on one value, ``limit > of ? a : limit2 > of ? b : c``, read as ``[{"below": limit, **arm}, ..., {"below": None, **last}]``, each arm read by ``arm`` (a hole reading a mapping, :class:`OneOf` or :class:`Within`)
 - class `Steps` (`facts.shapes.composite`): A conditional chain read arm by arm: each test by ``test`` and each arm by ``then`` (``(pattern, holes)``), as rows under ``into``; the last arm, by ``final`` (``then`` where None), under ``last``: its one hole's value, or its holes where it has several
+- class `CycledBonuses` (`facts.shapes.cycled`): One list's bonuses: the account slot of the upgrade, its cycle, and each bonus's base
+- `cycled_bonuses` (`facts.shapes.cycled`): The bonuses of ``DNSM.h.<listed>``: bonus ``k`` is its base times ``ceil((slot - k) / cycle)``
 - `dispatch_key` (`facts.shapes.dispatch`): The rule key ``node`` is under (``if ("Max" == e)``, ``0 == e ? ...``: a test of the block's first parameter), and the values of its other parameters a conditional or ``if`` on the way sends elsewhere (``2 == t ? a : node``)
 - class `Drawn` (`facts.shapes.drawn`): A drawing expression, the variable it is run over, and its behaviour
 - class `Drawing` (`facts.shapes.drawn`): The drawing around this hole, which is the variable it is run over
@@ -192,7 +194,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `syntax_of` (`facts.shapes.payouts`): The syntax node of the bundle spanning ``node``'s code
 - `loop_count` (`facts.shapes.payouts`): ``N`` where a loop's condition is ``N > i``; None for another
 - `times_run` (`facts.shapes.payouts`): The product of the counts of the loops around ``node`` inside ``top``; where a loop's count is not a whole literal, that loop's code
-- class `Place` (`facts.shapes.payouts`): Where the code is: ``<behaviour>.<method>`` (:func:`core.extract.code_literals.place_of`)
+- class `CodePlace` (`facts.shapes.payouts`): Where the code is: ``<behaviour>.<method>`` (:func:`core.extract.code_literals.place_of`)
 - class `Drops` (`facts.shapes.payouts`): Every call of ``block`` in the code given an item literal, as ``[{"item", "quantity", "times"}]`` in the code's order: the quantity a number, or the code's text where it computes one; ``times`` as :func:`times_run`
 - class `Raised` (`facts.shapes.payouts`): The account slots the code raises by a literal, by slot (:func:`core.extract.code_reads.raises`); of a run of code, each item's raises summed
 - class `SlotSets` (`facts.shapes.payouts`): The account slots the code sets to a number, by slot, in the code's order

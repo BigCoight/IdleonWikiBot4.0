@@ -36,6 +36,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Area` (`repos._core.places`): One area of the taxonomy, as ``places.toml`` lists it
 - class `Placed` (`repos._core.places`): A place resolved against the taxonomy
 - class `PlaceError` (`repos._core.places`): A repository with no place, or a place the taxonomy does not list
+- `snake` (`repos._core.places`): ``The Caverns`` -> ``the_caverns``
+- `folder_path` (`repos._core.places`): A place's export folder as a package path: ``World 5/The Caverns`` -> ``world_5/the_caverns``
 - `areas` (`repos._core.places`): ``places.toml``'s areas, in order
 - `area` (`repos._core.places`): One area by its name (``World 7``)
 - `world_names` (`repos._core.places`): The worlds' names in order: ``Blunder Hills`` 

@@ -8,7 +8,7 @@ from idleonwikibot.models._core.base import Model
 
 
 class JusticeTest(Model):
-    """One test (an atom, ``facts.world5.hole.justice_rules``): the keys its kind sets, the rest unset.
+    """One test (an atom, ``facts.world_5.the_caverns.monuments.justice_rules``): the keys its kind sets, the rest unset.
 
     ``all`` holds tests that must all pass; ``not`` tests of which none may.
     """
@@ -57,7 +57,7 @@ class JusticeChange(Model):
 class JusticeRule(Model):
     """The ``justice_rules`` code fact: the picker's picks and redraws, and the changes cases make.
 
-    Each test is an atom (``facts.world5.hole.justice_rules``): a currency by
+    Each test is an atom (``facts.world_5.the_caverns.monuments.justice_rules``): a currency by
     its letter, a mark by its name, the case drawn, the speaker, the verdict, a
     chance as the game's expression.
     """

@@ -25,6 +25,7 @@ from idleonwikibot.core.tools.checks import (
     shortcuts,
 )
 from idleonwikibot.core.tools.checks import known_failures as known_failures_list
+from idleonwikibot.core.tools.move_places.plan import READER
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
 RATCHETS = Path(__file__).with_name("ratchets.toml")
@@ -86,15 +87,17 @@ def long_functions(limit: int) -> int:
 
 def hand_readers() -> int:
     """The facts read by hand: each file under ``facts/`` outside the shapes that holds a fact read
-    by a function (:func:`_reads_by_hand`), and each one-off shape (``facts/shapes/one/``) whose
-    ``__call__`` hands its work to a private reader of its own (``return _read(node, source)``)."""
+    by a function (:func:`_reads_by_hand`), and each one-off shape (``facts/shapes/one/``, or one
+    moved beside its fact as ``<name>_reader``) whose ``__call__`` hands its work to a private
+    reader of its own (``return _read(node, source)``)."""
     root = PACKAGE_ROOT / "facts"
     files = sum(
         1 for p in root.rglob("*.py")
         if p.name not in FACT_FILES_NOT_READERS and p.relative_to(root).parts[0] not in NOT_READERS
-        and _reads_by_hand(p)
+        and not p.stem.endswith(READER) and _reads_by_hand(p)
     )
-    return files + sum(_delegating_shapes(p) for p in (root / "shapes" / "one").glob("*.py"))
+    shapes = [*(root / "shapes" / "one").glob("*.py"), *root.rglob(f"*{READER}.py")]
+    return files + sum(_delegating_shapes(p) for p in shapes)
 
 
 def _delegating_shapes(path: Path) -> int:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world3.jewel_cog_roll import JEWEL_COG_ROLL
+from idleonwikibot.facts.world_3.construction.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.models.world_3.construction.jewel_cog_tier import JewelCogTier
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
+from idleonwikibot.facts.world_7.spelunking.spelunking_auto_mode import (
     SPELUNKING_AUTO_MODE,
     Elixir,
 )

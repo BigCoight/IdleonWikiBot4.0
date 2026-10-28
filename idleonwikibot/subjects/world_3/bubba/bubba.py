@@ -24,7 +24,7 @@ from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import BUBBA_COST
+from idleonwikibot.facts.world_3.bubba.bubba_cost_rule import BUBBA_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.bubba.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos._core.places import Place

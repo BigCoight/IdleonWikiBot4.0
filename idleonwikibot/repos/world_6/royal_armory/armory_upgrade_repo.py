@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
+from idleonwikibot.facts.world_6.royal_armory.armory_fills import ARMORY_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo

@@ -8,9 +8,11 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world2.bubble_caps import BUBBLE_CAPS
+from idleonwikibot.facts.shapes.values import rows, table
+from idleonwikibot.facts.world_2.alchemy.alchemy_bubbles.bubble_caps import BUBBLE_CAPS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_2.alchemy.alchemy import cauldrons
 
@@ -18,16 +20,16 @@ BUBBLES = 'a.engine.getGameAttribute("DNSM").h.AlchBubbles.h.'
 VIALS = 'a.engine.getGameAttribute("DNSM").h.AlchVials.h.'
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(BUBBLE_CAPS.read(parse(source).root_node, source))
+    return table(BUBBLE_CAPS.read(parse(source).root_node, source))
 
 
 def test_each_capped_read() -> None:
     record = read(f"x=Math.min(20,c.asNumber({BUBBLES}Y13));y=Math.min(.35,c.asNumber({BUBBLES}Y4)/100);"
                   f"z=Math.max(.05,1-(c.asNumber({VIALS}AlchBubbleCost)+c.asNumber({BUBBLES}BubbleCost))/100);"
                   f"w=c.asNumber({BUBBLES}Free);")
-    caps = {one["key"]: one for one in record["caps"]}  # type: ignore[attr-defined]
+    caps = {one["key"]: one for one in rows(record, "caps")}
     assert (caps["Y13"]["most"], caps["Y4"]["most"]) == (20, 35)
     assert caps["BubbleCost"] == {"key": "BubbleCost", "most": 95, "sharedWith": ["AlchVials.AlchBubbleCost"]}
     assert "Free" not in caps

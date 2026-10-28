@@ -242,7 +242,7 @@ python -m idleonwikibot new-repo <name>
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `name` | **yes** | The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing. |
-| `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world7.table_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
+| `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
 | `--over` | no | With --rule: the repository whose rows it runs on, <module>:<Class>. |
 | `--stepped` | no | With --rule: a rule at each step of a save slot (Stepped), not a price (Priced). |
 | `--section` | no | Which extracted section it reads, e.g. JadeUpg. Its row 0 is read so the generated columns carry the game's real values beside them. |
@@ -257,16 +257,15 @@ python -m idleonwikibot new-repo <name>
 *writes under `generated/`, which two commands rebuild.*
 
 ```bash
-python -m idleonwikibot new-fact <name> --string <string>
+python -m idleonwikibot new-fact <name> --string <string> --place <place>
 ```
 
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `name` | **yes** | The fact's name, e.g. killroy_shop_limits: lower case, digits and _. |
 | `--string` | **yes** | A string literal the code holds exactly once, as the game writes it, without quotes. |
-| `--system` | no | Which package of facts/ to write into. Defaults to misc. Default `misc`. |
 | `--about` | no | What the fact is, in one line. |
-| `--place` | no | The fact's system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. |
+| `--place` | **yes** | The system whose code the fact reads, as `overrides/layout/places.toml` lists it: `Sneaking`, `The Caverns / The Bell`. |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
@@ -1084,6 +1083,7 @@ python -m idleonwikibot move-places
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `--area` | no | Only the moves into this area (World 5, Items, ...; _core for _core). |
+| `--layer` | no | Only the moves of this layer. |
 | `--apply` | no | Move the files and rewrite their names. Default list only. |
 | `--reads` | no | Instead, rewrite this reads trace (_reads.json) to where each module now is. |
 

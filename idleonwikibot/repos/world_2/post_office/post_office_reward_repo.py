@@ -7,8 +7,8 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.logic.run_statements import every_draw, run_statements
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world2.post_office_rewards import (
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.post_office.post_office_rewards import (
     POST_OFFICE_REWARDS,
     PostOfficeRewardsRecord,
 )

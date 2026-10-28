@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
+from idleonwikibot.facts.world_1.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.world_1.dungeons.frog_cauldron_stage import (
     FrogCauldronStage,
     FrogIngredient,
@@ -18,7 +18,7 @@ class FrogCauldronStageFacts(Repository[FrogCauldronStage]):
     """``_customblocks.frog_cauldron``'s stages, keyed by the stage.
 
     A stage's counts are the ones the dungeon sets in the slots the cauldron's
-    summons spend at that stage; see :mod:`facts.dungeons.frog_cauldron`.
+    summons spend at that stage; see :mod:`facts.world_1.dungeons.frog_cauldron`.
     """
     place = Place("Dungeons")
 

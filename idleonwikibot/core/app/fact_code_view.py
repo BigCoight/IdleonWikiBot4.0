@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.fact_history import HISTORY_ROOT, load
 from idleonwikibot.core.extract.facts import Fact, WholeFile, remembering
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 from idleonwikibot.facts.shapes.trace import trace
 
 

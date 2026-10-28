@@ -72,7 +72,7 @@ class SpelunkingAutoElixir(Model):
 
 
 class SpelunkingAutoMode(Model):
-    """The game's rule (``facts.world7.spelunking.spelunking_auto_mode``).
+    """The game's rule (``facts.world_7.spelunking.spelunking_auto_mode``).
 
     Auto is on offer once :attr:`shop_upgrade` or one :attr:`gem_purchase` is
     owned and the tutorial's :attr:`tutorial_steps` are done. Each engine update,

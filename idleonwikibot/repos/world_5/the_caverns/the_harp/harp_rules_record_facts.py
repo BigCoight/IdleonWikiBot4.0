@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES, HarpRulesRecord
+from idleonwikibot.facts.world_5.the_caverns.the_harp.harp_rules import (
+    HARP_RULES,
+    HarpRulesRecord,
+)
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts
 

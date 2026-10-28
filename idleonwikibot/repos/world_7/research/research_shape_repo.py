@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
+from idleonwikibot.facts.world_7.research.research_shape_text import RESEARCH_SHAPE_TEXT
 from idleonwikibot.models.world_7.research.research_shape import ResearchShape
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes

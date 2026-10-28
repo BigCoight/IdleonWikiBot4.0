@@ -58,7 +58,9 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     """The amount each named Lumi source's text states is what the game's Lumi rule gives for one of it."""
     import re
 
-    from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+    from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
+        MENAGERIE_RULES,
+    )
     from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
         MenagerieBoostRepo,
     )

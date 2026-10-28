@@ -144,7 +144,7 @@ class VaultUpgrade(TieredUpgrade):
     description_2: DisplayText = at(10)
     #: The Vault Mastery upgrade (its position) whose bonus multiplies this
     #: one's; ``None`` for an upgrade no Mastery boosts. From the game's code
-    #: (``facts.misc.upgrade_vault_rules``), as are the fields below.
+    #: (``facts.account.upgrade_vault.upgrade_vault_rules``), as are the fields below.
     mastery: Count | None = None
     #: ``[per level, past level]`` pairs: the bonus gains ``per level`` more for
     #: each level past ``past level``.
@@ -156,7 +156,7 @@ class VaultUpgrade(TieredUpgrade):
     cost_multiplier: Numeric | None = None
     #: The line the screen writes under the upgrade when it is tapped, one per
     #: class where it depends on the player's class (Beginner, Warrior, Archer,
-    #: Mage); ``None`` where it writes none (``facts.misc.upgrade_vault_hints``).
+    #: Mage); ``None`` where it writes none (``facts.account.upgrade_vault.upgrade_vault_hints``).
     hints: list[DisplayText] | None = None
 
     class Meta:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
+from idleonwikibot.facts.world_5.the_caverns.gambit.gambit_rules import GAMBIT_RULES
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (

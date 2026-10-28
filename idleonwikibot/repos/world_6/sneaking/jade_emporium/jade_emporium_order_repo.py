@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
+from idleonwikibot.facts.world_6.sneaking.jade_emporium.jade_emporium_prices import (
+    JADE_EMPORIUM_PRICES,
+)
 from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_slot import (
     JadeEmporiumSlot,
 )

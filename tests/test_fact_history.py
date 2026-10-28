@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.fact_history import (
     save,
     wanted,
 )
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
 
 BUILDS = [("1.20", "a" * 64), ("1.21", "b" * 64), ("1.22", "c" * 64)]
 

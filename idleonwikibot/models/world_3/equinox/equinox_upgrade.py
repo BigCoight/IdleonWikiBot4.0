@@ -18,7 +18,7 @@ class EquinoxUpgrade(Model):
     max_level: Count = column(2)
     #: What each level adds: written as `level * this` where the description has `}`.
     bonus_per_level: MaybeNumeric = column(3)
-    #: From the game's code (``facts.misc.equinox_upgrade_max``): ``[cloud,
+    #: From the game's code (``facts.world_3.equinox.equinox_upgrade_max``): ``[cloud,
     #: levels]``, each dream cloud whose completion adds levels to the most,
     #: numbered as the screen numbers them; empty where none does.
     max_clouds: list[list[int]] = Field(default_factory=list)

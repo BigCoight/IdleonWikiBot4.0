@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_6.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.models.world_6.royal_armory.royal_outpost import RoyalOutpost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import maps_per_world

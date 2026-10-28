@@ -84,7 +84,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     new.add_argument(
         "--rule",
         help="Write a declared repository instead: the rules fact's branch it runs, "
-        "<module>:<FACT>.<Branch> (idleonwikibot.facts.world7.table_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG).",
+        "<module>:<FACT>.<Branch> (idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG).",
     )
     new.add_argument("--over", help="With --rule: the repository whose rows it runs on, <module>:<Class>.")
     new.add_argument("--stepped", action="store_true",

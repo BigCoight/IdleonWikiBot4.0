@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
-from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
-from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.facts.general.random_events.random_event_loot import RANDOM_EVENT_LOOT
+from idleonwikibot.facts.talents.away_candy_talent import AWAY_CANDY_TALENT
+from idleonwikibot.facts.world_1.dungeons.keychains.flurbo_keychains import (
+    FLURBO_KEYCHAINS,
+)
+from idleonwikibot.facts.world_2.alchemy.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.repos._core.names import NameSource

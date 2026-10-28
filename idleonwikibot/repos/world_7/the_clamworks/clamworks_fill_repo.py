@@ -13,9 +13,9 @@ from idleonwikibot.core.logic.run_rule import (
     player_state,
     run_rule,
 )
-from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
-from idleonwikibot.facts.world7.clamworks_fills import CLAMWORKS_FILLS
-from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.the_clamworks.clam_value_rules import CLAM_VALUE_RULES
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_fills import CLAMWORKS_FILLS
 from idleonwikibot.models._core.common.level_curve import (
     TOLERANCE,
     LevelCurve,
@@ -53,7 +53,7 @@ ROUNDED = re.compile(
 class ClamworksFillRepo(Repository[ClamworksFill]):
     """One row per upgrade the screens fill ``$`` for, keyed ``"<place>:<page>"``.
 
-    Each expression is the screen's text (``facts.world7.clamworks_fills``), its display
+    Each expression is the screen's text (``facts.world_7.the_clamworks.clamworks_fills``), its display
     formatting taken off (`repos.screen_fill`), run at several levels of the upgrade with the
     game's own ``Thingies`` and ``MenagerieStuff`` rules and fitted. Every other upgrade is
     at level 0 and the player's Multikill at none, so the number is the upgrade's own. A fill

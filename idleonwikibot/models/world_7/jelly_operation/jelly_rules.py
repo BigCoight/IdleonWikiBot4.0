@@ -10,7 +10,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class JellyRules(Model):
-    """Constants of ``_customBlock_JellyOperation`` (``facts.world7.jelly_rules``).
+    """Constants of ``_customBlock_JellyOperation`` (``facts.world_7.jelly_operation.jelly_rules``).
 
     - ``research_*``: the Research level the upgrade at a place in the buying
       order needs (``research_level``).

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.crop_rules import CROP_RULES
+from idleonwikibot.facts.world_6.farming.crop_rules import CROP_RULES
 from idleonwikibot.models.world_6.farming.farming_crop import FarmingCrop
 from idleonwikibot.models.world_6.farming.farming_seed import FarmingSeed
 from idleonwikibot.repos._core.base import Repository
@@ -14,7 +14,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
 
     A seed grows the crops from its first id to its last. For each, the fact
     says how the game computes its chance to evolve, its growing time and its
-    EXP (see :mod:`facts.world6.crop_rules`); **the base chance is one value for
+    EXP (see :mod:`facts.world_6.farming.crop_rules`); **the base chance is one value for
     every seed**, read where the fact says the game reads it
     (``SeedInfo[0][5]`` on 1.22), not the seed's own column 5.
 

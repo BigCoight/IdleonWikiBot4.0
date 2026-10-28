@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.talent_cap_bubble import TALENT_CAP_BUBBLE
+from idleonwikibot.facts.talents.talent_cap_bubble import TALENT_CAP_BUBBLE
 from idleonwikibot.models.talents.talent_cap_bubble import TalentCapBubble
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

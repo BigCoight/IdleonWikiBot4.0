@@ -31,8 +31,8 @@ from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_formula import RuleCost, RuleWriter
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.rule_calls import every_rules_fact
-from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts._core.rules import GameRule
+from idleonwikibot.facts.plumbing.rules.rule_calls import every_rules_fact
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.declared import RuleReader

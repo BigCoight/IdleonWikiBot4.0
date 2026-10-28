@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
+from idleonwikibot.facts.plumbing.text.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

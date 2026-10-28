@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord
+from idleonwikibot.facts.account.friends.friend_bonuses import FriendBonusesRecord
 from idleonwikibot.models._core.base import Model
 
 

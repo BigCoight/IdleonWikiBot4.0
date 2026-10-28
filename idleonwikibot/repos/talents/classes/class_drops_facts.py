@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
+from idleonwikibot.facts.talents.classes.class_drops import CLASS_DROPS
 from idleonwikibot.models.talents.classes.class_drops import ClassDrops
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

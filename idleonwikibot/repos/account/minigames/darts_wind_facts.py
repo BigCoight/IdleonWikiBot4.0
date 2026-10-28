@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.facts.misc.darts_rules import DARTS_RULES, Shown, Wind
+from idleonwikibot.facts.account.minigames.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.account.minigames.darts_wind import DartsWind
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

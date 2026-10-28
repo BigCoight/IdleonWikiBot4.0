@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.world7.bubba_fills import BUBBA_FILLS
+from idleonwikibot.facts.world_3.bubba.bubba_fills import BUBBA_FILLS
 from idleonwikibot.models.world_3.bubba.bubba_fills import BubbaFills
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

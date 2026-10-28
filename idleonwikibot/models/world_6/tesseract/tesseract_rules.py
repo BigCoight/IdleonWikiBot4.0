@@ -7,7 +7,7 @@ from idleonwikibot.models._core.types import Count, Numeric
 
 
 class TesseractRules(Model):
-    """Constants of ``_customBlock_ArcaneType`` and the Tesseract screen (``facts.misc.tesseract_rules``).
+    """Constants of ``_customBlock_ArcaneType`` and the Tesseract screen (``facts.world_6.tesseract.tesseract_rules``).
 
     The Prisma Bubble drops 1 in ``prisma_base``, each bubble found
     ``prisma_growth`` times rarer; Prisma Bubbles multiply by

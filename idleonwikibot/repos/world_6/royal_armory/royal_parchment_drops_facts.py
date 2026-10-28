@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.royal_parchment_drops import ROYAL_PARCHMENT_DROPS
+from idleonwikibot.facts.world_6.royal_armory.royal_parchment_drops import (
+    ROYAL_PARCHMENT_DROPS,
+)
 from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
     RoyalParchmentDrops,
 )

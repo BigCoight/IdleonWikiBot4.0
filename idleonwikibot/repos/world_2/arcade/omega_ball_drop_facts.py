@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
+from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world_2.arcade.omega_ball_drop import OmegaBallDrop
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

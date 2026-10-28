@@ -10,7 +10,7 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
 from idleonwikibot.core.wiki.cost_formula import number
-from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts._core.rules import GameRule
 
 #: ``Math`` functions and the gadget function each is written as.
 _MATH = {"pow": "pow", "floor": "floor", "ceil": "ceil", "max": "max", "min": "min", "round": "jsround", "log": "log"}

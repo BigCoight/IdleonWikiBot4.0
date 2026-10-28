@@ -9,6 +9,7 @@ from idleonwikibot.core.coverage.fact_reads import FactReads, spellings, trace_f
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.repos._core.places import Place
 
 SOURCE = b'function f(){return [5, 15, 25, 40]}function g(){return [7, 8, 9, 10]}'
 
@@ -29,7 +30,7 @@ def _keeps_f(root: Node, source: bytes) -> Record:
     return {"f": [one for one in seen if one in (5, 15, 25, 40)]}
 
 
-KEEPS_F = Fact(name="keeps_f", about="", at=WHOLE_FILE, read=_keeps_f, gives=_Numbers)
+KEEPS_F = Fact(name="keeps_f", about="", at=WHOLE_FILE, read=_keeps_f, gives=_Numbers, place=Place("Rules"))
 
 
 def _spans(source: bytes, function: int) -> list[tuple[int, int]]:

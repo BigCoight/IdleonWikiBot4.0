@@ -7,7 +7,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 
@@ -33,7 +34,7 @@ def inventory(branch: str) -> bytes:
 
 def counter(branch: str) -> object:
     source = inventory(branch)
-    boxes = EVENT_BOXES.read(parse(source).root_node, source)["boxes"]
+    boxes = rows(EVENT_BOXES.read(parse(source).root_node, source), "boxes")
     assert [box["box"] for box in boxes] == ["Quest109"]
     return boxes[0]["counter"]
 
@@ -96,7 +97,7 @@ def test_a_box_dispatched_by_and_is_read() -> None:
         '_customEvent_OpenEventBox:function(){"OpenW5Pack"==this._TRIGGERtext&&(' + ROLL + ');'
         '"OpenW6Pack"==this._TRIGGERtext&&(' + ROLL + ')}});'
     ).encode()
-    boxes = EVENT_BOXES.read(parse(source).root_node, source)["boxes"]
+    boxes = rows(EVENT_BOXES.read(parse(source).root_node, source), "boxes")
     assert sorted((box["box"], box["trigger"]) for box in boxes) == [
         ("CardPack6", "OpenW5Pack"), ("CardPack7", "OpenW6Pack")]
 
@@ -104,7 +105,7 @@ def test_a_box_dispatched_by_and_is_read() -> None:
 def rules(body: str) -> object:
     """The box's rules, its open function's body being ``body``."""
     source = inventory("0").replace(b'"OpenCropfallBasket"==this._TRIGGERtext&&(0)', body.encode())
-    boxes = EVENT_BOXES.read(parse(source).root_node, source)["boxes"]
+    boxes = rows(EVENT_BOXES.read(parse(source).root_node, source), "boxes")
     return boxes[0]["rules"]
 
 

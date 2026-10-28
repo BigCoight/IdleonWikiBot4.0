@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.killroy_shop_limits import (
+from idleonwikibot.facts.world_2.killroy.killroy_shop_limits import (
     KILLROY_SHOP_LIMITS,
     KillroyShopLimitRecord,
 )

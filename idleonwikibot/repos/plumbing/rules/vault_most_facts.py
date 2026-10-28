@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.max_level_rules import VAULT_MOST_RULE
+from idleonwikibot.facts.plumbing.rules.max_level_rules import VAULT_MOST_RULE
 from idleonwikibot.models._core.max_level_rules import VaultMost
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

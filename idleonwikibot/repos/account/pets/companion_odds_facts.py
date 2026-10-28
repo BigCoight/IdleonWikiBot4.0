@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
+from idleonwikibot.facts.account.pets.companion_odds import COMPANION_ODDS
 from idleonwikibot.models.account.pets.companion_odds import CompanionOdds
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -12,7 +12,7 @@ class CompanionOddsFacts(Repository[CompanionOdds]):
     """`_customblocks`, the facts the game keeps in its logic rather than a table.
 
     The odds are in no shipped table -- checked as fractions and as the
-    percentages the wiki prints -- so `facts.misc.companion_odds` reads the
+    percentages the wiki prints -- so `facts.account.pets.companion_odds` reads the
     literals off the syntax tree and the extract stage writes them here as a
     named record.
 

@@ -60,7 +60,7 @@ from idleonwikibot.core.wiki.changelog_page.page import (
     row_counts,
 )
 from idleonwikibot.core.wiki.picture_index import PictureIndex
-from idleonwikibot.facts.registry import absent_from
+from idleonwikibot.facts._core.registry import absent_from
 from idleonwikibot.repos._core.overrides import wiki_names
 
 

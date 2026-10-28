@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.facts.world_6.tesseract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models.world_6.tesseract.tesseract_rules import TesseractRules
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

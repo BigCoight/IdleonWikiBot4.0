@@ -28,7 +28,7 @@ from idleonwikibot.core.wiki.curves import PerLevel, curve, per_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.table_rules import BREEDING_COST
+from idleonwikibot.facts.world_4.breeding.breeding_cost_rule import BREEDING_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_4.breeding.breeding_upgrade_effect import (
     BreedingUpgradeEffect,

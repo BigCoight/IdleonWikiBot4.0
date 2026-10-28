@@ -49,7 +49,7 @@ class ArmoryRankExpRows(Model):
 
 
 class ArmoryFills(Model):
-    """The Armory screen's `$` branches and the constants under them (``facts.world7.armory_fills``).
+    """The Armory screen's `$` branches and the constants under them (``facts.world_6.royal_armory.armory_fills``).
 
     ``rows`` and ``ranges`` are the upgrade rows the screen fills `$` for, a
     range inclusive. ``rank_exp_rows`` maps a row ``first + i`` of the range
@@ -113,7 +113,7 @@ class ArmoryFills(Model):
 
 
 class MarbleDrops(Model):
-    """How a monster's kill rolls a Royal Marble (``facts.world7.armory_fills``).
+    """How a monster's kill rolls a Royal Marble (``facts.world_6.royal_armory.armory_fills``).
 
     The roll is the marble chance of the world the map is in, ``floor(map /
     map_span)``, times ``max(1, early - marbles found)``: the first marbles are

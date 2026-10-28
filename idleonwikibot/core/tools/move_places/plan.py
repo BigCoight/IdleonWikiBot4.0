@@ -8,6 +8,10 @@ A place's folder is ``places.folder`` in snake case (``World 5/The Caverns/The B
   names one of its models; several places -> their deepest shared folder.
 - A subject module sits at its subject's declared place (``Place(ALL_SYSTEMS)`` ->
   ``all_systems``); a package holding a subject moves whole, under its own name.
+- A fact module sits at the place its facts declare (``Fact(place=...)``; a fact naming
+  several sits in their deepest shared folder). The shapes library (``facts/shapes``)
+  stays; a reader in ``facts/shapes/one`` follows the facts importing it, as ``<name>_reader``.
+- A module of facts declaring no fact that ``core`` imports sits in ``facts/_core``.
 - A module none of these place sits at the deepest shared folder of the modules
   importing it (models count repositories as importers); with none, in ``_core``
   under its path in the layer (``repos/<package>/base.py`` -> ``repos/_core/<package>/base.py``).
@@ -17,7 +21,6 @@ A place's folder is ``places.folder`` in snake case (``World 5/The Caverns/The B
 from __future__ import annotations
 
 import ast
-import re
 import sys
 from collections import defaultdict
 from collections.abc import Iterable
@@ -25,29 +28,26 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from idleonwikibot.paths import PACKAGE_ROOT
+from idleonwikibot.repos._core.places import folder_path, snake
 
 #: The layers that move, each a folder of the package.
-LAYERS = ("repos", "models", "subjects")
+LAYERS = ("repos", "models", "subjects", "facts")
 #: The folder of a layer's modules no one place owns.
 CORE = "_core"
 #: The folder of a subject about many systems.
 ALL_SYSTEMS_FOLDER = "all_systems"
 #: Whose imports place a module of each layer that nothing else places.
-IMPORTERS = {"repos": ("repos",), "models": ("models", "repos"), "subjects": ("subjects",)}
+IMPORTERS = {"repos": ("repos",), "models": ("models", "repos"), "subjects": ("subjects",), "facts": ("facts",)}
+#: The fact shapes library: it stays, but for the one-fact readers in ``SINGLE_USE``.
+SHAPES = "shapes"
+SINGLE_USE = "one"
+#: What a one-fact reader is named beside its fact: ``boss_rules`` -> ``boss_rules_reader``.
+READER = "_reader"
 
 
 class PlanError(ValueError):
-    """Two modules bound for one path, or a package file that holds code."""
-
-
-def snake(name: str) -> str:
-    """``The Caverns`` -> ``the_caverns``."""
-    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-
-
-def folder_path(folder: str) -> str:
-    """A place's export folder as a package path: ``World 5/The Caverns`` -> ``world_5/the_caverns``."""
-    return "/".join(snake(part) for part in folder.split("/"))
+    """Two modules bound for one path, a package file that holds code, or a fact
+    module whose facts declare different places."""
 
 
 def shared_folder(folders: Iterable[str]) -> str:
@@ -99,6 +99,42 @@ def _imports(path: Path, name: str) -> set[str]:
     return found
 
 
+def _fact_folders() -> dict[str, str]:
+    """Each fact module's folder: the one its facts' declared places share.
+
+    Raises:
+        PlanError: If a module's facts declare different places, or one fact's
+            places share no folder.
+    """
+    import importlib
+
+    from idleonwikibot.core.extract.facts import Fact
+    from idleonwikibot.repos._core.places import resolve
+
+    found: dict[str, str] = {}
+    for path in _files("facts", PACKAGE_ROOT):
+        if path.relative_to(PACKAGE_ROOT / "facts").parts[0] == SHAPES:
+            continue
+        name = dotted(path)
+        declared = [node.targets[0].id for node in ast.parse(path.read_bytes()).body
+                    if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                    and isinstance(node.value, ast.Call)]
+        module = importlib.import_module(name)
+        folders = set()
+        for value in (vars(module).get(one) for one in declared):
+            if isinstance(value, Fact):
+                places = value.place if isinstance(value.place, tuple) else (value.place,)
+                folder = shared_folder(folder_path(resolve(one).folder) for one in places)
+                if not folder:
+                    raise PlanError(f"{value.name}'s places share no folder: {places}")
+                folders.add(folder)
+        if len(folders) > 1:
+            raise PlanError(f"{name} declares facts at {sorted(folders)}: one module per place")
+        if folders:
+            found[name] = folders.pop()
+    return found
+
+
 def _owned() -> tuple[dict[str, set[str]], dict[str, str]]:
     """Each module's place folders from what it declares, and each folder's place title."""
     from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
@@ -121,6 +157,8 @@ def _owned() -> tuple[dict[str, set[str]], dict[str, str]]:
             add(repository.model_class().__module__, folder_of(repository))
         except TypeError:
             continue
+    for module, folder in _fact_folders().items():
+        owned[module].add(folder)
     subjects = [(one.__module__, one.place) for one in declared()]
     subjects += [(build.__module__, getattr(sys.modules[build.__module__], "PLACE", None)) for build in BUILDERS]
     for module, place in subjects:
@@ -144,6 +182,11 @@ def _placed(root: Path) -> tuple[dict[str, str], dict[str, Path], dict[str, str]
         for one in _imports(path, name):
             if one in files and one != name and layer_of[name] in IMPORTERS[layer_of[one]]:
                 imported_by[one].add(name)
+    # The machinery of facts (the registry, the rules model): a module declaring no fact that
+    # core reads sits in facts/_core, whichever facts import it.
+    machinery = {one for core in _files("core", root) for one in _imports(core, dotted(core, root))
+                 if layer_of.get(one) == "facts" and one not in folder}
+    folder.update(dict.fromkeys(machinery, ""))
     changed = True
     while changed:
         changed = False
@@ -176,7 +219,14 @@ def _units(layer: str, root: Path, folder: dict[str, str]) -> list[tuple[Path, s
 
     def walk(directory: Path) -> None:
         for path in sorted(directory.iterdir()):
-            in_core = path.relative_to(root / layer).parts[0] == CORE
+            parts = path.relative_to(root / layer).parts
+            in_core = parts[0] == CORE
+            if layer == "facts" and parts[0] == SHAPES:
+                if path.is_dir() and (path / "__init__.py").exists():
+                    walk(path)
+                elif path.suffix == ".py" and parts[1:2] == (SINGLE_USE,) and folder[dotted(path, root)]:
+                    found.append((path, f"{path.stem}{READER}.py", folder[dotted(path, root)]))
+                continue
             if path.is_dir() and (path / "__init__.py").exists():
                 inside = [folder[dotted(one, root)] for one in path.rglob("*.py") if "__pycache__" not in one.parts]
                 if not any(inside):
@@ -213,9 +263,9 @@ def _targets(root: Path, folder: dict[str, str]) -> dict[Path, Path]:
     return targets
 
 
-def plan(root: Path = PACKAGE_ROOT, area: str | None = None) -> list[Move]:
+def plan(root: Path = PACKAGE_ROOT, area: str | None = None, layer: str | None = None) -> list[Move]:
     """Every module or package not yet in its place, and where it goes; ``area`` keeps only
-    those bound for that area's folder (or ``_core``).
+    those bound for that area's folder (or ``_core``), ``layer`` those of one layer (``facts``).
 
     Raises:
         PlanError: If two are bound for one path.
@@ -236,4 +286,6 @@ def plan(root: Path = PACKAGE_ROOT, area: str | None = None) -> list[Move]:
     if area is not None:
         wanted = CORE if area == CORE else snake(area)
         moves = [one for one in moves if one.new.split("/")[2] == wanted]
+    if layer is not None:
+        moves = [one for one in moves if one.old.split("/")[1] == layer]
     return moves

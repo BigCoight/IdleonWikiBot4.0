@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.companion_legacy_odds import COMPANION_LEGACY_ODDS
+from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

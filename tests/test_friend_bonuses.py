@@ -11,7 +11,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES, FriendCurve
+from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES, FriendCurve
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.friends.friend_bonuses import FriendBonuses, worth
 

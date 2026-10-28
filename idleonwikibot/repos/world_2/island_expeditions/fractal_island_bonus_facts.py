@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world2.fractal_island import FRACTAL_ISLAND
+from idleonwikibot.facts.world_2.island_expeditions.fractal_island import FRACTAL_ISLAND
 from idleonwikibot.models.world_2.island_expeditions.fractal_island_bonus import (
     FractalIslandBonus,
 )

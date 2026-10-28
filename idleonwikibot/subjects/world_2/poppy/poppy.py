@@ -20,7 +20,7 @@ from typing import Any
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, table_row
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
-from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
+from idleonwikibot.facts.world_6.summoning.summoning_cost_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo

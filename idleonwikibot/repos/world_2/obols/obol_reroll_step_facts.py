@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.obol_reroll import OBOL_REROLL
+from idleonwikibot.facts.world_2.obols.obol_reroll import OBOL_REROLL
 from idleonwikibot.models.world_2.obols.obol_reroll_step import ObolRerollStep
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

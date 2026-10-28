@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
+from idleonwikibot.facts.world_4.breeding.pet_arena.crucible_rules import CRUCIBLE_RULES
 from idleonwikibot.models.world_4.breeding.pet_arena.breeding_arena_bonus import (
     BreedingArenaBonus,
 )

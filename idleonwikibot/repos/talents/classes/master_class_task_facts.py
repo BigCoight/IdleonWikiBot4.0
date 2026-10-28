@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.master_class_tasks import MASTER_CLASS_TASKS
+from idleonwikibot.facts.talents.classes.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.models.talents.classes.master_class_task import MasterClassTask
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.dungeons.dungeon_kills import DUNGEON_KILLS
+from idleonwikibot.facts.world_1.dungeons.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.repos.items.drops import dungeon_kills

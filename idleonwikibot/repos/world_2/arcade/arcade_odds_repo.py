@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
+from idleonwikibot.facts.world_2.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
 from idleonwikibot.models.world_2.arcade.arcade_odds import ArcadeOdds
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

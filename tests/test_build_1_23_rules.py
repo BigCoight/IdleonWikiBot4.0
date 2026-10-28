@@ -11,7 +11,7 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
@@ -93,6 +93,7 @@ def test_the_research_grid_keeps_all_four_legend_talent_squares_and_the_menageri
 def test_the_coral_kid_has_twelve_upgrades_each_with_a_cost_and_a_bonus(cut_source: Source) -> None:
     rules = cut_source.repo(CoralRulesFacts).row()
     assert rules is not None
+    assert rules.kid_cost_bases is not None
     assert len(rules.kid_bonuses) == len(rules.kid_level_growth) == len(rules.kid_cost_bases) == 12
     assert rules.kid_cost_bases[6:] == [1, 9, 121, 2197, 28561, 759375]
     assert rules.kid_bonuses[9].most == 125 and rules.kid_bonuses[9].half == 100

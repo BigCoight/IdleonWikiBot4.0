@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.darts_rules import DARTS_RULES
+from idleonwikibot.facts.account.minigames.darts_rules import DARTS_RULES
 from idleonwikibot.models.account.minigames.darts_streak import DartsStreak
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

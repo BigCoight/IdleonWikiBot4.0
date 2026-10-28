@@ -12,8 +12,8 @@ from idleonwikibot.core.logic.run_rule import (
     player_states,
     run_rule,
 )
-from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
-from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
+from idleonwikibot.facts.world_6.compass.compass_bonus_rule import COMPASS_BONUS_RULE
+from idleonwikibot.facts.world_6.compass.compass_fills import COMPASS_FILLS
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
@@ -44,7 +44,7 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     The bonus is the game's ``CompassBonus`` run at several levels of the
     upgrade, every other upgrade at 0, and fitted
     (:func:`models.common.level_curve.fit_level_curve`). A ``$`` expression from
-    the screen (``facts.misc.compass_fills``) is run the same way; one that
+    the screen (``facts.world_6.compass.compass_fills``) is run the same way; one that
     reads anything else, or writes words, is the player's state.
     """
 

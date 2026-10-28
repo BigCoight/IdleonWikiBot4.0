@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
+from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import ignored_enemies, maps_per_world, worlds

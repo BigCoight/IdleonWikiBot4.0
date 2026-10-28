@@ -15,10 +15,12 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
-from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
-from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.facts.general.random_events.random_event_loot import RANDOM_EVENT_LOOT
+from idleonwikibot.facts.talents.away_candy_talent import AWAY_CANDY_TALENT
+from idleonwikibot.facts.world_1.dungeons.keychains.flurbo_keychains import (
+    FLURBO_KEYCHAINS,
+)
+from idleonwikibot.facts.world_2.alchemy.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy

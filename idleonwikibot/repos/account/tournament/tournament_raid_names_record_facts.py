@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.tournament_raid_names import (
+from idleonwikibot.facts.account.tournament.tournament_raid_names import (
     TOURNAMENT_RAID_NAMES,
     TournamentRaidNamesRecord,
 )

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.guild_bonus_screen import GUILD_BONUS_SCREEN
+from idleonwikibot.facts.account.guild_bonuses.guild_bonus_screen import (
+    GUILD_BONUS_SCREEN,
+)
 from idleonwikibot.models.account.guild_bonuses.guild_bonus_screen import GuildBonusScreen
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -13,7 +15,7 @@ class GuildBonusScreenRepo(Repository[GuildBonusScreen]):
     """One row per guild bonus, keyed by its place in the game's list.
 
     Read from ``_customblocks.guild_bonus_screen``
-    (`facts.misc.guild_bonus_screen`): the second line of a cut text, and the
+    (`facts.account.guild_bonuses.guild_bonus_screen`): the second line of a cut text, and the
     numbers the screen's ``}`` and ``]`` fills start from, set only on a bonus
     whose text has that mark.
     """

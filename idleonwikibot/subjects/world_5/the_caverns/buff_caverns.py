@@ -15,8 +15,8 @@ from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
-from idleonwikibot.facts.misc.game_math import GAME_MATH
-from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
+from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
+from idleonwikibot.facts.world_5.the_caverns.gambit.gambit_rules import GAMBIT_RULES
 from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import LampWish
 from idleonwikibot.repos._core.rule_text import level_formula

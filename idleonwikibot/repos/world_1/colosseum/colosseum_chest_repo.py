@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.facts.misc.colosseum_chests import COLOSSEUM_CHESTS
+from idleonwikibot.facts.world_1.colosseum.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.models.world_1.colosseum.colosseum_chest import ColosseumChest
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

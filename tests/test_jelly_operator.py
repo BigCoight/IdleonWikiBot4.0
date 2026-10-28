@@ -20,8 +20,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts.shapes.values import entries, table
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
+from idleonwikibot.facts.world_7.jelly_operation.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world_7.jelly_operation.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import (
     SHAPES,

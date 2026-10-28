@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.talent_book_levels import (
+from idleonwikibot.facts.talents.talent_book_library.talent_book_levels import (
     TALENT_BOOK_LEVELS,
     TalentBookLevelsRecord,
 )

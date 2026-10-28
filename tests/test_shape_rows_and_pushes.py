@@ -15,6 +15,7 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
 from idleonwikibot.facts.shapes.pattern import pattern
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.scratch import Pushed
+from idleonwikibot.repos._core.places import Place
 
 #: Two behaviours declared as the bundle declares them; the shop's builds its
 #: list in one method and reads it in another.
@@ -36,7 +37,7 @@ class Anything(RootModel[dict[str, Any]]):
 
 def read(shape: Pieces, source: str = BUNDLE) -> tuple[Any, dict[str, str]]:
     raw = source.encode()
-    fact = Fact(name="probe", about="a probe", at=WHOLE_FILE, read=shape, gives=Anything)
+    fact = Fact(name="probe", about="a probe", at=WHOLE_FILE, read=shape, gives=Anything, place=Place("Rules"))
     records, refused = read_facts(parse(raw), raw, (fact,))
     return dict(records).get("probe", {}), refused
 

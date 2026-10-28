@@ -29,7 +29,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.facts.world7.table_rules import MINIGAME_COSTS
+from idleonwikibot.facts.account.minigames.minigame_cost_rules import MINIGAME_COSTS
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.minigames.darts_ring_facts import DartsRingFacts
 from idleonwikibot.repos.account.minigames.darts_streak_facts import DartsStreakFacts

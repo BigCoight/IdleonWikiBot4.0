@@ -428,9 +428,10 @@ it is not: a number written as a literal inside a `_customBlock_` function, or
 on a screen's own actor, appears in no table in any spelling. **Check first**: a
 value that is in a table is read from the table.
 
-Such a value is a **fact**: one module under `idleonwikibot/facts/<system>/`
-holding its reader, the model of the record it reads, and a declaration.
-Nothing lists it. `facts/registry.py` finds every declaration by walking the
+Such a value is a **fact**: one module under `idleonwikibot/facts/<place>/`
+holding its reader, the model of the record it reads, and a declaration naming
+its place (`place=Place("Construction")`: the system whose code it reads).
+Nothing lists it. `facts/_core/registry.py` finds every declaration by walking the
 package, the extract stage writes each record into the build's
 `_customblocks.json`, and a repository asks for it by the declaration.
 
@@ -451,7 +452,7 @@ in no list. Click the three pieces -- the first draw, the loop, the cog's name
 -- with **Add another piece** between them; the view offers them as one shape,
 its numbers holes named from the strings beside them, and shows what they read
 on the newest build. **Save** writes the declaration and a test. Edited into
-the record the repository exports, `idleonwikibot/facts/world3/tiny_cog_roll.py`
+the record the repository exports, `idleonwikibot/facts/world_3/construction/tiny_cog_roll.py`
 is:
 
 ```python

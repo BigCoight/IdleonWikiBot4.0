@@ -75,7 +75,7 @@ def times_run(node: Node, top: Node, source: bytes) -> int | str:
 
 
 @dataclass(frozen=True, slots=True)
-class Place(Around):
+class CodePlace(Around):
     """Where the code is: ``<behaviour>.<method>``
     (:func:`core.extract.code_literals.place_of`)."""
 
