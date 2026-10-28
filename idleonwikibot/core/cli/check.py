@@ -13,8 +13,6 @@ import subprocess
 import sys
 import time
 
-import pytest
-
 from idleonwikibot.core.tools import precommit
 from idleonwikibot.core.tools.checks import affected
 from idleonwikibot.overrides.constants import bot_parameter
@@ -58,7 +56,9 @@ def run(args: argparse.Namespace) -> int:
     print(f"tests: the guard suite ({len(guards)} files) and {len(tests)} files the change reaches")
     began = time.perf_counter()
     workers = "auto" if len(tests) > IN_PROCESS else "0"
-    code = pytest.main(["-q", "-n", workers, "-p", "no:cacheprovider", f"--durations={SLOWEST}", *guards, *tests])
+    # pytest runs in its own process: the CLI never imports it, so a command runs where only the runtime is installed.
+    command = [sys.executable, "-m", "pytest", "-q", "-n", workers, "-p", "no:cacheprovider", f"--durations={SLOWEST}", *guards, *tests]
+    code = subprocess.run(command, cwd=REPO_ROOT).returncode
     print(f"-- tests: {'ok' if code == 0 else 'FAILED'} in {time.perf_counter() - began:.1f}s")
     print(f"check: {'ok' if passed and code == 0 else 'FAILED'} in {time.perf_counter() - started:.1f}s")
     return 0 if passed and code == 0 else 1
