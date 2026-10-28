@@ -81,7 +81,8 @@ CRYSTAL = Pieces(
         "defence": _times(f"$_.h.Defence = MonsterDefinitionsGET.h[{SPAWNER}].h.Defence * $value"),
         "damage": _times(f"MonsterDefinitionsGET.h[DummyText].h.Damages[0] = MonsterDefinitionsGET.h[{SPAWNER}].h.Damages[0] * $value"),
     })},
-    anchor=Literal("CurrentMap"), spread=("rewrite",),
+    # The literal places the spawn; the prefix is read from its hole.
+    anchor=Literal("Crystal"), spread=("rewrite",),
 )
 
 #: Each spawn of a monster scaled to the player: the names it may take, then its HP and EXP by class level.
