@@ -152,6 +152,8 @@ What the package already holds, by need. Search this before writing a helper: a 
 - `chain_around` (`facts.shapes.chain`): The outermost ternary of the chain holding the code at ``start..end``
 - `run_chain` (`facts.shapes.chain`): Run ``chain`` at every number it compares its input against
 - `limit_nodes` (`facts.shapes.chain`): The numbers the chain's input is compared against, as the code writes them, in the order written
+- class `Reached` (`facts.shapes.chances`): ``{"chance": ..., **marks}``: the chance the code is reached through the tests on its left in ``&&`` chains and the conditionals it is an arm of, up to the statement it runs in
+- class `Beside` (`facts.shapes.chances`): The holes of the first match of ``pattern`` in the parenthesised run the code sits in; each None where it holds none
 - class `Behaviour` (`facts.shapes.collect`): Group by the behaviour class a match sits in, named without ``prefix``; a match in no class of that prefix is no entry
 - class `Method` (`facts.shapes.collect`): Group by the ``<behaviour>.<method>`` holding a match, or the block's name where no behaviour does (:func:`core.extract.code_literals.place_of`)
 - class `Entry` (`facts.shapes.collect`): One match: where it is, what its holes read, and the group it is in
@@ -161,7 +163,8 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Called` (`facts.shapes.composite`): A call of a dispatch block with a key and a number, ``Block("key", n)`` with any further arguments ``0``: ``{"block", "bonus", "number"}``
 - class `Terms` (`facts.shapes.composite`): A sum read term by term, in the code's order: ``{"base", "terms"}``, the base the sum of its number terms (None where there is none), each other term the holes of the first of ``kinds`` -- ``(pattern, holes)`` -- it matches, with ``"kind"`` its place in ``kinds``; a pattern that is one hole (``"$call"``) takes the whole term
 - class `Strings` (`facts.shapes.composite`): An array of string literals, read as their values in order
-- class `OneOf` (`facts.shapes.composite`): Code that is one of several kinds, read as the first kind -- ``(name, pattern, holes)`` -- whose pattern matches it and whose holes read: ``{"kind": name, **holes}``, the name under ``key``
+- class `OneOf` (`facts.shapes.composite`): Code that is one of several kinds, read as the first kind -- ``(name, pattern, holes)`` -- whose pattern matches it and whose holes read: ``{"kind": name, **holes}``, the name under ``key`` (left out where None)
+- class `Entry` (`facts.shapes.composite`): The entry ``key`` of the mapping ``hole`` reads: ``Entry(Family(), "items")`` reads ``"X"`` as ``["X"]``
 - class `Within` (`facts.shapes.composite`): The holes of the first code inside this code, in the code's order, that matches ``pattern`` and whose holes read
 - class `Is` (`facts.shapes.composite`): Whether the code matches ``pattern``: a form told apart from the others one collection reads (``pow($_, $_)``)
 - class `MemberOf` (`facts.shapes.composite`): A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8`` with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``
@@ -179,6 +182,14 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Thresholds` (`facts.shapes.gathered`): A chain of conditionals each testing ``limit > of``, read as its limits in order: ``0.002 > Roll ? a : 0.01 > Roll ? b : c`` reads ``[0.002, 0.01]``
 - class `Ranges` (`facts.shapes.gathered`): A test that a value is in one of several ranges, ``lo <= i && i <= hi || ...``, read as every whole number of every range, in order
 - class `Values` (`facts.shapes.gathered`): A conditional chain's values, each arm's then the last, read as numbers (a number or a text of one); with ``last_first``, from the last arm back: a chain that tests the highest tier first, read lowest first
+- class `Indexes` (`facts.shapes.gathered`): A subscript of ``of``, read as the numbers it indexes by, outermost first: ``StampLevel[0][22]`` with ``of="StampLevel"`` reads ``[0.0, 22.0]``
+- class `Spelled` (`facts.shapes.gathered`): A number the code writes as a string: ``"0.08"`` reads ``0.08``
+- class `Parts` (`facts.shapes.gathered`): A test of parts joined by ``joined`` (``||`` or ``&&``), each read by ``pattern``'s one hole, as the list of their values in the code's order: ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType`` reads ``["a", "b"]``
+- class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``
+- class `Preceding` (`facts.shapes.grants`): The code run before this code in its own sequence or block, as one run, read by ``hole``; nothing before it reads as an empty run
+- class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
+- class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
+- class `ArmLimit` (`facts.shapes.grants`): The limit of the conditional whose arm runs this code: the number ``test`` reads in its condition (its ``limit``) where the code is in its consequence, 1 where it is its last alternative, None where it is neither
 - class `HoleRefused` (`facts.shapes.holes`): The code in a hole is not what the hole's type allows
 - class `HoleType` (`facts.shapes.holes`): Reads the code in one hole, or refuses it
 - `number_of` (`facts.shapes.holes`): A number literal's value
@@ -196,18 +207,38 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Cases` (`facts.shapes.holes`): The whole numbers one term is tested against: ``G == 4 || G == 18 || G == 26`` reads ``[4, 18, 26]``, in the code's order (``||`` keeps it); a single ``G == 4`` reads ``[4]``
 - class `Members` (`facts.shapes.holes`): A run of assignments to members of one object, read as the members' names in order: ``(StarSignsUnlocked.h.The_Buff_Guy = 1, ...)`` with ``of="StarSignsUnlocked.h"`` reads ``["The_Buff_Guy", ...]``
 - class `FirstSentence` (`facts.shapes.holes`): The first text the code assigns to ``target`` that is a sentence -- at least ``least`` characters, with a lower-case letter -- in the code's order; None where it assigns none
+- `in_bundle` (`facts.shapes.inside`): A reading of the bundle ``node`` is in: a hole read in it, however deeply another hole holds it, reads the code around it in the bundle's tree
+- `read_hole` (`facts.shapes.inside`): What ``hole`` reads in ``node``: given the bundle's tree (``root``, or the reading's) where it reads the code around it, the bundle where it reads the code as written
+- class `Around` (`facts.shapes.inside`): A hole that reads the code around it (``read_in``), which the code alone cannot give
+- `laid_out` (`facts.shapes.inside`): ``values`` in order, the mapping each name in ``spread`` holds laid in its place
+- `guard_values` (`facts.shapes.inside`): The holes the tests read in the guards of ``at`` (each guard whole, then its ``&&`` parts, the nearest guard first): each of ``tests`` from the first guard it reads, None where one reads no guard; each of ``optional`` the same, its holes None where none; each of ``gathered`` from every guard it reads, as lists
+- class `Every` (`facts.shapes.inside`): The holes of every code inside this code that matches ``pattern`` (or the first of several alternatives that does) and whose holes read, as rows in the code's order: each row's holes in the order ``holes`` declares them, the mapping each hole ``spread`` names laid in; an alternative that names fewer holes reads fewer
+- class `Readings` (`facts.shapes.inside`): The code read by each of ``holes``, as one mapping in their order, the mapping each hole ``spread`` names laid in
+- class `Handed` (`facts.shapes.inside`): The hole's code handed, as the bundle's syntax, to ``reader`` -- a reader of the extraction library called ``reader(code, behaviour, source)`` with the prototype of the behaviour ``behaviour`` names: a reading the shapes do not hold, kept where it is
+- class `Items` (`facts.shapes.inside`): Each item of a run (a block, a sequence, or the code alone) read by ``hole``, as a list in order; with ``skip``, an item it refuses is left out
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record
 - class `Present` (`facts.shapes.join`): ``read``'s record where ``gate`` finds the code at all, else None: a screen a build may not have, read whole where it does
 - class `Either` (`facts.shapes.join`): ``first``'s record, or where it refuses, ``second``'s: one value a build writes one way or, before a patch, another
 - class `Read` (`facts.shapes.join`): The node the part is pointed at, read whole by ``hole``: a branch's expression that is one value
+- class `Following` (`facts.shapes.join`): ``read``'s values on the statements after ``fills``' start (:meth:`facts.shapes.fills.Fills.following`): a chain a screen draws once it has filled its first value
 - `keyed_arms` (`facts.shapes.keyed`): The terms a chain tests, each arm as ``(its keys, the code it gives)``, and the code given for any other key
 - `keyed_branches` (`facts.shapes.keyed`): :func:`keyed_arms` for any chain of keyed tests: ``k == 0 ? A : ...``, ``if (k == 0) A; else if ...``, a last ``k == 9 && (...)``, and a block of ``if (k == 0) return A;`` statements whose last statement continues it
 - `is_keyed_test` (`facts.shapes.keyed`): Whether ``test`` is a key test: terms against whole numbers
 - `read_keyed` (`facts.shapes.keyed`): The terms a chain tests, the value by key, and the value for any other
+- `read_kind` (`facts.shapes.ladder`): The holes of the first ``(pattern, holes)`` that matches ``node`` and whose holes read, in the order the kind declares them; None where none does
+- `keyed_rows` (`facts.shapes.ladder`): ``rows`` as a mapping from ``key``'s value to the row's other hole, or the rest of the row where it has several
+- class `AllOf` (`facts.shapes.ladder`): A test whose parts, joined by ``&&``, are each read by the first of ``kinds`` -- ``(pattern, holes)`` -- that matches it and whose holes read: the parts' holes as one mapping, in the parts' order
+- class `Ladder` (`facts.shapes.ladder`): A conditional chain read arm by arm, as rows: each arm's test read by ``test`` and its code by ``arm``, the two mappings merged in that order; the last arm by ``last`` (``arm`` where None), after ``closing``
+- class `Pick` (`facts.shapes.ladder`): One way a family's number is picked: named ``name``, its code matching ``pattern`` with ``holes``; the numbers run from ``first`` to ``last``, each a hole's name or a whole number, and the holes ``keeps`` names stay in the record
+- class `Family` (`facts.shapes.ladder`): An id, or a family of ids a prefix and a number spell, as ``{"items": [...]}``: ``"X"`` reads ``["X"]``; ``"Prefix" + n`` reads ``Prefix<k>`` for each ``k`` from the first number to the last, with ``"pick"`` the name of the first of ``picks`` that reads ``n`` and the holes it keeps
+- class `Draws` (`facts.shapes.ladder`): A tree of draws, ``p > random.randomFloat() ? left : right``, read as the chance of each key its leaves give: ``leaf`` reads a leaf's key, the chances of one key summed, in the order the leaves first give each key
+- class `FirstOf` (`facts.shapes.ladder`): The first code of a run (a block, a sequence, or the code alone) that ``hole`` reads; none refuses
+- class `Filled` (`facts.shapes.ladder`): The mapping ``hole`` reads, each of ``defaults`` it leaves out given its value, laid out in ``order``: a curve one form writes without a term
+- class `Spans` (`facts.shapes.ladder`): A chain of draws on one value, ``limit > draw ? arm : ...``, written as conditionals or as ``if``/``else``: the first such chain in the code, read as one row per arm, ``{**arm, "lower": the limit before, "upper": its limit}``, the last alternative from the last limit to 1
 - `number_of` (`facts.shapes.links`): A number the code writes, a negative one included; None for anything else
-- `read_on` (`facts.shapes.links`): The holes of the pattern ``wanted`` matched on ``node`` itself, or None where it does not match or a hole does not read
+- `read_on` (`facts.shapes.links`): The holes of the pattern ``wanted`` matched on ``node`` itself, or None where it does not match or a hole does not read; the match's locals hold for the rest of the reading (:func:`~facts.shapes.pattern.hold`)
 - `tests_of` (`facts.shapes.links`): The parts of an ``||``; the test itself where there is none
 - `subject_of` (`facts.shapes.links`): What a test of ``subject == n`` compares, in its first part
 - `listed_by` (`facts.shapes.links`): The numbers ``subject == n || ...`` tests, in the code's order; None for another test
@@ -228,19 +259,33 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Where` (`facts.shapes.offer`): Where the clicked body is: the bundle's root, the body's own syntax node, and, for a rule, its block and key
 - `offers` (`facts.shapes.offer`): Every shape offered for the selected pieces, the pieces first; a chain is offered for the last piece selected
 - `body_tree` (`facts.shapes.offer`): The canonical tree of a body, as its shapes will see it
+- class `Bound` (`facts.shapes.pattern`): A match's holes; :attr:`locals` the minifier's locals it bound, by the pattern's name for each, which a later pattern of the same reading holds to
+- `is_code_local` (`facts.shapes.pattern`): Whether a name the code holds is a minifier's local: one or two characters
 - class `PatternError` (`facts.shapes.pattern`): A pattern that cannot be parsed, or is not a pattern of one thing
 - `pattern` (`facts.shapes.pattern`): ``source`` as a canonical tree with holes
 - `is_hole` (`facts.shapes.pattern`)
 - `hole_name` (`facts.shapes.pattern`): A hole's name: ``$name``'s, or a named run's (``$$$name``)
 - `holes_in` (`facts.shapes.pattern`): The named holes of ``node``, in order, each once
-- `matches` (`facts.shapes.pattern`): Every distinct way ``p`` matches ``t`` at ``t`` itself
+- `one_reading` (`facts.shapes.pattern`): One reading of the code: a local a pattern of it binds, once accepted (:func:`hold`), holds for every later pattern
+- `hold` (`facts.shapes.pattern`): Keep the locals of a match the reading accepted, for its later patterns; a binding made without matching (a lone hole's) binds none
+- `matches` (`facts.shapes.pattern`): Every distinct way ``p`` matches ``t`` at ``t`` itself; a local the reading holds (:func:`hold`) matches only the code it holds
 - `lone_term` (`facts.shapes.pattern`): The one term of a sum or product written ``term + $$$``: with no other terms, the code is that term alone
 - class `Near` (`facts.shapes.pattern`): The candidate that came closest to a pattern, and how it differs
 - `nearest` (`facts.shapes.pattern`): The node in ``scopes`` that matches the most of ``p``, or None where no node is even of ``p``'s kind
+- `syntax_of` (`facts.shapes.payouts`): The syntax node of the bundle spanning ``node``'s code
+- `loop_count` (`facts.shapes.payouts`): ``N`` where a loop's condition is ``N > i``; None for another
+- `times_run` (`facts.shapes.payouts`): The product of the counts of the loops around ``node`` inside ``top``; where a loop's count is not a whole literal, that loop's code
+- class `Place` (`facts.shapes.payouts`): Where the code is: ``<behaviour>.<method>`` (:func:`core.extract.code_literals.place_of`)
+- class `Drops` (`facts.shapes.payouts`): Every call of ``block`` in the code given an item literal, as ``[{"item", "quantity", "times"}]`` in the code's order: the quantity a number, or the code's text where it computes one; ``times`` as :func:`times_run`
+- class `Raised` (`facts.shapes.payouts`): The account slots the code raises by a literal, by slot (:func:`core.extract.code_reads.raises`); of a run of code, each item's raises summed
+- class `SlotSets` (`facts.shapes.payouts`): The account slots the code sets to a number, by slot, in the code's order
+- `box_of` (`facts.shapes.payouts`): ``{"item": …}`` for a literal item, ``{"item_from": "Event_BoxDrop"}`` for the event's box by name
+- class `ServerPayout` (`facts.shapes.payouts`): What code pays out of a server string's fields, each amount as the code writes it with every read of a field shown ``<server>[n]``: ``{"drops": [{item or item_from or item_computed, "quantity", "times"}], "raises": {slot: amount}}``
+- class `Box` (`facts.shapes.payouts`): An item the code drops, as :func:`box_of` names it: ``{"item": ...}`` or ``{"item_from": "Event_BoxDrop"}``; anything else refuses
 - class `Found` (`facts.shapes.pieces`): One piece's match: where it is and what its holes read
 - class `PieceRefused` (`facts.shapes.pieces`): A piece that matches nowhere, with the candidate that came closest
 - class `Each` (`facts.shapes.pieces`): A piece matched ``least`` times or more: each hole is the list of its values
-- class `Same` (`facts.shapes.pieces`): A piece matched one or more times, every match reading the same values
+- class `Same` (`facts.shapes.pieces`): A piece matched one or more times, every match alike in the holes ``alike`` names (all where None)
 - `piece_pattern` (`facts.shapes.pieces`)
 - class `Pieces` (`facts.shapes.pieces`): Patterns read near an anchor, as one record
 - `scopes_of` (`facts.shapes.pieces`): The scopes of one anchor, or of several together, each once; of a :class:`~facts.shapes.anchors.Screen`, each behaviour it names
@@ -265,6 +310,7 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `GuardedRule` (`facts.shapes.rules`): The code a guard runs: the right side of the one ``guard && code`` in the behaviour ``within`` names whose guard is written with ``guard`` and whose code with ``code`` (:func:`core.extract.code_literals.written`)
 - class `ArgumentRule` (`facts.shapes.rules`): One argument of the one call a test written with ``runs`` makes (``1 == randomInt(low, high)``): rules that are one draw's arguments
 - class `RuleSet` (`facts.shapes.rules`): A fact's rules by name: ``{"block": block, "rules": {name: rule}}``
+- class `Returned` (`facts.shapes.rules`): What the branch of ``_customBlock_<block>`` keyed by this string returns, read by ``hole``: ``Thingies("W7sumfightsunlocked", 0, 0)``'s key reads 18 where the block holds ``if ("W7sumfightsunlocked" == e) return 18``
 - class `BranchOf` (`facts.shapes.run`): The branch ``key`` of the dispatch function the fact is pointed at
 - class `Count` (`facts.shapes.run`): The inputs ``0`` to ``n - 1``, ``n`` the whole number a branch returns
 - class `Outcome` (`facts.shapes.run`): One run: the inputs it was given, in order, and the value it gave
@@ -279,8 +325,13 @@ What the package already holds, by need. Search this before writing a helper: a 
 - class `Pushed` (`facts.shapes.scratch`): The value the behaviour pushed at the index this hole holds
 - class `Pushes` (`facts.shapes.scratch`): The literals pushed to one list from this push on: the hole is the first push's value, ``first``, and the pushes to the same list that follow it (:func:`core.extract.pushed.pushes_from`)
 - `resolved` (`facts.shapes.scratch`): One match's values, each :class:`Pushed` hole read as its push (each of a list, at its own span), and its index kept where the hole names one
+- class `PushedAt` (`facts.shapes.scratch`): The slot of ``list`` the picture ``picture`` is pushed into: how many times the function holding this literal pushes onto ``list`` before it
+- class `CallSites` (`facts.shapes.sites`): Every call ``receiver.name(...)`` in the bundle, in the code's order, with at least as many arguments as ``arguments`` names: each a row of its arguments read by ``holes`` (by the names ``arguments`` gives them, in order), and its receiver by ``receiver`` where one is given
 - class `Spent` (`facts.shapes.spent`): ``read``'s record, and ``spends``: for each ``key`` its ``rows`` name, the targets the counter ``_customBlock_<via>``'s branch for it adds to is spent on, in the code's order
 - class `Callers` (`facts.shapes.spent`): ``{into: [place, ...]}``: each ``<behaviour>.<method>`` or block calling ``_customBlock_<block>``, sorted; its definition is not a call
+- class `Folded` (`facts.shapes.texts`): The value of code built from literals alone, as the evaluator folds it (``"a" + "b"`` is ``"ab"``); None where it reads anything else
+- class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name` names it -- in order; None unless it holds both, or where a part is neither
+- class `MemberNames` (`facts.shapes.texts`): The names of every member the code reads whose name starts with ``prefix``, of any object, sorted: the lists a text reads (``this._DeadDialogue[...]``)
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
 - class `Trace` (`facts.shapes.trace`): One fact on one build
