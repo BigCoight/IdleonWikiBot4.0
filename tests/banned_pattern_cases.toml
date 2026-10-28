@@ -644,12 +644,12 @@
 "core/wiki/schedule.py" = 2
 "core/wiki/shared_names.py" = 2
 "core/wiki/source.py" = 2
-"core/wiki/subject.py" = 10
+"core/wiki/subject.py" = 8
 "core/wiki/subject_checks.py" = 3
 "core/wiki/subject_declare.py" = 20
 "core/wiki/subject_draft.py" = 17
 "core/wiki/subject_values.py" = 18
-"core/wiki/table.py" = 12
+"core/wiki/table.py" = 10
 "core/wiki/update_day.py" = 3
 "core/wiki/update_plan.py" = 8
 "core/wiki/wiki_calls.py" = 2

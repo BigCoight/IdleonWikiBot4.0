@@ -54,8 +54,8 @@ def test_gives_each_bubble_its_curve_and_settles_its_dollar(
     bubbles = {one["name"]: one for cauldron in page["cauldrons"].values() for one in cauldron}
     # Every bubble's scaling has a notation: decay, decayMulti, addDECAY and bigBase.
     assert all("curve" in one for one in bubbles.values())
-    assert bubbles["DROPPIN LOADS"]["curve"] == {"kind": "decay", "x1": 40, "x2": 70}
-    assert bubbles["CALL ME BOB"]["curve"] == {"kind": "add", "per": 2.5, "base": 25}
+    assert bubbles["DROPPIN LOADS"]["curve"].published() == {"kind": "decay", "x1": 40, "x2": 70}
+    assert bubbles["CALL ME BOB"]["curve"].published() == {"kind": "add", "per": 2.5, "base": 25}
     # The TOOLS bubbles' $ is a list the game writes in code; the HP and Max Cap
     # bubbles' $ reads the player and stays a mark.
     assert bubbles["STRONK TOOLS"]["dollar"] == "Pickaxes and Fishing Rods."
@@ -67,8 +67,9 @@ def test_every_scaling_of_the_level_has_one_curve() -> None:
     from idleonwikibot.core.wiki.curves import fitted_curve
     from idleonwikibot.models._core.common.level_curve import LevelCurve
 
-    def drawn(func: str, x1: float, x2: float) -> object:
-        return fitted_curve(LevelCurve.of_scaling(func, x1, x2))
+    def drawn(func: str, x1: float, x2: float) -> dict[str, str | int | float] | None:
+        found = fitted_curve(LevelCurve.of_scaling(func, x1, x2))
+        return None if found is None else found.published()
 
     assert drawn("addDECAY", 4, 0) == {"kind": "addDecay", "per": 4}
     assert drawn("add", 1, 2) == {"kind": "addRising", "x1": 1, "x2": 2}

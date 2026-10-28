@@ -11,17 +11,24 @@ written, None as null. An
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Any, Self, get_args
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve
+from idleonwikibot.core.wiki.rule_pricing import written
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import Currency
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
+
+#: The build a row is being written from, for a column the writer reads the build for (a priced rule).
+_writing: ContextVar[Source] = ContextVar("writing")
 
 
 class Row[S: BaseModel = BaseModel](BaseModel):
@@ -41,13 +48,31 @@ class Row[S: BaseModel = BaseModel](BaseModel):
         })
 
     def published(self, item_name: Callable[[str], str]) -> dict[str, Any]:
-        """The row as the data page carries it: its fields by their keys, in field order, those
-        at their declared default left out."""
-        return {
-            (info.alias or name): _published(getattr(self, name), item_name)
-            for name, info in type(self).model_fields.items()
-            if info.is_required() or getattr(self, name) != info.get_default(call_default_factory=True)
-        }
+        """The row as the data page carries it (:func:`published_model`)."""
+        return published_model(self, item_name)
+
+
+class Shown(Row[BaseModel]):
+    """Columns derived for display over a repository's row: the row is published as it stands, then
+    these fields after it. Its ``of`` derives them from the row (narrowed to its model inside); it
+    repeats none of the row's."""
+
+
+def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:
+    """A source row as the page carries it: as it stands, then a `Shown` row's display columns."""
+    _writing.set(source)
+    row = published_model(one, source.item_name)
+    return row if shown is None else row | shown.of(one, source).published(source.item_name)
+
+
+def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[str, Json]:
+    """A model as the data page carries it: its fields by their keys, in field order, each through
+    the writer, those at their declared default left out."""
+    return {
+        (info.alias or to_camel(name)): _published(getattr(model, name), item_name)
+        for name, info in type(model).model_fields.items()
+        if info.is_required() or getattr(model, name) != info.get_default(call_default_factory=True)
+    }
 
 
 def _nested_row(annotation: Any) -> type[Row] | None:
@@ -68,6 +93,8 @@ def _made(annotation: Any, value: Any, source: Source) -> Any:
 def _published(value: Any, item_name: Callable[[str], str]) -> Any:
     if isinstance(value, Row):
         return value.published(item_name)
+    if isinstance(value, RulePrice):
+        return written(value, _writing.get())
     if isinstance(value, LevelCurve):
         drawn = fitted_curve(value)
         return None if drawn is None else drawn.published()

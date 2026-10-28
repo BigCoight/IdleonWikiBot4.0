@@ -22,14 +22,18 @@ from idleonwikibot.core.logic.rule_environment import (
     build_profile,
 )
 from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.wiki import rule_pricing
+from idleonwikibot.core.wiki.blocks import Values
 from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.rule_calls import RULE_CALLS, CalledRules
 from idleonwikibot.facts.rules import RuleCalls, Rules
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
@@ -187,3 +191,35 @@ def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: Calla
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     assert not Loader(version).get(ShopCostStepRepo).as_list
     assert any("declare slot=" in one for one in version.problems_by_repository()[""])
+
+
+class ShopRow(Combined[CampEntry]):
+    """Each row with its price, the priced rule held whole as one column."""
+
+    primary = ShopRowRepo
+    joins = (Join(ShopPriceRepo, into="cost"),)
+
+
+class ShopPage(Subject):
+    """A page of the shop: its rows with their price formulas, and a grid of discounts."""
+
+    place = Place("The Caverns")
+    costs = Table(ShopRow, key="index", order="index")
+    discounts = Values(Sampled((ShopStepRepo,), range(1, 3), offset=1), key="key", under="grids.discounts")
+
+
+def test_a_combined_row_holds_a_priced_rule_as_one_column(tmp_build: Callable[..., Version]) -> None:
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
+    row = Loader(version).get(ShopRow).get("1")
+    assert row is not None
+    assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L"}
+
+
+def test_a_page_writes_a_priced_column_as_its_formula_and_a_range_as_values(
+        tmp_build: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rule_pricing, "every_rules_fact", lambda: [SHOP])
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
+    tables = ShopPage(Source.for_version(version), "1.00").payload()["_tables"]
+    assert [(one["index"], one["cost"]) for one in tables["costs"]["rows"]] == [(0, "pow(2, L)"), (1, "pow(3, L)"), (2, "pow(4, L)")]
+    discounts = tables["values"]["values"]["grids"]["discounts"]
+    assert discounts["0"] == {"steps": [{"at": 1, "values": [0]}, {"at": 2, "values": [1]}]}

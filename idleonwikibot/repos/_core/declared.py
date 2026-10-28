@@ -180,6 +180,13 @@ class _Declared[T: Model](Repository[T]):
                 self.refused(f"row {key or rule.name}", error)
 
 
+class RuleReader(Repository[RulePrice]):
+    """Reads rules facts and the build's environment for a page's writer; it builds no rows."""
+
+    def build(self) -> None:
+        """No rows: the reader only reads facts."""
+
+
 class PricedRepo(_Declared[RulePrice]):
     """A rule priced on each row of another repository (:class:`Priced`)."""
 

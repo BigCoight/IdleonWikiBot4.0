@@ -9,6 +9,7 @@ of the game's. Nothing is bound by the caller.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 
 from tree_sitter import Node
@@ -26,8 +27,25 @@ from idleonwikibot.core.logic.run_rule import (
     parsed_expression,
     parsed_statements,
 )
+from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_formula import RuleCost, RuleWriter
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.rule_calls import every_rules_fact
 from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.declared import RuleReader
+from idleonwikibot.repos._core.rule_runs import environment
+
+#: The page input a price by level is written in.
+LEVEL = "L"
+
+#: The levels a written price is checked against its rule at.
+CHECKED_LEVELS = bot_parameter((0, 1, 10, 50), why="a few levels to compare the formula and the rule at")
+
+#: How close the formula and the rule must be: their arithmetic orders may differ in the last bits.
+SAME = bot_parameter(1e-9, why="the formula's and the rule's rounding may differ in the last bits")
 
 
 class PricedWriter(RuleWriter):
@@ -79,6 +97,29 @@ class PricedWriter(RuleWriter):
         if found is None:
             raise self.refuse(node, f"no {name}")
         return found
+
+
+def written(price: RulePrice, source: Source) -> str:
+    """A priced row as the page writes it: its rule's formula in the page's input, run in the build's
+    environment, checked against the rule at :data:`CHECKED_LEVELS` where the input is the level.
+
+    Raises:
+        FactMissing: The build lacks the fact or the branch, the gadget cannot write it, or the
+            formula and the rule disagree.
+    """
+    fact = needs(next((one for one in every_rules_fact() if one.name == price.fact), None), f"the {price.fact} code fact")
+    reader = source.repo(RuleReader)
+    rule = needs(reader.rule(fact, price.rule), f"the {price.fact} {price.rule} rule")
+    built = environment(reader)
+    try:
+        cost = priced(rule, price.arguments, built, price.input)
+        wrong = [level for level in CHECKED_LEVELS if price.input == LEVEL and level not in cost.steps
+                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, L=level), rel_tol=SAME)]
+    except RuleRefused as error:
+        raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: {error}") from error
+    if wrong:
+        raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: the formula differs from the rule at levels {wrong}")
+    return cost.formula
 
 
 def as_code(term: str) -> str:

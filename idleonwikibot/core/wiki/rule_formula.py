@@ -40,9 +40,9 @@ from idleonwikibot.core.logic.run_rule import (
     term_name,
 )
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, total
+from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_terms import _Terms
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, needs
 from idleonwikibot.facts.rules import GameRule, Rules
 
 __all__ = ["CostRead", "RuleCost", "RuleRefused", "reads", "rule_cost", "table_row"]

@@ -321,8 +321,8 @@ def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Versi
     cut_source = Source.for_version(cut())
     wishes = {one["name"]: one for one in lamp_rows(cut_source)}
     assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
-    assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
-    assert wishes["World 4 Stuff"]["fills"]["{"] == {"kind": "add", "per": 25, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["costFill"].published() == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["fills"]["{"].published() == {"kind": "add", "per": 25, "counter": "wish"}
     assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
     assert [one["wave"] for one in monument_rows(cut_source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
     assert bravery_lines(cut_source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
@@ -357,8 +357,8 @@ def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
 
     rows = amplifier_rows(Source.for_version(cut()))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
-    assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
-    assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
+    assert rows[2]["curve"].published() == {"kind": "add", "per": 5} and rows[7]["curve"].published() == {"kind": "add", "per": 0.1}
+    assert rows[5]["curve"].published() == {"kind": "add", "per": 1, "base": 1}
 
 
 def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:

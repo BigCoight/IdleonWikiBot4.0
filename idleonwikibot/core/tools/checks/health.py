@@ -17,7 +17,13 @@ from functools import cache
 from pathlib import Path
 from types import ModuleType
 
-from idleonwikibot.core.tools.checks import constants_scan, habits, review_measure, scan
+from idleonwikibot.core.tools.checks import (
+    constants_scan,
+    habits,
+    review_measure,
+    scan,
+    shortcuts,
+)
 from idleonwikibot.core.tools.checks import known_failures as known_failures_list
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
@@ -135,6 +141,10 @@ def known_failures() -> int:
     return known_failures_list.listed_count(KNOWN_FAILURES)
 
 
+#: The shortcut ratchets' names, in the order :func:`shortcuts.totals` gives them.
+SHORTCUT_ROWS = ("subject shortcuts", "repositories running a rule by hand")
+
+
 def held_rows() -> list[Row]:
     """The ratchets no other guard test holds."""
     held = limits()
@@ -146,6 +156,7 @@ def held_rows() -> list[Row]:
         Row("ported formulas", ported_formulas(), held["ported_formulas"]),
         Row("hand-written fact readers", hand_readers(), held["hand_readers"]),
         Row("known failures on main", known_failures(), held["known_failures"]),
+        *(Row(name, found, held[key]) for (key, found), name in zip(shortcuts.totals().items(), SHORTCUT_ROWS, strict=True)),
     ]
     for layer in sorted(set(layers) | {k.removeprefix("any:") for k in held if k.startswith("any:")}):
         out.append(Row(f"Any in {layer}", layers.get(layer, 0), held.get(f"any:{layer}", 0)))
