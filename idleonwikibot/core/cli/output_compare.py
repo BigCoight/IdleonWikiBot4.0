@@ -29,22 +29,25 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     command.add_argument("--scratch", type=Path, default=output_compare.SCRATCH,
                          help="Where each commit's output is kept and reused.")
     command.add_argument("--facts", action="store_true",
-                         help="Reread the build's code facts with each commit's code first "
-                         "(`extract --facts-only`), for a change to facts/ or core/extract.")
+                         help="Read the build's code facts as each commit declares them first, for a change to "
+                         "facts/ or core/extract: from their histories where they hold the declaration, the "
+                         "bundle only for the rest (`extract --facts-only --from-history`).")
+    command.add_argument("--subject",
+                         help="Build only the pages whose title names this (as `wiki-data --only`) and no "
+                         "export: a subject's own proof in a minute. Omit for every page and the export.")
     command.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
     version = args.version or Archive(ARCHIVE_ROOT).last(1)[0].label
     try:
-        before = output_compare.built(args.before, version, args.scratch, args.facts)
-        after = output_compare.built(args.after, version, args.scratch, args.facts)
+        before, after = output_compare.built_both(args.before, args.after, version, args.scratch, args.facts, args.subject)
     except RuntimeError as error:
         return fail(error)
     found = output_compare.compare(before, after)
     print(f"{args.before} ({before.parent.name[:12]}) against {args.after} ({after.parent.name[:12]}), build {version}")
     if not found:
-        print(f"identical: {', '.join(output_compare.COMPARED)}")
+        print(f"identical: {'wiki pages naming ' + args.subject if args.subject else ', '.join(output_compare.COMPARED)}")
         return 0
     for line in found.lines():
         print(line)

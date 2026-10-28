@@ -27,12 +27,15 @@ fact and merges its record into the file, for trying a reader in seconds.
 from __future__ import annotations
 
 import argparse
+import json
 import time
 from pathlib import Path
 
 from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, add_common, add_workers, fail
 from idleonwikibot.core.cli.resolve import Resolution, add_version, bundle_for
+from idleonwikibot.core.extract.fact_history import held_records
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.facts_pass import facts_pass
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
@@ -84,6 +87,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="With --facts-only: reread just this fact and merge it into the "
         "build's existing _customblocks.json.",
     )
+    extract.add_argument(
+        "--from-history",
+        type=Path,
+        metavar="ROOT",
+        help="With --facts-only: take each fact from its history under ROOT (facts-history) where "
+        "that history is of the declaration as it stands and holds the build; read the bundle "
+        "only for the rest.",
+    )
     add_common(extract)
     add_workers(extract, cache=False)
     add_archive_root(extract)
@@ -102,8 +113,10 @@ def run(args: argparse.Namespace) -> int:
     source = resolved.source
     assert source is not None
     label = resolved.label or _hash_name(source)
-    if args.only and not args.facts_only:
-        return fail("--only rereads facts: give it with --facts-only")
+    if (args.only or args.from_history) and not args.facts_only:
+        return fail("--only and --from-history reread facts: give them with --facts-only")
+    if args.facts_only and args.from_history:
+        return _facts_from_history(source, args.sections_root / label, label, args.from_history, args.workers or None)
     if args.facts_only:
         progress.stages(*FACTS_STAGES)
         return _facts_only(source, args.sections_root / label, [args.only] if args.only else [], args.workers or None)
@@ -186,6 +199,22 @@ def _facts_only(source: BundleSource, destination: Path, only: list[str], worker
     print(f"  -> {destination}")
     print(f"  elapsed           : {time.monotonic() - started:.1f}s")
     return 0 if results and results[0].status == "extracted" else 1
+
+
+def _facts_from_history(source: BundleSource, destination: Path, label: str, root: Path,
+                        workers: int | None = None) -> int:
+    """Rewrite one build's facts from their histories, and reread from the bundle only those the
+    histories do not hold for the build's declarations."""
+    path = destination / f"{FACTS_SECTION}.json"
+    if not path.is_file():
+        return fail(f"no {path}: extract the build in full first")
+    held, missing = held_records(all_facts(), label, root)
+    path.write_text(json.dumps(dict(sorted(held.items())), indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"  from histories    : {len(held)} facts, {len(missing)} to read from the bundle")
+    if not missing:
+        return 0
+    progress.stages(*FACTS_STAGES)
+    return _facts_only(source, destination, missing, workers)
 
 
 def _hash_name(source: BundleSource) -> str:
