@@ -73,6 +73,12 @@ def test_a_value_read_inside_a_loop_body_is_not_moved_into_it() -> None:
     assert "i = random.randomFloat()" in text(canon)
 
 
+def test_a_loop_initializer_reads_an_alias_the_loop_assigns_again() -> None:
+    # The initializer runs once, before the loop assigns the local again.
+    canon = tree('{i=a.engine.getGameAttribute("BossInfo")[1][1];for(B=i,i=0;100>i;)i++}')
+    assert "for (B = BossInfo[1][1], i = 0;" in text(canon)
+
+
 def test_a_module_the_code_never_assigns_is_the_engine() -> None:
     assert text(tree('D.contains(t,"x")')) == 'engine.contains(t, "x")'
 
