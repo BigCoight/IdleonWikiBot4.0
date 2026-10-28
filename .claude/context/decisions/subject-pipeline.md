@@ -1,60 +1,58 @@
-# Subjects declare; loading, checking, joining and writing each have one home
+# Subjects: the rules as they stand
 
-The maintainer, 2026-10-27, on `arcade_beyond`: a subject's validation and building are to be abstracted, not brute-forced. The design below was reviewed for its flaws before it was adopted; the rulings are the maintainer's.
+The maintainer's rulings, current only. How they were reached: [subject-pipeline-history.md](subject-pipeline-history.md). This page is the target for every subject; it does not change while W113 runs. A new question goes on W113's list and waits for the pilots' sign-off.
 
-## The four stages
+## The two layers
 
-| Stage | Home | Rule |
+| Layer | Holds | Exported |
 | --- | --- | --- |
-| Load | repositories, facts, typed override loaders | An override file loads into a typed model (`OverrideRow`), keyed, one row shape per file (two shapes are two variants). Loading checks the shape only; it needs no build. |
-| Check | declared requirements on repositories, Views and overrides; override claims | Run once per build by the base class, never in a subject. A check that needs a build (an `ItemId` exists, evidence holds) is an override claim, per build, and applies only to the builds it names. A subject never raises `FactMissing`. |
-| Join | **Combined** (W87) for game data that belongs together, seen by the changelog and History; **View** for a join a page needs, built only for the build being sent, never stored or diffed | A page's override and presentation joins are Views. |
-| Shape | the subject: a `Table` over a repository or View, and a row model | No loops, lookups, casts or formatting in a subject. A subject method only derives a display-only column from a typed row. |
+| **Repositories** (`repos/<area>/<system>/`, rows in `models/<area>/<system>/`) | Game data: what the build holds, and game data joined with its own rules or parameters (a Combined repository named for the thing: a measurement with its cost, a jar with its price, a foe with the name its rule gives it). A rule's step bindings (`Stepped`) and its calculator formula are declared here. | Yes |
+| **Subjects** (`subjects/<area>/<system>/<subject>.py`) | One page: declarations over repositories, and nothing else. | No |
 
-## Rulings
+There is no third layer. `views/` is gone.
 
-- **Page joins are Views, not combined repositories** (maintainer). An override edit never shows in the changelog as a game change, and old builds are never re-read through today's overrides.
-- **A failed requirement does what it declares** (maintainer): `page` holds the page, `row` drops the row and reports it, `warn` publishes and flags it. Every outcome is listed at the top of a dry run and of `update`'s summary.
-- **The row model is the one source** (maintainer): its fields carry their column options (header, size, sort, notes, filters) and `Table` reads them. The Lua field test reads the same model.
+## A subject
 
-## Rules that follow from the review
+A subject file holds only:
 
-- **Data pages stay data.** A row field's type says what a value is (`Amount`, `Chance`, `Multiplier`, `ItemId`, `Curve`); the Python writer only normalises it (whole or float, never an exponent). The module keeps choosing `{{Numdisplay}}` and the rest; every data page stays byte-identical.
-- **No wiki words below subjects.** A repository or View yields `ItemId`; the subject's row model turns it into the item's page and name through the item data (its `name`, `page`, `picture`).
-- **Not every page is a table.** Declared page kinds (Table, Board, Calculator, a page of other subjects); any page still built by a function is named in one exception list with why.
-- **Joins rename clashing fields** (`Join(..., rename=…)`).
-- **Proven per subject** with `output-compare`; tests follow `standards/merge_review.md` ("How a worker tests").
+- its `place`;
+- `Table`, `Keyed` and `Values` declarations, each over a repository or a `Sampled` source, with `key=`, `group=`, `under=`, `where=`, `order="<field>"`, `names={...}` and `Join(..., on=)`;
+- `Sampled(...)` sources at module level: the bot's range over a rule, with the screen's rounding as `shown=`;
+- the bot's own bounds as `bot_parameter` (the rows a page lists);
+- a `Shown` row only for a column that is purely display, built from the repository row's typed fields.
 
-- **Row models sit at the top of their subject's file** (maintainer, 2026-10-27): no `rows.py` in every folder. A subject file past 400 lines splits into modules named for what they hold (`arcade_bonus_rows.py`), never `rows.py`.
-- **No `Any` in a row model** (maintainer): every field a real type; a curve is a `LevelCurve` or its typed published shape.
+A subject never holds, and the shape check fails on:
 
-- **A View's row model sits in the View's module**, not in `models/` (a model may not import `facts/`, and a View's row can carry a game rule). A subject's Views share one module, `<subject>_page_views.py`, in its repository place.
-- **Shared pieces from the Arcade pilot**: `repos/_core/view.py` (View), `repos/_core/earlier_values.py` (a field's earlier values from the stored changes, through each rotation; a missing stored change is a problem on the version), `models/_core/override_row.py` (OverrideRow, Evidence), `models/_core/text_marks.py` (the game's text marks, a typed Unit), `core/wiki/row.py` (`Row[S]`, generic over the model it is built from), the `ItemId`, `Chance` and `Amount` types, `core/diff/stored_change.py` (reading the stored changes).
+| Pattern | Where it belongs |
+| --- | --- |
+| `source.repo(`, `.get(`, a lookup by index | a declared `Join`, or the repository |
+| a method other than a `Shown` column, any `assemble`/`build` | a declaration; a missing piece goes into the library once, with a test |
+| `getattr(`, `hasattr(`, a cast | the typed field on the repository's model |
+| a string holding game code (`Name[12]`, `Holes("…")`, `CustomLists`, `DNSM`) | the repository that runs the rule (`pending(..., why="fact: …")` until read) |
+| a formula built by f-string, `+` or `format` | the rule, read from the game and written by the formula writer, as a repository column |
+| `round(`, `floor(`, `or ""`, `or 0`, `None if … else` | the writer (numbers), `shown=` (the screen's rounding), or a declared requirement (a value that must exist) |
+| `lambda` in a declaration | `order="<field>"`, `where="<field>"`, or a named library option |
+| a model repeating another model's fields | the repository's row, published as it is |
+| a typed game value (`pending`) | the repository that runs the rule |
 
-## Order
+## Rows and pages
 
-Built first on three subjects (Arcade, a table-heavy one, a bonus list) and shown to the maintainer for sign-off; then one subject per commit.
+- **One model per table.** A table publishes its repository's row and that row's own keys; a value the module can derive from the row is derived by the module. Display types (`SpacedText`, `ItemId`, a typed curve) are written by the writer. A `Shown` row adds only display columns.
+- **Keys.** The pilots (Arcade, Bonuses, the Caverns) publish their repositories' keys; each module follows in one sandboxed edit with a go, module before data. Every other subject keeps its data page byte-identical through `names={...}` on its `Table`; its module moves to the repository's keys later.
+- **Optional means the game has no value.** A value the page needs is a declared requirement (`page`, `row`, `warn`), never a `None` or `""` carried to the page. A failed requirement does what it declares, listed at the top of a dry run and of `update`'s summary.
+- **Typed.** No `Any` in a row; a curve is a typed curve model, never `dict[str, Any]`.
+- **Numbers.** The writer normalises (whole or float, never an exponent); the module chooses `{{Numdisplay}}` and the rest. The screen's own rounding is `shown=` on the rule.
+- **No wiki words below subjects.** A repository yields `ItemId`; the subject's writer turns it into a page and name.
 
-## `new-subject` writes the shape (the maintainer, 2026-10-27)
+## Repositories
 
-- **A row option for column tables keeps the repository's own field names.** A drafted table's columns read the model's fields and record paths as they stand (`stats.attack`); its row model keeps those names instead of publishing camelCase keys.
-- `new-subject` writes a typed row with them, at the top of the subject, and a View module (`repos/<place>/<subject>_page_views.py`); drafted columns stay as they are.
+- **Game values a rule needs are read from the game.** Until a facts task reads one, it is `pending(..., why="fact: <what, where in the code>")` in the repository that runs the rule, listed in the task's Hardcoded log. The lasting form is the rule fact declaring its inputs, mapped to save names in `names/save_indexes/`.
+- **A value the build holds is read, never typed** (the rupies: read from `JarRupieTypeGiven` by a declared shape).
+- **Repeated rule plumbing is one library piece**: block answers (`answered`), per-level probes (`per_level`), a rule's scratch map (the runner gives each run its own).
+- A fact record a Combined row carries lives in `models/`. Which Combined tables are uploaded to the changelog and History pages is the maintainer's choice when that work resumes.
 
-## The pilot review (the maintainer, 2026-10-28)
+## Proof
 
-These supersede the lines above where they differ.
-
-- **Two layers, not three** (the maintainer, 2026-10-28, superseding the `views/` layer of the same day). A View and its subject held the same model twice (`Collectible` and `CollectibleRow`), and `views/` took the subjects' hand work instead of removing it. **Repositories** hold game data, exported; **subjects** hold the page. `views/` is dissolved:
-  - **Game data joined with its own rules or parameters** (a bonus with its rule, a measurement with its cost and multiplier, a monument's rewards, a schematic, a cove upgrade, a jar with its price, a foe with the name its rule gives it) is a **Combined repository**, `repos/<area>/<system>/<thing>.py`, the class named for the thing (as `GuildBonus`), its row model in `models/<area>/<system>/`. A model may not import `facts/`, so a fact record a Combined row carries moves to `models/` first. Export follows the Combined rules; which Combined tables are uploaded to the changelog and History pages is the maintainer's choice when that work resumes.
-  - **A rule run over a range the bot chose** (layers to `MOST_LAYER`, levels to `MOST_LEVEL`, prices by count) is a library declaration on the subject's table (a `Sampled(rule, steps=...)` source), not a class per table.
-  - **A page's own assembly** (an override join, an order, a grouping, keys for a module) is declared on the subject's `Table`, `Keyed` or `Values` (`key=`, `group=`, `under=`, `Join(..., on=)`), not written as a method.
-- **Game-held values a rule needs are facts, kept `pending` in the repository until then** (the maintainer, 2026-10-28). A screen factor, a value the game's code writes, a code path a rule reads, which blocks a rule answers: each sits as `pending(..., why="fact: ...")` in the repository that runs the rule, never in a subject, and is listed in the task's Hardcoded log; a later facts task reads them. The lasting form is the rule fact declaring its inputs, mapped to save names in `names/save_indexes/`, so a `Sampled` source binds names, not code. The bot's own bounds (rows a page lists) stay `bot_parameter`.
-- **No `assemble`/`build` method that hand-builds a row.** A subject is declarations; where one cannot be declared, the missing piece is added to the library once, with a test.
-- **A row is built from its repository row by field name.** A field taken from elsewhere declares its path (`From("monument.index")`); an `of()` stays only for a column derived for display.
-- **One model per table**: the `Table` publishes the repository's own row; a display type on a field (`SpacedText`, `ItemId`) is the writer's, not a second model's. A page row model exists only to add a column derived for display, and then holds only that column over the repository's row.
-- **No copied game models.** A row field may hold a game model or record; it is published whole. A page model repeating a record's fields (`HarpRulesRow` for `HarpRulesRecord`) is a copy.
-- **Optional means the game has no value.** A rule or fact the page needs is a declared requirement on the repository or the subject's source (`page`, `row`, `warn`), never a `None` carried to the page. No `None if x is None else X(...)` in a subject.
-- **One `Values` per block a module reads**, each over its own repository; `Values` takes the key it publishes under, so a data page stays byte-identical. No single row of unrelated values.
-- **Joins and filters are declared; invented rows belong to the module; numbers to the writer.** No `round()`, `or ""`, prepended placeholder rows or lookups by index in a row model.
-- **A curve is typed**: one published curve model (by kind) that `curve()` and `fitted_curve` return and row fields carry; `LevelCurve.of` typed on its input. No curve as `dict[str, Any]`.
-- **Files:** one file per subject, declarations only. The game is explained once, on the repository; a row class whose fields name themselves takes one line.
+- Per subject: `output-compare --facts` on the newest build; identical data pages, or every change listed (the pilots' key changes, each module edit they need).
+- The shape check passes with no exception list for the subject; its count of departures across `subjects/` only goes down.
+- Size: subject + its repositories + models, against the same measure before.
