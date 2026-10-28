@@ -29,6 +29,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.facts.shapes.holes import Text
+from idleonwikibot.facts.shapes.inside import laid_out
 from idleonwikibot.facts.shapes.scratch import Pushed
 
 
@@ -108,8 +109,6 @@ def assembled(
                 record[one.into], again = _gathered(one, values)
                 if one.repeated is not None:
                     record[one.repeated] = again
-        elif name in spread:
-            record.update(values[name])
         elif name in placed:
             key = placed[name]
             if key not in record:
@@ -117,8 +116,11 @@ def assembled(
                 record[key] = (
                     members.rows(values) if isinstance(members, Columns)
                     else [values[m] for m in members] if isinstance(members, list)
-                    else {m: values[m] for m in members}
+                    # A member ``spread`` names has its mapping laid into the group.
+                    else laid_out({m: values[m] for m in members}, tuple(spread))
                 )
+        elif name in spread:
+            record.update(values[name])
         else:
             if isinstance(hole, Pushed) and hole.index is not None:
                 record[hole.index] = values[hole.index]

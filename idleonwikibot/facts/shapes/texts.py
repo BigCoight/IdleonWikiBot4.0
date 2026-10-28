@@ -1,5 +1,6 @@
 """Holes that read the text a call is handed: a value built from literals, a
-text spliced from literals and named terms, and the lists it reads.
+text spliced from literals and named terms, the lists it reads, and a term by
+its name.
 """
 
 from __future__ import annotations
@@ -12,8 +13,9 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.facts.shapes.holes import HoleRefused
 from idleonwikibot.facts.shapes.inside import Around
 from idleonwikibot.facts.shapes.payouts import syntax_of
 
@@ -79,3 +81,20 @@ class MemberNames:
 
     def describe(self) -> str:
         return f"the members named {self.prefix}..."
+
+
+@dataclass(frozen=True, slots=True)
+class Term(Around):
+    """The term the code reads, as :func:`core.logic.run_rule.term_name` names
+    it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``,
+    ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``.
+    Arithmetic or a literal refuses."""
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> str:
+        name = term_name(syntax_of(node, root))
+        if name is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is not a term")
+        return name
+
+    def describe(self) -> str:
+        return "a term, by name"

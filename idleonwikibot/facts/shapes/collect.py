@@ -34,7 +34,7 @@ from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
-from idleonwikibot.facts.shapes.inside import guard_values, in_bundle
+from idleonwikibot.facts.shapes.inside import guard_values, in_bundle, laid_out
 from idleonwikibot.facts.shapes.pattern import holes_in, pattern
 from idleonwikibot.facts.shapes.pieces import (
     Found,
@@ -109,6 +109,8 @@ class Collect:
     gathered: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
     #: Each entry's holes in this order, where given.
     order: tuple[str, ...] = ()
+    #: Holes whose mapping is laid into the entry in the hole's place.
+    spread: tuple[str, ...] = ()
     #: The one entry, not a list: more or fewer refuses.
     one: bool = False
     #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
@@ -206,6 +208,9 @@ class Collect:
         if self.order:
             entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in self.order}, one.found.spans),
                              one.group) for one in entries]
+        if self.spread:
+            entries = [Entry(Found(one.found.node, laid_out(one.found.values, self.spread), one.found.spans), one.group)
+                       for one in entries]
         if self.one:
             if len(entries) != 1:
                 raise FactNotFound(f"{len(entries)} matches, wanted one")

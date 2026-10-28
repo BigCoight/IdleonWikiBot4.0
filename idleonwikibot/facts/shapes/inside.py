@@ -280,3 +280,37 @@ class Items(Around):
 
     def describe(self) -> str:
         return f"each item read as {self.hole.describe()}"
+
+
+@dataclass(frozen=True, slots=True)
+class Total(Around):
+    """The sum of the numbers ``hole`` reads (a list of them, or one): a count
+    the code raises in several places, ``+ 1`` in one and ``+ 2`` in another
+    reading 3."""
+
+    hole: Any
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> float:
+        read = read_hole(self.hole, node, source, root)
+        return float(sum(read) if isinstance(read, list) else read)
+
+    def describe(self) -> str:
+        return f"the sum of {self.hole.describe()}"
+
+
+@dataclass(frozen=True, slots=True)
+class NotEmpty(Around):
+    """What ``hole`` reads, refused where none of its values holds anything (each
+    a zero, an empty list or None): code that pays out, told from code beside
+    it that pays nothing."""
+
+    hole: Any
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+        read = read_hole(self.hole, node, source, root)
+        if not any(read.values() if isinstance(read, Mapping) else [read]):
+            raise HoleRefused(f"`{text(node)[:60]}` holds nothing {self.hole.describe()} reads")
+        return read
+
+    def describe(self) -> str:
+        return f"{self.hole.describe()}, not empty"
