@@ -15,18 +15,19 @@ import shutil
 from collections.abc import Callable, Iterable, Mapping
 from functools import cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import cuts
 import pytest
 
-from idleonwikibot.core.extract.runner import MANIFEST
-from idleonwikibot.core.extract.sections import safe_filename
-from idleonwikibot.core.extract.source import GameNotFound
-from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos._core.version import Version
+
+# The pipeline's modules are imported where a fixture uses them: collecting one test
+# file pays for what that file reads (the extractor alone takes over a second to import).
+if TYPE_CHECKING:
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.wiki.source import Source
 
 
 def _built(root: Path) -> Path:
@@ -71,6 +72,9 @@ NO_BUNDLE = "the installed game could not be read"
 
 def _newest_label() -> str | None:
     """The newest build extracted here, in the archive's order."""
+    from idleonwikibot.core.extract.runner import MANIFEST
+    from idleonwikibot.core.store.archive import Archive
+
     held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
     return held[-1] if held else None
 
@@ -79,7 +83,9 @@ def _newest_label() -> str | None:
 #: annotated against its own sections. Named here rather than in the fixture
 #: because :func:`pytest_terminal_summary` has to recognise its skip in order
 #: to say the corpus went unchecked.
-REAL_CORPUS = _newest_label() or "no build"
+def real_corpus() -> str:
+    """The label of the build the real-corpus checks read, or "no build" (read when first asked, not on import)."""
+    return _newest_label() or "no build"
 
 #: How many missing section names a skip lists before it stops. A half-extracted
 #: build is usually missing hundreds, and a reason that prints all of them
@@ -105,6 +111,9 @@ def _missing_sections(directory: Path) -> tuple[str, ...]:
     Cached per directory: the manifest names 719 sections and every test that
     asks for a build asks through here.
     """
+    from idleonwikibot.core.extract.runner import MANIFEST
+    from idleonwikibot.core.extract.sections import safe_filename
+
     manifest = directory / MANIFEST
     if not manifest.is_file():
         return ()
@@ -138,6 +147,8 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
+        from idleonwikibot.core.extract.runner import MANIFEST
+
         directory = SECTIONS / label
         if not (directory / MANIFEST).is_file():
             # Not `directory.is_dir()`: a directory that exists and is half
@@ -214,6 +225,8 @@ def cut_build(cut: Callable[..., Version]) -> Version:
 @pytest.fixture(scope="module")
 def cut_source(cut: Callable[..., Version]) -> Source:
     """The cut build as a subject's `Source`."""
+    from idleonwikibot.core.wiki.source import Source
+
     return Source.for_version(cut())
 
 
@@ -320,7 +333,7 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
             "    python -m idleonwikibot extract --version <label> "
             "--pak <that build's default.pak>"
         )
-    blind = missing.get(REAL_CORPUS, 0) + unread
+    blind = (missing.get(real_corpus(), 0) if missing else 0) + unread
     if blind:
         write("")
         write(f"THE REAL CORPUS WAS NOT CHECKED: {blind} test(s) skipped for it.")
@@ -358,16 +371,22 @@ def real_decipherer() -> Decipherer:
     broken import -- as "game not installed" and skip every test that depends on
     this fixture, silently, for the whole session.
     """
-    if not (SECTIONS / REAL_CORPUS / MANIFEST).is_file():
+    from idleonwikibot.core.extract.runner import MANIFEST
+    from idleonwikibot.core.extract.source import GameNotFound
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.store.archive import Archive
+
+    corpus = real_corpus()
+    if not (SECTIONS / corpus / MANIFEST).is_file():
         # Which of the two is missing, decided before the parse rather than out
         # of whatever the constructor raised. A fresh worktree lacks the
         # sections and a machine without the game lacks the bundle; one command
         # fixes each, and they are not the same command.
-        pytest.skip(NOT_EXTRACTED.format(label=REAL_CORPUS))
+        pytest.skip(NOT_EXTRACTED.format(label=corpus))
     try:
         archive = Archive()
-        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == REAL_CORPUS))
-        return Decipherer(REAL_CORPUS, bundle=bundle, sections_root=SECTIONS)
+        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == corpus))
+        return Decipherer(corpus, bundle=bundle, sections_root=SECTIONS)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip(NO_BUNDLE)
 
