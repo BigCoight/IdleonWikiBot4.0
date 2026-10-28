@@ -18,7 +18,8 @@ from idleonwikibot.repos.world_5.sailing import sailing_island_repo
 from idleonwikibot.repos.world_5.sailing.sailing_island_repo import SailingIslandRepo
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
 
-pytestmark = pytest.mark.guard
+#: Each test runs the repositories of a whole build (about eight seconds for the skilling nodes alone).
+pytestmark = pytest.mark.archive
 
 
 def _problems(version: Version, repository: str) -> list[str]:

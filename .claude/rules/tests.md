@@ -14,3 +14,6 @@ paths:
 - No test names a build number; no expected value follows a patch.
 - A fixture is written once in `conftest.py`, not per file.
 - `tests/test_file_sizes.py` keeps every Python file under 400 lines; a split removes its row.
+
+- Markers: `guard` is a static check of the code (the guard suite, about 13 s: every whole-package scan is `core/tools/checks/scan.py`, once per run); `archive` runs a whole build's repositories or an archived capture; `slow` parses a real bundle. A guard test that needs a build is not a guard.
+- A `__main__` module is never imported by a test: it runs its command.

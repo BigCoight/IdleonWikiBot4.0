@@ -13,11 +13,13 @@ without adding code.
 
 from __future__ import annotations
 
-import ast
 import warnings
+from functools import cache
 from pathlib import Path
 
 import pytest
+
+from idleonwikibot.core.tools.checks import scan
 
 pytestmark = pytest.mark.guard
 
@@ -113,33 +115,16 @@ EXCEPTIONS: dict[str, int] = {
 }
 
 
+@cache
+def _scans() -> dict[str, scan.Scanned]:
+    return {
+        (Path(top) / one.rel).as_posix(): one
+        for top in SOURCES for one in scan.scan(ROOT / top)
+    }
+
+
 def _lengths() -> dict[str, int]:
-    found: dict[str, int] = {}
-    for top in SOURCES:
-        for path in sorted((ROOT / top).rglob("*.py")):
-            found[path.relative_to(ROOT).as_posix()] = length(path.read_text(encoding="utf-8"))
-    return found
-
-
-def length(text: str) -> int:
-    """The lines of ``text`` outside its import block: the module's leading imports
-    (``if TYPE_CHECKING:`` blocks of imports among them), first to last."""
-    body = ast.parse(text).body
-    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-        body = body[1:]
-    imports = []
-    for node in body:
-        if not (isinstance(node, ast.Import | ast.ImportFrom) or _imports_only(node)):
-            break
-        imports.append(node)
-    lines = len(text.splitlines())
-    if not imports:
-        return lines
-    return lines - ((imports[-1].end_lineno or imports[-1].lineno) - imports[0].lineno + 1)
-
-
-def _imports_only(node: ast.stmt) -> bool:
-    return isinstance(node, ast.If) and all(isinstance(one, ast.Import | ast.ImportFrom) for one in node.body)
+    return {name: one.facts.length for name, one in _scans().items()}
 
 
 def test_no_file_passes_the_limit_or_grows_past_its_listed_length() -> None:
@@ -164,15 +149,11 @@ def test_a_listed_length_is_not_loose() -> None:
 
 
 def test_long_functions_are_reported() -> None:
-    long: list[str] = []
-    for name in _lengths():
-        tree = ast.parse((ROOT / name).read_text(encoding="utf-8"))
-        long += [
-            f"{name}:{node.lineno} {node.name}"
-            for node in ast.walk(tree)
-            if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
-            and node.end_lineno is not None
-            and node.end_lineno - node.lineno + 1 > FUNCTION_LIMIT
-        ]
+    long = [
+        f"{name}:{function.line} {function.name}"
+        for name, one in _scans().items()
+        for function in one.facts.functions
+        if function.span > FUNCTION_LIMIT
+    ]
     if long:
         warnings.warn(f"{len(long)} functions are over {FUNCTION_LIMIT} lines", stacklevel=1)

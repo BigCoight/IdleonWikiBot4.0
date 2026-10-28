@@ -18,9 +18,9 @@ import pytest
 
 import idleonwikibot
 
-#: The entry point, whose whole job is to run the CLI when it is imported.
-#: Importing it here would parse pytest's own argv and exit.
-ENTRY_POINT = f"{idleonwikibot.__name__}.__main__"
+#: A `__main__` module runs its command when it is imported: the CLI would parse
+#: pytest's own argv and exit, a report would draw and write its files.
+ENTRY_POINT = "__main__"
 
 #: Every module under `idleonwikibot/`, found the way the repository registry
 #: finds repositories -- by walking, so a new one is covered without being added
@@ -30,7 +30,7 @@ MODULES = sorted(
     for info in pkgutil.walk_packages(
         idleonwikibot.__path__, prefix=f"{idleonwikibot.__name__}."
     )
-    if info.name != ENTRY_POINT
+    if info.name.rsplit(".", 1)[-1] != ENTRY_POINT
 )
 
 
