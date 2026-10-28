@@ -11,8 +11,12 @@ from idleonwikibot.core.logic.run_rule import (
     player_states,
     run_rule,
 )
-from idleonwikibot.facts.world7.jelly_operation_rules import JELLY_OPERATION_RULES
-from idleonwikibot.facts.world7.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
+from idleonwikibot.facts.world_7.jelly_operation.jelly_operation_rules import (
+    JELLY_OPERATION_RULES,
+)
+from idleonwikibot.facts.world_7.jelly_operation.jelly_upgrade_fills import (
+    JELLY_UPGRADE_FILLS,
+)
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
@@ -43,7 +47,7 @@ STATE = player_states({
 class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     """One row per upgrade the screen fills ``$`` for, keyed by its row.
 
-    Each expression is the screen's text (``facts.world7.jelly_upgrade_fills``),
+    Each expression is the screen's text (``facts.world_7.jelly_operation.jelly_upgrade_fills``),
     its display formatting taken off (`repos.screen_fill`), run at several
     levels of the upgrade with the game's own ``JellyOperation`` branches (the
     ``jelly_operation_rules`` fact) and fitted. One that reads anything else is

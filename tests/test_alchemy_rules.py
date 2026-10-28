@@ -10,9 +10,10 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
-from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.facts.shapes.values import rows, table
+from idleonwikibot.facts.world_2.alchemy.alchemy_rules import ALCHEMY_RULES
+from idleonwikibot.facts.world_2.alchemy.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
+from idleonwikibot.facts.world_2.alchemy.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'
@@ -33,7 +34,7 @@ def rules(formula: str) -> bytes:
 
 def test_the_rules_are_read() -> None:
     source = rules(f"1+Math.pow(3*(c.asNumber({N})-2),2.2)*Math.pow(1.3,c.asNumber({N})-2)")
-    record = ALCHEMY_RULES.read(parse(source).root_node, source)
+    record = table(ALCHEMY_RULES.read(parse(source).root_node, source))
     assert record["unlock_fixed"] == [0.01, 0.15, 0.75]
     assert (record["unlock_scale"], record["unlock_shift"], record["unlock_power"], record["unlock_growth"]) == (
         3.0, 2.0, 2.2, 1.3)
@@ -58,12 +59,12 @@ SHOP = (
 
 def test_the_shop_rewards_are_read() -> None:
     source = SHOP.encode()
-    record = ALCHEMY_SHOP_REWARDS.read(parse(source).root_node, source)
-    purchases = record["purchases"]
+    record = table(ALCHEMY_SHOP_REWARDS.read(parse(source).root_node, source))
+    purchases = table(record, "purchases")
     assert set(purchases) == {"0", "2", "17"}
     assert purchases["2"] == {"item": "Water", "quantity": 1.0}
     assert purchases["17"] == {"item": "Point", "quantity": 2.0}
-    odds = dict(AlchemyShopReward(index=0, **purchases["0"]).odds())
+    odds = dict(AlchemyShopReward.model_validate({"index": 0, **table(purchases, "0")}).odds())
     # `.6>R||.8>R` is the step below .8; the random pick splits the rest alike.
     assert {key: round(value, 6) for key, value in odds.items()} == {"A": 0.5, "B": 0.3, "Gold0": 0.1, "Gold1": 0.1}
 
@@ -95,12 +96,12 @@ def gift(last: str) -> bytes:
 
 def test_the_gift_is_read() -> None:
     source = gift(f'{T}="Quest25"')
-    record = LEVEL_UP_GIFT.read(parse(source).root_node, source)
-    bands = record["bands"]
+    record = table(LEVEL_UP_GIFT.read(parse(source).root_node, source))
+    bands = rows(record, "bands")
     assert bands[0] == {"class_level_above": 30.0, "below": 0.0003, "items": ["EquipmentHats21"]}
     assert bands[1] == {"below": 0.32, "skill_level_below": 20.0, "below_then": 0.35, "items": ["PremiumGem"]}
     assert bands[2]["gifts_below"] == 100.0 and bands[2]["otherwise"] == ["PremiumGem"]
-    assert [one["items"] for one in bands[2]["bands"]] == [["Candy1"], ["Candy2"]]
+    assert [one["items"] for one in rows(bands[2], "bands")] == [["Candy1"], ["Candy2"]]
     assert bands[3]["skill"] == 4.0
     assert bands[4] == {"below": 0.6, "items": ["Statue1", "Statue2", "Statue3"], "pick": "random"}
     assert bands[5]["stamp_unowned"] == [0.0, 22.0]

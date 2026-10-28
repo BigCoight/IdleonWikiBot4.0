@@ -13,9 +13,9 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.shapes.values import table
-from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
-from idleonwikibot.facts.world7.orion_bonuses import ORION_BONUSES
-from idleonwikibot.facts.world7.poppy_bonuses import POPPY_BONUSES
+from idleonwikibot.facts.world_1.orion.mega_rewards import MEGA_REWARDS
+from idleonwikibot.facts.world_1.orion.orion_bonuses import ORION_BONUSES
+from idleonwikibot.facts.world_2.poppy.poppy_bonuses import POPPY_BONUSES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
@@ -43,7 +43,9 @@ def test_each_bonus_is_its_leading_literal_or_one() -> None:
 
 
 def test_a_bonus_missing_from_the_list_is_refused() -> None:
-    source = bonuses(["5*"], []).replace(b"}", b",", 1) + b"}"
+    # Bonuses 0 and 2 are assigned; 1 is not.
+    lines = [bonus("OwlBonus", 0, "5*", 255, 6), bonus("OwlBonus", 2, "10*", 255, 6)]
+    source = ("function f(e){" + ",".join(lines) + "}").encode()
     with pytest.raises(FactNotFound):
         ORION_BONUSES.read(parse(source).root_node, source)
 

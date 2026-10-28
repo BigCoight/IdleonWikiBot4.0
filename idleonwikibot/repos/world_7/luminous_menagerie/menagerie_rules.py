@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.rule_text import level_formula
 

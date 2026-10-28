@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.dungeon_party_rule import DUNGEON_PARTY
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_1.dungeons.dungeon_party_rule import DUNGEON_PARTY
 from idleonwikibot.models.world_1.dungeons.dungeon_party_drop import DungeonPartyDrop
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

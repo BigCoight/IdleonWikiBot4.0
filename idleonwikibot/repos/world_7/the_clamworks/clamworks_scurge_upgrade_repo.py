@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.facts.world7.clam_cost_rule import CLAM_COST_RULE
-from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
-from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.the_clamworks.clam_cost_rule import CLAM_COST_RULE
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.models.world_7.the_clamworks.clamworks_scurge_upgrade import (
     ClamworksScurgeUpgrade,
 )

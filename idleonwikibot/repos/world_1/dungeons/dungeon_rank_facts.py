@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.dungeon_ranks import DUNGEON_RANKS
+from idleonwikibot.facts.world_1.dungeons.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.models.world_1.dungeons.dungeon_rank import DungeonRank
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

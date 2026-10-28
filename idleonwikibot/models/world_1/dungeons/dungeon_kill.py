@@ -9,7 +9,7 @@ from idleonwikibot.models._core.types import Count
 class DungeonKill(Model):
     """One dungeon, as the kill function's branch for it reads.
 
-    Read from the ``dungeon_kills`` code fact (`facts.dungeons.dungeon_kills`).
+    Read from the ``dungeon_kills`` code fact (`facts.world_1.dungeons.dungeon_kills`).
     """
 
     #: The game's number for the dungeon: what `Dungon()` answers, 1 to 3.

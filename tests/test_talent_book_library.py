@@ -11,7 +11,9 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_book_levels import TALENT_BOOK_LEVELS
+from idleonwikibot.facts.talents.talent_book_library.talent_book_levels import (
+    TALENT_BOOK_LEVELS,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talents.talent_book_library.talent_book_library import (
     TalentBookLibrary,

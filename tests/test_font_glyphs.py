@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.font_pass import read_font
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
+from idleonwikibot.facts.plumbing.text.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo
 

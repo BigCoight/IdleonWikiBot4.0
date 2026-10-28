@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.event_box_drop import EVENT_BOX_DROP
+from idleonwikibot.facts.events.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.models.events.event_box_drop import EventBoxDrop
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

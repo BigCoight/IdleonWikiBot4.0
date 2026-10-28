@@ -1,4 +1,4 @@
-"""What an Organic Label does: see ``facts/world6/organic_labels.py``."""
+"""What an Organic Label does: see ``facts/plumbing/rules/organic_labels.py``."""
 
 from __future__ import annotations
 

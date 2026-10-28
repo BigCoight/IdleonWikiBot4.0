@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.lab_bubble_levels import (
+from idleonwikibot.facts.world_4.laboratory.lab_bubble_levels import (
     LAB_BUBBLE_LEVELS,
     LabBubbleLevelsRecord,
 )

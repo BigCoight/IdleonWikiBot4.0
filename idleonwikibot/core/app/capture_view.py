@@ -44,7 +44,7 @@ from idleonwikibot.core.logic.canonical_render import drawn
 from idleonwikibot.core.logic.handlers import find_handlers
 from idleonwikibot.core.logic.report import RENAME
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 from idleonwikibot.facts.shapes.anchors import Literal, occurrences, scope_of
 from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain

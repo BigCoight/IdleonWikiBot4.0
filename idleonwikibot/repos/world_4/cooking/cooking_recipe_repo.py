@@ -5,7 +5,10 @@ from __future__ import annotations
 import itertools
 from typing import Any
 
-from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES, RecipeRulesRecord
+from idleonwikibot.facts.world_4.cooking.recipe_rules import (
+    RECIPE_RULES,
+    RecipeRulesRecord,
+)
 from idleonwikibot.models.world_4.cooking.cooking_recipe import (
     CookingRecipe,
     CookingRecipeCombo,

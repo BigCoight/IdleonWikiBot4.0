@@ -21,8 +21,8 @@ from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.facts.registry import fact_named
-from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts._core.registry import fact_named
+from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo

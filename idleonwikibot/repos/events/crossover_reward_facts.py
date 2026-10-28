@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.misc.crossover_rewards import CROSSOVER_REWARDS, Drop
+from idleonwikibot.facts.events.crossover_rewards import CROSSOVER_REWARDS, Drop
 from idleonwikibot.models.events.crossover_reward import CrossoverReward
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

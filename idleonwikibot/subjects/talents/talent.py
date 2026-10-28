@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.effect_notes import kill_time_notes, mismatch_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
+from idleonwikibot.facts.talents.talent_enhancement_thresholds import BLOCK
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
     TalentBooks,

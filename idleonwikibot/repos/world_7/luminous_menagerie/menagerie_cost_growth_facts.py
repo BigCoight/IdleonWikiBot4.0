@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_cost_growth import (
+    MENAGERIE_COST_GROWTH,
+)
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )

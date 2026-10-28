@@ -10,9 +10,12 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_bonus_rules import TALENT_BONUS_RULES
-from idleonwikibot.facts.misc.talent_cap_bubble import TALENT_CAP_BUBBLE
-from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.talents.talent_bonus_rules import TALENT_BONUS_RULES
+from idleonwikibot.facts.talents.talent_cap_bubble import TALENT_CAP_BUBBLE
+from idleonwikibot.facts.world_2.alchemy.liquid_shop_book_levels import (
+    LIQUID_SHOP_BOOK_LEVELS,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talents.talent import talent_rows
 
@@ -22,7 +25,7 @@ CAP = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 def test_the_cap_is_a_bubble_plus_a_meal() -> None:
     source = (f'function f(){{0<c.asNumber({CAP}[625])&&({CAP}[625]=Math.floor(Math.max(1,c.asNumber('
               'a.engine.getGameAttribute("CauldronInfo")[3][5])+q._customBlock_MealBonus("TPpete"))))}').encode()
-    record = TALENT_CAP_BUBBLE.read(parse(source).root_node, source)
+    record = table(TALENT_CAP_BUBBLE.read(parse(source).root_node, source))
     assert record == {"talent": 625, "least": 1, "cauldron": 3, "bubble": 5, "meal": "TPpete"}
 
 
@@ -32,7 +35,7 @@ def test_the_book_climbs_after_a_dream() -> None:
               b'(this._GenINFO[98]=c.randomInt(101,150),25>c.randomInt(1,100)&&(this._GenINFO[98]=c.randomInt(151,204))),'
               b'this._DTreward=""+k._customBlock_GiveItem("TalentBook1",Math.round(c.asNumber("3621"+'
               b'h.string(this._GenINFO[98])))))}')
-    record = LIQUID_SHOP_BOOK_LEVELS.read(parse(source).root_node, source)
+    record = table(LIQUID_SHOP_BOOK_LEVELS.read(parse(source).root_node, source))
     assert record == {"step": 4, "rolls": 26, "dream": 8, "climb_chance": 25, "climb_low": 101, "climb_high": 150,
                       "top_chance": 25, "top_low": 151, "top_high": 204}
 
@@ -61,7 +64,7 @@ def test_a_bound_on_a_bonus_read_bare_elsewhere_is_not_kept() -> None:
               b"c=Math.max(1,k._customBlock_GetTalentNumber(1,9));if(0<k._customBlock_GetTalentNumber(2,483))d=1;"
               b"x._customBlock_AddBuffType(318,360);if(499==e).45>c.randomFloat()?Ye._customBlock_CastAttackofID1(451):"
               b"Ye._customBlock_CastAttackofID1(467)}")
-    record = TALENT_BONUS_RULES.read(parse(source).root_node, source)
+    record = table(TALENT_BONUS_RULES.read(parse(source).root_node, source))
     assert record["bounds"] == {"483": [{"bonus": 2, "most": 4.0}]}
     assert record["partial"] == ["9:1"]
     assert record["buffs"] == {"318": {"seconds": 360.0}}

@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.shapes.values import table
-from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
+from idleonwikibot.facts.world_7.spelunking.spelunking_auto_mode import (
     SPELUNKING_AUTO_MODE,
 )
 from idleonwikibot.models.world_7.spelunking.auto_mode import (

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.world3.boost_cog_roll import BOOST_COG_ROLL
+from idleonwikibot.facts.world_3.construction.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.models.world_3.construction.boost_cog_tier import (
     BoostCogArea,
     BoostCogStat,

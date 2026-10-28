@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
+from idleonwikibot.facts.world_1.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.world_1.dungeons.frog_chop_summon import FrogChopSummon
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

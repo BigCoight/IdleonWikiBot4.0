@@ -30,7 +30,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.glimbo_cost_rule import GLIMBO_COST
+from idleonwikibot.facts.world_7.minehead.glimbo_cost_rule import GLIMBO_COST
 from idleonwikibot.models._core.max_level_rules import VaultMax, VaultMost
 from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models._core.types import spaced

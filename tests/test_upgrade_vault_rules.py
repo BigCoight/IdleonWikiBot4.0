@@ -15,7 +15,9 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
-from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
+from idleonwikibot.facts.account.upgrade_vault.upgrade_vault_rules import (
+    UPGRADE_VAULT_RULES,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts

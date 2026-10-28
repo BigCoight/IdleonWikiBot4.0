@@ -49,7 +49,7 @@ class MaxLevelRule(Model):
 
 
 class VaultMax(Model):
-    """The Upgrade Vault's max levels: see ``facts/misc/max_level_rules.py``."""
+    """The Upgrade Vault's max levels: see ``facts/plumbing/rules/max_level_rules.py``."""
 
     grid: int
     shop: int
@@ -61,7 +61,7 @@ class VaultMax(Model):
 
 class VaultMost(Model):
     """The levels an Event Shop item adds to the vault upgrades a list names: see
-    ``facts/misc/max_level_rules.py``'s ``VAULT_MOST_RULE``."""
+    ``facts/plumbing/rules/max_level_rules.py``'s ``VAULT_MOST_RULE``."""
 
     #: The index of ``CustomLists.Research`` listing the upgrades it reaches.
     list: int
@@ -71,7 +71,7 @@ class VaultMost(Model):
     shop: int
 
 class TowerMax(Model):
-    """A Construction tower base max and what raises it: see ``facts/misc/max_level_rules.py``."""
+    """A Construction tower base max and what raises it: see ``facts/plumbing/rules/max_level_rules.py``."""
 
     base: int
     #: Each a block call (``block``, ``bonus``, ``number``, ``times``), an atom's levels

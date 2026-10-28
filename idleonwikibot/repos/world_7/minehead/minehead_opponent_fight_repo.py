@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic import new_account
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.minehead_opponent_rules import MINEHEAD_OPPONENT_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_7.minehead.minehead_opponent_rules import (
+    MINEHEAD_OPPONENT_RULES,
+)
 from idleonwikibot.models.world_7.minehead.minehead_opponent_fight import (
     MineheadOpponentFight,
 )

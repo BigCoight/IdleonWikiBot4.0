@@ -17,7 +17,7 @@ class DungeonFlurboShop(Model):
     display_name: DisplayText = column(3)
     description: DisplayText = column(4)
     #: What the shop draws in place of the price while it will not sell the
-    #: item yet, its level filled (``facts.dungeons.flurbo_shop_locks``); None
+    #: item yet, its level filled (``facts.world_1.dungeons.flurbo_shop.flurbo_shop_locks``); None
     #: for an item it sells from the start.
     lock: DisplayText | None = None
 

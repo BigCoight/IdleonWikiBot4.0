@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
-from idleonwikibot.facts.registry import all_facts
-from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts._core.registry import all_facts
+from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.models.plumbing.rules.cost_rule import CostRule
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

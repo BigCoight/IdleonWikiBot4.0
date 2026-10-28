@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
+from idleonwikibot.facts.world_7.legend_talents.legend_talent_names import (
+    LEGEND_TALENT_NAMES,
+)
 from idleonwikibot.models.world_7.legend_talents.legend_talent import LegendTalent
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

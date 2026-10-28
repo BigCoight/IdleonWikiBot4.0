@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.sailing_artifact_caps import SAILING_ARTIFACT_CAPS
+from idleonwikibot.facts.world_5.sailing.artifacts.sailing_artifact_caps import (
+    SAILING_ARTIFACT_CAPS,
+)
 from idleonwikibot.models.world_5.sailing.artifacts.sailing_artifact import (
     SailingArtifact,
 )

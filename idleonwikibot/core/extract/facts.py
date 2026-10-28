@@ -100,7 +100,7 @@ class Fact[M: BaseModel]:
     """One named record read out of the game's code.
 
     Declared once, in a module of :mod:`facts`, and found there by
-    :func:`facts.registry.all_facts`: nothing lists it by hand.
+    :func:`facts._core.registry.all_facts`: nothing lists it by hand.
     """
 
     #: What the record is filed under in ``_customblocks.json``.

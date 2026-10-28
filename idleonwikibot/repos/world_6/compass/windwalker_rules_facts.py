@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
+from idleonwikibot.facts.world_6.compass.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.models.world_6.compass.windwalker_rules import WindwalkerRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

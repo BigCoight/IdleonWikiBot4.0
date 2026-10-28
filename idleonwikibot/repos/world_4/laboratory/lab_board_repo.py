@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.lab_board import LAB_BOARD
+from idleonwikibot.facts.world_4.laboratory.lab_board import LAB_BOARD
 from idleonwikibot.models.world_4.laboratory.lab_board import LabBoardSpot
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

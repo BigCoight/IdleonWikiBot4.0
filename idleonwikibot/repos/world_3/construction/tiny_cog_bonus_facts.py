@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world3.tiny_cog_bonus import TINY_COG_BONUS
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_3.construction.tiny_cog_bonus import TINY_COG_BONUS
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.models.world_3.construction.tiny_cog_bonus import TinyCogBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

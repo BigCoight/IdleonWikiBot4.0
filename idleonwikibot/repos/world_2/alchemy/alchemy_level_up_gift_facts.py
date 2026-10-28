@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.facts.world_2.alchemy.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
-from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
-from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
+from idleonwikibot.facts.world_6.sneaking.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_gates import (
+    SNEAKING_UPGRADE_GATES,
+)
+from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_open import (
+    SNEAKING_UPGRADE_OPEN,
+)
 from idleonwikibot.models.world_6.sneaking.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

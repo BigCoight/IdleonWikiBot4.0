@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.pet_mart_rules import PET_MART_RULES, PetMartRulesRecord
+from idleonwikibot.facts.account.pet_mart.pet_mart_rules import (
+    PET_MART_RULES,
+    PetMartRulesRecord,
+)
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts
 

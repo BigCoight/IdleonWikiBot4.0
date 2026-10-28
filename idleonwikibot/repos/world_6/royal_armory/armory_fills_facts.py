@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
+from idleonwikibot.facts.world_6.royal_armory.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.world_6.royal_armory.armory_fills import ArmoryFills
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

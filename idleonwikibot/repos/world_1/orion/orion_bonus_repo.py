@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.orion_bonuses import ORION_BONUSES
+from idleonwikibot.facts.world_1.orion.orion_bonuses import ORION_BONUSES
 from idleonwikibot.models.world_1.orion.orion_bonus import OrionBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

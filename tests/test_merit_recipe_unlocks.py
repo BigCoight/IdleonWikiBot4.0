@@ -11,8 +11,12 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
+from idleonwikibot.facts.account.merit_shops.merit_recipe_unlocks import (
+    MERIT_RECIPE_UNLOCKS,
+)
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
@@ -22,9 +26,9 @@ LEVEL = 'a.engine.getGameAttribute("Tasks")[2][0|c.asNumber(this._GenINFO[2])][0
 STATUS = 'a.engine.getGameAttribute("AnvilCraftStatus")'
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{if(0==this._GenINFO[2]){{{body}}}}}".encode()
-    return dict(MERIT_RECIPE_UNLOCKS.read(parse(source).root_node, source))
+    return table(MERIT_RECIPE_UNLOCKS.read(parse(source).root_node, source))
 
 
 def test_each_level_unlocks_its_recipe() -> None:

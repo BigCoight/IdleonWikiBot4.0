@@ -5,7 +5,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.cost_formula import at
-from idleonwikibot.facts.world4.cooking_mastery import (
+from idleonwikibot.facts.shapes.values import entries, table
+from idleonwikibot.facts.world_4.cooking.cooking_mastery.cooking_mastery import (
     COOKING_MASTERY_FLAVOURS,
     COOKING_MASTERY_RULES,
     COOKING_MASTERY_TEXTS,
@@ -38,7 +39,7 @@ def test_the_rules_read_the_multiplier_ranks_and_flavour_constants() -> None:
                                                 "ranks": [0.0, 1.0, 5.0, 10.0, 25.0, 100.0, 150.0, 250.0, 500.0]}
     assert records["cooking_mastery_flavours"] == {"per_level_row": 8, "spicy_above": 1000.0, "sweet_meal": 73,
                                                    "sweet_above": 75.0, "smoky_soften": 25.0, "smoky_scale": 250.0}
-    assert len(records["cooking_mastery_texts"]["texts"]) == 6
+    assert len(entries(table(records, "cooking_mastery_texts"), "texts")) == 6
 
 
 def test_a_flavours_text_drops_the_clause_reading_the_players_progress() -> None:

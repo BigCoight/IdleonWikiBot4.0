@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.divinity_blessing_scale import DIVINITY_BLESSING_SCALE
-from idleonwikibot.facts.world5.divinity_blessings import DIVINITY_BLESSINGS
+from idleonwikibot.facts.world_5.divinity.divinity_blessing_scale import (
+    DIVINITY_BLESSING_SCALE,
+)
+from idleonwikibot.facts.world_5.divinity.divinity_blessings import DIVINITY_BLESSINGS
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod
 from idleonwikibot.repos._core.base import Repository

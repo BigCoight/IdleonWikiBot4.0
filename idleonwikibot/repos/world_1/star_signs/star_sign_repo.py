@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.misc.star_sign_drops import STAR_SIGN_DROPS
-from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
-from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
+from idleonwikibot.facts.world_1.star_signs.star_sign_drops import STAR_SIGN_DROPS
+from idleonwikibot.facts.world_1.star_signs.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.facts.world_1.star_signs.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.models.world_1.star_signs.star_sign import StarSign
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

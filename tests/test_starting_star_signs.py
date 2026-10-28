@@ -11,17 +11,19 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_1.star_signs.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.star_signs.star_sign_repo import StarSignRepo
 
 SIGNS = 'a.engine.getGameAttribute("StarSignsUnlocked")'
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(STARTING_STAR_SIGNS.read(parse(source).root_node, source))
+    return table(STARTING_STAR_SIGNS.read(parse(source).root_node, source))
 
 
 def test_the_signs_unlocked_for_a_player_with_none() -> None:

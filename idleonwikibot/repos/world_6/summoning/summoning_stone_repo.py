@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
+from idleonwikibot.facts.world_6.summoning.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models.world_6.summoning.summoning_stone import SummoningStone
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes

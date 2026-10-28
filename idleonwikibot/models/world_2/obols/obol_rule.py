@@ -10,7 +10,7 @@ class ObolRule(Model):
     """One obol's combining odds and costs, and the fragments it breaks into.
 
     All of it follows from the obol's ``ID`` (its tier) and ``sellPrice``
-    through the game's rules (:mod:`facts.misc.obol_rules`).
+    through the game's rules (:mod:`facts.world_2.obols.obol_rules`).
     """
 
     item: str

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.poppy_bonuses import POPPY_BONUSES
+from idleonwikibot.facts.world_2.poppy.poppy_bonuses import POPPY_BONUSES
 from idleonwikibot.models.world_2.poppy.poppy_bonus import PoppyBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

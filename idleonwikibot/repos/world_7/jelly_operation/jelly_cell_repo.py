@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
+from idleonwikibot.facts.world_7.jelly_operation.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world_7.jelly_operation.jelly_screen import JELLY_SCREEN
 from idleonwikibot.models.world_7.jelly_operation.jelly_cell import JellyCell
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

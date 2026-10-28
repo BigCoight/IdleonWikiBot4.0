@@ -478,9 +478,9 @@ for a fact whose values are in several parts of the code.
 
 ### Save
 
-Choose **equality chain, read by key**, give the fact a name (`tower_base_costs`), a system (`world3`) and one line
+Choose **equality chain, read by key**, give the fact a name (`tower_base_costs`), a place (`Construction`) and one line
 saying what it is, then press **Save the declaration and its test**. It writes
-`idleonwikibot/facts/world3/tower_base_costs.py` and
+`idleonwikibot/facts/world_3/construction/tower_base_costs.py` and
 `tests/test_fact_tower_base_costs.py`. Run the test, then run `extract
 --facts-only` for the build so the new fact reaches its sections:
 
@@ -520,7 +520,7 @@ then marked on `/facts/code`. **No regex over the bundle**, nor a tree-sitter
 `#match?` predicate: `tests/test_no_regex_over_source.py` fails on one, and its
 allow-list names the few uses on a value the tree already isolated.
 
-A hand reader goes in `idleonwikibot/facts/<system>/<name>.py`, beside the
+A hand reader goes in `idleonwikibot/facts/<place>/<name>.py`, beside the
 shape-declared facts, as a function that takes the pointed node and the bundle
 and returns the record. `new-fact` drafts one from a string the code holds
 once (**Tools -> Commands -> new-fact**, or "Draft a fact" beside new code on the
@@ -539,7 +539,7 @@ the closest existing reader. A **screen that fills
 a text's `$` place by place** (the Sushi Station's upgrades, the Compass, Mr
 Minehead) is declared with the `Fills` shape in `facts/shapes/fills.py`. That
 is a few lines of declaration (see
-`facts/world7/sushi_upgrade_fills.py`), not a hand reader; `/capture` offers it
+`facts/world_7/sushi_station/sushi_upgrade_fills.py`), not a hand reader; `/capture` offers it
 as **screen fills** where the selection tests the screen's term.
 
 ## 5. Finding things: `/find` and `/catalogue`

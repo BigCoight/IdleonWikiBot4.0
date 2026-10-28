@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
+from idleonwikibot.facts.world_3.construction.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.models.world_3.construction.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )

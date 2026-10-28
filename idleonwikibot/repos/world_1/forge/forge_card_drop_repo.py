@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any, cast
 
-from idleonwikibot.facts.world1.forge_card_drop import (
+from idleonwikibot.facts.world_1.forge.forge_card_drop import (
     FORGE_CARD_DROP,
     Card,
     ForgeCardDropRecord,

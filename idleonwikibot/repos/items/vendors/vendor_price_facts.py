@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.item.vendor_buy_price import VENDOR_BUY_PRICE
+from idleonwikibot.facts.items.vendors.vendor_buy_price import VENDOR_BUY_PRICE
 from idleonwikibot.models.items.vendors.vendor_price import VendorPrice
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

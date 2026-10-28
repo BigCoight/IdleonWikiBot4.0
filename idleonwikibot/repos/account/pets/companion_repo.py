@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.facts.misc.companion_legacy_odds import COMPANION_LEGACY_ODDS
+from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.models.account.pets.companion import Companion
 from idleonwikibot.models.account.pets.companion_pool import CompanionPool
 from idleonwikibot.repos._core.base import Repository

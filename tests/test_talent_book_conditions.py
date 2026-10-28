@@ -11,9 +11,13 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.talents.talent_book_library.talent_book_conditions import (
+    TALENT_BOOK_CONDITIONS,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.talents.talent import talent_rows
 
@@ -29,9 +33,9 @@ ISLAND = ("if(0==this._GenINFO[1]){t=1;7==t?" + DROP.format("3649200") + ":0}"
           "else if(4==this._GenINFO[1]){.011>c.randomFloat()&&" + DROP.format("3653200") + "}")
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(TALENT_BOOK_CONDITIONS.read(parse(source).root_node, source))
+    return table(TALENT_BOOK_CONDITIONS.read(parse(source).root_node, source))
 
 
 def test_a_phrase_a_kill_and_two_islands() -> None:

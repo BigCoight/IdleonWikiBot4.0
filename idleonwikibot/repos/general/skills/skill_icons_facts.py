@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
+from idleonwikibot.facts.general.skills.skill_icons import SKILL_ICONS
 from idleonwikibot.models.general.skills.skill_icons import SkillIcons
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

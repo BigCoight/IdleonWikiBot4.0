@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_class_exp import (
+    CLAMWORKS_CLASS_EXP,
+)
 from idleonwikibot.models.world_7.the_clamworks.clamworks_class_exp import (
     ClamworksClassExp,
 )

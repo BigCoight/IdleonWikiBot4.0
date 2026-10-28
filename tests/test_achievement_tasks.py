@@ -11,9 +11,11 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
+from idleonwikibot.facts.account.achievements.achievement_tasks import ACHIEVEMENT_TASKS
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.tasks.tasks import Tasks
 
@@ -22,9 +24,9 @@ LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t
         '&&w._customBlock_TaskProgress(Math.floor(t/70),7,"add",1)}')
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(ACHIEVEMENT_TASKS.read(parse(source).root_node, source))
+    return table(ACHIEVEMENT_TASKS.read(parse(source).root_node, source))
 
 
 def test_the_count_its_block_its_loop_and_its_filler() -> None:

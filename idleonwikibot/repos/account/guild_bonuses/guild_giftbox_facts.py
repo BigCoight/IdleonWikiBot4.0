@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.roll_leaf import outcome_fields
-from idleonwikibot.facts.world3.guild_giftbox import GUILD_GIFTBOX
+from idleonwikibot.facts._core.roll_leaf import outcome_fields
+from idleonwikibot.facts.account.guild_bonuses.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

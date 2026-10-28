@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.misc.scene_portals import SCENE_PORTALS
+from idleonwikibot.facts.general.maps.scene_portals import SCENE_PORTALS
 from idleonwikibot.models.general.maps.map_exit import MapExit
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.base import Repository

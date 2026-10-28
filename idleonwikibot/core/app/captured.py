@@ -27,7 +27,7 @@ from idleonwikibot.core.extract.code_literals import branch_value, text_of
 from idleonwikibot.core.extract.facts import FactNotFound, remembering
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import scan
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 from idleonwikibot.facts.shapes.trace import trace
 
 #: Where the bundle names a class: ``xb.__name__="scripts.DialogueDefinitions"``.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.gallery_bonuses import GALLERY_BONUSES
+from idleonwikibot.facts.world_7.gallery.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.models.world_7.gallery.gallery_slot_grade import GallerySlotGrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

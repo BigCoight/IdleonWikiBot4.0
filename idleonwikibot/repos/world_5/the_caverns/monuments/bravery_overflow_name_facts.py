@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.bravery_overflow_name import BRAVERY_OVERFLOW_NAME
+from idleonwikibot.facts.world_5.the_caverns.monuments.bravery_overflow_name import (
+    BRAVERY_OVERFLOW_NAME,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name import (
     BraveryOverflowName,
 )

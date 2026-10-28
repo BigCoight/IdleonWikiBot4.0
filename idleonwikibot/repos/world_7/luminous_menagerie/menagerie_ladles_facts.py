@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.menagerie_ladles import MENAGERIE_LADLES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_ladles import (
+    MENAGERIE_LADLES,
+)
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_ladles import (
     MenagerieLadles,
 )

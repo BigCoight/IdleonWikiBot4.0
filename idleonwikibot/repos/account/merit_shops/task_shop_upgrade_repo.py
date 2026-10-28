@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
+from idleonwikibot.facts.account.merit_shops.merit_recipe_unlocks import (
+    MERIT_RECIPE_UNLOCKS,
+)
 from idleonwikibot.models.account.merit_shops.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

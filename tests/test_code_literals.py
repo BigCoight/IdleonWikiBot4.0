@@ -22,10 +22,11 @@ from idleonwikibot.core.extract.facts import (
     remembering,
 )
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.dialogue import DIALOGUE_LINES
-from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
-from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.facts.npcs.dialogue import DIALOGUE_LINES
+from idleonwikibot.facts.shapes.values import entries, rows, table
+from idleonwikibot.facts.world_1.anvil.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.facts.world_3.construction.cog_areas import COG_BOOST_AREAS
+from idleonwikibot.facts.world_6.sneaking.coral_unlocks import CORAL_UNLOCKS
 
 
 def behaviour(name: str, variable: str, methods: str) -> str:
@@ -77,7 +78,7 @@ def test_the_anvil_chain_is_read_from_its_dispatch_branch() -> None:
     # The declaration points the reader at the branch: `at=Branch(...)`.
     records, refused = read_facts(parse(source), source, (ANVIL_POINT_COSTS,))
     assert refused == {}
-    assert [step["value"] for step in records["anvil_point_costs"]["steps"]] == [
+    assert [step["value"] for step in rows(table(records, "anvil_point_costs"), "steps")] == [
         "Grasslands1",
         "Jungle1",
     ]
@@ -137,7 +138,7 @@ def test_a_cog_area_word_is_read_through_a_folded_condition() -> None:
         'else if("row"==this._GenINFO[15])f()}',
     ).encode()
     tree = parse(source)
-    assert COG_BOOST_AREAS.read(tree.root_node, source)["areas"] == [
+    assert table(COG_BOOST_AREAS.read(tree.root_node, source))["areas"] == [
         {"word": "adjacent", "entry": 0},
         {"word": "diagonal", "entry": 1},
         {"word": "row", "entry": None},
@@ -168,13 +169,13 @@ def test_last_words_are_spoken_by_the_call_that_reads_them() -> None:
         "this._DeadDialogue[c.randomInt(0,1)]),1,2)}",
     ).encode()
     tree = parse(source)
-    found = DIALOGUE_LINES.read(tree.root_node, source)
-    assert {"speaker": "Emperor", "group": "SceneEvents_136.hit", "text": "Gotcha!"} in found["lines"]
+    found = table(DIALOGUE_LINES.read(tree.root_node, source))
+    assert {"speaker": "Emperor", "group": "SceneEvents_136.hit", "text": "Gotcha!"} in entries(found, "lines")
     assert {
         "speaker": "Emperor",
         "group": "SceneEvents_136._DeadDialogue",
         "text": "Next_time",
-    } in found["lines"]
+    } in entries(found, "lines")
     # The line with a number in it has no text to publish, and is counted.
     assert found["computed"] == [{"speaker": "Emperor", "group": "SceneEvents_136.hit"}]
 
@@ -203,9 +204,9 @@ def test_a_list_a_captured_this_reads_is_spoken_by_that_call() -> None:
         "s._KingDootSays[c.randomInt(0,0)]),4,2)}",
     ).encode()
     tree = parse(source)
-    found = DIALOGUE_LINES.read(tree.root_node, source)
-    assert [one["text"] for one in found["lines"]] == ["Huh??", "Ugh..."]
-    assert {one["group"] for one in found["lines"]} == {"SceneEvents_51._KingDootSays"}
+    found = table(DIALOGUE_LINES.read(tree.root_node, source))
+    assert [one["text"] for one in rows(found, "lines")] == ["Huh??", "Ugh..."]
+    assert {one["group"] for one in rows(found, "lines")} == {"SceneEvents_51._KingDootSays"}
 
 
 def test_a_line_joined_round_a_term_is_kept_as_its_parts() -> None:
@@ -216,7 +217,7 @@ def test_a_line_joined_round_a_term_is_kept_as_its_parts() -> None:
         'a.engine.getGameAttribute("UserInfo")[0])+",_hi!",1,2)}',
     ).encode()
     tree = parse(source)
-    found = DIALOGUE_LINES.read(tree.root_node, source)
+    found = table(DIALOGUE_LINES.read(tree.root_node, source))
     assert found["spliced"] == [{
         "speaker": "Mobile_Phone", "group": "ActorEvents_358.press",
         "parts": ["Yo_", {"term": "UserInfo[0]"}, ",_hi!"],

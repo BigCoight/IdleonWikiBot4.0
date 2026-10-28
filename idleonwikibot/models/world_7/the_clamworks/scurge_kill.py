@@ -6,7 +6,7 @@ from idleonwikibot.models._core.base import Model
 
 
 class ScurgeKill(Model):
-    """The game's rule (``facts.world7.scurge_kill``): killing the monster ``monster`` with the
+    """The game's rule (``facts.world_7.the_clamworks.scurge_kill``): killing the monster ``monster`` with the
     Scurgeworks open adds the Scurge EXP a kill gives."""
 
     monster: str

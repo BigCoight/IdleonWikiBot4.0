@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.misc.companion_food import COMPANION_FOOD
-from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.account.pets.companion_food import COMPANION_FOOD
 from idleonwikibot.models.account.pets.companion_food import CompanionFood
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

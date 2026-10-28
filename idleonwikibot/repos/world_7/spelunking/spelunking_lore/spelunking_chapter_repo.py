@@ -6,7 +6,7 @@ import math
 import re
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.facts.world7.spelunking.lore_page_read import (
+from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
     LORE_PAGE_READ,
     LorePageReadRecord,
 )
@@ -43,7 +43,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
     with no such item is reported and left out rather than published unnamed.
 
     **A read raises one bonus, and its chance depends on the stack.** The read
-    (``facts.world7.spelunking.lore_page_read``) tries the bonuses last first, each with
+    (``facts.world_7.spelunking.spelunking_lore.lore_page_read``) tries the bonuses last first, each with
     its own chance and only where the stack holds that bonus's page count, and
     takes the first bonus whenever it gets that far. So a bonus is likelier
     from a stack too small to try the ones after it; the chances are worked

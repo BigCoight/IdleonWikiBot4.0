@@ -13,11 +13,15 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, pointed
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.cost_formula import at, total
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
-from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
+from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_cost_growth import (
+    MENAGERIE_COST_GROWTH,
+)
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
@@ -211,10 +215,12 @@ REREAD = (
 ).encode()
 
 
-def _reread(code: bytes) -> dict[str, object]:
-    from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
+def _reread(code: bytes) -> dict[str, Json]:
+    from idleonwikibot.facts.world_7.jelly_operation.red_jelly_reread import (
+        RED_JELLY_REREAD,
+    )
 
-    return dict(RED_JELLY_REREAD.read(parse(code).root_node, code))
+    return table(RED_JELLY_REREAD.read(parse(code).root_node, code))
 
 
 def test_the_red_jelly_reread_is_read() -> None:
@@ -266,9 +272,9 @@ OMEGA_DROP = (
 
 
 def test_the_omega_ball_drop_is_read() -> None:
-    from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP as FACT
+    from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP as FACT
 
-    assert dict(FACT.read(parse(OMEGA_DROP).root_node, OMEGA_DROP)) == {"map": 216, "unlock": 6, "found": 626}
+    assert table(FACT.read(parse(OMEGA_DROP).root_node, OMEGA_DROP)) == {"map": 216, "unlock": 6, "found": 626}
     changed = OMEGA_DROP.replace(b'"Drop_Rarity")>', b'"Drop_Rarity")<')
     with pytest.raises(FactNotFound):
         FACT.read(parse(changed).root_node, changed)

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
+from idleonwikibot.facts.world_2.weekly_battles.weekly_digit_tasks import (
+    WEEKLY_DIGIT_TASKS,
+)
 from idleonwikibot.models.world_2.weekly_battles.weekly_digit_tasks import (
     WeeklyDigitTasks,
 )

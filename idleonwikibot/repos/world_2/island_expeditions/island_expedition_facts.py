@@ -6,8 +6,10 @@ import string
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world2.island_expeditions import ISLAND_EXPEDITIONS
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.island_expeditions.island_expeditions import (
+    ISLAND_EXPEDITIONS,
+)
 from idleonwikibot.models.world_2.island_expeditions.island_expedition import (
     IslandExpedition,
 )

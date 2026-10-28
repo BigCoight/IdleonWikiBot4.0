@@ -11,8 +11,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.talents.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
     TalentBookRepo,
@@ -22,9 +24,9 @@ MAX = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 TASKS = 'c.asNumber(a.engine.getGameAttribute("Tasks")[2][0|c.asNumber(this._GenINFO[2])][0|this._TriggerNUM])'
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(e){{{body}}}".encode()
-    return TALENT_MAX_ROUTES.read(parse(source).root_node, source)
+    return table(TALENT_MAX_ROUTES.read(parse(source).root_node, source))
 
 
 def test_the_three_routes_are_read_with_their_talent() -> None:

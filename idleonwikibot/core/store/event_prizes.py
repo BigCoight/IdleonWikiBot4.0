@@ -19,8 +19,8 @@ from pydantic import BaseModel
 
 from idleonwikibot.core.extract.facts import Fact, FactNotFound
 from idleonwikibot.core.wiki.numbers import whole_or_float
-from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
 from idleonwikibot.repos.events.event_box_facts import outcomes_of
 from idleonwikibot.repos.events.event_box_fold import fold
 from idleonwikibot.repos.events.event_minigame_prize_facts import prizes_of

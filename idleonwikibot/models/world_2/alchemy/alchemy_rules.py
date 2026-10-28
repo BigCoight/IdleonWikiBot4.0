@@ -7,7 +7,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class AlchemyRules(Model):
-    """Constants of the game's code (``facts.world2.alchemy_rules``).
+    """Constants of the game's code (``facts.world_2.alchemy.alchemy_rules``).
 
     A cauldron's next bubble needs ``unlock_fixed[N]`` of its bar while ``N``,
     the bubbles it has unlocked, is below their count, and
@@ -46,7 +46,7 @@ class AlchemyShopStep(Model):
 
 
 class AlchemyShopReward(Model):
-    """What one Liquid Shop purchase gives (``facts.world2.alchemy_shop_rewards``).
+    """What one Liquid Shop purchase gives (``facts.world_2.alchemy.alchemy_shop_rewards``).
 
     A random purchase has ``steps``: the items below each threshold of one roll
     (``below`` None for the last), alike among a step's items. A fixed one has
@@ -77,7 +77,7 @@ class AlchemyShopReward(Model):
 
 
 class AlchemyGiftBand(Model):
-    """One band of the Level Up Gift's roll (``facts.world2.level_up_gift``): its
+    """One band of the Level Up Gift's roll (``facts.world_2.alchemy.level_up_gift``): its
     items below ``below``, how one is picked, the bands it splits into, and its
     named conditions."""
 
@@ -96,7 +96,7 @@ class AlchemyGiftBand(Model):
 
 
 class AlchemyLevelUpGift(Model):
-    """The Level Up Gift bubble's drops (``facts.world2.level_up_gift``).
+    """The Level Up Gift bubble's drops (``facts.world_2.alchemy.level_up_gift``).
 
     ``bands`` in the order the roll meets them: each gives its ``items`` below
     its threshold and above the band before, under its named conditions (see

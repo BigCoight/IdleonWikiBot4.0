@@ -15,7 +15,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.tome_nametag_reset import TOME_NAMETAG_RESET
+from idleonwikibot.facts.account.tome.tome_nametag_reset import TOME_NAMETAG_RESET
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.tome.tome import Tome
 

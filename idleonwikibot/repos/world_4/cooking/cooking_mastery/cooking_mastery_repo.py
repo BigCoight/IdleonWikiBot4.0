@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world4.cooking_mastery import (
+from idleonwikibot.facts.world_4.cooking.cooking_mastery.cooking_mastery import (
     COOKING_MASTERY_FLAVOURS,
     COOKING_MASTERY_RULES,
     COOKING_MASTERY_TEXTS,

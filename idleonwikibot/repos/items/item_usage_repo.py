@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES, CauldronNamesRecord
+from idleonwikibot.facts.world_2.alchemy.cauldron_names import (
+    CAULDRON_NAMES,
+    CauldronNamesRecord,
+)
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models.items.use_kind import UseKind

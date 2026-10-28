@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS, ArmRow
+from idleonwikibot.facts.world_1.dungeons.flurbo_shop.flurbo_shop_locks import (
+    FLURBO_SHOP_LOCKS,
+    ArmRow,
+)
 from idleonwikibot.models.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop import (
     DungeonFlurboShop,
 )

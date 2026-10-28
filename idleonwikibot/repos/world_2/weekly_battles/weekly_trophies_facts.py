@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
+from idleonwikibot.facts.world_2.weekly_battles.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.world_2.weekly_battles.weekly_trophies import WeeklyTrophies
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

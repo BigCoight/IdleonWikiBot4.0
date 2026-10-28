@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.facts.world_6.sneaking.sneaking_mastery_scaling import (
+    SNEAKING_MASTERY_SCALING,
+)
 from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
     SneakingMasteryScaling,
 )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.justice_rules import JUSTICE_RULES
+from idleonwikibot.facts.world_5.the_caverns.monuments.justice_rules import JUSTICE_RULES
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import JusticeRule
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

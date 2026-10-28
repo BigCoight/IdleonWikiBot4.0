@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
+from idleonwikibot.facts.plumbing.rules.organic_labels import ORGANIC_LABELS
 from idleonwikibot.models.plumbing.rules.organic_labels import OrganicLabels
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

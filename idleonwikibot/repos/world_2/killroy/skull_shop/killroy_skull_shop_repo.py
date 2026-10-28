@@ -6,7 +6,7 @@ code tests ``"0" != column 2`` to decide whether to drop column 3, and the
 price is column 1 every time. Column 3 of an offer that drops nothing is
 ``Timecandy1``, filler the code never reads.
 
-The rest is code, read by the facts pass (``facts.misc.killroy_shop_rules``):
+The rest is code, read by the facts pass (``facts.world_2.killroy.skull_shop.killroy_shop_rules``):
 the tiers, the bonus rule, what the shop prints, and every function that uses
 a bonus. A bonus's curve is found by running the rule; how a reader uses it is
 found by running the reader's own term. **A reader that applies another figure
@@ -22,14 +22,14 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
-from idleonwikibot.facts.misc.killroy_shop_rules import (
+from idleonwikibot.facts._core.rules import GameRule, RuleBranch
+from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
     KILLROY_SHOP,
     Candy,
     KillroyShopRecord,
     Reader,
     Shown,
 )
-from idleonwikibot.facts.rules import GameRule, RuleBranch
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer import (

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.frame_rules import FRAME_RULES
+from idleonwikibot.facts.npcs.frame_rules import FRAME_RULES
 from idleonwikibot.models.npcs.frame_rules import FrameRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

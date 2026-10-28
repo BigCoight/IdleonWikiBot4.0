@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.misc.obol_rules import OBOL_RULES
-from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.obols.obol_rules import OBOL_RULES
 from idleonwikibot.models.world_2.obols.obol_rule import ObolRule
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

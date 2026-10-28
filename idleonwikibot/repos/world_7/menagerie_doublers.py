@@ -14,7 +14,9 @@ import re
 from typing import Any
 
 from idleonwikibot.core.logic import new_account
-from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_DOUBLER_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
+    MENAGERIE_DOUBLER_RULES,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
-from idleonwikibot.facts.world7.button_rules import BUTTON_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_7.the_button.button_bonuses import BUTTON_BONUSES
+from idleonwikibot.facts.world_7.the_button.button_rules import BUTTON_RULES
 from idleonwikibot.models.world_7.the_button.button_bonus import ButtonBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

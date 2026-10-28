@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.breeding_rules import BREEDING_RULES
-from idleonwikibot.facts.world7.menagerie_max_levels import (
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_4.breeding.breeding_rules import BREEDING_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_max_levels import (
     MENAGERIE_MAX_LEVELS,
     SHINY_RULE,
 )

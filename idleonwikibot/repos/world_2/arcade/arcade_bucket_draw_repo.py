@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.arcade.arcade_grants import ARCADE_GRANTS
+from idleonwikibot.facts.world_2.arcade.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.divinity_rules import DIVINITY_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_5.divinity.divinity_rules import DIVINITY_RULES
 from idleonwikibot.models.world_5.divinity.divinity_style import DivinityStyle
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

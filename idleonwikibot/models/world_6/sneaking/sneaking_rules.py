@@ -7,7 +7,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class SneakingRules(Model):
-    """Constants of ``_customBlock_Ninja`` (``facts.world6.sneaking_charm_rule``).
+    """Constants of ``_customBlock_Ninja`` (``facts.world_6.sneaking.sneaking_charm_rule``).
 
     A charm at level ``LV`` gives ``min(base + growth * LV / (LV + first_half),
     growth) + min(growth * LV / (LV + second_half), growth)``: ``min(base,

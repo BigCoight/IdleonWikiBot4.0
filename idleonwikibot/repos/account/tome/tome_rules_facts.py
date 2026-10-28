@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.misc.tome_nametag_reset import TOME_NAMETAG_RESET
-from idleonwikibot.facts.misc.tome_rules import TOME_RULES
+from idleonwikibot.facts.account.tome.tome_nametag_reset import TOME_NAMETAG_RESET
+from idleonwikibot.facts.account.tome.tome_rules import TOME_RULES
 from idleonwikibot.models.account.tome.tome_rules import (
     TomeBonusRule,
     TomeEpilogueShape,

@@ -12,7 +12,7 @@ class ConstructionCogBoostArea(Model):
     Each offset is `[dx, dy]`, added to the cog's own cell when the board is
     drawn. **The board picks the entry by the cog's area word**
     (``"adjacent" == _GenINFO[15]`` sets entry 0, and so on), so the word is
-    read from that drawing by the extract stage (``facts.world3.cog_areas``).
+    read from that drawing by the extract stage (``facts.world_3.construction.cog_areas``).
     Entries 6, 7 and 9 are picked by no word on 1.22; ``row`` and ``column``
     are drawn in code and pick no entry.
     """

@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
-from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.harvest_rules import HARVEST_RULES
+from idleonwikibot.facts._core.rules import GameRule, RuleRefused
+from idleonwikibot.facts.general.skills.harvest_rules import HARVEST_RULES
 from idleonwikibot.models.general.skills.skilling_node import SkillingNode
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

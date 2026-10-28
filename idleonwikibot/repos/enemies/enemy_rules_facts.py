@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
+from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

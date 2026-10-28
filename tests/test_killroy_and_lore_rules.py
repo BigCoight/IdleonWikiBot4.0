@@ -18,9 +18,11 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
-from idleonwikibot.facts.misc.killroy_room_rules import KILLROY_ROOM
-from idleonwikibot.facts.misc.killroy_shop_rules import KILLROY_SHOP
-from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
+from idleonwikibot.facts.world_2.killroy.killroy_room_rules import KILLROY_ROOM
+from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import KILLROY_SHOP
+from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
+    LORE_PAGE_READ,
+)
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.repos._core.rule_text import readable
 from idleonwikibot.repos._core.version import Version

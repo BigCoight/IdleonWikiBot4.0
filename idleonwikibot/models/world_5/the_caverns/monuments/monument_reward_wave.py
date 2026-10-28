@@ -9,7 +9,7 @@ from idleonwikibot.models._core.types import Count
 class MonumentRewardWave(Model):
     """Reward ``position`` of ``monument`` is first offered at ``wave``, from 1.
 
-    `facts.world5.hole.monument_reward_waves`; the reward is `MonumentReward` at
+    `facts.world_5.the_caverns.monuments.monument_reward_waves`; the reward is `MonumentReward` at
     the same monument and position.
     """
 

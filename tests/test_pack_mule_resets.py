@@ -6,7 +6,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.pack_mule_resets import PACK_MULE_RESETS
+from idleonwikibot.facts.account.pack_mule.pack_mule_resets import PACK_MULE_RESETS
 
 
 def behaviour(name: str, body: str) -> str:

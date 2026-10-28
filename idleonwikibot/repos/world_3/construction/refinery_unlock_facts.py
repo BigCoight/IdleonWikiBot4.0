@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world3.refinery_unlocks import REFINERY_UNLOCKS
+from idleonwikibot.facts.world_3.construction.refinery_unlocks import REFINERY_UNLOCKS
 from idleonwikibot.models.world_3.construction.refinery_unlock import RefineryUnlock
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

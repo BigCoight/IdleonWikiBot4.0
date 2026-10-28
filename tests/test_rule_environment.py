@@ -28,9 +28,9 @@ from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
-from idleonwikibot.facts.rule_calls import RULE_CALLS, CalledRules
-from idleonwikibot.facts.rules import RuleCalls, Rules
+from idleonwikibot.facts._core.rules import RuleCalls, Rules
+from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
+from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRules
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join

@@ -33,7 +33,7 @@ from idleonwikibot.core.extract.fact_history import load as load_history
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.update_report import UpdateReport, load_report
 from idleonwikibot.core.tools.reports.question_renderers import check_vocabulary
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 from idleonwikibot.repos._core.overrides import path_of
 
 

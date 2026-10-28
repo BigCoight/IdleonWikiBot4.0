@@ -26,7 +26,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.facts import Fact, Record, read_facts
 from idleonwikibot.core.extract.workers import worker_count
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 
 #: The longest slice counted as a read, in bytes. Long enough for the longest
 #: literal a fact takes whole -- a packed table string -- and short enough to
@@ -178,7 +178,7 @@ def trace_facts(
 def _trace_share(source: bytes, names: list[str]) -> FactReads:
     """Trace the facts named on a parse of this process's own. Run in a worker."""
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts.registry import fact_named
+    from idleonwikibot.facts._core.registry import fact_named
 
     return _trace(parse(source), source, tuple(fact_named(name) for name in names))
 

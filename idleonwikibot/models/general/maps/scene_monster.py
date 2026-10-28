@@ -10,7 +10,7 @@ class SceneMonster(Model):
     """One monster id one map's code spawns, and where the code says so.
 
     ``how`` is ``scene`` for the map's own behaviour and ``drop`` for a quest
-    item's drop handler that tests the map (`facts.misc.scene_monsters`).
+    item's drop handler that tests the map (`facts.general.maps.scene_monsters`).
     """
 
     map: Count
@@ -22,7 +22,7 @@ class SceneMonster(Model):
 
 
 class ScenePicture(Model):
-    """One picture one map's code gives an actor (`facts.misc.scene_monsters.SCENE_PICTURES`)."""
+    """One picture one map's code gives an actor (`facts.general.maps.scene_monsters.SCENE_PICTURES`)."""
 
     map: Count
     picture: str

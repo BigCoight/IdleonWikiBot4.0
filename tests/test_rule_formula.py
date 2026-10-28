@@ -23,8 +23,8 @@ from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, reads, rule_cost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
-from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.arcade_cost_rule import ARCADE_COST
+from idleonwikibot.facts._core.rules import GameRule
+from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView

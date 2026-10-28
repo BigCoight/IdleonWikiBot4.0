@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
-from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
+from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieUnlock
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes

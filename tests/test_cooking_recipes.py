@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.facts.world4.recipe_rules import RecipeRulesRecord
+from idleonwikibot.facts.world_4.cooking.recipe_rules import RecipeRulesRecord
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_4.cooking.cooking_recipe_repo import (
     CookingRecipeRepo,

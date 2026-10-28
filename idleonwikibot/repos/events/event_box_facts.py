@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES, EventBoxesRecord
-from idleonwikibot.facts.roll_leaf import outcome_fields
+from idleonwikibot.facts._core.roll_leaf import outcome_fields
+from idleonwikibot.facts.events.event_boxes import EVENT_BOXES, EventBoxesRecord
 from idleonwikibot.models.events.event_box_outcome import EventBoxOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

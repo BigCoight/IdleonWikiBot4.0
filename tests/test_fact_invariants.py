@@ -14,7 +14,7 @@ import pytest
 
 from idleonwikibot.core.extract.fact_history import History, declaration_hash, load
 from idleonwikibot.core.extract.facts import Fact
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 
 FACTS = all_facts()
 HELD = {fact.name: load(fact.name) for fact in FACTS}

@@ -11,16 +11,18 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.item.shop_task_purchases import SHOP_TASK_PURCHASES
+from idleonwikibot.facts.items.vendors.shop_task_purchases import SHOP_TASK_PURCHASES
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.tasks.tasks import Tasks
 
 
-def read(body: str) -> dict[str, object]:
+def read(body: str) -> dict[str, Json]:
     source = f"function f(){{{body}}}".encode()
-    return dict(SHOP_TASK_PURCHASES.read(parse(source).root_node, source))
+    return table(SHOP_TASK_PURCHASES.read(parse(source).root_node, source))
 
 
 def test_a_purchase_counted_toward_a_task() -> None:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.posty_notes import POSTY_NOTES
+from idleonwikibot.facts.world_7.research.posty_notes import POSTY_NOTES
 from idleonwikibot.models.world_7.research.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index

@@ -17,7 +17,7 @@ from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.trace import Trace, trace
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos._core.places import Place
 
 

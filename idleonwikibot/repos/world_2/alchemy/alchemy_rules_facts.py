@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
-from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
+from idleonwikibot.facts.world_2.alchemy.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

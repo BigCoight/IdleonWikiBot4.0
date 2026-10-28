@@ -13,11 +13,22 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
-from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
-from idleonwikibot.facts.world6.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
-from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
-from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_6.sneaking.jade_emporium.jade_emporium_prices import (
+    JADE_EMPORIUM_PRICES,
+)
+from idleonwikibot.facts.world_6.sneaking.sneaking_mastery_loot import (
+    SNEAKING_MASTERY_LOOT,
+)
+from idleonwikibot.facts.world_6.sneaking.sneaking_mastery_scaling import (
+    SNEAKING_MASTERY_SCALING,
+)
+from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_gates import (
+    SNEAKING_UPGRADE_GATES,
+)
+from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_open import (
+    SNEAKING_UPGRADE_OPEN,
+)
 from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
     SneakingMasteryScaling,
 )
@@ -138,7 +149,7 @@ def test_the_emporium_price_is_run_for_every_place() -> None:
     tree = parse(source)
     body = block_body(tree, source, "Ninja")
     assert body is not None
-    record = JADE_EMPORIUM_PRICES.read(body, source)
+    record = table(JADE_EMPORIUM_PRICES.read(body, source))
     assert record["prices"] == pytest.approx([300, 801 * 2.52, 1308 * 2.52**2])
 
 

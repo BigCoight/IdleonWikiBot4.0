@@ -29,7 +29,7 @@ class MenagerieLegendTalents(Model):
 
 
 class ResearchGridFills(Model):
-    """Constants of ``_customBlock_ResearchStuff`` (``facts.world7.research_grid_fills``).
+    """Constants of ``_customBlock_ResearchStuff`` (``facts.world_7.research.research_grid_fills``).
 
     ``dollar_scales`` maps a square to the number its ``$`` is per level; any
     other square's ``$`` follows a save. ``legend_talents`` maps a square to

@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.facts.misc.item_uses import ITEM_USES
-from idleonwikibot.facts.roll_leaf import ItemFamily, RolledNumber, outcome_fields
+from idleonwikibot.facts._core.roll_leaf import ItemFamily, RolledNumber, outcome_fields
+from idleonwikibot.facts.items.item_uses import ITEM_USES
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

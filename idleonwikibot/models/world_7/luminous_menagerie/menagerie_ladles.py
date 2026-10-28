@@ -7,7 +7,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class MenagerieLadles(Model):
-    """``facts.world7.menagerie_ladles``: each Ladle held gives ``seconds`` of Cooking a day."""
+    """``facts.world_7.luminous_menagerie.menagerie_ladles``: each Ladle held gives ``seconds`` of Cooking a day."""
 
     seconds: Numeric
 

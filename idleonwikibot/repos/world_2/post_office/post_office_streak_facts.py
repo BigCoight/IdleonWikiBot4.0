@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world2.post_office_streak import POST_OFFICE_STREAK
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.post_office.post_office_streak import POST_OFFICE_STREAK
 from idleonwikibot.models.world_2.post_office.post_office_streak import PostOfficeStreak
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.item.birthday_card import BIRTHDAY_CARD
+from idleonwikibot.facts.events.birthday_card import BIRTHDAY_CARD
 from idleonwikibot.models.events.birthday_card_drop import BirthdayCardDrop
 from idleonwikibot.models.world_1.anvil.anvil_recipe_source import RecipeSourceKind
 from idleonwikibot.repos._core.base import Repository

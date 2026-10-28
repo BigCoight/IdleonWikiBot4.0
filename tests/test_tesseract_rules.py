@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.facts.world_6.tesseract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_6.grimoire.grimoire import Grimoire
 from idleonwikibot.subjects.world_6.tesseract import tesseract

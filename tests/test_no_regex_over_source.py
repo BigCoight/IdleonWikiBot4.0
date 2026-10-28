@@ -27,7 +27,7 @@ ALLOWED: dict[tuple[str, str], str] = {
     ("core/extract/evaluate_values.py", "<module>"): "a numeric literal's text, isolated by the tree, is told hex, octal or binary",
     ("facts/shapes/offer.py", "snake"): "a fact's name is made from a hole's name, not from the bundle",
     ("facts/shapes/writer.py", "<module>"): "a declared fact's name is checked, not the bundle",
-    ("facts/world3/basic_cog_roll.py", "<module>"): "a reward's and a body's names, string literals the shape isolated, are split",
+    ("facts/world_3/construction/basic_cog_roll.py", "<module>"): "a reward's and a body's names, string literals the shape isolated, are split",
 }
 
 #: The query predicates that test a node's text with a regex.

@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
-from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
+from idleonwikibot.facts.talents.talent_book_library.library_book_max import (
+    LIBRARY_BOOK_MAX,
+)
+from idleonwikibot.facts.talents.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.talents.talent_book_library.talent_book import TalentBook

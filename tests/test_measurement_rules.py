@@ -11,7 +11,10 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world5.measurement_rules import MEASUREMENT_RULES
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_rules import (
+    MEASUREMENT_RULES,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_5.the_caverns.camp import measurement_rows
 
@@ -28,7 +31,7 @@ MULTI = ('if("MeasurementMulti"==e)return 5>m._customBlock_Holes("MeasurementQTY
 
 def test_the_rules_are_read() -> None:
     source = (LOG + QTY + MULTI).encode()
-    record = MEASUREMENT_RULES.read(parse(source).root_node, source)
+    record = table(MEASUREMENT_RULES.read(parse(source).root_node, source))
     assert record["types"] == {"0": "(log(max(L, 1)) / 2.30259)", "1": "L/14", "5": None,
                                "10": "max(0,(log(max(L, 1)) / 2.30259)-2)"}
     assert (record["below"], record["low"], record["high"], record["per"]) == (5, 18, 8, 100)

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT, History, load
-from idleonwikibot.facts.registry import all_facts
+from idleonwikibot.facts._core.registry import all_facts
 
 
 @dataclass

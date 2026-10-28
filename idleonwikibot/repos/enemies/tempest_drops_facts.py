@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
+from idleonwikibot.facts.enemies.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

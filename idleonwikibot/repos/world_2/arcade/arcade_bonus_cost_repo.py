@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import exact_levels
-from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.arcade_cost_rule import ARCADE_COST
+from idleonwikibot.facts._core.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models.world_2.arcade.arcade_bonus_cost import ArcadeBonusCost
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

@@ -284,7 +284,7 @@ def test_a_fact_the_older_code_lacks_is_new_code_and_does_not_hold() -> None:
 
 
 def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
-    from idleonwikibot.facts.registry import absent_from
+    from idleonwikibot.facts._core.registry import absent_from
 
     assert absent_from("legend_talent_names", b"var a = 1;")
     assert not absent_from("legend_talent_names", b'x = "Minehead_My_Beloved";')

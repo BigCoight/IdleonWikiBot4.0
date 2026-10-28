@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.snail_ranks import SNAIL_RANKS
+from idleonwikibot.facts.world_5.gaming.snail_ranks import SNAIL_RANKS
 from idleonwikibot.models.world_5.gaming.gaming_snail_rank import GamingSnailRank
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -12,7 +12,7 @@ class GamingSnailRankFacts(Repository[GamingSnailRank]):
     """``_customblocks.snail_ranks``, one row per snail level, keyed by the level.
 
     The names are the gaming screen's own list (see
-    :mod:`facts.world5.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
+    :mod:`facts.world_5.gaming.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
     snail's level; every level the list names is a row.
     """
     place = Place("Gaming")

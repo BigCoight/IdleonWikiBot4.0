@@ -6,7 +6,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.repos.events.event_minigame_prize_facts import wheel_chances
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
@@ -48,7 +49,7 @@ PRIZES = (
 
 def test_the_wheel_is_its_slices_and_the_slot_it_lands_in() -> None:
     source = screen(f"{SPIN},{OTHER},{PRIZES}")
-    record = EVENT_SCREEN.read(parse(source).root_node, source)
+    record = table(EVENT_SCREEN.read(parse(source).root_node, source))
     assert "selector" not in record
     assert record["wheel"] == {
         "slot": 146,
@@ -67,9 +68,9 @@ def test_the_wheel_is_its_slices_and_the_slot_it_lands_in() -> None:
 def test_a_tiers_chance_is_its_share_of_the_turn() -> None:
     # The wiki's Giftmas 2024 table: 0.0114, 0.0372, 0.1050, 0.1936, 0.2439, 0.4089.
     source = screen(f"{SPIN},{PRIZES}")
-    record = EVENT_SCREEN.read(parse(source).root_node, source)
-    [chain] = record["chains"]
-    chances = wheel_chances(chain, record["wheel"])
+    record = table(EVENT_SCREEN.read(parse(source).root_node, source))
+    [chain] = rows(record, "chains")
+    chances = wheel_chances(chain, table(record, "wheel"))
     assert chances is not None
     assert [round(one, 4) for one in chances] == [
         0.0114,

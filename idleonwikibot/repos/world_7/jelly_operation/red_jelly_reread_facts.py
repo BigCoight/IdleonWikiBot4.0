@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
+from idleonwikibot.facts.world_7.jelly_operation.red_jelly_reread import RED_JELLY_REREAD
 from idleonwikibot.models.world_7.jelly_operation.red_jelly_reread import RedJellyReread
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

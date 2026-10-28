@@ -11,6 +11,7 @@ A place's folder is ``places.folder`` in snake case (``World 5/The Caverns/The B
 - A fact module sits at the place its facts declare (``Fact(place=...)``; a fact naming
   several sits in their deepest shared folder). The shapes library (``facts/shapes``)
   stays; a reader in ``facts/shapes/one`` follows the facts importing it, as ``<name>_reader``.
+- A module of facts declaring no fact that ``core`` imports sits in ``facts/_core``.
 - A module none of these place sits at the deepest shared folder of the modules
   importing it (models count repositories as importers); with none, in ``_core``
   under its path in the layer (``repos/<package>/base.py`` -> ``repos/_core/<package>/base.py``).
@@ -181,6 +182,11 @@ def _placed(root: Path) -> tuple[dict[str, str], dict[str, Path], dict[str, str]
         for one in _imports(path, name):
             if one in files and one != name and layer_of[name] in IMPORTERS[layer_of[one]]:
                 imported_by[one].add(name)
+    # The machinery of facts (the registry, the rules model): a module declaring no fact that
+    # core reads sits in facts/_core, whichever facts import it.
+    machinery = {one for core in _files("core", root) for one in _imports(core, dotted(core, root))
+                 if layer_of.get(one) == "facts" and one not in folder}
+    folder.update(dict.fromkeys(machinery, ""))
     changed = True
     while changed:
         changed = False
@@ -257,9 +263,9 @@ def _targets(root: Path, folder: dict[str, str]) -> dict[Path, Path]:
     return targets
 
 
-def plan(root: Path = PACKAGE_ROOT, area: str | None = None) -> list[Move]:
+def plan(root: Path = PACKAGE_ROOT, area: str | None = None, layer: str | None = None) -> list[Move]:
     """Every module or package not yet in its place, and where it goes; ``area`` keeps only
-    those bound for that area's folder (or ``_core``).
+    those bound for that area's folder (or ``_core``), ``layer`` those of one layer (``facts``).
 
     Raises:
         PlanError: If two are bound for one path.
@@ -280,4 +286,6 @@ def plan(root: Path = PACKAGE_ROOT, area: str | None = None) -> list[Move]:
     if area is not None:
         wanted = CORE if area == CORE else snake(area)
         moves = [one for one in moves if one.new.split("/")[2] == wanted]
+    if layer is not None:
+        moves = [one for one in moves if one.old.split("/")[1] == layer]
     return moves

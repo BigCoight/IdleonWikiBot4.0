@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.scene_monsters import SCENE_MONSTERS
+from idleonwikibot.facts.general.maps.scene_monsters import SCENE_MONSTERS
 from idleonwikibot.models.general.maps.scene_monster import SceneMonster
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

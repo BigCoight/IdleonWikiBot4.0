@@ -22,7 +22,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.misc.talent_book_levels import TalentBookLevelsRecord
+from idleonwikibot.facts.talents.talent_book_library.talent_book_levels import (
+    TalentBookLevelsRecord,
+)
 from idleonwikibot.models.world_6.sneaking.sneaking_item import SneakingPristineCharm
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo

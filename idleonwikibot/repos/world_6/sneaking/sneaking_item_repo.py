@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
+from idleonwikibot.facts.world_6.sneaking.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_6.sneaking.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.world_6.sneaking.sneaking_item import (

@@ -1,7 +1,7 @@
 """The environment a repository's rules run in: its build, the fresh-account profile, and the save
 slots a page names.
 
-A repository runs a rule with :meth:`facts.rules.GameRule.at` over :func:`environment`, and passes
+A repository runs a rule with :meth:`facts._core.rules.GameRule.at` over :func:`environment`, and passes
 only the page's inputs; nothing else is bound by hand (``context/decisions/rule-environment.md``).
 """
 
@@ -20,8 +20,8 @@ from idleonwikibot.core.logic.rule_environment import (
     Path,
     build_profile,
 )
-from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
-from idleonwikibot.facts.rule_calls import RULE_CALLS
+from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
+from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
 from idleonwikibot.repos._core.version import Version
 

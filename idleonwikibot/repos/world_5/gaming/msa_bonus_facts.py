@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world5.msa_bonuses import MSA_BONUSES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_5.gaming.msa_bonuses import MSA_BONUSES
 from idleonwikibot.models.world_5.gaming.msa_bonus import MsaBonus
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

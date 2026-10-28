@@ -6,8 +6,8 @@ may carry what a stored model may not (the rule a page writes a formula from).""
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import exact_levels
-from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.arcade_cost_rule import ARCADE_COST
+from idleonwikibot.facts._core.rules import GameRule
+from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import CountedItem, Currency

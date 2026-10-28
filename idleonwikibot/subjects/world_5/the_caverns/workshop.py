@@ -21,7 +21,9 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.caverns_shop_cost_rules import CAVERNS_SHOP_COSTS
+from idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules import (
+    CAVERNS_SHOP_COSTS,
+)
 from idleonwikibot.models._core.types import shipped, spaced
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (

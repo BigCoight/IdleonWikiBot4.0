@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world5.hole.bell_method_odds import (
+from idleonwikibot.facts.world_5.the_caverns.the_bell.bell_method_odds import (
     BELL_METHOD_ODDS,
     BellMethodOddsRecord,
 )

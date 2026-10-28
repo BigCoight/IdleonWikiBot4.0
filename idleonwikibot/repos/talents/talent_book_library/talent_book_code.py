@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
-from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
+from idleonwikibot.facts.talents.talent_book_library.talent_book_conditions import (
+    TALENT_BOOK_CONDITIONS,
+)
+from idleonwikibot.facts.world_2.alchemy.liquid_shop_book_levels import (
+    LIQUID_SHOP_BOOK_LEVELS,
+)
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.talents.talent_book_library.talent_book import (

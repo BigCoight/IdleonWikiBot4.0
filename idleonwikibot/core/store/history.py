@@ -54,11 +54,11 @@ from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
-from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
-from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
-from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
-from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS
-from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES
+from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
+from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_pet_gambles import EVENT_PET_GAMBLES
+from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS
 
 #: The folder under ``exported/``.
 FOLDER = "history"

@@ -27,9 +27,9 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
-from idleonwikibot.facts.world7.clamworks_cost_rules import CLAMWORKS_COST
+from idleonwikibot.facts._core.rules import GameRule
+from idleonwikibot.facts.world_7.the_clamworks.clam_value_rules import CLAM_VALUE_RULES
+from idleonwikibot.facts.world_7.the_clamworks.clamworks_cost_rules import CLAMWORKS_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
 from idleonwikibot.overrides.constants import wiki_choice

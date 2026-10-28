@@ -9,7 +9,7 @@ import pytest
 
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import run
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import (

@@ -15,7 +15,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
+from idleonwikibot.facts.shapes.values import entries, table
+from idleonwikibot.facts.world_7.coral_reef.coral_rules import CORAL_RULES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.world_7.coral_reef.coral_reef import CoralReef
 
@@ -54,20 +55,20 @@ def code(fifth: str) -> bytes:
 
 def test_the_rules_are_read() -> None:
     source = code(f"{LV}/(40+{LV})*100")
-    record = CORAL_RULES.read(parse(source).root_node, source)
+    record = table(CORAL_RULES.read(parse(source).root_node, source))
     assert record["kid_level_growth"] == [1.1, 1.25, 1.1, 1.1, 1.1, 1.1, 1.13, 1.13, 1.13, 1.13, 1.85, 1.85]
     assert record["kid_cost_bases"] == [1e7, 6e7, 3.6e8, 2.16e9, 1.296e10, 7.776e10, 1, 9, 121, 2197, 28561, 759375]
-    assert record["kid_bonuses"][:3] == [
+    assert entries(record, "kid_bonuses")[:3] == [
         {"kind": "linear", "per": 10.0},
         {"kind": "linear", "per": 2.0},
         {"kind": "curve", "most": 20.0, "half": 25.0},
     ]
     # The upgrades the Menagerie added: linear in a level of their own, and one curve.
-    assert len(record["kid_bonuses"]) == 12
-    assert record["kid_bonuses"][6] == {"kind": "linear", "per": 100.0}
-    assert record["kid_bonuses"][9] == {"kind": "curve", "most": 125.0, "half": 100.0}
-    assert record["kid_bonuses"][11] == {"kind": "linear", "per": 1.0}
-    assert len(record["kid_unlock_levels"]) == 14
+    assert len(entries(record, "kid_bonuses")) == 12
+    assert entries(record, "kid_bonuses")[6] == {"kind": "linear", "per": 100.0}
+    assert entries(record, "kid_bonuses")[9] == {"kind": "curve", "most": 125.0, "half": 100.0}
+    assert entries(record, "kid_bonuses")[11] == {"kind": "linear", "per": 1.0}
+    assert len(entries(record, "kid_unlock_levels")) == 14
     assert (record["kid_first_cost"], record["kid_first_chance"]) == (2e7, 0.1)
     assert (record["shrine_levels"], record["bonus_from"]) == (100.0, 200.0)
     assert record["dancing_currencies"] == ["Reef_Coral", "Vibrant_Coral"]
@@ -93,8 +94,10 @@ def test_the_reef_is_drawn_from_the_game(newest: Callable[[], Version]) -> None:
 def test_singularity_mode_is_its_own_table_and_the_transmute_is_the_games_rule(
         newest: Callable[[], Version]) -> None:
     from idleonwikibot.core.wiki.cost_formula import at
-    from idleonwikibot.facts.misc.game_math import GAME_MATH
-    from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
+    from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
+    from idleonwikibot.facts.world_7.coral_reef.coral_kid.singularity_rules import (
+        SINGULARITY_RULES,
+    )
     from idleonwikibot.repos.world_7.coral_reef.coral_kid.coral_kid_upgrade_repo import (
         CoralKidUpgradeRepo,
     )

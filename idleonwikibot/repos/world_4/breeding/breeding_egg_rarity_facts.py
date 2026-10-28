@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.breeding_rules import BREEDING_RULES
-from idleonwikibot.facts.world7.egg_rules import EGG_RULES
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_4.breeding.breeding_rules import BREEDING_RULES
+from idleonwikibot.facts.world_4.breeding.egg_rules import EGG_RULES
 from idleonwikibot.models.world_4.breeding.breeding_egg_rarity import BreedingEggRarity
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

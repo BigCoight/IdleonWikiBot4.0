@@ -11,8 +11,12 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
+from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.talents.talent_book_library.library_book_max import (
+    LIBRARY_BOOK_MAX,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.talents.talent_book_library.talent_book_repo import (
     TalentBookRepo,
@@ -25,9 +29,9 @@ SUM = ('125+m._customBlock_Sailing("ArtifactBonus",21,0)+m._customBlock_Summonin
        '*c.asNumber(a.engine.getGameAttribute("Tasks")[2][2][2]))')
 
 
-def read(total: str) -> dict[str, object]:
+def read(total: str) -> dict[str, Json]:
     source = f'function f(e){{return"maxBookLv"==e?Math.round({total}):0}}'.encode()
-    return dict(LIBRARY_BOOK_MAX.read(parse(source).root_node, source))
+    return table(LIBRARY_BOOK_MAX.read(parse(source).root_node, source))
 
 
 def test_each_term_is_read_with_what_it_reads() -> None:

@@ -1,6 +1,6 @@
 """An animation's frames as the game shows them, where its code picks frames.
 
-The frame rules (:mod:`facts.misc.frame_rules`) say where the code replaces a
+The frame rules (:mod:`facts.npcs.frame_rules`) say where the code replaces a
 frame. A GIF plays each path the code can take once, and each state in turn:
 
 - **The frames shown** are those the code can reach from frame 0, in the sheet's

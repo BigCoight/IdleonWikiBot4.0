@@ -35,7 +35,7 @@ from idleonwikibot.core.logic.run_rule import (
     run_rule,
     term_name,
 )
-from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts._core.rules import GameRule
 
 __all__ = ["level_formula", "readable"]
 

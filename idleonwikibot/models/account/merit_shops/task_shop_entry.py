@@ -47,7 +47,7 @@ class TaskShopEntry(Model):
     #: `[15]` for worlds 1 to 3). `None` for every other upgrade.
     monsters: list[str] | None = None
     #: The anvil recipe each purchase unlocks, in purchase order, as the item's
-    #: internal name (``facts.misc.merit_recipe_unlocks``). `None` for a row
+    #: internal name (``facts.account.merit_shops.merit_recipe_unlocks``). `None` for a row
     #: that unlocks none.
     recipes: list[str] | None = None
 

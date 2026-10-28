@@ -12,8 +12,12 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.upgrade_vault_hints import UPGRADE_VAULT_HINTS
+from idleonwikibot.facts.account.upgrade_vault.upgrade_vault_hints import (
+    UPGRADE_VAULT_HINTS,
+)
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 
@@ -21,9 +25,9 @@ FIRST = 'this._DT1="These_talent_points_are_just_for_the_1st_Tab."'
 CLASS = 'a.engine.getGameAttribute("CharacterClass")'
 
 
-def read(arms: str) -> dict[str, object]:
+def read(arms: str) -> dict[str, Json]:
     source = f'function f(e){{if(this._DT1="none",e.setFont(c.getFont(109)),{arms},"none"!=this._DT1)g()}}'.encode()
-    return UPGRADE_VAULT_HINTS.read(parse(source).root_node, source)
+    return table(UPGRADE_VAULT_HINTS.read(parse(source).root_node, source))
 
 
 def test_each_arm_gives_its_row_its_hint() -> None:
@@ -36,19 +40,19 @@ def test_each_arm_gives_its_row_its_hint() -> None:
 def test_an_arm_testing_several_rows_gives_each_its_hint() -> None:
     record = read(f'1==this._GenINFO[166]&&({FIRST}),14==this._GenINFO[166]||20==this._GenINFO[166]?'
                   f'this._DT1="Pow":this._DT1=this._DT1')
-    assert record["hints"]["14"] == ["Pow"]
-    assert record["hints"]["20"] == ["Pow"]
+    assert table(record, "hints")["14"] == ["Pow"]
+    assert table(record, "hints")["20"] == ["Pow"]
 
 
 def test_an_arm_testing_the_class_gives_one_hint_per_class() -> None:
     record = read(f'1==this._GenINFO[166]&&({FIRST}),4==this._GenINFO[166]&&(6>{CLASS}?this._DT1="Beginner":'
                   f'18>{CLASS}?this._DT1="Warrior":this._DT1="Mage")')
-    assert record["hints"]["4"] == ["Beginner", "Warrior", "Mage"]
+    assert table(record, "hints")["4"] == ["Beginner", "Warrior", "Mage"]
 
 
 def test_filler_is_no_hint() -> None:
     record = read(f'1==this._GenINFO[166]&&({FIRST}),999==this._GenINFO[166]&&(this._DT1="filler")')
-    assert "999" not in record["hints"]
+    assert "999" not in table(record, "hints")
 
 
 def test_two_arms_on_one_row_are_refused() -> None:

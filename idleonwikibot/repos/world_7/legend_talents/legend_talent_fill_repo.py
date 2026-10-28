@@ -9,7 +9,9 @@ from idleonwikibot.core.logic.run_rule import (
     player_state,
     run_rule,
 )
-from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
+from idleonwikibot.facts.world_7.legend_talents.legend_talent_fills import (
+    LEGEND_TALENT_FILLS,
+)
 from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
     LegendTalentFill,
 )

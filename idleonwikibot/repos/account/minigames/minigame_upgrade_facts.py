@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.minigame_upgrades import MINIGAME_UPGRADES
+from idleonwikibot.facts.account.minigames.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.models.account.minigames.minigame_upgrade import MinigameUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

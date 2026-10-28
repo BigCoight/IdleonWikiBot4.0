@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.item.shop_task_purchases import SHOP_TASK_PURCHASES
+from idleonwikibot.facts.items.vendors.shop_task_purchases import SHOP_TASK_PURCHASES
 from idleonwikibot.models.items.vendors.shop_task_purchase import ShopTaskPurchase
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.dialogue import DIALOGUE_LINES, Part
+from idleonwikibot.facts.npcs.dialogue import DIALOGUE_LINES, Part
 from idleonwikibot.models.npcs.dialogue_line import DialogueLine
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

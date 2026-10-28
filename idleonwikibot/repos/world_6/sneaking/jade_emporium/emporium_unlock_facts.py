@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.world6.emporium_unlocks import EMPORIUM_UNLOCKS
+from idleonwikibot.facts.world_6.sneaking.jade_emporium.emporium_unlocks import (
+    EMPORIUM_UNLOCKS,
+)
 from idleonwikibot.models.world_6.sneaking.jade_emporium.emporium_unlock import (
     EmporiumUnlock,
 )

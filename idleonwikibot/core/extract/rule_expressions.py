@@ -35,7 +35,7 @@ from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import Branch, scan
-from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts._core.rules import Rules
 
 if TYPE_CHECKING:
     from idleonwikibot.repos._core.places import Place
@@ -125,7 +125,7 @@ def rules_fact(
 
     The record is ``{"block": block, "rules": {key: branch_rule}}``: each branch with what it reads
     by kind (:mod:`core.extract.rule_reads`). The branches the rules call are stored once per build
-    (``facts/rule_calls.py``). A key that is missing refuses the whole fact: a table computed from
+    (``facts/plumbing/rules/rule_calls.py``). A key that is missing refuses the whole fact: a table computed from
     half its rules would be published as whole.
 
     Args:

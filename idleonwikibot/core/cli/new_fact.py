@@ -38,7 +38,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
-    from idleonwikibot.facts.registry import all_facts
+    from idleonwikibot.facts._core.registry import all_facts
 
     archive = Archive(args.archive_root)
     try:

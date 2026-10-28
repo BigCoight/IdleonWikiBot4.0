@@ -17,8 +17,8 @@ from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Cases, Chance, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import table
-from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts.world_1.anvil.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
 
 #: The Tiny Cog roll as 1.23 writes it, cut to the function that holds it.
 ROLL = (
@@ -259,7 +259,9 @@ def test_cases_reads_the_numbers_one_term_is_tested_against() -> None:
 
 
 def test_the_legend_talents_the_menagerie_names_are_read_with_their_unlock() -> None:
-    from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
+    from idleonwikibot.facts.world_7.legend_talents.legend_talent_names import (
+        LEGEND_TALENT_NAMES,
+    )
 
     code = (
         "function f(){if(0==g&&1==q._customBlock_MenagerieStuff(\"UnlockOwned\",14,0)&&"

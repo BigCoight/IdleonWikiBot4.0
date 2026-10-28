@@ -1,7 +1,7 @@
 """The rules shape: a fact whose record is game rules, each read where it is written.
 
 A rule is ``{"inputs", "statements", "expression"}``, as the subjects run it
-(:class:`~facts.rules.RuleBranch`). It is written in one of three places:
+(:class:`~facts._core.rules.RuleBranch`). It is written in one of three places:
 
 - a branch of a dispatch function (:class:`BranchRule`), as
   :func:`~core.extract.rule_expressions.branch_rule` reads it;

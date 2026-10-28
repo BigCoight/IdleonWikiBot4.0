@@ -23,7 +23,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.arcane_cost_rule import ARCANE_COST
+from idleonwikibot.facts.world_6.tesseract.arcane_cost_rule import ARCANE_COST
 from idleonwikibot.models._core.tiered_upgrade import TesseractUpgrade
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants.world_6.tesseract import NO_HIGHEST_LEVEL

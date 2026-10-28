@@ -27,7 +27,7 @@ class ForgeCardTab(Model):
 
 
 class ForgeCardDrop(Model):
-    """The game's rule (``facts.world1.forge_card_drop``).
+    """The game's rule (``facts.world_1.forge.forge_card_drop``).
 
     Taking ``bars`` finished bars out of a slot at once, more than
     :attr:`more_than_bars`, drops the tab's card when ``multiplier(level) *

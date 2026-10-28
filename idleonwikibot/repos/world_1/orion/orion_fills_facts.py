@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
+from idleonwikibot.facts.world_1.orion.orion_fills import ORION_FILLS
 from idleonwikibot.models.world_1.orion.orion_fills import OrionFills
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

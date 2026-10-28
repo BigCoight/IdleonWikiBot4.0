@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES
+from idleonwikibot.facts.world_2.alchemy.cauldron_names import CAULDRON_NAMES
 
 SCREEN = (
     'function draw(e) { -1 == this._GenINFO[72] ? (this._DummyText = "CAULDRONS", e.setFont(c.getFont(253)))'

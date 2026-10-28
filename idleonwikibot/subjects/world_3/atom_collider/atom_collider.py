@@ -28,7 +28,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.facts.world7.atom_cost_rule import ATOM_COST
+from idleonwikibot.facts.world_3.atom_collider.atom_cost_rule import ATOM_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.atom_collider.atom_rules import AtomRuleSource
 from idleonwikibot.repos._core.places import Place

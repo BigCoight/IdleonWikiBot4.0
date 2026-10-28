@@ -8,8 +8,12 @@ import pytest
 
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world5.divinity_blessing_scale import DIVINITY_BLESSING_SCALE
-from idleonwikibot.facts.world5.sailing_artifact_caps import SAILING_ARTIFACT_CAPS
+from idleonwikibot.facts.world_5.divinity.divinity_blessing_scale import (
+    DIVINITY_BLESSING_SCALE,
+)
+from idleonwikibot.facts.world_5.sailing.artifacts.sailing_artifact_caps import (
+    SAILING_ARTIFACT_CAPS,
+)
 
 CHESTS = (
     'm._customBlock_Sailing=function(e,t,i){if("MaxChests"==e)return Math.min(34,Math.round(5+'

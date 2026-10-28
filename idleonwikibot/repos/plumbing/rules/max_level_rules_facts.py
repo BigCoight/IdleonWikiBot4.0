@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
+from idleonwikibot.facts.plumbing.rules.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.models._core.max_level_rules import MaxLevelRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts

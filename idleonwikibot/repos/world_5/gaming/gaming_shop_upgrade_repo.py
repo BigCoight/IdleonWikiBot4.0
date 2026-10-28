@@ -8,7 +8,7 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.facts.world5.gaming_shop_rules import (
+from idleonwikibot.facts.world_5.gaming.gaming_shop_rules import (
     GAMING_SHOP_RULES,
     GAMING_SHOP_TEXTS,
 )

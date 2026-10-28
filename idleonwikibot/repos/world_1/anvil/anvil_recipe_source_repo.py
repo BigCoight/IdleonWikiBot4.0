@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from idleonwikibot.facts.item.anvil_recipe_unlocks import (
+from idleonwikibot.facts.world_1.anvil.anvil_recipe_unlocks import (
     ANVIL_RECIPE_UNLOCKS,
     AnvilRecipeUnlocksRecord,
 )

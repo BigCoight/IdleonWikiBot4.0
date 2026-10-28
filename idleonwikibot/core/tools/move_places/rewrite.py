@@ -125,7 +125,7 @@ def _packages(moves: Iterable[Move], root: Path) -> None:
 
 
 def _layer_word(layer: str) -> str:
-    return {"repos": "Repositories", "models": "Models", "subjects": "Subjects"}[layer]
+    return {"repos": "Repositories", "models": "Models", "subjects": "Subjects", "facts": "Facts"}[layer]
 
 
 def apply(moves: list[Move], root: Path) -> list[Path]:

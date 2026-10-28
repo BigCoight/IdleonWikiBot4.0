@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.cauldron_cost_rule import CAULDRON_COSTS
+from idleonwikibot.facts._core.rules import RuleRefused
+from idleonwikibot.facts.world_2.alchemy.cauldron_cost_rule import CAULDRON_COSTS
 from idleonwikibot.models.world_2.alchemy.alchemy_liquid_shop_cost import (
     AlchemyLiquidShopCost,
 )

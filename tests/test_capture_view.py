@@ -22,8 +22,8 @@ from idleonwikibot.facts.shapes.offer import Where, body_tree, hole_offers, offe
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import number, table
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write, written_test
-from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.tiny_cog_roll import _record
+from idleonwikibot.facts.world_1.anvil.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.facts.world_3.construction.tiny_cog_roll import _record
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.places import Place
 
@@ -79,7 +79,7 @@ def load_declaration(path: Path, name: str) -> Fact[Any]:
 
 
 def checkout(tmp_path: Path) -> Path:
-    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests").mkdir(parents=True)
     return tmp_path
 
 

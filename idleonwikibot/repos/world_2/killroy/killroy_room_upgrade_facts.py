@@ -1,7 +1,7 @@
 """Killroy's room upgrades, run from the game's own code.
 
 The facts pass reads the end-of-run choice and every read of each upgrade's
-slot (``facts.misc.killroy_room_rules``). This runs them: the runs an upgrade
+slot (``facts.world_2.killroy.killroy_room_rules``). This runs them: the runs an upgrade
 needs from the unlock rule, and its numbers from its formula with each other
 term at the value ``overrides/tables/killroy_room_upgrades.toml`` states. The
 names and pictures come from that file too; **the game names none of the
@@ -22,7 +22,7 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
-from idleonwikibot.facts.misc.killroy_room_rules import (
+from idleonwikibot.facts.world_2.killroy.killroy_room_rules import (
     KILLROY_ROOM,
     Drop,
     KillroyRoomRecord,
