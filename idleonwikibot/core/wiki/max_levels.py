@@ -101,13 +101,13 @@ def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> di
     elif "fixed" in entry:
         out["fixed"] = entry["fixed"] * times
         out["most"] = out["fixed"]
-    elif curve and curve.get("kind") == "add":
-        out["perLevel"] = curve["per"] * times
+    elif curve and curve.kind == "add" and curve.per is not None:
+        out["perLevel"] = curve.per * times
         levels = _most_levels(source, entry["repository"], entry["key"])
         out["mostLevels"] = levels
         out["most"] = None if levels is None else out["perLevel"] * levels
-    elif curve and curve.get("kind") == "decay":
-        out["approaches"] = curve["x1"] * times
+    elif curve and curve.kind == "decay" and curve.x1 is not None:
+        out["approaches"] = curve.x1 * times
         out["most"] = out["approaches"]
     elif entry.get("repository") == "GambitBonusRepo":
         gambit = source.repo(GambitBonusRepo).get(entry["key"])

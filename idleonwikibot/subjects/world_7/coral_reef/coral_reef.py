@@ -35,7 +35,7 @@ from typing import Any
 from idleonwikibot.core.wiki.animation_files import wiki_file_of
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import check, folded, geometric
-from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
@@ -90,7 +90,7 @@ PILLAR = pending(3)
 PLACEHOLDER = re.compile(r"^\w+\.\.\.$")
 
 
-def _kid_curve(bonus: Any) -> dict[str, Any] | None:
+def _kid_curve(bonus: Any) -> PerLevel | None:
     """A Coral Kid bonus as a curve: so much per level, or ``most * level / (half + level)``."""
     if bonus.kind == "linear" and bonus.per is not None:
         return curve("add", per=bonus.per)

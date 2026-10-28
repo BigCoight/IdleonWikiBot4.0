@@ -121,12 +121,12 @@ class TestOnTheLatestBuild:
 
     def test_the_data_page_carries_each_fill(self, cut_source: Source) -> None:
         upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(cut_source)}
-        assert upgrades[36]["dollarCurve"] == {"kind": "cheaper", "per": 1}
+        assert upgrades[36]["dollarCurve"].published() == {"kind": "cheaper", "per": 1}
         assert upgrades[14]["dollarValue"] == 1.5
         assert upgrades[8]["dollarReadsSave"] is True
         assert "dollarCurve" not in upgrades[41]
         sushi = sushi_station.sushi_rows(cut_source)
-        assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
+        assert sushi[0]["knowledgeCurve"].published() == {"kind": "add", "per": 20}
         assert {row["perfectedTimes"] for row in sushi} == {2}
 
 

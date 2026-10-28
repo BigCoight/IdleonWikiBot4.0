@@ -16,7 +16,10 @@ from typing import Any, Self, get_args
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.types import ItemId
 
@@ -65,6 +68,14 @@ def _made(annotation: Any, value: Any, source: Source) -> Any:
 def _published(value: Any, item_name: Callable[[str], str]) -> Any:
     if isinstance(value, Row):
         return value.published(item_name)
+    if isinstance(value, LevelCurve):
+        drawn = fitted_curve(value)
+        return None if drawn is None else drawn.published()
+    if isinstance(value, PerLevel):
+        return value.published()
+    if isinstance(value, Model):
+        # A game model a row carries whole (a rule's tests) is written as the game's facts write it.
+        return value.model_dump(by_alias=True, exclude_none=True, mode="json")
     if isinstance(value, ItemId):
         return item_name(value)
     if isinstance(value, Currency):

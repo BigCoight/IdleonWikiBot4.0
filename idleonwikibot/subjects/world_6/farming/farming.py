@@ -38,7 +38,7 @@ from __future__ import annotations
 import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead
@@ -83,11 +83,11 @@ EXOTIC_PLACEHOLDER = "NAME_MAGNI"
 EXOTIC_HALF = pending(1000)
 
 
-def exotic_curve(value: float, diminishing: bool) -> dict[str, Any]:
+def exotic_curve(value: float, diminishing: bool) -> PerLevel:
     """An Exotic upgrade's bonus curve, in the shape every per-level fill shares."""
     if diminishing:
-        return {"kind": "decay", "x1": value, "x2": EXOTIC_HALF}
-    return {"kind": "add", "per": value}
+        return curve("decay", x1=value, x2=EXOTIC_HALF)
+    return curve("add", per=value)
 
 
 def picture(name: str) -> str:

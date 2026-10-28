@@ -189,7 +189,7 @@ def _showdowns(rules: BossRules, source: Source) -> dict[str, Any] | None:
         return None
     bonuses = [
         {"text": str(bonus.bonus).replace("_", " "), "perCycle": len(bonus.awarded_at),
-         **({"curve": {**drawn, "counter": "award"}} if bonus.bonus_curve is not None
+         **({"curve": drawn.model_copy(update={"counter": "award"})} if bonus.bonus_curve is not None
             and (drawn := fitted_curve(bonus.bonus_curve)) is not None else {})}
         for _, bonus in rewards.items() if bonus.awarded_at
     ]

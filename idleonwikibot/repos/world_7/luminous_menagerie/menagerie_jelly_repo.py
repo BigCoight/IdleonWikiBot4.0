@@ -13,6 +13,7 @@ from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
     MenagerieJelly,
     MenagerieJellyPanel,
 )
+from idleonwikibot.overrides.constants.world_7.spelunking import PAGES_COLUMN
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -25,7 +26,6 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import
     MenagerieUnlockRepo,
 )
 from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
-    PAGES_COLUMN,
     SpelunkingChapterRepo,
 )
 

@@ -45,6 +45,7 @@ from collections.abc import Callable
 from types import ModuleType
 from typing import Any, ClassVar
 
+from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.part import (
     UnknownField,
@@ -189,7 +190,7 @@ class Subject(_Checks):
     def page(self) -> DataPage:
         return DataPage(
             title=self.title(),
-            text=json.dumps(self.payload(), ensure_ascii=False, indent=1) + "\n",
+            text=json.dumps(self.payload(), ensure_ascii=False, indent=1, default=_typed) + "\n",
             content_model=JSON_MODEL,
             filename=f"{self.wiki_name()}-data.json",
         )
@@ -250,3 +251,8 @@ __all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageI
            "Tabs", "discover", "expanded"]
 
 
+def _typed(value: object) -> object:
+    """A typed value a module key holds, as the data page carries it: a curve as its data."""
+    if isinstance(value, PerLevel):
+        return value.published()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

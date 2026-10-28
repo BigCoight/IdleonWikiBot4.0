@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -41,7 +41,7 @@ FILLS: dict[str, Fill] = {
 
 
 def fill_curves(source: Source, repository: str, row: dict[str, Any], at: int,
-                 held: dict[str, dict[tuple[int, ...], Any]]) -> dict[str, dict[str, Any]]:
+                 held: dict[str, dict[tuple[int, ...], Any]]) -> dict[str, PerLevel]:
     """The row's curves from its system's fill repository, by mark."""
     fill = FILLS.get(repository)
     if fill is None:
@@ -69,7 +69,7 @@ def _counter(system: System, row: dict[str, Any], slot: int | None) -> str:
 
 
 def row_curve(system: System, row: dict[str, Any], slot: int | None,
-           source: Source | None = None, text: str = "") -> dict[str, Any] | None:
+           source: Source | None = None, text: str = "") -> PerLevel | None:
     """The row's per-level curve: a scaling, or a number a level.
 
     ``a,b`` picks the path by the slot (a talent's first or second scaling).
@@ -90,21 +90,21 @@ def row_curve(system: System, row: dict[str, Any], slot: int | None,
     if isinstance(found, dict) and "kind" in found:
         held = fitted_curve(LevelCurve.model_validate(found))
         if held is not None and _counter(system, row, slot) != "level":
-            held["counter"] = _counter(system, row, slot)
+            held = held.model_copy(update={"counter": _counter(system, row, slot)})
         if held is not None and system.offset:
-            held["offset"] = system.offset
+            held = held.model_copy(update={"offset": system.offset})
         return held
     if isinstance(found, int | float) and not isinstance(found, bool) and found:
         start = _field(row, system.base, slot) if system.base else None
         base = float(start) if isinstance(start, int | float) and not isinstance(start, bool) else 0
-        made: dict[str, Any] | None = curve("add", per=float(found), base=base)
+        made: PerLevel | None = curve("add", per=float(found), base=base)
     elif isinstance(found, dict) and found.get("x1") is not None:
         func, x1, x2 = str(found.get("func", "")), float(found["x1"]), float(found.get("x2") or 0)
         made = fitted_curve(LevelCurve.of_scaling(func, x1, x2))
     else:
         return None
     if made is not None and _counter(system, row, slot) != "level":
-        made["counter"] = _counter(system, row, slot)
+        made = made.model_copy(update={"counter": _counter(system, row, slot)})
     return made
 
 

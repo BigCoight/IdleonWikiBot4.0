@@ -54,7 +54,7 @@ def _fill(one: Any) -> dict[str, Any]:
         return {}
     after = math.ceil(float(one.investment_req or 0))
     if after:
-        drawn["offset"] = -after
+        drawn = drawn.model_copy(update={"offset": -after})
     return {"fill": drawn}
 
 
@@ -189,7 +189,7 @@ class PostOffice(Subject):
             for one in box["bonuses"]:
                 # A unit the text opens with (% Fight AFK Gains) follows the number unspaced.
                 gap = "" if one["text"].startswith("%") else " "
-                after = -(one["fill"].get("offset") or 0) if one.get("fill") else 0
+                after = -one["fill"].offset if one.get("fill") else 0
                 bonuses.append({
                     "kind": "fill" if one.get("fill") else "plain", "fill": one.get("fill"),
                     "at_most": one["atMost"], "tail": gap + one["text"] if one.get("fill") else " " + one["text"],

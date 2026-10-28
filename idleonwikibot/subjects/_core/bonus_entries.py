@@ -135,8 +135,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["secondCurve"] = made
         elif made is not None:
             entry["curve"] = made
-            if made.get("kind") in GROWTH:
-                entry["growth"] = GROWTH[made["kind"]]
+            if made.kind in GROWTH:
+                entry["growth"] = GROWTH[made.kind]
         if system.brace and marked:
             entry["brace"] = system.brace
         tiers = [_number(_field(row, one.strip(), bonus.slot)) for one in system.tiers.split(",") if one.strip()]

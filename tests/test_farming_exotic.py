@@ -36,7 +36,7 @@ def test_a_row_carries_its_crop_and_curve(exotic: list[dict[str, Any]]) -> None:
     assert first["name"] == "SPROUTLUCK I"
     assert first["text"] == "}x crop evolution chance"
     assert first["cropId"] == 3
-    assert first["curve"] == {"kind": "decay", "x1": 500, "x2": 1000}
+    assert first["curve"].published() == {"kind": "decay", "x1": 500, "x2": 1000}
 
 
 def test_the_game_text_keeps_its_second_line(exotic: list[dict[str, Any]]) -> None:
@@ -52,6 +52,6 @@ def test_the_order_is_the_games(exotic: list[dict[str, Any]]) -> None:
 
 def test_one_upgrade_adds_per_level(exotic: list[dict[str, Any]]) -> None:
     # Briar Patch is the one row with column 4 at 0: value * level.
-    linear = [one["name"] for one in exotic if one["curve"]["kind"] != "decay"]
+    linear = [one["name"] for one in exotic if one["curve"].kind != "decay"]
     assert linear == ["BRIAR PATCH"]
-    assert exotic[41]["curve"] == {"kind": "add", "per": 1}
+    assert exotic[41]["curve"].published() == {"kind": "add", "per": 1}

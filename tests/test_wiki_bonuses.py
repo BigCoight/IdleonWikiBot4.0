@@ -55,9 +55,9 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
 def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
     bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
     card = System("CardRepo", "Cards", curve="bonus", counter="tier")
-    assert row_curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None) == {
-        "kind": "decay", "x1": 50, "x2": 100}
-    assert row_curve(card, {"bonus": 5}, None) == {"kind": "add", "per": 5, "counter": "tier"}
+    bubbled, carded = row_curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None), row_curve(card, {"bonus": 5}, None)
+    assert bubbled is not None and bubbled.published() == {"kind": "decay", "x1": 50, "x2": 100}
+    assert carded is not None and carded.published() == {"kind": "add", "per": 5, "counter": "tier"}
 
 
 def test_every_system_names_a_repository_once() -> None:
