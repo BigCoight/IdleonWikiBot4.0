@@ -41,6 +41,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Literal` (`facts.shapes.anchors`): A string literal in the code, by its value
 - class `Name` (`facts.shapes.anchors`): A name the compiler keeps: a block (``_customBlock_X``), a property
 - class `Prefix` (`facts.shapes.anchors`): A string literal in the code that starts with ``value``: a text whose end the game rewords from build to build
+- class `Indexed` (`facts.shapes.anchors`): A name read at one index, as the code writes it: ``HolesInfo[62]``, a list's one entry the screen reads
 - class `Screen` (`facts.shapes.anchors`): A behaviour, by what its code names: every behaviour class whose methods hold each of ``holds``
 - `screen_prototypes` (`facts.shapes.anchors`): Each behaviour prototype ``screen`` names, in the code's order
 - `screens` (`facts.shapes.anchors`): The canonical tree of each behaviour prototype ``screen`` names
@@ -52,6 +53,11 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `scopes` (`facts.shapes.anchors`): The canonical tree of each scope ``anchor`` has under ``within``, each once, a scope inside another read as part of it
 - `canonical_of` (`facts.shapes.anchors`): ``node``'s canonical tree, built once per facts pass
 - `read_wanted` (`facts.shapes.anchors`): The holes of a ``(pattern, holes)`` pair read on ``node``'s canonical tree, or None
+- class `Atom` (`facts.shapes.atoms`): One kind of test: its pattern and the holes it reads, ``fields`` laid in front of them (``{"op": "<"}``), the test's own code under ``whole`` where given, or the atom ``made`` makes of these
+- `negated` (`facts.shapes.atoms`): ``atom`` met negated: its held flag flipped, or ``{"not": [atom]}``
+- class `Atoms` (`facts.shapes.atoms`): A test read as an atom of the first of ``kinds`` that reads it; an ``&&`` of tests as ``{"all": [...]}``; any other test as ``{"code": ...}``, read by ``otherwise``
+- class `Guards` (`facts.shapes.atoms`): Every test the code passes to reach this code, outermost first, each read by ``atoms`` (a negated one negated); with ``until``, only the tests up to the first one matching that pattern, it included: the tests of one branch of a function, not the function's own
+- class `Alternatives` (`facts.shapes.atoms`): A condition of ``||``-joined parts, each read as the atoms of its ``&&``-joined tests: ``[[atom, ...], ...]``
 - `keyed_chain_around` (`facts.shapes.branches`): The first link of the keyed chain holding the code at ``start..end``
 - class `Value` (`facts.shapes.branches`): A number or a string the code writes, a whole number as an ``int``: a keyed chain's arm, which is a value or is refused
 - class `Branches` (`facts.shapes.branches`): What a ``PerBranch`` read: the terms tested, each key's reading in the code's order, and the reading for any other key (None for a dispatch)
@@ -277,6 +283,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `written_test` (`facts.shapes.writer`): The test: the matched code, read, against the values captured from it
 - class `Formula` (`facts.shapes.written`): Arithmetic, written as the bundle orders it: ``(5000 + 800 * L) * pow(1.25, L)``
 - class `Spliced` (`facts.shapes.written`): Code as the bundle writes it, spacing and all, with parts rewritten: each code matching a pattern of ``names`` is written as its name; each call of a block in ``calls`` by its template, ``{0}`` its first argument as written; ``Math.max`` is ``max``; a number in exponent form is written out (``5e3`` is ``5000``)
+- class `Written` (`facts.shapes.written`): Code as the bundle writes it, spacing collapsed and brackets around one name dropped, with each part matching a pattern of ``names`` written as its template, filled with what the part's holes read
 - class `Loop` (`facts.shapes.written`): The ``for`` loop whose body this hole is, written as a statement a rule runs: ``for(<counter's start>;<test>;<step>){<body>}``, the initializer cut to the assignment that starts its counter (the minifier folds earlier statements into it)
 - `facts.shapes.one`: a shape one fact uses, by that fact's name; not shared
 

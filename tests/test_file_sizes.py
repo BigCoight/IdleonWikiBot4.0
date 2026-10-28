@@ -88,7 +88,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/facts/events/minigames_reader.py": 588,
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 422,
-    "idleonwikibot/facts/world_5/the_caverns/monuments/justice_reader.py": 645,
     "tests/test_app_views.py": 844,
     "tests/test_archive.py": 441,
     "tests/test_archive_inputs.py": 1425,

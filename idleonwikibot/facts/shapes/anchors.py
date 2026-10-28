@@ -85,8 +85,28 @@ class Prefix:
         return isinstance(value, str) and value.startswith(self.value)
 
 
+@dataclass(frozen=True, slots=True)
+class Indexed:
+    """A name read at one index, as the code writes it: ``HolesInfo[62]``, a
+    list's one entry the screen reads."""
+
+    name: str
+    index: str
+
+    def needles(self) -> tuple[bytes, ...]:
+        return (self.name.encode(),)
+
+    def holds(self, node: Node) -> bool:
+        read = node.parent
+        subscript = read.parent if read is not None else None
+        index = subscript.child_by_field_name("index") if subscript is not None else None
+        return (Name(self.name).holds(node) and subscript is not None and subscript.type == "subscript_expression"
+                and subscript.child_by_field_name("object") == read and index is not None
+                and index.text == self.index.encode())
+
+
 #: What a shape is anchored on.
-type Anchor = Literal | Name | Prefix
+type Anchor = Literal | Name | Prefix | Indexed
 
 
 @dataclass(frozen=True, slots=True)

@@ -151,6 +151,9 @@ class Every(Around):
     one: bool = False
     #: A match whose holes refuse refuses, rather than being no row.
     strict: bool = False
+    #: The whole match read as one more hole, by its name and type: the tests
+    #: guarding it, the code before it.
+    whole: tuple[str, HoleType] | None = None
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
@@ -207,6 +210,8 @@ class Every(Around):
                     guarded = self._guarded(binding, source, root)
                     values = {name: guarded[name] if name in guarded else read_hole(self.holes[name], binding[name], source, root)
                               for name in self.holes if name in guarded or name in binding}
+                    if self.whole is not None:
+                        values[self.whole[0]] = read_hole(self.whole[1], node, source, root)
                 except HoleRefused:
                     if self.strict:
                         raise
