@@ -8,7 +8,6 @@ number above its limit, and one below it (lower the limit).
 
 from __future__ import annotations
 
-import ast
 import importlib.util
 import tomllib
 from collections import Counter
@@ -17,7 +16,7 @@ from functools import cache
 from pathlib import Path
 from types import ModuleType
 
-from idleonwikibot.core.tools.checks import constants_scan, habits, review_measure
+from idleonwikibot.core.tools.checks import constants_scan, habits, review_measure, scan
 from idleonwikibot.core.tools.checks import known_failures as known_failures_list
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
@@ -60,23 +59,18 @@ def limits() -> dict[str, int]:
 def any_per_layer(root: Path = PACKAGE_ROOT) -> Counter[str]:
     """Uses of ``Any`` per top-level folder (``core`` split by its second folder)."""
     found: Counter[str] = Counter()
-    for rel, _path, tree in habits.sources(root):
-        parts = rel.split("/")
+    for one in scan.scan(root):
+        parts = one.rel.split("/")
         layer = "/".join(parts[:2]) if parts[0] == "core" and len(parts) > 2 else parts[0]
-        found[layer] += sum(
-            1 for n in ast.walk(tree)
-            if (isinstance(n, ast.Name) and n.id == "Any") or (isinstance(n, ast.Attribute) and n.attr == "Any")
-        )
+        found[layer] += one.facts.any_uses
     return +found
 
 
 def long_functions(limit: int) -> int:
     """Functions over ``limit`` lines in the package and the tests."""
-    trees = [tree for _rel, _path, tree in habits.sources(PACKAGE_ROOT)]
-    trees += [ast.parse(path.read_text(encoding="utf-8")) for path in (REPO_ROOT / "tests").rglob("*.py")]
     return sum(
-        1 for tree in trees for n in ast.walk(tree)
-        if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef) and (n.end_lineno or n.lineno) - n.lineno + 1 > limit
+        1 for root in (PACKAGE_ROOT, REPO_ROOT / "tests") for one in scan.scan(root)
+        for function in one.facts.functions if function.span > limit
     )
 
 

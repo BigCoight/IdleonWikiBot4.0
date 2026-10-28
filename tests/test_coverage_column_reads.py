@@ -7,6 +7,8 @@ from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from idleonwikibot.core.coverage.column_reads import WHOLE, RecordingVersion, record_reads
 from idleonwikibot.repos._core.version import Version
 
@@ -66,6 +68,8 @@ def test_a_problem_is_filed_under_the_repository_building(tmp_path: Path) -> Non
     assert version.warnings == ["row 3 has no name"]
 
 
+#: Records the reads of every repository of the newest build (about 90 seconds).
+@pytest.mark.archive
 def test_the_sailing_islands_read_three_columns_of_their_box(
     newest: Callable[[], Version],
 ) -> None:
