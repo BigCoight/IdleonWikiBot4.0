@@ -43,6 +43,13 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W112:** The slowest unmarked tests in that run are subject tests (W102): `test_wiki_*`, `*_rules` of subjects, `test_declared_subjects`, each 30 to 110 s because each file builds the bonus index. The non-subject files (bonuses, code_fact_tables, map_files, max_levels, named_bonuses, screen_formulas) carry `bonus_index`.
 - **W112:** A cut that held the bonus index's result would take those 30 s away from every one of them; that is a new kind of fixture and was not built.
 - **W112:** For W102: a cut that holds the bonus index's result (`StatBonusRepo` rows) would take about 30 s from each subject test file that only reads the index. It must not be used by the files that test the bonus code itself (`test_bonuses`, `test_named_bonuses`, `test_screen_formulas`, `test_max_levels`, `test_code_fact_tables`; marked `bonus_index`), and a re-cut (`--cut-fixtures`) must follow any change to the code that builds the index.
+- **W114:** `Priced`, `Stepped`, `Join(..., into=)` (repos/_core/declared.py, combined.py): the 35 repositories `health` counts as running a rule by hand; each becomes a declaration, and its subject a `Table` over a `Combined`.
+- **W114:** `rule_reads` (core/extract/rule_reads.py): what each branch reads by kind, the row each argument picks and the slots read by number; the logic export and the app's `/facts` could show a rule's inputs from it instead of reading the code again.
+- **W114:** `GameValue` (core/logic/rule_environment.py) and `Json` (core/extract/game_values.py): every reader of a section or a fact record still typed `Any`.
+- **W114:** `Rooted` (core/extract/locate.py): code that holds a node and needs the definition finders.
+- **W114:** `affected.tests_reaching` (core/tools/checks/affected.py): the commit hook could run the tests a staged change reaches, not only the guards.
+- **W114:** `bundle_of` (core/extract/rule_reads.py) scans every dispatch once per process (about 25 s); the facts pass reads `rule_calls` in one worker, so the cost is paid once per run. A facts pass that shared one scan across workers would drop it.
+- **W114:** The two parts of task-W112 left open: `check` names the slowest tests; a cut holding the bonus index's result (about 30 s off each subject test that only reads the index) is not built.
 
 ## Hardcoded
 
@@ -89,3 +96,12 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W108:** `ratchets.toml` limits (functions over 60 lines 83, pending constants 57, ported formulas 28, hand readers 204, `Any` per folder, known failures): today's measured numbers; each moves down only.
 - **W108:** `known_failures.listed_files` reads test file names out of the list's first column: the list is grouped by hand, so the file name in a row is the only link between a failing test and its group.
 - **W112:** None added: `scan.py` holds no typed numbers (the constants guard counts them).
+- **W114:** `LOOP_LIMIT = bot_parameter(100_000)` and `QUOTED = bot_parameter(80)` in idleonwikibot/core/logic/rule_environment.py: a guard against a loop that never ends, and how much code a refusal quotes; the bot's own, nothing in the game gives them.
+- **W114:** `TUTORIAL = "Tutorial"`, `SCENE`, `AFTER_LOAD` in idleonwikibot/core/logic/rule_environment.py: the text a rule tests a scene name for, and the two terms the build's profile answers. The profile takes the build's first scene without it; a shape on the scene a finished tutorial moves the player to would read it instead.
+- **W114:** The fresh-account profile in idleonwikibot/core/logic/rule_environment.py and core/logic/new_account.py: every slot nothing names reads 0. The one-time updates a load runs also set other slots (on 1.24 `Holes[28]` filled with -1, `Menagerie[0][6] = 1`, `Research[7][10] = 3`); only `DoOnceREAL` is read from them (`one_time_updates`). Running the update chain as the profile would drop the rest.
+- **W114:** `CHECKED_LEVELS = (0, 1, 10, 50)` and `SAME = 1e-9` in idleonwikibot/core/wiki/rule_pricing.py: the levels a written price is checked against its rule at, and how close they must be; the bot's own.
+- **W114:** `KEY_PARTS = ":"` in idleonwikibot/repos/_core/declared.py: how a repository joins a row key's positions (`FountainUpgradeRepo` keys `group:index`). A convention of the repositories, written in each; a key helper on `Repository` that the declared kinds also read would drop it.
+- **W114:** `CACHE = "cache"` and `SCENES = "_scenes"` in idleonwikibot/repos/_core/rule_runs.py: the save-container verdict word and the extract's scene file; both named once.
+- **W114:** `page_inputs` in idleonwikibot/facts/world7/table_rules.py and facts/world5/hole/gambit_rules.py: the terms a page sets (`Holes[31][t][i]` as `L`, `Holes("GambitPts",777,0)` as `gambitPoints`). Declarations beside the rule, refused when the rule stops reading them; nothing in the code marks which term a screen lets the player move.
+- **W114:** `args=("index",)` on the Measurement and Villager declarations: their rules' `t` picks no section row, so which field is the argument is declared.
+- **W114:** `SLOWEST = bot_parameter(5)` in idleonwikibot/core/cli/check.py: how many slow tests a run names.
