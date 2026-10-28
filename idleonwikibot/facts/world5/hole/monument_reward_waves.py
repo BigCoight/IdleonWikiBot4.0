@@ -46,9 +46,10 @@ LAST_WAVE = 1000
 LARGEST_RANDOM = 1 - 1e-12
 #: Each roll, stored next in a slot of the run's list.
 ROLLS = Collect(
-    # Drawn again while it repeats another choice, then stored; or drawn and stored at once.
+    # Drawn again while it repeats another choice, then stored; or drawn and stored next.
     ("for ($_; $_; $_) { this._DN1 = random.randomInt(0, $roll) } this._GenINFO[$slot][$_] = this._DN1",
-     "this._DN1 = random.randomInt(0, $roll), this._GenINFO[$slot][$_] = this._DN1"),
+     "this._DN1 = random.randomInt(0, $roll), this._GenINFO[$slot][$_] = this._DN1",
+     "this._DN1 = random.randomInt(0, $roll); this._GenINFO[$slot][$_] = this._DN1"),
     holes={"roll": Readings({"expression": Raw(uncast=True),
                              "cap": Entry(Within("min($cap, $_)", {"cap": Int()}), "cap")}), "slot": Int()},
     anchor=Name("_DN1"),

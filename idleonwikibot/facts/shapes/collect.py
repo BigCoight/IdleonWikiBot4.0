@@ -151,7 +151,7 @@ class Collect:
             return []
         if not trees:
             raise FactNotFound(f"{self.anchor} is in no function of this build")
-        found: dict[tuple[int, int], Found] = {}
+        found: dict[tuple[Any, ...], Found] = {}
         refused: list[str] = []
         for one in self.alternatives():
             matched, why = candidates(pattern(one), self.holes, trees, source)
@@ -165,7 +165,10 @@ class Collect:
                         refused.append(str(error))
                         continue
                     match = Found(match.node, {**match.values, name: value}, {**match.spans, name: ((match.node.start, match.node.end),)})
-                found.setdefault((match.node.start, match.node.end), match)
+                # One entry per match: a run of statements a pattern matches twice
+                # is two, while alternatives reading the same code are one.
+                found.setdefault((match.node.start, match.node.end, *sorted(
+                    (name, spans) for name, spans in match.spans.items() if name in self.holes)), match)
         root = _root(node)
         if self.tests or self.optional or self.gathered:
             tested = {span: self._tested(match, root, source) for span, match in found.items()}
