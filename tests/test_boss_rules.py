@@ -1,6 +1,6 @@
 """The boss rules read from the game's code, and the drops each kill gives.
 
-The readers are checked on snippets written the way the minified bundle writes
+The parts are checked on snippets written the way the minified bundle writes
 them; the repositories on build 1.22.
 """
 
@@ -9,20 +9,22 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
 
 import pytest
+from bundle_snippets import behaviour
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.enemies.bosses.boss_rules_reader import (
-    _emperor_hit,
-    _fights,
-    _kills,
-    _minion_heal,
-    _round_ends,
-    _spawns,
+from idleonwikibot.facts.enemies.bosses.boss_rules import (
+    PARTS,
+    emperor_hit,
+    fights,
+    kills,
+    spawns,
 )
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models.enemies.bosses.boss_rules import (
     BossHealth,
     MeritGate,
@@ -34,12 +36,19 @@ from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
 GA = 'a.engine.getGameAttribute'
 INFO = f'{GA}("BossInfo")'
+#: A scene's health set, then the loop that sets its parts' defence.
+SETS = "for(t.gameAttributes.h.BossHP=i,i=0;100>i;)i++;"
 
 
-def read(reader: Callable[..., Any], code: str, *more: Any) -> Any:
-    """``reader`` on ``code``, parsed."""
+def parts(code: str, *names: str) -> dict[str, Json]:
+    """The fact's parts ``names`` read on ``code``, parsed."""
     source = code.encode()
-    return reader(parse(source).root_node, source, *more)
+    return table(Join({name: PARTS[name] for name in names})(parse(source).root_node, source))
+
+
+def scene(number: int, init: str, *more: str) -> str:
+    """A boss scene: its ``init``, and any other methods."""
+    return behaviour(f"SceneEvents_{number}", "ma", ",".join((f"init:function(){{var e=this;{init}}}", *more)))
 
 
 def own(boss: int, place: int, row: int | None = None) -> str:
@@ -48,105 +57,108 @@ def own(boss: int, place: int, row: int | None = None) -> str:
         f't={GA}("DNSM"),i={GA}("CustomLists").h.BossDetails[{row}][Math.round(4+c.asNumber({INFO}[{row}][0]))],'
         "t.h.BossDmgValuesZ=i;" if row is not None else ""
     )
-    return (f"s{boss}:{{init:function(){{var e=this,t=a.engine,i=c.asNumber({INFO}[{boss}][1]);"
-            f"for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;a.engine.gameAttributes.h.CurrentMap={place};{load}}}}},")
+    return scene(10 + boss, f"var t=a.engine,i=c.asNumber({INFO}[{boss}][1]);{SETS}"
+                            f"a.engine.gameAttributes.h.CurrentMap={place};{load}")
 
 
-TIMES = (
-    f"s4:{{init:function(){{var e=this;if(0=={INFO}[4][0])var t=a.engine,i=100*c.asNumber({INFO}[4][1]);"
+TIMES = scene(
+    14, f"if(0=={INFO}[4][0])var t=a.engine,i=100*c.asNumber({INFO}[4][1]);"
     f"else 1=={INFO}[4][0]?(t=a.engine,i=2500*c.asNumber({INFO}[4][1])):"
-    f"(t=a.engine,i=1e6*c.asNumber({INFO}[4][1]));for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;"
-    "a.engine.gameAttributes.h.CurrentMap=214;}},"
+    f"(t=a.engine,i=1e6*c.asNumber({INFO}[4][1]));{SETS}a.engine.gameAttributes.h.CurrentMap=214;",
 )
-FORMULA = (
-    's6:{init:function(){var e=this,t=a.engine,i=m._customBlock_Thingies("Boss6HP",0,0);'
-    "for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;a.engine.gameAttributes.h.CurrentMap=266;}}"
-)
+FORMULA_INIT = f'var t=a.engine,i=m._customBlock_Thingies("Boss6HP",0,0);{SETS}a.engine.gameAttributes.h.CurrentMap=266;'
 THINGIES = (
     'm._customBlock_Thingies=function(e,t,i){if("Boss6HP"==e)return '
     f'135e12*Math.pow(1.52,c.asNumber({GA}("OptionsListAccount")[369]));return 0}};'
 )
-DOOR = (
-    "c.getMouseX()>1&&(0==this._GeneralInfo[4][6]||1==this._GeneralInfo[4][6]||2==this._GeneralInfo[4][6]||"
-    "3==this._GeneralInfo[4][6]||4==this._GeneralInfo[4][6])&&2>c.asNumber("
-    f"{INFO}[0|c.asNumber(this._GeneralInfo[4][6])][0])&&(x=1);"
-)
+DOOR = behaviour("ActorEvents_167", "mb", "_event_BossDoor2:function(){"
+                 "c.getMouseX()>1&&(0==this._GeneralInfo[4][6]||1==this._GeneralInfo[4][6]||2==this._GeneralInfo[4][6]||"
+                 "3==this._GeneralInfo[4][6]||4==this._GeneralInfo[4][6])&&2>c.asNumber("
+                 f"{INFO}[0|c.asNumber(this._GeneralInfo[4][6])][0])&&(x=1)}}")
+FIGHT_PARTS = ("row", "row_times", "showdowns", "maps", "loads", "formulas", "raise")
 
 
-def fights_text(gap: str = "") -> str:
-    scenes = own(0, 29) + gap + own(1, 66, 1) + gap + own(2, 114, 2) + gap + own(3, 165, 2) + TIMES + FORMULA
-    return f"z={{{scenes}}};{THINGIES}{DOOR}"
+def fights_text() -> str:
+    scenes = own(0, 29) + own(1, 66, 1) + own(2, 114, 2) + own(3, 165, 2) + TIMES + scene(16, FORMULA_INIT)
+    return f"{scenes}{THINGIES}{DOOR}"
 
 
 def test_each_fight_s_health_map_damage_row_and_difficulties_are_read() -> None:
-    fights = {one["boss"]: one for one in read(_fights, fights_text())["fights"]}
-    assert [one["map"] for one in fights.values()] == [29, 66, 114, 165, 214, 266]
+    read = {table(one)["boss"]: table(one) for one in fights(parts(fights_text(), *FIGHT_PARTS))}
+    assert [one["map"] for one in read.values()] == [29, 66, 114, 165, 214, 266]
     # Amarok loads no list in its scene: the door's, its own. The Troll loads Chizoar's.
-    assert [one["damage_row"] for one in fights.values()] == [0, 1, 2, 2, 4, 5]
-    assert fights[4]["health"] == {"kind": "row_times", "times": [100.0, 2500.0, 1e6]}
-    assert fights[5]["health"] == {"kind": "showdowns", "thingy": "Boss6HP", "base": 135e12,
-                                   "ratio": 1.52, "counter": 369}
-    assert [one["difficulties"] for one in fights.values()] == [3, 3, 3, 3, 3, 1]
+    assert [one["damage_row"] for one in read.values()] == [0, 1, 2, 2, 4, 5]
+    assert read[4]["health"] == {"kind": "row_times", "times": [100.0, 2500.0, 1e6]}
+    assert read[5]["health"] == {"kind": "showdowns", "thingy": "Boss6HP", "base": 135e12,
+                                 "ratio": 1.52, "counter": 369}
+    assert [one["difficulties"] for one in read.values()] == [3, 3, 3, 3, 3, 1]
 
 
 def test_a_fight_missing_its_multiplied_scene_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="multiplied"):
-        read(_fights, fights_text().replace(TIMES, ""))
+    with pytest.raises(FactNotFound, match="row_times"):
+        fights(parts(fights_text().replace(TIMES, ""), *FIGHT_PARTS))
 
 
 def test_the_emperor_s_hit_and_the_mole_s_heal_are_read() -> None:
     hit = (
-        "z={_customEvent_Boss_HIT:function(){var t=a.engine,i=x._customBlock_PlayerHPmax()/10;"
-        f't.gameAttributes.h.dummyDamageDealt=i,9999999<{GA}("dummyDamageDealt")&&(x=1),'
-        f'i=Math.min(m._customBlock_Thingies("Boss6HP",0,0),{GA}("BossHP")+.02*m._customBlock_Thingies("Boss6HP",0,0))}}}};'
+        "_customEvent_Boss_HIT:function(){var t=a.engine,i=x._customBlock_PlayerHPmax()/10;"
+        f't.gameAttributes.h.dummyDamageDealt=i,9999999<{GA}("dummyDamageDealt")&&'
+        "(a.engine.gameAttributes.h.dummyDamageDealt=9999999),"
+        f'i=Math.min(m._customBlock_Thingies("Boss6HP",0,0),{GA}("BossHP")+.02*m._customBlock_Thingies("Boss6HP",0,0)),'
+        "t.gameAttributes.h.BossHP=i}"
     )
-    assert read(_emperor_hit, hit, "Boss6HP") == {"max_hp_divisor": 10.0, "cap": 9999999.0, "heal": 0.02}
+    read = parts(scene(16, FORMULA_INIT, hit), "showdowns", "share", "cap", "heal")
+    assert emperor_hit(read) == {"max_hp_divisor": 10.0, "cap": 9999999.0, "heal": 0.02}
     heal = (
         f'"w5b6"==this._MonsterType&&214=={GA}("CurrentMap")&&(i=1,'
-        f"c.runLater(15e3,(function(t){{if(.5<c.asNumber({GA}(\"MonsterHP\")[0]))"
+        f'c.runLater(15e3,(function(t){{if(.5<c.asNumber({GA}("MonsterHP")[0])&&1<{GA}("BossHP")){{'
         f"0=={INFO}[4][0]?(a.engine.gameAttributes.h.DummyNumber=1.5,i=a.engine,s=1):"
         f"1=={INFO}[4][0]?(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=2):"
-        "(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=3)}),this.actor));"
+        "(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=3)}}),this.actor));"
     )
-    assert read(_minion_heal, heal) == {"monster": "w5b6", "map": 214, "boss": 4, "delay": 15000.0,
-                                        "percent": [1.5, 2.0, 2.0]}
+    minion = table(parts(heal, "minion"), "minion")
+    assert (minion["monster"], minion["map"], table(minion, "heal")["delay"]) == ("w5b6", 214, 15000.0)
+    assert table(minion, "heal", "shares") == {"boss": 4, "first": 1.5, "second": 2.0, "third": 2.0}
 
 
 def test_the_map_where_a_hit_ends_the_round_is_read() -> None:
     text = (f'165=={GA}("CurrentMap")&&(n.__cast(c.engine.behaviors.getBehavior("SceneEvents_94"),zd)'
             '._STUFF[6]=-1,c.shoutToScene("_customEvent_Minigame_over"));')
-    assert read(_round_ends, text) == 165
+    assert parts(text, "round") == {"round": {"map": 165}}
 
 
-def kill(keys: list[str], crystal: str, key: str | None) -> str:
+def kill(method: str, keys: list[str], crystal: str, key: str | None) -> str:
     """One kill handler: difficulty chooses the list, three rolls, then the splices."""
-    marks = ",".join(f'a.engine.gameAttributes.h.DummyText3="{one}"' for one in keys)
+    marks = "".join(f'{n}=={INFO}[0][0]?a.engine.gameAttributes.h.DummyText3="{one}":' for n, one in enumerate(keys[:-1]))
     roll = f'x._customBlock_GenerateMonsterDrops(1,""+{GA}("DummyText3"))'
     tasks = f'c.asNumber({GA}("Tasks")[2][1][4])'
+    below = f'600>c.asNumber({GA}("OptionsListAccount")[195])'
     text = (
-        f"{marks},i._DummyList={roll},{roll},{roll};"
+        f'{marks}a.engine.gameAttributes.h.DummyText3="{keys[-1]}";i._DummyList={roll};s.push({roll}),s.push({roll});'
         f'i._DummyList3=[],i._DummyList3.push("{crystal}"),i._DummyList3.push(1),s.splice(e,0,i._DummyList3),'
-        f'(600>c.asNumber({GA}("OptionsListAccount")[195])&&{tasks}/12>c.randomFloat()&&'
+        f"({below}&&{tasks}/12>c.randomFloat()&&"
         '(i._DummyList3=[],i._DummyList3.push("PremiumGem"),i._DummyList3.push(1),s.splice(e,0,i._DummyList3)),'
-        f"{tasks}/12>c.randomFloat()+.85&&600>c.asNumber({GA}(\"OptionsListAccount\")[195])&&"
+        f"{tasks}/12>c.randomFloat()+.85&&{below}&&"
         '(i._DummyList3=[],i._DummyList3.push("PremiumGem"),i._DummyList3.push(1),s.splice(e,0,i._DummyList3)))'
     )
     if key:
         text += (f',c.asNumber({GA}("Tasks")[2][0][4])/25>c.randomFloat()&&'
                  f'(i._DummyList3=[],i._DummyList3.push("{key}"),i._DummyList3.push(1),s.splice(e,0,i._DummyList3))')
-    return text + ",e=0,t=i._DummyList.length;" + " " * 700
+    return f"{method}:function(){{{text}}}"
 
 
 def test_each_kill_s_lists_rolls_and_splices_are_read() -> None:
-    kills = read(_kills, kill(["wolfA", "wolfB", "wolfC"], "Crystal1", "Key1") + kill(["Boss6"], "Crystal6", None))
-    assert [one["monsters"] for one in kills] == [["wolfA", "wolfB", "wolfC"], ["Boss6"]]
-    assert [one["rolls"] for one in kills] == [3, 3]
-    amarok = kills[0]["splices"]
+    handlers = behaviour("ActorEvents_167", "mb", kill("_event_Boss0Death", ["wolfA", "wolfB", "wolfC"], "Crystal1", "Key1")
+                         + "," + kill("_customEvent_EmperorDed", ["Boss6"], "Crystal6", None))
+    read = [table(one) for one in kills(parts(handlers, "keys", "rolls", "splices"))]
+    assert [one["monsters"] for one in read] == [["wolfA", "wolfB", "wolfC"], ["Boss6"]]
+    assert [one["rolls"] for one in read] == [3, 3]
+    amarok = rows(read[0], "splices")
     assert [one["item"] for one in amarok] == ["Crystal1", "PremiumGem", "PremiumGem", "Key1"]
     assert "merit" not in amarok[0]
     assert amarok[1]["merit"] == {"world": 1, "index": 4, "per": 12.0, "offset": 0.0}
     assert amarok[1]["below"] == {"counter": 195, "limit": 600.0}
-    assert amarok[2]["merit"]["offset"] == 0.85
+    assert table(amarok[2], "merit")["offset"] == 0.85
     # The key's gate is its own, not the gem's before it.
     assert amarok[3]["merit"] == {"world": 0, "index": 4, "per": 25.0, "offset": 0.0}
     assert "below" not in amarok[3]
@@ -158,7 +170,7 @@ def test_world_boss_spawns_are_read_once_per_monster() -> None:
             'k._customBlock_CreateMonster("mini3a",1,2);'
             f"this._FadeRockWall2=Math.min(6,Math.max(0,Math.floor(Math.pow(c.asNumber({GA}"
             '("OptionsListAccount")[226])-3,.5)))),k._customBlock_CreateMonster("mini6a",1,2);')
-    assert read(_spawns, text) == [
+    assert spawns(parts(text, "spawns")) == [
         {"monster": "mini3a", "counter": 96, "offset": 3.0, "power": 0.55, "cap": 10},
         {"monster": "mini6a", "counter": 226, "offset": 3.0, "power": 0.5, "cap": 6},
     ]

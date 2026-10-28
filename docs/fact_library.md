@@ -136,6 +136,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Items` (`facts.shapes.inside`): Each item of a run (a block, a sequence, or the code alone) read by ``hole``, as a list in order; with ``skip``, an item it refuses is left out
 - class `Total` (`facts.shapes.inside`): The sum of the numbers ``hole`` reads (a list of them, or one): a count the code raises in several places, ``+ 1`` in one and ``+ 2`` in another reading 3
 - class `NotEmpty` (`facts.shapes.inside`): What ``hole`` reads, refused where none of its values holds anything (each a zero, an empty list or None): code that pays out, told from code beside it that pays nothing
+- class `After` (`facts.shapes.inside`): The code after this code in the function holding it, its nested functions included, as one block in the code's order (a block: a comma sequence would be matched by its last value), read by ``hole``: what the code goes on to do with a value it has just worked out (a count stored, then a monster created that many times)
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record

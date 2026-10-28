@@ -17,6 +17,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Text
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.run import BranchOf, Count, Run
+from idleonwikibot.facts.shapes.values import table
 
 SCENES = (
     'z["scripts.SceneEvents_1"]=a,a.__name__="scripts.SceneEvents_1",a.prototype=E(b.prototype,'
@@ -86,7 +87,7 @@ def test_per_branch_over_a_dispatch_reads_each_keys_branch() -> None:
     raw = code.encode()
     body = function_body(parse(raw).root_node, raw, "X")
     reader = PerBranch(dispatch=True, arm=Code())
-    assert reader(body, raw)["keys"] == {"A": "t * 2", "B": "7"}
+    assert table(reader(body, raw), "keys") == {"A": "t * 2", "B": "7"}
 
 
 def test_join_puts_each_part_under_its_name_and_names_a_refusing_part() -> None:
@@ -151,3 +152,15 @@ def test_one_of_within_and_member_of_read_a_piece_of_code() -> None:
     assert kinds.read(code("x = 7 * L").children[1]) == {"n": 7, "kind": "times"}
     inside = Within('TomeBonus($n, 0)', {"n": Int(0, 99)})
     assert inside.read(code("f(a, g(TomeBonus(6, 0)), TomeBonus(7, 0))")) == {"n": 6}
+
+
+def test_after_reads_the_code_its_function_goes_on_to_run() -> None:
+    from idleonwikibot.facts.shapes.composite import Entry, Within
+    from idleonwikibot.facts.shapes.inside import After
+
+    created = After(Entry(Within("CreateMonster($monster, $$$)", {"monster": Text()}), "monster"))
+    reader = Collect("min($cap, $_)", holes={"cap": Int()}, anchor=Name("min"), whole=("monster", created))
+    code = ('q.f=function(){k._customBlock_CreateMonster("early",1);this._N=Math.min(6,u.x);'
+            'c.runLater(9,function(){k._customBlock_CreateMonster("later",1)});k._customBlock_CreateMonster("last",1)};')
+    # The first created after the count, inside a callback the function hands on; none before it.
+    assert read(reader, code) == [{"cap": 6, "monster": "later"}]

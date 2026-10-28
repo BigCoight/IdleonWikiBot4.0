@@ -329,3 +329,36 @@ class NotEmpty(Around):
 
     def describe(self) -> str:
         return f"{self.hole.describe()}, not empty"
+
+
+def _after(node: Canon, at: int) -> list[Canon]:
+    """The largest pieces of ``node`` that start at ``at`` or later, in the code's order."""
+    if node.start >= at:
+        return [node]
+    return [piece for child in node.children if child.end > at for piece in _after(child, at)]
+
+
+@dataclass(frozen=True, slots=True)
+class After(Around):
+    """The code after this code in the function holding it, its nested functions
+    included, as one block in the code's order (a block: a comma sequence would
+    be matched by its last value), read by ``hole``: what the code
+    goes on to do with a value it has just worked out (a count stored, then a
+    monster created that many times)."""
+
+    hole: HoleType
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
+        # Imported here: the anchors read holes, which read this module.
+        from idleonwikibot.core.logic.canonical import make
+        from idleonwikibot.facts.shapes.anchors import canonical_of, scope_of
+
+        at = root.descendant_for_byte_range(node.start, node.end)
+        if at is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is in no node of the bundle")
+        later = _after(canonical_of(scope_of(at, root)), node.end)
+        start = later[0].start if later else node.end
+        return read_hole(self.hole, make("block", "", tuple(later), start, later[-1].end if later else start), source, root)
+
+    def describe(self) -> str:
+        return f"the code after, read as {self.hole.describe()}"
