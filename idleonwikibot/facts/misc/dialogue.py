@@ -28,8 +28,16 @@ what a term stands for.
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.dialogue import DialogueLines
+from typing import Any
+
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.composite import MemberOf
+from idleonwikibot.facts.shapes.holes import Code
+from idleonwikibot.facts.shapes.inside import Readings
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.payouts import Place
+from idleonwikibot.facts.shapes.sites import CallSites
+from idleonwikibot.facts.shapes.texts import Folded, Joined, MemberNames
 from idleonwikibot.models._core.base import Model
 
 
@@ -70,10 +78,72 @@ class DialogueRecord(Model):
     spliced: list[Spliced] | None = None
 
 
+#: The list an actor keeps its random last words in.
+LAST_WORDS = "_DeadDialogue"
+
+
+def _lists(pushes: list[dict[str, Any]]) -> set[tuple[str, str]]:
+    """By behaviour, the lists it fills with literal strings and nothing else."""
+    texts: dict[tuple[str, str], bool] = {}
+    for one in pushes:
+        texts[_where(one)] = texts.get(_where(one), True) and one["line"]["line"].startswith('"')             and isinstance(one["line"]["text"], str)
+    return {where for where, only_text in texts.items() if only_text}
+
+
+def _where(push: dict[str, Any]) -> tuple[str, str]:
+    return push["receiver"]["group"].split(".")[0], push["receiver"]["list"]
+
+
+def _record(parts: dict[str, Any]) -> Record:
+    """The lines said, and each list's lines said by the call that reads it.
+
+    Raises:
+        FactNotFound: If there is no dialogue call, or a behaviour keeps last
+            words no call of it speaks.
+    """
+    calls = parts["calls"]
+    pushes = [one for one in parts["pushes"] if one["receiver"]["list"].startswith("_")]
+    if not calls:
+        raise FactNotFound("no call to the dialogue box")
+    lists = _lists(pushes)
+    lines: list[dict[str, Any]] = []
+    computed: list[dict[str, Any]] = []
+    spliced: list[dict[str, Any]] = []
+    speakers: dict[tuple[str, str], str] = {}
+    for one in calls:
+        speaker, group, said = one["speaker"]["speaker"], one["speaker"]["group"], one["text"]
+        read = {(group.split(".")[0], name) for name in said["lists"]} & lists
+        if isinstance(speaker, str) and read:
+            speakers.update(dict.fromkeys(read, speaker))
+        elif isinstance(speaker, str) and isinstance(said["text"], str):
+            lines.append({"speaker": speaker, "group": group, "text": said["text"]})
+        else:
+            computed.append({"speaker": speaker if isinstance(speaker, str) else None, "group": group})
+            if isinstance(speaker, str) and said["parts"] is not None:
+                spliced.append({"speaker": speaker, "group": group, "parts": said["parts"]})
+    for where in lists - set(speakers):
+        if where[1] == LAST_WORDS:
+            raise FactNotFound(f"{where[0]} keeps {LAST_WORDS} and no call of it speaks them")
+    lines += [{"speaker": speakers[_where(one)], "group": ".".join(_where(one)), "text": one["line"]["text"]}
+              for one in pushes if _where(one) in lists and _where(one) in speakers]
+    return {"lines": lines, "computed": computed, "spliced": spliced}
+
+
 DIALOGUE_LINES = Fact(
     name="dialogue",
     at=WHOLE_FILE,
     about="every line the code hands the dialogue box, by speaker and place",
-    read=DialogueLines(),
+    read=Join(
+        {
+            "calls": CallSites("_customBlock_DialogueETC", ("speaker", "text"), {
+                "speaker": Readings({"speaker": Folded(), "group": Place()}),
+                "text": Readings({"text": Folded(), "lists": MemberNames("_"), "parts": Joined()}),
+            }),
+            # The lists the behaviours fill: one a call's text reads is spoken by it.
+            "pushes": CallSites("push", ("line",), {"line": Readings({"text": Folded(), "line": Code()})},
+                                receiver=Readings({"list": MemberOf(of="this"), "group": Place()})),
+        },
+        record=_record,
+    ),
     gives=DialogueRecord,
 )
