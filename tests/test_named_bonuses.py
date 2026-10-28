@@ -8,12 +8,17 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+import pytest
+
 from idleonwikibot.core.bonuses.resolve import bonus_terms
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.named_bonus_repo import NamedBonusRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+
+#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
+pytestmark = pytest.mark.bonus_index
 
 
 def test_every_named_bonus_has_evidence_and_a_source() -> None:

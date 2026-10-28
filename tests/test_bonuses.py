@@ -31,6 +31,10 @@ from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
 from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world_6.sneaking.sneaking_item_repo import SneakingItemRepo
 
+#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
+pytestmark = pytest.mark.bonus_index
+
+
 DNSM = 'a.engine.getGameAttribute("DNSM")'
 
 

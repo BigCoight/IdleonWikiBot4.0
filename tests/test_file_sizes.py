@@ -90,7 +90,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 456,
     "idleonwikibot/facts/shapes/one/justice.py": 645,
-    "tests/conftest.py": 410,
     "tests/test_app_views.py": 844,
     "tests/test_archive.py": 441,
     "tests/test_archive_inputs.py": 1425,

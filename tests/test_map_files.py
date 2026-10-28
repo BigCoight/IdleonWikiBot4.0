@@ -29,6 +29,9 @@ from idleonwikibot.core.extract.scene_code.animations import (
 from idleonwikibot.core.extract.scenes import read_scenes
 from idleonwikibot.core.store.archive import Archive
 
+#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
+pytestmark = pytest.mark.bonus_index
+
 
 @dataclass(frozen=True)
 class Capture:
