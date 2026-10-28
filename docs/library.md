@@ -382,6 +382,7 @@ What the package already holds, by need. Search this before writing a helper: a 
 
 ## Tests
 
+- `real_corpus` (`tests.conftest`): The label of the build the real-corpus checks read, or "no build"
 - `extracted` (`tests.conftest`): Look up one named build's sections, skipping where they are not here
 - `newest` (`tests.conftest`): The newest build extracted here, in the archive's order, unnamed: what an invariant test reads, since what it checks holds on every build
 - `newest_export` (`tests.conftest`): What `export` wrote for the newest extracted build, unnamed

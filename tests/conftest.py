@@ -13,20 +13,20 @@ from __future__ import annotations
 import json
 import shutil
 from collections.abc import Callable, Iterable, Mapping
-from functools import cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import cuts
 import pytest
 
-from idleonwikibot.core.extract.runner import MANIFEST
-from idleonwikibot.core.extract.sections import safe_filename
-from idleonwikibot.core.extract.source import GameNotFound
-from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos._core.version import Version
+
+# The pipeline's modules are imported where a fixture uses them: collecting one test
+# file pays for what that file reads (the extractor alone takes over a second to import).
+if TYPE_CHECKING:
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.wiki.source import Source
 
 
 def _built(root: Path) -> Path:
@@ -69,52 +69,21 @@ HALF_EXTRACTED = "{label} is half-extracted in this checkout, missing {what}"
 #: was missing -- and the run then reported ninety skips with nothing to act on.
 NO_BUNDLE = "the installed game could not be read"
 
-def _newest_label() -> str | None:
-    """The newest build extracted here, in the archive's order."""
-    held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
-    return held[-1] if held else None
-
-
 #: The build the real-corpus checks read: the newest extracted, its own bundle
 #: annotated against its own sections. Named here rather than in the fixture
 #: because :func:`pytest_terminal_summary` has to recognise its skip in order
 #: to say the corpus went unchecked.
-REAL_CORPUS = _newest_label() or "no build"
+def real_corpus() -> str:
+    """The label of the build the real-corpus checks read, or "no build"."""
+    from builds_held import newest_label
+
+    return newest_label() or "no build"
+
 
 #: How many missing section names a skip lists before it stops. A half-extracted
 #: build is usually missing hundreds, and a reason that prints all of them
 #: buries the summary it is part of.
 NAMED_MISSING = 3
-
-
-@cache
-def _missing_sections(directory: Path) -> tuple[str, ...]:
-    """Sections the build's own manifest claims, and its directory lacks.
-
-    **The manifest is the marker, and it is written last.** `extract` writes it
-    after every pass has run (`extract.runner.extract_all`), so a directory
-    holding one has been through the whole pipeline, and a directory without one
-    was interrupted -- whatever else is in it. That is the difference an
-    `is_dir()` test cannot see, and the reason a half-extracted build used to
-    pass as present and then fail its tests as though the data were wrong.
-
-    Only the sections the manifest recorded as `extracted` are looked for. The
-    empty and failed ones have no file by design, and expecting them would
-    report every complete build as half a build.
-
-    Cached per directory: the manifest names 719 sections and every test that
-    asks for a build asks through here.
-    """
-    manifest = directory / MANIFEST
-    if not manifest.is_file():
-        return ()
-    payload = json.loads(manifest.read_text(encoding="utf-8"))
-    return tuple(
-        str(section["name"])
-        for section in payload.get("sections", [])
-        if section.get("status") == "extracted"
-        and not (directory / f"{safe_filename(str(section['name']))}.json").is_file()
-    )
 
 
 @pytest.fixture(scope="session")
@@ -138,6 +107,8 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
+        from builds_held import MANIFEST, missing_sections
+
         directory = SECTIONS / label
         if not (directory / MANIFEST).is_file():
             # Not `directory.is_dir()`: a directory that exists and is half
@@ -145,7 +116,7 @@ def extracted() -> Callable[[str], Version]:
             # not there and fail as though the data were wrong -- the opposite
             # of what this skip is for.
             pytest.skip(NOT_EXTRACTED.format(label=label))
-        missing = _missing_sections(directory)
+        missing = missing_sections(directory)
         if missing:
             named = ", ".join(sorted(missing)[:NAMED_MISSING])
             more = len(missing) - NAMED_MISSING
@@ -168,7 +139,9 @@ def newest(extracted: Callable[..., Version]) -> Callable[[], Version]:
     invariant test reads, since what it checks holds on every build."""
 
     def look_up() -> Version:
-        label = _newest_label()
+        from builds_held import newest_label
+
+        label = newest_label()
         if label is None:
             pytest.skip(NOT_EXTRACTED.format(label="no build"))
         return extracted(label)
@@ -181,7 +154,9 @@ def newest_export(exported: Callable[[str], Path]) -> Callable[[], Path]:
     """What `export` wrote for the newest extracted build, unnamed."""
 
     def look_up() -> Path:
-        label = _newest_label()
+        from builds_held import newest_label
+
+        label = newest_label()
         if label is None:
             pytest.skip(NOT_EXPORTED.format(label="no build"))
         return exported(label)
@@ -214,6 +189,8 @@ def cut_build(cut: Callable[..., Version]) -> Version:
 @pytest.fixture(scope="module")
 def cut_source(cut: Callable[..., Version]) -> Source:
     """The cut build as a subject's `Source`."""
+    from idleonwikibot.core.wiki.source import Source
+
     return Source.for_version(cut())
 
 
@@ -229,6 +206,8 @@ def tmp_build(tmp_path: Path) -> Callable[..., Version]:
         return Version("1.00", tmp_path)
 
     return make
+
+pytest_plugins = ["marks_by_file"]
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -320,7 +299,7 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
             "    python -m idleonwikibot extract --version <label> "
             "--pak <that build's default.pak>"
         )
-    blind = missing.get(REAL_CORPUS, 0) + unread
+    blind = (missing.get(real_corpus(), 0) if missing else 0) + unread
     if blind:
         write("")
         write(f"THE REAL CORPUS WAS NOT CHECKED: {blind} test(s) skipped for it.")
@@ -358,16 +337,22 @@ def real_decipherer() -> Decipherer:
     broken import -- as "game not installed" and skip every test that depends on
     this fixture, silently, for the whole session.
     """
-    if not (SECTIONS / REAL_CORPUS / MANIFEST).is_file():
+    from idleonwikibot.core.extract.runner import MANIFEST
+    from idleonwikibot.core.extract.source import GameNotFound
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.store.archive import Archive
+
+    corpus = real_corpus()
+    if not (SECTIONS / corpus / MANIFEST).is_file():
         # Which of the two is missing, decided before the parse rather than out
         # of whatever the constructor raised. A fresh worktree lacks the
         # sections and a machine without the game lacks the bundle; one command
         # fixes each, and they are not the same command.
-        pytest.skip(NOT_EXTRACTED.format(label=REAL_CORPUS))
+        pytest.skip(NOT_EXTRACTED.format(label=corpus))
     try:
         archive = Archive()
-        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == REAL_CORPUS))
-        return Decipherer(REAL_CORPUS, bundle=bundle, sections_root=SECTIONS)
+        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == corpus))
+        return Decipherer(corpus, bundle=bundle, sections_root=SECTIONS)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip(NO_BUNDLE)
 
