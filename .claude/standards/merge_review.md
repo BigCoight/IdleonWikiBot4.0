@@ -63,6 +63,7 @@ Duplication: <each place the branch copies a pattern it found, or none>
 
 ## Keeping it this way
 
+- **No hand plumbing, enforced.** The guard refuses game code in a string, a rule fed by hand, rounding or `""` fallbacks and untyped `getattr` reads outside the machinery (`tests/test_banned_patterns.py`, cases in `banned_pattern_cases.toml`). The commit hook runs the guards on every commit in every worktree; a commit made with `--no-verify`, or a row added to any exception list, fails the merge and the branch goes back.
 - **Ratchets only move one way.** The size list, the `Any` counts, the identical-function and private-import exception lists, pending constants, ported formulas and known failures shrink; a branch that grows one fails.
 - **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure; `known-failures <junit.xml>` names the failures of a full run that the list does not. A new failure on `main` is fixed the same day or becomes the next task.
 - **The master's commits pass the same gate.** No direct commit to `main` skips the hook or the guard suite.

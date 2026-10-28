@@ -144,6 +144,8 @@ Find peers with `ListAgents`; the wiki agent is "Wiki agent".
   the maintainer's go.
 - **Publish only your own data pages** (`wiki-update --only`).
 
+NO HAND PLUMBING. The commit hook runs the guard suite on every commit; never `--no-verify`. The guard refuses game code in a string, a rule fed by hand (`bindings=`, `answered(`), `round(`/`or ""` and `getattr` outside the machinery, with today's cases listed in `tests/banned_pattern_cases.toml`. That list only shrinks: a row added to it, or to any exception list, sends the branch back. If the guard refuses something, the missing piece goes into the library; it is never moved to another file or layer.
+
 LEAN. The maintainer's usage is limited: work as leanly as possible. Fewest
 tool calls (batch checks into one script), read only the span you need, no
 unrequested extras, short reports.
