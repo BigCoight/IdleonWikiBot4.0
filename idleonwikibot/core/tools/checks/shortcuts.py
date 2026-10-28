@@ -35,13 +35,16 @@ HOMES = {
     "copied row": "the repository's row, published as it is (a Shown row for a display column)",
     "hand rule": "a declared Priced or Stepped repository (repos/_core/declared.py)",
     "declared with a build": "the kind's own build: a declared repository is its declaration alone",
+    "game table": "read from the build (a repository or a fact); a value the game holds is never typed into a table",
 }
 
 #: Game code in a string: an indexed list, a game block's call, the game's tables and scratch.
 GAME_CODE = re.compile(r"\w\[\d+\]|\b[A-Z]\w*2?\(\"|CustomLists|DNSM|getGameAttribute|OptionsListAccount")
 ROUNDING = frozenset({"round", "floor", "ceil"})
 LOOKUPS = frozenset({"repo", "get"})
-UNTYPED = frozenset({"getattr", "hasattr", "str"})
+UNTYPED = frozenset({"getattr", "hasattr", "str", "isinstance", "type"})
+#: A model read as a dict instead of through its typed fields.
+DUMPS = frozenset({"model_dump", "dict"})
 #: The kinds a repository is declared as; their build is the library's.
 DECLARED_KINDS = frozenset({"PricedRepo", "SteppedRepo", "Combined"})
 #: The calls that run a rule.
@@ -68,10 +71,21 @@ def _call(node: ast.Call, found: Counter[str]) -> None:
         found["formula"] += 1
     elif called in ROUNDING:
         found["rounding"] += 1
-    elif isinstance(node.func, ast.Name) and called in UNTYPED:
+    elif isinstance(node.func, ast.Name) and called in UNTYPED or isinstance(node.func, ast.Attribute) and called in DUMPS:
         found["untyped read"] += 1
     elif isinstance(node.func, ast.Name) and called == "pending":
         found["pending"] += 1
+
+
+def _number(node: ast.AST | None) -> bool:
+    if isinstance(node, ast.Constant):
+        return isinstance(node.value, int | float) and not isinstance(node.value, bool)
+    return isinstance(node, ast.Tuple) and bool(node.elts) and all(_number(one) for one in node.elts)
+
+
+def _hand_table(node: ast.AST) -> bool:
+    """A dict typed out by hand whose keys are the game's indexes: two or more entries keyed by numbers."""
+    return isinstance(node, ast.Dict) and len(node.keys) >= 2 and all(_number(key) for key in node.keys)
 
 
 def _expression(node: ast.AST, found: Counter[str]) -> None:
@@ -89,6 +103,8 @@ def _expression(node: ast.AST, found: Counter[str]) -> None:
         found["rounding"] += 1
     elif isinstance(node, ast.Lambda):
         found["lambda"] += 1
+    elif _hand_table(node):
+        found["game table"] += 1
 
 
 def subject_shortcuts(source: str) -> Counter[str]:
@@ -124,6 +140,11 @@ def repository_shortcuts(source: str) -> Counter[str]:
     return +found
 
 
+def table_shortcuts(source: str) -> Counter[str]:
+    """How often a module types a table of the game's values by hand."""
+    return +Counter({"game table": sum(1 for node in ast.walk(ast.parse(source)) if _hand_table(node))})
+
+
 def scan_subjects(package: Path | None = None) -> dict[str, Counter[str]]:
     """Every subject module's shortcuts, by its path under the package."""
     return _scan(package or paths.PACKAGE_ROOT, "subjects", subject_shortcuts)
@@ -131,8 +152,13 @@ def scan_subjects(package: Path | None = None) -> dict[str, Counter[str]]:
 
 def scan_repositories(package: Path | None = None) -> dict[str, Counter[str]]:
     """Every repository module's hand-run rules, by its path under the package; the kinds' own module aside."""
-    found = _scan(package or paths.PACKAGE_ROOT, "repos", repository_shortcuts)
+    found = _scan(package or paths.PACKAGE_ROOT, "repos", lambda source: repository_shortcuts(source) + table_shortcuts(source))
     return {path: kinds for path, kinds in found.items() if not path.startswith("repos/_core/")}
+
+
+def scan_models(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every model module's hand-typed game tables, by its path under the package."""
+    return _scan(package or paths.PACKAGE_ROOT, "models", table_shortcuts)
 
 
 def _scan(package: Path, folder: str, read: Callable[[str], Counter[str]]) -> dict[str, Counter[str]]:
