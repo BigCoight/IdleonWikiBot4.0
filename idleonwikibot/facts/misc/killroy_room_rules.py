@@ -33,10 +33,19 @@ pictures, so the repository names them.
 
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic import Field
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.killroy_room import KillroyRoom
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.chances import Next
+from idleonwikibot.facts.shapes.collect import Collect, Kinds
+from idleonwikibot.facts.shapes.holes import Int, Raw
+from idleonwikibot.facts.shapes.inside import Every, NotEmpty, Readings
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.payouts import DrawnDrops
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
 
@@ -83,10 +92,61 @@ class KillroyRoomRecord(Model):
     upgrades: list[Upgrade]
 
 
+#: The gated choice: its test, the slot it raises by position and the runs it counts.
+CHOICE = Pieces(
+    (
+        "if ($$$ && ($$$, $$$ && (OptionsListAccount[$runs_slot] >= $expression || $input == $always)"
+        " && $offered > $input && $$$)) { $$$, OptionsListAccount[round($input + $first_slot)] = $_,"
+        " OptionsListAccount[$runs_slot] = OptionsListAccount[$runs_slot] + 1, $$$ }",
+        "pow($input * 2, $_)",
+    ),
+    {"runs_slot": Int(), "input": Raw(), "expression": Raw(), "always": Int(), "offered": Raw(), "first_slot": Int()},
+    anchor=Name("_event_killroy"), layout={"unlock": ("input", "expression", "always")},
+)
+
+
+def _reads(shape: str, **more: Any) -> Collect:
+    """Every ``shape`` whose ``$read`` reads account slots, anywhere the account is read."""
+    slots = NotEmpty(Every("OptionsListAccount[$slot]", {"slot": Int()}, flat=True, least=0))
+    return Collect(shape, {"read": Readings({"expression": Raw(), "slots": slots})},
+                   anchor=Literal("OptionsListAccount"), least=0, spread=("read",), **more)
+
+
+#: The three shapes an upgrade's slot is read in, each with the slots it reads.
+READS = Kinds({
+    "chance": (_reads("random.randomFloat() < $read", whole=("drops", Next(DrawnDrops(), absent=[])),
+                      optional=(("$_ < OptionsListAccount[$level_slot]", {"level_slot": Int()}),)),
+               ("expression", "slots", "level_slot", "drops")),
+    "count": (_reads("floor(random.randomFloat() + $read)"), ("expression", "slots")),
+    "value": (_reads("$_.push($read)"), ("expression", "slots")),
+}, into="reads")
+
+
+def _record(parts: dict[str, Any]) -> Record:
+    """The choice, and each slot it raises with the reads of that slot, each read once.
+
+    Raises:
+        FactNotFound: If a slot the choice raises is read in none of the shapes.
+    """
+    choice, reads = parts["choice"], parts["reads"]["reads"]
+    upgrades = []
+    for slot in range(choice["first_slot"], choice["runs_slot"]):
+        found: dict[tuple[str, str], dict[str, Any]] = {}
+        for one in (one for one in reads if slot in one["slots"]):
+            found.setdefault((one["kind"], one["expression"]), {
+                "kind": one["kind"], "expression": one["expression"],
+                "needs_level": one.get("level_slot") == slot, "drops": one.get("drops", []),
+            })
+        if not found:
+            raise FactNotFound(f"room upgrade slot {slot} is read in none of the known shapes")
+        upgrades.append({"slot": slot, "reads": list(found.values())})
+    return {**choice, "upgrades": upgrades}
+
+
 KILLROY_ROOM = Fact(
     name="killroy_room",
     at=WHOLE_FILE,
     about="Killroy's room upgrades: which may be chosen, and what each slot's level does",
-    read=KillroyRoom(),
+    read=Join({"choice": CHOICE, "reads": READS}, record=_record),
     gives=KillroyRoomRecord,
 )

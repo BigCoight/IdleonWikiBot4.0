@@ -1,5 +1,6 @@
-"""Holes that read what code hands out: the items it drops, the account slots
-it raises or sets, and where it is; and what a server-held payout spends.
+"""Holes that read what code hands out: the items it drops (beside the draws
+and tests above each), the account slots it raises or sets, and where it is;
+and what a server-held payout spends.
 
 Each reads the bundle's syntax tree around the hole's code (``read_in``), through
 the helpers of :mod:`core.extract.code_literals` and :mod:`core.extract.code_reads`.
@@ -22,6 +23,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_reads import raises
+from idleonwikibot.core.extract.code_shapes import operator_of
 from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -252,3 +254,73 @@ class Box(Around):
 
     def describe(self) -> str:
         return "an item or the event's box"
+
+
+@dataclass(frozen=True, slots=True)
+class DrawnDrops(Around):
+    """What code drops through the draws and tests above each drop, as
+    ``[{"item", "item_rule", "share", "when"}]`` in the code's order: each call of
+    ``_customBlock_<block>``, its ``share`` the product of the draws it is an arm
+    of (``.5 > c.randomFloat() ? a : b`` gives each half), ``when`` the nearest
+    other test it runs under, as written (``!(test)`` in an alternative). The
+    item is a literal, or a family ``"Prefix" + c.randomInt(lo, hi)`` split evenly
+    by number; anything else is ``item_rule``, its code as written."""
+
+    block: str = "DropSomething"
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[dict[str, Any]]:
+        return self._drops(syntax_of(node, root), source, 1.0, None)
+
+    def _drops(self, node: Node | None, source: bytes, share: float, when: str | None) -> list[dict[str, Any]]:
+        if node is None:
+            return []
+        node = unwrapped(node)
+        if node.type == "sequence_expression":
+            return [drop for part in node.named_children for drop in self._drops(part, source, share, when)]
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        if node.type == "ternary_expression":
+            test = unwrapped(node.child_by_field_name("condition"))
+            then, otherwise = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
+            chance = _drawn_below(test, source)
+            if chance is not None:
+                return (self._drops(then, source, share * chance, when)
+                        + self._drops(otherwise, source, share * (1 - chance), when))
+            condition = text_of(test, source)
+            return self._drops(then, source, share, condition) + self._drops(otherwise, source, share, f"!({condition})")
+        if node.type == "binary_expression" and operator_of(node, source) == "&&" and left is not None:
+            return self._drops(right, source, share, text_of(unwrapped(left), source))
+        function, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+        if node.type == "call_expression" and function is not None and arguments is not None and arguments.named_children                 and text_of(function, source).endswith(f"_customBlock_{self.block}"):
+            return _dropped_items(arguments.named_children[0], source, share, when)
+        return []
+
+    def describe(self) -> str:
+        return f"the {self.block} calls under their draws"
+
+
+def _drawn_below(test: Node, source: bytes) -> float | None:
+    """``p`` of a test ``p > c.randomFloat()``; None for another test."""
+    left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
+    if test.type != "binary_expression" or operator_of(test, source) != ">" or left is None or right is None:
+        return None
+    if not text_of(unwrapped(right), source).endswith(".randomFloat()") or unwrapped(left).type != "number":
+        return None
+    return float(literal(left, source))
+
+
+def _dropped_items(name: Node, source: bytes, share: float, when: str | None) -> list[dict[str, Any]]:
+    """The item a drop names: a literal, a numbered family split evenly, or the code that names it."""
+    name = unwrapped(name)
+    if name.type == "string":
+        return [{"item": literal(name, source), "item_rule": None, "share": share, "when": when}]
+    prefix, suffix = name.child_by_field_name("left"), name.child_by_field_name("right")
+    if name.type == "binary_expression" and operator_of(name, source) == "+" and prefix is not None and suffix is not None:
+        prefix, suffix = unwrapped(prefix), unwrapped(suffix)
+        function, arguments = suffix.child_by_field_name("function"), suffix.child_by_field_name("arguments")
+        if prefix.type == "string" and function is not None and arguments is not None                 and text_of(function, source).endswith(".randomInt"):
+            low, high = (literal(one, source) for one in arguments.named_children)
+            if isinstance(low, int) and isinstance(high, int):
+                count = high - low + 1
+                return [{"item": f"{literal(prefix, source)}{one}", "item_rule": None, "share": share / count, "when": when}
+                        for one in range(low, high + 1)]
+    return [{"item": None, "item_rule": text_of(name, source), "share": share, "when": when}]

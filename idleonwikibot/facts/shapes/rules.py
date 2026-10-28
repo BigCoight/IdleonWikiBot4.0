@@ -25,6 +25,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     Run,
+    behaviour_prototypes,
     branch_value,
     find_written,
     function_body,
@@ -34,6 +35,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, exactly_one
 from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.core.extract.rule_readers import calls_of, readers
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Anchor, Screen, canonical_of, one_screen
 from idleonwikibot.facts.shapes.holes import Text
@@ -298,3 +300,20 @@ class Returned(Around):
 
     def describe(self) -> str:
         return f"what {self.block} returns for the key"
+
+
+@dataclass(frozen=True, eq=False)
+class BranchReaders:
+    """Every function reading the branch ``key`` of
+    ``_customBlock_<block>`` outside the behaviour ``outside`` names (the screen
+    that prints it), with the term around each call, as
+    :func:`core.extract.rule_readers.readers` reads them. Compared and hashed as
+    itself."""
+
+    block: str
+    key: str
+    outside: Screen
+
+    def __call__(self, root: Node, source: bytes) -> list[dict[str, Any]]:
+        screen = one_screen(root, source, self.outside)
+        return readers(calls_of(root, self.block, self.key), screen, behaviour_prototypes(root, source), source)

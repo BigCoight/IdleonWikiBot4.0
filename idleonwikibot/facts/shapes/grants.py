@@ -26,14 +26,23 @@ RUNS = ("sequence_expression", "statement_block")
 @dataclass(frozen=True, slots=True)
 class Preceding(Around):
     """The code run before this code in its own sequence or block, as one run,
-    read by ``hole``; nothing before it reads as an empty run."""
+    read by ``hole``; nothing before it reads as an empty run. With ``direct``,
+    only a run the code is itself an item of: code that is an arm of a
+    conditional or the right of a test reads as an empty run."""
 
     hole: Any
+    direct: bool = False
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
         at = root.descendant_for_byte_range(node.start, node.end)
+        through = ("parenthesized_expression", "assignment_expression") if self.direct else None
         while at is not None and at.parent is not None and at.parent.type not in RUNS:
+            if through is not None and at.parent.type not in through:
+                at = None
+                break
             at = at.parent
+        if at is None and self.direct:
+            return read_hole(self.hole, make("seq", ",", (), node.start, node.start), source, root)
         if at is None or at.parent is None:
             raise HoleRefused(f"`{text(node)[:60]}` is in no run of code")
         before = [canonical_of(one) for one in at.parent.named_children if one.end_byte <= at.start_byte]

@@ -6,7 +6,8 @@ A roll pushes a drop under tests joined by ``&&`` and conditionals on draws::
 
 :class:`Reached` reads the chance of reaching the code from those tests, and
 the marks the others set (the world a test of the map starts it in);
-:class:`Beside` reads code run beside it in its parenthesised run.
+:class:`Beside` reads code run beside it in its parenthesised run, and
+:class:`Next` the code a test runs once it passes.
 """
 
 from __future__ import annotations
@@ -106,3 +107,37 @@ class Beside(Around):
 
     def describe(self) -> str:
         return f"the {self.pattern} beside it"
+
+
+@dataclass(frozen=True, slots=True)
+class Next(Around):
+    """The part of the ``&&`` chain this code is a test in that runs once it
+    passes (``a && test && next && ...``), read by ``hole``; ``absent`` where the
+    code is no test of a chain, or its last part."""
+
+    hole: Any
+    absent: Any = None
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+        # Imported here: the hole reader reads the shapes this module's neighbours declare.
+        from idleonwikibot.facts.shapes.inside import read_hole
+        from idleonwikibot.facts.shapes.payouts import syntax_of
+
+        current = syntax_of(node, root)
+        while current.parent is not None:
+            parent = current.parent
+            if parent.type == "parenthesized_expression":
+                current = parent
+                continue
+            operator = parent.child_by_field_name("operator")
+            if parent.type != "binary_expression" or operator is None or operator.type != "&&":
+                break
+            right = parent.child_by_field_name("right")
+            if parent.child_by_field_name("left") == current and right is not None:
+                return read_hole(self.hole, canonical_of(right), source, root)
+            current = parent
+        return self.absent
+
+    def describe(self) -> str:
+        return f"what the test runs, read as {self.hole.describe()}"
+

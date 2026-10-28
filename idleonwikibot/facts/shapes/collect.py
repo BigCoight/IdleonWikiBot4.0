@@ -187,6 +187,9 @@ class Collect:
             listed = [self._keyed(one, root, source) for one in listed]
         entries = [Entry(one, self._group(one, root, prototypes, source)) for one in listed]
         entries = [one for one in entries if one.group is not None or self.by is None]
+        if self.spread:
+            entries = [Entry(Found(one.found.node, laid_out(one.found.values, self.spread), one.found.spans), one.group)
+                       for one in entries]
         if len(entries) < self.least:
             reason = f"; a match refused: {refused[0]}" if refused else ""
             raise FactNotFound(f"{len(entries)} matches, fewer than {self.least}{reason}")
@@ -208,9 +211,6 @@ class Collect:
         if self.order:
             entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in self.order}, one.found.spans),
                              one.group) for one in entries]
-        if self.spread:
-            entries = [Entry(Found(one.found.node, laid_out(one.found.values, self.spread), one.found.spans), one.group)
-                       for one in entries]
         if self.one:
             if len(entries) != 1:
                 raise FactNotFound(f"{len(entries)} matches, wanted one")
@@ -276,11 +276,12 @@ class Kinds:
     into: str
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        found = [
-            (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
-            for name, (collect, fields) in self.kinds.items()
-            for one in collect.entries(node, source)
-        ]
+        with in_bundle(node):
+            found = [
+                (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
+                for name, (collect, fields) in self.kinds.items()
+                for one in collect.entries(node, source)
+            ]
         if not found:
             raise FactNotFound(f"no entry of {', '.join(self.kinds)}")
         return {self.into: [row for _at, row in sorted(found, key=lambda pair: pair[0])]}
