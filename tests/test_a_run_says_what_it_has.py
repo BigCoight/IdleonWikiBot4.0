@@ -21,6 +21,7 @@ import argparse
 import json
 from pathlib import Path
 
+import builds_held
 import conftest
 import pytest
 
@@ -206,7 +207,7 @@ class TestAHalfExtractedBuildSkipsRatherThanFails:
         self, tmp_path: Path
     ) -> None:
         directory = extracted_build(tmp_path, "1.21", whole=False)
-        assert conftest._missing_sections(directory) == (
+        assert builds_held.missing_sections(directory) == (
             "CardRepo",
             "ItemToCraft",
             "TalentDescriptions",
@@ -214,7 +215,7 @@ class TestAHalfExtractedBuildSkipsRatherThanFails:
 
     def test_a_complete_build_is_missing_nothing(self, tmp_path: Path) -> None:
         directory = extracted_build(tmp_path, "1.21", whole=True)
-        assert conftest._missing_sections(directory) == ()
+        assert builds_held.missing_sections(directory) == ()
 
     def test_the_skip_names_the_build_and_what_was_missing(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
