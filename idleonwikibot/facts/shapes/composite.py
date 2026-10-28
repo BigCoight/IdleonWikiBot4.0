@@ -12,6 +12,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.inside import read_hole
+from idleonwikibot.facts.shapes.pattern import matches, pattern
 from idleonwikibot.facts.shapes.values import table
 
 
@@ -242,15 +243,19 @@ class MemberOf:
     """A member of one object, read as the member's name: ``DNSM.h.AlchBubbles.h.W8``
     with ``of="DNSM.h.AlchBubbles.h"`` reads ``"W8"``. With ``numbered``, a
     member named that and a number from 0 (``d_4``), read as the number counted
-    from 1. ``of`` None is any object; ``length`` a name of that many characters."""
+    from 1. ``of`` None is any object; ``length`` a name of that many characters;
+    ``owner`` patterns of which the object must match one."""
 
     of: str | None
     numbered: str | None = None
     length: int | None = None
+    owner: tuple[str, ...] = ()
 
     def read(self, node: Canon) -> Json:
         if node.kind != "member" or len(node.children) != 1 or self.of not in {None, text(node.children[0])}:
             raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
+        if self.owner and not any(matches(pattern(one), node.children[0]) for one in self.owner):
+            raise HoleRefused(f"`{text(node)[:60]}` is a member of none of {', '.join(self.owner)}")
         if self.length is not None and len(node.label) != self.length:
             raise HoleRefused(f"{node.label} is not {self.length} characters")
         if self.numbered is None:

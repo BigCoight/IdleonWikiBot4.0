@@ -17,12 +17,22 @@ def raised(slot: int, by: int) -> str:
     return f"{SLOT.format(n=slot)}={SLOT.format(n=slot)}+{by}"
 
 
+#: Where the screen reads its lineup and its minigame: the purchase, and the test whether it may be left.
+READS = (
+    '_event_:function(){a.engine.getGameAttribute("OptionsListAccount")[310]=Math.round(c.asNumber('
+    'a.engine.getGameAttribute("OptionsListAccount")[310])-c.asNumber(a.engine.getGameAttribute("CustomLists")'
+    '.h.NinjaInfo[39][Math.round(2*c.asNumber(this._GenINFO[38][this._GenINFO[39]])+1)]))},'
+    '_event_OwlEvent:function(){1==m._customBlock_Thingies("CanExitEventMinigame",this._GenINFO[213],0)&&(x=1)}'
+)
+
+
 def screen(methods: str) -> bytes:
-    """ActorEvents_670 as an old build writes it: a short ``init`` and no selector."""
-    init = "this._GenINFO=[];" + "".join(f"this._GenINFO.push({n});" for n in range(30))
+    """The event screen as 1.00 writes it: the wheel, its odds drawn by the angle, no odds pushed."""
+    pushed = {38: '"10 7".split(" ")', 213: "2"}
+    init = "this._GenINFO=[];" + "".join(f"this._GenINFO.push({pushed.get(n, n)});" for n in range(214))
     return (
         'z["scripts.ActorEvents_670"]=ma,ma.__name__="scripts.ActorEvents_670",'
-        f"ma.prototype=E(ta.prototype,{{init:function(){{{init}}},{methods}}});"
+        f"ma.prototype=E(ta.prototype,{{init:function(){{{init}}},{READS},{methods}}});"
     ).encode()
 
 
@@ -50,7 +60,7 @@ PRIZES = (
 def test_the_wheel_is_its_slices_and_the_slot_it_lands_in() -> None:
     source = screen(f"{SPIN},{OTHER},{PRIZES}")
     record = table(EVENT_SCREEN.read(parse(source).root_node, source))
-    assert "selector" not in record
+    assert (record["selector"], record["odds"]) == (2, None)
     assert record["wheel"] == {
         "slot": 146,
         "slices": [

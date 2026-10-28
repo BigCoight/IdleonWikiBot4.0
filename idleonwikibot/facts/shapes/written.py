@@ -1,16 +1,18 @@
 """Holes that read the code as the bundle writes it, not as the canonical tree
-sorts it: a formula in the game's own order, and a text spliced from literals
-and the names standing between them. Each is given the bundle (``read_from``).
+sorts it: a formula in the game's own order, a text spliced from literals
+and the names standing between them, and code written with its parts named.
+Each is given the bundle (``read_from``).
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from tree_sitter import Node
 
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 
 #: The operators a formula may hold.
 ARITHMETIC = frozenset({"+", "-", "*", "/"})
@@ -157,6 +159,84 @@ class Spliced:
         return "code of " + ", ".join(name for _code, name in self.names)
 
 
+#: A part of written code and its name: a pattern, its holes, and the name as a
+#: template of the holes (``("this._GenINFO[$slot]", {"slot": Int()}, "slot{slot}")``).
+type NamedPart = tuple[str, Mapping[str, HoleType], str]
+
+
+@dataclass(frozen=True, slots=True)
+class Written:
+    """Code as the bundle writes it, spacing collapsed and brackets around one
+    name dropped, with each part matching a pattern of ``names`` written as its
+    template, filled with what the part's holes read. Nothing refuses: what no
+    pattern names is written as the code writes it.
+    """
+
+    names: tuple[NamedPart, ...] = ()
+
+    def read(self, node: Canon) -> str:
+        raise HoleRefused("written code needs the bundle it was matched in")
+
+    def read_from(self, node: Canon, source: bytes) -> str:
+        if not source:
+            raise HoleRefused("written code needs the bundle it was matched in")
+        # Imported here: the pattern module parses with the shapes' own names.
+        from idleonwikibot.core.extract.locate import parse
+        from idleonwikibot.core.logic.canonical import canonical
+        from idleonwikibot.facts.shapes.pattern import matches, pattern
+
+        code = source[node.start : node.end]
+        statement = next(iter(parse(code).root_node.named_children), None)
+        if statement is None or not statement.named_children:
+            raise HoleRefused(f"`{text(node)[:60]}` is not an expression")
+        lone = {one for one, _holes, _template in self.names if one.startswith("$") and one[1:].isidentifier()}
+        named = [(one, None if one in lone else pattern(one), holes, template) for one, holes, template in self.names]
+
+        def name_of(one: Node) -> str | None:
+            shaped = canonical(one)
+            for said, wanted, holes, template in named:
+                for binding in [{said[1:]: shaped}] if wanted is None else matches(wanted, shaped):
+                    try:
+                        return template.format(**{key: hole.read(binding[key]) for key, hole in holes.items()})
+                    except HoleRefused:
+                        continue
+            return None
+
+        def written(one: Node) -> str:
+            swapped = name_of(one) if one.type != "parenthesized_expression" else None
+            if swapped is not None:
+                return swapped
+            if not one.children:
+                return code[one.start_byte : one.end_byte].decode("utf-8", "replace")
+            out, at = [], one.start_byte
+            for child in one.children:
+                out += [code[at : child.start_byte].decode("utf-8", "replace"), written(child)]
+                at = child.end_byte
+            out.append(code[at : one.end_byte].decode("utf-8", "replace"))
+            return "".join(out)
+
+        return _bare(" ".join(written(statement.named_children[0]).split()))
+
+    def describe(self) -> str:
+        return "code naming " + ", ".join(template for _p, _h, template in self.names)
+
+
+def _bare(said: str) -> str:
+    """Brackets around one name dropped, where they are not a call's: ``(h)`` is ``h``."""
+    out, at = [], 0
+    while at < len(said):
+        if said[at] == "(" and (at == 0 or not (said[at - 1].isalnum() or said[at - 1] in "_.")):
+            end = said.find(")", at + 1)
+            inner = said[at + 1 : end] if end > at + 1 else ""
+            if inner and all(one.isalnum() or one == "_" for one in inner):
+                out.append(inner)
+                at = end + 1
+                continue
+        out.append(said[at])
+        at += 1
+    return "".join(out)
+
+
 @dataclass(frozen=True, slots=True)
 class Loop:
     """The ``for`` loop whose body this hole is, written as a statement a rule
@@ -197,3 +277,24 @@ class Loop:
 
 def _breaks(node: Node) -> bool:
     return node.type == "break_statement" or any(_breaks(one) for one in node.named_children)
+
+
+@dataclass(frozen=True, slots=True)
+class WrittenNumber:
+    """A number literal as the bundle writes it: whole where written whole
+    (``10`` reads 10), a float otherwise (``3e3`` reads 3000.0), as the
+    extraction reads literals."""
+
+    def read(self, node: Canon) -> int | float:
+        raise HoleRefused("a written number needs the bundle it was matched in")
+
+    def read_from(self, node: Canon, source: bytes) -> int | float:
+        # Imported here: the evaluator's literals are the extraction's own.
+        from idleonwikibot.core.extract.evaluate_values import parse_number
+
+        if node.kind != "num" or not source:
+            raise HoleRefused(f"`{text(node)[:60]}` is not a number as written")
+        return parse_number(source[node.start : node.end].decode())
+
+    def describe(self) -> str:
+        return "a number, as written"

@@ -17,6 +17,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Text
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.run import BranchOf, Count, Run
+from idleonwikibot.facts.shapes.values import table
 
 SCENES = (
     'z["scripts.SceneEvents_1"]=a,a.__name__="scripts.SceneEvents_1",a.prototype=E(b.prototype,'
@@ -86,7 +87,7 @@ def test_per_branch_over_a_dispatch_reads_each_keys_branch() -> None:
     raw = code.encode()
     body = function_body(parse(raw).root_node, raw, "X")
     reader = PerBranch(dispatch=True, arm=Code())
-    assert reader(body, raw)["keys"] == {"A": "t * 2", "B": "7"}
+    assert table(reader(body, raw), "keys") == {"A": "t * 2", "B": "7"}
 
 
 def test_join_puts_each_part_under_its_name_and_names_a_refusing_part() -> None:
@@ -151,3 +152,51 @@ def test_one_of_within_and_member_of_read_a_piece_of_code() -> None:
     assert kinds.read(code("x = 7 * L").children[1]) == {"n": 7, "kind": "times"}
     inside = Within('TomeBonus($n, 0)', {"n": Int(0, 99)})
     assert inside.read(code("f(a, g(TomeBonus(6, 0)), TomeBonus(7, 0))")) == {"n": 6}
+
+
+def test_after_reads_the_code_its_function_goes_on_to_run() -> None:
+    from idleonwikibot.facts.shapes.composite import Entry, Within
+    from idleonwikibot.facts.shapes.inside import After
+
+    created = After(Entry(Within("CreateMonster($monster, $$$)", {"monster": Text()}), "monster"))
+    reader = Collect("min($cap, $_)", holes={"cap": Int()}, anchor=Name("min"), whole=("monster", created))
+    code = ('q.f=function(){k._customBlock_CreateMonster("early",1);this._N=Math.min(6,u.x);'
+            'c.runLater(9,function(){k._customBlock_CreateMonster("later",1)});k._customBlock_CreateMonster("last",1)};')
+    # The first created after the count, inside a callback the function hands on; none before it.
+    assert read(reader, code) == [{"cap": 6, "monster": "later"}]
+
+
+def test_holding_reads_the_numbers_a_test_holds_at() -> None:
+    from idleonwikibot.facts.shapes.gathered import Holding
+
+    reader = Collect("q ? $test : $_", holes={"test": Holding(50)})
+    assert read(reader, "x=q?4>d||18<=d&&20>d||39==d:0") == [{"test": [0, 1, 2, 3, 18, 19, 39]}]
+    with pytest.raises(FactNotFound, match="cannot be evaluated"):
+        read(reader, "x=q?f(d)>1:0")
+
+
+def test_after_in_a_block_reads_only_the_rest_of_that_block() -> None:
+    from idleonwikibot.facts.shapes.inside import After, Every
+
+    later = After(Every("o.x = $n", {"n": Int()}, least=0, flat=True), block=True)
+    reader = Collect("o.y = $_", holes={}, anchor=Name("y"), whole=("set", later))
+    code = "q.f=function(){if(a){o.x=1;o.y=0;o.x=2}o.x=3};"
+    assert read(reader, code) == [{"set": [2]}]
+
+
+def test_a_chain_is_read_arm_by_arm_from_code_in_one_of_its_arms() -> None:
+    from idleonwikibot.facts.shapes.atoms import Enclosing
+    from idleonwikibot.facts.shapes.holes import Raw
+    from idleonwikibot.facts.shapes.inside import Every, Readings
+    from idleonwikibot.facts.shapes.tiers import ChainOf, Tiers
+    from idleonwikibot.facts.shapes.written import WrittenNumber
+
+    pays = Readings({"paid": Every("o.p = $n", {"n": WrittenNumber()}, least=0, flat=True)})
+    chain = Readings({"chain": ChainOf(Tiers(Raw(), pays)), "around": Enclosing((("$k == q", {"k": Int()}),))})
+    reader = Collect("o.p = 2", holes={}, anchor=Name("p"), whole=("found", chain))
+    code = "f.g=function(){3==q&&c.runLater(9,function(){a>1?o.p=1e3:a>0?o.p=2:o.p=7})};"
+    [found] = read(reader, code)
+    assert found["found"]["chain"]["tiers"] == [
+        {"test": "a>1", "paid": [1000.0]}, {"test": "a>0", "paid": [2]}, {"test": None, "paid": [7]}]
+    # The test around the call that hands the callback on guards the chain.
+    assert found["found"]["around"] == {"k": [3]}

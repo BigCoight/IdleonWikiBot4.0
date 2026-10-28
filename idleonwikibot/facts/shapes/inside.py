@@ -151,11 +151,17 @@ class Every(Around):
     one: bool = False
     #: A match whose holes refuse refuses, rather than being no row.
     strict: bool = False
+    #: The whole match read as one more hole, by its name and type: the tests
+    #: guarding it, the code before it.
+    whole: tuple[str, HoleType] | None = None
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
+        # A comma sequence matches a value pattern by its last value, which is
+        # matched where it stands: read there only, once and in its place.
         read: list[tuple[dict[str, Json], Binding]] = [
             found for one in sorted(node.walk(), key=lambda one: (one.start, -one.end))
+            if one.kind != "seq" or any(want.kind == "seq" for want in wanted)
             for found in self._rows(wanted, one, source, root)
         ]
         rows: list[Json] = [row for row, _binding in read]
@@ -207,6 +213,8 @@ class Every(Around):
                     guarded = self._guarded(binding, source, root)
                     values = {name: guarded[name] if name in guarded else read_hole(self.holes[name], binding[name], source, root)
                               for name in self.holes if name in guarded or name in binding}
+                    if self.whole is not None:
+                        values[self.whole[0]] = read_hole(self.whole[1], node, source, root)
                 except HoleRefused:
                     if self.strict:
                         raise
@@ -329,3 +337,41 @@ class NotEmpty(Around):
 
     def describe(self) -> str:
         return f"{self.hole.describe()}, not empty"
+
+
+def _after(node: Canon, at: int) -> list[Canon]:
+    """The largest pieces of ``node`` that start at ``at`` or later, in the code's order."""
+    if node.start >= at:
+        return [node]
+    return [piece for child in node.children if child.end > at for piece in _after(child, at)]
+
+
+@dataclass(frozen=True, slots=True)
+class After(Around):
+    """The code after this code in the function holding it, its nested functions
+    included, as one block in the code's order (a block: a comma sequence would
+    be matched by its last value), read by ``hole``: what the code
+    goes on to do with a value it has just worked out (a count stored, then a
+    monster created that many times). With ``block``, only the code after it in
+    the block holding it."""
+
+    hole: HoleType
+    block: bool = False
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
+        # Imported here: the anchors read holes, which read this module.
+        from idleonwikibot.core.logic.canonical import make
+        from idleonwikibot.facts.shapes.anchors import canonical_of, scope_of
+
+        at = root.descendant_for_byte_range(node.start, node.end)
+        if at is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is in no node of the bundle")
+        scope = at
+        while self.block and scope.parent is not None and scope.type not in {"statement_block", "program"}:
+            scope = scope.parent
+        later = _after(canonical_of(scope if self.block else scope_of(at, root)), node.end)
+        start = later[0].start if later else node.end
+        return read_hole(self.hole, make("block", "", tuple(later), start, later[-1].end if later else start), source, root)
+
+    def describe(self) -> str:
+        return f"the code after, read as {self.hole.describe()}"

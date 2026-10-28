@@ -41,6 +41,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Literal` (`facts.shapes.anchors`): A string literal in the code, by its value
 - class `Name` (`facts.shapes.anchors`): A name the compiler keeps: a block (``_customBlock_X``), a property
 - class `Prefix` (`facts.shapes.anchors`): A string literal in the code that starts with ``value``: a text whose end the game rewords from build to build
+- class `Indexed` (`facts.shapes.anchors`): A name read at one index, as the code writes it: ``HolesInfo[62]``, a list's one entry the screen reads
 - class `Screen` (`facts.shapes.anchors`): A behaviour, by what its code names: every behaviour class whose methods hold each of ``holds``
 - `screen_prototypes` (`facts.shapes.anchors`): Each behaviour prototype ``screen`` names, in the code's order
 - `screens` (`facts.shapes.anchors`): The canonical tree of each behaviour prototype ``screen`` names
@@ -52,6 +53,12 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `scopes` (`facts.shapes.anchors`): The canonical tree of each scope ``anchor`` has under ``within``, each once, a scope inside another read as part of it
 - `canonical_of` (`facts.shapes.anchors`): ``node``'s canonical tree, built once per facts pass
 - `read_wanted` (`facts.shapes.anchors`): The holes of a ``(pattern, holes)`` pair read on ``node``'s canonical tree, or None
+- class `Atom` (`facts.shapes.atoms`): One kind of test: its pattern and the holes it reads, ``fields`` laid in front of them (``{"op": "<"}``), the test's own code under ``whole`` where given, or the atom ``made`` makes of these
+- `negated` (`facts.shapes.atoms`): ``atom`` met negated: its held flag flipped, or ``{"not": [atom]}``
+- class `Atoms` (`facts.shapes.atoms`): A test read as an atom of the first of ``kinds`` that reads it; an ``&&`` of tests as ``{"all": [...]}``; any other test as ``{"code": ...}``, read by ``otherwise``
+- class `Guards` (`facts.shapes.atoms`): Every test the code passes to reach this code, outermost first, each read by ``atoms`` (a negated one negated); with ``until``, only the tests up to the first one matching that pattern, it included: the tests of one branch of a function, not the function's own
+- class `Alternatives` (`facts.shapes.atoms`): A condition of ``||``-joined parts, each read as the atoms of its ``&&``-joined tests: ``[[atom, ...], ...]``
+- class `Enclosing` (`facts.shapes.atoms`): What ``tests`` read in the tests guarding this code through every function holding it (a callback is guarded by the tests around the call handing it on), nearest first: each hole as the list of its values, every match in a test counted
 - `keyed_chain_around` (`facts.shapes.branches`): The first link of the keyed chain holding the code at ``start..end``
 - class `Value` (`facts.shapes.branches`): A number or a string the code writes, a whole number as an ``int``: a keyed chain's arm, which is a value or is refused
 - class `Branches` (`facts.shapes.branches`): What a ``PerBranch`` read: the terms tested, each key's reading in the code's order, and the reading for any other key (None for a dispatch)
@@ -102,6 +109,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Spelled` (`facts.shapes.gathered`): A number the code writes as a string: ``"0.08"`` reads ``0.08``
 - class `Parts` (`facts.shapes.gathered`): A test of parts joined by ``joined`` (``||`` or ``&&``), each read by ``pattern``'s one hole, as the list of their values in the code's order: ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType`` reads ``["a", "b"]``
 - class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``; with ``number``, the number alone, ``7``
+- class `Holding` (`facts.shapes.gathered`): The whole numbers from 0 below ``upto`` at which a test of one local holds, the test evaluated on its canonical tree: ``4 > d || d == 39`` reads ``[0, 1, 2, 3, 39]``
 - class `Preceding` (`facts.shapes.grants`): The code run before this code in its own sequence or block, as one run, read by ``hole``; nothing before it reads as an empty run
 - class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
 - class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
@@ -136,6 +144,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Items` (`facts.shapes.inside`): Each item of a run (a block, a sequence, or the code alone) read by ``hole``, as a list in order; with ``skip``, an item it refuses is left out
 - class `Total` (`facts.shapes.inside`): The sum of the numbers ``hole`` reads (a list of them, or one): a count the code raises in several places, ``+ 1`` in one and ``+ 2`` in another reading 3
 - class `NotEmpty` (`facts.shapes.inside`): What ``hole`` reads, refused where none of its values holds anything (each a zero, an empty list or None): code that pays out, told from code beside it that pays nothing
+- class `After` (`facts.shapes.inside`): The code after this code in the function holding it, its nested functions included, as one block in the code's order (a block: a comma sequence would be matched by its last value), read by ``hole``: what the code goes on to do with a value it has just worked out (a count stored, then a monster created that many times)
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record
@@ -254,6 +263,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name` names it -- in order; None unless it holds both, or where a part is neither
 - class `MemberNames` (`facts.shapes.texts`): The names of every member the code reads whose name starts with ``prefix``, of any object, sorted: the lists a text reads (``this._DeadDialogue[...]``)
 - class `Term` (`facts.shapes.texts`): The term the code reads, as :func:`core.logic.run_rule.term_name` names it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``, ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``
+- class `Tiers` (`facts.shapes.tiers`): A chain of conditionals, each arm read as ``{"test": <test read>, **<arm read>}``, the last arm's test None: ``test`` reads an arm's test, ``arm`` the code it runs, as a mapping
+- class `ChainOf` (`facts.shapes.tiers`): The chain of conditionals whose arm holds this code, read from its top by ``tiers``; code in no arm refuses
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
 - class `Trace` (`facts.shapes.trace`): One fact on one build
@@ -276,7 +287,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `written_test` (`facts.shapes.writer`): The test: the matched code, read, against the values captured from it
 - class `Formula` (`facts.shapes.written`): Arithmetic, written as the bundle orders it: ``(5000 + 800 * L) * pow(1.25, L)``
 - class `Spliced` (`facts.shapes.written`): Code as the bundle writes it, spacing and all, with parts rewritten: each code matching a pattern of ``names`` is written as its name; each call of a block in ``calls`` by its template, ``{0}`` its first argument as written; ``Math.max`` is ``max``; a number in exponent form is written out (``5e3`` is ``5000``)
+- class `Written` (`facts.shapes.written`): Code as the bundle writes it, spacing collapsed and brackets around one name dropped, with each part matching a pattern of ``names`` written as its template, filled with what the part's holes read
 - class `Loop` (`facts.shapes.written`): The ``for`` loop whose body this hole is, written as a statement a rule runs: ``for(<counter's start>;<test>;<step>){<body>}``, the initializer cut to the assignment that starts its counter (the minifier folds earlier statements into it)
+- class `WrittenNumber` (`facts.shapes.written`): A number literal as the bundle writes it: whole where written whole (``10`` reads 10), a float otherwise (``3e3`` reads 3000.0), as the extraction reads literals
 - `facts.shapes.one`: a shape one fact uses, by that fact's name; not shared
 
 ## Rules and formulas

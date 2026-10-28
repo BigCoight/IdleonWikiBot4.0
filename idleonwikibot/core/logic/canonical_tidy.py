@@ -46,6 +46,11 @@ def _tidy(node: Canon, aliases: dict[str, Canon]) -> Canon:
     if node.kind == "function":
         # A closure runs later, when an outer alias may hold something else.
         return _rebuilt(node, [_tidy(one, {}) for one in node.children])
+    if node.kind == "for":
+        # The initializer runs once, before the loop: it reads the aliases held before it.
+        first = _tidy(node.children[0], aliases)
+        kept = {name: value for name, value in aliases.items() if name not in assigned(node)}
+        return _rebuilt(node, [first, *(_tidy(one, kept) for one in node.children[1:])])
     if node.kind in LOOPS:
         aliases = {name: value for name, value in aliases.items() if name not in assigned(node)}
     if node.kind in LISTS and node.label != "params":

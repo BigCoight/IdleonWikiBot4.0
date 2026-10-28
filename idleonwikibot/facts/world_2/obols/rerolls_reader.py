@@ -21,6 +21,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.links import number_of
 from idleonwikibot.facts.shapes.written import Spliced
 
 
@@ -41,12 +42,9 @@ class Rerolls:
 
 
 def _number(node: Canon) -> int | None:
-    if node.kind == "num" and isinstance(node.value, float) and node.value.is_integer():
-        return int(node.value)
-    if node.kind == "unary" and node.label == "-" and node.children:
-        inner = _number(node.children[0])
-        return None if inner is None else -inner
-    return None
+    """A whole number the code writes, a negative one included."""
+    value = number_of(node)
+    return int(value) if value is not None and value.is_integer() else None
 
 
 def _drawn(node: Canon) -> list[Json] | None:

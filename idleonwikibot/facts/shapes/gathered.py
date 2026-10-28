@@ -1,6 +1,6 @@
 """Holes that gather values from across their code: a product's number, the
 members an object's block names, a chain's limits, a subscript's indexes, a
-number written as a string.
+number written as a string, the numbers a test holds at.
 """
 
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, number_of
@@ -212,3 +213,49 @@ class Numbered:
 
     def describe(self) -> str:
         return f"{self.start} and a number"
+
+
+@dataclass(frozen=True, slots=True)
+class Holding:
+    """The whole numbers from 0 below ``upto`` at which a test of one local holds,
+    the test evaluated on its canonical tree: ``4 > d || d == 39`` reads ``[0, 1,
+    2, 3, 39]``. ``upto`` is a search limit, not the game's.
+
+    Raises:
+        FactNotFound: If the test reads more than one local, or holds anything
+            but numbers, the local, comparisons, ``&&`` and ``||``.
+    """
+
+    upto: int
+
+    def read(self, node: Canon) -> list[Json]:
+        names = {one.label for one in node.walk() if one.kind == "name"}
+        if len(names) != 1:
+            raise FactNotFound(f"a test over {sorted(names)}: `{text(node)[:80]}`")
+        local = names.pop()
+        return [value for value in range(self.upto) if _holds(node, local, value)]
+
+    def describe(self) -> str:
+        return "the numbers a test holds at"
+
+
+def _holds(node: Canon, local: str, value: int) -> float | bool:
+    """The test, or a side of it, with ``local`` at ``value``.
+
+    Raises:
+        FactNotFound: If it holds anything else.
+    """
+    if node.kind == "num" and isinstance(node.value, float):
+        return node.value
+    if node.kind == "name" and node.label == local:
+        return value
+    if node.kind == "binary" and node.label in {"&&", "||"}:
+        parts = (bool(_holds(one, local, value)) for one in node.children)
+        return all(parts) if node.label == "&&" else any(parts)
+    if node.kind == "binary" and node.label in COMPARED and len(node.children) == 2:  # noqa: PLR2004 -- a comparison's sides
+        return COMPARED[node.label](*(float(_holds(one, local, value)) for one in node.children))
+    raise FactNotFound(f"a test that cannot be evaluated: `{text(node)[:80]}`")
+
+
+#: The comparisons a test evaluated by :class:`Holding` may make (the canonical tree faces them one way).
+COMPARED = {"==": float.__eq__, "!=": float.__ne__, ">": float.__gt__, ">=": float.__ge__}

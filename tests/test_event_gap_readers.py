@@ -44,7 +44,15 @@ def screen(pushed: dict[int, str], methods: str) -> bytes:
 
 
 LIVE = {38: '"10 7".split(" ")', 213: "1", 242: '"60%,40%"'}
-READS = "_reads:function(){return this._GenINFO[38]+this._GenINFO[213]+this._GenINFO[242]}"
+#: Where the screen reads its entries: the purchase spending the lineup's price from
+#: the Event Points, the minigame it may be left from, the loop showing the odds.
+READS = (
+    '_event_:function(){a.engine.getGameAttribute("OptionsListAccount")[310]=Math.round(c.asNumber('
+    'a.engine.getGameAttribute("OptionsListAccount")[310])-c.asNumber(a.engine.getGameAttribute("CustomLists")'
+    '.h.NinjaInfo[39][Math.round(2*c.asNumber(this._GenINFO[38][this._GenINFO[39]])+1)]))},'
+    '_event_OwlEvent:function(){1==m._customBlock_Thingies("CanExitEventMinigame",this._GenINFO[213],0)&&(x=1)},'
+    '_event_5:function(){for(this._DT1=""+this._GenINFO[242],i=0;6>i;)i++}'
+)
 LEVEL = 'c.asNumber(a.engine.getGameAttribute("Lv0")[0])'
 HELD = 'D.contains(a.engine.getGameAttribute("InventoryOrder"),"{item}")'
 

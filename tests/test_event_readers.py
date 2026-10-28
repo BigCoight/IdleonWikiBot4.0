@@ -37,7 +37,15 @@ def screen(pushed: dict[int, str], methods: str) -> bytes:
 
 
 LIVE = {38: '"10 7".split(" ")', 213: "1", 242: '"60%,40%"'}
-READS = "_reads:function(){return this._GenINFO[38]+this._GenINFO[213]+this._GenINFO[242]}"
+#: Where the screen reads its entries: the purchase spending the lineup's price from
+#: the Event Points, the minigame it may be left from, the loop showing the odds.
+READS = (
+    '_event_:function(){a.engine.getGameAttribute("OptionsListAccount")[310]=Math.round(c.asNumber('
+    'a.engine.getGameAttribute("OptionsListAccount")[310])-c.asNumber(a.engine.getGameAttribute("CustomLists")'
+    '.h.NinjaInfo[39][Math.round(2*c.asNumber(this._GenINFO[38][this._GenINFO[39]])+1)]))},'
+    '_event_OwlEvent:function(){1==m._customBlock_Thingies("CanExitEventMinigame",this._GenINFO[213],0)&&(x=1)},'
+    '_event_5:function(){for(this._DT1=""+this._GenINFO[242],i=0;6>i;)i++}'
+)
 SCORED = (
     "_event_Events:function(){var n=this;1==n._GenINFO[213]&&(5<=s?"
     f'(n._DN4=0,{raised(310, 2)},u._customBlock_GiveItem("Coins",5)):(n._DN4=1,{raised(310, 1)}))}}'
@@ -118,7 +126,9 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
         f"{SLOT.format(n=344)}=59}};"
         'z["scripts.ActorEvents_670"]=ma,ma.__name__="scripts.ActorEvents_670",'
         "ma.prototype=E(ta.prototype,{_event_OwlEvent:function(){"
-        f"{SLOT.format(n=344)}=Math.round({SLOT.format(n=344)}-1)}}}});"
+        f"{SLOT.format(n=344)}=Math.round({SLOT.format(n=344)}-1)}},"
+        # Where the screen shows the plays left: the slot's own name.
+        f'_event_5:function(){{this._DT1="Jackpot_Guaranteed_in_"+{SLOT.format(n=344)}+"_plays!"}}}});'
     ).encode()
     assert JACKPOT_PITY.read(parse(source).root_node, source) == {
         "starts": [{"value": 59, "set_in": "ActorEvents_266._customBlock_OnPlayStart4"}],
