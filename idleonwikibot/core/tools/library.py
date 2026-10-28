@@ -1,9 +1,10 @@
-"""The library catalogue: every shared function and class by the need it answers.
+"""The library catalogues: every shared function and class by the need it answers.
 
-``docs/library.md`` is written from the modules named in :data:`NEEDS`: each public
-top-level function and class gets one line (name, module, the docstring's first
-sentence). A worker reads the file before writing a helper; a test regenerates it
-and fails when the file differs. Read-only apart from the one file it writes.
+Each file of :data:`CATALOGUES` is written from the modules its needs name: each
+public top-level function and class gets one line (name, module, the docstring's
+first sentence). A worker reads the files before writing a helper; a test
+regenerates them and fails when a file differs. Read-only apart from the files it
+writes.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from pathlib import Path
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
 LIBRARY_FILE = REPO_ROOT / "docs" / "library.md"
+FACT_LIBRARY_FILE = REPO_ROOT / "docs" / "fact_library.md"
 
 #: Each need and the shared modules that answer it, as paths under the package
 #: (``tests/...`` under the repository). A folder stands for its modules. A need
@@ -31,9 +33,6 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/picture_index.py",
         "core/wiki/asset_files.py",
     ),
-    "Parse-tree nodes and code literals": ("core/extract/nodes.py", "core/extract/code_literals.py"),
-    "Fact shapes": ("facts/shapes",),
-    "Rules and formulas": ("core/logic/run_rule.py",),
     "Overrides": ("repos/_core/overrides/loader.py",),
     "Models, repositories and subjects": (
         "models/_core/base.py",
@@ -49,6 +48,19 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/pacing.py",
     ),
     "Tests": ("tests/conftest.py",),
+}
+
+#: The needs of reading the game's code: its parse tree, the fact shapes, its rules.
+FACT_NEEDS: dict[str, tuple[str, ...]] = {
+    "Parse-tree nodes and code literals": ("core/extract/nodes.py", "core/extract/code_literals.py"),
+    "Fact shapes": ("facts/shapes",),
+    "Rules and formulas": ("core/logic/run_rule.py",),
+}
+
+#: Each catalogue file, its title and the needs it lists.
+CATALOGUES: dict[Path, tuple[str, dict[str, tuple[str, ...]]]] = {
+    LIBRARY_FILE: ("Library", NEEDS),
+    FACT_LIBRARY_FILE: ("Fact library", FACT_NEEDS),
 }
 
 #: Shapes one fact each uses: not shared, so listed by one line, not by class.
@@ -86,21 +98,24 @@ def _dotted(path: Path) -> str:
     return ".".join(parts[:-1] if parts[-1] == "__init__" else parts)
 
 
-def render(needs: dict[str, tuple[str, ...]] = NEEDS) -> str:
-    """The text of ``docs/library.md`` for ``needs``."""
+def render(path: Path = LIBRARY_FILE) -> str:
+    """The text of the catalogue file ``path``."""
+    title, needs = CATALOGUES[path]
+    others = ", ".join(f"`docs/{other.name}`" for other in CATALOGUES if other != path)
     lines = [
-        "# Library",
+        f"# {title}",
         "",
-        "What the package already holds, by need. Search this before writing a helper:"
+        "What the package already holds, by need. Search this and the other catalogues"
+        f" ({others}) before writing a helper:"
         " a copy of one fails the merge review and the tests that name the helper to use."
         " Written by `python -m idleonwikibot library`; a test fails when it is out of date.",
     ]
     for need, entries in needs.items():
         lines += ["", f"## {need}", ""]
         for entry in entries:
-            for path in _modules(entry):
-                module = _dotted(path)
-                for kind, name, summary in _public(path):
+            for module_path in _modules(entry):
+                module = _dotted(module_path)
+                for kind, name, summary in _public(module_path):
                     mark = "class " if kind == "class" else ""
                     lines.append(f"- {mark}`{name}` (`{module}`){': ' + summary if summary else ''}")
             if entry == SINGLE_USE.rsplit("/", 1)[0]:
@@ -108,8 +123,11 @@ def render(needs: dict[str, tuple[str, ...]] = NEEDS) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write(path: Path = LIBRARY_FILE) -> int:
-    """Write the catalogue to ``path`` and return its number of lines."""
-    text = render()
-    path.write_text(text, encoding="utf-8", newline="\n")
-    return len(text.splitlines())
+def write() -> dict[Path, int]:
+    """Write every catalogue and return each file's number of lines."""
+    written = {}
+    for path in CATALOGUES:
+        text = render(path)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        written[path] = len(text.splitlines())
+    return written

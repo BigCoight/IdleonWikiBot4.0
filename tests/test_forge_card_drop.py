@@ -43,7 +43,9 @@ SCREEN = (
 def inventory(roll: str) -> str:
     return (
         'z["scripts.ActorEvents_38"]=ul,ul.__name__="scripts.ActorEvents_38",ul.prototype=E(ta.prototype,'
-        f"{{f:function(){{{roll}&&(i=this._DummyText2=4>{SLOT}?\"CardsC16\":\"CardsD16\")}}}});"
+        f'{{f:function(){{if("InventoryToForge"==this._TRIGGERtext)g();'
+        f'else if("ForgeToInventory"==this._TRIGGERtext&&(this._dummynumber3=0,{roll}))'
+        f"{{i=this._DummyText2=4>{SLOT}?\"CardsC16\":\"CardsD16\"}}}}}});"
     )
 
 
@@ -94,7 +96,7 @@ def test_a_roll_of_another_shape_is_refused() -> None:
 
 def test_a_roll_with_no_bar_bound_is_refused() -> None:
     # Without the bound the table would promise a card from one bar.
-    with pytest.raises(FactNotFound, match="lower bound matched 0 times"):
+    with pytest.raises(FactNotFound, match="holes not found: moved, more_than_bars"):
         read(DETAILS + STATS + inventory(ROLL.replace("3<this._dummynumber2&&", "")) + SCREEN)
 
 
