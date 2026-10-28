@@ -25,7 +25,7 @@ class BubbleCapFacts(Repository[BubbleCap]):
         lowest: dict[str, BubbleCap] = {}
         for one in found.caps:
             cap = BubbleCap(key=str(one["key"]), most=float(str(one["most"])),
-                            shared_with=[str(other) for other in one.get("sharedWith", [])])  # type: ignore[attr-defined]
+                            shared_with=[str(other) for other in one.get("sharedWith", [])])
             if cap.key not in lowest or cap.most < lowest[cap.key].most:
                 lowest[cap.key] = cap
         for key, cap in lowest.items():

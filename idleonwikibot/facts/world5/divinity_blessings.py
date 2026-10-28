@@ -15,15 +15,16 @@ while the level is under ``Divinity("BlessingMaxLV")``, ``round(100 + ...)``:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 #: The game's store each currency is taken from, as the purchase reads it.
@@ -56,11 +57,11 @@ class Currency:
         return "the currency a blessing is paid in"
 
 
-def _record(parts: dict[str, Any]) -> Record:
-    pay = parts["pay"]
+def _record(parts: dict[str, Json]) -> Record:
+    pay = table(parts, "pay")
     return {
-        "currencies": dict(sorted(pay["keys"].items(), key=lambda one: int(one[0]))),
-        "otherwise": pay["otherwise"], "maxLevel": parts["most"]["most"],
+        "currencies": dict(sorted(table(pay, "keys").items(), key=lambda one: int(one[0]))),
+        "otherwise": pay["otherwise"], "maxLevel": table(parts, "most")["most"],
     }
 
 

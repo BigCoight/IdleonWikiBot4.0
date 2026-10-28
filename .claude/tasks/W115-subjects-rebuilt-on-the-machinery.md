@@ -1,0 +1,39 @@
+# Task W115 — Subjects rebuilt on the machinery
+
+**Model:** Opus · **Effort:** high · **Size:** L
+
+GOAL: every subject is declarations over repositories, built on W114's machinery, and every file the task touches leaves every exception list. Pilots first (the Caverns, Arcade, Bonuses), signed off, then the rest. Takes over W113 (paused; its branch `task-W113` is the read-only "before") and W102's rollout.
+
+RULES: [`context/decisions/subject-pipeline.md`](../context/decisions/subject-pipeline.md) (the rules as they stand; frozen for this task); [`context/decisions/rule-environment-proof.md`](../context/decisions/rule-environment-proof.md) (the signed-off form: `Priced(FACT, "Rule", over=Repo)`, `Stepped(FACT, "Rule", shown=...)`, a rule run against its build through `GameRule.at`); [`standards/merge_review.md`](../standards/merge_review.md).
+
+**Branch from `main`.** Read `task-W113` (`.claude/handoff/W113.md` there) for what each table needs; never merge it, never copy its repositories. They are the "before".
+
+## What may not happen (each is a failing check or a refused merge)
+
+- **No hand plumbing anywhere**: game code in a string, a rule fed by hand (`bindings=`, `extra=`, `answered(`), `round(`/`or ""`, `getattr`/`hasattr`, `Any`, `cast(`. Allowed only in `facts/`, the extractor, `core/logic/run_rule.py` and the number writer (`tests/test_banned_patterns.py`).
+- **No moving.** Counts are per file: a case that leaves one file and appears in another fails the guard. When the guard refuses something, the missing piece goes into the library with a test, and the case is deleted, never relocated.
+- **No list grows.** `tests/banned_pattern_cases.toml`, `tests/test_subject_shape.py`'s list, `ratchets.toml` (`subject_shortcuts`, `hand_rules`, `Any`) and the size list only fall. A new file is on none of them.
+- **Never `--no-verify`.** The commit hook runs the guards on every commit.
+
+## The work
+
+1. **The pilots**, each subject in one commit or a few:
+   - Every former View or hand-built repository the subject needs becomes a declared kind: `Priced`, `Stepped`, `Join`, Combined over them, or a plain repository of what the build holds. A value the game holds that no fact reads yet is `pending(..., why="fact: …")` in the repository that runs the rule, listed in the Hardcoded log.
+   - The subject file is declarations only (`Table`, `Keyed`, `Values`, `Sampled`), a `Shown` row only for a pure display column.
+   - **Done for a subject when** its subject file and every repository and model it reads appear on **no** list (banned cases, subject shape, `hand_rules`, size); `output-compare --subject <Name> --facts` gives identical data pages, or every change is listed (the pilots publish their repositories' keys; each module edit is sandboxed and saved only with the maintainer's go, module before data).
+2. **Shown to the maintainer**: per pilot, before (`task-W113` and `main`) and after, line counts of subject + repositories + models, each list's count before and after. **Stop for sign-off.**
+3. **Every other subject**, one per commit, the same "done" test; the rollout's subjects keep their data pages byte-identical through `names={...}` on the `Table`. Each subject's test runs on a cut fixture, never `generated/`.
+
+## The loop
+
+`python -m idleonwikibot check` after each piece (about 30 s without tests; tests only those the change reaches), in the background; `output-compare --subject` once per subject; the touched tests once at READY. Never wait on a run: start the next subject while one checks.
+
+READ: the rules page and the proof above; `docs/library.md` (the repository kinds and subject declarations); `repos/_core/`, `core/wiki/{subject,table,row,sampled}.py`, `core/logic/run_rule.py`; on `task-W113`, its handoff.
+
+TOUCH: `subjects/**`, `repos/**`, `models/**`, their tests, `docs/`. The library only where a missing piece is added with a test.
+
+NOT: fact readers (W111); `core/` reorganisation (W106); wiki writes without a go.
+
+OPEN QUESTIONS: none on the shape. Ask only what the code cannot answer, on real rows; a new design question goes on a list for the pilots' sign-off.
+
+DONE WHEN: the pilots are signed off and every subject meets the "done" test; every list has fallen by what was rebuilt; `.claude/logs/W115.md` written; the ready message sent in the form `standards/merge_review.md` gives (once after the pilots, again after the rollout).

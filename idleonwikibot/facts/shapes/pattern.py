@@ -51,7 +51,7 @@ from idleonwikibot.core.logic.canonical import (
 
 #: A hole that keeps nothing.
 ANY = "$_"
-#: Any number of list items.
+#: A number of list items.
 REST = "$$$"
 
 #: What a match holds: each named hole's code.

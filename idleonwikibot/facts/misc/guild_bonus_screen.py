@@ -19,12 +19,12 @@ last full sentence: the wiki has no save to fill the readout from.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Int, Opening
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: The bonus the screen shows, by its place.
@@ -44,16 +44,16 @@ def _line(text: str, readout: bool) -> str:
     return " ".join(words.split())
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The two fills, and every continued second line by the bonus it belongs to.
 
     Raises:
         FactNotFound: If the screen continues no text.
     """
-    continued = {
-        str(index): _line(line, more)
-        for index, (line, more) in zip(holes["index"], holes["line"], strict=True)
-        if line.startswith(CONTINUES)
+    continued: dict[str, Json] = {
+        str(index): _line(dug(line, str), dug(more, bool))
+        for index, (line, more) in zip(entries(holes, "index"), (entries(one) for one in entries(holes, "line")), strict=True)
+        if dug(line, str).startswith(CONTINUES)
     }
     if not continued:
         raise FactNotFound("the guild bonus screen finishes no text in the known shape")

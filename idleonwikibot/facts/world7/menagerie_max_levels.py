@@ -15,18 +15,18 @@ A build before the Menagerie holds neither, and this fact is then refused alone.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, table
 from idleonwikibot.models._core.max_level_rules import MenagerieMaxLevels
 
 #: The Reef screen rewrites one coral's max level when a Menagerie unlock is owned.
@@ -48,22 +48,25 @@ SHINY = Pieces(
 CORAL_RULE, SHINY_RULE = "CoralReef.MaxLevel", "Breeding.ShinyLevel"
 
 
-def _unlocked(base: int, times: int, unlock: int) -> dict[str, Any]:
+def _unlocked(base: int, times: int, unlock: int) -> dict[str, Json]:
     return {"base": base, "sources": [{"block": "MenagerieStuff", "bonus": "UnlockOwned", "number": unlock, "times": times}]}
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The two rules, in ``max_level_rules``' shape.
 
     Raises:
         FactNotFound: If the reef's new max level is no number.
     """
-    coral, shiny = parts["coral"], parts["shiny"]
+    coral, shiny = table(parts, "coral"), table(parts, "shiny")
     if not str(coral["to"]).isdigit():
         raise FactNotFound(f"the reef sets a coral's max level to {coral['to']!r}, which is no number")
     return {"rules": {
-        CORAL_RULE: {**_unlocked(coral["from"], int(coral["to"]) - coral["from"], coral["unlock"]), "row": coral["coral"]},
-        SHINY_RULE: _unlocked(shiny["base"] + 1, shiny["times"], shiny["unlock"]),
+        CORAL_RULE: {
+            **_unlocked(dug(coral, int, "from"), int(dug(coral, str, "to")) - dug(coral, int, "from"), dug(coral, int, "unlock")),
+            "row": coral["coral"],
+        },
+        SHINY_RULE: _unlocked(dug(shiny, int, "base") + 1, dug(shiny, int, "times"), dug(shiny, int, "unlock")),
     }}
 
 

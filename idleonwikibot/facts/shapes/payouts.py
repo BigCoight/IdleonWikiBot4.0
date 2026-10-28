@@ -9,7 +9,6 @@ the helpers of :mod:`core.extract.code_literals` and :mod:`core.extract.code_rea
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -25,6 +24,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.code_reads import raises
 from idleonwikibot.core.extract.code_shapes import operator_of
 from idleonwikibot.core.extract.facts import remembered
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
 from idleonwikibot.facts.shapes.inside import Around
@@ -95,9 +95,9 @@ class Drops(Around):
 
     block: str = "DropSomething"
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> list[dict[str, Any]]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Json]:
         top = syntax_of(node, root)
-        found: list[dict[str, Any]] = []
+        found: list[dict[str, Json]] = []
         for one in matches(top, CALLED.replace("{block}", self.block)):
             if one["first"].type != "string":
                 continue
@@ -107,7 +107,7 @@ class Drops(Around):
                 "quantity": literal(quantity, source) if quantity.type == "number" else text_of(quantity, source),
                 "times": times_run(one["call"], top, source),
             })
-        return found
+        return [*found]
 
     def describe(self) -> str:
         return f"the items {self.block} drops"
@@ -133,8 +133,8 @@ class Raised(Around):
 class SlotSets(Around):
     """The account slots the code sets to a number, by slot, in the code's order."""
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any]:
-        found: dict[str, Any] = {}
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
+        found: dict[str, Json] = {}
         for one in matches(syntax_of(node, root), "((assignment_expression right: (number) @value) @set)"):
             left = one["set"].child_by_field_name("left")
             slot = account_slot(left, source) if left is not None else None
@@ -186,9 +186,9 @@ class ServerPayout(Around):
             + self.server + '") (#eq? @split "split"))'
         )
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
         arm = syntax_of(node, root)
-        drops: list[dict[str, Any]] = []
+        drops: list[Json] = []
         for one in matches(arm, CALLED.replace("{block}", "DropSomething")):
             box = box_of(one["first"], source) or {"item_computed": self.shown(one["first"], source)}
             times = times_run(one["call"], arm, source)
@@ -200,7 +200,7 @@ class ServerPayout(Around):
             slot = account_slot(left, source) if left is not None else None
             if slot is not None and right is not None:
                 raised[str(slot)] = self.shown(_added(right, slot, source), source)
-        return {"drops": drops, "raises": raised}
+        return {"drops": drops, "raises": {**raised}}
 
     def shown(self, node: Node, source: bytes) -> str:
         """``node``'s code with each read of a field, and the ``asNumber`` around it, written ``<server>[n]``."""
@@ -210,8 +210,8 @@ class ServerPayout(Around):
             wrapper = target.parent.parent if target.parent is not None else None
             arguments = wrapper.child_by_field_name("arguments") if wrapper is not None and wrapper.type == "call_expression" else None
             callee = wrapper.child_by_field_name("function") if arguments is not None and wrapper is not None else None
-            if arguments is not None and len(arguments.named_children) == 1 and callee is not None and text_of(callee, source).endswith("asNumber"):
-                target = wrapper  # type: ignore[assignment]
+            if wrapper is not None and arguments is not None and len(arguments.named_children) == 1 and callee is not None and text_of(callee, source).endswith("asNumber"):
+                target = wrapper
             replaced.append((target.start_byte, target.end_byte, f"{self.server}[{text_of(one['at'], source)}]"))
         written, at = b"", node.start_byte
         for start, end, shown in sorted(replaced):
@@ -268,10 +268,10 @@ class DrawnDrops(Around):
 
     block: str = "DropSomething"
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> list[dict[str, Any]]:
-        return self._drops(syntax_of(node, root), source, 1.0, None)
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Json]:
+        return [*self._drops(syntax_of(node, root), source, 1.0, None)]
 
-    def _drops(self, node: Node | None, source: bytes, share: float, when: str | None) -> list[dict[str, Any]]:
+    def _drops(self, node: Node | None, source: bytes, share: float, when: str | None) -> list[dict[str, Json]]:
         if node is None:
             return []
         node = unwrapped(node)
@@ -311,7 +311,7 @@ def _drawn_below(test: Node, source: bytes) -> float | None:
     return float(literal(left, source))
 
 
-def _dropped_items(name: Node, source: bytes, share: float, when: str | None) -> list[dict[str, Any]]:
+def _dropped_items(name: Node, source: bytes, share: float, when: str | None) -> list[dict[str, Json]]:
     """The item a drop names: a literal, a numbered family split evenly, or the code that names it."""
     name = unwrapped(name)
     if name.type == "string":

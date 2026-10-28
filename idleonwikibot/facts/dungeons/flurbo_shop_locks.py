@@ -17,13 +17,15 @@ line; a line with a level in it is read as the words before it, the level
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Bands, OneOf
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
 
 #: A line of the chain: the chain is the one holding it.
@@ -42,7 +44,7 @@ LINE = OneOf(
 )
 
 
-def _arms(values: dict[str, Any]) -> Record:
+def _arms(values: dict[str, Json]) -> Record:
     """Each arm's threshold and line, its level gathered as ``{"base", "step", "from"}``."""
     return {
         "arms": [
@@ -51,15 +53,27 @@ def _arms(values: dict[str, Any]) -> Record:
                 "level": {"base": arm["base"], "step": arm["step"], "from": arm["from"]} if arm["kind"] == "level" else None,
                 "after": arm.get("after"),
             }
-            for arm in values["arms"]
+            for arm in rows(values, "arms")
         ]
     }
 
 
+LevelRow = TypedDict("LevelRow", {"base": int, "step": int, "from": int})
+"""A lock's level, ``base + step * (row - from)``."""
+
+
+class ArmRow(TypedDict):
+    """One of ``FlurboShopLocksRecord.arms``."""
+
+    below: int | None
+    text: str
+    level: LevelRow | None
+    after: str | None
+
 class FlurboShopLocksRecord(Model):
     """The ``flurbo_shop_locks`` record: the chain's arms in order, the last with no threshold."""
 
-    arms: list[dict[str, object]]
+    arms: list[ArmRow]
 
 
 #: The Flurbo shop's line for an item it will not sell yet.

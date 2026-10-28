@@ -12,8 +12,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world1.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.models.world_1.forge.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos._core.version import Version
@@ -56,9 +58,9 @@ ROLL = (
 )
 
 
-def read(code: str) -> dict[str, object]:
+def read(code: str) -> dict[str, Json]:
     source = code.encode()
-    return dict(FORGE_CARD_DROP.read(parse(source).root_node, source))
+    return table(FORGE_CARD_DROP.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:

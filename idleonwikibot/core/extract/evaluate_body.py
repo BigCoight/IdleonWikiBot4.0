@@ -119,3 +119,7 @@ _NO_RETURN = _NoReturn()
 
 #: What a statement gives when it does not return: a subclass running its own statements compares to it.
 NO_RETURN = _NO_RETURN
+
+
+#: The type of :data:`NO_RETURN`, for a statement runner that may return it.
+Unreturned = _NoReturn

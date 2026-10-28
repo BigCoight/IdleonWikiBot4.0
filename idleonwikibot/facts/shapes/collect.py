@@ -20,7 +20,6 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
@@ -30,6 +29,7 @@ from idleonwikibot.core.extract.code_literals import (
     place_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
@@ -43,6 +43,9 @@ from idleonwikibot.facts.shapes.pieces import (
     read_holes,
     scopes_of,
 )
+
+#: A match's identity: its span, then each held hole's name and spans.
+type _Key = tuple[int | tuple[str, tuple[tuple[int, int], ...]], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,7 +122,7 @@ class Collect:
     keyed: bool = False
     #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
     #: set, else ``[values, ...]``; None is that itself.
-    record: Callable[[Any], Record] | None = field(default=None)
+    record: Callable[[Json], Json] | None = field(default=None)
 
     def __post_init__(self) -> None:
         named = {name for one in self.alternatives() for name in holes_in(pattern(one))}
@@ -136,7 +139,7 @@ class Collect:
     def alternatives(self) -> tuple[str, ...]:
         return (self.patterns,) if isinstance(self.patterns, str) else self.patterns
 
-    def __call__(self, node: Node, source: bytes) -> Record:
+    def __call__(self, node: Node, source: bytes) -> Json:
         with in_bundle(node):
             grouped = self.grouped(self.entries(node, source))
         return self.record(grouped) if self.record is not None else grouped
@@ -153,7 +156,7 @@ class Collect:
             return []
         if not trees:
             raise FactNotFound(f"{self.anchor} is in no function of this build")
-        found: dict[tuple[Any, ...], Found] = {}
+        found: dict[_Key, Found] = {}
         refused: list[str] = []
         for one in self.alternatives():
             matched, why = candidates(pattern(one), self.holes, trees, source)
@@ -198,7 +201,7 @@ class Collect:
     def _keyed(self, match: Found, root: Node, source: bytes) -> Found:
         at = root.descendant_for_byte_range(match.node.start, match.node.end)
         key, unless = dispatch_key(at, source) if at is not None else (None, [])
-        return Found(match.node, {**match.values, "key": key, "unless": unless}, match.spans)
+        return Found(match.node, {**match.values, "key": key, "unless": [*unless]}, match.spans)
 
     def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
         """``match`` with each test's holes added, or None where a test guards it nowhere."""
@@ -206,7 +209,7 @@ class Collect:
         found = guard_values(at, source, self.tests, self.optional, self.gathered) if at is not None else None
         return None if found is None else Found(match.node, {**match.values, **found}, match.spans)
 
-    def grouped(self, entries: list[Entry]) -> Any:
+    def grouped(self, entries: list[Entry]) -> Json:
         """The entries' values, grouped where ``by`` is set."""
         if self.order:
             entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in self.order}, one.found.spans),
@@ -217,10 +220,10 @@ class Collect:
             return entries[0].found.values
         if self.by is None:
             return [one.found.values for one in entries]
-        groups: dict[str, list[dict[str, Any]]] = {}
+        groups: dict[str, list[dict[str, Json]]] = {}
         for one in entries:
             groups.setdefault(str(one.group), []).append(one.found.values)
-        return groups
+        return {key: [*rows] for key, rows in groups.items()}
 
     def _group(self, found: Found, root: Node, prototypes: dict[str, Node], source: bytes) -> str | None:
         if self.by is None:

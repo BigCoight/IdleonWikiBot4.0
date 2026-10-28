@@ -21,7 +21,7 @@ The maintainer stopped feature work on 2026-10-26 for a cleanup ("the job is to 
 | W96 | Held for the cleanup | Tournament: one reading per build, past seasons kept, the Action's record first, the Raid column back. |
 | W94 | **Paused**, `wt-W94` (51 ahead) | Logic on the wiki. Resume after the cleanup; it must pass the new gate. Its Logic sandboxes are kept on the wiki. |
 
-After the cleanup: the GitHub issues (#9 part 7, #10 history fixes, #6 leftovers, #2), W90's wiki side (Divinity calculator: data send plus Module:PerLevel, Module:Divinity and the gadget, each with a go), W96, W94.
+After the cleanup (the maintainer, 2026-10-28: cleanup first), the GitHub issues as five tasks: **small page fixes** (#9: 2, 9, 16, 17, 20, 24, 25, 26; #6 Pet Mart blue gems; Sonnet, M); **changelog and History** (all of #10; #9: 1, 4, 5, 7, 8; Opus, L); **drop tables** (#9: 10 to 15, 22; Sonnet, L); **bonus tables** (#9: 18, 19, 21, 23; #6 Alchemy speed and the unread bonuses; Opus, L); **research only** (#9: 6; #2 the Green Mushroom sprites; Sonnet, S). #9 item 3 is covered by #6's three. Then W90's wiki side, W96, W94.
 
 ## The merge routine (every branch)
 

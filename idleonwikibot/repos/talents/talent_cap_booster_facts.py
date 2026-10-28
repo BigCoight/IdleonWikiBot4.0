@@ -21,5 +21,5 @@ class TalentCapBoosterFacts(Repository[TalentCapBooster]):
         if fact is None:
             return
         for talent, one in fact.talents.items():
-            boosters = [int(str(each["talent"])) for each in one["boosters"]]  # type: ignore[attr-defined]
+            boosters = [int(str(each["talent"])) for each in one["boosters"]]
             self.add(talent, TalentCapBooster(talent=int(talent), base=int(str(one["base"])), boosters=boosters))

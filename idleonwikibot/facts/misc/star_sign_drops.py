@@ -15,6 +15,7 @@ fact). Two kinds of code read such a key as a chance:
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.one.signs import SignDrops
 from idleonwikibot.models._core.base import Model
@@ -24,9 +25,9 @@ class StarSignDropsRecord(Model):
     """The ``star_sign_drops`` record."""
 
     #: Each candy roll: its key, the claim's hours, each candy and the roll it is below.
-    candy: list[dict[str, object]]
+    candy: list[dict[str, Json]]
     #: Each item drop: its key, the item, one time in how many kills.
-    items: list[dict[str, object]]
+    items: list[dict[str, Json]]
 
 
 #: The drops a star sign's bonus rolls for.

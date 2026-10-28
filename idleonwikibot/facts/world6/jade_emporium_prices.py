@@ -15,9 +15,9 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
 
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.run import BranchOf, Count, Outcome, Run
 from idleonwikibot.models._core.base import Model
 
@@ -25,7 +25,7 @@ from idleonwikibot.models._core.base import Model
 BLOCK, PRICE, PLACES = "Ninja", "EmporiumCost", "AvailableEmporiumPurchases"
 
 #: The only calls a price may make.
-MATH: dict[str, Callable[..., Any]] = {
+MATH: dict[str, Callable[..., Json]] = {
     "pow": math.pow,
     "max": max,
     "min": min,
@@ -44,7 +44,7 @@ def _prices(outcomes: list[Outcome]) -> Record:
     return {"prices": [_number(one.value) for one in outcomes]}
 
 
-def _number(value: Any) -> float:
+def _number(value: Json) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise FactNotFound(f"{PRICE} gives {value!r}, not a number")
     return float(value)

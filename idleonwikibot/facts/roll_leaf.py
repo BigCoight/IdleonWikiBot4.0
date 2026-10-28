@@ -9,10 +9,9 @@ to a roll that spawns monsters.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
 
 
@@ -83,7 +82,7 @@ class RollLeaf(Model):
     states: list[str]
     #: None where a state test leaves the chance unconditional on nothing.
     chance: float | None
-    effects: list[Any]
+    effects: list[str]
     account_settings: list[AccountSetting] | None = None
     account_tests: list[AccountTest] | None = None
     #: An item's use: how many times its drops run.
@@ -93,9 +92,9 @@ class RollLeaf(Model):
     spawn_count: int | RolledNumber | None = None
 
 
-def outcome_fields(leaf: RollLeaf) -> dict[str, Any]:
+def outcome_fields(leaf: RollLeaf) -> dict[str, Json]:
     """A leaf as :class:`models.misc.roll_outcome.RollOutcome`'s fields, less the index."""
-    fields: dict[str, Any] = {
+    fields: dict[str, Json] = {
         "monster": leaf.monster,
         "spawns": bool(leaf.spawns),
         "chance": leaf.chance,

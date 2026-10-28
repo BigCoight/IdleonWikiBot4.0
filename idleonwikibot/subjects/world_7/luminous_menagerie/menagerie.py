@@ -24,7 +24,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import notation
-from idleonwikibot.core.wiki.curves import curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.table import AtLevel
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
@@ -102,11 +102,11 @@ class Menagerie(Subject):
         """The row's place in the game's order, from 1: its slot, and its key."""
         return int(one.position) + 1
 
-    def requirement(self, one: MenagerieMission) -> dict[str, Any]:
+    def requirement(self, one: MenagerieMission) -> PerLevel:
         """The requirement after ``claims`` claims: ``base + step × claims``."""
         return curve("add", per=float(one.step), base=float(one.base), counter="claim")
 
-    def bonus(self, one: MenagerieJellyPanel) -> dict[str, Any] | None:
+    def bonus(self, one: MenagerieJellyPanel) -> PerLevel | None:
         """A jellyfish panel's bonus a level, from where it starts: its text's ``{`` and ``}``."""
         if one.per_level is None:
             return None

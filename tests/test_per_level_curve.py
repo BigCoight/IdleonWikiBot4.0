@@ -9,7 +9,13 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.wiki.curves import curve, curve_text, notation_figure, per_level
+from idleonwikibot.core.wiki.curves import (
+    PerLevel,
+    curve,
+    curve_text,
+    notation_figure,
+    per_level,
+)
 
 CASES = [
     (curve("add", per=20), "value", "{20 per level}"),
@@ -44,22 +50,22 @@ CASES = [
 
 
 @pytest.mark.parametrize(("one", "form", "text"), CASES)
-def test_the_notation_matches_module_per_level(one: dict[str, object], form: str, text: str) -> None:
+def test_the_notation_matches_module_per_level(one: PerLevel, form: str, text: str) -> None:
     assert curve_text(one, form) == text
 
 
 def test_the_curve_holds_only_what_it_was_given() -> None:
     # The gadget reads these keys; a blank base or a default counter written
     # out would be a field it has to treat as meaning nothing.
-    assert curve("add", per=20.0) == {"kind": "add", "per": 20}
-    assert curve("decay", x1=40, x2=70, counter="tier") == {"kind": "decay", "x1": 40, "x2": 70, "counter": "tier"}
+    assert curve("add", per=20.0).published() == {"kind": "add", "per": 20}
+    assert curve("decay", x1=40, x2=70, counter="tier").published() == {"kind": "decay", "x1": 40, "x2": 70, "counter": "tier"}
 
 
 def test_a_curve_missing_a_coefficient_is_refused() -> None:
     with pytest.raises(ValueError, match="needs x2"):
         curve("decay", x1=40)
     with pytest.raises(ValueError, match="no per-level curve"):
-        curve("bigBase", per=1)
+        curve("bigBase", per=1)  # type: ignore[arg-type]  # a kind the type does not hold, refused at run time
     with pytest.raises(ValueError, match="no fill form"):
         curve_text(curve("add", per=1), "total")
 
@@ -78,5 +84,5 @@ def test_a_repeating_fraction_is_cut_and_an_exact_one_is_not() -> None:
 
 
 def test_a_curve_may_carry_a_formula_over_the_level() -> None:
-    assert curve("add", per=5, formula="L * 50")["formula"] == "L * 50"
-    assert "formula" not in curve("add", per=5)
+    assert curve("add", per=5, formula="L * 50").formula == "L * 50"
+    assert "formula" not in curve("add", per=5).published()

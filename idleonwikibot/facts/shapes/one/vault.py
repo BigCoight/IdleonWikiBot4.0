@@ -17,6 +17,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.shapes.values import entries, number
 
 
 @dataclass(frozen=True, eq=False)
@@ -48,8 +50,8 @@ def _read(root: Node, source: bytes, bonus: str, cost: str) -> Record:
     plain = sorted({at for at in _equal_positions(_part(rule, "condition"), source) if at != 999})
     if not plain:
         raise FactNotFound(f"{bonus}: the first test names no positions")
-    special: dict[str, dict[str, object]] = {}
-    ranges: list[list[int]] = []
+    special: dict[str, Json] = {}
+    ranges: list[Json] = []
     node = unwrapped(_part(rule, "alternative"))
     while node.type == "ternary_expression":
         test = unwrapped(_part(node, "condition"))
@@ -69,7 +71,7 @@ def _read(root: Node, source: bytes, bonus: str, cost: str) -> Record:
             raise FactNotFound(f"{bonus}: a test is not N==t or K>t: {text_of(test, source)[:60]}")
         node = unwrapped(_part(node, "alternative"))
     growth, after = _growth(_branch(root, source, cost), source, cost)
-    return {"plain": plain, "special": special, "ranges": ranges, "cost_growth": growth, "cost_growth_after": after}
+    return {"plain": [*plain], "special": special, "ranges": ranges, "cost_growth": growth, "cost_growth_after": after}
 
 
 def _branch(root: Node, source: bytes, name: str) -> Node:
@@ -113,9 +115,9 @@ def _mastery(branch: Node, source: bytes, bonus: str) -> int | None:
     return None
 
 
-def _extra(branch: Node, source: bytes) -> list[list[float]]:
+def _extra(branch: Node, source: bytes) -> list[Json]:
     """``[c, n]`` for each ``c*Math.max(0, level - n)`` (``c`` 1 where absent)."""
-    out = []
+    out: list[Json] = []
     for call in matches(
         branch,
         "((call_expression function: (member_expression property: (property_identifier) @f)"
@@ -130,10 +132,10 @@ def _extra(branch: Node, source: bytes) -> list[list[float]]:
             if left.type == "number":
                 times = float(literal(left, source))
         out.append([times, float(literal(call["n"], source))])
-    return sorted(out, key=lambda pair: pair[1])
+    return sorted(out, key=lambda pair: number(entries(pair)[1]))
 
 
-def _every(branch: Node, source: bytes) -> list[float] | None:
+def _every(branch: Node, source: bytes) -> list[Json] | None:
     """``[n, d]`` of a ``(1 + Math.floor(level / n) / d)`` factor, or None."""
     for call in matches(
         branch,

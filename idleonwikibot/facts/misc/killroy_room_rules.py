@@ -33,19 +33,21 @@ pictures, so the repository names them.
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
 
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.chances import Next
 from idleonwikibot.facts.shapes.collect import Collect, Kinds
-from idleonwikibot.facts.shapes.holes import Int, Raw
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Raw
 from idleonwikibot.facts.shapes.inside import Every, NotEmpty, Readings
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.payouts import DrawnDrops
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -105,11 +107,15 @@ CHOICE = Pieces(
 )
 
 
-def _reads(shape: str, **more: Any) -> Collect:
+def _reads(
+    shape: str,
+    whole: tuple[str, HoleType] | None = None,
+    optional: tuple[tuple[str, Mapping[str, HoleType]], ...] = (),
+) -> Collect:
     """Every ``shape`` whose ``$read`` reads account slots, anywhere the account is read."""
     slots = NotEmpty(Every("OptionsListAccount[$slot]", {"slot": Int()}, flat=True, least=0))
     return Collect(shape, {"read": Readings({"expression": Raw(), "slots": slots})},
-                   anchor=Literal("OptionsListAccount"), least=0, spread=("read",), **more)
+                   anchor=Literal("OptionsListAccount"), least=0, spread=("read",), whole=whole, optional=optional)
 
 
 #: The three shapes an upgrade's slot is read in, each with the slots it reads.
@@ -122,18 +128,18 @@ READS = Kinds({
 }, into="reads")
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The choice, and each slot it raises with the reads of that slot, each read once.
 
     Raises:
         FactNotFound: If a slot the choice raises is read in none of the shapes.
     """
-    choice, reads = parts["choice"], parts["reads"]["reads"]
-    upgrades = []
-    for slot in range(choice["first_slot"], choice["runs_slot"]):
-        found: dict[tuple[str, str], dict[str, Any]] = {}
-        for one in (one for one in reads if slot in one["slots"]):
-            found.setdefault((one["kind"], one["expression"]), {
+    choice, reads = table(parts["choice"]), rows(parts, "reads", "reads")
+    upgrades: list[Json] = []
+    for slot in range(dug(choice, int, "first_slot"), dug(choice, int, "runs_slot")):
+        found: dict[tuple[str, str], dict[str, Json]] = {}
+        for one in (one for one in reads if slot in entries(one, "slots")):
+            found.setdefault((dug(one, str, "kind"), dug(one, str, "expression")), {
                 "kind": one["kind"], "expression": one["expression"],
                 "needs_level": one.get("level_slot") == slot, "drops": one.get("drops", []),
             })

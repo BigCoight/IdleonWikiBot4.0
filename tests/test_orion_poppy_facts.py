@@ -12,6 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.repos._core.version import Version
@@ -73,15 +74,15 @@ def screen(fill: str) -> bytes:
 
 def test_each_screens_rewards_and_the_last_ones_repeat_are_read() -> None:
     source = screen(f'""+Math.round(10*(3.5+.25*(c.asNumber({ACCOUNT}[279])-12)))/10')
-    record = MEGA_REWARDS.read(parse(source).root_node, source)
+    record = table(MEGA_REWARDS.read(parse(source).root_node, source))
     assert record["orion"] == {
         "kind": "Megafeather",
         "names": ["Maple", "Amethyst"],
         "descriptions": ["Makes_10x.", "Now_{x_higher."],
         "repeat": {"first": 6.0, "step": 0.5, "from": 10, "slot": 262},
     }
-    assert record["poppy"]["names"] == ["Squid", "Eel"]
-    assert record["poppy"]["repeat"] == {"first": 3.5, "step": 0.25, "from": 12, "slot": 279}
+    assert table(record, "poppy")["names"] == ["Squid", "Eel"]
+    assert table(record, "poppy")["repeat"] == {"first": 3.5, "step": 0.25, "from": 12, "slot": 279}
 
 
 def test_a_last_reward_filled_another_way_is_refused() -> None:

@@ -4,17 +4,18 @@ rows, and one code read several ways.
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
-from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import Binding, hold, matches, pattern
+from idleonwikibot.facts.shapes.values import decimal, number, table
 
 #: The bundle's tree the current reading is in; None outside one.
 _ROOT: ContextVar[Node | None] = ContextVar("bundle_root", default=None)
@@ -34,7 +35,7 @@ def in_bundle(node: Node) -> Iterator[None]:
         _ROOT.reset(token)
 
 
-def read_hole(hole: Any, node: Canon, source: bytes, root: Node | None = None) -> Any:
+def read_hole(hole: HoleType, node: Canon, source: bytes, root: Node | None = None) -> Json:
     """What ``hole`` reads in ``node``: given the bundle's tree (``root``, or the
     reading's) where it reads the code around it, the bundle where it reads the
     code as written."""
@@ -43,8 +44,12 @@ def read_hole(hole: Any, node: Canon, source: bytes, root: Node | None = None) -
         root = root if root is not None else _ROOT.get()
         if root is None:
             raise HoleRefused("code around it, and no bundle tree was given")
-        return around(node, source, root)
-    return reading(node, source) if reading is not None else hole.read(node)
+        found: Json = around(node, source, root)
+        return found
+    if reading is not None:
+        read: Json = reading(node, source)
+        return read
+    return hole.read(node)
 
 
 class Around:
@@ -52,27 +57,35 @@ class Around:
 
     __slots__ = ()
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         raise HoleRefused(f"`{text(node)[:60]}` is read in the bundle's tree")
 
     def describe(self) -> str:
         return "the code around it"
 
 
-def laid_out(values: Mapping[str, Any], spread: tuple[str, ...]) -> dict[str, Any]:
+def laid_out(values: Mapping[str, Json], spread: tuple[str, ...]) -> dict[str, Json]:
     """``values`` in order, the mapping each name in ``spread`` holds laid in its place."""
-    return {key: value for name, read in values.items()
-            for key, value in (read.items() if name in spread else [(name, read)])}
+    laid: dict[str, Json] = {}
+    for name, read in values.items():
+        if name in spread:
+            laid.update(table(read))
+        else:
+            laid[name] = read
+    return laid
 
+
+#: A reader of the extraction library: ``reader(code, behaviour, source)``.
+type Reader = Callable[[Node, Node, bytes], Json]
 
 #: A test a match is guarded by: its pattern, and its holes' types.
-type Test = tuple[str, Mapping[str, Any]]
+type Test = tuple[str, Mapping[str, HoleType]]
 
 
 def guard_values(
     at: Node, source: bytes, tests: tuple[Test, ...] = (), optional: tuple[Test, ...] = (),
     gathered: tuple[Test, ...] = (),
-) -> dict[str, Any] | None:
+) -> dict[str, Json] | None:
     """The holes the tests read in the guards of ``at`` (each guard whole, then
     its ``&&`` parts, the nearest guard first): each of ``tests`` from the first
     guard it reads, None where one reads no guard; each of ``optional`` the
@@ -87,7 +100,7 @@ def guard_values(
     for one in guarded_by(at, source):
         whole = canonical_of(one)
         held += [whole, *(part for part in and_parts(whole) if part is not whole)]
-    found: dict[str, Any] = {}
+    found: dict[str, Json] = {}
     for test, holes in (*tests, *optional):
         read = next((read for guard in held if (read := read_on(test, guard, holes)) is not None), None)
         if read is None and (test, holes) in tests:
@@ -124,7 +137,7 @@ class Every(Around):
     """
 
     pattern: str | tuple[str, ...]
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
     spread: tuple[str, ...] = ()
     least: int = 1
     tests: tuple[Test, ...] = ()
@@ -139,17 +152,17 @@ class Every(Around):
     #: A match whose holes refuse refuses, rather than being no row.
     strict: bool = False
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         wanted = [pattern(one) for one in ((self.pattern,) if isinstance(self.pattern, str) else self.pattern)]
-        read: list[tuple[dict[str, Any], Binding]] = [
+        read: list[tuple[dict[str, Json], Binding]] = [
             found for one in sorted(node.walk(), key=lambda one: (one.start, -one.end))
             for found in self._rows(wanted, one, source, root)
         ]
-        rows = [row for row, _binding in read]
+        rows: list[Json] = [row for row, _binding in read]
         if self.distinct:
             rows = [row for at, row in enumerate(rows) if row not in rows[:at]]
         if self.flat:
-            rows = [value for row in rows for value in row.values()]
+            rows = [value for row in rows for value in table(row).values()]
         if self.one:
             once = [row for at, row in enumerate(rows) if row not in rows[:at]]
             if len(once) != 1:
@@ -161,12 +174,13 @@ class Every(Around):
             raise HoleRefused(f"`{text(node)[:60]}` holds {len(rows)} of {self.describe()}, fewer than {self.least}")
         if not self.shared:
             return rows
-        alike = {repr([row[name] for name in self.shared]) for row in rows}
+        maps = [table(row) for row in rows]
+        alike = {repr([row[name] for name in self.shared]) for row in maps}
         if len(alike) > 1:
             raise HoleRefused(f"the rows read {', '.join(self.shared)} {len(alike)} ways")
-        first = rows[0] if rows else dict.fromkeys(self.shared)
+        first: dict[str, Json] = maps[0] if maps else dict.fromkeys(self.shared)
         return {**{name: first[name] for name in self.shared},
-                self.into: [{k: v for k, v in row.items() if k not in self.shared} for row in rows]}
+                self.into: [{k: v for k, v in row.items() if k not in self.shared} for row in maps]}
 
     def _covered(self, node: Canon, spans: set[tuple[int, int]]) -> None:
         """Refuse a match of ``covers`` whose hole no row reads.
@@ -184,10 +198,10 @@ class Every(Around):
 
     def _rows(
         self, wanted: list[Canon], node: Canon, source: bytes, root: Node
-    ) -> list[tuple[dict[str, Any], Binding]]:
+    ) -> list[tuple[dict[str, Json], Binding]]:
         """Every match at ``node`` whose holes read, of the first alternative that has one."""
         for one in wanted:
-            rows: list[tuple[dict[str, Any], Binding]] = []
+            rows: list[tuple[dict[str, Json], Binding]] = []
             for binding in matches(one, node):
                 try:
                     guarded = self._guarded(binding, source, root)
@@ -203,7 +217,7 @@ class Every(Around):
                 return rows
         return []
 
-    def _guarded(self, binding: Binding, source: bytes, root: Node) -> dict[str, Any]:
+    def _guarded(self, binding: Binding, source: bytes, root: Node) -> dict[str, Json]:
         """The holes the tests read in the guards of the match's code.
 
         Raises:
@@ -227,10 +241,10 @@ class Readings(Around):
     """The code read by each of ``holes``, as one mapping in their order, the
     mapping each hole ``spread`` names laid in."""
 
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
     spread: tuple[str, ...] = ()
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
         return laid_out({name: read_hole(hole, node, source, root) for name, hole in self.holes.items()}, self.spread)
 
     def describe(self) -> str:
@@ -244,17 +258,18 @@ class Handed(Around):
     prototype of the behaviour ``behaviour`` names: a reading the shapes do not
     hold, kept where it is."""
 
-    reader: Any
+    reader: Reader
     behaviour: str
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         # Imported here: the behaviours are read from the bundle's whole tree.
         from idleonwikibot.core.extract.code_literals import behaviour_prototype
 
         code = root.descendant_for_byte_range(node.start, node.end)
         if code is None:
             raise HoleRefused(f"`{text(node)[:60]}` is in no node of the bundle")
-        return self.reader(code, behaviour_prototype(root, source, self.behaviour), source)
+        read: Json = self.reader(code, behaviour_prototype(root, source, self.behaviour), source)
+        return read
 
     def describe(self) -> str:
         return f"code read by {getattr(self.reader, '__name__', 'a reader')}"
@@ -265,11 +280,11 @@ class Items(Around):
     """Each item of a run (a block, a sequence, or the code alone) read by
     ``hole``, as a list in order; with ``skip``, an item it refuses is left out."""
 
-    hole: Any
+    hole: HoleType
     skip: bool = False
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Any]:
-        found: list[Any] = []
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Json]:
+        found: list[Json] = []
         for one in node.children if node.kind in {"block", "seq"} else (node,):
             try:
                 found.append(read_hole(self.hole, one, source, root))
@@ -288,11 +303,11 @@ class Total(Around):
     the code raises in several places, ``+ 1`` in one and ``+ 2`` in another
     reading 3."""
 
-    hole: Any
+    hole: HoleType
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> float:
         read = read_hole(self.hole, node, source, root)
-        return float(sum(read) if isinstance(read, list) else read)
+        return float(sum(number(one) for one in read)) if isinstance(read, list) else decimal(read)
 
     def describe(self) -> str:
         return f"the sum of {self.hole.describe()}"
@@ -304,11 +319,11 @@ class NotEmpty(Around):
     a zero, an empty list or None): code that pays out, told from code beside
     it that pays nothing."""
 
-    hole: Any
+    hole: HoleType
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         read = read_hole(self.hole, node, source, root)
-        if not any(read.values() if isinstance(read, Mapping) else [read]):
+        if not any(read.values() if isinstance(read, dict) else [read]):
             raise HoleRefused(f"`{text(node)[:60]}` holds nothing {self.hole.describe()} reads")
         return read
 

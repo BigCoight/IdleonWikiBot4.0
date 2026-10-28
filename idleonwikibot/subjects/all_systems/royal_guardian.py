@@ -26,7 +26,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import at, floored_below, number
-from idleonwikibot.core.wiki.curves import curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
@@ -73,7 +73,7 @@ def _statues(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def _multiplier(base: float, per: float) -> dict[str, Any]:
+def _multiplier(base: float, per: float) -> PerLevel:
     """The statue's ``}``, ``1 + (base + per · (level − 1)) / 100``, as a curve in the level."""
     return curve("add", per=round(per / 100, 10), base=round(1 + (base - per) / 100, 10))
 

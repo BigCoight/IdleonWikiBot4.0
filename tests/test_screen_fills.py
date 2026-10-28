@@ -17,6 +17,7 @@ import pytest
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import dug, table
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
@@ -54,11 +55,11 @@ def read(fact: Fact[Any], code: str) -> Record:
 
 class TestTheScreensFills:
     def test_every_filled_row_is_read_with_its_own_number(self) -> None:
-        dollar = read(SUSHI_UPGRADE_FILLS, SCREEN)["dollar"]
+        dollar = table(read(SUSHI_UPGRADE_FILLS, SCREEN), "dollar")
         assert list(dollar) == ["2", "3", "6"]
         # The row expression is written as the row's number, so a repository can
         # run it without knowing where on the screen the upgrade is listed.
-        assert 'Sushi")[2][0|c.asNumber(3)]' in dollar["3"]
+        assert 'Sushi")[2][0|c.asNumber(3)]' in dug(dollar, str, "3")
         assert dollar["6"] == '""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1)'
 
     def test_a_screen_not_in_the_shape_is_refused(self) -> None:
@@ -121,12 +122,12 @@ class TestOnTheLatestBuild:
 
     def test_the_data_page_carries_each_fill(self, cut_source: Source) -> None:
         upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(cut_source)}
-        assert upgrades[36]["dollarCurve"] == {"kind": "cheaper", "per": 1}
+        assert upgrades[36]["dollarCurve"].published() == {"kind": "cheaper", "per": 1}
         assert upgrades[14]["dollarValue"] == 1.5
         assert upgrades[8]["dollarReadsSave"] is True
         assert "dollarCurve" not in upgrades[41]
         sushi = sushi_station.sushi_rows(cut_source)
-        assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
+        assert sushi[0]["knowledgeCurve"].published() == {"kind": "add", "per": 20}
         assert {row["perfectedTimes"] for row in sushi} == {2}
 
 
@@ -321,8 +322,8 @@ def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Versi
     cut_source = Source.for_version(cut())
     wishes = {one["name"]: one for one in lamp_rows(cut_source)}
     assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
-    assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
-    assert wishes["World 4 Stuff"]["fills"]["{"] == {"kind": "add", "per": 25, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["costFill"].published() == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["fills"]["{"].published() == {"kind": "add", "per": 25, "counter": "wish"}
     assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
     assert [one["wave"] for one in monument_rows(cut_source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
     assert bravery_lines(cut_source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
@@ -357,8 +358,8 @@ def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
 
     rows = amplifier_rows(Source.for_version(cut()))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
-    assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
-    assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
+    assert rows[2]["curve"].published() == {"kind": "add", "per": 5} and rows[7]["curve"].published() == {"kind": "add", "per": 0.1}
+    assert rows[5]["curve"].published() == {"kind": "add", "per": 1, "base": 1}
 
 
 def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:

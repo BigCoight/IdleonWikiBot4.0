@@ -24,15 +24,15 @@ numbers.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.composite import Entry, OneOf, Within
 from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
 from idleonwikibot.facts.shapes.inside import Every, Items, Readings
 from idleonwikibot.facts.shapes.payouts import Box, Place, Raised, SlotSets
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 
@@ -112,16 +112,19 @@ BOUND = OneOf((
 ), key=None)
 
 
-def _terms(bound: dict[str, Any]) -> dict[str, Any] | None:
+def _terms(shape: Json) -> dict[str, Json] | None:
     """The bound's numbers, where it is the steps' shape and starts where it floors."""
-    if not bound or bound["at_least"] != bound["base"]:
+    if not shape:
         return None
-    cap = bound["steps"]["level"].get("cap")
-    return {"at_least": bound["at_least"], "base": bound["base"], "steps": bound["steps"]["steps"],
+    bound = table(shape)
+    if bound["at_least"] != bound["base"]:
+        return None
+    cap = table(bound, "steps", "level").get("cap")
+    return {"at_least": bound["at_least"], "base": bound["base"], "steps": table(bound["steps"])["steps"],
             **({"level_cap": cap} if cap is not None else {})}
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """The drop's record, its bound's numbers read from its shape."""
     return {**values, "one_in_terms": _terms(values["one_in_terms"])}
 

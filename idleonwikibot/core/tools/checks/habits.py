@@ -113,10 +113,10 @@ def code_lines(rel: str) -> tuple[tuple[int, str], ...]:
 
 
 def pattern_hits(pattern: str, allowed: tuple[str, ...] = ()) -> Counter[str]:
-    """Per file outside ``allowed``, the code lines matching ``pattern``."""
+    """Per file outside ``allowed`` (files, or folders ending in ``/``), the code lines matching ``pattern``."""
     expression = re.compile(pattern)
     found: Counter[str] = Counter()
     for one in scan.scan(PACKAGE_ROOT):
-        if one.rel not in allowed:
+        if not one.rel.startswith(allowed):
             found[one.rel] += sum(1 for _number, line in code_lines(one.rel) if expression.search(line))
     return +found

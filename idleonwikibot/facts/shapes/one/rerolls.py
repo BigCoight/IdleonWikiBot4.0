@@ -12,12 +12,12 @@ a member the text it needs. Its stat is the member it assigns a
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import FactNotFound, Record, exactly_one
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts
 from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -49,7 +49,7 @@ def _number(node: Canon) -> int | None:
     return None
 
 
-def _drawn(node: Canon) -> list[int] | None:
+def _drawn(node: Canon) -> list[Json] | None:
     """``[low, high]`` of ``random.randomInt(low, high)``, or None."""
     if node.kind != "method" or node.label != "randomInt" or len(node.children) < 2:
         return None
@@ -57,9 +57,11 @@ def _drawn(node: Canon) -> list[int] | None:
     return None if None in ends else [int(one or 0) for one in ends]
 
 
-def _step(test: Canon | None, arm: Canon, source: bytes, top: Spliced) -> dict[str, Any]:
+def _step(test: Canon | None, arm: Canon, source: bytes, top: Spliced) -> dict[str, Json]:
     """One step: its odds, the types it skips, the text it needs, and the stat it rolls."""
-    odds, skips, needs = None, [], ""
+    odds: Json = None
+    skips: list[Json] = []
+    needs = ""
     for part in and_parts(test) if test is not None else []:
         sides = part.children if part.kind == "binary" and len(part.children) == 2 else ()
         if part.label == "==" and sides and any(_number(one) == 1 for one in sides):
@@ -109,7 +111,7 @@ def _read(root: Node, source: bytes, skipped: Literal, top: Spliced) -> Record:
     first = next((one for one in body.walk() if one.kind == "if" and len(one.children) == 3), None)
     if first is None:
         raise FactNotFound("the reroll loop holds no chain")
-    steps = [_step(first.children[0], first.children[1], source, top)]
+    steps: list[Json] = [_step(first.children[0], first.children[1], source, top)]
     node: Canon | None = first.children[2]
     while node is not None:
         if node.kind == "block" and len(node.children) == 1:

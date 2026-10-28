@@ -22,20 +22,20 @@ bought with ``dancing_currencies[s]``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.composite import OneOf, Terms
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import decimal, dug, number, table
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
 
@@ -75,7 +75,7 @@ BONUS = OneOf((
     ("curve", "round(OptionsListAccount[$at] * $most / (OptionsListAccount[$at] + $half))",
      {"at": Int(), "half": NUMBER, "most": NUMBER}),
 ))
-BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=lambda read: {"read": read}))
+BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=lambda read: {"keys": read.keys, "otherwise": read.otherwise}))
 
 #: The screen's unlock levels, its first unlock's cost and chance, the shrine's levels, and the dances' corals.
 UNLOCKS = Pieces((Same("this._GenINFO[118] = $unlocks"),), holes={"unlocks": Text()}, anchor=Name("_DivPTS"))
@@ -100,53 +100,55 @@ DANCES = Variants(tuple(
 ))
 
 
-def _bonus(arm: dict[str, Any]) -> dict[str, object]:
+def _bonus(arm: dict[str, Json]) -> dict[str, Json]:
     if arm["kind"] == "curve":
         return {"kind": "curve", "most": arm["most"], "half": arm["half"]}
     return {"kind": "linear", "per": arm.get("per", 1.0)}
 
 
-def _growth(cost: dict[str, Any], at: int) -> float:
+def _growth(cost: dict[str, Json], at: int) -> float:
     """The factor upgrade ``at``'s cost grows by per level."""
-    if at < cost.get("first", at + 1):
-        return float(cost["special_growth"] if at == cost["special"] else cost["growth"])
-    return float(cost["growth_late"] if at in (cost["late"], cost["later"]) else cost["growth_new"])
+    if at < number(cost.get("first", at + 1)):
+        return decimal(cost["special_growth"] if at == cost["special"] else cost["growth"])
+    return decimal(cost["growth_late"] if at in (cost["late"], cost["later"]) else cost["growth_new"])
 
 
-def _base(cost: dict[str, Any], at: int) -> float:
+def _base(cost: dict[str, Json], at: int) -> float:
     """Upgrade ``at``'s cost at level 0."""
-    if at < cost.get("first", at + 1):
-        return float(cost["base"] * cost["position"] ** at)
-    step = cost["step_late"] if at in (cost["late"], cost["later"]) else cost["step"]
-    return float(((at - cost["first"]) * 2 + step) ** (at - cost["first"]))
+    if at < number(cost.get("first", at + 1)):
+        return float(number(cost["base"]) * number(cost["position"]) ** at)
+    first = dug(cost, int, "first")
+    step = number(cost["step_late"] if at in (cost["late"], cost["later"]) else cost["step"])
+    return float(((at - first) * 2 + step) ** (at - first))
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The constants above.
 
     Raises:
         FactNotFound: If the bonuses' branches are out of order.
     """
-    read = parts["bonuses"]["read"]
-    if list(read.keys) != [str(at) for at in range(len(read.keys))]:
-        raise FactNotFound(f"CoralKidUpgBonus: branches out of order: {list(read.keys)}")
+    read = table(parts, "bonuses")
+    keys = table(read, "keys")
+    if list(keys) != [str(at) for at in range(len(keys))]:
+        raise FactNotFound(f"CoralKidUpgBonus: branches out of order: {list(keys)}")
     # The branches past the last upgrade return 0 (1.23); before that the last upgrade was the fall-through.
-    arms = [*read.keys.values(), read.otherwise]
-    bonuses = [_bonus(arm) for arm in arms if arm["kind"] != "none"]
-    cost = parts["cost"]
+    arms = [table(arm) for arm in (*keys.values(), read["otherwise"])]
+    bonuses: list[Json] = [_bonus(arm) for arm in arms if arm["kind"] != "none"]
+    cost = table(parts, "cost")
     return {
-        "dancing_currencies": [one for one in parts["dances"]["currencies"].split(";") if one],
+        "dancing_currencies": [one for one in dug(parts, str, "dances", "currencies").split(";") if one],
         "kid_base": cost["base"],
         "kid_position_growth": cost["position"],
         "kid_level_growth": [_growth(cost, at) for at in range(len(bonuses))],
         "kid_cost_bases": [_base(cost, at) for at in range(len(bonuses))],
         "kid_bonuses": bonuses,
-        "kid_unlock_levels": [float(one) for one in parts["unlocks"]["unlocks"].split(",")],
-        "kid_first_cost": parts["first"]["cost"],
-        "kid_first_chance": parts["first"]["chance"],
+        "kid_unlock_levels": [float(one) for one in dug(parts, str, "unlocks", "unlocks").split(",")],
+        "kid_first_cost": table(parts, "first")["cost"],
+        "kid_first_chance": table(parts, "first")["chance"],
         "kid_singularity_from": cost.get("first"),
-        "shrine_levels": parts["shrine"]["sum"]["base"],
-        "bonus_from": parts["from"]["from"],
+        "shrine_levels": table(parts, "shrine", "sum")["base"],
+        "bonus_from": table(parts, "from")["from"],
     }
 
 

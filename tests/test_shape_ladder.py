@@ -8,7 +8,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.facts.shapes.composite import Entry, OneOf
 from idleonwikibot.facts.shapes.gathered import Indexes
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Int, Number
 from idleonwikibot.facts.shapes.ladder import AllOf, Family, Ladder, Pick
 
 
@@ -51,6 +51,6 @@ def test_a_chain_is_read_as_rows_closed_by_its_last_arm() -> None:
 
 
 def test_one_of_lays_spread_holes_in_its_declared_order() -> None:
-    kinds = (("gated", "$gate ? $then : $other", {"then": ITEMS, "gate": TEST, "other": Entry(ITEMS, "items")}),)
+    kinds: tuple[tuple[str, str, dict[str, HoleType]], ...] = (("gated", "$gate ? $then : $other", {"then": ITEMS, "gate": TEST, "other": Entry(ITEMS, "items")}),)
     read = OneOf(kinds, key=None, spread=("then", "gate")).read(_code('.5 > R ? "A" : "B"'))
     assert list(read.items()) == [("items", ["A"]), ("below", 0.5), ("other", ["B"])]

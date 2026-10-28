@@ -8,16 +8,18 @@ read by :class:`Granted` as each kind of grant a pattern finds there.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, make, text
 from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Text
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.inside import Around, read_hole
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import dug, entries, number
 
 #: Kinds of syntax a run of code is: a comma sequence, or a block's statements.
 RUNS = ("sequence_expression", "statement_block")
@@ -30,10 +32,10 @@ class Preceding(Around):
     only a run the code is itself an item of: code that is an arm of a
     conditional or the right of a test reads as an empty run."""
 
-    hole: Any
+    hole: HoleType
     direct: bool = False
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         at = root.descendant_for_byte_range(node.start, node.end)
         through = ("parenthesized_expression", "assignment_expression") if self.direct else None
         while at is not None and at.parent is not None and at.parent.type not in RUNS:
@@ -66,19 +68,19 @@ class Granted:
     draw: str
     portal: str = "d"
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         # A run's own sequence is not one more match of its last value.
         nodes = sorted((one for part in (node.children if node.kind == "seq" else (node,)) for one in part.walk()),
                        key=lambda one: one.start)
-        found: dict[str, Any] = {}
+        found: dict[str, Json] = {}
         picks = self._picks(nodes)
-        items = [{"item": read["item"], "qty": read["qty"], **picks.get(read["item"], {})}
-                 for read in self._all(nodes, f"{self.give}($item, $qty, $$$)", {"item": Text(), "qty": Int()})]
+        items: list[Json] = [{"item": dug(read, str, "item"), "qty": number(read, "qty"), **picks.get(dug(read, str, "item"), {})}
+                             for read in self._all(nodes, f"{self.give}($item, $qty, $$$)", {"item": Text(), "qty": Int()})]
         if items:
             found["items"] = items
-        slots = sorted({read["slot"] for read in self._all(nodes, "OptionsListAccount[$slot] = $_", {"slot": Int()})})
+        slots = sorted({number(read, "slot") for read in self._all(nodes, "OptionsListAccount[$slot] = $_", {"slot": Int()})})
         if slots:
-            found["slots"] = slots
+            found["slots"] = [*slots]
         if any(one.label == "GemsOwned" or one.value == "GemsOwned" for one in nodes):
             found["gems"] = True
         if any(one.kind == "assign" and one.children and one.children[0].kind in ("member", "attr")
@@ -87,18 +89,18 @@ class Granted:
         currencies = sorted({one.label for one in nodes if one.kind == "member" and one.children
                              and text(one.children[0]) == "CurrenciesOwned.h"})
         if currencies:
-            found["currencies"] = currencies
-        placed = [read["picture"] for read in self._all(nodes, "addImgInst($picture)", {"picture": Text(suffix=".png")})]
+            found["currencies"] = [*currencies]
+        placed = [dug(read, str, "picture") for read in self._all(nodes, "addImgInst($picture)", {"picture": Text(suffix=".png")})]
         if placed:
             found["placed"] = placed[-1]
-        portal = [read["portal"] for read in self._all(nodes, "$_._TRIGGEREDtext = $portal", {"portal": Text()})
-                  if read["portal"][:1] == self.portal and read["portal"][1:].isdigit()]
+        portal = [name for read in self._all(nodes, "$_._TRIGGEREDtext = $portal", {"portal": Text()})
+                  if (name := dug(read, str, "portal"))[:1] == self.portal and name[1:].isdigit()]
         if portal:
             found["portal"] = portal[-1]
         return found
 
     @staticmethod
-    def _all(nodes: list[Canon], wanted: str, holes: dict[str, Any]) -> list[dict[str, Any]]:
+    def _all(nodes: list[Canon], wanted: str, holes: Mapping[str, HoleType]) -> list[dict[str, Json]]:
         return [found for one in nodes if (found := read_on(wanted, one, holes)) is not None]
 
     def _picks(self, nodes: list[Canon]) -> dict[str, dict[str, float]]:
@@ -114,7 +116,7 @@ class Granted:
             for name, wanted in (("below", f"$at > $_.{self.draw}"), ("chance", "$at > random.randomFloat()")):
                 drawn = read_on(wanted, one.children[0], {"at": Number()})
                 if drawn is not None:
-                    picks.setdefault(item["item"], {})[name] = drawn["at"]
+                    picks.setdefault(dug(item, str, "item"), {})[name] = number(drawn, "at")
                     break
         return picks
 
@@ -126,12 +128,12 @@ class Granted:
 class Last(Around):
     """The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty."""
 
-    hole: Any
+    hole: HoleType
     key: str
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any] | None:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json] | None:
         values = read_hole(self.hole, node, source, root)
-        return {self.key: values[-1]} if values else None
+        return {self.key: entries(values)[-1]} if values else None
 
     def describe(self) -> str:
         return f"the last {self.hole.describe()}"
@@ -155,7 +157,7 @@ class ArmLimit(Around):
             if at is not None and at.type == "ternary_expression":
                 if at.child_by_field_name("consequence") == child:
                     found = read_on(self.test, canonical_of(at.child_by_field_name("condition") or at), {"limit": Number()})
-                    return found["limit"] if found else None
+                    return number(found, "limit") if found else None
                 return 1.0 if at.child_by_field_name("alternative") == child else None
         return None
 

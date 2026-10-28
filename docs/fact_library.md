@@ -104,18 +104,20 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
 - class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
 - class `ArmLimit` (`facts.shapes.grants`): The limit of the conditional whose arm runs this code: the number ``test`` reads in its condition (its ``limit``) where the code is in its consequence, 1 where it is its last alternative, None where it is neither
+- class `HoleOffer` (`facts.shapes.hole_offer`): One literal of the selection, and what it would be as a hole
+- `hole_offer` (`facts.shapes.hole_offer`): The offer the page sent back for one literal
 - class `HoleRefused` (`facts.shapes.holes`): The code in a hole is not what the hole's type allows
 - class `HoleType` (`facts.shapes.holes`): Reads the code in one hole, or refuses it
 - `number_of` (`facts.shapes.holes`): A number literal's value
 - class `Int` (`facts.shapes.holes`): A whole number, from ``low`` to ``high`` where the game's code fixes them, both included; a bound left None is no bound
 - class `Ordinal` (`facts.shapes.holes`): A whole number the code counts from 0, read as counted from 1: the first tier, rank or row is 1
-- class `Number` (`facts.shapes.holes`): Any number, read as a float, from ``low`` to ``high`` where the game's code fixes them, both included; a bound left None is no bound
+- class `Number` (`facts.shapes.holes`): A number, read as a float, from ``low`` to ``high`` where the game's code fixes them, both included; a bound left None is no bound
 - class `Chance` (`facts.shapes.holes`): A probability strictly between 0 and 1
 - class `Text` (`facts.shapes.holes`): A string literal, read as its value
 - class `Words` (`facts.shapes.holes`): A string literal split on ``separator``: the game's packed lists, ``"PEARL_VALUE CLAM_COMRADES ...".split(" ")``
 - class `Named` (`facts.shapes.holes`): A name: an identifier, a game attribute or a called block's name
-- class `Code` (`facts.shapes.holes`): Any code, read as its canonical text
-- class `Raw` (`facts.shapes.holes`): Any code, read as the bundle writes it: a rule stored to be run (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch report compares build to build
+- class `Code` (`facts.shapes.holes`): A code, read as its canonical text
+- class `Raw` (`facts.shapes.holes`): A code, read as the bundle writes it: a rule stored to be run (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch report compares build to build
 - class `Calls` (`facts.shapes.holes`): Every call of ``block`` keyed ``key`` in the code, read as the numbers they pass after the key, in the code's order: a sum of upgrades the game writes one call per upgrade (``UpgradeQTY 4 + UpgradeQTY 5 + ...``)
 - class `Opening` (`facts.shapes.holes`): A text the code writes as a string, or as a string with more joined on: ``[the string, whether more follows]``
 - class `Cases` (`facts.shapes.holes`): The whole numbers one term is tested against: ``G == 4 || G == 18 || G == 26`` reads ``[4, 18, 26]``, in the code's order (``||`` keeps it); a single ``G == 4`` reads ``[4]``
@@ -164,7 +166,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `climb` (`facts.shapes.links`): The outermost node above ``node`` reached through parents of the types ``through``: the expression an anchor sits in, without canonicalising the function around it
 - class `KindRule` (`facts.shapes.links`): A hole: :func:`kind_rule` of its code, which must list numbers per kind and give ranges
 - class `Listed` (`facts.shapes.links`): A hole: the links ``subject == n || 
-- class `HoleOffer` (`facts.shapes.offer`): One literal of the selection, and what it would be as a hole
 - class `Offer` (`facts.shapes.offer`): One shape that could read the selection, and what it reads now
 - `snake` (`facts.shapes.offer`): ``"Grid_Bonus"`` as ``grid_bonus``: the name a string suggests
 - `hole_offers` (`facts.shapes.offer`): Every literal of the selected pieces, numbers holed by default, names suggested and distinct across the pieces
@@ -255,6 +256,15 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
 - class `Trace` (`facts.shapes.trace`): One fact on one build
 - `trace` (`facts.shapes.trace`): ``fact`` read on the build ``tree``
+- class `ValueMismatch` (`facts.shapes.values`): A value a shape read is not the type its fact expects
+- `dug` (`facts.shapes.values`): The value at ``path`` in ``value`` (each step a map's key or a list's index), which must be ``kind`` (a flag is no number)
+- `number` (`facts.shapes.values`): The number at ``path`` in ``value``, whole or not, as read
+- `maybe` (`facts.shapes.values`): :func:`dug`, None where the value at ``path`` is None
+- `table` (`facts.shapes.values`): The map at ``path`` in ``value``
+- `entries` (`facts.shapes.values`): The list at ``path`` in ``value``
+- `rows` (`facts.shapes.values`): The list of maps at ``path`` in ``value``
+- `whole` (`facts.shapes.values`): The value at ``path`` as a whole number: a number, or text the code holds one as (a piece reads ``18`` from ``"18"``), converted as ``int`` does
+- `decimal` (`facts.shapes.values`): The value at ``path`` as a float: a number, or text the code holds one as, converted as ``float`` does
 - class `Variants` (`facts.shapes.variants`): The record of the first of ``shapes`` that reads, newest first
 - class `SaveRefused` (`facts.shapes.writer`): What a save would write is not writable: a bad name, a file in the way
 - class `Capture` (`facts.shapes.writer`): Everything a save writes from

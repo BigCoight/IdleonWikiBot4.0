@@ -1,0 +1,152 @@
+"""The shortcuts a declaration replaces, counted: each names the home of what it found.
+
+Two scans, read from each module's syntax tree (`context/decisions/subject-pipeline.md`,
+`context/decisions/rule-environment.md`):
+
+- **subjects** (beyond :mod:`core.tools.checks.subject_shape`): a lookup, a method other than a `Shown`
+  row's ``of``, game code in a string, a formula built from strings, rounding or a blank fallback, a
+  ``lambda``, a ``pending`` value, an untyped read, and a row model that publishes a row anew;
+- **repositories**: a ``build`` that loops and runs a rule (a declared `Priced`, `Stepped` or
+  `Combined` says it), and a repository of a declared kind that writes its own ``build``.
+
+``health`` prints both totals as ratchets; they only go down.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+from collections import Counter
+from collections.abc import Callable
+from pathlib import Path
+
+from idleonwikibot import paths
+
+#: Where each shortcut's work belongs.
+HOMES = {
+    "lookup": "a declared Join, or the repository",
+    "method": "a declaration; a missing piece goes into the library once, with a test",
+    "game code": "the rule fact, run by the rule environment (repos/_core/declared.py)",
+    "formula": "the rule, written by the formula writer, as a Priced column",
+    "rounding": "shown= on the rule, the writer, or a declared requirement",
+    "lambda": "order=\"<field>\", where=\"<field>\", or a named library option",
+    "pending": "the rule fact, or the repository that runs the rule",
+    "untyped read": "the typed field on the repository's model",
+    "copied row": "the repository's row, published as it is (a Shown row for a display column)",
+    "hand rule": "a declared Priced or Stepped repository (repos/_core/declared.py)",
+    "declared with a build": "the kind's own build: a declared repository is its declaration alone",
+}
+
+#: Game code in a string: an indexed list, a game block's call, the game's tables and scratch.
+GAME_CODE = re.compile(r"\w\[\d+\]|\b[A-Z]\w*2?\(\"|CustomLists|DNSM|getGameAttribute|OptionsListAccount")
+ROUNDING = frozenset({"round", "floor", "ceil"})
+LOOKUPS = frozenset({"repo", "get"})
+UNTYPED = frozenset({"getattr", "hasattr", "str"})
+#: The kinds a repository is declared as; their build is the library's.
+DECLARED_KINDS = frozenset({"PricedRepo", "SteppedRepo", "Combined"})
+#: The calls that run a rule.
+RUNS = frozenset({"run", "at"})
+
+
+def _name(node: ast.expr) -> str:
+    return node.id if isinstance(node, ast.Name) else node.attr if isinstance(node, ast.Attribute) else ""
+
+
+def _bases(node: ast.ClassDef) -> set[str]:
+    return {_name(base.value if isinstance(base, ast.Subscript) else base) for base in node.bases}
+
+
+def _string(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and isinstance(node.value, str)
+
+
+def _call(node: ast.Call, found: Counter[str]) -> None:
+    called = _name(node.func)
+    if isinstance(node.func, ast.Attribute) and called in LOOKUPS:
+        found["lookup"] += 1
+    elif isinstance(node.func, ast.Attribute) and called == "format":
+        found["formula"] += 1
+    elif called in ROUNDING:
+        found["rounding"] += 1
+    elif isinstance(node.func, ast.Name) and called in UNTYPED:
+        found["untyped read"] += 1
+    elif isinstance(node.func, ast.Name) and called == "pending":
+        found["pending"] += 1
+
+
+def _expression(node: ast.AST, found: Counter[str]) -> None:
+    if isinstance(node, ast.Call):
+        _call(node, found)
+    elif isinstance(node, ast.Attribute) and node.attr == "by_key":
+        found["lookup"] += 1
+    elif isinstance(node, ast.Constant) and isinstance(node.value, str) and GAME_CODE.search(node.value):
+        found["game code"] += 1
+    elif isinstance(node, ast.JoinedStr) or isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add) and (_string(node.left) or _string(node.right)):
+        found["formula"] += 1
+    elif isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or) and any(
+            isinstance(one, ast.Constant) and one.value in ("", 0) for one in node.values) or isinstance(node, ast.IfExp) and any(
+            isinstance(one, ast.Constant) and one.value is None for one in (node.body, node.orelse)):
+        found["rounding"] += 1
+    elif isinstance(node, ast.Lambda):
+        found["lambda"] += 1
+
+
+def subject_shortcuts(source: str) -> Counter[str]:
+    """How often a subject module takes a shortcut a declaration replaces, by kind."""
+    tree = ast.parse(source)
+    found: Counter[str] = Counter()
+    classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
+    found["copied row"] += sum(1 for node in classes if "Row" in _bases(node))
+    shown = {id(item) for node in classes if "Shown" in _bases(node)
+             for item in node.body if isinstance(item, ast.FunctionDef) and item.name == "of"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            found["method"] += id(node) not in shown
+        else:
+            _expression(node, found)
+    return +found
+
+
+def repository_shortcuts(source: str) -> Counter[str]:
+    """How often a repository module runs a rule by hand, or writes a declared kind's build, by kind."""
+    found: Counter[str] = Counter()
+    for node in ast.walk(ast.parse(source)):
+        if not isinstance(node, ast.ClassDef):
+            continue
+        builds = [item for item in node.body if isinstance(item, ast.FunctionDef) and item.name == "build"]
+        if builds and _bases(node) & DECLARED_KINDS:
+            found["declared with a build"] += 1
+        for build in builds:
+            loops = any(isinstance(one, ast.For | ast.comprehension) for one in ast.walk(build))
+            runs = any(isinstance(one, ast.Call) and isinstance(one.func, ast.Attribute) and one.func.attr in RUNS
+                       for one in ast.walk(build))
+            found["hand rule"] += loops and runs
+    return +found
+
+
+def scan_subjects(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every subject module's shortcuts, by its path under the package."""
+    return _scan(package or paths.PACKAGE_ROOT, "subjects", subject_shortcuts)
+
+
+def scan_repositories(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every repository module's hand-run rules, by its path under the package; the kinds' own module aside."""
+    found = _scan(package or paths.PACKAGE_ROOT, "repos", repository_shortcuts)
+    return {path: kinds for path, kinds in found.items() if not path.startswith("repos/_core/")}
+
+
+def _scan(package: Path, folder: str, read: Callable[[str], Counter[str]]) -> dict[str, Counter[str]]:
+    out: dict[str, Counter[str]] = {}
+    for file in sorted((package / folder).rglob("*.py")):
+        found = read(file.read_text(encoding="utf-8"))
+        if found:
+            out[file.relative_to(package).as_posix()] = found
+    return out
+
+
+def totals(package: Path | None = None) -> dict[str, int]:
+    """The two ratchets: subject shortcuts and repositories running a rule by hand."""
+    return {
+        "subject_shortcuts": sum(sum(one.values()) for one in scan_subjects(package).values()),
+        "hand_rules": sum(sum(one.values()) for one in scan_repositories(package).values()),
+    }

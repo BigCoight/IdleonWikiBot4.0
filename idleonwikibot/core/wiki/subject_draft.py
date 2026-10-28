@@ -36,7 +36,6 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.draft_rows import live_row
 from idleonwikibot.core.wiki.draft_schema import KINDS, TABLE, Option, options_of
 from idleonwikibot.core.wiki.part import Field, Noted, Part
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -271,8 +270,7 @@ def subject_class(draft: SubjectDraft) -> type[Subject]:
             raise ValueError(f"{where}: a drafted table needs a column")
         columns = [build_part(one, f"{where}[{at}]") for at, one in enumerate(table.columns)]
         try:
-            row = live_row(draft.name, table.name, repo.model_class())
-            body[table.name] = Table(repo, key=table.key, row=row, columns=columns, **options)
+            body[table.name] = Table(repo, key=table.key, columns=columns, **options)
         except TypeError as error:
             raise ValueError(f"{where}: {error}") from error
     return type(draft.name, (Subject,), body)

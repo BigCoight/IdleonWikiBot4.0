@@ -20,12 +20,13 @@ The record: ``{"fromLevel": {"1": 15, ...}, "most": {"0": 1, ...}, "bodies": {"A
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: A basic cog's name as the reward writes it: ``Cog`` and its tier, ``A``
@@ -37,26 +38,29 @@ BODY = re.compile(r"[AB]\d$")
 BODY_NAME = re.compile(r"(\w*?)_?Cog$")
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The tiers, bodies and broken body read from the reward and the name list.
 
     Raises:
         FactNotFound: If the roll is not four tiers, ten bodies and one broken body.
     """
-    levels = dict(zip(holes["tier"], holes["level"], strict=True))
+    tiers = [dug(one, int) for one in entries(holes, "tier")]
+    levels = dict(zip(tiers, [dug(one, int) for one in entries(holes, "level")], strict=True))
     # Level `n` below gives tier n - 1: the tier from `n` is the next one.
-    from_level = {str(tier + 1): level for tier, level in levels.items()}
-    most = {
+    from_level: dict[str, Json] = {str(tier + 1): level for tier, level in levels.items()}
+    prefixes = [dug(one, str) for one in entries(holes, "prefix")]
+    most: dict[str, Json] = {
         found.group(1): value
-        for prefix, value in zip(holes["prefix"], holes["most"], strict=True)
+        for prefix, value in zip(prefixes, [dug(one, int) for one in entries(holes, "most")], strict=True)
         if (found := NAMED.match(prefix))
     }
-    bodies = {
+    codes = [dug(one, str) for one in entries(holes, "code")]
+    bodies: dict[str, Json] = {
         code: (named.group(1) if (named := BODY_NAME.match(suffix)) else "") or "Cog"
-        for code, suffix in zip(holes["code"], holes["suffix"], strict=True)
+        for code, suffix in zip(codes, [dug(one, str) for one in entries(holes, "suffix")], strict=True)
         if BODY.match(code)
     }
-    broken = {found.group(1) for text in holes["text"] if (found := BROKEN.match(text))}
+    broken = {found.group(1) for text in entries(holes, "text") if (found := BROKEN.match(dug(text, str)))}
     if sorted(most) != ["0", "1", "2", "3"] or sorted(from_level) != ["1", "2", "3"] or len(bodies) != 10 or len(broken) != 1:
         raise FactNotFound(f"the basic cog roll: tiers {sorted(most)}, levels {from_level}, bodies {sorted(bodies)}, broken {broken}")
     return {"fromLevel": from_level, "most": most, "bodies": bodies, "broken": broken.pop()}

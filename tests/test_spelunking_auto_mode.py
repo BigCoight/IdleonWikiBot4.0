@@ -11,8 +11,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
     SPELUNKING_AUTO_MODE,
 )
@@ -72,9 +74,9 @@ CAVE = (
 )
 
 
-def read(code: str) -> dict[str, object]:
+def read(code: str) -> dict[str, Json]:
     source = code.encode()
-    return dict(SPELUNKING_AUTO_MODE.read(parse(source).root_node, source))
+    return table(SPELUNKING_AUTO_MODE.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:

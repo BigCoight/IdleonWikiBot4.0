@@ -24,9 +24,8 @@ it is kept so a build that adds slots is read rather than guessed.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.composite import Entry, Is, OneOf, Within
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
@@ -35,6 +34,7 @@ from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join, Read
 from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.texts import Folded
+from idleonwikibot.facts.shapes.values import entries, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -82,15 +82,15 @@ CARDS = Ladder(
     closing=(("below_slot", None),),
 )
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The parts as one, with the upgrade behind the stat the bonus reads.
 
     Raises:
         FactNotFound: If no arm of the stats answers that stat.
     """
     read = dict(parts)
-    bonus, stats, caps = read.pop("bonus"), read.pop("stats"), read.pop("max_levels_list")
-    arm = next((one for one in stats if one["stat"] == bonus["stat"]), None)
+    bonus, stats, caps = table(read.pop("bonus")), entries(read.pop("stats")), read.pop("max_levels_list")
+    arm = next((table(one) for one in stats if table(one)["stat"] == bonus["stat"]), None)
     if arm is None:
         raise FactNotFound(f"ForgeStats({bonus['stat']}) is not a multiple of one FurnaceLevels entry")
     return {**read, "bonus_divisor": bonus["bonus_divisor"], "bonus_per_level": arm["bonus_per_level"],

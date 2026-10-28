@@ -39,15 +39,15 @@ or a call a pattern matches.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.gathered import Numbered
 from idleonwikibot.facts.shapes.grants import ArmLimit, Granted, Last, Preceding
 from idleonwikibot.facts.shapes.inside import Every, Readings
 from idleonwikibot.facts.shapes.ladder import Spans
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -99,30 +99,31 @@ NAMED = "$_._TRIGGEREDtext = $reward"
 SHOWN = Last(Every(NAMED, {"reward": Numbered("a")}, flat=True, least=0), "reward")
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """Each reward's grant, one way in every bucket that grants it, by number;
     each bucket's draws, the first branch for a bucket kept.
 
     Raises:
         FactNotFound: If no reward is granted, or one is granted two ways.
     """
-    grants: dict[str, dict[str, Any]] = {}
-    for one in values["named"]:
-        grant = dict(one["grant"])
+    grants: dict[str, dict[str, Json]] = {}
+    for one in rows(values, "named"):
+        grant = dict(table(one["grant"]))
         if not grant:
             continue
-        if len(grant.get("items", [])) > 1:
+        if len(entries(grant, "items") if "items" in grant else []) > 1:
             grant["upper"] = one["upper"]
-        known = grants.setdefault(one["reward"], grant)
+        known = grants.setdefault(dug(one, str, "reward"), grant)
         if {k: v for k, v in known.items() if k != "upper"} != {k: v for k, v in grant.items() if k != "upper"}:
             raise FactNotFound(f"reward {one['reward']} is granted two ways: {known} and {grant}")
     if not grants:
         raise FactNotFound("the grant event names no reward it grants")
-    buckets: dict[str, list[dict[str, Any]]] = {}
-    for one in values["buckets"]:
+    buckets: dict[str, Json] = {}
+    for one in rows(values, "buckets"):
         buckets.setdefault(str(one["tier"]).removeprefix("a"), one["draws"])
+    granted: dict[str, Json] = dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:])))
     return {
-        "grants": dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:]))),
+        "grants": granted,
         "buckets": {tier: draws for tier, draws in sorted(buckets.items(), key=lambda kv: int(kv[0])) if draws},
     }
 
@@ -147,7 +148,7 @@ ARCADE_GRANTS = Fact(
             ),
         })},
         anchor=Name("_customEvent_PachiStuff2"),
-        record=lambda values: _record(values["event"]),
+        record=lambda values: _record(table(values["event"])),
     ),
     gives=ArcadeGrantsRecord,
 )

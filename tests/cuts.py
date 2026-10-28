@@ -24,9 +24,6 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
-from idleonwikibot.core.extract.fact_history import HISTORY_ROOT as HISTORY
-from idleonwikibot.core.extract.fact_history import load
-from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.repos._core.version import Version
 
 #: Every cut: one folder per build, shared by the modules that read it, and
@@ -193,7 +190,7 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
                 continue
             value = json.loads(held.read_text(encoding="utf-8"))
             kept = target / f"{name}.json.gz"
-            if name == FACTS_SECTION:
+            if name == _facts_section():
                 # Every fact, whichever the run asked for: a fact asked through a
                 # cached repository is not seen asked, and the section is small.
                 value = _facts(label, value)
@@ -207,13 +204,21 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
     return written
 
 
+def _facts_section() -> str:
+    from idleonwikibot.core.extract.facts import FACTS_SECTION
+
+    return FACTS_SECTION
+
+
 def _facts(label: str, extracted: dict[str, Any]) -> dict[str, Any]:
     """The build's code facts as this checkout's declarations read them: each
     fact's history (``facts-history``) where it holds the build, the extraction
     otherwise. A cut then holds what the code under test reads, not what an
     older checkout extracted."""
+    from idleonwikibot.core.extract.fact_history import HISTORY_ROOT, load
+
     facts = dict(extracted)
-    for name in sorted(set(facts) | {path.stem for path in HISTORY.glob("*.json")}):
+    for name in sorted(set(facts) | {path.stem for path in HISTORY_ROOT.glob("*.json")}):
         history = load(name)
         if history is None:
             continue

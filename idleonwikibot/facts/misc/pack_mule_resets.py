@@ -10,24 +10,24 @@ card, leaves the map, so the next new item crafted restores the count.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 #: The task, as ``TaskProgress(world, task, ...)`` names it.
 WORLD, TASK = 0, 4
 
 
-def _record(grouped: dict[str, list[dict[str, Any]]]) -> Record:
+def _record(grouped: Json) -> Record:
     """The handlers that zero the count, by name.
 
     Raises:
@@ -35,7 +35,8 @@ def _record(grouped: dict[str, list[dict[str, Any]]]) -> Record:
     """
     if not grouped:
         raise FactNotFound(f"no handler sets TaskProgress({WORLD}, {TASK}) to 0")
-    return {"handlers": sorted(grouped)}
+    handlers: list[Json] = [*sorted(table(grouped))]
+    return {"handlers": handlers}
 
 
 class PackMuleResetsRecord(Model):

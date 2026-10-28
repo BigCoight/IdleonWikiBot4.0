@@ -14,16 +14,17 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Int, Number
 from idleonwikibot.facts.shapes.inside import Around
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import number
 
 #: A draw against a chance: ``p > random.randomFloat()``, taken at ``p``.
 DRAW = ("$p > random.randomFloat()", {"p": Number()})
@@ -41,14 +42,14 @@ class Reached(Around):
     its own (the other arm of a conditional by what is left); a one-in-``n``
     draw by ``1 / n`` in either arm; a test of ``marks`` -- ``(pattern, hole
     name)`` -- sets that mark, ``defaults`` giving each mark where no test sets
-    it. Any other test refuses."""
+    it. A test of another kind refuses."""
 
-    marks: tuple[tuple[str, Mapping[str, Any]], ...] = ()
-    defaults: Mapping[str, Any] = field(default_factory=dict)
+    marks: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    defaults: Mapping[str, Json] = field(default_factory=dict)
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
         at = root.descendant_for_byte_range(node.start, node.end)
-        found: dict[str, Any] = {"chance": 1.0, **self.defaults}
+        found: dict[str, Json] = {"chance": 1.0, **self.defaults}
         while at is not None and at.parent is not None and at.parent.type not in STOPS:
             parent = at.parent
             if parent.type == "binary_expression" and nodes.operator(parent) == "&&":
@@ -61,10 +62,10 @@ class Reached(Around):
             at = parent
         return found
 
-    def _gate(self, test: Canon, found: dict[str, Any]) -> None:
+    def _gate(self, test: Canon, found: dict[str, Json]) -> None:
         drawn = read_on(DRAW[0], test, DRAW[1])
         if drawn is not None:
-            found["chance"] *= drawn["p"]
+            found["chance"] = number(found, "chance") * number(drawn, "p")
             return
         for wanted, holes in self.marks:
             marked = read_on(wanted, test, holes)
@@ -74,15 +75,15 @@ class Reached(Around):
         raise HoleRefused(f"a test of another kind: `{text(test)[:60]}`")
 
     @staticmethod
-    def _arm(test: Canon, taken: bool, found: dict[str, Any]) -> None:
+    def _arm(test: Canon, taken: bool, found: dict[str, Json]) -> None:
         drawn = read_on(DRAW[0], test, DRAW[1])
         if drawn is not None:
-            found["chance"] *= drawn["p"] if taken else 1 - drawn["p"]
+            found["chance"] = number(found, "chance") * (number(drawn, "p") if taken else 1 - number(drawn, "p"))
             return
         one_in = read_on(ONE_IN[0], test, ONE_IN[1])
         if one_in is None:
             raise HoleRefused(f"an arm of a test of another kind: `{text(test)[:60]}`")
-        found["chance"] *= 1 / one_in["n"]
+        found["chance"] = number(found, "chance") * (1 / number(one_in, "n"))
 
     def describe(self) -> str:
         return "the chance the code is reached"
@@ -94,9 +95,9 @@ class Beside(Around):
     code sits in; each None where it holds none."""
 
     pattern: str
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Any]:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
         at = root.descendant_for_byte_range(node.start, node.end)
         while at is not None and at.parent is not None and at.parent.type not in ("parenthesized_expression", "program"):
             at = at.parent
@@ -115,10 +116,10 @@ class Next(Around):
     passes (``a && test && next && ...``), read by ``hole``; ``absent`` where the
     code is no test of a chain, or its last part."""
 
-    hole: Any
-    absent: Any = None
+    hole: HoleType
+    absent: Json = None
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         # Imported here: the hole reader reads the shapes this module's neighbours declare.
         from idleonwikibot.facts.shapes.inside import read_hole
         from idleonwikibot.facts.shapes.payouts import syntax_of

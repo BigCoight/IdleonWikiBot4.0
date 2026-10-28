@@ -24,13 +24,13 @@ neighbours at ``t % width`` and ``t - width``, and clamps to the last square,
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.holes import HoleType, Int, Named, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, whole
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
 
@@ -38,34 +38,33 @@ from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGr
 SQUARES = Int()
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """``{"dollar_scales", "legend_talents", "arctis", "width", "size"}``."""
+    talents = entries(holes, "talents") + (entries(holes, "last_talents") if "last_talents" in holes else [])
+    raising = entries(holes, "raising") + (entries(holes, "last_raising") if "last_raising" in holes else [])
     return {
         "dollar_scales": {
-            str(square): int(scale) for square, scale in zip(holes["scaled"], holes["scale"], strict=True)
+            str(square): whole(scale)
+            for square, scale in zip(entries(holes, "scaled"), entries(holes, "scale"), strict=True)
         },
         "legend_talents": {
-            str(square): [int(one) for one in listed]
-            for listed, square in zip(
-                holes["talents"] + holes.get("last_talents", []),
-                holes["raising"] + holes.get("last_raising", []),
-                strict=True,
-            )
+            str(square): [int(dug(one, str)) for one in entries(listed)]
+            for listed, square in zip(talents, raising, strict=True)
         },
         "arctis": {
             "square": holes["square"],
             "companion": holes["companion"],
-            "owned": holes["owned"].replace("_", " "),
-            "other": holes["other"].replace("_", " "),
+            "owned": dug(holes, str, "owned").replace("_", " "),
+            "other": dug(holes, str, "other").replace("_", " "),
             "all_bonus": holes["all_bonus"],
         },
         "menagerie_legend_talents": {
             "unlock": holes["menagerie_unlock"],
             "levels": holes["menagerie_levels"],
-            "talents": [int(one) for one in holes["menagerie_talents"]],
+            "talents": [int(dug(one, str)) for one in entries(holes, "menagerie_talents")],
         } if "menagerie_unlock" in holes else None,
         "width": holes["width"],
-        "size": holes["last"] + 1,
+        "size": dug(holes, int, "last") + 1,
     }
 
 

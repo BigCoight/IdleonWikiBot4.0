@@ -313,7 +313,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "base": one.base_value,
                 "scale": one.scale,
                 "half": rules.gem_half if rules else None,
-                **({"curve": {**drawn, "counter": "gem"}}
+                **({"curve": drawn.model_copy(update={"counter": "gem"})}
                    if one.bonus_curve is not None and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                 "text": spaced(labels[at]) if at < len(labels) else None,
                 "drops": drops.get(key, []),

@@ -13,12 +13,12 @@ and are not recorded.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import entries, number
 from idleonwikibot.models._core.base import Model
 
 
@@ -30,16 +30,16 @@ class AwayCandyTalentRecord(Model):
     items: list[str]
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """The candies from the lowest band's level to one past the highest.
 
     Raises:
         FactNotFound: If the bands' levels are not a run from 1.
     """
-    levels = values["levels"]
+    levels = entries(values, "levels")
     if levels != list(range(1, len(levels) + 1)):
         raise FactNotFound(f"the bands set levels {levels}, not a run from 1")
-    items = [f"{values['prefix']}{level}" for level in [*levels, levels[-1] + 1]]
+    items: list[Json] = [f"{values['prefix']}{level}" for level in [*levels, number(levels, -1) + 1]]
     return {"talent": values["talent"], "hours": values["hours"], "items": items}
 
 

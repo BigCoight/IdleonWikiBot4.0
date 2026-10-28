@@ -7,11 +7,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.inside import read_hole
+from idleonwikibot.facts.shapes.values import table
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,7 +20,7 @@ class Called:
     """A call of a dispatch block with a key and a number, ``Block("key", n)``
     with any further arguments ``0``: ``{"block", "bonus", "number"}``."""
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         arguments = node.children
         if node.kind != "call" or len(arguments) < 2 or arguments[0].kind != "str":
             raise HoleRefused(f"`{text(node)[:60]}` is not a block called with a key and a number")
@@ -39,9 +40,9 @@ def _lone(wanted: str) -> bool:
     return wanted.startswith("$") and wanted[1:].isidentifier()
 
 
-def _read_binding(kind: int, binding: Mapping[str, Canon], holes: Mapping[str, Any], source: bytes) -> dict[str, Any] | None:
+def _read_binding(kind: int, binding: Mapping[str, Canon], holes: Mapping[str, HoleType], source: bytes) -> dict[str, Json] | None:
     """Each hole's value from one binding, ``kind`` beside them; None where a hole refuses."""
-    values: dict[str, Any] = {"kind": kind}
+    values: dict[str, Json] = {"kind": kind}
     try:
         for name, code in binding.items():
             if name not in holes:
@@ -60,18 +61,18 @@ class Terms:
     with ``"kind"`` its place in ``kinds``; a pattern that is one hole
     (``"$call"``) takes the whole term. A term no kind reads refuses."""
 
-    kinds: tuple[tuple[str, Mapping[str, Any]], ...]
+    kinds: tuple[tuple[str, Mapping[str, HoleType]], ...]
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
+    def read_from(self, node: Canon, source: bytes) -> dict[str, Json]:
         # Imported here: the pattern module parses with the shapes' own names.
         from idleonwikibot.facts.shapes.pattern import matches, pattern
 
         terms = node.children if node.kind == "binary" and node.label == "+" else (node,)
         base: float | None = None
-        read: list[dict[str, Any]] = []
+        read: list[Json] = []
         for term in sorted(terms, key=lambda one: one.start):
             if term.kind == "num" and isinstance(term.value, float):
                 base = (base or 0.0) + term.value
@@ -102,7 +103,7 @@ class Strings:
     holding: str | None = None
     lacking: str | None = None
 
-    def read(self, node: Canon) -> list[str]:
+    def read(self, node: Canon) -> list[Json]:
         # A named run of an array's items (``[$_, $$$rest]``) is held as a block of them.
         if node.kind not in {"array", "block"} or not node.children or any(one.kind != "str" for one in node.children):
             raise HoleRefused(f"`{text(node)[:60]}` is not an array of strings")
@@ -111,7 +112,7 @@ class Strings:
             raise HoleRefused(f"an array with no {self.holding!r}")
         if self.lacking is not None and any(self.lacking in one for one in values):
             raise HoleRefused(f"an array with {self.lacking!r}")
-        return values
+        return [*values]
 
     def describe(self) -> str:
         return "an array of strings"
@@ -127,15 +128,15 @@ class OneOf:
     the mapping each hole ``spread`` names laid into the record. Code no kind
     reads refuses."""
 
-    kinds: tuple[tuple[str, str, Mapping[str, Any]], ...]
+    kinds: tuple[tuple[str, str, Mapping[str, HoleType]], ...]
     key: str | None = "kind"
     spread: tuple[str, ...] = ()
     ordered: bool = False
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
+    def read_from(self, node: Canon, source: bytes) -> dict[str, Json]:
         # Imported here: the pattern module parses with the shapes' own names.
         from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
 
@@ -147,8 +148,15 @@ class OneOf:
                     del values["kind"]
                     hold(binding)
                     if self.spread or self.ordered:
-                        values = {key: value for hole in holes if hole in values
-                                  for key, value in (values[hole].items() if hole in self.spread else [(hole, values[hole])])}
+                        laid: dict[str, Json] = {}
+                        for hole in holes:
+                            if hole not in values:
+                                continue
+                            if hole in self.spread:
+                                laid.update(table(values[hole]))
+                            else:
+                                laid[hole] = values[hole]
+                        values = laid
                     return values if self.key is None else {self.key: name, **values}
         raise HoleRefused(f"`{text(node)[:60]}` is none of {', '.join(name for name, _p, _h in self.kinds)}")
 
@@ -161,14 +169,14 @@ class Entry:
     """The entry ``key`` of the mapping ``hole`` reads: ``Entry(Family(), "items")``
     reads ``"X"`` as ``["X"]``."""
 
-    hole: Any
+    hole: HoleType
     key: str
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> Any:
-        return read_hole(self.hole, node, source)[self.key]
+    def read_from(self, node: Canon, source: bytes) -> Json:
+        return table(read_hole(self.hole, node, source))[self.key]
 
     def describe(self) -> str:
         return f"{self.key} of {self.hole.describe()}"
@@ -182,14 +190,14 @@ class Within:
     ``one``, code holding more than one such match refuses."""
 
     pattern: str
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
     absent: bool = False
     one: bool = False
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
+    def read_from(self, node: Canon, source: bytes) -> dict[str, Json]:
         # Imported here: the pattern module parses with the shapes' own names.
         from idleonwikibot.facts.shapes.pattern import hold, matches, pattern
 
@@ -240,7 +248,7 @@ class MemberOf:
     numbered: str | None = None
     length: int | None = None
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         if node.kind != "member" or len(node.children) != 1 or self.of not in {None, text(node.children[0])}:
             raise HoleRefused(f"`{text(node)[:60]}` is not a member of {self.of}")
         if self.length is not None and len(node.label) != self.length:
@@ -268,7 +276,7 @@ class Arms:
     sets: str
     skip: str | None = None
 
-    def read(self, node: Canon) -> dict[str, list[str]]:
+    def read(self, node: Canon) -> dict[str, Json]:
         found: dict[str, list[str]] = {}
         for rows, texts in self._arms(node):
             for row in rows:
@@ -278,7 +286,7 @@ class Arms:
                     found[str(row)] = texts
         if not found:
             raise HoleRefused(f"`{text(node)[:60]}` holds no arm testing {self.tested}")
-        return found
+        return {name: [*texts] for name, texts in found.items()}
 
     def _arms(self, node: Canon) -> list[tuple[list[int], list[str]]]:
         if node.kind in {"seq", "block"}:
@@ -325,18 +333,19 @@ class Bands:
     :class:`Within`). A test on anything else, or an arm it refuses, refuses."""
 
     of: str
-    arm: Any
+    arm: HoleType
 
-    def read(self, node: Canon) -> list[dict[str, Any]]:
+    def read(self, node: Canon) -> list[Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+    def read_from(self, node: Canon, source: bytes) -> list[Json]:
         reading = getattr(self.arm, "read_from", None)
 
-        def arm(code: Canon) -> dict[str, Any]:
-            return dict(reading(code, source) if reading is not None else self.arm.read(code))
+        def arm(code: Canon) -> dict[str, Json]:
+            read: Json = reading(code, source) if reading is not None else self.arm.read(code)
+            return dict(table(read))
 
-        bands: list[dict[str, Any]] = []
+        bands: list[dict[str, Json]] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
             test, then, node = node.children
             limit = test.children[0] if test.kind == "binary" and test.label == ">" and len(test.children) == 2 else None  # noqa: PLR2004
@@ -359,16 +368,16 @@ class Steps:
     or its holes where it has several. A test or arm they do not read
     refuses."""
 
-    test: tuple[str, Mapping[str, Any]]
-    then: tuple[str, Mapping[str, Any]]
+    test: tuple[str, Mapping[str, HoleType]]
+    then: tuple[str, Mapping[str, HoleType]]
     into: str
     last: str
-    final: tuple[str, Mapping[str, Any]] | None = None
+    final: tuple[str, Mapping[str, HoleType]] | None = None
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         from idleonwikibot.facts.shapes.anchors import read_wanted
 
-        rows: list[dict[str, Any]] = []
+        rows: list[Json] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
             test, then = read_wanted(self.test, node.children[0]), read_wanted(self.then, node.children[1])
             if test is None or then is None:

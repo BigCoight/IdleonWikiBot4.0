@@ -10,13 +10,14 @@ from __future__ import annotations
 import json
 import math
 from collections import defaultdict
+from functools import partial
 from typing import Any
 
 import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
-from idleonwikibot.core.wiki.curves import fitted_curve, whole
+from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
@@ -218,7 +219,7 @@ def test_every_arcade_curve_is_the_games_scaling() -> None:
             if (drawn := fitted_curve(row.curve)) is None:
                 continue
             for level in (0, 50, 99):
-                got = CURVE_VALUE[drawn["kind"]](drawn, level)
+                got = CURVE_VALUE[drawn.kind](drawn.published(), level)
                 assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row.bonus, level)
         checked += 1
     if not checked:
@@ -356,10 +357,10 @@ def test_every_palette_level_up_formula_is_the_games_rule(cut_build: Version) ->
             assert 1 / cost_formula.at(formula, level) == game, (one.name, level)
 
 
-def _curve_at(curve: dict[str, Any], level: int) -> float:
+def _curve_at(curve: PerLevel, level: int) -> float:
     """Module:PerLevel's ``add`` curve at a level, as the gadget computes it."""
-    assert curve["kind"] == "add"
-    return float(curve.get("base", 0)) + float(curve["per"]) * level
+    assert curve.kind == "add"
+    return float(curve.base) + curve.number("per") * level
 
 
 def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(cut_build: Version) -> None:
@@ -449,7 +450,7 @@ def test_every_coral_cost_formula_is_the_games_rule() -> None:
                     continue
                 at = start + one["number"] - 1
                 for level in (0, 4, 30):
-                    game = rules["CoralKidUpgCost"].run(at, 0, bindings={"OptionsListAccount": defaultdict(lambda at=level: at)})
+                    game = rules["CoralKidUpgCost"].run(at, 0, bindings={"OptionsListAccount": defaultdict(partial(int, level))})
                     assert cost_formula.at(one["cost_formula"], level) == pytest.approx(game, rel=1e-12),                         (label, table, at, level)
         checked += 1
     if not checked:

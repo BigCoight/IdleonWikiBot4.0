@@ -7,10 +7,10 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
-from idleonwikibot.facts.shapes.holes import HoleRefused, number_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, number_of
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,7 +42,7 @@ class Keys:
 
     of: str
 
-    def read(self, node: Canon) -> list[str]:
+    def read(self, node: Canon) -> list[Json]:
         named: list[tuple[int, str]] = []
         for one in node.walk():
             if one.kind == "member" and len(one.children) == 1 and text(one.children[0]) == self.of:
@@ -52,7 +52,7 @@ class Keys:
         keys = list(dict.fromkeys(name for _at, name in sorted(named)))
         if not keys:
             raise HoleRefused(f"code naming no member of {self.of}")
-        return keys
+        return [*keys]
 
     def describe(self) -> str:
         return f"the members of {self.of} it names"
@@ -66,7 +66,7 @@ class Thresholds:
 
     of: str
 
-    def read(self, node: Canon) -> list[float]:
+    def read(self, node: Canon) -> list[Json]:
         limits: list[float] = []
         while node.kind == "ternary" and len(node.children) == 3:
             test = node.children[0]
@@ -76,7 +76,7 @@ class Thresholds:
             node = node.children[2]
         if not limits or limits != sorted(limits):
             raise HoleRefused(f"limits {limits} on {self.of}, not a rising chain")
-        return limits
+        return [*limits]
 
     def describe(self) -> str:
         return f"a rising chain of limits on {self.of}"
@@ -87,7 +87,7 @@ class Ranges:
     """A test that a value is in one of several ranges, ``lo <= i && i <= hi
     || ...``, read as every whole number of every range, in order."""
 
-    def read(self, node: Canon) -> list[int]:
+    def read(self, node: Canon) -> list[Json]:
         terms = node.children if node.kind == "binary" and node.label == "||" else (node,)
         found: list[int] = []
         for term in sorted(terms, key=lambda one: one.start):
@@ -98,7 +98,7 @@ class Ranges:
             if len(ends) != 2 or not all(float(one).is_integer() for one in ends):  # noqa: PLR2004 -- a low and a high
                 raise HoleRefused(f"`{text(term)[:60]}` is not a range of whole numbers")
             found.extend(range(int(ends[0]), int(ends[1]) + 1))
-        return found
+        return [*found]
 
     def describe(self) -> str:
         return "ranges of whole numbers"
@@ -112,7 +112,7 @@ class Values:
 
     last_first: bool = False
 
-    def read(self, node: Canon) -> list[float]:
+    def read(self, node: Canon) -> list[Json]:
         arms: list[Canon] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
             arms.append(node.children[1])
@@ -128,7 +128,7 @@ class Values:
                 raise HoleRefused(f"`{text(arm)[:60]}` is not a number")
         if len(values) < 2:  # noqa: PLR2004 -- a chain has a test
             raise HoleRefused(f"`{text(node)[:60]}` is no chain of values")
-        return values[::-1] if self.last_first else values
+        return [*values[::-1]] if self.last_first else [*values]
 
     def describe(self) -> str:
         return "a chain's values"
@@ -141,14 +141,14 @@ class Indexes:
 
     of: str
 
-    def read(self, node: Canon) -> list[float]:
+    def read(self, node: Canon) -> list[Json]:
         found: list[float] = []
         while node.kind == "index" and len(node.children) == 2:  # noqa: PLR2004 -- what is indexed, and by what
             node, at = node.children
             found.insert(0, number_of(at))
         if not found or text(node) != self.of:
             raise HoleRefused(f"`{text(node)[:60]}` is not a subscript of {self.of}")
-        return found
+        return [*found]
 
     def describe(self) -> str:
         return f"a subscript of {self.of}"
@@ -178,10 +178,10 @@ class Parts:
     reads ``["a", "b"]``. A part the pattern does not read refuses."""
 
     pattern: str
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
     joined: str = "||"
 
-    def read(self, node: Canon) -> list[Any]:
+    def read(self, node: Canon) -> list[Json]:
         # Imported here: links read patterns, which parse with the shapes' own names.
         from idleonwikibot.facts.shapes.links import read_on, tests_of
 

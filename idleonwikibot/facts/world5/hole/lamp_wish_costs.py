@@ -12,11 +12,10 @@ Every wish but two costs ``floor(level * column 2 + column 1)`` of
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import RootModel
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -26,7 +25,7 @@ from idleonwikibot.models._core.base import Model
 LEVEL = "Holes[21][$wish]"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     return {
         str(holes["first"]): {
             "base": holes["first_base"], "per": holes["first_per"], "power": holes["first_power"],

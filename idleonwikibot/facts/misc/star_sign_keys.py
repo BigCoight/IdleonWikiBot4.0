@@ -19,9 +19,8 @@ twice keeps the first and is reported in ``repeated``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.gathered import Keys
 from idleonwikibot.facts.shapes.holes import Text
@@ -33,7 +32,7 @@ class StarSignKeysRecord(Model):
     """The ``star_sign_keys`` record."""
 
     signs: dict[str, list[str]]
-    repeated: list[Any]
+    repeated: list[Json]
 
 
 STAR_SIGN_KEYS = Fact(

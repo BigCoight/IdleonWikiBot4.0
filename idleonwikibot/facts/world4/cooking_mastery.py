@@ -23,6 +23,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 
@@ -63,7 +64,7 @@ COOKING_MASTERY_RULES = Fact(
         ),
         holes={"pct": Number(), "soften": Number(), "ranks": Words(" ", least=6)},
         record=lambda holes: {"pct": holes["pct"], "soften": holes["soften"],
-                              "ranks": [float(one) for one in holes["ranks"]]},
+                              "ranks": [float(dug(one, str)) for one in entries(holes, "ranks")]},
     ),
     gives=CookingMasteryRulesRecord,
 )
@@ -98,7 +99,7 @@ COOKING_MASTERY_TEXTS = Fact(
         anchor=(Literal("RibbonShelfUnlocked"),),
         pieces=('this._DT1 = "" + $texts.split(" ")[$_]',),
         holes={"texts": Words(" ", least=6)},
-        record=lambda holes: {"texts": list(holes["texts"])},
+        record=lambda holes: {"texts": list(entries(holes, "texts"))},
     ),
     gives=CookingMasteryTextsRecord,
 )

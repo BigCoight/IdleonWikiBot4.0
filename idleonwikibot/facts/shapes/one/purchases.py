@@ -11,7 +11,6 @@ quantity through the gift call.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -19,6 +18,7 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import FactNotFound, Record, exactly_one, walk
+from idleonwikibot.core.extract.game_values import Json
 
 
 @dataclass(frozen=True, eq=False)
@@ -72,8 +72,8 @@ def _items(node: Node, source: bytes) -> list[str]:
     return [value]
 
 
-def _chain(node: Node, source: bytes) -> list[dict[str, Any]]:
-    steps: list[dict[str, Any]] = []
+def _chain(node: Node, source: bytes) -> list[dict[str, Json]]:
+    steps: list[dict[str, Json]] = []
     reads: str | None = None
     node = unwrapped(node)
     while node.type == "ternary_expression":
@@ -81,20 +81,20 @@ def _chain(node: Node, source: bytes) -> list[dict[str, Any]]:
         if reads not in (None, subject):
             raise FactNotFound(f"a step compares `{subject}`, not `{reads}`")
         reads = subject
-        steps.append({"below": below, "items": _items(nodes.field(node, "consequence"), source)})
+        steps.append({"below": below, "items": [*_items(nodes.field(node, "consequence"), source)]})
         node = unwrapped(nodes.field(node, "alternative"))
-    steps.append({"below": None, "items": _items(node, source)})
+    steps.append({"below": None, "items": [*_items(node, source)]})
     return steps
 
 
-def _given(branch: Node, source: bytes, reward: str, give: str) -> dict[str, Any] | None:
+def _given(branch: Node, source: bytes, reward: str, give: str) -> dict[str, Json] | None:
     """What one purchase's branch gives: a chain, or an item and quantity."""
     for node in walk(branch):
         if node.type != "assignment_expression" or text_of(nodes.field(node, "left"), source) != reward:
             continue
         value = unwrapped(nodes.field(node, "right"))
         if value.type == "ternary_expression":
-            return {"steps": _chain(value, source)}
+            return {"steps": [*_chain(value, source)]}
         for call in walk(value):
             if call.type == "call_expression" and text_of(nodes.field(call, "function"), source) == give:
                 item, quantity = nodes.field(call, "arguments").named_children[:2]
@@ -114,7 +114,7 @@ def _read(root: Node, source: bytes, shape: Purchases) -> Record:
         f'(pair key: (property_identifier) @k value: (function_expression) @f (#eq? @k "{method}"))',
     )
     exactly_one(found, f"the definition of {method}")
-    rewards: dict[str, Any] = {}
+    rewards: dict[str, Json] = {}
     for node in walk(found[0]["f"]):
         # A branch is `"k"==selector ? (...) : ...`, the last one `"k"==selector && (...)`.
         if node.type == "ternary_expression":

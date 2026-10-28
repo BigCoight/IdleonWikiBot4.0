@@ -38,9 +38,8 @@ on the canonical tree.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import Entry, MemberOf, OneOf, Within
@@ -48,6 +47,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.inside import Every, Readings
 from idleonwikibot.facts.shapes.join import InBlock, Join, Read
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
 
 #: The damage a monster deals, in ``MonsterDamage``: the defence it takes off, its scale, its floor.
@@ -96,14 +96,15 @@ SCALED = Collect(
 )
 
 
-def _scaled(found: list[dict[str, Any]]) -> Record:
+def _scaled(read: Json) -> Record:
     """Every player-scaled monster, under the one formula they share.
 
     Raises:
         FactNotFound: If none is found, or they are scaled two ways.
     """
-    monsters = list(dict.fromkeys(name for one in found for name in one["named"]))
-    formulas = {(one["hp_power"], one["exp_times"], one["exp_power"]) for one in found}
+    found = rows(read)
+    monsters: list[Json] = list(dict.fromkeys(dug(name, str) for one in found for name in entries(one, "named")))
+    formulas = {(number(one, "hp_power"), number(one, "exp_times"), number(one, "exp_power")) for one in found}
     if not monsters or len(formulas) != 1:
         raise FactNotFound(f"player-scaled monsters: {len(monsters)} monsters, {len(formulas)} formulas")
     hp_power, exp_times, exp_power = formulas.pop()
@@ -143,18 +144,20 @@ MEETING = Collect(
 )
 
 
-def _code_drops(parts: dict[str, Any]) -> Any:
+def _code_drops(parts: dict[str, Json]) -> Json:
     """The drops the code hands over, each at certain chance, held-once drops first.
 
     Raises:
         FactNotFound: If either kind has none.
     """
-    held, met = parts["held"], parts["meeting"]
+    held, met = rows(parts, "held"), rows(parts, "meeting")
     if not held or not met:
         raise FactNotFound(f"code drops: {len(held)} held-once drops, {len(met)} meeting grants")
-    return [{**one, "chance": 1.0, "condition": "none_held"} for one in held] + [
-        {"monster": one["npc"], **one["body"]["handed"], "chance": 1.0, "condition": "first_meeting",
-         "node": one["body"]["node"]} for one in met]
+    drops: list[Json] = [{**one, "chance": 1.0, "condition": "none_held"} for one in held]
+    drops += [
+        {"monster": one["npc"], **table(one, "body", "handed"), "chance": 1.0, "condition": "first_meeting",
+         "node": table(one, "body")["node"]} for one in met]
+    return drops
 
 
 #: The player-scaled monsters and the drops code hands over, each as one part.

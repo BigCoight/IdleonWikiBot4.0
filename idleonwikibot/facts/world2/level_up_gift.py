@@ -33,11 +33,13 @@ during which every gift also drops ``also``.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Entry, MemberOf, OneOf, Within
 from idleonwikibot.facts.shapes.gathered import Indexes
-from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.ladder import AllOf, Family, Ladder, Pick
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
@@ -60,7 +62,7 @@ ITEMS = Family((
 ))
 BELOW_LAST = (("below", None),)
 #: What a band gives: a chain of items on the same roll, or an item.
-GIVES = (
+GIVES: tuple[tuple[str, str, Mapping[str, HoleType]], ...] = (
     ("chain", "this._DummyText = $bands", {"bands": Ladder(TEST, ITEMS, closing=BELOW_LAST)}),
     ("item", "this._DummyText = $item", {"item": ITEMS}),
 )

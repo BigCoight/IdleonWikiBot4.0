@@ -22,7 +22,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, folded, number
-from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
@@ -98,7 +98,7 @@ PROMOTIONS = wiki_choice(15, why="how many promotions the wiki's table draws pas
 
 
 
-def _shown(fill: ClamworksFill) -> dict[str, Any] | str | None:
+def _shown(fill: ClamworksFill) -> PerLevel | str | None:
     """A fill as the row draws it: its curve, or its rule as a formula of the level; None where it reads the save."""
     if fill.curve is not None:
         return fitted_curve(fill.curve)
@@ -145,7 +145,7 @@ class Clamworks(Subject):
         for _key, one in upgrades.items():
             at, amount = int(one.index), float(one.bonus_per_level or 0)
             fill = upgrades.part(one, ClamworksFillRepo)
-            dollar: dict[str, Any] | str | None = None
+            dollar: PerLevel | str | None = None
             if fill is not None:
                 dollar = _shown(fill)
             multi_text = multikill_text(values, at, amount)
@@ -156,7 +156,7 @@ class Clamworks(Subject):
                 "multi_kind": "text" if multikill else "curve",
                 "multi_text": multi_text,
                 "dollar_kind": None if multikill or dollar is None else "text" if isinstance(dollar, str) else "curve",
-                "dollar_curve": dollar if isinstance(dollar, dict) and not multikill else None,
+                "dollar_curve": dollar if isinstance(dollar, PerLevel) and not multikill else None,
                 "dollar_text": dollar if isinstance(dollar, str) else None,
                 "cost_formula": cost_formula(costs, at, float(one.cost_growth)),
             })
@@ -176,7 +176,7 @@ class Clamworks(Subject):
                 **({"dollar_note": note} if note else {}),
                 "name": spaced(one.name) if one.name else "", "text": spaced(one.description),
                 "per_level": curve("add", per=amount),
-                "dollar_curve": dollar if isinstance(dollar, dict) else None,
+                "dollar_curve": dollar if isinstance(dollar, PerLevel) else None,
                 "dollar_text": dollar if isinstance(dollar, str) else None,
                 "level_required": int(one.level_required), "cost": float(one.cost),
                 "cost_formula": check(number(float(one.cost))),

@@ -15,21 +15,21 @@ anchored on the server variable ``ChipRepo`` the same code reads.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import entries
 from idleonwikibot.models.world_4.laboratory.lab_rotation import LabRotation
 
 SLOT = "this._GenINFO[102][i]"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The holes as the row: chip 1's first roll adds no seed."""
     return {
-        "weekSeconds": holes["week"], "rollScale": holes["scale"], "slotSeeds": [0, *holes["seed"]],
+        "weekSeconds": holes["week"], "rollScale": holes["scale"], "slotSeeds": [0, *entries(holes, "seed")],
         "chipOneShort": holes["short"], "slotStep": holes["step"], "rerollStep": holes["reroll"],
         "rerollAttempts": holes["attempts"], "alwaysFrom": holes["alwaysFrom"], "alwaysTo": holes["alwaysTo"],
         "blingFrom": holes["blingFrom"], "blingTo": holes["blingTo"], "bling": holes["bling"],

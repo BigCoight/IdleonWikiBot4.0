@@ -29,8 +29,10 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import rule_reads
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.rules import Rules
@@ -107,27 +109,66 @@ def find_branch(body: Node, source: bytes, key: str) -> Branch:
     raise FactNotFound(f"no branch {key!r}")
 
 
-def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact[Rules]:
+def rules_fact(
+    name: str,
+    block: str,
+    keys: tuple[str, ...],
+    about: str,
+    page_inputs: dict[str, dict[str, str]] | None = None,
+) -> Fact[Rules]:
     """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
 
-    The record is ``{"block": block, "rules": {key: branch_rule}}``, and a key
-    that is missing refuses the whole fact: a table computed from half its
-    rules would be published as whole.
+    The record is ``{"block": block, "rules": {key: branch_rule}}``: each branch with what it reads
+    by kind (:mod:`core.extract.rule_reads`). The branches the rules call are stored once per build
+    (``facts/rule_calls.py``). A key that is missing refuses the whole fact: a table computed from
+    half its rules would be published as whole.
+
+    Args:
+        page_inputs: Per key, the terms a page sets rather than the game, by the name the page
+            calls them (``{"Cost_FountainUPG": {"L": "Holes[31][t][i]"}}``: the upgrade's level is
+            the page's ``L``). A declared term the rule no longer reads refuses the fact.
     """
 
-    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys), gives=Rules)
+    declared = tuple(
+        (key, input_name, term)
+        for key, inputs in sorted((page_inputs or {}).items())
+        for input_name, term in sorted(inputs.items())
+    )
+    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys, declared), gives=Rules)
 
 
 @dataclass(frozen=True, slots=True)
 class RulesRead:
     """A rules fact's reader: the branches ``keys`` of ``_customBlock_<block>``,
-    each as :func:`branch_rule` reads it."""
+    each as :func:`branch_rule` reads it, with what it reads and what it calls."""
 
     block: str
     keys: tuple[str, ...]
+    #: ``(key, page input, term)`` for each term a page sets.
+    page_inputs: tuple[tuple[str, str, str], ...] = ()
 
     def __call__(self, body: Node, source: bytes) -> Record:
-        return {"block": self.block, "rules": {key: branch_rule(body, source, key) for key in self.keys}}
+        rules: dict[str, Json] = {}
+        for branch in self.branches(body, source):
+            found = rule_reads.branch_reads(branch)
+            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": found.record()}
+            self._check_inputs(branch.key, found, rule)
+            rules[branch.key] = rule
+        return {"block": self.block, "rules": rules}
+
+    def set_by_page(self, key: str) -> set[str]:
+        """The terms a page sets for the branch ``key``."""
+        return {term for at, _name, term in self.page_inputs if at == key}
+
+    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, Json]) -> None:
+        """Store the page inputs declared for ``key``, refusing one the rule does not read."""
+        inputs = {name: term for at, name, term in self.page_inputs if at == key}
+        unread = sorted(term for term in inputs.values() if term not in found.terms)
+        if unread:
+            raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
+        if inputs:
+            stored: dict[str, Json] = {**inputs}
+            rule["page_inputs"] = stored
 
     def branches(self, body: Node, source: bytes) -> list[Branch]:
         """Each branch the fact captures, in the order of ``keys``.

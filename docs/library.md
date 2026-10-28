@@ -89,6 +89,15 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `missing` (`core.wiki.asset_files`): The assets no wiki file holds yet, for an upload
 - `main` (`core.wiki.asset_files`)
 
+## Declared repositories
+
+- class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
+- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
+- class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
+- class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
+- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
+- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
+
 ## Overrides
 
 - `path_of` (`repos._core.overrides.loader`): Where the override file or directory with this stem lives
@@ -117,8 +126,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Wiki tables
 
-- class `FactMissing` (`core.wiki.subject`): A page cannot be built because a code fact (or a rule) it needs is missing from the build
-- `needs` (`core.wiki.subject`): ``value``, or ``FactMissing`` naming ``what`` when the build holds none (None or an empty list)
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
 - class `DataPage` (`core.wiki.data_page`): One page this project owns, and where it goes
@@ -151,6 +158,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Tests
 
+- `real_corpus` (`tests.conftest`): The label of the build the real-corpus checks read, or "no build"
 - `extracted` (`tests.conftest`): Look up one named build's sections, skipping where they are not here
 - `newest` (`tests.conftest`): The newest build extracted here, in the archive's order, unnamed: what an invariant test reads, since what it checks holds on every build
 - `newest_export` (`tests.conftest`): What `export` wrote for the newest extracted build, unnamed

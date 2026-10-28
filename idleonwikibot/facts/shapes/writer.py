@@ -23,9 +23,10 @@ import keyword
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
-from idleonwikibot.facts.shapes.offer import HoleOffer
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.shapes.hole_offer import HoleOffer
+from idleonwikibot.facts.shapes.values import entries, table
 
 #: A fact's name: what ``_customblocks.json`` files it under.
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -47,7 +48,7 @@ class Capture:
     anchor: str | None
     pieces: list[str]
     holes: list[HoleOffer]
-    record: Any
+    record: Json
     matched: list[str]
     #: ``(block, key)`` for a fact declared on a rule's branch.
     branch: tuple[str, str] | None = None
@@ -113,7 +114,7 @@ def _model(name: str) -> str:
     return "".join(part.capitalize() for part in name.split("_")) + "Record"
 
 
-def _annotation(value: Any) -> str:
+def _annotation(value: Json) -> str:
     if isinstance(value, bool):
         return "bool"
     if isinstance(value, int):
@@ -145,7 +146,7 @@ def declaration_source(capture: Capture) -> str:
         return _fills_source(capture)
     holes = [one for one in capture.holes if one.hole]
     types = sorted({one.type for one in holes})
-    fields = "\n".join(f"    {one.name}: {_annotation(capture.record[one.name])}" for one in holes)
+    fields = "\n".join(f"    {one.name}: {_annotation(table(capture.record)[one.name])}" for one in holes)
     typed = "\n".join(f'            "{one.name}": {_hole_type(one)},' for one in holes)
     anchor = f"        anchor=Literal({json.dumps(capture.anchor)}),\n" if capture.anchor else ""
     imports = "from idleonwikibot.facts.shapes.anchors import Literal\n" if capture.anchor else ""
@@ -239,8 +240,8 @@ class {model}(Model):
 def _chain_source(capture: Capture) -> str:
     keyed = capture.kind == "keyed"
     reader = "Keyed" if keyed else "Chain"
-    values = [*capture.record["keys"].values(), capture.record["otherwise"]] if keyed else [
-        one["value"] for one in capture.record["steps"]
+    values = [*table(capture.record, "keys").values(), table(capture.record)["otherwise"]] if keyed else [
+        table(one)["value"] for one in entries(capture.record, "steps")
     ]
     value_type = " | ".join(sorted({_annotation(one) for one in values}))
     if capture.branch is not None:
@@ -350,7 +351,7 @@ def _pieces(pieces: list[str]) -> str:
     return "\n".join(f"            {json.dumps(one)}," for one in pieces)
 
 
-def _python(value: Any) -> str:
+def _python(value: Json) -> str:
     """``value`` as a Python literal, ``None`` for JSON's null."""
     return repr(json.loads(json.dumps(value)))
 

@@ -20,9 +20,8 @@ as values, and is declared there.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 
 
@@ -123,7 +122,7 @@ def is_keyed_test(test: Canon) -> bool:
     return _tested(_last(test), [], False) is not None
 
 
-def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
+def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Json], Json]:
     """The terms a chain tests, the value by key, and the value for any other.
 
     Raises:
@@ -131,7 +130,7 @@ def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
             numbers giving numbers or strings.
     """
     subjects, arms, otherwise = keyed_arms(chain)
-    keys: dict[str, Any] = {}
+    keys: dict[str, Json] = {}
     for found, arm in arms:
         value = _value(arm)
         for key in found:
@@ -141,7 +140,7 @@ def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
     return tuple(text(one) for one in subjects), keys, _value(otherwise)
 
 
-def _value(node: Canon) -> Any:
+def _value(node: Canon) -> Json:
     if node.kind in {"num", "str"} and node.value is not None:
         value = node.value
         return int(value) if isinstance(value, float) and value.is_integer() else value

@@ -6,13 +6,13 @@ its name.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.core.logic.run_rule import term_name
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -25,9 +25,10 @@ class Folded(Around):
     """The value of code built from literals alone, as the evaluator folds it
     (``"a" + "b"`` is ``"ab"``); None where it reads anything else."""
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         try:
-            return Evaluator().evaluate(syntax_of(node, root))
+            folded: Json = Evaluator().evaluate(syntax_of(node, root))
+            return folded
         except (UnsupportedConstruct, UnknownIdentifier, KeyError, IndexError, TypeError):
             return None
 
@@ -41,8 +42,8 @@ class Joined(Around):
     each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name`
     names it -- in order; None unless it holds both, or where a part is neither."""
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Any] | None:
-        parts: list[Any] = []
+    def read_in(self, node: Canon, source: bytes, root: Node) -> list[Json] | None:
+        parts: list[Json] = []
         for operand in _operands(syntax_of(node, root), source):
             if operand.type == "string":
                 parts.append(literal(operand, source))
@@ -76,8 +77,8 @@ class MemberNames:
 
     prefix: str
 
-    def read(self, node: Canon) -> list[str]:
-        return sorted({one.label for one in node.walk() if one.kind == "member" and one.label.startswith(self.prefix)})
+    def read(self, node: Canon) -> list[Json]:
+        return [*sorted({one.label for one in node.walk() if one.kind == "member" and one.label.startswith(self.prefix)})]
 
     def describe(self) -> str:
         return f"the members named {self.prefix}..."

@@ -28,7 +28,6 @@ monster it spawns (``spawned``).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -41,6 +40,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.extract.rolls.reader import RollReader
 from idleonwikibot.core.extract.rolls.tested import tested_statements
@@ -51,9 +51,10 @@ from idleonwikibot.facts.shapes.anchors import (
     one_screen,
     read_wanted,
 )
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
+from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.facts.shapes.rolls import INVENTORY_ORDER
+from idleonwikibot.facts.shapes.values import number, rows, table, whole
 
 
 @dataclass(frozen=True, eq=False)
@@ -77,7 +78,7 @@ class OpenedBoxes:
         boxes = list(dict.fromkeys(_boxes(prototype, source, self.trigger, self.opens)))
         if not boxes:
             raise FactNotFound(f"{self.screen} opens no box")
-        found: list[dict[str, Any]] = []
+        found: list[dict[str, Json]] = []
         for box, trigger, method in boxes:
             body = methods.get(method)
             if body is None:
@@ -90,11 +91,11 @@ class OpenedBoxes:
                     "trigger": trigger,
                     "opens_with": method,
                     "counter": _counter(statements, source, leaves),
-                    "outcomes": leaves,
+                    "outcomes": [*leaves],
                     "rules": _rules(statements, source, self.trigger, trigger),
                 }
             )
-        return {"boxes": found}
+        return {"boxes": [*found]}
 
 
 #: A prize that replaces the roll on every Nth box below a count, or on 1 in M
@@ -102,13 +103,13 @@ class OpenedBoxes:
 #: won: the Easter egg's Bunny Ears, the 2021 Summer Cooler's Summer Shell, the
 #: Phone Box's Apple Launch Hat. Each test is one ``if`` of the branch.
 NUMBER = Number()
-EVERY = ("$_ % $every == 0", {"every": Int()})
-FLAG = ("$flag = $below > $_", {"flag": Code(), "below": NUMBER})
-ONE_IN = ("$flag || 1 == random.randomInt(1, $one_in)", {"flag": Code(), "one_in": NUMBER})
-HITS = ("$hits > random.randomInt(1, max($base - $step * $_, $floor))",
+EVERY: tuple[str, dict[str, HoleType]] = ("$_ % $every == 0", {"every": Int()})
+FLAG: tuple[str, dict[str, HoleType]] = ("$flag = $below > $_", {"flag": Code(), "below": NUMBER})
+ONE_IN: tuple[str, dict[str, HoleType]] = ("$flag || 1 == random.randomInt(1, $one_in)", {"flag": Code(), "one_in": NUMBER})
+HITS: tuple[str, dict[str, HoleType]] = ("$hits > random.randomInt(1, max($base - $step * $_, $floor))",
         {"hits": Int(), "base": NUMBER, "step": NUMBER, "floor": NUMBER})
-ADDS = ("$_ = $_ + $adds", {"adds": NUMBER})
-PRIZE = ("DummyText2 = $item", {"item": Text()})
+ADDS: tuple[str, dict[str, HoleType]] = ("$_ = $_ + $adds", {"adds": NUMBER})
+PRIZE: tuple[str, dict[str, HoleType]] = ("DummyText2 = $item", {"item": Text()})
 
 #: A spawned monster's HP or EXP from the character's level:
 #: ``floor(add + mul * Lv0[0] ^ power)``, written to the monster's definition
@@ -121,7 +122,7 @@ FORMULAS = (
 )
 
 
-def _rules(statements: list[Node], source: bytes, field: str, trigger: str) -> dict[str, Any]:
+def _rules(statements: list[Node], source: bytes, field: str, trigger: str) -> dict[str, Json]:
     """The rules a box's own branch states that are not one roll's outcomes.
 
     Read from the branch: from the test of ``trigger`` to the next test of the
@@ -175,11 +176,11 @@ def _said(node: Node | None, source: bytes) -> str | None:
     return str(literal(node, source)) if node is not None and node.type == "string" else None
 
 
-def _first(wanted: tuple[str, dict[str, Any]], nodes: list[Canon]) -> dict[str, Any] | None:
+def _first(wanted: tuple[str, dict[str, HoleType]], nodes: list[Canon]) -> dict[str, Json] | None:
     return next((found for one in nodes if (found := read_wanted(wanted, one)) is not None), None)
 
 
-def _rare(inside: list[Canon]) -> dict[str, Any] | None:
+def _rare(inside: list[Canon]) -> dict[str, Json] | None:
     """The replacing prize: an ``if`` on every Nth box setting a flag, an ``if``
     on the flag or 1 in M, and in it an ``if`` on the hits that adds to the
     count and names the prize."""
@@ -200,16 +201,16 @@ def _rare(inside: list[Canon]) -> dict[str, Any] | None:
                 if hits is None or adds is None or prize is None:
                     continue
                 return {
-                    "item": prize["item"], "every": every["every"], "below": int(flag["below"]),
-                    "one_in": int(one_in["one_in"]), "hits": hits["hits"] - 1, "base": hits["base"],
-                    "step": hits["step"], "floor": hits["floor"], "adds": int(adds["adds"]),
+                    "item": prize["item"], "every": every["every"], "below": whole(flag["below"]),
+                    "one_in": whole(one_in["one_in"]), "hits": number(hits["hits"]) - 1, "base": hits["base"],
+                    "step": hits["step"], "floor": hits["floor"], "adds": whole(adds["adds"]),
                 }
     return None
 
 
-def _spawned(inside: list[Canon]) -> dict[str, dict[str, float]]:
+def _spawned(inside: list[Canon]) -> dict[str, Json]:
     """Each stat written to a monster's definition from a formula on the character's level."""
-    spawned: dict[str, dict[str, float]] = {}
+    spawned: dict[str, Json] = {}
     for listed in (one for one in inside if one.kind in ("seq", "block")):
         items = list(listed.children)
         for at, one in enumerate(items):
@@ -233,10 +234,10 @@ def _copies_a_name(node: Canon) -> bool:
     return node.kind == "assign" and len(node.children) == 2 and all(one.kind == "name" for one in node.children)
 
 
-def _formula(node: Canon) -> tuple[str, dict[str, float]] | None:
+def _formula(node: Canon) -> tuple[str, dict[str, Json]] | None:
     """The level read and ``{add, mul, power}`` of a formula, or of an assignment of one."""
     value = node.children[-1] if node.kind == "assign" and node.children else node
-    holes = {"add": NUMBER, "mul": NUMBER, "level": Code(), "power": NUMBER}
+    holes: dict[str, HoleType] = {"add": NUMBER, "mul": NUMBER, "level": Code(), "power": NUMBER}
     for wanted in FORMULAS:
         found = read_on(wanted, value, holes)
         if found is not None:
@@ -246,8 +247,8 @@ def _formula(node: Canon) -> tuple[str, dict[str, float]] | None:
 
 
 def _counter(
-    statements: list[Node], source: bytes, leaves: list[dict[str, Any]]
-) -> dict[str, Any] | None:
+    statements: list[Node], source: bytes, leaves: list[dict[str, Json]]
+) -> dict[str, Json] | None:
     """``{"slot", "before_roll"}`` for the one slot the statements raise by one.
 
     The roll is the first draw the leaves' ranges read, where the roll reader
@@ -264,10 +265,10 @@ def _counter(
     if len(raised) != 1:
         return None
     draws = [
-        span["draw"]["at"]
+        number(table(span["draw"])["at"])
         for leaf in leaves
-        for span in leaf.get("ranges", [])
-        if span.get("draw") and "at" in span["draw"]
+        for span in rows(leaf.get("ranges", []))
+        if isinstance(span.get("draw"), dict) and "at" in table(span["draw"])
     ]
     slot, at = next(iter(raised.items()))
     return {"slot": slot, "before_roll": not draws or at < min(draws)}

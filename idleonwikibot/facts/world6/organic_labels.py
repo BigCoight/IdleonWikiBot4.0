@@ -18,17 +18,17 @@ stat, named in ``overrides/names/stat_names.toml``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models.plumbing.rules.organic_labels import OrganicLabels
 
 #: The labelled upgrade's bonus, multiplied where its list holds it.
@@ -45,15 +45,16 @@ LEVELS = InBranch("FarmingStuffs", "ExoticLVQTY", Pieces(
 
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The list both branches read, and each multiplier.
 
     Raises:
         FactNotFound: If the branches read different lists.
     """
-    if parts["bonus"]["list"] != parts["levels"]["list"]:
-        raise FactNotFound(f"the bonus reads Spelunk[{parts['bonus']['list']}], the levels Spelunk[{parts['levels']['list']}]")
-    return {"list": parts["bonus"]["list"], "bonus": parts["bonus"]["bonus"], "levels": parts["levels"]["levels"]}
+    bonus, levels = table(parts, "bonus"), table(parts, "levels")
+    if bonus["list"] != levels["list"]:
+        raise FactNotFound(f"the bonus reads Spelunk[{bonus['list']}], the levels Spelunk[{levels['list']}]")
+    return {"list": bonus["list"], "bonus": bonus["bonus"], "levels": levels["levels"]}
 
 
 ORGANIC_LABELS = Fact(

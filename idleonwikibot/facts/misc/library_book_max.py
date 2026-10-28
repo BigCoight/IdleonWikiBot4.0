@@ -15,13 +15,15 @@
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Terms
-from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.holes import HoleType, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, rows, table, whole
 from idleonwikibot.models._core.base import Model
 
 #: The branch that gives the highest book level.
@@ -31,7 +33,7 @@ INDEX = {"index": Int()}
 LEVELS = {"levels": Int(), "index": Int()}
 
 #: Each kind of term, by the name the record gives it.
-KINDS: tuple[tuple[str, str, dict[str, Any]], ...] = (
+KINDS: tuple[tuple[str, str, Mapping[str, HoleType]], ...] = (
     ("artifact", 'Sailing("ArtifactBonus", $index, 0)', INDEX),
     ("win_bonus", 'Summoning("WinBonus", $index, 0)', INDEX),
     ("atom", "min(Atoms[$index], 1) * $levels", LEVELS),
@@ -44,21 +46,21 @@ KINDS: tuple[tuple[str, str, dict[str, Any]], ...] = (
 SUM = Terms(kinds=tuple((pattern, holes) for _name, pattern, holes in KINDS))
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """The base, and each term with what it reads.
 
     Raises:
         FactNotFound: If the sum has no base.
     """
-    read = values["sum"]
+    read = table(values["sum"])
     if read["base"] is None:
         raise FactNotFound(f"{BRANCH} has no base")
-    terms: list[dict[str, Any]] = []
-    for term in read["terms"]:
-        kind = KINDS[term["kind"]][0]
+    terms: list[Json] = []
+    for term in rows(read, "terms"):
+        kind = KINDS[dug(term, int, "kind")][0]
         fields = ("shop", "row") if kind == "merit" else ("levels", "index") if kind in {"atom", "achievement"} else ("index",)
         terms.append({"kind": kind, **{name: term[name] for name in fields}})
-    return {"base": int(read["base"]), "terms": terms}
+    return {"base": whole(read, "base"), "terms": terms}
 
 
 class LibraryBookMaxRecord(Model):

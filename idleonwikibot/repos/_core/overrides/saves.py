@@ -272,3 +272,15 @@ def save_spans() -> dict[tuple[str, int, int], SaveIndex]:
         for entry in _recorded_save_entries()
         if entry.last is not None
     }
+
+
+def named_slot(name: str) -> tuple[str, tuple[int, ...]]:
+    """The container and path of the one save slot the save indexes name ``name``.
+
+    Raises:
+        KeyError: If no single slot has that name.
+    """
+    found = [entry for entry in save_indexes().values() if entry.name == name]
+    if len(found) != 1:
+        raise KeyError(f"save slot {name!r}: {len(found)} slots are named so, not one")
+    return found[0].container, found[0].path

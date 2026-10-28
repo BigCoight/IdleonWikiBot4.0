@@ -19,12 +19,12 @@ of a figure (an ``_event_``) is no rule and no entry.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.composite import Is
 from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number
+from idleonwikibot.facts.shapes.values import decimal, dug, rows, table
 from idleonwikibot.models._core.base import Model
 
 #: The ranks past ``from - 10``, as a rule reads them.
@@ -43,22 +43,22 @@ GODS = 10
 BLOCK = "._customBlock_"
 
 
-def _terms(groups: dict[str, list[dict[str, Any]]]) -> Record:
+def _terms(groups: Json) -> Record:
     """Each rule's terms, once each, ``past`` the gods before the first rank.
 
     Raises:
         FactNotFound: If no rule reads God Rank.
     """
-    terms: list[dict[str, Any]] = []
-    for group, entries in groups.items():
+    terms: list[Json] = []
+    for group, found in table(groups).items():
         if BLOCK not in group:
             continue
-        for values in entries:
+        for values in rows(found):
             power = values["power"] and "scale" not in values and str(values["by"]).endswith("/ 100 + 1")
-            one = {
+            one: dict[str, Json] = {
                 "block": group.split(BLOCK, 1)[1], "key": values["key"], "by": str(values["by"]),
-                "past": int(values["from"]) - GODS, "form": "power" if power else "times",
-                "scale": float(values.get("scale", 1)), "unless": values["unless"],
+                "past": dug(values, int, "from") - GODS, "form": "power" if power else "times",
+                "scale": decimal(values.get("scale", 1)), "unless": values["unless"],
             }
             if one not in terms:
                 terms.append(one)

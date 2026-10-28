@@ -36,11 +36,15 @@ def staged_python() -> list[str]:
     return [name for name in names if name.endswith(".py") and (REPO_ROOT / name).is_file()]
 
 
+def guard_files() -> list[str]:
+    """The guard suite's test files: those marked ``guard``."""
+    return sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "tests").glob("test_*.py")
+                  if "pytest.mark.guard" in p.read_text(encoding="utf-8"))
+
+
 def guard_command() -> list[str]:
     """The pytest arguments that run the guard suite: its marker and its files."""
-    files = sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "tests").glob("test_*.py")
-                   if "pytest.mark.guard" in p.read_text(encoding="utf-8"))
-    return ["pytest", "-q", "-n0", "-m", "guard", *files]
+    return ["pytest", "-q", "-n0", "-m", "guard", *guard_files()]
 
 
 def run_guards() -> int:

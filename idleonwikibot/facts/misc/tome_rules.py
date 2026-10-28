@@ -19,18 +19,20 @@ The epilogue's bonuses (``Thingies("LoreEpiBon", i)``) share one shape:
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
 
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.branches import Branches, PerBranch
+from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import MemberOf, OneOf, Within
-from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, number, rows, table
 from idleonwikibot.models._core.base import Model
 
 #: The Tome's points, as the screen keeps them.
@@ -39,26 +41,31 @@ NUMBER = Number()
 INDEX = Int()
 
 #: A bonus's formula: a coefficient times the floored, offset, divided points to a power.
-FORMULAS = (
+FORMULAS: tuple[tuple[str, Mapping[str, HoleType]], ...] = (
     (f"pow(floor({POINTS} / $step), $power) * $coefficient * $$$", {"step": NUMBER, "power": NUMBER, "coefficient": NUMBER}),
     (f"pow(floor(max(0, {POINTS} - $from) / $step), $power) * $coefficient * $$$",
      {"from": NUMBER, "step": NUMBER, "power": NUMBER, "coefficient": NUMBER}),
 )
 
+def _with(holes: Mapping[str, HoleType], **more: HoleType) -> dict[str, HoleType]:
+    """``holes`` with the holes in ``more`` added."""
+    return {**holes, **more}
+
+
 #: What a bonus's arm is: a formula, behind an account slot or an event-shop upgrade, or a bubble's value.
 ARM = OneOf(
     tuple(("formula", formula, holes) for formula, holes in FORMULAS)
-    + tuple(("slot", f"OptionsListAccount[$slot] == 1 ? {formula} : 0", {**holes, "slot": INDEX})
+    + tuple(("slot", f"OptionsListAccount[$slot] == 1 ? {formula} : 0", _with(holes, slot=INDEX))
             for formula, holes in FORMULAS)
-    + tuple(("upgrade", f'Summoning("EventShopOwned", $upgrade, 0) == 1 ? {formula} : 0', {**holes, "upgrade": INDEX})
+    + tuple(("upgrade", f'Summoning("EventShopOwned", $upgrade, 0) == 1 ? {formula} : 0', _with(holes, upgrade=INDEX))
             for formula, holes in FORMULAS)
     + tuple(("keyed", f'$_ == $bonus && Summoning("EventShopOwned", $upgrade, 0) == 1 ? {formula} : 0',
-             {**holes, "bonus": INDEX, "upgrade": INDEX}) for formula, holes in FORMULAS)
+             _with(holes, bonus=INDEX, upgrade=INDEX)) for formula, holes in FORMULAS)
     + (("bubble", "$bubble", {"bubble": MemberOf("DNSM.h.AlchBubbles.h")}),),
 )
 
 #: ``Summoning("TomeBonus", t)``: one arm per bonus, after a test the screen is open.
-BONUSES = InBranch("Summoning", "TomeBonus", PerBranch(around="$_ ? 0 : $chain", arm=ARM, record=lambda read: {"read": read}))
+BONUSES = InBranch("Summoning", "TomeBonus", PerBranch(around="$_ ? 0 : $chain", arm=ARM))
 
 #: Where the Event Shop's Tome multipliers are drawn: the upgrade's place and the bonus it shows.
 BESIDE = Collect(
@@ -75,7 +82,7 @@ EPILOGUE = Pieces(
 )
 
 
-def _bonus(key: str, arm: dict[str, Any]) -> dict[str, Any]:
+def _bonus(key: str, arm: Mapping[str, Json]) -> dict[str, Json]:
     if arm["kind"] == "bubble":
         return {"bonus": int(key), "bubble": arm["bubble"]}
     return {
@@ -85,22 +92,23 @@ def _bonus(key: str, arm: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"bonuses": [...], "beside": {multiplier: base}, "epilogue": {...}}``.
 
     Raises:
         FactNotFound: If the bonuses are fewer than two, or no multiplier is drawn.
     """
-    read: Branches = parts["bonuses"]["read"]
-    bonuses = [_bonus(key, arm) for key, arm in read.keys.items()]
-    if read.otherwise is not None and read.otherwise.get("kind") == "keyed":
-        bonuses.append(_bonus("", read.otherwise))
+    read = table(parts["bonuses"])
+    otherwise = read["otherwise"]
+    bonuses = [_bonus(key, table(arm)) for key, arm in table(read["keys"]).items()]
+    if otherwise is not None and table(otherwise).get("kind") == "keyed":
+        bonuses.append(_bonus("", table(otherwise)))
     if len(bonuses) < 2:
         raise FactNotFound(f'Summoning("TomeBonus") reads as {len(bonuses)} bonuses')
-    beside = {one["drawn"]["multiplier"]: one["base"] for one in parts["beside"]}
+    beside: dict[str, Json] = {str(dug(one, int, "drawn", "multiplier")): one["base"] for one in rows(parts, "beside")}
     if not beside:
         raise FactNotFound("the Tome's multipliers are not drawn")
-    return {"bonuses": sorted(bonuses, key=lambda one: one["bonus"]), "beside": beside, "epilogue": parts["epilogue"]}
+    return {"bonuses": sorted(bonuses, key=lambda one: number(one, "bonus")), "beside": beside, "epilogue": parts["epilogue"]}
 
 
 class Bonus(Model):

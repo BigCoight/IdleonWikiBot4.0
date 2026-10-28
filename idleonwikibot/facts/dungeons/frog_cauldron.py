@@ -20,9 +20,11 @@ All of it is literals in code, in four places:
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Sequence
+from typing import NamedTuple
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, Screen
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import OneOf
@@ -32,6 +34,7 @@ from idleonwikibot.facts.shapes.inside import Every, Items, Readings
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -116,7 +119,14 @@ CHOPS = Pieces(
 )
 
 
-def _counts(sets: list[dict[str, int]], stage: int, spawns: dict[int, dict[str, Any]]) -> dict[int, int]:
+class _Spawn(NamedTuple):
+    """A trigger: the monster it summons (None where it summons several), and the stage each slot is spent at."""
+
+    monster: Json
+    slots: dict[int, Json]
+
+
+def _counts(sets: Sequence[dict[str, Json]], stage: int, spawns: dict[int, _Spawn]) -> dict[int, int]:
     """Each slot's count by the part that spends the slot at ``stage``: a spend
     guarded to the stage outranks one made at every stage.
 
@@ -126,9 +136,9 @@ def _counts(sets: list[dict[str, int]], stage: int, spawns: dict[int, dict[str, 
     """
     counts: dict[int, int] = {}
     for one in sets:
-        slot, count = one["slot"], one["count"]
-        spenders = [part for part, spawn in spawns.items() if spawn["slots"].get(slot, -1) == stage] or [
-            part for part, spawn in spawns.items() if slot in spawn["slots"] and spawn["slots"][slot] is None]
+        slot, count = dug(one, int, "slot"), dug(one, int, "count")
+        spenders = [part for part, spawn in spawns.items() if spawn.slots.get(slot, -1) == stage] or [
+            part for part, spawn in spawns.items() if slot in spawn.slots and spawn.slots[slot] is None]
         if len(spenders) > 1:
             raise FactNotFound(f"stage {stage}: slot {slot} is spent by parts {spenders}")
         if spenders and counts.setdefault(spenders[0], count) != count:
@@ -136,20 +146,20 @@ def _counts(sets: list[dict[str, int]], stage: int, spawns: dict[int, dict[str, 
     return counts
 
 
-def _stages(parts: dict[str, Any], spawns: dict[int, dict[str, Any]]) -> list[dict[str, Any]]:
+def _stages(parts: dict[str, Json], spawns: dict[int, _Spawn]) -> list[Json]:
     """Each stage's ingredients by part, from every arm that sets it.
 
     Raises:
         FactNotFound: If the first stage is set in other than one place, or two
             arms set one stage to different ingredients.
     """
-    first = [one["sets"] for one in parts["first"] if one["sets"]]
+    first = [rows(one, "sets") for one in rows(parts, "first") if one["sets"]]
     if len(first) != 1:
         raise FactNotFound(f"the dungeon's first stage is set in {len(first)} places")
-    arms: dict[int, list[list[dict[str, int]]]] = {0: first}
-    for one in parts["stages"]:
-        arms.setdefault(one["stage"], []).append(one["sets"])
-    stages = []
+    arms: dict[int, list[list[dict[str, Json]]]] = {0: first}
+    for one in rows(parts, "stages"):
+        arms.setdefault(dug(one, int, "stage"), []).append(rows(one, "sets"))
+    stages: list[Json] = []
     for stage, sets in sorted(arms.items()):
         found = [counts for counts in (_counts(one, stage, spawns) for one in sets) if counts]
         if any(one != found[0] for one in found):
@@ -160,27 +170,28 @@ def _stages(parts: dict[str, Any], spawns: dict[int, dict[str, Any]]) -> list[di
     return stages
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """Each part with its drop and the monster its trigger summons; each stage's
     ingredients; each ChopTree arm.
 
     Raises:
         FactNotFound: If no part drops or no trigger spawns, or a part drops in two places.
     """
-    spawns = {one["key"]: {"monster": one["monsters"][0] if len(one["monsters"]) == 1 else None,
-                           "slots": {row["slot"]: row["stage"] for row in one["spent"]}} for one in parts["spawns"]}
-    drops: dict[int, dict[str, Any]] = {}
-    for one in parts["drops"]:
-        if drops.setdefault(one["part"], one) is not one:
+    spawns = {dug(one, int, "key"): _Spawn(
+        entries(one, "monsters")[0] if len(entries(one, "monsters")) == 1 else None,
+        {dug(row, int, "slot"): row["stage"] for row in rows(one, "spent")}) for one in rows(parts, "spawns")}
+    drops: dict[int, dict[str, Json]] = {}
+    for one in rows(parts, "drops"):
+        if drops.setdefault(dug(one, int, "part"), one) is not one:
             raise FactNotFound(f"{PART}{one['part']} drops in two places")
     if not drops or not spawns:
         raise FactNotFound(f"{len(drops)} parts drop and {len(spawns)} triggers spawn")
     return {
         "parts": [{"part": n, "item": f"{PART}{n}",
                    **{key: value for key, value in drops.get(n, {}).items() if key not in ("part", "item")},
-                   "summons": spawns[n]["monster"] if n in spawns else None} for n in sorted(set(drops) | set(spawns))],
+                   "summons": spawns[n].monster if n in spawns else None} for n in sorted(set(drops) | set(spawns))],
         "stages": _stages(parts, spawns),
-        "chops": parts["chops"]["chops"],
+        "chops": table(parts["chops"])["chops"],
     }
 
 

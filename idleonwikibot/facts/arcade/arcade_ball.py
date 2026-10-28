@@ -24,13 +24,13 @@ Each rule is read by a pattern on the screen's canonical tree.
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name, Screen
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import OneOf
-from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.inside import Every
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
@@ -121,9 +121,14 @@ KICK = OneOf((("kick", KICKED, {"speed": Number(), "time": Number()}),), key=Non
 MADE = '$_._UIinventory11[12].push(addImgInst("PachiBall0.png")), engine.attachImageToActor($_, $_.actor, '
 
 
-def _screen(pieces: tuple[str | Same, ...], holes: dict[str, Any], **laid: Any) -> Pieces:
+def _screen(
+    pieces: tuple[str | Same, ...],
+    holes: Mapping[str, HoleType],
+    checks: tuple[str, ...] = (),
+    spread: tuple[str, ...] = (),
+) -> Pieces:
     """Pieces read on the Arcade screen."""
-    return Pieces(pieces, holes, anchor=SCREEN, **laid)
+    return Pieces(pieces, holes, anchor=SCREEN, checks=checks, spread=spread)
 
 
 ARCADE_BALL = Fact(

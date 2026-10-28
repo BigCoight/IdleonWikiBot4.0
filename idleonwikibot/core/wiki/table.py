@@ -13,7 +13,11 @@ from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import Any, ClassVar
 
+from pydantic.alias_generators import to_camel
+
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.part import Noted, Part
+from idleonwikibot.core.wiki.sampled import Sampled
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,23 +149,6 @@ class PageInput:
     most: int | None = None
 
 
-@dataclass(frozen=True)
-class Keyed:
-    """A map of rows by key a page publishes at its top level (``"bonuses": {"+1 Slab": {...}}``),
-    where its modules read a row by its key rather than draw a table.
-
-    Args:
-        rows: The View or repository whose rows it holds.
-        row: The row model (``core/wiki/row.py``) each is published through.
-        key: The row field each is keyed by; the row holds it no more.
-    """
-
-    rows: type[Any]
-    _: KW_ONLY
-    row: type[Any]
-    key: str
-
-
 @dataclass
 class Table:
     """One table a subject declares.
@@ -187,6 +174,10 @@ class Table:
             (``"{name} Walking.gif"``; ``{position}`` the row's place, from 1)
             or a function of the row. The bot checks each file before it
             publishes.
+        names: For a data-only table: a row field's key on the page where it is not the
+            repository's (``{"rocks_to_clear": "rocks"}``), kept while the page's module reads it.
+        where, order: Only the rows whose field of that name holds; the field (or fields) the rows
+            are ordered by, where it is not the source's order.
         computed: For a data-only table: fields worked out from the row, each
             by a function of the row.
         records: For a data-only table: a list field whose entries are the
@@ -249,7 +240,7 @@ class Table:
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
-    rows: type[Any] | str
+    rows: type[Any] | str | Sampled
     _: KW_ONLY
     key: str
     row: type[Any] | None = None
@@ -257,6 +248,9 @@ class Table:
     fields: Sequence[str] = ()
     files: Mapping[str, str | Callable[[Any], str | None]] = dataclasses.field(default_factory=dict)
     computed: Mapping[str, Callable[[Any], Any]] = dataclasses.field(default_factory=dict)
+    names: Mapping[str, str] = dataclasses.field(default_factory=dict)
+    where: str | None = None
+    order: str | tuple[str, ...] | None = None
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
     optional_pictures: Sequence[str] = ()
@@ -313,6 +307,15 @@ class Table:
 
     def parts(self) -> Iterator[Part]:
         yield from self.columns
+
+    def declared_rows(self) -> bool:
+        """Whether its rows are a declared source's (a `Sampled`, ``where``, ``order``, ``names``), published as they stand."""
+        return isinstance(self.rows, Sampled) or bool(self.where or self.order or self.names)
+
+    def renamed(self, row: dict[str, Json]) -> dict[str, Json]:
+        """A published row with each field in ``names`` under the page's key for it."""
+        page = {to_camel(field): key for field, key in self.names.items()}
+        return {page.get(key, key): value for key, value in row.items()}
 
 
 @dataclass

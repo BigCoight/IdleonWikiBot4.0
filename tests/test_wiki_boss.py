@@ -87,5 +87,5 @@ def test_the_showdowns_cover_two_reward_cycles(data: dict[str, Any]) -> None:
     # Each reward once, by times awarded: every showdown of a cycle awards one.
     bonuses = showdowns["bonuses"]
     assert sum(one["perCycle"] for one in bonuses) == 48
-    assert bonuses[0] == {"text": "}x Ninja Stealth", "perCycle": 9,
-                          "curve": {"kind": "add", "per": 30, "counter": "award"}}
+    assert {**bonuses[0], "curve": bonuses[0]["curve"].published()} == {
+        "text": "}x Ninja Stealth", "perCycle": 9, "curve": {"kind": "add", "per": 30, "counter": "award"}}

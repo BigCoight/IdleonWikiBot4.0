@@ -20,17 +20,19 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
+from pydantic import BaseModel
 from tree_sitter import Node, Tree
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import (
     Fact,
     FactNotFound,
+    Reader,
     WholeFile,
     pointed,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.extract.reading import KEY, Placed, placed, reading
 from idleonwikibot.core.extract.rule_expressions import RulesRead
@@ -105,7 +107,7 @@ class Trace:
 
 
 def trace(
-    fact: Fact[Any], tree: Tree, source: bytes, definitions: list[Definition] | None, at: int | None = None
+    fact: Fact[BaseModel], tree: Tree, source: bytes, definitions: list[Definition] | None, at: int | None = None
 ) -> Trace:
     """``fact`` read on the build ``tree``.
 
@@ -147,11 +149,11 @@ HOW: tuple[tuple[str, type], ...] = (
 )
 
 
-def _how(fact: Fact[Any]) -> str:
+def _how(fact: Fact[BaseModel]) -> str:
     return next((how for how, kind in HOW if isinstance(fact.read, kind)), "hand")
 
 
-def _reader_file(fact: Fact[Any]) -> str | None:
+def _reader_file(fact: Fact[BaseModel]) -> str | None:
     file = getattr(sys.modules.get(fact.read.__module__), "__file__", None)
     if file is None:
         return None
@@ -161,7 +163,7 @@ def _reader_file(fact: Fact[Any]) -> str | None:
         return None
 
 
-def _spread(fact: Fact[Any], tree: Tree, node: Node, source: bytes, at: int | None) -> Trace:
+def _spread(fact: Fact[BaseModel], tree: Tree, node: Node, source: bytes, at: int | None) -> Trace:
     """A reader whose marks may lie in many functions, run on ``node``: a
     shape's matches and each value a shared helper gave, and the function
     holding the marks that starts at ``at`` drawn, else the first."""
@@ -195,7 +197,7 @@ def _spread(fact: Fact[Any], tree: Tree, node: Node, source: bytes, at: int | No
     )
 
 
-def _shape_marks(reader: Any, node: Node, source: bytes) -> list[Mark]:
+def _shape_marks(reader: Reader, node: Node, source: bytes) -> list[Mark]:
     """What a shape matched, as marks; none for a reader written by hand, whose
     values the reading context places.
 
@@ -330,7 +332,7 @@ def _holding(trees: list[Canon], start: int, end: int) -> Canon:
     return next((one for one in trees if one.start <= start and end <= one.end), trees[0])
 
 
-def _shown(value: Any) -> str:
+def _shown(value: Json) -> str:
     return f'"{value}"' if isinstance(value, str) else repr(value)
 
 
@@ -365,9 +367,8 @@ def _piece_marks(found: list[Found]) -> list[Mark]:
         marks.append(Mark(one.node.start, one.node.end, f"piece {index + 1}", "piece"))
         for name, spans in one.spans.items():
             value = one.values[name]
-            listed = isinstance(value, list)
             for at, (start, end) in enumerate(spans):
-                shown = value[at] if listed and at < len(value) else value
+                shown = value[at] if isinstance(value, list) and at < len(value) else value
                 marks.append(Mark(start, end, f"{name} = {_shown(shown)}", "hole"))
     return marks
 

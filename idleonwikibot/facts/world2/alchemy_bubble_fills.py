@@ -16,6 +16,7 @@ speed, MP, the cauldrons' totals) and is a number a page has no save to fill.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Filled, Fills
 from idleonwikibot.models._core.base import Model
@@ -29,8 +30,8 @@ def _record(filled: Filled) -> Record:
     Raises:
         FactNotFound: If no bubble's ``$`` is filled with a string.
     """
-    literals: dict[str, str] = {}
-    from_save: list[str] = []
+    literals: dict[str, Json] = {}
+    from_save: list[Json] = []
     for key, marks in filled.items():
         value = marks["$"]
         if len(value) >= 2 and value[0] == value[-1] == '"' and '"' not in value[1:-1]:

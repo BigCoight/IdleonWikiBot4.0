@@ -54,10 +54,10 @@ def test_sneaking(cut: Callable[..., Version]) -> None:
     assert (log["low"], log["high"]) == (8, 26)
     assert page["gems"][0]["text"] == "{}% Stealth @ for all Ninjas"
     # Its bonus by gems collected, the repository's curve: base + scale × n ÷ (half + n).
-    assert page["gems"][0]["curve"] == {"kind": "decay", "x1": 10000, "x2": 1000, "base": 40, "counter": "gem"}
+    assert page["gems"][0]["curve"].published() == {"kind": "decay", "x1": 10000, "x2": 1000, "base": 40, "counter": "gem"}
     # A charm's stat by its level: min(base + growth × L ÷ (50 + L), growth) + growth × L ÷ (900 + L).
     silk = next(one for one in page["charms"] if one["name"] == "Silk Veil")
-    assert silk["curve"] == {"kind": "charm", "x1": 20, "x2": 1000}
+    assert silk["curve"].published() == {"kind": "charm", "x1": 20, "x2": 1000}
     assert [
         len(page[k]) for k in ("twins", "upgrades", "emporium", "hats", "hands", "charms")
     ] == [12, 28, 47, 15, 12, 25]

@@ -14,7 +14,7 @@ Read the diff (`git diff main...<branch>`), not the change note alone.
 | **Small files** | A Python file over 400 lines, or a function over about 60. Split by what it does, not by line count. Named exceptions live in one list in the size test. |
 | **Placed where it belongs** | A model, repository or subject outside its place (`area/system/`, from `places.toml`). |
 | **Docs follow the code** | A command, helper, seam, rule or layout the branch changed is not updated, in the same branch, in `docs/` (`commands.md`, `guide.md`), `CLAUDE.md`, the area rules and the standards; `docs/library.md` not regenerated (`library`). |
-| **Subject shape** | A subject not in the shape of `.claude/rules/subjects.md` (declared tables over Views, typed row models at the top, no joins, validation or casts in the subject), or a row added to `tests/test_subject_shape.py`'s exception list. A page model copying a game model, a `None if x is None else` copy, an `of()` doing a View's work, a curve typed `Any`, or a View outside `views/<area>/<system>/` (one View and its row model per file) ([the pilot review](../context/decisions/subject-pipeline.md#the-pilot-review-the-maintainer-2026-10-28)). |
+| **Subject shape** | A subject outside [the rules as they stand](../context/decisions/subject-pipeline.md): anything but declarations over repositories and display-only `Shown` columns; any pattern in that page's table; a row added to `tests/test_subject_shape.py`'s exception list, or its departure count risen. |
 | **The worker's logs** | The two logs below are missing, or name something the branch should have abstracted itself. |
 
 A restructure (a move, a split, a rename) merges alone, proven by identical output: the exported data and the wiki pages for the newest build byte-for-byte the same before and after.
@@ -63,6 +63,7 @@ Duplication: <each place the branch copies a pattern it found, or none>
 
 ## Keeping it this way
 
+- **No hand plumbing, enforced.** The guard refuses game code in a string, a rule fed by hand, rounding or `""` fallbacks and untyped `getattr` reads outside the machinery (`tests/test_banned_patterns.py`, cases in `banned_pattern_cases.toml`). The commit hook runs the guards on every commit in every worktree; a commit made with `--no-verify`, a row added to any exception list, a count raised in one, a widened allowance or a weakened pattern in `tests/test_banned_patterns.py`, or a listed case that leaves one file and reappears in another (moved, not fixed) fails the merge and the branch goes back. A file a task rebuilds leaves every list it was on.
 - **Ratchets only move one way.** The size list, the `Any` counts, the identical-function and private-import exception lists, pending constants, ported formulas and known failures shrink; a branch that grows one fails.
 - **`main` is green or its failures are listed** in `tests/KNOWN_FAILURES.md` with cause and fixing task. A worker never re-runs `main` to compare against a listed failure; `known-failures <junit.xml>` names the failures of a full run that the list does not. A new failure on `main` is fixed the same day or becomes the next task.
 - **The master's commits pass the same gate.** No direct commit to `main` skips the hook or the guard suite.

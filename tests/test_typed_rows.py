@@ -47,14 +47,10 @@ def test_builds_are_ordered_by_the_version_table_both_series_alike() -> None:
 
 
 def test_a_keyed_map_publishes_each_row_by_its_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.core.wiki.blocks import Keyed
     from idleonwikibot.core.wiki.subject import Subject
-    from idleonwikibot.core.wiki.table import Keyed
 
     class _Entry(BaseModel):
-        name: str
-        max_bonus: float
-
-    class _EntryRow(Row[_Entry]):
         name: str
         max_bonus: float
 
@@ -71,8 +67,8 @@ def test_a_keyed_map_publishes_each_row_by_its_key(monkeypatch: pytest.MonkeyPat
             return _Repo()
 
     class _Page(Subject):
-        bonuses = Keyed(_Repo, row=_EntryRow, key="name")
+        bonuses = Keyed(_Repo, key="name")
 
     page = _Page(_Source(), "1.24")  # type: ignore[arg-type]
-    assert page.keyed_rows(_Page.bonuses) == {"+1 Slab": {"maxBonus": 15}, "Iron Ore": {"maxBonus": 2.5}}
+    assert _Page.bonuses.published(page.source) == {"+1 Slab": {"maxBonus": 15}, "Iron Ore": {"maxBonus": 2.5}}
     assert list(page.payload())[:2] == ["_generated", "bonuses"]

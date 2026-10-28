@@ -15,7 +15,7 @@ and the Summoning winner bonus the most reads, ``WinBonus``'s arm for it::
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Sequence
 
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
@@ -23,10 +23,12 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Terms
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
 
 INDEX = Int()
@@ -62,19 +64,19 @@ SOURCES = Terms(kinds=(
 ))
 
 
-def _one(terms: list[dict[str, Any]], kind: int) -> dict[str, Any]:
+def _one(terms: Sequence[dict[str, Json]], kind: int) -> dict[str, Json]:
     found = [one for one in terms if one["kind"] == kind]
     exactly_one(found, f"the winner bonus's source of kind {kind}")
     return found[0]
 
 
-def _record(v: dict[str, Any]) -> Record:
+def _record(v: dict[str, Json]) -> Record:
     """The two formulas and the winner bonus the most reads."""
-    terms = v["sources"]["terms"]
+    terms = rows(v, "sources", "terms")
     merit, sailed, sets, bundle = _one(terms, 1), _one(terms, 0), _one(terms, 3), _one(terms, 4)
     return {
         "least": {"base": v["least_base"], "gem_each": v["least_gem_each"], "gem": v["least_gem"],
-                  "bribe": int(v["bribe"]), "atom": v["least_atom"]},
+                  "bribe": int(dug(v, str, "bribe")), "atom": v["least_atom"]},
         "most": {"base": v["most_base"], "artifact": v["most_artifact"], "winner": v["winner"],
                  "atom_each": v["atom_each"], "atom": v["most_atom"], "achievement_most": v["achievement_most"],
                  "achievement_each": v["achievement_each"], "achievement": v["achievement"], "salt": v["salt"],

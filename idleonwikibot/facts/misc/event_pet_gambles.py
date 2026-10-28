@@ -17,15 +17,15 @@ tries made (``getCompanionGuarantee(box)``, ``n`` below):
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.join import Either, Join, Present
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.scratch import Pushes
+from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
 from idleonwikibot.models._core.base import Model
 
 #: Where both screens read the crystals and the tries.
@@ -80,14 +80,15 @@ PUSHED = Pieces(
 )
 
 
-def _pushed(runs: list[list[Any]]) -> Record:
+def _pushed(pushed: Json) -> Record:
     """The pet and its cost: the two numbers pushed after a ``null`` and a ``0``.
 
     Raises:
         FactNotFound: If not one run is of that shape.
     """
+    runs = [entries(run) for run in entries(pushed)]
     found = {
-        (int(run[1]), int(run[2])) for run in runs
+        (whole(run, 1), whole(run, 2)) for run in runs
         if len(run) >= 3 and all(isinstance(one, int | float) for one in run[1:3])  # noqa: PLR2004 -- 0, pet, cost
     }
     if len(found) != 1:
@@ -96,10 +97,11 @@ def _pushed(runs: list[list[Any]]) -> Record:
     return {"pet": str(pet), "cost": str(cost)}
 
 
-def _pet(parts: dict[str, Any]) -> Record:
+def _pet(parts: dict[str, Json]) -> Record:
     """The pet screen: its box, the pet and cost, the fewest crystals that open it, its odds."""
-    read, named = parts["read"], parts["named"]
-    return {"box": read["box"], "pet": int(named["pet"]), "cost": int(named["cost"]), "least": read["opens"] + 1,
+    read, named = table(parts["read"]), table(parts["named"])
+    return {"box": read["box"], "pet": int(dug(named, str, "pet")), "cost": int(dug(named, str, "cost")),
+            "least": number(read, "opens") + 1,
             "base": read["base"], "cap": read["cap"], "divide": read["divide"], "pity": read["pity"]}
 
 

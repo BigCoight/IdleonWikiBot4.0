@@ -24,9 +24,8 @@ The draws are read on the canonical tree: a draw is ``p > random.randomFloat()
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import Entry, MemberOf, Within
@@ -34,6 +33,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.inside import Every, Readings
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.ladder import Draws, FirstOf
+from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import spaced
 
@@ -87,28 +87,29 @@ CODED = Collect(
 LAST = Collect('"ro" == $_.substring(4, 6) ? $_ : $_ = DNSM.h.KTMdznn3 + $last', holes={"last": Text()}, anchor=NAMING)
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """Each tier by its number, named as the cog naming names it; each area
     named by its mark, the area without a name of its own taking the last.
 
     Raises:
         FactNotFound: If the tiers are not 0, 1, ... each once.
     """
-    names = {one["n"]: one["name"] for one in parts["names"]}
-    coded = {one["code"]: one["suffix"] for one in parts["coded"]}
-    boosts = sorted(parts["boosts"], key=lambda one: one["tier"])
+    names = {dug(one, str, "n"): dug(one, str, "name") for one in rows(parts, "names")}
+    coded = {dug(one, str, "code"): dug(one, str, "suffix") for one in rows(parts, "coded")}
+    boosts = sorted(rows(parts, "boosts"), key=lambda one: dug(one, int, "tier"))
     if [one["tier"] for one in boosts] != list(range(len(boosts))):
         raise FactNotFound(f"cog tiers {[one['tier'] for one in boosts]}, not 0, 1, ... each once")
     marks: dict[str, str] = {}
     for one in boosts:
-        marked = {row["area"]: row.get("mark", row["area"]) for row in one["areas"]["marks"]}
-        marks.update({area: marked.get(area, area) for area in one["areas"]["areas"]})
-    fallback = str(parts["last"][0]["last"]).removesuffix("_Cog")
+        areas = table(one, "areas")
+        marked = {dug(row, str, "area"): dug(row.get("mark", row["area"]), str) for row in rows(areas, "marks")}
+        marks.update({area: marked.get(area, area) for area in table(areas, "areas")})
+    fallback = dug(rows(parts, "last")[0], str, "last").removesuffix("_Cog")
     return {
         "tiers": [{
             "name": str(names.get(str(one["tier"]), str(one["tier"]))).removesuffix("_"),
-            "boostChance": one["chance"], "areas": one["areas"]["areas"], "stats": one["stats"]["stats"],
-            "ranges": {row["stat"]: [row["low"], row["high"]] for row in one["stats"]["ranges"]},
+            "boostChance": one["chance"], "areas": table(one, "areas")["areas"], "stats": table(one, "stats")["stats"],
+            "ranges": {dug(row, str, "stat"): [row["low"], row["high"]] for row in rows(one, "stats", "ranges")},
         } for one in boosts],
         "areaNames": {area: spaced(str(coded.get(mark, coded.get(area, fallback))).removesuffix("_Cog"))
                       for area, mark in marks.items()},

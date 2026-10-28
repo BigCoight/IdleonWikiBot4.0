@@ -17,13 +17,13 @@ words the screen draws it with (``gaming_shop_texts``).
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.world_5.gaming.gaming_crowns import GamingCrowns
 
@@ -46,9 +46,10 @@ class GamingShopTextsRecord(Model):
     rat: list[str]
 
 
-def _texts(holes: dict[str, Any]) -> Record:
-    acorn = [holes["times"] + "{" + holes["bits"], holes["plus"] + "{" + holes["faster"],
-             holes["luck"] + "{" + holes["percent"]]
+def _texts(holes: dict[str, Json]) -> Record:
+    said = {name: dug(holes, str, name) for name in ("times", "bits", "plus", "faster", "luck", "percent")}
+    acorn: list[Json] = [said["times"] + "{" + said["bits"], said["plus"] + "{" + said["faster"],
+                         said["luck"] + "{" + said["percent"]]
     if (holes["first"], holes["second"]) != ("0", "1"):
         raise FactNotFound(f"the Acorn Shop's drawing tests {holes['first']} and {holes['second']}, not 0 and 1")
     return {"acorn": acorn, "rat": holes["rat"]}

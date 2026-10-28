@@ -24,7 +24,7 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import per_level
+from idleonwikibot.core.wiki.curves import PerLevel, curve, per_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
@@ -93,13 +93,13 @@ def bonus_text(effect: BreedingUpgradeEffect) -> str:
     return "{ceil(" + figure(effect.scale) + " × level^" + figure(effect.power or 1) + ")}"
 
 
-def bonus_curve(effect: BreedingUpgradeEffect) -> dict[str, Any] | None:
+def bonus_curve(effect: BreedingUpgradeEffect) -> PerLevel | None:
     """The bonus by level as Module:PerLevel's curve, filling the ``}`` mark:
     ``scale × level``, or ``1 + scale × level``. None for ``power``, which has no curve."""
     if effect.kind == "linear":
-        return {"kind": "add", "per": effect.scale}
+        return curve("add", per=effect.scale)
     if effect.kind == "one_plus":
-        return {"kind": "add", "per": effect.scale, "base": 1}
+        return curve("add", per=effect.scale, base=1)
     return None
 
 

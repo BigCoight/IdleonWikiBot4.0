@@ -26,6 +26,7 @@ from idleonwikibot.core.extract.code_shapes import (
     operator_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, walk
+from idleonwikibot.core.extract.game_values import Json
 
 #: The dispatch function answering Spelunking's account-wide questions.
 SPELUNK = "Spelunk"
@@ -52,7 +53,7 @@ FLAGS = "this._GenINFO[110]"
 EFFECTS = "this._GenINFO[107]"
 
 
-def elixir_rules(body: Node, cave: Node, source: bytes) -> list[dict[str, Any]]:
+def elixir_rules(body: Node, cave: Node, source: bytes) -> list[Json]:
     """Each elixir the action ``body`` tests, with its rule and its flag's source.
 
     Raises:

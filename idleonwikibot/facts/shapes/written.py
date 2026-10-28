@@ -6,7 +6,8 @@ and the names standing between them. Each is given the bundle (``read_from``).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+
+from tree_sitter import Node
 
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -46,7 +47,7 @@ class Formula:
             raise HoleRefused(f"`{text(node)[:60]}` is not an expression")
         named = [(pattern(one), name) for one, name in self.names]
 
-        def written(one: Any) -> str:
+        def written(one: Node) -> str:
             # Imported here, as above.
             from idleonwikibot.core.logic.canonical import canonical
 
@@ -118,10 +119,10 @@ class Spliced:
         named = [(pattern(one), name) for one, name in self.names]
         templates = dict(self.calls)
 
-        def raw(one: Any) -> str:
+        def raw(one: Node) -> str:
             return code[one.start_byte : one.end_byte].decode("utf-8", "replace")
 
-        def written(one: Any) -> str:
+        def written(one: Node) -> str:
             if one.type not in {"number", "parenthesized_expression"}:
                 shaped = canonical(one)
                 for wanted, name in named:
@@ -168,12 +169,12 @@ class Loop:
     def read(self, node: Canon) -> str:
         raise HoleRefused("a loop needs the bundle's tree")
 
-    def read_in(self, node: Canon, source: bytes, root: Any) -> str:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> str:
         body = root.descendant_for_byte_range(node.start, node.end)
         while body is not None and body.type != "statement_block":
             body = body.parent
         loop = body.parent if body is not None else None
-        if loop is None or loop.type != "for_statement" or loop.child_by_field_name("body") != body:
+        if body is None or loop is None or loop.type != "for_statement" or loop.child_by_field_name("body") != body:
             raise HoleRefused("not a loop's body")
         if not _breaks(body):
             raise HoleRefused("a loop that never breaks")
@@ -185,7 +186,7 @@ class Loop:
             raise HoleRefused("a loop whose start is not its counter's")
         step = loop.child_by_field_name("increment")
 
-        def raw(one: Any) -> str:
+        def raw(one: Node | None) -> str:
             return source[one.start_byte : one.end_byte].decode("utf-8", "replace") if one is not None else ""
 
         return f"for({raw(last)};{raw(test).rstrip(';')};{raw(step)}){raw(body)}"
@@ -194,5 +195,5 @@ class Loop:
         return "a loop that breaks"
 
 
-def _breaks(node: Any) -> bool:
+def _breaks(node: Node) -> bool:
     return node.type == "break_statement" or any(_breaks(one) for one in node.named_children)

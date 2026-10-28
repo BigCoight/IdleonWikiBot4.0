@@ -8,12 +8,62 @@ shape is added to both, and to the gadget, or to none.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Literal, overload
+
+from pydantic import BaseModel, ConfigDict
 
 from idleonwikibot.core.wiki.numbers import figure
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+
+#: The shapes a per-level fill takes (:data:`CURVES` names the fields each needs).
+CurveKind = Literal["add", "addDecay", "decay", "decayMulti", "double", "ceil", "cheaper", "power",
+                    "intervalAdd", "addRising", "charm"]
+
+#: A number a published curve holds: whole where it is whole (``160``, not ``160.0``).
+Figure = int | float
 
 
-def whole(number: object) -> object:
+class PerLevel(BaseModel):
+    """A per-level curve as ``Module:PerLevel`` and the Calculator gadget read it: what
+    :func:`curve` and :func:`fitted_curve` make and a row carries. :meth:`published` writes the
+    fields set, in this order, the ones at their defaults left out."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    kind: CurveKind
+    per: Figure | None = None
+    x1: Figure | None = None
+    x2: Figure | None = None
+    every: Figure | None = None
+    base: Figure = 0
+    offset: Figure = 0
+    counter: str = "level"
+    round: str = ""
+    formula: str = ""
+
+    def published(self) -> dict[str, str | Figure]:
+        """The curve as a data page carries it."""
+        out: dict[str, str | Figure] = {"kind": self.kind}
+        out |= {name: value for name, value in (("per", self.per), ("x1", self.x1), ("x2", self.x2),
+                                                 ("every", self.every)) if value is not None}
+        out |= {name: value for name, value in (("base", self.base), ("offset", self.offset)) if value}
+        out |= {name: value for name, value, default in (("counter", self.counter, "level"), ("round", self.round, ""),
+                                                          ("formula", self.formula, "")) if value != default}
+        return out
+
+    def number(self, name: str) -> float:
+        """A coefficient the curve's kind needs (:data:`CURVES`), which :func:`curve` checked is set."""
+        value = getattr(self, name)
+        if value is None:
+            raise ValueError(f"a {self.kind!r} curve has no {name}")
+        return float(value)
+
+
+@overload
+def whole(number: float) -> Figure: ...
+@overload
+def whole(number: None) -> None: ...
+def whole(number: float | None) -> Figure | None:
     """A price as a number rather than as a float.
 
     Every cost, increment and index the shop holds is a whole number, and the
@@ -22,7 +72,7 @@ def whole(number: object) -> object:
     """
     if number is None:
         return None
-    value = float(number)  # type: ignore[arg-type]
+    value = float(number)
     return int(value) if value.is_integer() else value
 
 
@@ -35,7 +85,7 @@ def per_level(value: float, base: float = 0) -> str:
 #: The shapes a per-level fill takes, and the fields each needs. ``Module:PerLevel``
 #: writes the same shapes from the same fields, and the wiki's Calculator gadget
 #: computes a value from them, so a shape is added in all three places or none.
-CURVES: dict[str, tuple[str, ...]] = {
+CURVES: dict[CurveKind, tuple[str, ...]] = {
     "add": ("per",),
     "addDecay": ("per",),
     "decay": ("x1", "x2"),
@@ -54,7 +104,7 @@ ADD_DECAY_KNEE = 50_000
 
 
 def curve(
-    kind: str,
+    kind: CurveKind,
     *,
     per: float | None = None,
     base: float = 0,
@@ -65,7 +115,7 @@ def curve(
     counter: str = "level",
     round: str = "",
     formula: str = "",
-) -> dict[str, Any]:
+) -> PerLevel:
     """A per-level fill as data: the curve a table publishes in place of its text.
 
     A data page carries this and never the notation, so the module that draws
@@ -93,19 +143,8 @@ def curve(
     missing = [name for name in CURVES[kind] if given[name] is None]
     if missing:
         raise ValueError(f"a {kind!r} curve needs {', '.join(missing)}")
-    out: dict[str, Any] = {"kind": kind}
-    out.update({name: whole(float(value)) for name, value in given.items() if value is not None})
-    if base:
-        out["base"] = whole(float(base))
-    if offset:
-        out["offset"] = whole(float(offset))
-    if counter != "level":
-        out["counter"] = counter
-    if round:
-        out["round"] = round
-    if formula:
-        out["formula"] = formula
-    return out
+    return PerLevel(kind=kind, **{name: whole(value) for name, value in given.items() if value is not None},
+                    base=whole(base), offset=whole(offset), counter=counter, round=round, formula=formula)
 
 
 def notation_figure(value: float) -> str:
@@ -124,7 +163,7 @@ def notation_figure(value: float) -> str:
     return f"{float(value):.{max(4, whole_digits)}g}"
 
 
-def fitted_curve(found: Any) -> dict[str, Any] | None:
+def fitted_curve(found: LevelCurve | None) -> PerLevel | None:
     """A curve from a fit of the game's own expression (``models.common.level_curve``).
 
     None for a constant, which a page writes as its number rather than as a
@@ -132,17 +171,17 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
     """
     if found is None or found.kind == "constant":
         return None
-    drawn = _fitted(found)
-    if getattr(found, "round", ""):
-        drawn["round"] = found.round
-    if getattr(found, "formula", ""):
-        drawn["formula"] = found.formula
-    return drawn
+    return _fitted(found).model_copy(update={"round": found.round, "formula": found.formula})
 
 
-def _fitted(found: Any) -> dict[str, Any]:
-    if found.kind in ("intervalAdd", "decayMulti", "addRising", "charm"):
-        return curve(found.kind, x1=found.x1, x2=found.x2)
+#: The fitted kinds published with their two coefficients as they are.
+TWO_COEFFICIENTS: dict[str, CurveKind] = {"intervalAdd": "intervalAdd", "decayMulti": "decayMulti",
+                                          "addRising": "addRising", "charm": "charm"}
+
+
+def _fitted(found: LevelCurve) -> PerLevel:
+    if found.kind in TWO_COEFFICIENTS:
+        return curve(TWO_COEFFICIENTS[found.kind], x1=found.x1, x2=found.x2)
     if found.kind == "addDecay":
         return curve("addDecay", per=found.per)
     if found.kind == "ceil":
@@ -169,59 +208,59 @@ def _plural(word: str) -> str:
     return word + ("es" if word.endswith(("s", "sh", "ch", "x")) else "s")
 
 
-def _counters(one: dict[str, Any]) -> tuple[str, str]:
+def _counters(one: PerLevel) -> tuple[str, str]:
     """The counter as a factor (``(level − 1)``) and as a term of a sum (``level − 1``).
 
     The counter is ``level`` or the curve's own ``counter``, plus its ``offset``.
     """
-    counter, offset = one.get("counter", "level"), one.get("offset", 0)
+    counter, offset = one.counter, one.offset
     if not offset:
         return counter, counter
     term = f"{counter} {'−' if offset < 0 else '+'} {notation_figure(abs(offset))}"
     return f"({term})", term
 
 
-def _expression(one: dict[str, Any], scale: float = 1, lead: float = 0) -> str:
+def _expression(one: PerLevel, scale: float = 1, lead: float = 0) -> str:
     """The curve's value as an expression, its coefficients times ``scale``.
 
     ``lead`` is added to a constant part where the curve has one (a multiplier's
     1 folded into ``intervalAdd``'s ``x1``).
     """
-    n, kind = notation_figure, one["kind"]
+    n, kind = notation_figure, one.kind
     counter, term = _counters(one)
     if kind == "intervalAdd":
-        start = lead + one["x1"] * scale
+        start = lead + one.number("x1") * scale
         head = f"{n(start)} + " if start else ""
-        if one.get("offset", 0):
-            return f"{head}{n(scale)} × ⌊{counter} ÷ {n(one['x2'])}⌋" if scale != 1 else f"{head}⌊{counter} ÷ {n(one['x2'])}⌋"
-        return f"{head}{n(scale)} per {n(one['x2'])} {_plural(one.get('counter', 'level'))}"
+        if one.offset:
+            return f"{head}{n(scale)} × ⌊{counter} ÷ {n(one.number('x2'))}⌋" if scale != 1 else f"{head}⌊{counter} ÷ {n(one.number('x2'))}⌋"
+        return f"{head}{n(scale)} per {n(one.number('x2'))} {_plural(one.counter)}"
     if kind in ("add", "addDecay"):
-        per, base = one["per"] * scale, one.get("base", 0) * scale
+        per, base = one.number("per") * scale, one.base * scale
         return f"{n(base)} + {n(per)} per {counter}" if base else f"{n(per)} per {counter}"
     if kind in ("decay", "decayMulti"):
-        x1, base = one["x1"] * scale, one.get("base", 0) * scale
-        decay = f"{n(abs(x1))} × {counter} ÷ ({n(one['x2'])} + {term})"
+        x1, base = one.number("x1") * scale, one.base * scale
+        decay = f"{n(abs(x1))} × {counter} ÷ ({n(one.number('x2'))} + {term})"
         if base:
             return f"{n(base)} {'−' if x1 < 0 else '+'} {decay}"
         return f"−{decay}" if x1 < 0 else decay
     if kind == "power":
-        return f"{n(one['per'])}^{counter}"
+        return f"{n(one.number('per'))}^{counter}"
     if kind == "charm":
-        x1, x2 = one["x1"] * scale, one["x2"] * scale
+        x1, x2 = one.number("x1") * scale, one.number("x2") * scale
         return (f"min({n(x1)} + {n(x2)} × {counter} ÷ (50 + {term}), {n(x2)}) + "
                 f"{n(x2)} × {counter} ÷ (900 + {term})")
     if kind == "double":
-        return f"{n(one['per'] * scale)} × {counter} × 2^⌊{counter} ÷ {n(one['every'])}⌋"
+        return f"{n(one.number('per') * scale)} × {counter} × 2^⌊{counter} ÷ {n(one.number('every'))}⌋"
     if kind == "cheaper":
-        return f"100 × (1 − 1 ÷ (1 + {n(one['per'] * scale)} × {counter} ÷ 100))"
+        return f"100 × (1 − 1 ÷ (1 + {n(one.number('per') * scale)} × {counter} ÷ 100))"
     if kind == "ceil":
-        steps = f"⌈{counter} ÷ {n(one['every'])}⌉"
-        per = one.get("per", 1) * scale
+        steps = f"⌈{counter} ÷ {n(one.number('every'))}⌉"
+        per = (one.per if one.per is not None else 1) * scale
         return steps if per == 1 else f"{n(per)} × {steps}"
     raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
 
 
-def curve_text(one: dict[str, Any], form: str = "value") -> str:
+def curve_text(one: PerLevel, form: str = "value") -> str:
     """The notation of a curve from :func:`curve`, as ``Module:PerLevel`` writes it.
 
     ``form`` is the mark the fill stands for (:data:`FORMS`):
@@ -249,13 +288,13 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
     """
     if form not in FORMS:
         raise ValueError(f"no fill form {form!r}; the forms are {FORMS}")
-    if one["kind"] == "intervalAdd" and form == "multi":
+    if one.kind == "intervalAdd" and form == "multi":
         return "{" + _expression(one, 0.01, lead=1) + "}"
-    if one["kind"] == "decayMulti" or form == "multi":
-        scale = 1 if one["kind"] == "decayMulti" else 0.01
+    if one.kind == "decayMulti" or form == "multi":
+        scale = 1 if one.kind == "decayMulti" else 0.01
         return "{1 + " + _expression(one, scale) + "}"
     if form == "up":
         return "{⌈" + _expression(one) + "⌉}"
-    if one.get("round") == "down":
+    if one.round == "down":
         return "{⌊" + _expression(one) + "⌋}"
     return "{" + _expression(one) + "}"

@@ -1,0 +1,143 @@
+"""A rule written as a calculator formula in its environment (:mod:`core.logic.rule_environment`).
+
+Every term the rule reads is worked out from the build, the fresh-account profile and the rules it
+calls, as the runner reads it; the page's input the fact declares (``L``, ``gambitPoints``) is
+written by its name. A rule the formula calls with the input is written out as its own text
+(``Log2(points)`` is ``log(max(points, 1)) / 0.6931471805599453``), so the gadget needs no function
+of the game's. Nothing is bound by the caller.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Sequence
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.logic.rule_environment import (
+    Environment,
+    EnvironmentRunner,
+    GameValue,
+)
+from idleonwikibot.core.logic.run_rule import (
+    BLOCK,
+    RuleRefused,
+    parsed_expression,
+    parsed_statements,
+)
+from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
+from idleonwikibot.core.wiki.rule_formula import RuleCost, RuleWriter
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.rule_calls import every_rules_fact
+from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.declared import RuleReader
+from idleonwikibot.repos._core.rule_runs import environment
+
+#: The page input a price by level is written in.
+LEVEL = "L"
+
+#: The levels a written price is checked against its rule at.
+CHECKED_LEVELS = bot_parameter((0, 1, 10, 50), why="a few levels to compare the formula and the rule at")
+
+#: How close the formula and the rule must be: their arithmetic orders may differ in the last bits.
+SAME = bot_parameter(1e-9, why="the formula's and the rule's rounding may differ in the last bits")
+
+
+class PricedWriter(RuleWriter):
+    """One row's rule, written with the page's input as ``variable``."""
+
+    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> None:
+        if variable not in rule.page_inputs:
+            raise RuleRefused(f"{rule.name} declares no page input {variable!r}")
+        super().__init__(rule, arguments, as_code(rule.page_inputs[variable]), {})
+        self.environment = environment
+        self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment)
+        #: The game's scratch maps, shared with the rules this one calls.
+        self.scratch: dict[str, GameValue] = self.runner.scratch
+        self.variable = variable
+
+    def call(self, node: Node) -> str:
+        callee = self._field(node, "function")
+        method = nodes.own_text(callee.child_by_field_name("property") or callee) if callee.type == "member_expression" else ""
+        if not method.startswith(BLOCK):
+            return super().call(node)
+        arguments = self._field(node, "arguments").named_children
+        key = nodes.own_text(arguments[0])[1:-1] if arguments and arguments[0].type == "string" else None
+        name = method[len(BLOCK):] if key is None else f"{method[len(BLOCK):]}.{key}"
+        branch = self.environment.calls.get(name)
+        if branch is None:
+            raise self.refuse(node, "a call on the page's input to a rule the fact does not store")
+        passed = arguments if key is None else arguments[1:]
+        return f"({self._inner(name, branch.inputs, branch.statements, branch.expression, passed)})"
+
+    def _inner(self, name: str, inputs: Sequence[str], statements: Sequence[str], expression: str, passed: Sequence[Node]) -> str:
+        """A called rule written out: each argument that reads the input as its text, the rest worked out."""
+        inner = PricedWriter.__new__(PricedWriter)
+        inner.rule = GameRule(name=name, inputs=tuple(inputs), statements=tuple(statements), expression=expression)
+        scope = {one: self.runner.evaluate(argument) for one, argument in zip(inputs, passed, strict=False) if not self.depends(argument)}
+        inner.runner = EnvironmentRunner(scope, self.environment, self.scratch)
+        inner.scratch = self.scratch
+        inner.environment, inner.variable, inner.level = self.environment, self.variable, self.level
+        inner.symbols = {one: self.write(argument) for one, argument in zip(inputs, passed, strict=False) if self.depends(argument)}
+        inner.aliases, inner.steps, inner._indices = {}, {}, {}
+        if statements:
+            _tree, block = parsed_statements(tuple(statements))
+            for statement in block.named_children:
+                inner.statement(statement)
+        _tree, node = parsed_expression(expression)
+        return inner.head(node)
+
+    def _field(self, node: Node, name: str) -> Node:
+        found = node.child_by_field_name(name)
+        if found is None:
+            raise self.refuse(node, f"no {name}")
+        return found
+
+
+def written(price: RulePrice, source: Source) -> str:
+    """A priced row as the page writes it: its rule's formula in the page's input, run in the build's
+    environment, checked against the rule at :data:`CHECKED_LEVELS` where the input is the level.
+
+    Raises:
+        FactMissing: The build lacks the fact or the branch, the gadget cannot write it, or the
+            formula and the rule disagree.
+    """
+    fact = needs(next((one for one in every_rules_fact() if one.name == price.fact), None), f"the {price.fact} code fact")
+    reader = source.repo(RuleReader)
+    rule = needs(reader.rule(fact, price.rule), f"the {price.fact} {price.rule} rule")
+    built = environment(reader)
+    try:
+        cost = priced(rule, price.arguments, built, price.input)
+        wrong = [level for level in CHECKED_LEVELS if price.input == LEVEL and level not in cost.steps
+                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, L=level), rel_tol=SAME)]
+    except RuleRefused as error:
+        raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: {error}") from error
+    if wrong:
+        raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: the formula differs from the rule at levels {wrong}")
+    return cost.formula
+
+
+def as_code(term: str) -> str:
+    """A term name as code that names it again: a block call ``Holes("GambitPts",777,0)`` gains the
+    block prefix the runner's names drop; any other term is its own code."""
+    head = term.split("(", 1)[0]
+    return f"m.{BLOCK}{term}" if "(" in term and head.isidentifier() else term
+
+
+def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> RuleCost:
+    """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name.
+
+    Raises:
+        RuleRefused: A term no kind answers, or a part the gadget cannot write.
+    """
+    try:
+        return PricedWriter(rule, arguments, environment, variable).cost()
+    except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError, ValueError) as error:
+        if isinstance(error, RuleRefused):
+            raise
+        raise RuleRefused(f"{rule.name}: {type(error).__name__}: {error}") from error

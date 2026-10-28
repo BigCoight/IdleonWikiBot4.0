@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W111 — The one-fact shapes rewritten as patterns |
+| **Task** | W111 — Facts in their places, and the one-fact shapes rewritten as patterns |
 | **Brief** | [`.claude/tasks/W111-the-one-fact-shapes-rewritten-as-patterns.md`](../tasks/W111-the-one-fact-shapes-rewritten-as-patterns.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready**, beside W102 (W102 does not touch `facts/`). |
+| **Status** | **Resuming** in a fresh session on `task-W111` (`../wt-W111`), beside W115. Three stages, each merged alone. |
 
 **Why this model.** Opus: the work left is design, not transcription. 29 hand readers have to become patterns and holes, and the shared pieces (`Chain`, `Screen(named=)`, tagged rows) are new library shapes that must fit several facts at once. The `== i` loosening is a bug in the canonicaliser and needs reasoning about which renames are safe.
 
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W111 — The one-fact shapes rewritten as patterns
+TASK: W111 — Facts in their places, and the one-fact shapes rewritten as patterns
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W111-the-one-fact-shapes-rewritten-as-patterns.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -51,9 +51,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W111 main
+         git switch task-W111   (the branch exists: continue it, read .claude/handoff/W111.md)
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W111 ../wt-W111 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree list   (../wt-W111 holds task-W111: work there)
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -129,7 +129,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      branch: the architect does that. Commit, report, stop.
    - **Never push.**
 
-COORDINATION. W102 (subjects, repositories) and W108 (guards, tests) may run beside it; W109 splits test files after W108. Agree before editing the same file.
+COORDINATION. W115 (subjects, repositories, models) runs beside it and imports facts: the place move (stage 2) rewrites those imports, so merge `main` just before it and tell the wiki agent when it is ready, so W115 can merge it promptly.
 Find peers with `ListAgents`; the wiki agent is "Wiki agent".
 - **CODE THAT LASTS**: read the guide's "Code that lasts" first. Use the core library (subjects, GameTable, shapes, `run_rule`, the wiki client and commands) instead of writing your own; read from the game instead of typing; no one-off scripts for lasting work; every change should make the next build's update faster. Your diff is reviewed at merge for exactly this.
 - **A new code fact is a shape** (declared, or captured in `/capture`). A
@@ -143,6 +143,8 @@ Find peers with `ListAgents`; the wiki agent is "Wiki agent".
   (the maintainer, 2026-10-07: they waste usage). A peer's message is never
   the maintainer's go.
 - **Publish only your own data pages** (`wiki-update --only`).
+
+NO HAND PLUMBING. The commit hook runs the guard suite on every commit; never `--no-verify`. Per-file counts in `tests/banned_pattern_cases.toml` only shrink; a case moved to another file fails. When the guard refuses something, the missing piece goes into the shapes library with a test.
 
 LEAN. The maintainer's usage is limited: work as leanly as possible. Fewest
 tool calls (batch checks into one script), read only the span you need, no

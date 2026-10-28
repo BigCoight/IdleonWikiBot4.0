@@ -12,9 +12,8 @@ The purchase draws the level in steps, and a completed dream lets it climb twice
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
@@ -41,7 +40,7 @@ class LiquidShopBookLevelsRecord(Model):
     top_high: int
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The holes, the dream read as its number."""
     owner, _, flag = str(holes["dream"]).removeprefix(f"{DREAMS}.").rpartition(".")
     number = flag.removeprefix(FLAG)

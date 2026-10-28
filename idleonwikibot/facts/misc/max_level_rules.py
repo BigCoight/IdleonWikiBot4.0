@@ -38,19 +38,19 @@ has none.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Called, Terms
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table, whole
 from idleonwikibot.models._core.max_level_rules import MaxLevelRules, VaultMost
 
 #: A source: a block called with a key and a number, multiplied or not, or rounded up.
@@ -129,69 +129,79 @@ MASTERY = InBranch("WorkbenchStuff", "ConstMasteryBonus", Pieces(
 ))
 
 
-def _towers(towers: dict[str, Any], mastery: dict[str, Any]) -> list[Record]:
+def _towers(towers: dict[str, Json], mastery: dict[str, Json]) -> list[Record]:
     """Each tower base max and what raises it: ``{"base", "sources"}``, a source one of
     ``{"atom", "times"}``, a block call, ``{"mastery", "line", "adds"}``, or
     ``{"later", "from", "store", "currency"}`` (more for the towers from ``from`` on while a
     Spelunking store holds more than their place past it)."""
-    lines = {**{key: (line, adds) for key, line, adds in zip(mastery["key"], mastery["line"], mastery["adds"],
-                                                           strict=True)},
-             mastery["a"]: (mastery["la"], mastery["both"]), mastery["b"]: (mastery["lb"], mastery["both"])}
+    lines: dict[int, tuple[Json, Json]] = {
+        **{dug(key, int): (line, adds) for key, line, adds in zip(
+            entries(mastery, "key"), entries(mastery, "line"), entries(mastery, "adds"), strict=True)},
+        dug(mastery, int, "a"): (mastery["la"], mastery["both"]),
+        dug(mastery, int, "b"): (mastery["lb"], mastery["both"]),
+    }
 
-    def master(key: int) -> Record:
+    def master(key: int) -> dict[str, Json]:
         if key not in lines:
             raise FactNotFound(f"ExtraMaxLvAtom reads Construct Mastery {key}, which ConstMasteryBonus does not answer")
         return {"mastery": key, "line": lines[key][0], "adds": lines[key][1]}
 
-    def drawn(sum_: dict[str, Any]) -> list[Record]:
+    def drawn(sum_: dict[str, Json]) -> list[Record]:
         out: list[Record] = []
-        for one in sum_["terms"]:
+        for one in rows(sum_, "terms"):
+            call = table(one["call"]) if "call" in one else {}
             if "atom" in one:
                 out.append({"atom": one["atom"], "times": one["times"]})
-            elif one["call"]["block"] == "WorkbenchStuff" and one["call"]["bonus"] == "ConstMasteryBonus":
-                out.append(master(one["call"]["number"]))
+            elif call["block"] == "WorkbenchStuff" and call["bonus"] == "ConstMasteryBonus":
+                out.append(master(dug(call, int, "number")))
             else:
-                out.append({**one["call"], "times": one.get("times", 1)})
+                out.append({**call, "times": one.get("times", 1)})
         return out
 
-    shrine = [base for base in towers["bases"] if base not in (towers["wizard"], *towers["plain"])]
+    bases = entries(towers, "bases")
+    plain = entries(towers, "plain")
+    shrine = [base for base in bases if base not in (towers["wizard"], *plain)]
     if len(shrine) != 1:
-        raise FactNotFound(f"ExtraMaxLvAtom's bases {towers['bases']} leave {len(shrine)} for the shrines")
-    later = towers["shrineSum"]["base"]
+        raise FactNotFound(f"ExtraMaxLvAtom's bases {bases} leave {len(shrine)} for the shrines")
+    plain_towers: list[Record] = [{"base": base, "sources": [master(dug(key, int))]}
+                                  for base, key in zip(plain, entries(towers, "plainMastery"), strict=True)]
+    shrine_sum = table(towers["shrineSum"])
+    later = shrine_sum["base"]
     return [
-        {"base": towers["wizard"], "sources": drawn(towers["wizardSum"])},
-        *({"base": base, "sources": [master(key)]} for base, key in zip(towers["plain"], towers["plainMastery"], strict=True)),
+        {"base": towers["wizard"], "sources": list(drawn(table(towers["wizardSum"])))},
+        *plain_towers,
         {"base": shrine[0], "sources": [
-            *drawn(towers["shrineSum"]),
-            *([{"later": int(later), "from": towers["from"], "store": towers["store"], "currency": towers["currency"]}]
+            *drawn(shrine_sum),
+            *([{"later": whole(later), "from": towers["from"], "store": towers["store"],
+                "currency": towers["currency"]}]
               if later else [])]},
     ]
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"rules": {rule: {"base": n, "sources": [{block, bonus, number, times}]}}}``.
 
     Raises:
         FactNotFound: If a rule has no base or no source.
     """
-    market, column, vault = parts.pop("market"), parts.pop("column"), parts.pop("vault")
-    doublers = parts.pop("doublers")["sum"]
-    towers = _towers(parts.pop("towers"), parts.pop("mastery"))
-    rules: dict[str, Any] = {}
+    market, column, vault = table(parts.pop("market")), table(parts.pop("column")), table(parts.pop("vault"))
+    doublers = table(parts.pop("doublers"), "sum")
+    towers = _towers(table(parts.pop("towers")), table(parts.pop("mastery")))
+    rules: dict[str, Json] = {}
     for rule, read in parts.items():
-        held = read["sum"]
+        held = table(read, "sum")
         if held["base"] is None or not held["terms"]:
             raise FactNotFound(f"{rule} is not a base and sources")
         rules[rule] = {
-            "base": int(held["base"]),
-            "sources": [{**one["call"], "times": one.get("times", 1),
-                         **({"cap": one["cap"]} if "cap" in one else {})} for one in held["terms"]],
+            "base": whole(held, "base"),
+            "sources": [{**table(one["call"]), "times": one.get("times", 1),
+                         **({"cap": one["cap"]} if "cap" in one else {})} for one in rows(held, "terms")],
         }
     if doublers["base"] is not None or not doublers["terms"]:
         raise FactNotFound("Gambit_SummoningDoublersLeft is not a sum of sources")
     rules["Holes2.Gambit_SummoningDoublersLeft"] = {"base": 0, "sources": [
-        {**one["call"], "times": one.get("times", 1)} for one in doublers["terms"]]}
-    rules["FarmingStuffs.LandRank5thColumnMaxLV"]["every"] = column["every"]
+        {**table(one["call"]), "times": one.get("times", 1)} for one in rows(doublers, "terms")]}
+    table(rules["FarmingStuffs.LandRank5thColumnMaxLV"])["every"] = column["every"]
     rules["FarmingStuffs.MarketMaxLV"] = {
         "base": None,
         "sources": [{"block": "ResearchStuff", "bonus": "Grid_Bonus", "number": market["grid"], "times": 1}],
@@ -200,7 +210,7 @@ def _record(parts: dict[str, Any]) -> Record:
     }
     if not str(vault["bundle"]).startswith("BundlesReceived.h."):
         raise FactNotFound(f"the vault reads {vault['bundle']!r}, which is no bundle")
-    return {"rules": rules, "towers": towers, "vault": {
+    return {"rules": rules, "towers": list(towers), "vault": {
         "grid": vault["grid"], "shop": vault["shop"], "bundle": str(vault["bundle"]).rsplit(".", 1)[1],
         "bundleAdds": vault["bundleCap"], "least": vault["least"],
     }}

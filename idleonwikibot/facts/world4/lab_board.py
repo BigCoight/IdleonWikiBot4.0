@@ -19,9 +19,8 @@ before it, in its setup.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, Screen
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import Entry, OneOf, Within
@@ -31,6 +30,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join, Read
 from idleonwikibot.facts.shapes.links import Listed
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.scratch import PushedAt
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models.world_4.laboratory.lab_board import LabBoard
 
 #: The Lab screen, and its list of pictures.
@@ -52,37 +52,37 @@ def _placed(picture: str, attached: str) -> Join:
     )
 
 
-def _attached(picture: str, parts: dict[str, Any]) -> Record:
+def _attached(picture: str, parts: dict[str, Json]) -> Record:
     """The one height the picture's slot is attached at.
 
     Raises:
         FactNotFound: If it is attached at none, or at two.
     """
-    heights = {one["y"] for one in parts["attached"] if one["slot"] == parts["slot"]["slot"]}
+    heights = {dug(one, int, "y") for one in rows(parts, "attached") if one["slot"] == table(parts, "slot")["slot"]}
     if len(heights) != 1:
         raise FactNotFound(f"{picture}'s placement is not written once")
     return {"y": heights.pop()}
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The board: the ranges, the one base, the ring's colour as a hex, the placements.
 
     Raises:
         FactNotFound: If the ranges' bases are not one.
     """
-    gem, bonus = parts["ranges"]["gem"]["ranges"], parts["ranges"]["bonus"]["ranges"]
-    bases = set(gem["bases"]) | set(bonus["bases"])
+    gem, bonus = table(parts, "ranges", "gem", "ranges"), table(parts, "ranges", "bonus", "ranges")
+    bases = {dug(one, int) for one in entries(gem, "bases")} | {dug(one, int) for one in entries(bonus, "bases")}
     if len(bases) != 1:
         raise FactNotFound(f"the Lab's connection ranges have {len(bases)} bases")
-    ring = parts["ring"]
-    blue, green, red = ring["colour"]
+    ring = table(parts, "ring")
+    blue, green, red = (dug(one, int) for one in entries(ring, "colour"))
     return {
         "jewelRanges": gem["fixed"], "nodeRanges": bonus["fixed"], "baseRange": bases.pop(),
         "ring": {"jewel": ring["jewel"], "radius": ring["radius"], "width": ring["width"],
                  "colour": f"#{red:02x}{green:02x}{blue:02x}"},
-        "nodeFrame": parts["node"]["frame"], "nodeInset": parts["node"]["inset"],
-        "jewelOffset": parts["jewel"]["offset"],
-        "backgroundY": parts["background"]["y"], "prismY": parts["prism"]["y"],
+        "nodeFrame": table(parts, "node")["frame"], "nodeInset": table(parts, "node")["inset"],
+        "jewelOffset": table(parts, "jewel")["offset"],
+        "backgroundY": table(parts, "background")["y"], "prismY": table(parts, "prism")["y"],
     }
 
 

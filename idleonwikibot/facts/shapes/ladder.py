@@ -15,15 +15,16 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
-from idleonwikibot.facts.shapes.holes import HoleRefused, Number
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Number
 from idleonwikibot.facts.shapes.inside import read_hole
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import decimal, number, table
 
 
-def read_kind(kinds: tuple[tuple[str, Mapping[str, Any]], ...], node: Canon) -> dict[str, Any] | None:
+def read_kind(kinds: tuple[tuple[str, Mapping[str, HoleType]], ...], node: Canon) -> dict[str, Json] | None:
     """The holes of the first ``(pattern, holes)`` that matches ``node`` and whose
     holes read, in the order the kind declares them; None where none does."""
     for wanted, holes in kinds:
@@ -33,14 +34,14 @@ def read_kind(kinds: tuple[tuple[str, Mapping[str, Any]], ...], node: Canon) -> 
     return None
 
 
-def keyed_rows(rows: list[dict[str, Any]], key: str) -> dict[str, Any]:
+def keyed_rows(rows: list[dict[str, Json]], key: str) -> dict[str, Json]:
     """``rows`` as a mapping from ``key``'s value to the row's other hole, or the
     rest of the row where it has several.
 
     Raises:
         HoleRefused: If a key is read twice.
     """
-    found: dict[str, Any] = {}
+    found: dict[str, Json] = {}
     for row in rows:
         name = str(row[key])
         if name in found:
@@ -57,10 +58,10 @@ class AllOf:
     the parts' holes as one mapping, in the parts' order. A part no kind reads,
     or a hole two parts read, refuses."""
 
-    kinds: tuple[tuple[str, Mapping[str, Any]], ...]
+    kinds: tuple[tuple[str, Mapping[str, HoleType]], ...]
 
-    def read(self, node: Canon) -> dict[str, Any]:
-        found: dict[str, Any] = {}
+    def read(self, node: Canon) -> dict[str, Json]:
+        found: dict[str, Json] = {}
         for part in and_parts(node):
             values = read_kind(self.kinds, part)
             if values is None:
@@ -83,10 +84,10 @@ class Ladder:
     {"below": 0.4, ...}, {"below": None, ...}]`` with ``closing=(("below",
     None),)``. Code that is no chain, or a test or arm they refuse, refuses."""
 
-    test: Any
-    arm: Any
-    last: Any = None
-    closing: tuple[tuple[str, Any], ...] = ()
+    test: HoleType
+    arm: HoleType
+    last: HoleType | None = None
+    closing: tuple[tuple[str, Json], ...] = ()
     #: With ``into``, the rows go under that name, the last arm's mapping laid
     #: in beside them; with ``keyed`` too, the rows are a mapping from that
     #: hole's value to the row's other hole (or the rest of the row).
@@ -99,11 +100,11 @@ class Ladder:
     stop: bool = False
     rows_after: bool = False
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> Any:
-        rows: list[dict[str, Any]] = []
+    def read_from(self, node: Canon, source: bytes) -> Json:
+        rows: list[dict[str, Json]] = []
         while node.kind == "ternary" and len(node.children) == 3:  # noqa: PLR2004 -- a test and two branches
             try:
                 tested = read_hole(self.test, node.children[0], source)
@@ -111,14 +112,14 @@ class Ladder:
                 if not self.stop:
                     raise
                 break
-            rows.append({**tested, **read_hole(self.arm, node.children[1], source)})
+            rows.append({**table(tested), **table(read_hole(self.arm, node.children[1], source))})
             node = node.children[2]
         if len(rows) < self.least:
             raise HoleRefused(f"`{text(node)[:60]}` is no chain")
-        last = {**dict(self.closing), **read_hole(self.last or self.arm, node, source)}
+        last = {**dict(self.closing), **table(read_hole(self.last or self.arm, node, source))}
         if self.into is None:
             return [*rows, last]
-        laid = {self.into: rows if self.keyed is None else keyed_rows(rows, self.keyed)}
+        laid: dict[str, Json] = {self.into: [*rows] if self.keyed is None else keyed_rows(rows, self.keyed)}
         return {**last, **laid} if self.rows_after else {**laid, **last}
 
     def describe(self) -> str:
@@ -134,7 +135,7 @@ class Pick:
 
     name: str
     pattern: str
-    holes: Mapping[str, Any]
+    holes: Mapping[str, HoleType]
     first: str | int
     last: str | int
     keeps: tuple[str, ...] = ()
@@ -146,11 +147,11 @@ class Family:
     ``{"items": [...]}``: ``"X"`` reads ``["X"]``; ``"Prefix" + n`` reads
     ``Prefix<k>`` for each ``k`` from the first number to the last, with
     ``"pick"`` the name of the first of ``picks`` that reads ``n`` and the
-    holes it keeps. Any other code refuses."""
+    holes it keeps. Other code refuses."""
 
     picks: tuple[Pick, ...] = ()
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         if node.kind == "str" and isinstance(node.value, str):
             return {"items": [node.value]}
         prefix = node.children[0] if node.kind == "binary" and node.label == "+" and len(node.children) == 2 else None  # noqa: PLR2004 -- a prefix and a number
@@ -160,8 +161,8 @@ class Family:
             found = read_on(pick.pattern, node.children[1], pick.holes)
             if found is None:
                 continue
-            first, last = (found[end] if isinstance(end, str) else end for end in (pick.first, pick.last))
-            items = [f"{prefix.value}{number}" for number in range(int(first), int(last) + 1)]
+            first, last = (number(found, end) if isinstance(end, str) else end for end in (pick.first, pick.last))
+            items: list[Json] = [f"{prefix.value}{number}" for number in range(int(first), int(last) + 1)]
             return {"items": items, "pick": pick.name, **{name: found[name] for name in pick.keeps}}
         raise HoleRefused(f"`{text(node)[:60]}` picks its number another way")
 
@@ -180,10 +181,10 @@ class Draws:
     of one key summed, in the order the leaves first give each key. Code that
     is no draw is one leaf, at chance 1. A leaf ``leaf`` refuses refuses."""
 
-    leaf: Any
+    leaf: HoleType
 
-    def read(self, node: Canon) -> dict[str, float]:
-        return self.read_from(node, b"")
+    def read(self, node: Canon) -> dict[str, Json]:
+        return {**self.read_from(node, b"")}
 
     def read_from(self, node: Canon, source: bytes) -> dict[str, float]:
         out: dict[str, float] = {}
@@ -193,8 +194,8 @@ class Draws:
     def _walk(self, node: Canon, weight: float, out: dict[str, float], source: bytes) -> None:
         drawn = read_on(DRAW[0], node.children[0], DRAW[1]) if node.kind == "ternary" and len(node.children) == 3 else None  # noqa: PLR2004 -- a test and two branches
         if drawn is not None:
-            self._walk(node.children[1], weight * drawn["p"], out, source)
-            self._walk(node.children[2], weight * (1 - drawn["p"]), out, source)
+            self._walk(node.children[1], weight * number(drawn, "p"), out, source)
+            self._walk(node.children[2], weight * (1 - number(drawn, "p")), out, source)
             return
         key = str(read_hole(self.leaf, node, source))
         out[key] = out.get(key, 0) + weight
@@ -208,12 +209,12 @@ class FirstOf:
     """The first code of a run (a block, a sequence, or the code alone) that
     ``hole`` reads; none refuses."""
 
-    hole: Any
+    hole: HoleType
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> Any:
+    def read_from(self, node: Canon, source: bytes) -> Json:
         for one in node.children if node.kind in {"block", "seq"} else (node,):
             try:
                 return read_hole(self.hole, one, source)
@@ -230,15 +231,15 @@ class Filled:
     """The mapping ``hole`` reads, each of ``defaults`` it leaves out given its
     value, laid out in ``order``: a curve one form writes without a term."""
 
-    hole: Any
-    defaults: tuple[tuple[str, Any], ...]
+    hole: HoleType
+    defaults: tuple[tuple[str, Json], ...]
     order: tuple[str, ...]
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> dict[str, Any]:
-        read = {**dict(self.defaults), **read_hole(self.hole, node, source)}
+    def read_from(self, node: Canon, source: bytes) -> dict[str, Json]:
+        read = {**dict(self.defaults), **table(read_hole(self.hole, node, source))}
         return {name: read[name] for name in self.order}
 
     def describe(self) -> str:
@@ -255,34 +256,34 @@ class Spans:
     mapping, None leaving the arm out. Code with no chain is one arm, 0 to 1."""
 
     test: str
-    arm: Any
+    arm: HoleType
 
-    def read(self, node: Canon) -> list[dict[str, Any]]:
+    def read(self, node: Canon) -> list[Json]:
         return self.read_from(node, b"")
 
-    def read_from(self, node: Canon, source: bytes) -> list[dict[str, Any]]:
+    def read_from(self, node: Canon, source: bytes) -> list[Json]:
         chain = next((one for one in sorted(node.walk(), key=lambda one: one.start) if self._limit(one) is not None), None)
         if chain is None:
             whole = read_hole(self.arm, node, source)
-            return [{**whole, "lower": 0.0, "upper": 1.0}] if whole is not None else []
-        rows: list[dict[str, Any]] = []
+            return [{**table(whole), "lower": 0.0, "upper": 1.0}] if whole is not None else []
+        rows: list[dict[str, Json]] = []
         lower = 0.0
         while (upper := self._limit(chain)) is not None:
             if (read := read_hole(self.arm, chain.children[1], source)) is not None:
-                rows.append({**read, "lower": lower, "upper": upper})
+                rows.append({**table(read), "lower": lower, "upper": upper})
             lower, rest = upper, _alone(chain.children[2])
             if self._limit(rest) is None:
                 if (read := read_hole(self.arm, rest, source)) is not None and rest.kind != "empty":
-                    rows.append({**read, "lower": lower, "upper": 1.0})
+                    rows.append({**table(read), "lower": lower, "upper": 1.0})
                 break
             chain = rest
-        return rows
+        return [*rows]
 
     def _limit(self, node: Canon) -> float | None:
         if node.kind not in {"ternary", "if"} or len(node.children) != 3:  # noqa: PLR2004 -- a test and two branches
             return None
         found = read_on(self.test, and_parts(node.children[0])[0], {"limit": Number()})
-        return float(found["limit"]) if found is not None else None
+        return decimal(found, "limit") if found is not None else None
 
     def describe(self) -> str:
         return f"a chain of draws {self.test}"

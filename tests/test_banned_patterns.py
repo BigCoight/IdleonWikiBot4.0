@@ -7,6 +7,9 @@ shrinks. A later duplicate that is folded into a helper adds a row here.
 
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 import pytest
 
 from idleonwikibot.core.tools.checks import habits
@@ -63,109 +66,51 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         (),
         "a value typed as `GameText` where it is read (the model field, or the stored change's field type); never wrap and unwrap it at the use",
     ),
+    (
+        "game code in a string",
+        r"[\"'][^\"'\n]*(CustomLists|OptionsListAccount\[|RandoListo2|RANDOlist|HolesInfo\[|PixelHelperActor\[|_GenINFO\[|DNSM|getGameAttribute|\bHoles\(|\bHoles2\()",
+        ("facts/", "core/extract/"),
+        "game code is read by a fact; a value a rule needs comes from the rule environment, a save name "
+        "(overrides/names/save_indexes/), or `pending(..., why=\"fact: ...\")` in the repository that runs the rule "
+        "(context/decisions/subject-pipeline.md)",
+    ),
+    (
+        "rule fed by hand",
+        r"\bbindings\s*=|\bextra\s*=\s*\{|\banswer(?:ed|ing)\(",
+        ("core/logic/run_rule.py",),
+        "a rule reads the build, the save profile and other rules itself; only the page's input is passed "
+        "(a declared Priced / Stepped / Sampled source, context/decisions/subject-pipeline.md)",
+    ),
+    (
+        "rounding or blank fallback outside the writer",
+        r"(?<![\w.])round\(|\bor \"\"",
+        ("core/wiki/numbers.py", "core/extract/evaluate_values.py", "facts/"),
+        "numbers are normalised by the writer (core/wiki/numbers.py), the screen's rounding is `shown=` on the rule; "
+        "a value that must exist is a declared requirement, never \"\"",
+    ),
+    (
+        "untyped field read",
+        r"\b(?:getattr|hasattr)\(",
+        ("facts/",),
+        "read the model's typed field; a field a model lacks is added to the model",
+    ),
+    (
+        "Any",
+        r"[\[,(:|]\s*Any\b|\bAny\s*[\],|)]|->\s*Any\b|^\s*from typing import .*\bAny\b",
+        (),
+        "a real type: the model, a Protocol, a TypeVar or a union of the types it holds; never `object`, a cast "
+        "or a dict of anything in its place (the maintainer, 2026-10-28: there is no need for Any)",
+    ),
+    (
+        "cast",
+        r"\bcast\(",
+        (),
+        "type the value where it is made; a cast hides a wrong type instead of fixing it",
+    ),
 )
 
-#: The files that still hold a banned pattern, with how many times. Only shrinks.
-EXCEPTIONS: dict[str, dict[str, int]] = {
-    "spaced": {
-        "core/bonuses/resolve.py": 1,
-        "core/cli/wiki_files.py": 1,
-        "core/cli/wiki_sandbox.py": 1,
-        "core/cli/wiki_star_maps.py": 1,
-        "core/diff/presentation/words.py": 1,
-        "core/export/find_index.py": 1,
-        "core/logic/annotate.py": 1,
-        "core/naming/subjects/aligned.py": 1,
-        "core/store/npcs.py": 1,
-        "core/tools/port/ts_values.py": 1,
-        "core/tools/reports/repo_overlap.py": 1,
-        "core/wiki/animation_files.py": 1,
-        "core/wiki/asset_files.py": 1,
-        "core/wiki/changelog_history.py": 1,
-        "core/wiki/draft_guess.py": 1,
-        "core/wiki/files.py": 1,
-        "core/wiki/files_client.py": 1,
-        "core/wiki/ledger.py": 1,
-        "core/wiki/override_claims.py": 1,
-        "core/wiki/part.py": 2,
-        "core/wiki/picture_index.py": 1,
-        "core/wiki/row_patterns.py": 1,
-        "core/wiki/sandbox_write.py": 1,
-        "facts/misc/friend_bonuses.py": 1,
-        "facts/misc/guild_bonus_screen.py": 1,
-        "facts/misc/tournament_raid_names.py": 2,
-        "facts/world2/alchemy_bubble_fills.py": 1,
-        "facts/world3/jewel_cog_roll.py": 1,
-        "facts/world3/tiny_cog_bonus.py": 1,
-        "facts/world7/research_grid_fills.py": 2,
-        "models/_core/definition.py": 1,
-        "repos/account/tome/tome_line_repo.py": 1,
-        "repos/general/skills/skill_repo.py": 1,
-        "repos/general/skills/skilling_node_repo.py": 5,
-        "repos/items/equipment_sets/equipment_set_member_repo.py": 1,
-        "repos/npcs/npc_appearance_facts.py": 1,
-        "repos/npcs/npc_head_repo.py": 1,
-        "repos/npcs/npc_repo.py": 2,
-        "repos/npcs/quests/main_quest_repo.py": 1,
-        "repos/npcs/quests/quest_name_repo.py": 1,
-        "repos/talents/active_talent_repo.py": 1,
-        "repos/talents/family_bonuses/game_class_repo.py": 1,
-        "repos/talents/talent_book_library/talent_book_levels.py": 2,
-        "repos/talents/talent_cap_bubble_facts.py": 2,
-        "repos/talents/talent_tree_repo.py": 1,
-        "repos/world_1/star_signs/star_sign_repo.py": 1,
-        "repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py": 1,
-        "repos/world_2/alchemy/alchemy_vial_repo.py": 1,
-        "repos/world_3/construction/boost_cog_tier_repo.py": 1,
-        "repos/world_3/worship/worship_totem_repo.py": 3,
-        "repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py": 2,
-        "repos/world_4/cooking/cooking_ribbon_repo.py": 3,
-        "repos/world_5/gaming/gaming_shop_upgrade_repo.py": 1,
-        "repos/world_6/royal_armory/outpost_command_rank_facts.py": 1,
-        "repos/world_7/menagerie_doublers.py": 1,
-        "repos/world_7/minehead/minehead_upgrade_fill_repo.py": 1,
-        "repos/world_7/spelunking/spelunking_tunnel_repo.py": 1,
-        "repos/world_7/sushi_station/sushi_repo.py": 1,
-        "subjects/account/minigames/minigames.py": 1,
-        "subjects/account/pets/companion.py": 1,
-        "subjects/account/tasks/tasks.py": 2,
-        "subjects/all_systems/bonus_list.py": 1,
-        "subjects/enemies/bosses/boss.py": 1,
-        "subjects/enemies/enemy_drops.py": 1,
-        "subjects/_core/editions.py": 1,
-        "subjects/general/random_events/random_events.py": 1,
-        "subjects/general/skills/skilling.py": 1,
-        "subjects/items/equipment_sets/set_bonuses.py": 1,
-        "subjects/npcs/npc_dialogue.py": 1,
-        "subjects/talents/classes/classes.py": 3,
-        "subjects/talents/talent.py": 4,
-        "subjects/world_1/dungeons/dungeons.py": 2,
-        "subjects/world_1/stamps/stamps.py": 2,
-        "subjects/world_1/star_signs/star_signs.py": 2,
-        "subjects/world_2/island_expeditions/islands.py": 1,
-        "subjects/world_6/farming/farming.py": 1,
-        "subjects/world_6/royal_armory/fills.py": 1,
-        "subjects/world_7/big_fish/big_fish.py": 1,
-        "subjects/world_7/coral_reef/coral_reef.py": 1,
-        "subjects/world_7/spelunking/rocks.py": 1,
-        "subjects/world_7/spelunking/tables.py": 1,
-    },
-    "figure": {
-        "core/wiki/columns.py": 2,
-    },
-    "world name": {
-        "subjects/items/vendors/vendors.py": 1,
-    },
-    "whole or float": {
-        "core/bonuses/terms.py": 1,
-        "core/bonuses/unread_rows.py": 1,
-        "core/wiki/curves.py": 1,
-        "models/_core/types.py": 1,
-    },
-    "js_round": {
-        "subjects/talents/talent_book_library/talent_book_library.py": 1,
-    },
-}
+#: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.
+EXCEPTIONS: dict[str, dict[str, int]] = tomllib.loads((Path(__file__).parent / "banned_pattern_cases.toml").read_text(encoding="utf-8"))
 
 
 def test_no_banned_pattern_beyond_the_listed() -> None:

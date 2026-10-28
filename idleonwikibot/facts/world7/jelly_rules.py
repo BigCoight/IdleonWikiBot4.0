@@ -31,11 +31,11 @@ a frame, and the cell screen reports ``DMG * 60 / MainAtkCD`` as the cell's DPS.
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.holes import Calls, Code, Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, number
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 
@@ -56,21 +56,21 @@ WHOLE = frozenset({
 })  # fmt: skip
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> dict[str, Json]:
     """The holes as the record.
 
     Raises:
         FactNotFound: If the boss's listed health is not as long as its first
             levels, or the cells' cooldowns and damages differ in count.
     """
-    listed = [float(one) for one in holes["hp_listed"]]
+    listed: list[Json] = [float(dug(one, str)) for one in entries(holes, "hp_listed")]
     if len(listed) != holes["hp_count"]:
         raise FactNotFound(f"JellyOperation BossHP lists {len(listed)} values for the first {holes['hp_count']}")
-    cooldowns = [float(one) for one in holes["cooldowns"]]
-    damages = [float(one) for one in holes["damages"]]
+    cooldowns: list[Json] = [float(dug(one, str)) for one in entries(holes, "cooldowns")]
+    damages: list[Json] = [float(dug(one, str)) for one in entries(holes, "damages")]
     if len(cooldowns) != len(damages):
         raise FactNotFound(f"JellyOperation lists {len(cooldowns)} cell cooldowns and {len(damages)} cell damages")
-    held = {**holes, "hp_listed": listed, "hp_tier_after": -holes["hp_tier_after"], "cooldowns": cooldowns,
+    held: dict[str, Json] = {**holes, "hp_listed": listed, "hp_tier_after": -number(holes, "hp_tier_after"), "cooldowns": cooldowns,
             "damages": damages, "cultivation_upgrades": holes["cultivation_upgrades"]}
     order = (
         "research_base", "research_step", "research_every", "research_less_every", "cost_floor",

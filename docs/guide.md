@@ -165,11 +165,32 @@ The code paths and hashes in `wiki/_reads.json` are not compared. Exits 1 on a
 difference.
 
 - `--before <commit>` -- what to compare against.
-- `--facts` -- reread the build's code facts with each commit's code first, for a
-  change to `facts/` or `core/extract`.
+- `--facts` -- read the build's code facts as each commit declares them first, for a
+  change to `facts/` or `core/extract`: from their histories where they hold the
+  declaration, the bundle only for the rest.
+- `--subject <Name>` -- build only the data pages whose title names it, without the
+  export: one subject's proof.
 
 ```bash
 python -m idleonwikibot output-compare HEAD --before HEAD~1 --version 1.24
+python -m idleonwikibot output-compare --subject Caverns
+```
+
+### `check`
+
+The worker's loop after a piece of work: ruff and mypy on the files changed since
+`main` (or those named), then one pytest run holding the guard suite and only the
+test files that import a changed module, naming the five slowest. Each step says how
+long it took (about 20 seconds for a change reaching a few test files). Never the
+whole suite.
+
+The loop, every task: `check` after each piece; `output-compare --subject <Name>` once
+per subject a change reaches; the touched tests once, at READY. Start each in the
+background and go on with the next piece.
+
+```bash
+python -m idleonwikibot check
+python -m idleonwikibot check idleonwikibot/repos/world_5/the_caverns/fountain/fountain_price_repo.py
 ```
 
 ### `review-measure`
@@ -192,7 +213,7 @@ python -m idleonwikibot library
 
 ### `health`
 
-Prints every number the ratchets hold beside its limit: files over 400 lines, functions over 60, `Any` per folder, identical-function groups, private imports, layer breaks, pending constants, ported formulas, hand-written fact readers (Python files under `facts/` outside `shapes/`), known failures on `main`. Exits 1 when a number is over its limit. Paste its output in every ready message, before and after.
+Prints every number the ratchets hold beside its limit: files over 400 lines, functions over 60, `Any` per folder, identical-function groups, private imports, layer breaks, pending constants, ported formulas, hand-written fact readers (a fact read by a function, or a one-off shape handing its work to a private reader), known failures on `main`, subject shortcuts and repositories running a rule by hand (`core/tools/checks/shortcuts.py`). Exits 1 when a number is over its limit. Paste its output in every ready message, before and after.
 
 ```bash
 python -m idleonwikibot health

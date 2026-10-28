@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches
-from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import canonical_of
-from idleonwikibot.facts.shapes.holes import HoleRefused
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
 
 #: A call of ``name`` on any receiver, with its receiver and its arguments.
@@ -38,8 +38,8 @@ class CallSites:
 
     name: str
     arguments: tuple[str, ...]
-    holes: Mapping[str, Any]
-    receiver: Any = None
+    holes: Mapping[str, HoleType]
+    receiver: HoleType | None = None
     #: The fewest rows before the shape refuses.
     least: int = 0
     _query: str = field(init=False, repr=False)
@@ -47,15 +47,15 @@ class CallSites:
     def __post_init__(self) -> None:
         object.__setattr__(self, "_query", CALL.replace("{name}", self.name))
 
-    def __call__(self, node: Node, source: bytes) -> Record:
-        rows: list[dict[str, Any]] = []
+    def __call__(self, node: Node, source: bytes) -> Json:
+        rows: list[Json] = []
         with in_bundle(node):
             for one in sorted(matches(node, self._query), key=lambda one: one["call"].start_byte):
                 given = one["arguments"].named_children
                 if len(given) < len(self.arguments):
                     continue
                 try:
-                    row = {"receiver": read_hole(self.receiver, canonical_of(one["receiver"]), source)} \
+                    row: dict[str, Json] = {"receiver": read_hole(self.receiver, canonical_of(one["receiver"]), source)} \
                         if self.receiver is not None else {}
                     row.update({name: read_hole(self.holes[name], canonical_of(code), source)
                                 for name, code in zip(self.arguments, given, strict=False)})
@@ -64,4 +64,4 @@ class CallSites:
                 rows.append(row)
         if len(rows) < self.least:
             raise FactNotFound(f"{len(rows)} calls of {self.name}, fewer than {self.least}")
-        return rows  # type: ignore[return-value]
+        return rows

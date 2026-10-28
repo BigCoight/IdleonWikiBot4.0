@@ -21,20 +21,20 @@ by the game's prefix list (``"Topaz_ Ruby_ ..."``), read where it names a cog.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Code, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     return {
         "climbs": holes["climbs"], "climbChance": holes["climbChance"], "rowChance": holes["rowChance"],
         "columnChance": holes["columnChance"], "boostLow": holes["boostLow"], "boostHigh": holes["boostHigh"],
-        "boostStep": holes["boostStep"], "names": [one.replace("_", " ").strip() for one in holes["names"]],
+        "boostStep": holes["boostStep"], "names": [dug(one, str).replace("_", " ").strip() for one in entries(holes, "names")],
     }
 
 

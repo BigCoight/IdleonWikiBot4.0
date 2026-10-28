@@ -24,22 +24,22 @@ could have.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.gathered import Thresholds
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import entries
 from idleonwikibot.models._core.base import Model
 
 #: A food tier's draw: one roll, its bands picked by the thresholds.
 DRAW = "(DNSM.h.PetViz29 = random.randomFloat(), $thresholds)"
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """The tested tiers, then the last: the tier chain's final arm."""
-    tiers = values["tiers"]
+    tiers = entries(values, "tiers")
     return {"tiers": [*tiers, {"tier": len(tiers), "thresholds": values["last"]}]}
 
 

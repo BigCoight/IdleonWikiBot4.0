@@ -19,6 +19,8 @@ is read by a pattern on its canonical tree.
 
 from __future__ import annotations
 
+from typing import TypedDict
+
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
@@ -30,15 +32,40 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.models._core.base import Model
 
 
+class ChatRow(TypedDict):
+    """One of ``TalentBookConditionsRecord.chat``."""
+
+    talent: int
+    phrase: str
+
+
+class KillRow(TypedDict):
+    """One of ``TalentBookConditionsRecord.kills``."""
+
+    codes: list[str]
+    monsters: list[str]
+    shop: int
+    row: int
+    chance: int | float
+    per_purchase: int
+
+
+class IslandRow(TypedDict):
+    """One of ``TalentBookConditionsRecord.islands``."""
+
+    code: str
+    island: int
+    chance: int | float | None
+
 class TalentBookConditionsRecord(Model):
     """The ``talent_book_conditions`` record."""
 
     #: Each phrase and the talent it unlocks.
-    chat: list[dict[str, object]]
+    chat: list[ChatRow]
     #: Each kill drop: its books' codes, the monsters, the merit row, the chance and its growth per purchase.
-    kills: list[dict[str, object]]
+    kills: list[KillRow]
     #: Each island book: its code, the island's index and the chance guarding it.
-    islands: list[dict[str, object]]
+    islands: list[IslandRow]
 
 
 BOOK = Literal("TalentBook1")

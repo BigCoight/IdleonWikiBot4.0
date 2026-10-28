@@ -8,24 +8,25 @@ an item a task counts, adds the quantity bought to task ``t`` of world ``w``
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
 
 #: The item bought, and a call adding to a task's count: its world and its task.
 COUNTED = 'this._DummyText == $item && TaskProgress($world, $task, "add", $$$)'
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read: Json) -> Record:
     """Each item a purchase counts, with the task it counts toward.
 
     Raises:
         FactNotFound: If no purchase counts toward a task.
     """
+    found = rows(read)
     if not found:
         raise FactNotFound("no shop purchase counts toward a task")
     return {"purchases": [{"item": one["item"], "world": one["world"], "task": one["task"]} for one in found]}

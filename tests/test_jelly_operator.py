@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
+from idleonwikibot.facts.shapes.values import entries, table
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos._core.version import Version
@@ -69,12 +70,12 @@ def rules_code(hp_first: str = "100 200 400 1000 2000 4000 6000 10000 15000 3000
 
 def test_the_rules_are_read() -> None:
     source = rules_code()
-    record = JELLY_RULES.read(parse(source).root_node, source)
+    record = table(JELLY_RULES.read(parse(source).root_node, source))
     assert (record["research_base"], record["research_step"], record["research_every"],
             record["research_less_every"]) == (15, 2, 15, 11)
     assert (record["cost_floor"], record["cost_position_divisor"], record["cost_growth_base"],
             record["cost_late_from"], record["discount_upgrade"]) == (0.1, 7, 1.4, 20, 34)
-    assert record["hp_listed"][-1] == 100000 and record["hp_base"] == 100000
+    assert entries(record, "hp_listed")[-1] == 100000 and record["hp_base"] == 100000
     assert (record["cooldowns"], record["damages"], record["damage_scale"]) == ([145, 60, 400], [1, 1.2, 12], 5)
     assert record["cultivation_upgrades"] == list(range(8))
     assert (record["fever_upgrade"], record["viruses_upgrade"], record["steroid_upgrade"],
@@ -103,7 +104,7 @@ def screen_code(names: str = "Amoeba Plasmid Ribosome") -> bytes:
 
 def test_the_screen_lists_are_read() -> None:
     source = screen_code()
-    record = JELLY_SCREEN.read(parse(source).root_node, source)
+    record = table(JELLY_SCREEN.read(parse(source).root_node, source))
     assert record["cell_names"] == ["Amoeba", "Plasmid", "Ribosome"]
     assert record["cell_specials"] == ["_", "Boosts_by_{x", "Takes_Aggro"]
     assert record["cell_passives"] == ["+10%_All_DMG", "+15%_All_SPD"]
@@ -191,7 +192,7 @@ def test_upgrades(page: dict[str, Any]) -> None:
     assert (rift["name"], rift["maxLevel"], rift["firstCost"]) == ("Rift Guy's Upgrade", 0, None)
     viral = next(one for one in upgrades if one["name"] == "Viral Injection")
     # The screen's own expression, run: 1 + UpgradeQTY(15), the cap on Virus cells.
-    assert viral["dollarCurve"] == {"kind": "add", "per": 1, "base": 1}
+    assert viral["dollarCurve"].published() == {"kind": "add", "per": 1, "base": 1}
     slots = next(one for one in upgrades if one["name"] == "Slot Unlocking")
     assert slots["dollarReadsSave"] is True
     assert [level["marks"]["$"] for level in viral["levels"]] == ["2", "3", "4", "5"]

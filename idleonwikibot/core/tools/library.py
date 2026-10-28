@@ -33,6 +33,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/picture_index.py",
         "core/wiki/asset_files.py",
     ),
+    "Declared repositories": ("repos/_core/declared.py",),
     "Overrides": ("repos/_core/overrides/loader.py",),
     "Models, repositories and subjects": (
         "models/_core/base.py",

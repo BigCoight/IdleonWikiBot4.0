@@ -22,12 +22,12 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import pairwise
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, number_value, text
 from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
@@ -44,7 +44,7 @@ class Step:
     """One band of a chain: the value below ``below``; None is the last band."""
 
     below: float | None
-    value: Any
+    value: Json
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +80,7 @@ class Chain:
 
     def __call__(self, node: Node, source: bytes) -> Record:
         read = run_chain(find_chain(node, source, self.anchor, self.holds), node, source)
-        steps = [{"below": one.below, self.value: one.value} for one in read.steps]
+        steps: list[Json] = [{"below": one.below, self.value: one.value} for one in read.steps]
         return {self.into: steps} if self.into is not None else {"reads": read.reads, "steps": steps}
 
 
@@ -154,9 +154,10 @@ def run_chain(chain: Canon, within: Node, source: bytes) -> ChainRead:
     if term is None:
         raise FactNotFound(f"the chain's input `{text(subject)[:80]}` has no name a rule can bind")
 
-    def at(value: float) -> Any:
+    def at(value: float) -> Json:
         try:
-            return _ChainRunner({term: value}).evaluate(code)
+            ran: Json = _ChainRunner({term: value}).evaluate(code)
+            return ran
         except (RuleRefused, ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
             raise FactNotFound(f"the chain cannot be run at {term} = {value}: {error}") from error
 
@@ -172,11 +173,12 @@ class _ChainRunner(RuleRunner):
     is assigned, and where it is assigned is the same for every arm.
     """
 
-    def _eval_assignment_expression(self, node: Node) -> Any:
-        return self.evaluate(self._field(node, "right"))
+    def _eval_assignment_expression(self, node: Node) -> Json:
+        ran: Json = self.evaluate(self._field(node, "right"))
+        return ran
 
 
-def _steps(thresholds: list[float], at: Callable[[float], Any]) -> list[Step]:
+def _steps(thresholds: list[float], at: Callable[[float], Json]) -> list[Step]:
     """The bands, checked at points between every two thresholds and outside them."""
     steps = [
         Step(threshold, at(math.nextafter(threshold, -math.inf)))
@@ -185,7 +187,7 @@ def _steps(thresholds: list[float], at: Callable[[float], Any]) -> list[Step]:
     ]
     steps.append(Step(None, at(thresholds[-1])))
 
-    def banded(point: float) -> Any:
+    def banded(point: float) -> Json:
         return next(one.value for one in steps if one.below is None or point < one.below)
 
     points = [thresholds[0] - 1, thresholds[-1] + 1]

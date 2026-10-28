@@ -23,6 +23,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
@@ -122,10 +123,10 @@ def _prayers(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def prayer_curve(value: float | None) -> dict[str, Any] | None:
+def prayer_curve(value: float | None) -> PerLevel | None:
     """A prayer's value at level L, from level 1: its level-1 value times
     max(1, 1 + (L - 1) / 10), the game's rule."""
-    return None if value is None else {"kind": "add", "per": value / 10, "base": value, "offset": -1}
+    return None if value is None else curve("add", per=value / 10, base=value, offset=-1)
 
 
 def prayer_range(text: str, value: float | None, most: float) -> str | None:

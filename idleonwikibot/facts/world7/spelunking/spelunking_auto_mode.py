@@ -29,9 +29,8 @@ The elixirs' rules are read by :mod:`core.extract.spelunking_auto_elixirs`.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.spelunking_auto_elixirs import elixir_rules
 from idleonwikibot.facts.shapes.anchors import Name, Screen
 from idleonwikibot.facts.shapes.composite import Within
@@ -39,6 +38,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Ordinal
 from idleonwikibot.facts.shapes.inside import Every, Handed
 from idleonwikibot.facts.shapes.join import InBranch, Join, Read
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 
@@ -118,16 +118,16 @@ CAVE_RULES = Pieces(
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The parts as one, the button's tiers capped by the gem purchase that unlocks it.
 
     Raises:
         FactNotFound: If another gem purchase caps them.
     """
-    cave = dict(parts["cave"])
-    if cave.pop("gem_cap") != parts["unlock"]["gem_item"]:
+    cave = dict(table(parts, "cave"))
+    if cave.pop("gem_cap") != table(parts, "unlock")["gem_item"]:
         raise FactNotFound("the Auto button's tiers are capped by another gem purchase than unlocks it")
-    return {**parts["unlock"], **parts["full_clear"], **parts["step"], **cave}
+    return {**table(parts, "unlock"), **table(parts, "full_clear"), **table(parts, "step"), **cave}
 
 
 SPELUNKING_AUTO_MODE = Fact(

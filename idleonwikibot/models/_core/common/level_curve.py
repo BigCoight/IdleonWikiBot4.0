@@ -26,6 +26,11 @@ levels but not the small ones is not taken for one.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from idleonwikibot.models._core.common.scaling import Scaling
+
 import math
 from collections.abc import Callable
 from typing import Any, ClassVar
@@ -126,7 +131,7 @@ class LevelCurve(Model):
         return cls(kind="decay", x1=float(x1), x2=float(x2), base=float(base))
 
     @classmethod
-    def of(cls, scaling: Any) -> LevelCurve | None:
+    def of(cls, scaling: Scaling | None) -> LevelCurve | None:
         """A :class:`~idleonwikibot.models._core.common.scaling.Scaling` as a curve, or None."""
         if scaling is None:
             return None

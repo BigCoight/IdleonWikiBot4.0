@@ -44,6 +44,8 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.shapes.values import table
 
 
 @dataclass(frozen=True, eq=False)
@@ -152,7 +154,7 @@ def _read_royal_statues(root: Node, source: bytes) -> Record:
     ]
     if not shown:
         raise FactNotFound(f"{STATUE_SHOWN} is not the statue whose bonus the screen draws")
-    return {"font": int(text_of(fonts[0]["n"], source)), "glyphs": value.split(","), **_statue_items(root, source)}
+    return {"font": int(text_of(fonts[0]["n"], source)), "glyphs": [*value.split(",")], **table(_statue_items(root, source))}
 
 
 def _statue_items(root: Node, source: bytes) -> Record:
@@ -225,12 +227,12 @@ def _read_orblet_glorification(root: Node, source: bytes) -> Record:
     inner = unwrapped(field(outer, "consequence")) if outer.type == "ternary_expression" else None
     if inner is None or inner.type != "ternary_expression":
         raise FactNotFound("Glorification's texts are not a test of the outpost, then of its glory")
-    texts = {
+    texts: dict[str, Json] = {
         "offer": _drawn_text(field(inner, "consequence"), source),
         "glorified": _drawn_text(field(inner, "alternative"), source),
         "no_outpost": _drawn_text(field(outer, "alternative"), source),
     }
-    return {"upgrade": upgrade, "texts": texts, **_glorification_purchase(root, source, upgrade)}
+    return {"upgrade": upgrade, "texts": texts, **table(_glorification_purchase(root, source, upgrade))}
 
 
 def _drawn_text(node: Node | None, source: bytes) -> str:

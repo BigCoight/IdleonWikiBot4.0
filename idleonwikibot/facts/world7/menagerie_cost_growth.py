@@ -9,22 +9,22 @@ so the groups are read as a shape rather than run.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import Branch, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )
 
 
-def _group(listed: list[str]) -> list[int]:
-    return [int(one) for one in listed]
+def _group(listed: Json) -> list[Json]:
+    return [int(dug(one, str)) for one in entries(listed)]
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     return {
         "groups": [
             {"boosts": _group(holes["first"]), "growth": holes["first_growth"]},

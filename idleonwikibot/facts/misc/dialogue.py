@@ -28,9 +28,10 @@ what a term stands for.
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Sequence
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.composite import MemberOf
 from idleonwikibot.facts.shapes.holes import Code
 from idleonwikibot.facts.shapes.inside import Readings
@@ -38,6 +39,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.payouts import Place
 from idleonwikibot.facts.shapes.sites import CallSites
 from idleonwikibot.facts.shapes.texts import Folded, Joined, MemberNames
+from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -82,37 +84,37 @@ class DialogueRecord(Model):
 LAST_WORDS = "_DeadDialogue"
 
 
-def _lists(pushes: list[dict[str, Any]]) -> set[tuple[str, str]]:
+def _lists(pushes: Sequence[dict[str, Json]]) -> set[tuple[str, str]]:
     """By behaviour, the lists it fills with literal strings and nothing else."""
     texts: dict[tuple[str, str], bool] = {}
     for one in pushes:
-        texts[_where(one)] = texts.get(_where(one), True) and one["line"]["line"].startswith('"')             and isinstance(one["line"]["text"], str)
+        texts[_where(one)] = texts.get(_where(one), True) and dug(one, str, "line", "line").startswith('"')             and isinstance(dug(one, dict, "line")["text"], str)
     return {where for where, only_text in texts.items() if only_text}
 
 
-def _where(push: dict[str, Any]) -> tuple[str, str]:
-    return push["receiver"]["group"].split(".")[0], push["receiver"]["list"]
+def _where(push: dict[str, Json]) -> tuple[str, str]:
+    return dug(push, str, "receiver", "group").split(".")[0], dug(push, str, "receiver", "list")
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The lines said, and each list's lines said by the call that reads it.
 
     Raises:
         FactNotFound: If there is no dialogue call, or a behaviour keeps last
             words no call of it speaks.
     """
-    calls = parts["calls"]
-    pushes = [one for one in parts["pushes"] if one["receiver"]["list"].startswith("_")]
+    calls = rows(parts, "calls")
+    pushes = [one for one in rows(parts, "pushes") if dug(one, str, "receiver", "list").startswith("_")]
     if not calls:
         raise FactNotFound("no call to the dialogue box")
     lists = _lists(pushes)
-    lines: list[dict[str, Any]] = []
-    computed: list[dict[str, Any]] = []
-    spliced: list[dict[str, Any]] = []
+    lines: list[Json] = []
+    computed: list[Json] = []
+    spliced: list[Json] = []
     speakers: dict[tuple[str, str], str] = {}
     for one in calls:
-        speaker, group, said = one["speaker"]["speaker"], one["speaker"]["group"], one["text"]
-        read = {(group.split(".")[0], name) for name in said["lists"]} & lists
+        speaker, group, said = dug(one, dict, "speaker")["speaker"], dug(one, str, "speaker", "group"), table(one["text"])
+        read = {(group.split(".")[0], dug(name, str)) for name in entries(said, "lists")} & lists
         if isinstance(speaker, str) and read:
             speakers.update(dict.fromkeys(read, speaker))
         elif isinstance(speaker, str) and isinstance(said["text"], str):
@@ -124,9 +126,9 @@ def _record(parts: dict[str, Any]) -> Record:
     for where in lists - set(speakers):
         if where[1] == LAST_WORDS:
             raise FactNotFound(f"{where[0]} keeps {LAST_WORDS} and no call of it speaks them")
-    lines += [{"speaker": speakers[_where(one)], "group": ".".join(_where(one)), "text": one["line"]["text"]}
+    lines += [{"speaker": speakers[_where(one)], "group": ".".join(_where(one)), "text": dug(one, dict, "line")["text"]}
               for one in pushes if _where(one) in lists and _where(one) in speakers]
-    return {"lines": lines, "computed": computed, "spliced": spliced}
+    return {"lines": list(lines), "computed": list(computed), "spliced": list(spliced)}
 
 
 DIALOGUE_LINES = Fact(

@@ -24,9 +24,8 @@ matching ``RandomEventqDL2`` push, where it is a number.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.chances import Beside, Reached
 from idleonwikibot.facts.shapes.composite import OneOf
@@ -34,6 +33,7 @@ from idleonwikibot.facts.shapes.holes import Int, Ordinal, Text
 from idleonwikibot.facts.shapes.inside import Every, Readings
 from idleonwikibot.facts.shapes.ladder import Family, Pick
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -77,24 +77,24 @@ PUSHES = Every("$_.RandomEventqDL.push($push)", {"push": Readings({
 })}, strict=True)
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """Each item's chance per world, its pushes' chances joined; each family once."""
     chances: dict[tuple[str, int], list[float]] = {}
-    quantities: dict[tuple[str, int], int | None] = {}
-    families: list[dict[str, Any]] = []
-    for one in values["pushes"]:
-        push, reached = one["push"]["pushed"], one["push"]["reached"]
+    quantities: dict[tuple[str, int], Json] = {}
+    families: list[Json] = []
+    for one in rows(values, "pushes"):
+        push, reached = table(one, "push", "pushed"), table(one, "push", "reached")
         if push["kind"] == "family":
             family = {key: push[key] for key in ("family", "high", "per_world")}
             if family not in families:
                 families.append(family)
             continue
-        items = push["items"]["items"]
+        items = entries(push, "items", "items")
         for item in items:
-            key = (item, reached["world"])
-            chances.setdefault(key, []).append(reached["chance"] / len(items))
-            quantities[key] = one["push"]["quantity"]["quantity"]
-    drops = []
+            key = (dug(item, str), dug(reached, int, "world"))
+            chances.setdefault(key, []).append(number(reached, "chance") / len(items))
+            quantities[key] = table(one, "push", "quantity")["quantity"]
+    drops: list[Json] = []
     for (item, world), rolls in chances.items():
         missed = 1.0
         for roll in rolls:

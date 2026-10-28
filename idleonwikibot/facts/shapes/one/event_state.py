@@ -18,7 +18,6 @@ Three small facts, each read where the game keeps it:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -31,6 +30,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import scan
 
@@ -101,12 +101,12 @@ def _read_event_status(body: Node, source: bytes) -> Record:
     names = sorted({text_of(one["key"], source) for one in keys})
     if not names:
         raise FactNotFound(f"no test of {ACTIVE} in the status function")
-    epochs = []
+    epochs: list[dict[str, Json]] = []
     for number in matches(body, "((number) @n)"):
         value = literal(number["n"], source)
         if isinstance(value, (int, float)) and value >= EPOCH_FLOOR:
             epochs.append({"epoch": int(value), "test": text_of(_comparison(number["n"], source), source)})
-    return {"server_keys": names, "epochs": epochs}
+    return {"server_keys": [*names], "epochs": [*epochs]}
 
 
 #: The operators that make a comparison.
@@ -136,7 +136,7 @@ def _read_event_names(body: Node, source: bytes) -> Record:
         parameters=tuple(text_of(one, source) for one in parameters.named_children),
         offset=body.start_byte,
     )
-    names: dict[str, Any] = _either_named(body, source)
+    names: dict[str, Json] = _either_named(body, source)
     for branch in scan(definition, source).taken:
         if not branch.key.startswith(NAMES):
             continue
@@ -151,13 +151,13 @@ def _read_event_names(body: Node, source: bytes) -> Record:
     return {"names": names}
 
 
-def _either_named(body: Node, source: bytes) -> dict[str, Any]:
+def _either_named(body: Node, source: bytes) -> dict[str, Json]:
     """Branches named by several keys (``"Event_EndedSentence"==e||"…2"==e``).
 
     The dispatch walker takes a branch by one key; a test that is only tests of
     the key against ``Event_*`` literals joined by ``||`` names each of them.
     """
-    found: dict[str, Any] = {}
+    found: dict[str, Json] = {}
     for statement in matches(body, "((if_statement) @if)"):
         node = statement["if"]
         condition = node.child_by_field_name("condition")
@@ -201,7 +201,7 @@ def _read_jackpot_pity(root: Node, source: bytes) -> Record:
         + str(PITY)
         + '"))',
     )
-    starts: list[dict[str, Any]] = []
+    starts: list[dict[str, Json]] = []
     counts: list[str] = []
     for one in sets:
         place = place_of(prototypes, one["set"], source)
@@ -212,7 +212,7 @@ def _read_jackpot_pity(root: Node, source: bytes) -> Record:
             counts.append(place)
     if not starts:
         raise FactNotFound(f"OptionsListAccount[{PITY}] is set to no number")
-    return {"starts": starts, "counts_down_in": sorted(set(counts))}
+    return {"starts": [*starts], "counts_down_in": [*sorted(set(counts))]}
 
 
 def _less_one(value: Node, source: bytes) -> bool:

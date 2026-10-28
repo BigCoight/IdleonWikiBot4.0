@@ -40,9 +40,9 @@ from idleonwikibot.core.logic.run_rule import (
     term_name,
 )
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, total
+from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_terms import _Terms
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, needs
 from idleonwikibot.facts.rules import GameRule, Rules
 
 __all__ = ["CostRead", "RuleCost", "RuleRefused", "reads", "rule_cost", "table_row"]
@@ -206,7 +206,7 @@ def rule_cost(
     Raises:
         RuleRefused: A term with no binding, or a part the gadget cannot write.
     """
-    writer = _Writer(rule, arguments, level, bindings or {})
+    writer = RuleWriter(rule, arguments, level, bindings or {})
     try:
         return writer.cost()
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError, ValueError) as error:
@@ -224,7 +224,7 @@ def _subtree(node: Node) -> list[Node]:
     return found
 
 
-class _Writer(_Terms):
+class RuleWriter(_Terms):
     """One row's rule, written part by part."""
 
     def __init__(self, rule: GameRule, arguments: Sequence[Any], level: str, bindings: Mapping[str, Any]) -> None:

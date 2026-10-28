@@ -18,14 +18,15 @@ calculator gadget's language on ``L``, the quantity typed.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import Code, Number, Raw
 from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, table
 from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
 
@@ -67,11 +68,13 @@ class Counted:
         return "a measurement type's x"
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"types", "below", "low", "high", "per"}``."""
-    divisor = parts["log"]["divisor"]
-    multi = parts["multi"]
-    types = {key: None if x is None else x.replace("{log}", divisor) for key, x in parts["types"].items()}
+    divisor = dug(parts, str, "log", "divisor")
+    multi = table(parts, "multi")
+    types: dict[str, Json] = {
+        key: None if x is None else dug(x, str).replace("{log}", divisor) for key, x in table(parts, "types").items()
+    }
     return {"types": types, "below": multi["below"], "low": multi["low"], "high": multi["high"], "per": multi["per"]}
 
 

@@ -26,11 +26,10 @@ that is the game's, and nothing here corrects it.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.collect import Collect
@@ -41,6 +40,7 @@ from idleonwikibot.facts.shapes.inside import Readings
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.rules import BranchReaders, BranchRule
+from idleonwikibot.facts.shapes.values import dug, maybe, number, rows, table
 from idleonwikibot.models._core.base import Model
 
 
@@ -140,29 +140,31 @@ CANDY = Pieces(
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """Each row's one first offer, and each purchase once with its chance: the
     share of the whole draws below the draw's bound, and the bound on its own slot.
 
     Raises:
         FactNotFound: If a row's clicks add no offset, or two.
     """
-    firsts = {}
-    for key, clicks in parts["tier_first_offers"].items():
-        offsets = {one["offset"] for one in clicks}
+    firsts: dict[str, Json] = {}
+    for key, clicks in table(parts["tier_first_offers"]).items():
+        offsets = {dug(one, int, "offset") for one in rows(clicks)}
         if len(offsets) != 1:
             raise FactNotFound(f"the {key} row's clicks add {sorted(offsets)}, not one offset")
         firsts[key] = offsets.pop()
     purchases = {
-        (one["offer"], one["slot"],
-         1.0 if one["draw"] is None else (one["draw"] - one["low"]) / (one["high"] - one["low"] + 1),
-         one["while_below"] if one["below_slot"] == one["slot"] else None): None
-        for one in parts["purchases"]
+        (dug(one, int, "offer"), dug(one, int, "slot"),
+         1.0 if one["draw"] is None
+         else (number(one, "draw") - number(one, "low")) / (number(one, "high") - number(one, "low") + 1),
+         maybe(one, int, "while_below") if one["below_slot"] == one["slot"] else None): None
+        for one in rows(parts, "purchases")
     }
-    return {**parts, "tier_first_offers": firsts, "purchases": [
+    listed: list[Json] = [
         {"offer": offer, "slot": slot, "chance": chance, "while_below": below}
         for offer, slot, chance, below in sorted(purchases, key=lambda one: (one[0], one[2]))
-    ]}
+    ]
+    return {**parts, "tier_first_offers": firsts, "purchases": listed}
 
 
 KILLROY_SHOP = Fact(

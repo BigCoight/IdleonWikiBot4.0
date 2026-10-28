@@ -28,15 +28,15 @@ after.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.join import Following, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, number
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.royal_armory.armory_fills import (
@@ -61,18 +61,21 @@ ROWS = Int()
 CONSTANT = Number()
 
 
-def _outposting(holes: dict[str, Any]) -> Record:
+def _outposting(holes: dict[str, Json]) -> Record:
     """Compounding Outposting's four choices and the curve each follows.
 
     Raises:
         FactNotFound: If the choices and the curves differ in number, or the
             curves share no one offset and half.
     """
-    names = holes["outpost_names"]
+    names = [dug(one, str) for one in entries(holes, "outpost_names")]
     curves = sorted(
-        list(zip(holes["choice"], holes["offset"], holes["half"], holes["most"], strict=True))
+        list(zip(
+            _ints(holes, "choice"), _ints(holes, "offset"), _ints(holes, "half"),
+            [number(one) for one in entries(holes, "most")], strict=True,
+        ))
         + [(choice, offset, half, 1.0) for choice, offset, half in zip(
-            holes["choice_one"], holes["offset_one"], holes["half_one"], strict=True)]
+            _ints(holes, "choice_one"), _ints(holes, "offset_one"), _ints(holes, "half_one"), strict=True)]
     )
     if len(curves) != len(names):
         raise FactNotFound(f"OutpostROGbon: {len(curves)} curves for {len(names)} choices")
@@ -88,22 +91,26 @@ def _outposting(holes: dict[str, Any]) -> Record:
     }
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _ints(holes: dict[str, Json], name: str) -> list[int]:
+    return [dug(one, int) for one in entries(holes, name)]
+
+
+def _record(holes: dict[str, Json]) -> Record:
     """The record, in the order the subject module reads it."""
     return {
-        "rows": sorted(set(holes["row"])),
-        "ranges": sorted([low, high] for low, high in set(zip(holes["low"], holes["high"], strict=True))),
+        "rows": [*sorted(set(_ints(holes, "row")))],
+        "ranges": [[low, high] for low, high in sorted(set(zip(_ints(holes, "low"), _ints(holes, "high"), strict=True)))],
         "units": {
             "kinds": holes["kinds"],
-            "kind_by_level": [int(one) for one in holes["kind_by_level"]],
-            "world_by_level": [int(one) for one in holes["world_by_level"]],
+            "kind_by_level": [int(dug(one, str)) for one in entries(holes, "kind_by_level")],
+            "world_by_level": [int(dug(one, str)) for one in entries(holes, "world_by_level")],
             "all_recruited": holes["all_recruited"],
         },
         "outposting": _outposting(holes),
-        "rank_line": {"text": holes["rank_head"] + "X" + holes["rank_tail"], "step_from": holes["step_from"]},
-        "rank_exp_rows": {"first": holes["first"], "rate": [int(one) for one in holes["rate"]]},
-        "rate_units": [int(one) for one in holes["rate_units"]],
-        "unit_rows": {str(unit): row for unit, row in zip(holes["unit"], holes["unit_row"], strict=True)},
+        "rank_line": {"text": dug(holes, str, "rank_head") + "X" + dug(holes, str, "rank_tail"), "step_from": holes["step_from"]},
+        "rank_exp_rows": {"first": holes["first"], "rate": [int(one) for one in dug(holes, str, "rate")]},
+        "rate_units": [int(dug(one, str)) for one in entries(holes, "rate_units")],
+        "unit_rows": {str(unit): row for unit, row in zip(entries(holes, "unit"), entries(holes, "unit_row"), strict=True)},
         **{
             name: holes[name]
             for name in (

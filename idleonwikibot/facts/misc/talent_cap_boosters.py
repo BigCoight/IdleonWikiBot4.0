@@ -15,13 +15,15 @@ places is read once.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import NotRequired, TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import Terms
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.values import number, rows, table, whole
 from idleonwikibot.models._core.base import Model
 
 TALENT = {"bonus": Int(), "talent": Int()}
@@ -43,27 +45,27 @@ RAISED = (
 )
 
 
-def _booster(term: dict[str, Any]) -> dict[str, Any]:
-    found: dict[str, Any] = {"talent": term["talent"], "bonus": term["bonus"]}
+def _booster(term: dict[str, Json]) -> dict[str, Json]:
+    found: dict[str, Json] = {"talent": term["talent"], "bonus": term["bonus"]}
     if term["kind"] == 1:
         found["account"] = True
-    if term["kind"] >= 2:
+    if number(term, "kind") >= 2:
         found.update(cauldron=term["cauldron"], bubble=term["bubble"])
     return found
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read_all: Json) -> Record:
     """Each raised talent: its base and each talent adding to it.
 
     Raises:
         FactNotFound: If no cap is raised, or one is raised two ways.
     """
-    talents: dict[str, Record] = {}
-    for one in found:
-        cap = one["cap"]
+    talents: dict[str, Json] = {}
+    for one in rows(read_all):
+        cap = table(one["cap"])
         if cap["base"] is None or not cap["terms"]:
             continue
-        read = {"base": int(cap["base"]), "boosters": [_booster(term) for term in cap["terms"]]}
+        read: Json = {"base": whole(cap["base"]), "boosters": [_booster(term) for term in rows(cap, "terms")]}
         raised = str(one["raised"])
         if raised in talents and talents[raised] != read:
             raise FactNotFound(f"talent {raised}'s cap is raised two different ways")
@@ -73,10 +75,26 @@ def _record(found: list[dict[str, Any]]) -> Record:
     return {"talents": talents}
 
 
+class BoosterRow(TypedDict):
+    """One of ``CapRow.boosters``."""
+
+    talent: int
+    bonus: int
+    account: NotRequired[bool]
+    cauldron: NotRequired[int]
+    bubble: NotRequired[int]
+
+
+class CapRow(TypedDict):
+    """One of ``TalentCapBoostersRecord.talents``."""
+
+    base: int
+    boosters: list[BoosterRow]
+
 class TalentCapBoostersRecord(Model):
     """The ``talent_cap_boosters`` record: each raised talent by id."""
 
-    talents: dict[str, dict[str, object]]
+    talents: dict[str, CapRow]
 
 
 #: The talents that raise another talent's highest level.

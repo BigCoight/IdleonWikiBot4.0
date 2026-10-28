@@ -19,7 +19,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -34,17 +33,19 @@ from idleonwikibot.core.extract.code_literals import (
     written,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, exactly_one
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.core.extract.rule_readers import calls_of, readers
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Anchor, Screen, canonical_of, one_screen
-from idleonwikibot.facts.shapes.holes import Text
+from idleonwikibot.facts.shapes.holes import HoleType, Text
 from idleonwikibot.facts.shapes.inside import Around, read_hole
 from idleonwikibot.facts.shapes.pattern import pattern
 from idleonwikibot.facts.shapes.pieces import candidates, scopes_of
+from idleonwikibot.facts.shapes.values import dug
 
 
-def function_rule(body: Node, source: bytes) -> dict[str, object]:
+def function_rule(body: Node, source: bytes) -> dict[str, Json]:
     """``{"inputs", "statements", "expression"}`` for a function that returns one value.
 
     Raises:
@@ -106,8 +107,8 @@ class Parameters:
     skip: int = 0
     into: str = "inputs"
 
-    def __call__(self, node: Node, source: bytes) -> Record:
-        return {self.into: _parameters(node, source)[self.skip:]}
+    def __call__(self, node: Node, source: bytes) -> dict[str, Json]:
+        return {self.into: [*_parameters(node, source)[self.skip:]]}
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,10 +118,10 @@ class BranchRule:
     block: str
     key: str
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         return branch_rule(function_body(root, source, self.block), source, self.key)
 
-    def __call__(self, root: Node, source: bytes) -> dict[str, Any]:
+    def __call__(self, root: Node, source: bytes) -> dict[str, Json]:
         """The rule, as a part of a :class:`~facts.shapes.join.Join`."""
         return self.read(root, source)
 
@@ -131,7 +132,7 @@ class FunctionRule:
 
     block: str
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         return function_rule(function_body(root, source, self.block), source)
 
 
@@ -148,10 +149,11 @@ class ExpressionRule:
     within: Screen | None = None
     parameters: bool = False
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         scope = one_screen(root, source, self.within) if self.within is not None else root
         expression = sub_expression(scope, source, self.what, *self.runs, kind=self.kind)
-        return {"inputs": _parameters(root, source) if self.parameters else [], "statements": [], "expression": expression}
+        inputs: list[Json] = [*_parameters(root, source)] if self.parameters else []
+        return {"inputs": inputs, "statements": [], "expression": expression}
 
 
 #: Calls that only wrap a value; a term inside one belongs to the expression around it.
@@ -197,7 +199,7 @@ class SiteRule:
     wanted: str
     sequence: bool = False
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         found, _refused = candidates(pattern(self.wanted), {}, scopes_of(root, source, self.anchor), source)
         spans = sorted({(one.node.start, one.node.end) for one in found})
         sites = [node for start, end in spans if (node := root.descendant_for_byte_range(start, end)) is not None]
@@ -221,7 +223,7 @@ class GuardedRule:
     code: Run
     within: Screen
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         found = [
             text_of(one["then"], source)
             for one in matches(one_screen(root, source, self.within), GUARDED)
@@ -239,7 +241,7 @@ class ArgumentRule:
     runs: tuple[Run, ...]
     argument: int
 
-    def read(self, root: Node, source: bytes) -> dict[str, Any]:
+    def read(self, root: Node, source: bytes) -> dict[str, Json]:
         found = {
             tuple(text_of(one, source) for one in arguments.named_children)
             for test in find_written(root, source, ("binary_expression",), *self.runs, anchored=True)
@@ -269,8 +271,8 @@ class RuleSet:
     alone: bool = False
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        read: dict[str, Any] = {}
-        refused: dict[str, str] = {}
+        read: dict[str, Json] = {}
+        refused: dict[str, Json] = {}
         for name, part in self.rules.items():
             try:
                 read[name] = part.read(node, source)
@@ -282,7 +284,8 @@ class RuleSet:
             return {"rules": read} if self.block is None else {"block": self.block, "rules": read}
         if not read:
             raise FactNotFound(f"none of the {self.block} rules is in this build")
-        return {"blocks": {self.block or "": read}, "refused": refused}
+        blocks: dict[str, Json] = {self.block or "": read}
+        return {"blocks": blocks, "refused": refused}
 
 
 @dataclass(frozen=True, slots=True)
@@ -292,11 +295,11 @@ class Returned(Around):
     where the block holds ``if ("W7sumfightsunlocked" == e) return 18``."""
 
     block: str
-    hole: Any
+    hole: HoleType
 
-    def read_in(self, node: Canon, source: bytes, root: Node) -> Any:
+    def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         key = Text().read(node)
-        return read_hole(self.hole, canonical_of(branch_value(function_body(root, source, self.block), source, key)), source, root)
+        return read_hole(self.hole, canonical_of(branch_value(function_body(root, source, self.block), source, dug(key, str))), source, root)
 
     def describe(self) -> str:
         return f"what {self.block} returns for the key"
@@ -314,6 +317,6 @@ class BranchReaders:
     key: str
     outside: Screen
 
-    def __call__(self, root: Node, source: bytes) -> Any:
+    def __call__(self, root: Node, source: bytes) -> Json:
         screen = one_screen(root, source, self.outside)
-        return readers(calls_of(root, self.block, self.key), screen, behaviour_prototypes(root, source), source)
+        return [*readers(calls_of(root, self.block, self.key), screen, behaviour_prototypes(root, source), source)]

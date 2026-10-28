@@ -15,14 +15,16 @@ class level on names itself in its early line (``"Agent_L150"`` below level 150)
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import NotRequired, TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, Prefix
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
 from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
 
 #: An actor removed while a condition holds: the name test, the condition, the removal.
@@ -43,7 +45,7 @@ class Condition:
     """What the conditions between an actor's name test and its removal say:
     ``{"first_level"}``, ``{"classes"}`` or ``{"highest_level"}``."""
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         tests = node.children[1:-1]
         if len(tests) == 1 and tests[0].kind == "binary" and tests[0].label == ">":
             bound, read = tests[0].children
@@ -52,7 +54,7 @@ class Condition:
                 return {"first_level": number}
             if number is not None and text(read) == 'Summoning("HighestLvPlayer", 0, 0)':
                 return {"highest_level": number}
-        classes = []
+        classes: list[Json] = []
         for one in tests:
             sides = one.children if one.kind == "binary" and one.label == "!=" else ()
             numbers = [_whole(side) for side in sides if _whole(side) is not None]
@@ -83,21 +85,30 @@ class Agent:
         return "an agent's early line"
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """Each NPC's conditions, by its animation's name."""
-    found: dict[str, dict[str, Any]] = {}
-    for one in parts["removed"]:
-        found[one["name"]] = one["condition"]
-    for one in parts["talks"]:
+    found: dict[str, dict[str, Json]] = {}
+    for one in rows(parts, "removed"):
+        found[dug(one, str, "name")] = table(one["condition"])
+    for one in rows(parts, "talks"):
         if one["level"] == one["agent"]:
             found.setdefault("Nebulyte" if "Nebulyte" in found else f"Agent_L{one['agent']}", {})["talk_level"] = one["level"]
-    return {"npcs": found}
+    npcs: dict[str, Json] = dict(found)
+    return {"npcs": npcs}
 
+
+class NpcRow(TypedDict):
+    """One of ``NpcAppearanceRecord.npcs``: what each says it needs, where it says it."""
+
+    first_level: NotRequired[int]
+    highest_level: NotRequired[int]
+    talk_level: NotRequired[int]
+    classes: NotRequired[list[int]]
 
 class NpcAppearanceRecord(Model):
     """The ``npc_appearance`` record: each NPC's conditions by its animation's name."""
 
-    npcs: dict[str, dict[str, Any]]
+    npcs: dict[str, NpcRow]
 
 
 NPC_APPEARANCE = Fact(

@@ -30,6 +30,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.scene_code.common import _scene_bodies
 from idleonwikibot.core.logic.canonical import and_parts
 from idleonwikibot.facts.shapes.anchors import canonical_of
@@ -86,7 +87,7 @@ def called(node: Node, source: bytes) -> tuple[str, list[Node]]:
     return name, list(arguments.named_children) if arguments is not None else []
 
 
-def _word(value: object) -> str | None:
+def _word(value: Json) -> str | None:
     """A literal that is one word, as the game names a monster or a picture."""
     return value if isinstance(value, str) and value and value.replace("_", "").isalnum() else None
 
@@ -121,7 +122,7 @@ class SceneWords:
     named: tuple[tuple[str, str], ...]
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        scenes: dict[str, list[str]] = {}
+        scenes: dict[str, Json] = {}
         for scene, body in scene_nodes(node):
             words = [
                 word for act in acts_in_order(body)
@@ -197,9 +198,9 @@ def _exit(push: Node, source: bytes) -> list[float | None] | None:
     return None
 
 
-def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[list[float | None]]]:
-    exits: list[list[float | None]] = []
-    portals: list[list[float | None]] = []
+def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[Json]]:
+    exits: list[Json] = []
+    portals: list[Json] = []
     held: list[Node] = []
     for node in acts_in_order(body):
         name, arguments = called(node, source)
@@ -211,7 +212,7 @@ def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[list[f
                     and target_arguments[1].type == "string" and literal(target_arguments[1], source) == "_PortalsXY":
                 found = _exit(node, source)
                 if found is not None:
-                    exits.append(found)
+                    exits.append([*found])
             elif target_name == "getGameAttribute" and target_arguments and target_arguments[0].type == "string" \
                     and literal(target_arguments[0], source) == "dummyActor" and len(arguments) == 1:
                 held.append(arguments[0])
@@ -229,14 +230,14 @@ def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[list[f
 
 
 def _portals(root: Node, source: bytes, portal_type: int) -> Record:
-    scenes = {}
+    scenes: dict[str, dict[str, list[Json]]] = {}
     for scene, body in scene_nodes(root):
         found = _scene(body, source, portal_type)
         if found["exits"] or found["portals"]:
             scenes[str(scene)] = found
     if not any(one["exits"] for one in scenes.values()):
         raise FactNotFound("no scene lists an exit in _PortalsXY")
-    return {"scenes": scenes}
+    return {"scenes": {name: dict(found) for name, found in scenes.items()}}
 
 
 #: A map test, ``N == CurrentMap``, as one part of a guard.

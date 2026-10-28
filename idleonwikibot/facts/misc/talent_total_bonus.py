@@ -16,18 +16,22 @@ Collider bonus) is still ``log10``. A total of any other shape is left out.
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
+from typing import NotRequired, TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.composite import OneOf, Within
-from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number
+from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models._core.base import Model
 
 #: The talent's own bonus 1, and the quantity, as the total names them.
 BONUS, QUANTITY = "GetTalentNumber(1, $t)", "this._DummyNumber"
-TALENT, PER = {"t": Int()}, {"t": Int(), "per": Number()}
+TALENT: Mapping[str, HoleType] = {"t": Int()}
+PER: Mapping[str, HoleType] = {"t": Int(), "per": Number()}
 
 #: Each scaling a total is written in.
 TOTAL = OneOf((
@@ -43,15 +47,15 @@ TOTAL = OneOf((
 WRITTEN = Within("this._DummyText2 = $value", {"value": Within("NotateNumber($total, $$$)", {"total": TOTAL})})
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read: Json) -> Record:
     """Each talent the screen totals, by id: its scaling.
 
     Raises:
         FactNotFound: If no branch of the screen totals a talent.
     """
-    talents: dict[str, Any] = {}
-    for one in found:
-        total = one["then"]["value"]["total"]
+    talents: dict[str, Json] = {}
+    for one in rows(read):
+        total = table(one, "then", "value", "total")
         if total["t"] != one["talent"]:
             continue
         shape = {"scale": total["kind"], **({"per": total["per"]} if "per" in total and total["kind"] != "log10" else {})}
@@ -61,10 +65,16 @@ def _record(found: list[dict[str, Any]]) -> Record:
     return {"talents": talents}
 
 
+class TotalRow(TypedDict):
+    """One of ``TalentTotalBonusRecord.talents``."""
+
+    scale: str
+    per: NotRequired[int | float]
+
 class TalentTotalBonusRecord(Model):
     """The ``talent_total_bonus`` record: each totalled talent's scaling, by id."""
 
-    talents: dict[str, dict[str, Any]]
+    talents: dict[str, TotalRow]
 
 
 TALENT_TOTAL_BONUS = Fact(
