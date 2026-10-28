@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import pytest
-
 import json
 from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
+
+import pytest
 
 from idleonwikibot.core.coverage.column_reads import WHOLE, RecordingVersion, record_reads
 from idleonwikibot.repos._core.version import Version
