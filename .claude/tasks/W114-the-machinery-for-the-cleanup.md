@@ -21,13 +21,10 @@ RULES: [`context/decisions/subject-pipeline.md`](../context/decisions/subject-pi
 
 ## The machinery, in order
 
-1. **The game environment for rules** (`core/logic/`): a rule runs against a build.
-   - **Static data from the build**: any term naming a game data table (`CustomLists.h.*`, `RandoListo2`, `RANDOlist`, `HolesInfo`, `NinjaInfo`, …) is read from that build's sections or repositories by the runner. No caller rebuilds one.
-   - **A fresh-account save profile**: one declared profile (`overrides/names/save_indexes/` plus a profile file) gives every save slot's value for a new account (0, or the "tutorial done" value), with a per-build check. A page that wants another value names the slot (`slot("Well opals bought")`), never a code path.
-   - **Rule-to-rule calls**: a call into another branch of the same dispatch (`Holes("GambitPtsREQ",t,0)`) runs that branch; `answered`/`answering` go.
-   - **Scratch**: each run has its own scratch map (from `task-W113` 72e1b52db).
-   - **Inputs declared**: each rule fact lists its free terms classified as data, save, call or input. A rule that reads a term of none of these kinds is refused with that term named, and a typed value it needs is `pending(..., why="fact: …")` in one place.
-2. **Repository kinds as declarations** (`repos/_core/`): `Priced(rule, over=<repo>, args=(fields…), level="L")` (a calculator formula as a column, rendered by the formula writer), `Stepped`/`Sampled` (a rule over a range, `shown=` for the screen's rounding), `Join(…, on=)`, `per_level` (a probe), and Combined declared from them. A repository whose `build()` loops or binds by hand goes on one exception list in its check, which only shrinks.
+1. **Rule inputs are facts, then one runner** (the maintainer, 2026-10-28: the game's rules are already facts; what is missing is where each term they read comes from, and that is read from the same code).
+   - **1a. Rule facts declare their inputs** (`facts/`, through the shapes library): when the facts reader reads a rule, it classifies every free term as game data (which section of the build: `CustomLists.h.HoleFountUPG`, `RandoListo2`, `RANDOlist`, `HolesInfo`, `NinjaInfo`…), save (a slot named through `names/save_indexes/`), a call to another rule (another branch of the same dispatch: `Holes("GambitPtsREQ",t,0)`), or an argument (`t`, `i`, `L`). A term of none of these kinds is refused with its name. Never hand-coded per rule.
+   - **1b. One runner** (`core/logic/run_rule.py`) evaluates any rule fact against a build from that declaration: game data read from the build's sections or repositories; save values from **a fresh-account profile** (one declared file beside `names/save_indexes/`, each slot's value for a new account, checked per build); calls run the other branch, so `answered`/`answering` go; each run has its own scratch map (from `task-W113` 72e1b52db). Only the page's own inputs are passed in. A typed value a rule still needs is `pending(..., why="fact: …")` in one place.
+2. **Repository kinds as declarations** (`repos/_core/`): a repository names only which rule goes with which row; where the game's dispatch is keyed by the row's own index, that link comes from the fact. `Priced(rule, over=<repo>, args=(fields…), level="L")` (a calculator formula as a column, rendered by the formula writer), `Stepped`/`Sampled` (a rule over a range, `shown=` for the screen's rounding), `Join(…, on=)`, `per_level` (a probe), and Combined declared from them. A repository whose `build()` loops or binds by hand goes on one exception list in its check, which only shrinks.
 3. **Subject declarations** (`core/wiki/`): from `task-W113`, `Table`/`Keyed`/`Values` with `key=`, `group=`, `under=`, `where=`, `order="<field>"`, `names={…}`; `Shown` limited to display columns. **Typed curves**: one published curve model by kind; no curve as `dict[str, Any]`.
 4. **Checks that fail the shortcuts**, each naming the home of what it found, with today's counts as ratchets in `health`:
    - the subject-shape check from `task-W113` (fac911cba);
@@ -43,9 +40,9 @@ RULES: [`context/decisions/subject-pipeline.md`](../context/decisions/subject-pi
 - The new checks run on `task-W113` fail with counts; on the proof's code they pass.
 - `check` and the subject compare meet their timings.
 
-READ: `core/logic/run_rule.py`, `facts/rules.py`, `repos/_core/`, `core/wiki/{subject,table,row,sampled,curves}.py`, `overrides/names/save_indexes/`; on `task-W113`: `.claude/handoff/W113.md`, `repos/_core/rule_steps.py`, `models/_core/priced.py`, `core/tools/checks/subject_shape.py`, the Caverns repositories; `docs/library.md`.
+READ: `facts/rules.py`, the shapes library (`facts/shapes/`), `core/logic/run_rule.py`, `repos/_core/`, `core/wiki/{subject,table,row,sampled,curves}.py`, `overrides/names/save_indexes/`; on `task-W113`: `.claude/handoff/W113.md`, `repos/_core/rule_steps.py`, `models/_core/priced.py`, `core/tools/checks/subject_shape.py`, the Caverns repositories; `docs/library.md`.
 
-TOUCH: `core/logic/`, `facts/rules.py` (inputs declared), `repos/_core/`, `core/wiki/`, `overrides/names/save_indexes/`, `core/tools/checks/`, `core/cli/`, their tests, `docs/`, `.claude/rules/`.
+TOUCH: `facts/rules.py` and the rule facts' shapes (inputs declared), `core/logic/`, `repos/_core/`, `core/wiki/`, `overrides/names/save_indexes/`, `core/tools/checks/`, `core/cli/`, their tests, `docs/`, `.claude/rules/`.
 
 NOT: rebuilding subjects or repositories beyond the proof (a later task, on this machinery); fact readers (W111, paused); wiki writes.
 
