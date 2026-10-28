@@ -12,4 +12,4 @@ class CovePriceRepo(PricedRepo):
     """Each upgrade's price by level, keyed as `CoveUpgradeRepo`."""
 
     place = Place("The Caverns", "Cove")
-    priced = Priced(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo, args=("index",))
+    priced = Priced(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo)

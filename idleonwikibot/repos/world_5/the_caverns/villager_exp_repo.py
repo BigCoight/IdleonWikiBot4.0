@@ -12,5 +12,5 @@ class VillagerExpRepo(SteppedRepo):
     """Each villager's EXP to finish each level, as the screen rounds it."""
 
     place = Place("The Caverns")
-    stepped = Stepped(VILLAGER_RULES, "VillagerExpREQ", slot="Villager levels",
+    stepped = Stepped(VILLAGER_RULES, "VillagerExpREQ",
                       over=VillagerRepo, args=("index",), shown="round")

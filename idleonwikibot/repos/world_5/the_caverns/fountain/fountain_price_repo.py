@@ -14,4 +14,4 @@ class FountainPriceRepo(PricedRepo):
     """Each upgrade's price by level, keyed as `FountainUpgradeRepo`."""
 
     place = Place("The Caverns", "Fountain")
-    priced = Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, args=("group", "index"))
+    priced = Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo)

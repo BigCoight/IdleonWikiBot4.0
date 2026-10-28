@@ -32,10 +32,11 @@ class RuleStep(Model):
     fact: str
     rule: str
     arguments: list[float | str]
-    #: The save slot a step sets, by the save indexes' name.
-    slot: str
+    #: The save slot a step sets: its attribute, and the numbers into it (a path names every slot under it).
+    slot_attribute: str
+    slot_path: list[int]
     #: How the screen draws the figure: the game's own ``Math`` call, by name.
     shown: str | None = None
 
     def render(self) -> str:
-        return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot}"
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"

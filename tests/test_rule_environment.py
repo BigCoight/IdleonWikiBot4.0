@@ -23,7 +23,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
-from idleonwikibot.repos._core import rule_runs
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
 from idleonwikibot.repos._core.loader import Loader
@@ -39,7 +38,7 @@ Q.load=function(){389>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAtt
 """
 
 SHOP = rules_fact(
-    "test_shop_rules", "Shop", ("Cost", "Scene", "Total", "Odd", "Points", "Once"), "the test's shop",
+    "test_shop_rules", "Shop", ("Cost", "Discount", "Scene", "Total", "Odd", "Points", "Once"), "the test's shop",
     page_inputs={"Cost": {"L": "Shop[2][t]"}, "Points": {"gambitPoints": 'Shop("Held",777,0)'}},
 )
 
@@ -124,8 +123,9 @@ class TestFormulas:
 
 
 class ShopRowRepo(Repository[CampEntry]):
-    """Three rows for the declared repository to price."""
+    """Three rows of the section the rules pick by their first argument."""
 
+    sections = ("ShopCosts",)
     place = Place("The Caverns")
 
     def build(self) -> None:
@@ -134,13 +134,13 @@ class ShopRowRepo(Repository[CampEntry]):
 
 
 class ShopPriceRepo(PricedRepo):
-    """The test's declared repository."""
+    """Priced by the rows its rule's argument picks: no fields named."""
 
     place = Place("The Caverns")
-    priced = Priced(SHOP, "Cost", over=ShopRowRepo, args=("index",))
+    priced = Priced(SHOP, "Cost", over=ShopRowRepo)
 
 
-def test_a_declared_repository_prices_every_row(tmp_build: Callable[..., Version]) -> None:
+def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_build: Callable[..., Version]) -> None:
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
     built = Loader(version).get(ShopPriceRepo)
     assert [(one.rule, one.arguments, one.input) for one in built.as_list] == [("Cost", [0], "L"), ("Cost", [1], "L"), ("Cost", [2], "L")]
@@ -148,16 +148,27 @@ def test_a_declared_repository_prices_every_row(tmp_build: Callable[..., Version
 
 
 class ShopStepRepo(SteppedRepo):
-    """The test's stepped repository: each row's cost with its level slot at each step."""
+    """Stepped by the one save slot its rule reads: no slot named."""
 
     place = Place("The Caverns")
-    stepped = Stepped(SHOP, "Cost", slot="Shop level", over=ShopRowRepo, args=("index",))
+    stepped = Stepped(SHOP, "Discount", over=ShopRowRepo, args=("index",))
 
 
-def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(rule_runs, "named_slot", lambda name: ("Shop", (2,)))
+class ShopCostStepRepo(SteppedRepo):
+    """A rule reading two save slots by number, with neither named."""
+
+    place = Place("The Caverns")
+    stepped = Stepped(SHOP, "Cost", over=ShopRowRepo, args=("index",))
+
+
+def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., Version]) -> None:
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
     series = Sampled((ShopStepRepo,), range(1, 4), offset=1).series(Source.for_version(version))
     assert [(one.key, [step.values[0] for step in one.steps]) for one in series] == [
-        ("0", [1, 2, 4]), ("1", [1, 3, 9]), ("2", [1, 4, 16])]
+        ("0", [0, 1, 2]), ("1", [0, 1, 2]), ("2", [0, 1, 2])]
 
+
+def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: Callable[..., Version]) -> None:
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    assert not Loader(version).get(ShopCostStepRepo).as_list
+    assert any("declare slot=" in one for one in version.problems_by_repository()[""])

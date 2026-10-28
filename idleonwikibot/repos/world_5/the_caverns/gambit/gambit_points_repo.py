@@ -14,4 +14,4 @@ class GambitPointsRepo(PricedRepo):
     """Each bonus by the player's Gambit Points, keyed as `GambitBonusRepo`."""
 
     place = Place("The Caverns", "Gambit")
-    priced = Priced(GAMBIT_RULES, "GambitBonuses", over=GambitBonusRepo, args=("index",), input="gambitPoints")
+    priced = Priced(GAMBIT_RULES, "GambitBonuses", over=GambitBonusRepo, input="gambitPoints")

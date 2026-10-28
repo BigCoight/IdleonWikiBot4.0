@@ -11,4 +11,4 @@ class WellOpalCostRepo(SteppedRepo):
     """The next opal's cost at each count bought, as the screen rounds it."""
 
     place = Place("The Caverns", "The Well")
-    stepped = Stepped(CAVERN_RULES, "WellOpal_cost", slot="Well opals bought", shown="round")
+    stepped = Stepped(CAVERN_RULES, "WellOpal_cost", shown="round")

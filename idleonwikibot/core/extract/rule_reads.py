@@ -30,6 +30,7 @@ from typing import cast
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
@@ -65,15 +66,25 @@ class Reads:
     terms: set[str] = field(default_factory=set)
     #: Each call's term names as the branch writes them (``Holes("GambitPts",777,0)``), by call.
     call_terms: dict[str, set[str]] = field(default_factory=dict)
+    #: Each argument that picks a row of a section: the section, and the indices before it (a
+    #: number, or an argument picking an outer row): ``i`` in ``HoleFountUPG[t][i]`` is ``("HoleFountUPG", ("t",))``.
+    indexes: dict[str, tuple[str, tuple[int | str, ...]]] = field(default_factory=dict)
+    #: The save slots read by number, by attribute and the numbers (``Holes[11][9]``; ``Holes[1][t]`` is ``(1,)``).
+    slots: set[tuple[str, tuple[int, ...]]] = field(default_factory=set)
 
     def followed(self, set_by_page: set[str]) -> set[str]:
         """The calls to store: every call but one each of whose uses is a term a page sets."""
         return {call for call in self.calls if not (call in self.call_terms and self.call_terms[call] <= set_by_page)}
 
-    def record(self) -> dict[str, list[str]]:
+    def record(self) -> dict[str, object]:
         """The kinds as the fact stores them; ``terms`` stays with the reader."""
         kinds = ("arguments", "data", "attributes", "engine", "calls", "unknown")
-        return {kind: sorted(cast(set[str], vars(self)[kind])) for kind in kinds if vars(self)[kind]}
+        found: dict[str, object] = {kind: sorted(cast(set[str], vars(self)[kind])) for kind in kinds if vars(self)[kind]}
+        if self.indexes:
+            found["indexes"] = {name: {"section": section, "path": list(path)} for name, (section, path) in sorted(self.indexes.items())}
+        if self.slots:
+            found["slots"] = [{"attribute": attribute, "path": list(path)} for attribute, path in sorted(self.slots)]
+        return found
 
 
 def _walk(node: Node) -> Iterator[Node]:
@@ -172,6 +183,11 @@ def _read(code: Node, params: tuple[str, ...], own: set[str], reads: Reads) -> N
         if attribute is not None:
             section = _section(one) if attribute == LISTS else None
             (reads.data.add(section) if section is not None else reads.attributes.add(attribute))
+            path = _numbered(one) if attribute != LISTS else ()
+            if path:
+                reads.slots.add((attribute, path))
+        if one.type == "subscript_expression":
+            _row_pick(one, params, reads)
             if one.type == "call_expression":
                 continue
         if one.type == "call_expression":
@@ -186,6 +202,57 @@ def _read(code: Node, params: tuple[str, ...], own: set[str], reads: Reads) -> N
         elif one.type == "identifier":
             _identifier(one, params, own, reads)
         stack.extend(one.named_children)
+
+
+def _index(node: Node) -> Node | None:
+    """A subscript's index, without the ``0|`` the minifier writes before a whole number."""
+    index = node.child_by_field_name("index")
+    if index is not None and index.type == "binary_expression" and nodes.own_text(index).startswith("0|"):
+        return index.child_by_field_name("right")
+    return index
+
+
+def _numbered(node: Node) -> tuple[int, ...]:
+    """The numbers a read of ``node`` is indexed by next, up to the first index that is not one."""
+    path: list[int] = []
+    while True:
+        holder = node.parent
+        while holder is not None and holder.type == "parenthesized_expression":
+            node, holder = holder, holder.parent
+        if holder is None or holder.type != "subscript_expression" or holder.child_by_field_name("object") != node:
+            return tuple(path)
+        index = _index(holder)
+        if index is None or index.type != "number" or not float(parse_number(nodes.own_text(index))).is_integer():
+            return tuple(path)
+        path.append(int(parse_number(nodes.own_text(index))))
+        node = holder
+
+
+def _row_pick(node: Node, params: tuple[str, ...], reads: Reads) -> None:
+    """Record an argument that picks a row of a section here: ``CustomLists.h.<section>[...][t]``."""
+    index = _index(node)
+    if index is None or index.type != "identifier" or nodes.own_text(index) not in params:
+        return
+    path: list[int | str] = []
+    target = node.child_by_field_name("object")
+    while target is not None and target.type in {"subscript_expression", "parenthesized_expression"}:
+        if target.type == "subscript_expression":
+            before = _index(target)
+            if before is None or before.type not in {"number", "identifier"}:
+                return
+            text = nodes.own_text(before)
+            if before.type == "identifier" and text not in params:
+                return
+            path.insert(0, int(parse_number(text)) if before.type == "number" else text)
+            target = target.child_by_field_name("object")
+        else:
+            target = target.named_children[0] if target.named_children else None
+    holder = target.child_by_field_name("object") if target is not None and target.type == "member_expression" else None
+    lists = holder.child_by_field_name("object") if holder is not None and holder.type == "member_expression" else None
+    if target is None or lists is None or _attribute(lists) != LISTS:
+        return
+    section = nodes.own_text(target.child_by_field_name("property") or target)
+    reads.indexes.setdefault(nodes.own_text(index), (section, tuple(path)))
 
 
 def _identifier(node: Node, params: tuple[str, ...], own: set[str], reads: Reads) -> None:

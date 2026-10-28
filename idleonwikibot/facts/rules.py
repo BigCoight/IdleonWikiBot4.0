@@ -22,7 +22,22 @@ from idleonwikibot.core.logic.rule_environment import Environment, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models._core.base import Model
 
-__all__ = ["GameRule", "RuleBranch", "RuleReads", "RuleRefused", "Rules"]
+__all__ = ["GameRule", "RuleBranch", "RuleReads", "RuleRefused", "Rules", "SaveSlot", "SectionPick"]
+
+
+class SectionPick(Model):
+    """A row of a section an argument picks: the section, and the indices before it (a number, or
+    another argument picking an outer row)."""
+
+    section: str
+    path: list[int | str] = []
+
+
+class SaveSlot(Model):
+    """A save slot a rule reads by number: the attribute and the numbers, outermost first."""
+
+    attribute: str
+    path: list[int]
 
 
 class RuleReads(Model):
@@ -39,6 +54,10 @@ class RuleReads(Model):
     calls: list[str] = []
     #: Anything else: refused by the runner where it reaches one.
     unknown: list[str] = []
+    #: Each argument that picks a row of a section, by the argument.
+    indexes: dict[str, SectionPick] = {}
+    #: The save slots read by number.
+    slots: list[SaveSlot] = []
 
 
 class RuleBranch(Model):

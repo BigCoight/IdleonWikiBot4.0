@@ -314,9 +314,9 @@ What the package already holds, by need. Search this before writing a helper: a 
 
 ## Declared repositories
 
-- class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key
-- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``: its arguments are the row's ``args`` fields, in order
-- class `Stepped` (`repos._core.declared`): A rule run with the save slot the save indexes name ``slot`` at a step; how far is the page's
+- class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
+- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
+- class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 
