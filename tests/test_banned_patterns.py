@@ -94,6 +94,19 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         ("core/", "facts/"),
         "read the model's typed field; a field a model lacks is added to the model",
     ),
+    (
+        "Any",
+        r"[\[,(:|]\s*Any\b|\bAny\s*[\],|)]|->\s*Any\b|^\s*from typing import .*\bAny\b",
+        (),
+        "a real type: the model, a Protocol, a TypeVar or a union of the types it holds; never `object`, a cast "
+        "or a dict of anything in its place (the maintainer, 2026-10-28: there is no need for Any)",
+    ),
+    (
+        "cast",
+        r"\bcast\(",
+        (),
+        "type the value where it is made; a cast hides a wrong type instead of fixing it",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.
