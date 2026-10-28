@@ -1,10 +1,18 @@
-# Task W111 — The one-fact shapes rewritten as patterns
+# Task W111 — Facts in their places, and the one-fact shapes rewritten as patterns
 
 **Model:** Opus · **Effort:** high · **Size:** L
 
 GOAL: every fact under `idleonwikibot/facts/shapes/one/` is read through the shapes library's patterns and holes, not a hand reader moved into a class. No fact refuses less than it did, no reader looks a fixed number of bytes ahead where the code's structure can place it, and no slot of the game's lists is typed where it can be read.
 
 RULES: [`standards/merge_review.md`](../standards/merge_review.md) (including "How a worker tests"); `.claude/rules/facts.md`; [`context/decisions/declarative-facts.md`](../context/decisions/declarative-facts.md) (W107's record: no exception list); [`context/decisions/manageable-code.md`](../context/decisions/manageable-code.md).
+
+## Resuming (the maintainer, 2026-10-28)
+
+Continue on `task-W111` in `../wt-W111`; read `.claude/handoff/W111.md` there first (20 of 29 readers declared and proven; the rest listed). `main` has since gained W114 (rule facts declare their reads, `page_inputs`, `rule_calls`; rules run through `GameRule.at`), the guards (no game code in strings, no hand-fed rules, `round`/`or ""`, `getattr`, `Any`, `cast` outside the allowed modules; per-file counts only shrink; the commit hook runs them; never `--no-verify`) and the `check` command. Three stages, each merged on its own:
+
+1. **Merge `main`, and send READY for the readers already declared.** Settle the conflicts with W114's rule facts; re-prove the 20 against `main`'s facts-only (1.24, 1.22, 1.00) with the listed corrections only.
+2. **Facts in their places** (a restructure, merged alone). `facts/` still has the old layout (`world1`…`world7`, `misc`, `enemy`, `item`, `arcade`, `weeklyboss`); none of its 274 fact files declares a place. Each fact declares its `place` (the system whose code it reads, from `overrides/layout/places.toml`; a fact several places read sits in their shared folder), `move-places` moves the files and rewrites every import, and the place check (`tests/test_move_places.py` and the module-at-its-place test) covers `facts/`. `facts/shapes/` stays (the library); `shapes/one/` readers move to their fact's place until rewritten. Proof: facts-only byte-identical on 1.24, 1.22 and 1.00, and every fact name unchanged, so the histories stand.
+3. **The rest of this brief**: the 9 readers left, the copied helpers and docstrings, the slot constants, the byte windows, the four long files.
 
 Measured at W107's merge (2026-10-28), to be re-measured before starting:
 
@@ -23,7 +31,7 @@ PROOF: a restructure, proven by identical output. `facts-only` on 1.24, 1.22 and
 
 READ: `.claude/handoff/W107.md` (git history: `git show df4c945a6:.claude/handoff/W107.md`); `context/decisions/declarative-facts.md`; `docs/library.md` (the shapes section); `facts/shapes/` (`holes.py`, `links.py`, `anchors.py`, `gathered.py`, `composite.py`, `dispatch.py`, `drawn.py`); `.claude/logs/README.md`.
 
-TOUCH: `idleonwikibot/facts/**`, `idleonwikibot/core/logic/canonical*.py` (the renaming fix only), the facts' tests, `tests/test_file_sizes.py` (rows leave), `docs/`.
+TOUCH: `idleonwikibot/facts/**` (and every import of a moved fact), `core/tools/move_places/`, the place tests,, `idleonwikibot/core/logic/canonical*.py` (the renaming fix only), the facts' tests, `tests/test_file_sizes.py` (rows leave), `docs/`.
 
 NOT: subjects, repositories, models (W102); `core/` beyond the canonical fix (W106); the test-file splits (W109).
 
