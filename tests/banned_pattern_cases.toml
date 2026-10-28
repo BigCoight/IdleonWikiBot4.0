@@ -619,7 +619,6 @@
 "core/wiki/client.py" = 4
 "core/wiki/columns.py" = 19
 "core/wiki/draft_guess.py" = 12
-"core/wiki/draft_rows.py" = 3
 "core/wiki/draft_schema.py" = 5
 "core/wiki/draft_source.py" = 4
 "core/wiki/effect_notes.py" = 3
