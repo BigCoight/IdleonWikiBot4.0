@@ -15,7 +15,11 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.logic.rule_environment import Environment, EnvironmentRunner
+from idleonwikibot.core.logic.rule_environment import (
+    Environment,
+    EnvironmentRunner,
+    GameValue,
+)
 from idleonwikibot.core.logic.run_rule import (
     BLOCK,
     RuleRefused,
@@ -29,14 +33,14 @@ from idleonwikibot.facts.rules import GameRule
 class PricedWriter(RuleWriter):
     """One row's rule, written with the page's input as ``variable``."""
 
-    def __init__(self, rule: GameRule, arguments: Sequence[object], environment: Environment, variable: str = "L") -> None:
+    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> None:
         if variable not in rule.page_inputs:
             raise RuleRefused(f"{rule.name} declares no page input {variable!r}")
         super().__init__(rule, arguments, as_code(rule.page_inputs[variable]), {})
         self.environment = environment
         self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment)
         #: The game's scratch maps, shared with the rules this one calls.
-        self.scratch: dict[str, object] = self.runner.scratch
+        self.scratch: dict[str, GameValue] = self.runner.scratch
         self.variable = variable
 
     def call(self, node: Node) -> str:
@@ -84,7 +88,7 @@ def as_code(term: str) -> str:
     return f"m.{BLOCK}{term}" if "(" in term and head.isidentifier() else term
 
 
-def priced(rule: GameRule, arguments: Sequence[object], environment: Environment, variable: str = "L") -> RuleCost:
+def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> RuleCost:
     """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name.
 
     Raises:

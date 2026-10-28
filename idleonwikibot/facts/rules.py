@@ -18,7 +18,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from idleonwikibot.core.logic.rule_environment import Environment, run_branch
+from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models._core.base import Model
 
@@ -131,7 +131,7 @@ class GameRule:
     #: The terms a page sets, by the page's name for each.
     page_inputs: Mapping[str, str] = field(default_factory=dict)
 
-    def at(self, environment: Environment, *arguments: object, **page: object) -> float:
+    def at(self, environment: Environment, *arguments: GameValue, **page: GameValue) -> float:
         """The rule's value for these arguments in ``environment``, with the page's inputs by name.
 
         Every term comes from the environment (the build, the fresh-account profile, the rules

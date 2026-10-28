@@ -15,7 +15,12 @@ import pytest
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
-from idleonwikibot.core.logic.rule_environment import Build, Environment, build_profile
+from idleonwikibot.core.logic.rule_environment import (
+    Build,
+    Environment,
+    GameValue,
+    build_profile,
+)
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.core.wiki.sampled import Sampled
@@ -46,7 +51,7 @@ SHOP = rules_fact(
 #: The test's call store: the branches the shop's rules call, as ``rule_calls`` holds them.
 CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP,)), gives=RuleCalls)
 
-SECTIONS = {"ShopCosts": [2, 3, 4]}
+SECTIONS: dict[str, GameValue] = {"ShopCosts": [2, 3, 4]}
 
 
 def _read(*facts: Fact[Any]) -> dict[str, Any]:

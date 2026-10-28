@@ -24,15 +24,14 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
-from types import SimpleNamespace
-from typing import cast
 
-from tree_sitter import Node, Tree
+from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.locate import Definition, Rooted, find_definitions
 from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
@@ -76,15 +75,27 @@ class Reads:
         """The calls to store: every call but one each of whose uses is a term a page sets."""
         return {call for call in self.calls if not (call in self.call_terms and self.call_terms[call] <= set_by_page)}
 
-    def record(self) -> dict[str, object]:
+    def record(self) -> dict[str, Json]:
         """The kinds as the fact stores them; ``terms`` stays with the reader."""
-        kinds = ("arguments", "data", "attributes", "engine", "calls", "unknown")
-        found: dict[str, object] = {kind: sorted(cast(set[str], vars(self)[kind])) for kind in kinds if vars(self)[kind]}
+        kinds = {"arguments": self.arguments, "data": self.data, "attributes": self.attributes,
+                 "engine": self.engine, "calls": self.calls, "unknown": self.unknown}
+        found: dict[str, Json] = {kind: _listed(held) for kind, held in kinds.items() if held}
         if self.indexes:
-            found["indexes"] = {name: {"section": section, "path": list(path)} for name, (section, path) in sorted(self.indexes.items())}
+            found["indexes"] = {name: {"section": section, "path": [*path]} for name, (section, path) in sorted(self.indexes.items())}
         if self.slots:
-            found["slots"] = [{"attribute": attribute, "path": list(path)} for attribute, path in sorted(self.slots)]
+            found["slots"] = [{"attribute": attribute, "path": [*path]} for attribute, path in sorted(self.slots)]
         return found
+
+
+def _listed(held: set[str]) -> list[Json]:
+    return [*sorted(held)]
+
+
+@dataclass(frozen=True, slots=True)
+class RootOf:
+    """A node's own tree root, as the definition finders read a tree (:class:`core.extract.locate.Rooted`)."""
+
+    root_node: Node
 
 
 def _walk(node: Node) -> Iterator[Node]:
@@ -297,7 +308,7 @@ def bundle_of(node: Node, source: bytes) -> Bundle:
     key = (id(source), len(source))
     if key not in _BUNDLES:
         _BUNDLES.clear()
-        tree = cast(Tree, SimpleNamespace(root_node=root))
+        tree = RootOf(root)
         branches: dict[str, Branch] = {}
         for name, found in dispatch_by_function(tree, source).items():
             for branch in found.taken:
@@ -306,7 +317,7 @@ def bundle_of(node: Node, source: bytes) -> Bundle:
     return _BUNDLES[key]
 
 
-def forwards(tree: Tree) -> dict[str, str]:
+def forwards(tree: Rooted) -> dict[str, str]:
     """Each dispatch whose last arm hands its own key and arguments to another block, by name."""
     found: dict[str, str] = {}
     for definition in find_definitions(tree):
@@ -351,8 +362,8 @@ def branch_reads(branch: Branch) -> Reads:
 
 
 def called_branches(
-    calls: set[str], bundle: Bundle, rule_of: Callable[[Branch], dict[str, object]]
-) -> tuple[dict[str, object], list[str]]:
+    calls: set[str], bundle: Bundle, rule_of: Callable[[Branch], dict[str, Json]]
+) -> tuple[dict[str, Json], list[str]]:
     """Every branch of ``calls``, and those they call, each as ``rule_of(branch)`` gives it.
 
     Returns:
@@ -360,7 +371,7 @@ def called_branches(
         at run time, a block the walker refuses, a function returning nothing); the runner refuses
         those where it reaches one.
     """
-    stored: dict[str, object] = {}
+    stored: dict[str, Json] = {}
     missing: list[str] = []
     todo = sorted(calls)
     while todo:

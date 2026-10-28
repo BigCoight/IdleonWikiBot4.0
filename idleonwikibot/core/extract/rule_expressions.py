@@ -32,6 +32,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import rule_reads
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.rules import Rules
@@ -147,10 +148,10 @@ class RulesRead:
     page_inputs: tuple[tuple[str, str, str], ...] = ()
 
     def __call__(self, body: Node, source: bytes) -> Record:
-        rules: dict[str, object] = {}
+        rules: dict[str, Json] = {}
         for branch in self.branches(body, source):
             found = rule_reads.branch_reads(branch)
-            rule: dict[str, object] = {**rule_of_branch(branch, source), "reads": found.record()}
+            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": found.record()}
             self._check_inputs(branch.key, found, rule)
             rules[branch.key] = rule
         return {"block": self.block, "rules": rules}
@@ -159,14 +160,15 @@ class RulesRead:
         """The terms a page sets for the branch ``key``."""
         return {term for at, _name, term in self.page_inputs if at == key}
 
-    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, object]) -> None:
+    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, Json]) -> None:
         """Store the page inputs declared for ``key``, refusing one the rule does not read."""
         inputs = {name: term for at, name, term in self.page_inputs if at == key}
         unread = sorted(term for term in inputs.values() if term not in found.terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
         if inputs:
-            rule["page_inputs"] = inputs
+            stored: dict[str, Json] = {**inputs}
+            rule["page_inputs"] = stored
 
     def branches(self, body: Node, source: bytes) -> list[Branch]:
         """Each branch the fact captures, in the order of ``keys``.

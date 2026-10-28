@@ -16,6 +16,7 @@ from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
+    GameValue,
     Path,
     build_profile,
 )
@@ -40,7 +41,7 @@ class ReadsFacts(Protocol):
     def fact[M: BaseModel](self, fact: Fact[M]) -> M | None: ...
 
 
-def environment(repository: ReadsFacts, slots: Mapping[str, object] | None = None) -> Environment:
+def environment(repository: ReadsFacts, slots: Mapping[str, int] | None = None) -> Environment:
     """``repository``'s build as a rule reads it, with each named save slot set (``{"Well opals bought": 3}``).
 
     Raises:
@@ -58,6 +59,6 @@ def environment(repository: ReadsFacts, slots: Mapping[str, object] | None = Non
     return Environment(build, calls={} if called is None else called.calls, slots=named_slots(slots or {}))
 
 
-def named_slots(slots: Mapping[str, object]) -> dict[tuple[str, Path], object]:
+def named_slots(slots: Mapping[str, int]) -> dict[tuple[str, Path], GameValue]:
     """Save slots by the save indexes' names, as the environment takes them."""
     return {named_slot(name): value for name, value in slots.items()}

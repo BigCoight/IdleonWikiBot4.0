@@ -185,7 +185,7 @@ class PricedRepo(_Declared[RulePrice]):
 
     priced: ClassVar[Priced]
 
-    def __init_subclass__(cls, **kwargs: object) -> None:
+    def __init_subclass__(cls) -> None:
         super().__init_subclass__()
         _wire(cls, cls.priced.over)
 
@@ -208,7 +208,7 @@ class SteppedRepo(_Declared[RuleStep]):
     #: The build's environment, made on the first step a page asks for.
     _built: Environment | None = None
 
-    def __init_subclass__(cls, **kwargs: object) -> None:
+    def __init_subclass__(cls) -> None:
         super().__init_subclass__()
         _wire(cls, cls.stepped.over)
 
