@@ -44,13 +44,15 @@ def _step(label: str, command: list[str]) -> bool:
 
 def run(args: argparse.Namespace) -> int:
     started = time.perf_counter()
-    files = list(args.files) or affected.changed_files(args.base)
+    named: list[str] = [str(one) for one in args.files]
+    files: list[str] = named or affected.changed_files(str(args.base))
     python = [one for one in files if one.endswith(".py")]
     print(f"{len(files)} changed files, {len(python)} Python")
     passed = True
     if python:
         passed &= _step("ruff", ["ruff", "check", *python])
         passed &= _step("mypy", ["mypy", *python])
+        passed &= _step("Any types", ["idleonwikibot.core.tools.checks.any_types", *python])
     guards = precommit.guard_files()
     tests = [] if args.no_tests else [one for one in affected.tests_reaching(files) if one not in guards]
     print(f"tests: the guard suite ({len(guards)} files) and {len(tests)} files the change reaches")
