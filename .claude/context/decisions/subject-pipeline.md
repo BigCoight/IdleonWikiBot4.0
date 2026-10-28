@@ -18,7 +18,8 @@ A subject file holds only:
 - its `place`;
 - `Table`, `Keyed` and `Values` declarations, each over a repository or a `Sampled` source, with `key=`, `group=`, `under=`, `where=`, `order="<field>"`, `names={...}` and `Join(..., on=)`;
 - `Sampled(...)` sources at module level: the bot's range over a rule, with the screen's rounding as `shown=`;
-- the bot's own bounds as `bot_parameter` (the rows a page lists);
+- the rows a page lists, only where the game has no end, as a page option with its own reason (`rows=Rows(1, 18, why="Module:Caverns lists the first 18 opals")`). A count the game holds is read (a repository's length); a cap it sets is a fact (`pending` until read). No two typed values share a reason (`tests/test_reasons_are_specific.py`);
+- its imports: its places' indexes (`repos/<area>/<system>/index.py`, every repository at that place) and the declarations (`from idleonwikibot.core.wiki import declare as d`), a handful of lines;
 - a `Shown` row only for a column that is purely display, built from the repository row's typed fields.
 
 A subject never holds, and the shape check fails on:
