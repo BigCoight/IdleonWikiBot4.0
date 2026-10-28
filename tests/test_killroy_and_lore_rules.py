@@ -133,7 +133,7 @@ def test_a_shop_with_no_tier_click_is_refused() -> None:
 
 
 ROOM_CHOICE = (
-    "killroy:function(){if(f()&&(this._dummynumber=Math.round(c.getMouseX()/112),"
+    "_event_killroy:function(){if(f()&&(this._dummynumber=Math.round(c.getMouseX()/112),"
     f"1==this._GenINFO[68]&&(c.asNumber({OLA}[108])>=Math.pow(2*this._dummynumber,"
     "Math.min(this._dummynumber,2))||0==this._dummynumber)"
     f'&&this._dummynumber<Math.round(3+c.asNumber({GA}("Dream")[4]))&&0<=this._dummynumber))'

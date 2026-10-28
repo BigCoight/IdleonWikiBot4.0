@@ -67,6 +67,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `limit_nodes` (`facts.shapes.chain`): The numbers the chain's input is compared against, as the code writes them, in the order written
 - class `Reached` (`facts.shapes.chances`): ``{"chance": ..., **marks}``: the chance the code is reached through the tests on its left in ``&&`` chains and the conditionals it is an arm of, up to the statement it runs in
 - class `Beside` (`facts.shapes.chances`): The holes of the first match of ``pattern`` in the parenthesised run the code sits in; each None where it holds none
+- class `Next` (`facts.shapes.chances`): The part of the ``&&`` chain this code is a test in that runs once it passes (``a && test && next && ...``), read by ``hole``; ``absent`` where the code is no test of a chain, or its last part
 - class `Behaviour` (`facts.shapes.collect`): Group by the behaviour class a match sits in, named without ``prefix``; a match in no class of that prefix is no entry
 - class `Method` (`facts.shapes.collect`): Group by the ``<behaviour>.<method>`` holding a match, or the block's name where no behaviour does (:func:`core.extract.code_literals.place_of`)
 - class `Entry` (`facts.shapes.collect`): One match: where it is, what its holes read, and the group it is in
@@ -98,7 +99,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Indexes` (`facts.shapes.gathered`): A subscript of ``of``, read as the numbers it indexes by, outermost first: ``StampLevel[0][22]`` with ``of="StampLevel"`` reads ``[0.0, 22.0]``
 - class `Spelled` (`facts.shapes.gathered`): A number the code writes as a string: ``"0.08"`` reads ``0.08``
 - class `Parts` (`facts.shapes.gathered`): A test of parts joined by ``joined`` (``||`` or ``&&``), each read by ``pattern``'s one hole, as the list of their values in the code's order: ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType`` reads ``["a", "b"]``
-- class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``
+- class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``; with ``number``, the number alone, ``7``
 - class `Preceding` (`facts.shapes.grants`): The code run before this code in its own sequence or block, as one run, read by ``hole``; nothing before it reads as an empty run
 - class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
 - class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
@@ -129,6 +130,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Readings` (`facts.shapes.inside`): The code read by each of ``holes``, as one mapping in their order, the mapping each hole ``spread`` names laid in
 - class `Handed` (`facts.shapes.inside`): The hole's code handed, as the bundle's syntax, to ``reader`` -- a reader of the extraction library called ``reader(code, behaviour, source)`` with the prototype of the behaviour ``behaviour`` names: a reading the shapes do not hold, kept where it is
 - class `Items` (`facts.shapes.inside`): Each item of a run (a block, a sequence, or the code alone) read by ``hole``, as a list in order; with ``skip``, an item it refuses is left out
+- class `Total` (`facts.shapes.inside`): The sum of the numbers ``hole`` reads (a list of them, or one): a count the code raises in several places, ``+ 1`` in one and ``+ 2`` in another reading 3
+- class `NotEmpty` (`facts.shapes.inside`): What ``hole`` reads, refused where none of its values holds anything (each a zero, an empty list or None): code that pays out, told from code beside it that pays nothing
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record
@@ -195,6 +198,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `box_of` (`facts.shapes.payouts`): ``{"item": …}`` for a literal item, ``{"item_from": "Event_BoxDrop"}`` for the event's box by name
 - class `ServerPayout` (`facts.shapes.payouts`): What code pays out of a server string's fields, each amount as the code writes it with every read of a field shown ``<server>[n]``: ``{"drops": [{item or item_from or item_computed, "quantity", "times"}], "raises": {slot: amount}}``
 - class `Box` (`facts.shapes.payouts`): An item the code drops, as :func:`box_of` names it: ``{"item": ...}`` or ``{"item_from": "Event_BoxDrop"}``; anything else refuses
+- class `DrawnDrops` (`facts.shapes.payouts`): What code drops through the draws and tests above each drop, as ``[{"item", "item_rule", "share", "when"}]`` in the code's order: each call of ``_customBlock_<block>``, its ``share`` the product of the draws it is an arm of (``.5 > c.randomFloat() ? a : b`` gives each half), ``when`` the nearest other test it runs under, as written (``!(test)`` in an alternative)
 - class `Found` (`facts.shapes.pieces`): One piece's match: where it is and what its holes read
 - class `PieceRefused` (`facts.shapes.pieces`): A piece that matches nowhere, with the candidate that came closest
 - class `Each` (`facts.shapes.pieces`): A piece matched ``least`` times or more: each hole is the list of its values
@@ -224,6 +228,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `ArgumentRule` (`facts.shapes.rules`): One argument of the one call a test written with ``runs`` makes (``1 == randomInt(low, high)``): rules that are one draw's arguments
 - class `RuleSet` (`facts.shapes.rules`): A fact's rules by name: ``{"block": block, "rules": {name: rule}}``
 - class `Returned` (`facts.shapes.rules`): What the branch of ``_customBlock_<block>`` keyed by this string returns, read by ``hole``: ``Thingies("W7sumfightsunlocked", 0, 0)``'s key reads 18 where the block holds ``if ("W7sumfightsunlocked" == e) return 18``
+- class `BranchReaders` (`facts.shapes.rules`): Every function reading the branch ``key`` of ``_customBlock_<block>`` outside the behaviour ``outside`` names (the screen that prints it), with the term around each call, as :func:`core.extract.rule_readers.readers` reads them
 - class `BranchOf` (`facts.shapes.run`): The branch ``key`` of the dispatch function the fact is pointed at
 - class `Count` (`facts.shapes.run`): The inputs ``0`` to ``n - 1``, ``n`` the whole number a branch returns
 - class `Outcome` (`facts.shapes.run`): One run: the inputs it was given, in order, and the value it gave
@@ -245,6 +250,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Folded` (`facts.shapes.texts`): The value of code built from literals alone, as the evaluator folds it (``"a" + "b"`` is ``"ab"``); None where it reads anything else
 - class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name` names it -- in order; None unless it holds both, or where a part is neither
 - class `MemberNames` (`facts.shapes.texts`): The names of every member the code reads whose name starts with ``prefix``, of any object, sorted: the lists a text reads (``this._DeadDialogue[...]``)
+- class `Term` (`facts.shapes.texts`): The term the code reads, as :func:`core.logic.run_rule.term_name` names it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``, ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
 - class `Trace` (`facts.shapes.trace`): One fact on one build
