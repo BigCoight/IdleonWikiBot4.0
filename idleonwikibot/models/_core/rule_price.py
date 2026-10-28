@@ -1,4 +1,4 @@
-"""A rule's value on a row, as a declared repository holds it: the rule named, never restated."""
+"""A rule on a repository's row, named, never restated: the writer and the page's range run it."""
 
 from __future__ import annotations
 
@@ -18,20 +18,24 @@ class RulePrice(Model):
     arguments: list[float | str]
     #: The page's input the formula is written in (``L``, ``gambitPoints``).
     input: str
-    #: The rule's value with the input at its start (the first level's price, no points yet).
-    first: float
 
     def render(self) -> str:
-        return f"{self.fact}.{self.rule}{tuple(self.arguments)} = {self.first:g}"
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"
 
 
 class RuleStep(Model):
-    """A rule's value with one save slot at one step (the well's opals bought, a villager's level)."""
+    """A row's rule run with one save slot at a step (the well's opals bought, a villager's level).
 
+    How far a page lists the steps is the page's; the repository holds only the rule and the slot.
+    """
+
+    fact: str
+    rule: str
     arguments: list[float | str]
-    step: int
-    #: As the screen draws it, where the declaration says how.
-    value: float
+    #: The save slot a step sets, by the save indexes' name.
+    slot: str
+    #: How the screen draws the figure: the game's own ``Math`` call, by name.
+    shown: str | None = None
 
     def render(self) -> str:
-        return f"{tuple(self.arguments)} at {self.step}: {self.value:g}"
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot}"

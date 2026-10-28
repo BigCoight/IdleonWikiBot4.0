@@ -18,16 +18,13 @@ from dataclasses import dataclass
 from typing import ClassVar, Literal, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.core.logic.rule_environment import Environment
 from idleonwikibot.core.logic.run_rule import MATH, RuleRefused
 from idleonwikibot.facts.rules import GameRule, Rules
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.rule_price import RulePrice, RuleStep
-from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.rule_runs import environment, named_slots
-
-#: The page input a priced row's first value is read at: the first level, no points yet.
-FIRST = bot_parameter(0, why="where a priced row's own value is read: the input's start, level 0")
 
 #: How a screen draws a rule's figure: the game's own ``Math`` call, by name.
 Shown = Literal["round", "floor", "ceil"]
@@ -56,7 +53,7 @@ class Priced:
 
 @dataclass(frozen=True, slots=True)
 class Stepped:
-    """A rule run at each of ``steps``, with the save slot the save indexes name ``slot`` at the step.
+    """A rule run with the save slot the save indexes name ``slot`` at a step; how far is the page's.
 
     With ``over``, the rule runs for each of its rows, its arguments the row's ``args`` fields.
     """
@@ -64,7 +61,6 @@ class Stepped:
     fact: Fact[Rules]
     rule: str
     slot: str
-    steps: range
     over: type | None = None
     args: tuple[str, ...] = ()
     shown: Shown | None = None
@@ -131,12 +127,9 @@ class PricedRepo(_Declared[RulePrice]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
-        built = environment(self)
 
         def add(key: str, arguments: list[float | str]) -> None:
-            first = rule.at(built, *arguments, **{declared.input: FIRST})
-            self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=arguments,
-                                    input=declared.input, first=first))
+            self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=arguments, input=declared.input))
 
         self.each(rule, declared.args, True, add)
 
@@ -145,6 +138,8 @@ class SteppedRepo(_Declared[RuleStep]):
     """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)."""
 
     stepped: ClassVar[Stepped]
+    #: The build's environment, made on the first step a page asks for.
+    _built: Environment | None = None
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__()
@@ -155,12 +150,23 @@ class SteppedRepo(_Declared[RuleStep]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
-        built = environment(self)
-        shown = MATH[declared.shown] if declared.shown is not None else float
 
         def add(key: str, arguments: list[float | str]) -> None:
-            for step in declared.steps:
-                value = rule.at(built.with_slots(named_slots({declared.slot: step})), *arguments)
-                self.add(f"{key}:{step}" if key else str(step), RuleStep(arguments=arguments, step=step, value=shown(value)))
+            self.add(key or declared.rule, RuleStep(fact=declared.fact.name, rule=declared.rule, arguments=arguments,
+                                                    slot=declared.slot, shown=declared.shown))
 
         self.each(rule, declared.args, declared.over is not None, add)
+
+    def value_at(self, row: RuleStep, step: int) -> float:
+        """``row``'s rule with its slot at ``step``, as the screen draws it.
+
+        Raises:
+            RuleRefused: If the rule reads a term no kind answers.
+        """
+        rule = self.rule(self.stepped.fact, self.stepped.rule)
+        if rule is None:
+            raise RuleRefused(f"{self.stepped.fact.name} is missing from this build")
+        if self._built is None:
+            self._built = environment(self)
+        value = rule.at(self._built.with_slots(named_slots({row.slot: step})), *row.arguments)
+        return MATH[self.stepped.shown](value) if self.stepped.shown is not None else value

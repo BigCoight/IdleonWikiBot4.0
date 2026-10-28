@@ -18,11 +18,14 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.core.logic.rule_environment import Build, Environment, build_profile
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.rule_pricing import priced
+from idleonwikibot.core.wiki.sampled import Sampled
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
+from idleonwikibot.repos._core import rule_runs
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.version import Version
@@ -140,6 +143,21 @@ class ShopPriceRepo(PricedRepo):
 def test_a_declared_repository_prices_every_row(tmp_build: Callable[..., Version]) -> None:
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
     built = Loader(version).get(ShopPriceRepo)
-    assert [(one.arguments, one.first, one.input) for one in built.as_list] == [([0], 1, "L"), ([1], 1, "L"), ([2], 1, "L")]
+    assert [(one.rule, one.arguments, one.input) for one in built.as_list] == [("Cost", [0], "L"), ("Cost", [1], "L"), ("Cost", [2], "L")]
     assert not version.problems_by_repository()
+
+
+class ShopStepRepo(SteppedRepo):
+    """The test's stepped repository: each row's cost with its level slot at each step."""
+
+    place = Place("The Caverns")
+    stepped = Stepped(SHOP, "Cost", slot="Shop level", over=ShopRowRepo, args=("index",))
+
+
+def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rule_runs, "named_slot", lambda name: ("Shop", (2,)))
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    series = Sampled((ShopStepRepo,), range(1, 4), offset=1).series(Source.for_version(version))
+    assert [(one.key, [step.values[0] for step in one.steps]) for one in series] == [
+        ("0", [1, 2, 4]), ("1", [1, 3, 9]), ("2", [1, 4, 16])]
 
