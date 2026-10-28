@@ -1,0 +1,61 @@
+"""The environment a repository's rules run in: its build, the fresh-account profile, and the save
+slots a page names.
+
+A repository runs a rule with :meth:`facts.rules.GameRule.at` over :func:`environment`, and passes
+only the page's inputs; nothing else is bound by hand (``context/decisions/rule-environment.md``).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Protocol
+
+from pydantic import BaseModel
+
+from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.core.logic.rule_environment import (
+    Build,
+    Environment,
+    Path,
+    build_profile,
+)
+from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
+from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
+from idleonwikibot.repos._core.version import Version
+
+#: The build's scene list, as the extract writes it.
+SCENES = "_scenes"
+
+#: The save-container verdict for an attribute the game recomputes rather than saves.
+CACHE = "cache"
+
+
+class ReadsFacts(Protocol):
+    """What the environment reads of a repository: its build, and the facts it reads."""
+
+    @property
+    def version(self) -> Version: ...
+
+    def fact[M: BaseModel](self, fact: Fact[M]) -> M | None: ...
+
+
+def environment(repository: ReadsFacts, slots: Mapping[str, object] | None = None) -> Environment:
+    """``repository``'s build as a rule reads it, with each named save slot set (``{"Well opals bought": 3}``).
+
+    Raises:
+        KeyError: If a slot name is no single slot's.
+    """
+    version = repository.version
+    updates = repository.fact(ONE_TIME_UPDATES)
+    scenes = [str(scene["name"]) for scene in version.section(SCENES)] if version.has_section(SCENES) else []
+    build = Build(
+        section=version.section,
+        scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),
+        profile=build_profile(None if updates is None else updates.after_load, scenes),
+    )
+    return Environment(build, slots=named_slots(slots or {}))
+
+
+def named_slots(slots: Mapping[str, object]) -> dict[tuple[str, Path], object]:
+    """Save slots by the save indexes' names, as the environment takes them."""
+    return {named_slot(name): value for name, value in slots.items()}

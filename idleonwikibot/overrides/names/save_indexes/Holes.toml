@@ -221,3 +221,91 @@ name = "Study levels"
 verdict = "proposed"
 source = "idleon-efficiency"
 evidence = "`study.level = holeData[26][study.index]`, data/domain/world-5/hole/hole.tsx:816."
+
+[[entry]]
+container = "Holes"
+path = [11, 1]
+name = "Mining cavern layers cleared"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MotherlodeEffBase`: `Math.pow(1.8, 1 + Holes[11][Math.round(1 + 2 * t)])` at `t = 0`, the first cavern `HolesInfo[25]` labels (\"Mining_Efficency_needed:\"); TotalOreREQ reads the same slot as `2.2 ** (1 + Holes[11][Math.round(1 + 2 * t)])`."
+
+[[entry]]
+container = "Holes"
+path = [11, 3]
+name = "Catching cavern layers cleared"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MotherlodeEffBase`: `Math.pow(1.8, 1 + Holes[11][Math.round(1 + 2 * t)])` at `t = 1`, the second cavern `HolesInfo[25]` labels (\"Catching_Efficency_needed:\")."
+
+[[entry]]
+container = "Holes"
+path = [11, 5]
+name = "Choppin cavern layers cleared"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MotherlodeEffBase`: `Math.pow(1.8, 1 + Holes[11][Math.round(1 + 2 * t)])` at `t = 2`, the third cavern `HolesInfo[25]` labels (\"Choppin'_Efficency_needed:\")."
+
+[[entry]]
+container = "Holes"
+path = [11, 7]
+name = "Fishing cavern layers cleared"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MotherlodeEffBase`: `Math.pow(1.8, 1 + Holes[11][Math.round(1 + 2 * t)])` at `t = 3`, the fourth cavern `HolesInfo[25]` labels (\"Fishing_Efficency_needed:\")."
+
+[[entry]]
+container = "Holes"
+path = [11, 9]
+name = "Well opals bought"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.WellOpal_cost`: `(1 + (3 * Holes[11][9] + Holes[11][9] ** 2)) * (3.5 + Holes[11][9] / 10) ** Holes[11][9]`: the next opal's gravel cost grows with it."
+
+[[entry]]
+container = "Holes"
+path = [7, 2]
+name = "Dawg Den opals earned"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.HoundNextOpalScoreReq`: `12 * (150 + (30 + Holes[7][2]) * Holes[7][2]) * 1.5 ** Holes[7][2]`: the score the next opal needs grows with it."
+
+[[entry]]
+container = "Holes"
+path = [18, 3]
+name = "Bell second method pings"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.BellEXPreq`: `(10 + (10 * Holes[18][3] + Holes[18][3] ** 2.5)) * 1.75 ** Holes[18][3]` at `t = 1`: the next ping's cost grows with it."
+
+[[entry]]
+container = "Holes"
+path = [11, 26]
+name = "Gloomie opals earned"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MushKillsLeft`: `5e3 * 3.4 ** Holes[11][26] - Holes[11][27]`; MonarchHP reads it as `1e11 * 7.5 ** Holes[11][26]`."
+
+[[entry]]
+container = "Holes"
+path = [11, 27]
+name = "Gloomie kills toward the next opal"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.MushKillsLeft`: `Math.max(0, 5e3 * 3.4 ** Holes[11][26] - Holes[11][27])`: the kills left are the target less it."
+
+[[entry]]
+container = "Holes"
+path = [11, 20]
+name = "Harp notes bought"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.HarpNewNote_Cost`: `150 * (1 + Holes[11][20]) ** 1.5 * 4.5 ** Holes[11][20]`: the next note's cost grows with it."
+
+[[entry]]
+container = "Holes"
+path = [12]
+name = "Amplifier levels"
+verdict = "proposed"
+source = "rule"
+evidence = "`Holes.AmpMulti`: `(11 * Holes[12][0] + (9 * Holes[12][1] + ... + 7 * Holes[12][7])) / 100 + 1`: each amplifier's level, times its score per level; `AmpDebuff` reads `Holes[12][t]` as amplifier `t`'s level."

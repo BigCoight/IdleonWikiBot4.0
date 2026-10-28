@@ -34,6 +34,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
     "Parse-tree nodes and code literals": ("core/extract/nodes.py", "core/extract/code_literals.py"),
     "Fact shapes": ("facts/shapes",),
     "Rules and formulas": ("core/logic/run_rule.py",),
+    "Declared repositories": ("repos/_core/declared.py",),
     "Overrides": ("repos/_core/overrides/loader.py",),
     "Models, repositories and subjects": (
         "models/_core/base.py",

@@ -183,10 +183,13 @@ CORAL_COSTS = rules_fact(
 MEASUREMENT_COST = rules_fact(
     "measurement_cost_rule", "Holes", ("MeasurementCost",),
     "a Caverns measurement's cost by its level and position",
+    page_inputs={"MeasurementCost": {"L": "Holes[22][t]"}},
 )
 CAVERNS_SHOP_COSTS = rules_fact(
     "caverns_shop_cost_rules", "Holes2", ("Cost_FountainUPG", "Cglunko_upgCost"),
     "a Fountain or Cove upgrade's cost by its level",
+    page_inputs={"Cost_FountainUPG": {"L": "Holes[31][t][i]"},
+                 "Cglunko_upgCost": {"L": "OptionsListAccount[Math.round(630+t)]"}},
 )
 MARKET_COST = rules_fact(
     "market_cost_rule", "FarmingStuffs", ("MarketCostQTY",),

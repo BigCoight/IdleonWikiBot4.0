@@ -312,6 +312,14 @@ What the package already holds, by need. Search this before writing a helper: a 
 - `exact_levels` (`core.logic.run_rule`): Every whole number ``expression`` tests the term ``level`` equal to
 - `run_rule` (`core.logic.run_rule`): What ``expression`` returns, with its inputs and terms bound
 
+## Declared repositories
+
+- class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key
+- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``: its arguments are the row's ``args`` fields, in order
+- class `Stepped` (`repos._core.declared`): A rule run at each of ``steps``, with the save slot the save indexes name ``slot`` at the step
+- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
+- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
+
 ## Overrides
 
 - `path_of` (`repos._core.overrides.loader`): Where the override file or directory with this stem lives

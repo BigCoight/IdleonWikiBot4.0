@@ -1,0 +1,314 @@
+"""What a rule reads, by kind, and the branches it calls: read from the rule's own code.
+
+A rule the facts pass stores is run against a build (:mod:`core.logic.rule_environment`), and the
+runner takes nothing from a caller but the page's inputs. So the fact says where each term the rule
+reads comes from, in the same words the runner names terms with (:func:`core.logic.run_rule.term_name`):
+
+- **argument**: a parameter of the rule (``t``, ``i``);
+- **data**: a section of the build, read as ``CustomLists.h.<section>``;
+- **attribute**: any other game attribute (``Holes``, ``OptionsListAccount``, ``DNSM``,
+  ``DoOnceREAL``): the player's save, the game's scratch map or a count it keeps, which the runner
+  tells apart from the build;
+- **engine**: the engine's own state: a call on a module the minifier names
+  (``engine.getCurrentSceneName()``), a server variable, a random draw, the actor ``this``;
+- **call**: another rule, ``<Block>.<key>`` for a branch of a dispatch and ``<Function>`` for a
+  whole function (``Log2``);
+- **unknown**: anything else, which the runner refuses by name when it reaches it.
+
+The branches a rule calls are found in the same bundle (:func:`called_branches`) and stored with it.
+A dispatch that hands every key it does not hold to another (``_customBlock_Holes`` ends in
+``_customBlock_Holes2(e,t,i)``) is followed as the code writes it.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
+from types import SimpleNamespace
+from typing import cast
+
+from tree_sitter import Node, Tree
+
+from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
+from idleonwikibot.core.logic.run_rule import (
+    ATTRIBUTE_CALLS,
+    BLOCK,
+    CONVERSIONS,
+    MODULE_ALIAS,
+    term_name,
+)
+
+#: The game attribute whose ``h`` map holds the build's sections.
+LISTS = "CustomLists"
+
+#: Calls on a module the minifier names that are the engine's library, not its state.
+LIBRARY = frozenset({*CONVERSIONS, "__cast", "contains", "replace"})
+
+#: Names a rule reads that are the language's own.
+LANGUAGE = frozenset({"Math", "undefined", "null", "NaN", "Infinity", "Object", "StringTools"})
+
+
+@dataclass
+class Reads:
+    """Every term one branch reads, by kind; each kind sorted when stored."""
+
+    arguments: set[str] = field(default_factory=set)
+    data: set[str] = field(default_factory=set)
+    attributes: set[str] = field(default_factory=set)
+    engine: set[str] = field(default_factory=set)
+    calls: set[str] = field(default_factory=set)
+    unknown: set[str] = field(default_factory=set)
+    #: Every term name the branch reads, for checking a declared page input against.
+    terms: set[str] = field(default_factory=set)
+    #: Each call's term names as the branch writes them (``Holes("GambitPts",777,0)``), by call.
+    call_terms: dict[str, set[str]] = field(default_factory=dict)
+
+    def followed(self, set_by_page: set[str]) -> set[str]:
+        """The calls to store: every call but one each of whose uses is a term a page sets."""
+        return {call for call in self.calls if not (call in self.call_terms and self.call_terms[call] <= set_by_page)}
+
+    def record(self) -> dict[str, list[str]]:
+        """The kinds as the fact stores them; ``terms`` stays with the reader."""
+        kinds = ("arguments", "data", "attributes", "engine", "calls", "unknown")
+        return {kind: sorted(cast(set[str], vars(self)[kind])) for kind in kinds if vars(self)[kind]}
+
+
+def _walk(node: Node) -> Iterator[Node]:
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        yield one
+        stack.extend(reversed(one.named_children))
+
+
+def assigned(node: Node) -> set[str]:
+    """The locals a rule declares or assigns (``r=…`` in a comma sequence counts)."""
+    found: set[str] = set()
+    for one in _walk(node):
+        target = None
+        if one.type == "variable_declarator":
+            target = one.child_by_field_name("name")
+        elif one.type in {"assignment_expression", "augmented_assignment_expression", "for_in_statement"}:
+            target = one.child_by_field_name("left")
+        if target is not None and target.type == "identifier":
+            found.add(nodes.own_text(target))
+    return found
+
+
+def _string(node: Node) -> str | None:
+    return nodes.own_text(node)[1:-1] if node.type == "string" else None
+
+
+def _section(node: Node) -> str | None:
+    """``CustomLists.h.<section>``'s section, where ``node`` reads ``CustomLists``."""
+    holder = node.parent
+    if holder is None or holder.type != "member_expression" or nodes.own_text(holder.child_by_field_name("property") or holder) != "h":
+        return None
+    named = holder.parent
+    if named is None or named.type != "member_expression":
+        return None
+    return nodes.own_text(named.child_by_field_name("property") or named)
+
+
+def _attribute(node: Node) -> str | None:
+    """The game attribute ``node`` reads, by either of the two spellings, or None."""
+    if node.type == "call_expression":
+        callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+        if callee is not None and callee.type == "member_expression" and arguments is not None:
+            method = nodes.own_text(callee.child_by_field_name("property") or callee)
+            if method in ATTRIBUTE_CALLS and len(arguments.named_children) == 1:
+                return _string(arguments.named_children[0])
+        return None
+    if node.type == "member_expression":
+        target = node.child_by_field_name("object")
+        if target is not None and nodes.own_text(target).endswith("gameAttributes.h"):
+            return nodes.own_text(node.child_by_field_name("property") or node)
+    return None
+
+
+def _call(node: Node, own: set[str]) -> tuple[str, str] | None:
+    """``(kind, name)`` for a call that is a rule or the engine's state; None for arithmetic and the library."""
+    callee = node.child_by_field_name("function")
+    arguments = node.child_by_field_name("arguments")
+    if callee is None or arguments is None or callee.type != "member_expression":
+        return None
+    method = nodes.own_text(callee.child_by_field_name("property") or callee)
+    receiver = callee.child_by_field_name("object")
+    if method.startswith(BLOCK):
+        block = method[len(BLOCK):]
+        args = arguments.named_children
+        key = _string(args[0]) if args else None
+        return "call", block if key is None else f"{block}.{key}"
+    if receiver is None or receiver.type != "identifier" or method in LIBRARY:
+        return None
+    alias = nodes.own_text(receiver)
+    if alias in LANGUAGE or alias in own or len(alias) > MODULE_ALIAS:
+        return None
+    found = term_name(node)
+    return ("engine", found) if found is not None else None
+
+
+def rule_reads(code: Node, params: tuple[str, ...], also: tuple[Node, ...] = ()) -> Reads:
+    """What a branch reads: its body ``code``, and any prelude statements ``also`` that run before it."""
+    reads = Reads()
+    parts = (*also, code)
+    own = set(params) | {name for part in parts for name in assigned(part)}
+    for part in parts:
+        _read(part, params, own, reads)
+    return reads
+
+
+def _read(code: Node, params: tuple[str, ...], own: set[str], reads: Reads) -> None:
+    stack = [code]
+    while stack:
+        one = stack.pop()
+        named = term_name(one) if one.type in {"subscript_expression", "member_expression", "call_expression"} else None
+        if named is not None:
+            reads.terms.add(named)
+        attribute = _attribute(one)
+        if attribute is not None:
+            section = _section(one) if attribute == LISTS else None
+            (reads.data.add(section) if section is not None else reads.attributes.add(attribute))
+            if one.type == "call_expression":
+                continue
+        if one.type == "call_expression":
+            found = _call(one, own)
+            if found is not None:
+                kind, name = found
+                (reads.calls if kind == "call" else reads.engine).add(name)
+                if kind == "call" and named is not None:
+                    reads.call_terms.setdefault(name, set()).add(named)
+        elif one.type == "this":
+            reads.engine.add("this")
+        elif one.type == "identifier":
+            _identifier(one, params, own, reads)
+        stack.extend(one.named_children)
+
+
+def _identifier(node: Node, params: tuple[str, ...], own: set[str], reads: Reads) -> None:
+    name = nodes.own_text(node)
+    holder = node.parent
+    if holder is not None and holder.type == "member_expression" and holder.child_by_field_name("object") == node:
+        return
+    if name in params:
+        reads.arguments.add(name)
+    elif name not in own and name not in LANGUAGE:
+        reads.unknown.add(name)
+
+
+@dataclass(frozen=True, slots=True)
+class Bundle:
+    """Every branch of the bundle by ``<Block>.<key>`` (a whole function by its name), and where a
+    dispatch hands the keys it does not hold."""
+
+    branches: dict[str, Branch]
+    forwards: dict[str, str]
+
+    def find(self, call: str) -> Branch | None:
+        """The branch answering ``call``, following each dispatch's hand-over."""
+        seen: set[str] = set()
+        while call not in self.branches and call not in seen:
+            seen.add(call)
+            block, _, key = call.partition(".")
+            if not key or block not in self.forwards:
+                return None
+            call = f"{self.forwards[block]}.{key}"
+        return self.branches.get(call)
+
+
+_BUNDLES: dict[tuple[int, int], Bundle] = {}
+
+
+def bundle_of(node: Node, source: bytes) -> Bundle:
+    """The branches of the bundle ``node`` belongs to, read once per bundle."""
+    root = node
+    while root.parent is not None:
+        root = root.parent
+    key = (id(source), len(source))
+    if key not in _BUNDLES:
+        _BUNDLES.clear()
+        tree = cast(Tree, SimpleNamespace(root_node=root))
+        branches: dict[str, Branch] = {}
+        for name, found in dispatch_by_function(tree, source).items():
+            for branch in found.taken:
+                branches[name if branch.whole else f"{name}.{branch.key}"] = branch
+        _BUNDLES[key] = Bundle(branches, forwards(tree))
+    return _BUNDLES[key]
+
+
+def forwards(tree: Tree) -> dict[str, str]:
+    """Each dispatch whose last arm hands its own key and arguments to another block, by name."""
+    found: dict[str, str] = {}
+    for definition in find_definitions(tree):
+        if definition.name.startswith(BLOCK):
+            target = _handed_to(definition)
+            if target is not None:
+                found[definition.name[len(BLOCK):]] = target
+    return found
+
+
+def _handed_to(definition: Definition) -> str | None:
+    last = _last_value(definition.body)
+    if last is None or last.type != "call_expression":
+        return None
+    callee, arguments = last.child_by_field_name("function"), last.child_by_field_name("arguments")
+    if callee is None or arguments is None or callee.type != "member_expression":
+        return None
+    method = nodes.own_text(callee.child_by_field_name("property") or callee)
+    passed = tuple(nodes.own_text(one) for one in arguments.named_children)
+    if method.startswith(BLOCK) and passed == definition.parameters:
+        return method[len(BLOCK):]
+    return None
+
+
+def _last_value(body: Node) -> Node | None:
+    """What a function returns when no branch matched: its last return, through a ternary's last arm."""
+    parts = body.named_children
+    if not parts or parts[-1].type != "return_statement" or not parts[-1].named_children:
+        return None
+    value: Node | None = parts[-1].named_children[0]
+    while value is not None and value.type in {"ternary_expression", "parenthesized_expression", "sequence_expression"}:
+        if value.type == "ternary_expression":
+            value = value.child_by_field_name("alternative")
+        else:
+            value = value.named_children[-1] if value.named_children else None
+    return value
+
+
+def branch_reads(branch: Branch) -> Reads:
+    """:func:`rule_reads` for one branch of the bundle, its prelude included."""
+    return rule_reads(branch.body, branch.params, branch.prelude)
+
+
+def called_branches(
+    calls: set[str], bundle: Bundle, rule_of: Callable[[Branch], dict[str, object]]
+) -> tuple[dict[str, object], list[str]]:
+    """Every branch of ``calls``, and those they call, each as ``rule_of(branch)`` gives it.
+
+    Returns:
+        The records by the name each call uses, and the calls no branch answers (a key worked out
+        at run time, a block the walker refuses, a function returning nothing); the runner refuses
+        those where it reaches one.
+    """
+    stored: dict[str, object] = {}
+    missing: list[str] = []
+    todo = sorted(calls)
+    while todo:
+        call = todo.pop()
+        if call in stored or call in missing:
+            continue
+        branch = bundle.find(call)
+        try:
+            record = None if branch is None else rule_of(branch)
+        except FactNotFound:
+            record = None
+        if branch is None or record is None:
+            missing.append(call)
+            continue
+        inner = branch_reads(branch)
+        stored[call] = {**record, "reads": inner.record()}
+        todo.extend(sorted(inner.calls))
+    return dict(sorted(stored.items())), sorted(missing)

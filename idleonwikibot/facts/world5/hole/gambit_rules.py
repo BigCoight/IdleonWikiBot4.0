@@ -17,4 +17,5 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 GAMBIT_RULES = rules_fact(
     "gambit_rules", "Holes2", ("GambitPtsREQ", "GambitBonuses"),
     "the Gambit Points each Gambit bonus needs, and each bonus at a number of points",
+    page_inputs={"GambitBonuses": {"gambitPoints": 'Holes("GambitPts",777,0)'}},
 )

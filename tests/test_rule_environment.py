@@ -1,0 +1,145 @@
+"""A rule run against a build: what the facts pass says it reads, and the environment that answers it.
+
+The bundle here is a few lines written for the test, in the minifier's spelling: a dispatch whose
+branches read a section, the save, the scene, the scratch map and each other, and a second dispatch
+the first hands the keys it does not hold.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.logic.rule_environment import Build, Environment, build_profile
+from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.wiki.rule_pricing import priced
+from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
+from idleonwikibot.facts.rules import Rules
+from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.version import Version
+
+BUNDLE = b"""
+var Q={};
+Q._customBlock_Shop=function(e,t,i){return "Cost"==e?Math.pow(c.asNumber(a.engine.getGameAttribute("CustomLists").h.ShopCosts[0|t]),c.asNumber(a.engine.getGameAttribute("Shop")[2][0|t]))*(1/(1+m._customBlock_Shop("Discount",t,0)/100)):"Discount"==e?c.asNumber(a.engine.getGameAttribute("Shop")[3][0|t]):"Scene"==e?-1!=c.getCurrentSceneName().indexOf("Tutorial")?0:1:"Total"==e?(_=a.engine.getGameAttribute("DNSM"),_.h.x=0,m._customBlock_Shop("Sum",t,0)):"Odd"==e?zz+t:"Points"==e?Math.max(1,k._customBlock_Log2(m._customBlock_Shop("Held",777,0))):"Once"==e?a.engine.getGameAttribute("DoOnceREAL"):m._customBlock_Shop2(e,t,i)};
+Q._customBlock_Shop2=function(e,t,i){if("Sum"==e){for(r=0,n=0;t>n;n++)r=r+a.engine.getGameAttribute("CustomLists").h.ShopCosts[n];return r}return 0};
+Q._customBlock_Log2=function(e){return Math.log(Math.max(e,1))/.6931471805599453};
+Q.load=function(){389>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAttributes.h.DoOnceREAL=389.1);395>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAttributes.h.DoOnceREAL=395.1);a.engine.gameAttributes.h.DoOnceREAL=0};
+"""
+
+SHOP = rules_fact(
+    "test_shop_rules", "Shop", ("Cost", "Scene", "Total", "Odd", "Points", "Once"), "the test's shop",
+    page_inputs={"Cost": {"L": "Shop[2][t]"}, "Points": {"gambitPoints": 'Shop("Held",777,0)'}},
+)
+
+SECTIONS = {"ShopCosts": [2, 3, 4]}
+
+
+def _read(*facts: Fact[Any]) -> dict[str, Any]:
+    got, failed = read_facts(parse(BUNDLE), BUNDLE, facts)
+    assert not failed, failed
+    return got
+
+
+@pytest.fixture(scope="module")
+def shop() -> Rules:
+    return Rules.model_validate(_read(SHOP)[SHOP.name])
+
+
+@pytest.fixture
+def environment() -> Environment:
+    return Environment(Build(SECTIONS.__getitem__, frozenset({"DNSM"}), build_profile(395.1, ["TutorialA", "Town"])))
+
+
+class TestReads:
+    def test_each_term_is_classified_by_kind(self, shop: Rules) -> None:
+        reads = shop.rules["Cost"].reads
+        assert (reads.arguments, reads.data, reads.attributes, reads.calls) == (["t"], ["ShopCosts"], ["Shop"], ["Shop.Discount"])
+        assert shop.rules["Scene"].reads.engine == ["engine.getCurrentSceneName()"]
+        assert shop.rules["Odd"].reads.unknown == ["zz"]
+
+    def test_the_branches_called_are_stored_through_the_hand_over(self, shop: Rules) -> None:
+        assert set(shop.calls) == {"Shop.Discount", "Shop.Sum", "Log2"}
+        assert shop.calls["Shop.Sum"].reads.data == ["ShopCosts"]
+
+    def test_a_call_a_page_sets_is_not_followed(self, shop: Rules) -> None:
+        assert "Shop.Held" not in shop.calls
+        assert shop.rules["Points"].page_inputs == {"gambitPoints": 'Shop("Held",777,0)'}
+
+    def test_a_page_input_the_rule_does_not_read_refuses_the_fact(self) -> None:
+        wrong = rules_fact("test_wrong", "Shop", ("Scene",), "x", page_inputs={"Scene": {"L": "Shop[9]"}})
+        got, failed = read_facts(parse(BUNDLE), BUNDLE, (wrong,))
+        assert not got and "no longer reads its page input Shop[9]" in failed[wrong.name]
+
+    def test_the_value_after_a_load_is_the_last_update(self) -> None:
+        assert _read(ONE_TIME_UPDATES)[ONE_TIME_UPDATES.name] == {"after_load": 395.1}
+
+
+class TestRuns:
+    def test_sections_and_a_fresh_save_answer_with_only_the_page_input(self, shop: Rules, environment: Environment) -> None:
+        cost = shop.rule("Cost")
+        assert cost.at(environment, 1) == 1  # 3 ** 0: a new account's level
+        assert cost.at(environment, 1, L=2) == 9
+
+    def test_a_named_slot_is_read_by_the_rule_it_calls(self, shop: Rules, environment: Environment) -> None:
+        discounted = environment.with_slots({("Shop", (3,)): 50})
+        assert shop.rule("Cost").at(discounted, 1, L=2) == pytest.approx(6)
+
+    def test_the_scene_is_past_the_tutorial(self, shop: Rules, environment: Environment) -> None:
+        assert shop.rule("Scene").at(environment) == 1
+
+    def test_a_called_rule_runs_its_loop_with_the_scratch_map(self, shop: Rules, environment: Environment) -> None:
+        assert shop.rule("Total").at(environment, 3) == 9
+
+    def test_the_profile_holds_the_value_after_a_load(self, shop: Rules, environment: Environment) -> None:
+        assert shop.rule("Once").at(environment) == 395.1
+
+    def test_an_unknown_term_is_refused_by_name(self, shop: Rules, environment: Environment) -> None:
+        with pytest.raises(RuleRefused, match="zz"):
+            shop.rule("Odd").at(environment, 1)
+
+    def test_an_undeclared_page_input_is_refused(self, shop: Rules, environment: Environment) -> None:
+        with pytest.raises(RuleRefused, match="declares no page input level"):
+            shop.rule("Cost").at(environment, 1, level=2)
+
+
+class TestFormulas:
+    def test_the_page_input_is_written_by_its_name(self, shop: Rules, environment: Environment) -> None:
+        assert priced(shop.rule("Cost"), (1,), environment).formula == "pow(3, L)"
+
+    def test_a_called_rule_on_the_input_is_written_out(self, shop: Rules, environment: Environment) -> None:
+        formula = priced(shop.rule("Points"), (), environment, "gambitPoints").formula
+        assert formula == "max(1, log(max(gambitPoints, 1)) / 0.6931471805599453)"
+
+
+class ShopRowRepo(Repository[CampEntry]):
+    """Three rows for the declared repository to price."""
+
+    place = Place("The Caverns")
+
+    def build(self) -> None:
+        for index in range(3):
+            self.add(str(index), CampEntry(index=index, text=f"row_{index}"))
+
+
+class ShopPriceRepo(PricedRepo):
+    """The test's declared repository."""
+
+    place = Place("The Caverns")
+    priced = Priced(SHOP, "Cost", over=ShopRowRepo, args=("index",))
+
+
+def test_a_declared_repository_prices_every_row(tmp_build: Callable[..., Version]) -> None:
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    built = Loader(version).get(ShopPriceRepo)
+    assert [(one.arguments, one.first, one.input) for one in built.as_list] == [([0], 1, "L"), ([1], 1, "L"), ([2], 1, "L")]
+    assert not version.problems_by_repository()
+

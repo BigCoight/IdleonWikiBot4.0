@@ -33,6 +33,8 @@ class _Terms:
     symbols: dict[str, str]
     aliases: dict[str, str]
     level: str
+    #: What the level term, the page's input, is written as.
+    variable = "L"
 
     if TYPE_CHECKING:
 
@@ -60,7 +62,7 @@ class _Terms:
             return number(self.value(node))
         found = self.name(node)
         if found == self.level:
-            return "L"
+            return self.variable
         if found is not None and found in self.symbols:
             return f"({self.symbols[found]})"
         kind = node.type

@@ -6,7 +6,7 @@
 long_functions = 82
 pending_constants = 57
 ported_formulas = 28
-hand_readers = 204
+hand_readers = 49
 known_failures = 82
 "any:core/app" = 105
 "any:core/bonuses" = 19

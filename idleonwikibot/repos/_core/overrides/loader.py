@@ -159,6 +159,9 @@ SOURCES = (
     "paired index",
     #: The game's author said so. None yet.
     "developer",
+    #: A rule of the game reads the slot as the count its value grows with (opals
+    #: bought, layers cleared): the rule and the expression that reads it, quoted.
+    "rule",
 )
 
 

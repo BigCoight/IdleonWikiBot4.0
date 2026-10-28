@@ -206,7 +206,7 @@ def rule_cost(
     Raises:
         RuleRefused: A term with no binding, or a part the gadget cannot write.
     """
-    writer = _Writer(rule, arguments, level, bindings or {})
+    writer = RuleWriter(rule, arguments, level, bindings or {})
     try:
         return writer.cost()
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError, ValueError) as error:
@@ -224,7 +224,7 @@ def _subtree(node: Node) -> list[Node]:
     return found
 
 
-class _Writer(_Terms):
+class RuleWriter(_Terms):
     """One row's rule, written part by part."""
 
     def __init__(self, rule: GameRule, arguments: Sequence[Any], level: str, bindings: Mapping[str, Any]) -> None:

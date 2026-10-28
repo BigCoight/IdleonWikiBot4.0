@@ -8,6 +8,7 @@ number above its limit, and one below it (lower the limit).
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import tomllib
 from collections import Counter
@@ -25,6 +26,9 @@ KNOWN_FAILURES = REPO_ROOT / "tests" / "KNOWN_FAILURES.md"
 #: Folders of ``facts/`` that hold no hand reader, and the files that hold none anywhere.
 NOT_READERS = ("shapes",)
 FACT_FILES_NOT_READERS = ("__init__.py", "registry.py")
+#: The rules seam's declaration (`core/extract/rule_expressions.py`), and a fact's.
+RULES_FACT = "rules_fact"
+FACT = "Fact"
 
 
 @dataclass(frozen=True)
@@ -75,12 +79,46 @@ def long_functions(limit: int) -> int:
 
 
 def hand_readers() -> int:
-    """Python files under ``facts/`` outside the shapes: each reads the game by hand."""
+    """The facts read by hand: each file under ``facts/`` outside the shapes that holds a fact read
+    by a function (:func:`_reads_by_hand`), and each one-off shape (``facts/shapes/one/``) whose
+    ``__call__`` hands its work to a private reader of its own (``return _read(node, source)``)."""
     root = PACKAGE_ROOT / "facts"
-    return sum(
+    files = sum(
         1 for p in root.rglob("*.py")
         if p.name not in FACT_FILES_NOT_READERS and p.relative_to(root).parts[0] not in NOT_READERS
+        and _reads_by_hand(p)
     )
+    return files + sum(_delegating_shapes(p) for p in (root / "shapes" / "one").glob("*.py"))
+
+
+def _delegating_shapes(path: Path) -> int:
+    """The classes of a shape module whose ``__call__`` returns a call to a private function."""
+    found = 0
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if not isinstance(node, ast.ClassDef):
+            continue
+        calls = [one for one in node.body if isinstance(one, ast.FunctionDef) and one.name == "__call__"]
+        returned = [one.value for call in calls for one in ast.walk(call) if isinstance(one, ast.Return)]
+        found += any(isinstance(one, ast.Call) and isinstance(one.func, ast.Name) and one.func.id.startswith("_")
+                     for one in returned)
+    return found
+
+
+def _reads_by_hand(path: Path) -> bool:
+    """Whether a facts file reads the game by hand: a fact whose ``read=`` is a function, not a
+    shape (``Pieces(...)``, ``Join(...)``), or code with no fact declared through a shape or the
+    rules seam (``rules_fact(...)``). A module that only defines types reads nothing."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    declared = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in (FACT, RULES_FACT)]
+    if declared:
+        return any(one.func.id == FACT and not isinstance(_read_of(one), ast.Call) for one in declared
+                   if isinstance(one.func, ast.Name))
+    return any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) for node in tree.body)
+
+
+def _read_of(call: ast.Call) -> ast.expr | None:
+    return next((one.value for one in call.keywords if one.arg == "read"), None)
 
 
 def pending_constants() -> int:
