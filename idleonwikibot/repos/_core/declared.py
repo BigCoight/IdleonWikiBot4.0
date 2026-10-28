@@ -19,14 +19,15 @@ rule refuses is reported, naming the term.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import ClassVar, Literal, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import Environment
 from idleonwikibot.core.logic.run_rule import MATH, RuleRefused
-from idleonwikibot.facts.rules import GameRule, Rules
+from idleonwikibot.facts.rule_calls import RULE_CALLS
+from idleonwikibot.facts.rules import GameRule, RuleBranch, Rules
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.rule_price import RulePrice, RuleStep
 from idleonwikibot.repos._core.base import Repository
@@ -126,7 +127,7 @@ def _positions(key: str, count: int) -> list[float | str]:
     return [int(part) for part in parts]
 
 
-def _step_slot(rule: GameRule, named: str | None) -> tuple[str, tuple[int, ...]]:
+def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch]) -> tuple[str, tuple[int, ...]]:
     """The save slot a step of ``rule`` sets: the one it and the rules it calls read by number, or ``named``.
 
     Raises:
@@ -138,11 +139,11 @@ def _step_slot(rule: GameRule, named: str | None) -> tuple[str, tuple[int, ...]]
     todo, seen = list(rule.reads.calls), set()
     while todo:
         call = todo.pop()
-        if call in seen or call not in rule.calls:
+        if call in seen or call not in calls:
             continue
         seen.add(call)
-        found |= {(one.attribute, tuple(one.path)) for one in rule.calls[call].reads.slots}
-        todo.extend(rule.calls[call].reads.calls)
+        found |= {(one.attribute, tuple(one.path)) for one in calls[call].reads.slots}
+        todo.extend(calls[call].reads.calls)
     if len(found) != 1:
         raise RuleRefused(f"{rule.name} reads {len(found)} save slots by number ({sorted(found)}): declare slot=")
     return found.pop()
@@ -216,8 +217,9 @@ class SteppedRepo(_Declared[RuleStep]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
+        self._built = environment(self)
         try:
-            attribute, path = _step_slot(rule, declared.slot)
+            attribute, path = _step_slot(rule, declared.slot, self.called())
         except RuleRefused as error:
             self.refused(rule.name, error)
             return
@@ -227,6 +229,11 @@ class SteppedRepo(_Declared[RuleStep]):
                                                     slot_attribute=attribute, slot_path=list(path), shown=declared.shown))
 
         self.each(rule, declared.args, declared.over is not None, add)
+
+    def called(self) -> Mapping[str, RuleBranch]:
+        """The branches the build's rules call (``facts/rule_calls.py``)."""
+        found = self.fact(RULE_CALLS)
+        return {} if found is None else found.calls
 
     def value_at(self, row: RuleStep, step: int) -> float:
         """``row``'s rule with its slot at ``step``, as the screen draws it.

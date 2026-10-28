@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.core.logic.rule_environment import Build, Environment, build_profile
@@ -21,7 +21,8 @@ from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
-from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts.rule_calls import RULE_CALLS, CalledRules
+from idleonwikibot.facts.rules import RuleCalls, Rules
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
@@ -42,6 +43,9 @@ SHOP = rules_fact(
     page_inputs={"Cost": {"L": "Shop[2][t]"}, "Points": {"gambitPoints": 'Shop("Held",777,0)'}},
 )
 
+#: The test's call store: the branches the shop's rules call, as ``rule_calls`` holds them.
+CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP,)), gives=RuleCalls)
+
 SECTIONS = {"ShopCosts": [2, 3, 4]}
 
 
@@ -56,9 +60,15 @@ def shop() -> Rules:
     return Rules.model_validate(_read(SHOP)[SHOP.name])
 
 
+@pytest.fixture(scope="module")
+def calls() -> RuleCalls:
+    return RuleCalls.model_validate(_read(CALLS)[CALLS.name])
+
+
 @pytest.fixture
-def environment() -> Environment:
-    return Environment(Build(SECTIONS.__getitem__, frozenset({"DNSM"}), build_profile(395.1, ["TutorialA", "Town"])))
+def environment(calls: RuleCalls) -> Environment:
+    built = Build(SECTIONS.__getitem__, frozenset({"DNSM"}), build_profile(395.1, ["TutorialA", "Town"]))
+    return Environment(built, calls=calls.calls)
 
 
 class TestReads:
@@ -68,12 +78,12 @@ class TestReads:
         assert shop.rules["Scene"].reads.engine == ["engine.getCurrentSceneName()"]
         assert shop.rules["Odd"].reads.unknown == ["zz"]
 
-    def test_the_branches_called_are_stored_through_the_hand_over(self, shop: Rules) -> None:
-        assert set(shop.calls) == {"Shop.Discount", "Shop.Sum", "Log2"}
-        assert shop.calls["Shop.Sum"].reads.data == ["ShopCosts"]
+    def test_the_branches_called_are_stored_once_through_the_hand_over(self, calls: RuleCalls) -> None:
+        assert set(calls.calls) == {"Shop.Discount", "Shop.Sum", "Log2"}
+        assert calls.calls["Shop.Sum"].reads.data == ["ShopCosts"]
 
-    def test_a_call_a_page_sets_is_not_followed(self, shop: Rules) -> None:
-        assert "Shop.Held" not in shop.calls
+    def test_a_call_a_page_sets_is_not_followed(self, shop: Rules, calls: RuleCalls) -> None:
+        assert "Shop.Held" not in calls.calls
         assert shop.rules["Points"].page_inputs == {"gambitPoints": 'Shop("Held",777,0)'}
 
     def test_a_page_input_the_rule_does_not_read_refuses_the_fact(self) -> None:
@@ -141,7 +151,7 @@ class ShopPriceRepo(PricedRepo):
 
 
 def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_build: Callable[..., Version]) -> None:
-    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     built = Loader(version).get(ShopPriceRepo)
     assert [(one.rule, one.arguments, one.input) for one in built.as_list] == [("Cost", [0], "L"), ("Cost", [1], "L"), ("Cost", [2], "L")]
     assert not version.problems_by_repository()
@@ -162,13 +172,13 @@ class ShopCostStepRepo(SteppedRepo):
 
 
 def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., Version]) -> None:
-    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     series = Sampled((ShopStepRepo,), range(1, 4), offset=1).series(Source.for_version(version))
     assert [(one.key, [step.values[0] for step in one.steps]) for one in series] == [
         ("0", [0, 1, 2]), ("1", [0, 1, 2]), ("2", [0, 1, 2])]
 
 
 def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: Callable[..., Version]) -> None:
-    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES))
+    version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     assert not Loader(version).get(ShopCostStepRepo).as_list
     assert any("declare slot=" in one for one in version.problems_by_repository()[""])

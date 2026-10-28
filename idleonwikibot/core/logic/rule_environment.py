@@ -117,14 +117,11 @@ class Environment:
     """One build, the fresh-account profile, and the branches a rule calls."""
 
     build: Build
-    #: The rules a rule calls, by the name each call uses (``Holes2.Cglunko_upgBon``, ``Log2``).
+    #: The rules a rule calls, by the name each call uses (``Holes2.Cglunko_upgBon``, ``Log2``): the
+    #: build's ``rule_calls`` fact.
     calls: Mapping[str, Branch] = field(default_factory=dict)
     #: Save slots a page sets, by attribute and path; a path names every slot under it.
     slots: Mapping[tuple[str, Path], object] = field(default_factory=dict)
-
-    def with_calls(self, calls: Mapping[str, Branch]) -> Environment:
-        """This environment running ``calls`` for the rules a rule calls."""
-        return replace(self, calls=calls)
 
     def with_slots(self, slots: Mapping[tuple[str, Path], object]) -> Environment:
         """This environment with ``slots`` set as well (a page's step, a row's own level)."""

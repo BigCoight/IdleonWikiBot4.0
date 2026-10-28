@@ -33,7 +33,7 @@ class PricedWriter(RuleWriter):
         if variable not in rule.page_inputs:
             raise RuleRefused(f"{rule.name} declares no page input {variable!r}")
         super().__init__(rule, arguments, as_code(rule.page_inputs[variable]), {})
-        self.environment = environment.with_calls(rule.calls)
+        self.environment = environment
         self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment)
         #: The game's scratch maps, shared with the rules this one calls.
         self.scratch: dict[str, object] = self.runner.scratch
@@ -47,7 +47,7 @@ class PricedWriter(RuleWriter):
         arguments = self._field(node, "arguments").named_children
         key = nodes.own_text(arguments[0])[1:-1] if arguments and arguments[0].type == "string" else None
         name = method[len(BLOCK):] if key is None else f"{method[len(BLOCK):]}.{key}"
-        branch = self.rule.calls.get(name)
+        branch = self.environment.calls.get(name)
         if branch is None:
             raise self.refuse(node, "a call on the page's input to a rule the fact does not store")
         passed = arguments if key is None else arguments[1:]
@@ -56,7 +56,7 @@ class PricedWriter(RuleWriter):
     def _inner(self, name: str, inputs: Sequence[str], statements: Sequence[str], expression: str, passed: Sequence[Node]) -> str:
         """A called rule written out: each argument that reads the input as its text, the rest worked out."""
         inner = PricedWriter.__new__(PricedWriter)
-        inner.rule = GameRule(name=name, inputs=tuple(inputs), statements=tuple(statements), expression=expression, calls=self.rule.calls)
+        inner.rule = GameRule(name=name, inputs=tuple(inputs), statements=tuple(statements), expression=expression)
         scope = {one: self.runner.evaluate(argument) for one, argument in zip(inputs, passed, strict=False) if not self.depends(argument)}
         inner.runner = EnvironmentRunner(scope, self.environment, self.scratch)
         inner.scratch = self.scratch

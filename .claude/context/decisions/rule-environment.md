@@ -4,9 +4,11 @@ The maintainer's rulings for the machinery that runs the game's rules against a 
 
 ## Order of work (the maintainer, 2026-10-28)
 
-1. **The rule fact declares its inputs.** When the facts pass reads a rule, it classifies every free term it reads: game data (the section of the build, `CustomLists.h.HoleFountUPG`), save (an attribute and its slot path, named through `names/save_indexes/`), scratch (`DNSM`, the save-container verdict `cache`), engine state (the scene, a server variable), a call to another rule, or an argument. The branches a rule calls are stored with it, so the runner needs nothing but the fact and the build. One reader does this for every rules fact; nothing is classified per rule.
+1. **The rule fact declares its inputs.** When the facts pass reads a rule, it classifies every free term it reads: game data (the section of the build, `CustomLists.h.HoleFountUPG`), save (an attribute and its slot path, named through `names/save_indexes/`), scratch (`DNSM`, the save-container verdict `cache`), engine state (the scene, a server variable), a call to another rule, or an argument. It also records the section row each argument picks and the save slots read by number. One reader does this for every rules fact; nothing is classified per rule.
+   - **The branches rules call are stored once per build** (the maintainer, 2026-10-28), in the `rule_calls` fact, not copied into each rules fact: on 1.24, 74 rules facts held 1,378 copies of 244 branches (2.09 MB); stored once they take 0.35 MB.
 2. **One runner** evaluates a rule fact against a build from that declaration: data from the build's sections, save and engine values from the fresh-account profile, calls by running the stored branch, scratch per run. Only the page's own inputs are passed in.
-3. **A repository names only which rule goes with which row.**
+3. **A repository names only which rule goes with which row** (the maintainer, 2026-10-28). Where the rule's arguments pick a row of a section, the rows' arguments are their keys' positions and the source must read that section; a stepped rule's slot is the one save slot it reads by number. Which repository's rows a rule runs on (`over=`) stays declared: the code does not say it, and 20 repositories read `HolesInfo`.
+4. **No bound of the bot's in a repository** (the maintainer, 2026-10-28). How far a page lists a stepped rule is the subject's `Sampled` source, its range a `bot_parameter` there.
 
 ## The fresh-account profile
 

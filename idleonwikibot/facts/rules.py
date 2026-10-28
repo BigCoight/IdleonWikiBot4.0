@@ -22,7 +22,7 @@ from idleonwikibot.core.logic.rule_environment import Environment, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models._core.base import Model
 
-__all__ = ["GameRule", "RuleBranch", "RuleReads", "RuleRefused", "Rules", "SaveSlot", "SectionPick"]
+__all__ = ["GameRule", "RuleBranch", "RuleCalls", "RuleReads", "RuleRefused", "Rules", "SaveSlot", "SectionPick"]
 
 
 class SectionPick(Model):
@@ -73,6 +73,15 @@ class RuleBranch(Model):
     page_inputs: dict[str, str] = {}
 
 
+class RuleCalls(Model):
+    """Every branch the rules facts call, once per build (``facts/rule_calls.py``)."""
+
+    #: The branches, by the name each call uses (``Holes2.Cglunko_upgBon``, ``Log2``).
+    calls: dict[str, RuleBranch] = {}
+    #: Calls no branch answers: a key worked out at run time, a function that returns nothing.
+    unanswered: list[str] = []
+
+
 class Rules(Model):
     """The branches of one dispatch function, by key.
 
@@ -84,10 +93,6 @@ class Rules(Model):
     #: rules are whole functions rather than branches of one.
     block: str
     rules: dict[str, RuleBranch]
-    #: Every branch the rules call, and those they call, by the name each call uses.
-    calls: dict[str, RuleBranch] = {}
-    #: Calls no branch answers: a key worked out at run time, a block the walker refuses.
-    unanswered: list[str] = []
 
     def rule(self, key: str) -> GameRule:
         """The branch ``key``, ready to run.
@@ -104,7 +109,6 @@ class Rules(Model):
             expression=branch.expression,
             reads=branch.reads,
             page_inputs=dict(branch.page_inputs),
-            calls=self.calls,
         )
 
     def all(self) -> dict[str, GameRule]:
@@ -126,8 +130,6 @@ class GameRule:
     reads: RuleReads = field(default_factory=RuleReads)
     #: The terms a page sets, by the page's name for each.
     page_inputs: Mapping[str, str] = field(default_factory=dict)
-    #: The branches the rule calls, by the name each call uses.
-    calls: Mapping[str, RuleBranch] = field(default_factory=dict)
 
     def at(self, environment: Environment, *arguments: object, **page: object) -> float:
         """The rule's value for these arguments in ``environment``, with the page's inputs by name.
@@ -143,7 +145,7 @@ class GameRule:
         if undeclared:
             raise RuleRefused(f"{self.name} declares no page input {', '.join(undeclared)}")
         terms = {self.page_inputs[name]: value for name, value in page.items()}
-        value = run_branch(self, arguments, environment.with_calls(self.calls), inputs=terms)
+        value = run_branch(self, arguments, environment, inputs=terms)
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)

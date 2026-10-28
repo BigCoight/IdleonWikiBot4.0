@@ -117,10 +117,10 @@ def rules_fact(
 ) -> Fact[Rules]:
     """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
 
-    The record is ``{"block": block, "rules": {key: branch_rule}, "calls": {...}}``: each branch
-    with what it reads by kind (:mod:`core.extract.rule_reads`), and every branch the rules call,
-    so the runner needs nothing but the fact and the build. A key that is missing refuses the whole
-    fact: a table computed from half its rules would be published as whole.
+    The record is ``{"block": block, "rules": {key: branch_rule}}``: each branch with what it reads
+    by kind (:mod:`core.extract.rule_reads`). The branches the rules call are stored once per build
+    (``facts/rule_calls.py``). A key that is missing refuses the whole fact: a table computed from
+    half its rules would be published as whole.
 
     Args:
         page_inputs: Per key, the terms a page sets rather than the game, by the name the page
@@ -147,31 +147,26 @@ class RulesRead:
     page_inputs: tuple[tuple[str, str, str], ...] = ()
 
     def __call__(self, body: Node, source: bytes) -> Record:
-        bundle = rule_reads.bundle_of(body, source)
         rules: dict[str, object] = {}
-        followed: set[str] = set()
         for branch in self.branches(body, source):
             found = rule_reads.branch_reads(branch)
             rule: dict[str, object] = {**rule_of_branch(branch, source), "reads": found.record()}
-            followed |= found.followed(self._check_inputs(branch.key, found, rule))
+            self._check_inputs(branch.key, found, rule)
             rules[branch.key] = rule
-        calls, unanswered = rule_reads.called_branches(followed, bundle, lambda one: rule_of_branch(one, source))
-        record: dict[str, object] = {"block": self.block, "rules": rules}
-        if calls:
-            record["calls"] = calls
-        if unanswered:
-            record["unanswered"] = unanswered
-        return record
+        return {"block": self.block, "rules": rules}
 
-    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, object]) -> set[str]:
-        """Store the page inputs declared for ``key``, refusing one the rule does not read; their terms."""
+    def set_by_page(self, key: str) -> set[str]:
+        """The terms a page sets for the branch ``key``."""
+        return {term for at, _name, term in self.page_inputs if at == key}
+
+    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, object]) -> None:
+        """Store the page inputs declared for ``key``, refusing one the rule does not read."""
         inputs = {name: term for at, name, term in self.page_inputs if at == key}
         unread = sorted(term for term in inputs.values() if term not in found.terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
         if inputs:
             rule["page_inputs"] = inputs
-        return set(inputs.values())
 
     def branches(self, body: Node, source: bytes) -> list[Branch]:
         """Each branch the fact captures, in the order of ``keys``.

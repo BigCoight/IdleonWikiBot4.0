@@ -20,6 +20,7 @@ from idleonwikibot.core.logic.rule_environment import (
     build_profile,
 )
 from idleonwikibot.facts.misc.one_time_updates import ONE_TIME_UPDATES
+from idleonwikibot.facts.rule_calls import RULE_CALLS
 from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
 from idleonwikibot.repos._core.version import Version
 
@@ -53,7 +54,8 @@ def environment(repository: ReadsFacts, slots: Mapping[str, object] | None = Non
         scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),
         profile=build_profile(None if updates is None else updates.after_load, scenes),
     )
-    return Environment(build, slots=named_slots(slots or {}))
+    called = repository.fact(RULE_CALLS)
+    return Environment(build, calls={} if called is None else called.calls, slots=named_slots(slots or {}))
 
 
 def named_slots(slots: Mapping[str, object]) -> dict[tuple[str, Path], object]:
