@@ -69,7 +69,7 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "game code in a string",
         r"[\"'][^\"'\n]*(CustomLists|OptionsListAccount\[|RandoListo2|RANDOlist|HolesInfo\[|PixelHelperActor\[|_GenINFO\[|DNSM|getGameAttribute|\bHoles\(|\bHoles2\()",
-        ("facts/", "core/extract/", "core/logic/", "core/tools/"),
+        ("facts/", "core/extract/"),
         "game code is read by a fact; a value a rule needs comes from the rule environment, a save name "
         "(overrides/names/save_indexes/), or `pending(..., why=\"fact: ...\")` in the repository that runs the rule "
         "(context/decisions/subject-pipeline.md)",
@@ -77,21 +77,21 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "rule fed by hand",
         r"\bbindings\s*=|\bextra\s*=\s*\{|\banswer(?:ed|ing)\(",
-        ("core/logic/",),
+        ("core/logic/run_rule.py",),
         "a rule reads the build, the save profile and other rules itself; only the page's input is passed "
         "(a declared Priced / Stepped / Sampled source, context/decisions/subject-pipeline.md)",
     ),
     (
         "rounding or blank fallback outside the writer",
         r"(?<![\w.])round\(|\bor \"\"",
-        ("core/", "facts/"),
+        ("core/wiki/numbers.py", "core/extract/evaluate_values.py", "facts/"),
         "numbers are normalised by the writer (core/wiki/numbers.py), the screen's rounding is `shown=` on the rule; "
         "a value that must exist is a declared requirement, never \"\"",
     ),
     (
         "untyped field read",
         r"\b(?:getattr|hasattr)\(",
-        ("core/", "facts/"),
+        ("facts/",),
         "read the model's typed field; a field a model lacks is added to the model",
     ),
     (
