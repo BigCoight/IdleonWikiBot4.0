@@ -36,6 +36,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join, Read
 from idleonwikibot.facts.shapes.ladder import AllOf, Filled, Ladder
 from idleonwikibot.facts.shapes.links import KindRule
 from idleonwikibot.models.talents.classes.class_drops import ClassDrops
+from idleonwikibot.repos._core.places import Place
 
 
 def _roll(block: str, switch: str) -> Collect:
@@ -118,4 +119,5 @@ CLASS_DROPS = Fact(
         spread=("medallion", "novadust"),
     ),
     gives=ClassDrops,
+    place=Place("Classes"),
 )

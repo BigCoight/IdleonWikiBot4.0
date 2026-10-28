@@ -13,7 +13,7 @@ from idleonwikibot.core.logic.run_rule import (
     run_rule,
 )
 from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
-from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
+from idleonwikibot.facts.world7.compass_bonus_rule import COMPASS_BONUS_RULE
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

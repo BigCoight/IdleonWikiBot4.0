@@ -24,6 +24,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.rolls import LoopedRolls
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The inventory's behaviour, which opens the packs.
 INVENTORY = "scripts.ActorEvents_38"
@@ -52,4 +53,5 @@ CARD_PACKS = Fact(
     about="what each card pack rolls per card, and how many cards it rolls",
     read=LoopedRolls(Screen(named=INVENTORY), PACK, into="packs", key="pack"),
     gives=CardPacksRecord,
+    place=Place("Card Packs"),
 )

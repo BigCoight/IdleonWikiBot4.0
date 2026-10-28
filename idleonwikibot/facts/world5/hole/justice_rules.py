@@ -39,6 +39,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.one.justice import JusticeRules
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class JusticeRulesRecord(Model):
@@ -63,4 +64,5 @@ JUSTICE_RULES = Fact(
     about="how the Justice monument picks its next case, and the marks a verdict leaves for later picks",
     read=JusticeRules(),
     gives=JusticeRulesRecord,
+    place=Place("The Caverns", "Monuments"),
 )

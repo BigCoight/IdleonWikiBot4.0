@@ -37,6 +37,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.scratch import Pushed
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The farming screen's behaviour, which holds the base chances.
 FARMING = "scripts.ActorEvents_623"
@@ -125,4 +126,5 @@ CROP_RULES = Fact(
     about="how a Farming crop evolves, grows and pays EXP",
     read=Join({"base": BASE, "chance": CHANCE, "growth": GROWTH, "exp": EXP}, record=_record),
     gives=CropRulesRecord,
+    place=Place("Farming"),
 )

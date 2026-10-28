@@ -18,6 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.rules import BranchRule, ExpressionRule, RuleSet
+from idleonwikibot.repos._core.places import Place
 
 #: The companion screen's behaviour.
 COMPANIONS = "scripts.ActorEvents_577"
@@ -45,4 +46,5 @@ COMPANION_FOOD = Fact(
         block="RunCodeOfType",
     ),
     gives=Rules,
+    place=Place("Pets"),
 )

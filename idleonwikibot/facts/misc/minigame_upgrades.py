@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.composite import Strings, Within
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A minigame's upgrade screen: the cost rule's key names the minigame, the
 #: selected upgrade's text follows the prompt, and its level is written into it.
@@ -54,4 +55,5 @@ MINIGAME_UPGRADES = Fact(
         holes={"minigame": Text(suffix="UpgCost"), "slot": SLOT, "upgrades": Strings()},
     ),
     gives=MinigameUpgradesRecord,
+    place=Place("Minigames"),
 )

@@ -30,6 +30,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
 from idleonwikibot.facts.shapes.inside import Every
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class ChatRow(TypedDict):
@@ -124,4 +125,5 @@ TALENT_BOOK_CONDITIONS = Fact(
         some="no chat phrase, kill or island hands a talent book over",
     ),
     gives=TalentBookConditionsRecord,
+    place=Place("Talent Book Library"),
 )

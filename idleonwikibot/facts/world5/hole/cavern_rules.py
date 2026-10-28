@@ -17,12 +17,14 @@ Each is stored as the bundle writes it, and the Caverns page runs it at each ste
 from __future__ import annotations
 
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.repos._core.places import Place
 
 CAVERN_RULES = rules_fact(
     "cavern_rules", "Holes",
     ("MotherlodeEffBase", "TotalOreREQ", "WellOpal_cost", "HoundNextOpalScoreReq", "Bravery_MonsterHP",
      "BellEXPreq", "MushKillsLeft", "MonarchHP"),
     "the Caverns' layers, opals, waves and pings: what each next step needs or costs",
+    place=Place("The Caverns"),
 )
 
-VILLAGER_RULES = rules_fact("villager_rules", "Holes", ("VillagerExpREQ",), "the EXP each villager's level takes")
+VILLAGER_RULES = rules_fact("villager_rules", "Holes", ("VillagerExpREQ",), "the EXP each villager's level takes", place=Place("The Caverns"))

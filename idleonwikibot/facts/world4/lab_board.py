@@ -32,6 +32,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.scratch import PushedAt
 from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models.world_4.laboratory.lab_board import LabBoard
+from idleonwikibot.repos._core.places import Place
 
 #: The Lab screen, and its list of pictures.
 SCREEN, PICTURES = Screen(named="scripts.ActorEvents_548"), "this._UIinventory12"
@@ -112,4 +113,5 @@ LAB_BOARD = Fact(
         record=_record,
     ),
     gives=LabBoard,
+    place=Place("Laboratory"),
 )

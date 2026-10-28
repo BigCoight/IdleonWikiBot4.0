@@ -27,6 +27,7 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A line of the chain: the chain is the one holding it.
 PENDANT = "You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one."
@@ -89,4 +90,5 @@ FLURBO_SHOP_LOCKS = Fact(
         record=_arms,
     ),
     gives=FlurboShopLocksRecord,
+    place=Place("Dungeons", "Flurbo Shop"),
 )

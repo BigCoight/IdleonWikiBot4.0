@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import SUSHI_COST
+from idleonwikibot.facts.world7.sushi_cost_rule import SUSHI_COST
 from idleonwikibot.models.world_7.sushi_station.sushi_upgrade_fills import (
     SushiUpgradeFill,
 )

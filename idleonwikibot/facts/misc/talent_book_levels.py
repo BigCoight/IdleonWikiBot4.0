@@ -30,6 +30,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 INDEX = Int()
 
@@ -163,4 +164,5 @@ TALENT_BOOK_LEVELS = Fact(
         record=_record,
     ),
     gives=TalentBookLevelsRecord,
+    place=Place("Talent Book Library"),
 )

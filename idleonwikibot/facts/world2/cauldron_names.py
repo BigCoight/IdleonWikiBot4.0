@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What the screen writes over its tabs: the anchor, and the key of the title rather than a group.
 TITLE = "CAULDRONS"
@@ -44,4 +45,5 @@ CAULDRON_NAMES = Fact(
         record=_record,
     ),
     gives=CauldronNamesRecord,
+    place=Place("Alchemy"),
 )

@@ -30,7 +30,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import SNEAKING_COST
+from idleonwikibot.facts.world7.sneaking_cost_rule import SNEAKING_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.sneaking.sneaking_item import (
     SneakingCharm,

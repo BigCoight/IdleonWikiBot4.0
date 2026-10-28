@@ -14,7 +14,7 @@ class OrionBonus(BonusCurved):
     ``Owlz`` rows 1 to 6, column 4. **That column is not the upgrade's own in
     the same row**: the side panel draws column 4 of rows 0 to 7 as a list of
     its own, and rows 1 to 6 are the six bonuses the game's ``OwlBonuses`` rule
-    computes, in order. ``amount`` is the code's (``facts.world7.orion_poppy_bonuses``).
+    computes, in order. ``amount`` is the code's (``facts.world7.orion_bonuses``).
     """
 
     #: Which of Orion's bonuses, from 0: ``Owlz`` row ``index + 1``.

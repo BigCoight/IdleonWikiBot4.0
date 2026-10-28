@@ -43,6 +43,7 @@ from idleonwikibot.models.world_6.royal_armory.armory_fills import (
     ArmoryFills,
     MarbleDrops,
 )
+from idleonwikibot.repos._core.places import Place
 
 #: The row a drawn shelf holds, as the chain tests it.
 ROW = "CustomLists.h.Research[43][round(this._GenINFO[196] + $_)]"
@@ -202,6 +203,7 @@ ARMORY_FILLS = Fact(
     about="what the Royal Armory's upgrade texts are filled with",
     read=Join({"rows": Following(CHAIN, ROW_TESTS), "constants": CONSTANTS}, flat=True, record=_record),
     gives=ArmoryFills,
+    place=Place("Royal Armory"),
 )
 
 
@@ -227,4 +229,5 @@ MARBLE_DROPS = Fact(
         for factor, scale in (("", {}), ("$scale * ", {"scale": Number()}))
     )),
     gives=MarbleDrops,
+    place=Place("Royal Armory"),
 )

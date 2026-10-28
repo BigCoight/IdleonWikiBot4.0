@@ -20,7 +20,7 @@ from typing import Any
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import DUNGEON_ITEM_COST
+from idleonwikibot.facts.world7.dungeon_item_cost_rule import DUNGEON_ITEM_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.dungeons.rng_items.dungeon_item_repo import (

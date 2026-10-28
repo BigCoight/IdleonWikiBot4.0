@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
+from idleonwikibot.facts.world7.minehead_screen_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.facts.world7.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
-from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill,

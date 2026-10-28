@@ -27,6 +27,7 @@ from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.holes import Code, Int, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries
+from idleonwikibot.repos._core.places import Place
 
 #: The Beanstalk's food list in ``NinjaInfo``, read in strides.
 FOOD = "CustomLists.h.NinjaInfo[$list]"
@@ -70,4 +71,5 @@ BEANSTALK_BONUS = Fact(
         record=_record,
     ),
     gives=BeanstalkBonusRulesRecord,
+    place=Place("Sneaking"),
 )

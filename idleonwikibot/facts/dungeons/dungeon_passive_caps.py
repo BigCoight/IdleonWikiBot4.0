@@ -15,6 +15,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.repos._core.places import Place
 
 
 class DungeonPassiveCapsRecord(RootModel[dict[str, int]]):
@@ -37,4 +38,5 @@ DUNGEON_PASSIVE_CAPS = Fact(
         },
     ),
     gives=DungeonPassiveCapsRecord,
+    place=Place("Dungeons", "Passive Stats"),
 )

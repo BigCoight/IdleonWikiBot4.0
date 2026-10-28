@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.collect import Behaviour, Collect
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _scenes(groups: Json) -> Record:
@@ -49,4 +50,5 @@ SCENE_SPAWNS = Fact(
         record=_scenes,
     ),
     gives=SceneSpawns,
+    place=Place("Enemies"),
 )

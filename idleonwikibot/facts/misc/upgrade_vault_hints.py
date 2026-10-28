@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Arms
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class UpgradeVaultHintsRecord(Model):
@@ -43,4 +44,5 @@ UPGRADE_VAULT_HINTS = Fact(
         holes={"hints": Arms("this._GenINFO[166]", "this._DT1", skip="filler")},
     ),
     gives=UpgradeVaultHintsRecord,
+    place=Place("Upgrade Vault"),
 )

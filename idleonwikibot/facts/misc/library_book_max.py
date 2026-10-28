@@ -25,6 +25,7 @@ from idleonwikibot.facts.shapes.holes import HoleType, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, rows, table, whole
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The branch that gives the highest book level.
 BRANCH = "maxBookLv"
@@ -79,4 +80,5 @@ LIBRARY_BOOK_MAX = Fact(
         (f'$_ == "{BRANCH}" ? round($sum) : $_',), holes={"sum": SUM}, anchor=Literal(BRANCH), record=_record,
     ),
     gives=LibraryBookMaxRecord,
+    place=Place("Talent Book Library"),
 )

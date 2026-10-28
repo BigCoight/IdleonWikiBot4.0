@@ -20,6 +20,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Filled, Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(filled: Filled) -> Record:
@@ -61,4 +62,5 @@ ALCHEMY_BUBBLE_FILLS = Fact(
         record=_record,
     ),
     gives=AlchemyBubbleFillsRecord,
+    place=Place("Alchemy", "Alchemy Bubbles"),
 )

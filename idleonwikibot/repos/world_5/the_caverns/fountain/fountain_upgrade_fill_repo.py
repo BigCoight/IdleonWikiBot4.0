@@ -13,7 +13,7 @@ from idleonwikibot.core.logic.run_rule import (
     run_rule,
 )
 from idleonwikibot.facts.world5.hole.fountain_fills import FOUNTAIN_FILLS
-from idleonwikibot.facts.world7.table_rules import FOUNTAIN_RULES
+from idleonwikibot.facts.world7.fountain_rules import FOUNTAIN_RULES
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill import (
     FountainUpgradeFill,
 )

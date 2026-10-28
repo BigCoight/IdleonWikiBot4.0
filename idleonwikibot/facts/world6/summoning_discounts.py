@@ -12,6 +12,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Cases
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class SummoningDiscountsRecord(Model):
@@ -35,4 +36,5 @@ SUMMONING_DISCOUNTS = Fact(
         anchor=Literal("SummUpgBonus"),
     ),
     gives=SummoningDiscountsRecord,
+    place=Place("Summoning"),
 )

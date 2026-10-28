@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import rows, table, whole
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: ``Math.round(11 + (Math.min(1, <Block>("<bonus>", n, 0)) + ...))``: each source opens one more atom.
 AVAILABLE = InBranch("AtomCollider", "AtomsAvailableAtAll", Pieces(
@@ -98,4 +99,5 @@ ATOM_RULES = Fact(
     about="how many atoms the Atom Collider offers and every atom's level cap",
     read=Join({"available": AVAILABLE, "most": MAX_LEVEL}, record=_record),
     gives=AtomRulesRecord,
+    place=Place("Atom Collider"),
 )

@@ -32,6 +32,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A food tier's draw: one roll, its bands picked by the thresholds.
 DRAW = "(DNSM.h.PetViz29 = random.randomFloat(), $thresholds)"
@@ -70,4 +71,5 @@ COMPANION_ODDS = Fact(
         record=_record,
     ),
     gives=CompanionOddsRecord,
+    place=Place("Pets"),
 )

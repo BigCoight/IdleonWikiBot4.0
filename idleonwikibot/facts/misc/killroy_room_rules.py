@@ -49,6 +49,7 @@ from idleonwikibot.facts.shapes.payouts import DrawnDrops
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Unlock(Model):
@@ -155,4 +156,5 @@ KILLROY_ROOM = Fact(
     about="Killroy's room upgrades: which may be chosen, and what each slot's level does",
     read=Join({"choice": CHOICE, "reads": READS}, record=_record),
     gives=KillroyRoomRecord,
+    place=Place("Killroy"),
 )

@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import SAILING_RULES
+from idleonwikibot.facts.world7.sailing_rules import SAILING_RULES
 from idleonwikibot.models.world_5.sailing.sailing_slot_cost import SailingSlotCost
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

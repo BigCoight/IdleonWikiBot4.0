@@ -51,6 +51,7 @@ from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.offer import Offer, Where, body_tree, offers
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write
+from idleonwikibot.repos._core.places import areas
 
 #: The most functions holding a string listed for choosing between.
 LISTED = 200
@@ -421,8 +422,9 @@ def save_payload(archive: Archive, payload: dict[str, Any], root: Path) -> dict[
 
 
 def systems(root: Path) -> list[str]:
-    """The packages of :mod:`facts` a fact may be saved in."""
-    facts = root / "idleonwikibot" / "facts"
-    return sorted(
-        one.name for one in facts.iterdir() if (one / "__init__.py").is_file() and one.name != "shapes"
-    )
+    """The places a fact may be saved at, as ``places.toml`` lists them: ``Sneaking``,
+    ``The Caverns / The Bell``."""
+    return [
+        name for area in areas() for system, subsystems in area.systems.items()
+        for name in (system, *(f"{system} / {sub}" for sub in subsystems))
+    ]

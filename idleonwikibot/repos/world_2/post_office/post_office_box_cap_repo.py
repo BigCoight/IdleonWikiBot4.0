@@ -6,7 +6,7 @@ import math
 from typing import Any
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import POST_OFFICE_RULES
+from idleonwikibot.facts.world7.post_office_rules import POST_OFFICE_RULES
 from idleonwikibot.models._core import formula
 from idleonwikibot.models.world_2.post_office.post_office_box_cap import PostOfficeBoxCap
 from idleonwikibot.overrides.constants import bot_parameter

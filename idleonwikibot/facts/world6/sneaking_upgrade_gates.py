@@ -29,6 +29,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 NUMBER = Int()
 
@@ -76,4 +77,5 @@ SNEAKING_UPGRADE_GATES = Fact(
         record=_record,
     ),
     gives=SneakingUpgradeGatesRecord,
+    place=Place("Sneaking"),
 )

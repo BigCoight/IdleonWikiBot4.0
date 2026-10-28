@@ -18,6 +18,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.rolls import ItemRoll
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The inventory's behaviour, which opens the box.
 INVENTORY = "scripts.ActorEvents_38"
@@ -38,4 +39,5 @@ GUILD_GIFTBOX = Fact(
     about="what a Guild Giftbox rolls, from the code that opens it",
     read=ItemRoll(Screen(named=INVENTORY), GIFTBOX, key="box"),
     gives=GuildGiftboxRecord,
+    place=Place("Guild Bonuses"),
 )

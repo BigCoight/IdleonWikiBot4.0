@@ -43,6 +43,7 @@ from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.ladder import AllOf, Family, Ladder, Pick
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
+from idleonwikibot.repos._core.places import Place
 
 ROLL = "this._DummyNumber4"
 #: A band's test: its threshold on the roll, and the conditions beside it.
@@ -88,4 +89,5 @@ LEVEL_UP_GIFT = Fact(
         spread=("also",),
     ),
     gives=AlchemyLevelUpGift,
+    place=Place("Alchemy"),
 )

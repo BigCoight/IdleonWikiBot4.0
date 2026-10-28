@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world7.table_rules import ANVIL_RULES
+from idleonwikibot.facts.world7.anvil_rules import ANVIL_RULES
 from idleonwikibot.models.world_1.anvil.anvil_point_cost import AnvilPointCost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

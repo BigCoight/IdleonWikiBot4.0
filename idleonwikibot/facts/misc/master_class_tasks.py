@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The event that says the tasks.
 EVENT = "_customEvent_ClassAdvanceMasteryz"
@@ -51,4 +52,5 @@ MASTER_CLASS_TASKS = Fact(
         rows=("tasks", "class_id"),
     ),
     gives=MasterClassTasksRecord,
+    place=Place("Classes"),
 )

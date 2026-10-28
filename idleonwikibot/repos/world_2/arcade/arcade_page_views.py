@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.facts.rules import GameRule
-from idleonwikibot.facts.world7.table_rules import ARCADE_COST
+from idleonwikibot.facts.world7.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import CountedItem, Currency

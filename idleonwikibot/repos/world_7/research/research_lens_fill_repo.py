@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.facts.world7.table_rules import RESEARCH_LENS_RULES
+from idleonwikibot.facts.world7.research_lens_rules import RESEARCH_LENS_RULES
 from idleonwikibot.models.world_7.research.research_lens_fill import ResearchLensFill
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

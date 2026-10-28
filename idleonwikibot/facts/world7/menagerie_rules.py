@@ -36,6 +36,7 @@ A claimed mission adds one claim (``Menagerie[1][i]``) and one Shell
 from __future__ import annotations
 
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.repos._core.places import Place
 
 #: The branches, by the game's key.
 KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance",
@@ -46,6 +47,7 @@ KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiG
 MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,
     "the Luminous Menagerie's mission requirements, unlock and boost costs, rank gates, Shells a rank and Lumi rate",
+    place=Place("Luminous Menagerie"),
 )
 
 
@@ -58,4 +60,5 @@ DOUBLER_KEYS = ("MineheadDoublersOwned", "MineheadDoublersLEFT", "SushiDoublersO
 MENAGERIE_DOUBLER_RULES = rules_fact(
     "menagerie_doubler_rules", "MenagerieStuff", DOUBLER_KEYS,
     "the Menagerie's upgrade doublers: the boost each is counted from and the save list of upgrades doubled",
+    place=Place("Luminous Menagerie"),
 )

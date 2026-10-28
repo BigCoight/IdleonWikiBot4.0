@@ -30,6 +30,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models.plumbing.rules.organic_labels import OrganicLabels
+from idleonwikibot.repos._core.places import Place
 
 #: The labelled upgrade's bonus, multiplied where its list holds it.
 BONUS = InBranch("FarmingStuffs", "ExoticBonusQTY", Pieces(
@@ -63,4 +64,5 @@ ORGANIC_LABELS = Fact(
     about="what an Organic Label does to the Exotic Market upgrade it is put on",
     read=Join({"bonus": BONUS, "levels": LEVELS}, record=_record),
     gives=OrganicLabels,
+    place=Place("Rules"),
 )

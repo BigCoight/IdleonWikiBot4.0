@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.royal_guardian_rules import ORBLET_MARKET_RULES
+from idleonwikibot.facts.world7.orblet_market_rules import ORBLET_MARKET_RULES
 from idleonwikibot.models.world_6.orblet_market.orblet_market_price import (
     OrbletMarketPrice,
 )

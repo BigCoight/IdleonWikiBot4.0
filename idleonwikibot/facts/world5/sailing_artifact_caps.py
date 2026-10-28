@@ -16,6 +16,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.values import number, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _caps(groups: Json) -> Record:
@@ -44,4 +45,5 @@ SAILING_ARTIFACT_CAPS = Fact(
         record=_caps,
     ),
     gives=SailingArtifactCaps,
+    place=Place("Sailing", "Artifacts"),
 )

@@ -36,6 +36,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.one.boxes import OpenedBoxes
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The inventory's behaviour, which opens the boxes.
 INVENTORY = "scripts.ActorEvents_38"
@@ -104,4 +105,5 @@ EVENT_BOXES = Fact(
     about="what each event box rolls when opened, with the chance of each outcome",
     read=OpenedBoxes(Screen(named=INVENTORY), trigger=TRIGGER, opens="_customEvent_OpenEventBox"),
     gives=EventBoxesRecord,
+    place=Place("Events"),
 )

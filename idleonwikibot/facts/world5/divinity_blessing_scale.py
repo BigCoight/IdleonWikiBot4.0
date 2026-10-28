@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class DivinityBlessingScale(Model):
@@ -40,4 +41,5 @@ DIVINITY_BLESSING_SCALE = Fact(
         ),
     ),
     gives=DivinityBlessingScale,
+    place=Place("Divinity"),
 )

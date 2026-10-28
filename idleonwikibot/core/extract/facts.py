@@ -44,7 +44,7 @@ SHOWN_CHARS = bot_parameter(60, why="a refusal line stays short")
 SHOWN_MATCHES = bot_parameter(6, why="a refusal lists a few matches, not all")
 
 if TYPE_CHECKING:
-    pass
+    from idleonwikibot.repos._core.places import Place
 
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -119,6 +119,9 @@ class Fact[M: BaseModel]:
     #: removed it. A refusal there is the removal, recorded as retired, not a
     #: break; the builds before it still read.
     retired_in: str | None = field(default=None)
+    #: The system whose code the fact reads (``overrides/layout/places.toml``); a fact
+    #: whose code is several systems' own names each, and sits in their shared folder.
+    place: Place | tuple[Place, ...] = field(kw_only=True)
 
     def validate(self, record: Record) -> M:
         """The record as its model.

@@ -38,6 +38,7 @@ from idleonwikibot.core.extract.shared_statements import shared_for, shared_stat
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.shapes.rules import function_rule
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The ``_customBlock_`` functions that compute stats, by their name without the
 #: prefix. Measured on 1.22 as the blocks holding a rule with two or more terms
@@ -102,7 +103,7 @@ BLOCK = "_customBlock_"
 
 def function_bodies(root: Node, source: bytes) -> dict[str, Node]:
     """Each block's body by its name without the prefix; the longest if several,
-    as :func:`facts.world7.table_rules.function_body` chooses. One query over
+    as :func:`core.extract.code_literals.function_body` chooses. One query over
     the bundle, not one per block: a query over the whole tree is most of the
     cost of reading a block.
     """
@@ -315,4 +316,5 @@ STAT_FORMULAS = Fact(
     about="every branch of the blocks that compute a stat, for the terms that feed it",
     read=_read,
     gives=StatFormulasRecord,
+    place=Place("Bonus Index"),
 )

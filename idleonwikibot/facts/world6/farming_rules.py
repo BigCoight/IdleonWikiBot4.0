@@ -14,6 +14,7 @@ from idleonwikibot.core.extract.facts import Branch, Fact
 from idleonwikibot.facts.shapes.holes import Cases, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class FarmingRulesRecord(Model):
@@ -40,4 +41,5 @@ FARMING_RULES = Fact(
         },
     ),
     gives=FarmingRulesRecord,
+    place=Place("Farming", "Land Ranks"),
 )

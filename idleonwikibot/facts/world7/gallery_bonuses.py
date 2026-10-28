@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.composite import Steps
 from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The podium chain: each podium level's grade, then the grade with none.
 PODIUMS = Steps(
@@ -60,4 +61,5 @@ GALLERY_BONUSES = Fact(
         spread=("podiums",),
     ),
     gives=GalleryBonusesRecord,
+    place=Place("Gallery"),
 )

@@ -21,6 +21,7 @@ from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries, table
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(parts: dict[str, Json]) -> Record:
@@ -52,4 +53,5 @@ TINY_COG_BONUS = Fact(
         record=_record,
     ),
     gives=TinyCogBonusRulesRecord,
+    place=Place("Construction"),
 )

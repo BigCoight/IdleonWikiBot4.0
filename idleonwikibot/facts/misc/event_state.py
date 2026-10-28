@@ -24,6 +24,7 @@ from idleonwikibot.facts.shapes.one.event_state import (
     JackpotPity,
 )
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Epoch(Model):
@@ -46,6 +47,7 @@ EVENT_STATUS = Fact(
     about="the running event's server key and the epochs its status test compares",
     read=EventStatus(),
     gives=EventStatusRecord,
+    place=Place("Events"),
 )
 
 class EventNamesRecord(Model):
@@ -60,6 +62,7 @@ EVENT_NAMES = Fact(
     about="the running event's names: game name, box item, sentences, pets",
     read=EventNames(),
     gives=EventNamesRecord,
+    place=Place("Events"),
 )
 
 class Start(Model):
@@ -82,4 +85,5 @@ JACKPOT_PITY = Fact(
     about="the jackpot pity count's start value, and where it counts down",
     read=JackpotPity(),
     gives=JackpotPityRecord,
+    place=Place("Events"),
 )

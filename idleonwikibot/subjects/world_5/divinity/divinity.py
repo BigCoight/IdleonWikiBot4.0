@@ -39,7 +39,7 @@ from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
-from idleonwikibot.facts.world7.table_rules import DIVINITY_BLESSING_RULE
+from idleonwikibot.facts.world7.divinity_blessing_rule import DIVINITY_BLESSING_RULE
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod

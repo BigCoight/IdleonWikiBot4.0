@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's level.
 LV = "Breeding[2][$_]"
@@ -108,4 +109,5 @@ BREEDING_UPGRADES = Fact(
     about="what Breeding's upgrades do per level and the level each opens at",
     read=Join({"bonuses": BONUSES, "raised": RAISED, "lock": LOCK}, record=_record),
     gives=BreedingUpgradesRecord,
+    place=Place("Breeding"),
 )

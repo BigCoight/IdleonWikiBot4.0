@@ -30,10 +30,11 @@ from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.composite import Entry, OneOf, Within
 from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
 from idleonwikibot.facts.shapes.inside import Every, Items, Readings
-from idleonwikibot.facts.shapes.payouts import Box, Place, Raised, SlotSets
+from idleonwikibot.facts.shapes.payouts import Box, CodePlace, Raised, SlotSets
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Step(Model):
@@ -136,7 +137,7 @@ EVENT_BOX_DROP = Fact(
     read=Pieces(
         (CHAIN.format(gates="gates"), CHAIN.format(gates="gated")),
         {
-            "gates": Readings({"place": Place(), "gates": Items(Raw())}),
+            "gates": Readings({"place": CodePlace(), "gates": Items(Raw())}),
             "one_in": Readings({"one_in": Raw(uncast=True), "one_in_terms": BOUND}),
             # The daily cap and the level the gates hold the drop to.
             "gated": Readings({
@@ -160,4 +161,5 @@ EVENT_BOX_DROP = Fact(
         record=_record,
     ),
     gives=EventBoxDropRecord,
+    place=Place("Events"),
 )

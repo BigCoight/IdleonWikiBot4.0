@@ -50,10 +50,11 @@ Q.load=function(){389>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAtt
 SHOP = rules_fact(
     "test_shop_rules", "Shop", ("Cost", "Discount", "Scene", "Total", "Odd", "Points", "Once"), "the test's shop",
     page_inputs={"Cost": {"L": "Shop[2][t]"}, "Points": {"gambitPoints": 'Shop("Held",777,0)'}},
+    place=Place("Rules"),
 )
 
 #: The test's call store: the branches the shop's rules call, as ``rule_calls`` holds them.
-CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP,)), gives=RuleCalls)
+CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP,)), gives=RuleCalls, place=Place("Rules"))
 
 SECTIONS: dict[str, GameValue] = {"ShopCosts": [2, 3, 4]}
 
@@ -96,7 +97,7 @@ class TestReads:
         assert shop.rules["Points"].page_inputs == {"gambitPoints": 'Shop("Held",777,0)'}
 
     def test_a_page_input_the_rule_does_not_read_refuses_the_fact(self) -> None:
-        wrong = rules_fact("test_wrong", "Shop", ("Scene",), "x", page_inputs={"Scene": {"L": "Shop[9]"}})
+        wrong = rules_fact("test_wrong", "Shop", ("Scene",), "x", page_inputs={"Scene": {"L": "Shop[9]"}}, place=Place("Rules"))
         got, failed = read_facts(parse(BUNDLE), BUNDLE, (wrong,))
         assert not got and "no longer reads its page input Shop[9]" in failed[wrong.name]
 

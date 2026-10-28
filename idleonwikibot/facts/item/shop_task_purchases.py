@@ -15,6 +15,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The item bought, and a call adding to a task's count: its world and its task.
 COUNTED = 'this._DummyText == $item && TaskProgress($world, $task, "add", $$$)'
@@ -48,4 +49,5 @@ SHOP_TASK_PURCHASES = Fact(
         anchor=Name("_customBlock_TaskProgress"), least=0, record=_record,
     ),
     gives=ShopTaskPurchasesRecord,
+    place=Place("Vendors"),
 )

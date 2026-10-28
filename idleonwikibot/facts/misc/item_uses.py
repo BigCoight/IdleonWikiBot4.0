@@ -28,6 +28,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.rolls import UsedRolls
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The engine's random calls, any of which makes a use a roll.
 RANDOM = (RANDOM_INT, RANDOM_FLOAT, RANDOM_BETWEEN)
@@ -52,4 +53,5 @@ ITEM_USES = Fact(
     about="what an item hands out when its use rolls, with the chance of each outcome",
     read=UsedRolls(Screen(named=INVENTORY), skip=(PACK,), elsewhere=(TRIGGER.split(".")[-1],)),
     gives=ItemUsesRecord,
+    place=Place("Items"),
 )

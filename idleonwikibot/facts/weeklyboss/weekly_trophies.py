@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_2.weekly_battles.weekly_trophies import WeeklyTrophies
+from idleonwikibot.repos._core.places import Place
 
 WEEKLY_TROPHIES = Fact(
     name="weekly_trophies",
@@ -43,4 +44,5 @@ WEEKLY_TROPHIES = Fact(
         layout={"clouds": ["first_cloud", "second_cloud"]},
     ),
     gives=WeeklyTrophies,
+    place=Place("Weekly Battles"),
 )

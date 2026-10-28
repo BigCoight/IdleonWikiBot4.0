@@ -16,6 +16,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What a purchase sets: a recipe's state, 0 being unlocked.
 STATUS = "AnvilCraftStatus"
@@ -58,4 +59,5 @@ MERIT_RECIPE_UNLOCKS = Fact(
         record=_record,
     ),
     gives=MeritRecipeUnlocksRecord,
+    place=Place("Merit Shops"),
 )

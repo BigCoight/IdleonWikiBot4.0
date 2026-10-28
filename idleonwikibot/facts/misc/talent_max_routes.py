@@ -24,6 +24,7 @@ from idleonwikibot.facts.shapes.collect import Collect, Kinds
 from idleonwikibot.facts.shapes.composite import MemberOf
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The attribute holding each talent's most levels.
 MAX = "SkillLevelsMAX"
@@ -74,4 +75,5 @@ TALENT_MAX_ROUTES = Fact(
         into="routes",
     ),
     gives=TalentMaxRoutesRecord,
+    place=Place("Talents"),
 )

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import COOKING_RULES
+from idleonwikibot.facts.world7.cooking_rules import COOKING_RULES
 from idleonwikibot.models.world_4.cooking.cooking_meal_level_cost import (
     CookingMealLevelCost,
 )

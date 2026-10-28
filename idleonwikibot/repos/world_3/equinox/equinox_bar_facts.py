@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import EQUINOX_BAR
+from idleonwikibot.facts.world7.equinox_bar_rule import EQUINOX_BAR
 from idleonwikibot.models.world_3.equinox.equinox_bar_step import EquinoxBarStep
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

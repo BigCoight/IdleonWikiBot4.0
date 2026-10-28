@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class FlagBoardRecord(Model):
@@ -76,4 +77,5 @@ FLAG_BOARD = Fact(
         flat=True,
     ),
     gives=FlagBoardRecord,
+    place=Place("Construction"),
 )

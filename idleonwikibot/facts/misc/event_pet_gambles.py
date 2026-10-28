@@ -27,6 +27,7 @@ from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.scratch import Pushes
 from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: Where both screens read the crystals and the tries.
 SCREENS = (Name("getMyStars"), Name("getCompanionGuarantee"))
@@ -150,4 +151,5 @@ EVENT_PET_GAMBLES = Fact(
         },
     ),
     gives=EventPetGamblesRecord,
+    place=Place("Events"),
 )

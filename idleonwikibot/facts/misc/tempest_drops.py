@@ -42,6 +42,7 @@ from idleonwikibot.facts.shapes.links import KindRule, Listed
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import entries, table
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops
+from idleonwikibot.repos._core.places import Place
 
 #: The dispatch function every rule here is a branch of.
 BLOCK = "Windwalker"
@@ -115,4 +116,5 @@ TEMPEST_DROPS = Fact(
         record=_record,
     ),
     gives=TempestDrops,
+    place=Place("Enemies"),
 )

@@ -28,6 +28,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.one.rerolls import Rerolls
 from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Step(Model):
@@ -59,4 +60,5 @@ OBOL_REROLL = Fact(
         Spliced(names=(("ItemDefinitionsGET.h[$_].h.ID", "ID"),)),
     ),
     gives=ObolRerollRecord,
+    place=Place("Obols"),
 )

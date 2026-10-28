@@ -22,6 +22,7 @@ from idleonwikibot.facts.shapes.values import dug, entries, table
 from idleonwikibot.models.world_2.weekly_battles.weekly_digit_tasks import (
     WeeklyDigitTasks,
 )
+from idleonwikibot.repos._core.places import Place
 
 TASKS = Pieces(
     anchor=Literal("BossTask"),
@@ -48,4 +49,5 @@ WEEKLY_DIGIT_TASKS = Fact(
     about="which Weekly Battles tasks count digits, and getLOG's divisor",
     read=Join({"tasks": TASKS, "log": GET_LOG}, record=_record),
     gives=WeeklyDigitTasks,
+    place=Place("Weekly Battles"),
 )

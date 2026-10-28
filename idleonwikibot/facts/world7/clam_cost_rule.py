@@ -9,8 +9,10 @@ levels and the discounts they have bought, which the table leaves out.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.repos._core.places import Place
 
 CLAM_COST_RULE = rules_fact(
     "clam_cost_rule", "Thingies", ("Clam_Cost",),
     "what a Clamworks upgrade's next level costs, on the Pearl page and on the Scurgeworks page",
+    place=Place("The Clamworks"),
 )

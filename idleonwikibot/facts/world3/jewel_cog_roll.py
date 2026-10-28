@@ -28,6 +28,7 @@ from idleonwikibot.facts.shapes.holes import Chance, Code, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Json]) -> Record:
@@ -72,4 +73,5 @@ JEWEL_COG_ROLL = Fact(
         record=_record,
     ),
     gives=JewelCogRollRecord,
+    place=Place("Construction"),
 )

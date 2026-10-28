@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: An actor removed while a condition holds: the name test, the condition, the removal.
 REMOVED = '"" + this.actor.getAnimation() == $name && $$$ && engine.recycleActor(this.actor)'
@@ -127,4 +128,5 @@ NPC_APPEARANCE = Fact(
         record=_record,
     ),
     gives=NpcAppearanceRecord,
+    place=Place("NPCs"),
 )

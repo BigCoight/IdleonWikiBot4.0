@@ -18,6 +18,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import Block, Fact
 from idleonwikibot.facts.shapes.one.vault import VaultRules
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Special(Model):
@@ -44,4 +45,5 @@ UPGRADE_VAULT_RULES = Fact(
     about="which Vault Mastery boosts each Upgrade Vault upgrade, the extra tiers, and the cost growth",
     read=VaultRules(bonus="VaultUpgBonus", cost="VaultUpgCost"),
     gives=UpgradeVaultRulesRecord,
+    place=Place("Upgrade Vault"),
 )

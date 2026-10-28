@@ -31,6 +31,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.rules import Parameters
 from idleonwikibot.facts.shapes.written import Loop
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class PostOfficeRewardsRecord(Model):
@@ -65,4 +66,5 @@ POST_OFFICE_REWARDS = Fact(
         flat=True,
     ),
     gives=PostOfficeRewardsRecord,
+    place=Place("Post Office"),
 )

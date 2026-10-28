@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Filled, Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A text joined onto nothing: the screen's way of making a number a string.
 JOINED = '""+'
@@ -52,4 +53,5 @@ CORAL_FILLS = Fact(
         record=_record,
     ),
     gives=CoralFillsRecord,
+    place=Place("Coral Reef"),
 )

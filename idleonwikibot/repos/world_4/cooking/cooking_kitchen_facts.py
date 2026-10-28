@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import COOKING_RULES
+from idleonwikibot.facts.world7.cooking_rules import COOKING_RULES
 from idleonwikibot.models.world_4.cooking.cooking_kitchen import CookingKitchen
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

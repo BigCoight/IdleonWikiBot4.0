@@ -20,6 +20,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class FountainFillsRecord(Model):
@@ -39,4 +40,5 @@ FOUNTAIN_FILLS = Fact(
         start='Holes2("Fountain_BonTOT", $water, $upgrade) / 100 + 1',
     ),
     gives=FountainFillsRecord,
+    place=Place("The Caverns", "Fountain"),
 )

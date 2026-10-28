@@ -29,6 +29,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, table
 from idleonwikibot.facts.shapes.written import Spliced
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A type's ``x`` as the record writes it: the quantity as ``L``, ``getLOG`` as
 #: its own formula (its divisor filled in by the record).
@@ -106,4 +107,5 @@ MEASUREMENT_RULES = Fact(
         record=_record,
     ),
     gives=MeasurementRulesRecord,
+    place=Place("The Caverns", "Measurements"),
 )

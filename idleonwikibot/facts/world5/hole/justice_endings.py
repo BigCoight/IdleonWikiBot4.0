@@ -18,6 +18,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.repos._core.places import Place
 
 
 class JusticeEndingsRecord(RootModel[dict[str, str]]):
@@ -34,4 +35,5 @@ JUSTICE_ENDINGS = Fact(
         holes={"none": Text(), "chests": Text()},
     ),
     gives=JusticeEndingsRecord,
+    place=Place("The Caverns", "Monuments"),
 )

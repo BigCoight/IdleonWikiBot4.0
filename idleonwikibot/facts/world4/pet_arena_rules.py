@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import Named, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What marks the second arena's formula: the round counted from the first wave.
 HARD_MARK = "_GenINFO"
@@ -90,4 +91,5 @@ PET_ARENA_RULES = Fact(
         record=_record,
     ),
     gives=PetArenaRulesRecord,
+    place=Place("Breeding"),
 )

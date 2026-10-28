@@ -242,7 +242,7 @@ python -m idleonwikibot new-repo <name>
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `name` | **yes** | The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing. |
-| `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world7.table_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
+| `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world7.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
 | `--over` | no | With --rule: the repository whose rows it runs on, <module>:<Class>. |
 | `--stepped` | no | With --rule: a rule at each step of a save slot (Stepped), not a price (Priced). |
 | `--section` | no | Which extracted section it reads, e.g. JadeUpg. Its row 0 is read so the generated columns carry the game's real values beside them. |

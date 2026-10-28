@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_7.the_clamworks.clamworks_class_exp import (
     ClamworksClassExp,
 )
+from idleonwikibot.repos._core.places import Place
 
 #: The rule is in the class EXP total; the promotions screen shows the same
 #: rule, and the two must agree.
@@ -40,4 +41,5 @@ CLAMWORKS_CLASS_EXP = Fact(
     ),
     gives=ClamworksClassExp,
     retired_in="1.23",
+    place=Place("The Clamworks"),
 )

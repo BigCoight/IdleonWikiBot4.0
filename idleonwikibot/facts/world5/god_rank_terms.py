@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.composite import Is
 from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number
 from idleonwikibot.facts.shapes.values import decimal, dug, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The ranks past ``from - 10``, as a rule reads them.
 RANK = "Math.max(0, Divinity[25] - $from)"
@@ -99,4 +100,5 @@ GOD_RANK_TERMS = Fact(
         PATTERNS, holes=HOLES, by=Method(), least=0, keyed=True, whole=("power", Is("pow($_, $_)")), record=_terms,
     ),
     gives=GodRankTermsRecord,
+    place=Place("Divinity"),
 )

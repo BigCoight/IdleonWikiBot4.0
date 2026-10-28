@@ -20,6 +20,7 @@ from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.run import BranchOf, Count, Outcome, Run
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The dispatch function, its price branch, and the branch counting the places.
 BLOCK, PRICE, PLACES = "Ninja", "EmporiumCost", "AvailableEmporiumPurchases"
@@ -62,4 +63,5 @@ JADE_EMPORIUM_PRICES = Fact(
     about="the Jade Coins each place in the Jade Emporium costs",
     read=Run(BranchOf(PRICE), inputs=(Count(BranchOf(PLACES)),), calls=MATH, record=_prices),
     gives=JadeEmporiumPricesRecord,
+    place=Place("Sneaking", "Jade Emporium"),
 )

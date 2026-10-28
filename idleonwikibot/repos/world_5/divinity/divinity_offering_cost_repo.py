@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
+from idleonwikibot.facts.world7.divinity_rules import DIVINITY_RULES
 from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
     DivinityOfferingCost,
 )

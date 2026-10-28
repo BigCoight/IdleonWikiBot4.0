@@ -24,6 +24,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(found: Json) -> Record:
@@ -56,4 +57,5 @@ SNEAKING_UPGRADE_OPEN = Fact(
         record=_record,
     ),
     gives=SneakingUpgradeOpenRecord,
+    place=Place("Sneaking"),
 )

@@ -21,6 +21,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 NUMBER = Int()
 
@@ -68,4 +69,5 @@ ACHIEVEMENT_TASKS = Fact(
         record=_record,
     ),
     gives=AchievementTasksRecord,
+    place=Place("Achievements"),
 )

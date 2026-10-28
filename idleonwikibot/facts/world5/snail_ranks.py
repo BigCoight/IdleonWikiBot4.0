@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.scratch import Pushed
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class SnailRanksRecord(Model):
@@ -38,4 +39,5 @@ SNAIL_RANKS = Fact(
         holes={"names": Pushed(split=",", index="index")},
     ),
     gives=SnailRanksRecord,
+    place=Place("Gaming"),
 )

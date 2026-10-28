@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
-from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
+from idleonwikibot.facts.world7.royal_statues import ROYAL_STATUES
 from idleonwikibot.models.world_6.royal_statues.royal_statue import RoyalStatue
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.entries import in_step

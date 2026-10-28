@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
     RoyalParchmentDrops,
 )
+from idleonwikibot.repos._core.places import Place
 
 ROYAL_PARCHMENT_DROPS = Fact(
     name="royal_parchment_drops",
@@ -39,4 +40,5 @@ ROYAL_PARCHMENT_DROPS = Fact(
         },
     ),
     gives=RoyalParchmentDrops,
+    place=Place("Royal Armory"),
 )

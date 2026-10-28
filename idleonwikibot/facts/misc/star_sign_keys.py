@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.gathered import Keys
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class StarSignKeysRecord(Model):
@@ -50,4 +51,5 @@ STAR_SIGN_KEYS = Fact(
         holes={"sign": Text(), "keys": Keys("DNSM.h.StarSigns.h")},
     ),
     gives=StarSignKeysRecord,
+    place=Place("Star Signs"),
 )

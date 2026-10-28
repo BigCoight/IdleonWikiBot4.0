@@ -34,6 +34,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, number, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The Tome's points, as the screen keeps them.
 POINTS = 'PixelHelperActor[4].behaviors.getBehavior("ActorEvents_229")._GenInfo[84]'
@@ -146,4 +147,5 @@ TOME_RULES = Fact(
     about="the Tome's bonuses and its epilogue's shape, from the rules that compute them",
     read=Join({"bonuses": BONUSES, "beside": BESIDE, "epilogue": EPILOGUE}, record=_record),
     gives=TomeRulesRecord,
+    place=Place("Tome"),
 )

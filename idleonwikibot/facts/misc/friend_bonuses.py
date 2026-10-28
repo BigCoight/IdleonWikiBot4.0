@@ -32,6 +32,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number()
 CURVE = {"cap": NUMBER, "level": NUMBER, "half": NUMBER, "floor": NUMBER, "base": NUMBER}
@@ -149,4 +150,5 @@ FRIEND_BONUSES = Fact(
     about="the friend bonuses: their texts and bases, the level curve, which are offered and the companions' shares",
     read=Join({"qty": QTY, "screen": SCREEN, "shares": SHARES}, record=_record),
     gives=FriendBonusesRecord,
+    place=Place("Friends"),
 )

@@ -35,6 +35,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.models.world_7.jelly_operation.red_jelly_reread import RedJellyReread
+from idleonwikibot.repos._core.places import Place
 
 CHAPTERS = "CustomLists.h.SpelunkChapters"
 
@@ -102,4 +103,5 @@ RED_JELLY_REREAD = Fact(
         record=_record,
     ),
     gives=RedJellyReread,
+    place=Place("Jelly Operation"),
 )

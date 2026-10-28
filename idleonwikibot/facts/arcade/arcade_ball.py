@@ -37,6 +37,7 @@ from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.scratch import Pushed
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Kick(Model):
@@ -186,4 +187,5 @@ ARCADE_BALL = Fact(
         spread=("motion",),
     ),
     gives=ArcadeBallRecord,
+    place=Place("Arcade"),
 )

@@ -25,7 +25,7 @@ sum it names. A branch that returns nothing is refused.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tree_sitter import Node
 
@@ -36,6 +36,9 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.rules import Rules
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos._core.places import Place
 
 
 def branch_rule(body: Node, source: bytes, key: str) -> dict[str, Any]:
@@ -115,6 +118,8 @@ def rules_fact(
     keys: tuple[str, ...],
     about: str,
     page_inputs: dict[str, dict[str, str]] | None = None,
+    *,
+    place: Place | tuple[Place, ...],
 ) -> Fact[Rules]:
     """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
 
@@ -127,6 +132,7 @@ def rules_fact(
         page_inputs: Per key, the terms a page sets rather than the game, by the name the page
             calls them (``{"Cost_FountainUPG": {"L": "Holes[31][t][i]"}}``: the upgrade's level is
             the page's ``L``). A declared term the rule no longer reads refuses the fact.
+        place: The system whose code the branches are (:attr:`Fact.place`).
     """
 
     declared = tuple(
@@ -134,7 +140,7 @@ def rules_fact(
         for key, inputs in sorted((page_inputs or {}).items())
         for input_name, term in sorted(inputs.items())
     )
-    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys, declared), gives=Rules)
+    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys, declared), gives=Rules, place=place)
 
 
 @dataclass(frozen=True, slots=True)

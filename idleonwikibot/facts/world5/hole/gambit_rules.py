@@ -13,9 +13,11 @@ by :func:`repos.rule_text.level_formula`.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.repos._core.places import Place
 
 GAMBIT_RULES = rules_fact(
     "gambit_rules", "Holes2", ("GambitPtsREQ", "GambitBonuses"),
     "the Gambit Points each Gambit bonus needs, and each bonus at a number of points",
     page_inputs={"GambitBonuses": {"gambitPoints": 'Holes("GambitPts",777,0)'}},
+    place=Place("The Caverns", "Gambit"),
 )

@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.scratch import Pushes
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class WorshipEnemiesSoul(Model):
@@ -68,4 +69,5 @@ WORSHIP_ENEMIES = Fact(
         flat=True,
     ),
     gives=WorshipEnemiesRecord,
+    place=Place("Worship"),
 )

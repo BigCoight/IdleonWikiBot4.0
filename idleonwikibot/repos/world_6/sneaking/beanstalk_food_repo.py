@@ -6,7 +6,7 @@ from typing import Any
 
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world6.beanstalk_bonus import BEANSTALK_BONUS
-from idleonwikibot.facts.world7.table_rules import LOG_RULES
+from idleonwikibot.facts.world7.log_rules import LOG_RULES
 from idleonwikibot.models.world_6.sneaking.beanstalk_food import BeanstalkFood
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

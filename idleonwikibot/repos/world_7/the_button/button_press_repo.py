@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
-from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
+from idleonwikibot.facts.world7.button_rules import BUTTON_RULES
 from idleonwikibot.models.world_7.the_button.button_press import ButtonPress
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository

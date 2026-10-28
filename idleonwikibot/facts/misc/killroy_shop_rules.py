@@ -42,6 +42,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.rules import BranchReaders, BranchRule
 from idleonwikibot.facts.shapes.values import dug, maybe, number, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Purchase(Model):
@@ -181,4 +182,5 @@ KILLROY_SHOP = Fact(
         "candy": CANDY,
     }, record=_record),
     gives=KillroyShopRecord,
+    place=Place("Killroy", "Skull Shop"),
 )

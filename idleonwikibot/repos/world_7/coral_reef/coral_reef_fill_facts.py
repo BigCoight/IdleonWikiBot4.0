@@ -7,7 +7,7 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
 from idleonwikibot.facts.world7.coral_fills import CORAL_FILLS
-from idleonwikibot.facts.world7.table_rules import CORAL_SHARE_RULES
+from idleonwikibot.facts.world7.coral_share_rules import CORAL_SHARE_RULES
 from idleonwikibot.models._core.common.level_curve import fit_level_curve
 from idleonwikibot.models.world_7.coral_reef.coral_reef_fill import CoralReefFill
 from idleonwikibot.overrides.constants import bot_parameter

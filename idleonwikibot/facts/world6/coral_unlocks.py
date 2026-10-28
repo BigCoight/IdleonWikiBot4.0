@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The Ninja Knowledge screen's behaviour.
 SCREEN = "scripts.ActorEvents_623"
@@ -40,4 +41,5 @@ CORAL_UNLOCKS = Fact(
         holes={"coral": Int(), "first_row": Int()},
     ),
     gives=CoralNinjaUnlocksRecord,
+    place=Place("Sneaking"),
 )

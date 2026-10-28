@@ -27,6 +27,7 @@ from idleonwikibot.facts.shapes.composite import OneOf, Within
 from idleonwikibot.facts.shapes.holes import HoleType, Int, Number
 from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The talent's own bonus 1, and the quantity, as the total names them.
 BONUS, QUANTITY = "GetTalentNumber(1, $t)", "this._DummyNumber"
@@ -89,4 +90,5 @@ TALENT_TOTAL_BONUS = Fact(
         record=_record,
     ),
     gives=TalentTotalBonusRecord,
+    place=Place("Talents"),
 )

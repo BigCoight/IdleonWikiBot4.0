@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_1.orion.orion_fills import OrionFills
+from idleonwikibot.repos._core.places import Place
 
 ORION_FILLS = Fact(
     name="orion_fills",
@@ -40,4 +41,5 @@ ORION_FILLS = Fact(
         checks=("upgrade",),
     ),
     gives=OrionFills,
+    place=Place("Orion"),
 )

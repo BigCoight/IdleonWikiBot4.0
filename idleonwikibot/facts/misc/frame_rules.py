@@ -32,6 +32,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
 from idleonwikibot.models.npcs.frame_rules import FrameRules
+from idleonwikibot.repos._core.places import Place
 
 FRAME = Int()
 ODDS = Int()
@@ -314,4 +315,5 @@ FRAME_RULES = Fact(
     about="the frames the code picks for NPC and scenery animations",
     read=_read,
     gives=FrameRules,
+    place=Place("NPCs"),
 )

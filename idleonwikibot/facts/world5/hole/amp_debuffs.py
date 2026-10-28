@@ -19,6 +19,7 @@ from pydantic import RootModel
 from idleonwikibot.core.extract.facts import Branch, Fact, Record
 from idleonwikibot.facts.shapes.branches import Branches, PerBranch
 from idleonwikibot.facts.shapes.written import Formula
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(read: Branches) -> Record:
@@ -37,4 +38,5 @@ AMP_DEBUFFS = Fact(
     about="what each Dawg Den amplifier does, as a formula of its level",
     read=PerBranch(arm=Formula(names=(("Holes[12][$_]", "L"),)), record=_record),
     gives=AmpDebuffsRecord,
+    place=Place("The Caverns", "The Den"),
 )

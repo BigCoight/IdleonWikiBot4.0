@@ -27,6 +27,7 @@ from idleonwikibot.facts.roll_leaf import RollLeaf
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.rolls import ItemRoll
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The Birthday Card's item id.
 CARD = "Quest25"
@@ -45,4 +46,5 @@ BIRTHDAY_CARD = Fact(
     about="what reading a Birthday Card drops, from the code that uses it",
     read=ItemRoll(Screen(named=INVENTORY), CARD, uses=True),
     gives=BirthdayCardRecord,
+    place=Place("Events"),
 )

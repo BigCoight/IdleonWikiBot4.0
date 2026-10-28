@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import SAILING_RULES
+from idleonwikibot.facts.world7.sailing_rules import SAILING_RULES
 from idleonwikibot.models.world_5.sailing.sailing_ship_frame import SailingShipFrame
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

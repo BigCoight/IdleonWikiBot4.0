@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The wish's own count of times made.
 LEVEL = "Holes[21][$wish]"
@@ -70,4 +71,5 @@ LAMP_WISH_COSTS = Fact(
         record=_record,
     ),
     gives=LampWishCostsRecord,
+    place=Place("The Caverns", "The Lamp"),
 )

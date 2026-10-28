@@ -26,6 +26,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class SushiUpgradeFillsRecord(Model):
@@ -41,4 +42,5 @@ SUSHI_UPGRADE_FILLS = Fact(
     about="what the Sushi Station's Upgrades screen fills each upgrade's $ with",
     read=Fills(anchor=Name("SushiUPG"), start="CustomLists.h.SushiUPG[$row][5]"),
     gives=SushiUpgradeFillsRecord,
+    place=Place("Sushi Station"),
 )

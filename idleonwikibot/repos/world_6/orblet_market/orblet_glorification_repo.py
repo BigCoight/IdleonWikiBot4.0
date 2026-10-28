@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.royal_guardian_screens import ORBLET_GLORIFICATION
+from idleonwikibot.facts.world7.orblet_glorification import ORBLET_GLORIFICATION
 from idleonwikibot.models.world_6.orblet_market.orblet_glorification import (
     OrbletGlorification,
 )

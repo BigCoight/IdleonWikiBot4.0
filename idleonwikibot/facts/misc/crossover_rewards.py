@@ -24,9 +24,10 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.inside import Every, Readings
-from idleonwikibot.facts.shapes.payouts import Drops, Place, Raised, SlotSets
+from idleonwikibot.facts.shapes.payouts import CodePlace, Drops, Raised, SlotSets
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Drop(Model):
@@ -61,7 +62,7 @@ CROSSOVER_REWARDS = Fact(
     read=Pieces(
         ('if (e == "GiveIdleSkillingReward") { $$$branch } else { $$$ }',),
         {"branch": Readings({
-            "place": Place(),
+            "place": CodePlace(),
             "tiers": Every(
                 "if ($tier == u) { $$$tier_body } else { $$$ }",
                 {"tier": Int(), "tier_body": Readings({"drops": Drops(), "raises": Raised(), "sets": SlotSets()})},
@@ -72,4 +73,5 @@ CROSSOVER_REWARDS = Fact(
         spread=("branch",),
     ),
     gives=CrossoverRewardsRecord,
+    place=Place("Events"),
 )

@@ -36,6 +36,7 @@ from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class FrogCauldronPart(Model):
@@ -201,4 +202,5 @@ FROG_CAULDRON = Fact(
     about="where Grandfrog's parts drop, what each summons, and what each stage asks",
     read=Join({"drops": DROPS, "spawns": SPAWNS, "stages": STAGES, "first": FIRST, "chops": CHOPS}, record=_record),
     gives=FrogCauldronRecord,
+    place=Place("Dungeons"),
 )

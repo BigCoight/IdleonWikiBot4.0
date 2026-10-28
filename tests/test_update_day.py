@@ -188,8 +188,6 @@ CODE = '5==this._Qinfo[7]&&(this._DummyText="Hey_now!",this._DummyText2="balls..
 
 
 def _root(tmp_path: Path) -> Path:
-    (tmp_path / "idleonwikibot" / "facts" / "misc").mkdir(parents=True)
-    (tmp_path / "idleonwikibot" / "facts" / "misc" / "__init__.py").write_text("", encoding="utf-8")
     (tmp_path / "tests").mkdir()
     return tmp_path
 
@@ -207,15 +205,19 @@ def test_a_string_the_code_holds_twice_is_refused_with_each_place() -> None:
 
 def test_a_drafted_fact_reads_its_own_test_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _root(tmp_path)
-    drafted = new_fact.draft(root, "drafted_limit", "misc", "balls..._Come_back!", CODE, "a limit", "1.22")
+    drafted = new_fact.draft(root, "drafted_limit", "Killroy", "balls..._Come_back!", CODE, "a limit", "1.22")
     written = new_fact.write(drafted)
-    assert [one.name for one in written] == ["drafted_limit.py", "drafted_limit_record_facts.py", "test_fact_drafted_limit.py"]
-    assert written[1].parent.name == "_core" and 'place = Place("")' in drafted.repository
+    assert [one.relative_to(root).as_posix() for one in written] == [
+        "idleonwikibot/facts/world_2/killroy/drafted_limit.py",
+        "idleonwikibot/repos/world_2/killroy/drafted_limit_record_facts.py",
+        "tests/test_fact_drafted_limit.py",
+    ]
+    assert 'place=Place("Killroy")' in drafted.declaration and 'place = Place("Killroy")' in drafted.repository
     # Imported under the name its test imports it by, then the test is run.
-    spec = importlib.util.spec_from_file_location("idleonwikibot.facts.misc.drafted_limit", written[0])
+    spec = importlib.util.spec_from_file_location("idleonwikibot.facts.world_2.killroy.drafted_limit", written[0])
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
-    monkeypatch.setitem(sys.modules, "idleonwikibot.facts.misc.drafted_limit", module)
+    monkeypatch.setitem(sys.modules, "idleonwikibot.facts.world_2.killroy.drafted_limit", module)
     spec.loader.exec_module(module)
     held: dict[str, Any] = {}
     exec(compile(drafted.test, str(written[1]), "exec"), held)
@@ -226,11 +228,12 @@ def test_a_draft_never_overwrites_and_never_reuses_a_name(tmp_path: Path) -> Non
     root = _root(tmp_path)
     (root / "tests" / "test_fact_taken.py").write_text("", encoding="utf-8")
     with pytest.raises(new_fact.DraftRefused, match=r"a fact is already named 'taken'.*exists"):
-        new_fact.draft(root, "taken", "misc", "balls..._Come_back!", CODE, "", "1.22", taken=frozenset({"taken"}))
+        new_fact.draft(root, "taken", "Killroy", "balls..._Come_back!", CODE, "", "1.22", taken=frozenset({"taken"}))
 
 
-def test_a_drafted_fact_waits_for_its_system_to_be_chosen() -> None:
-    assert new_fact.default_place("world3") == new_fact.default_place("misc") == ""
+def test_a_drafted_fact_names_a_place_the_layout_lists(tmp_path: Path) -> None:
+    with pytest.raises(new_fact.DraftRefused, match="no area of places.toml"):
+        new_fact.draft(_root(tmp_path), "drafted", "Nowhere", "balls..._Come_back!", CODE, "", "1.22")
 
 
 # ----------------------------------------------------------------------

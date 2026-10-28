@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )
+from idleonwikibot.repos._core.places import Place
 
 
 def _group(listed: Json) -> list[Json]:
@@ -53,4 +54,5 @@ MENAGERIE_COST_GROWTH = Fact(
         record=_record,
     ),
     gives=MenagerieCostGrowth,
+    place=Place("Luminous Menagerie"),
 )

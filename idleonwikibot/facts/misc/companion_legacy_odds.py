@@ -38,6 +38,7 @@ from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.account.pets.companion_legacy_odds import CompanionLegacyOdds
+from idleonwikibot.repos._core.places import Place
 
 COMPANION_LEGACY_ODDS = Fact(
     name="companion_legacy_odds",
@@ -61,4 +62,5 @@ COMPANION_LEGACY_ODDS = Fact(
         flat=True,
     ),
     gives=CompanionLegacyOdds,
+    place=Place("Pets"),
 )

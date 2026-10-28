@@ -24,6 +24,7 @@ from idleonwikibot.facts.shapes.rules import (
     FunctionRule,
     RuleSet,
 )
+from idleonwikibot.repos._core.places import Place
 
 #: The success roll, ``1 == randomInt(1, Math.round(4 + ID))``.
 SUCCESS = (("1", "==", str.islower, ".", "randomInt", "(", "1", ",", "Math", ".", "round", "(", "4", "+"), (".", "ID"))
@@ -54,4 +55,5 @@ OBOL_RULES = Fact(
         block="Obols",
     ),
     gives=Rules,
+    place=Place("Obols"),
 )

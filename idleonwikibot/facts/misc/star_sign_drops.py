@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.one.signs import SignDrops
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class StarSignDropsRecord(Model):
@@ -37,4 +38,5 @@ STAR_SIGN_DROPS = Fact(
     about="the drops a star sign's bonus rolls for: Time Candy on an AFK claim, an item on a kill",
     read=SignDrops(keys=Name("StarSigns"), read="DNSM.h.StarSigns.h."),
     gives=StarSignDropsRecord,
+    place=Place("Star Signs"),
 )

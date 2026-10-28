@@ -11,6 +11,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.the_clamworks.scurge_kill import ScurgeKill
+from idleonwikibot.repos._core.places import Place
 
 SCURGE_KILL = Fact(
     name="scurge_kill",
@@ -26,4 +27,5 @@ SCURGE_KILL = Fact(
         record=lambda holes: dict(holes),
     ),
     gives=ScurgeKill,
+    place=Place("The Clamworks"),
 )

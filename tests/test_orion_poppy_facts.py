@@ -14,7 +14,8 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world7.mega_rewards import MEGA_REWARDS
-from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.facts.world7.orion_bonuses import ORION_BONUSES
+from idleonwikibot.facts.world7.poppy_bonuses import POPPY_BONUSES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import OrionBonusRepo
@@ -36,17 +37,15 @@ def bonuses(owl: list[str], roo: list[str]) -> bytes:
 
 def test_each_bonus_is_its_leading_literal_or_one() -> None:
     source = bonuses(["5*", "10*", ""], [".5*"])
-    record = ORION_POPPY_BONUSES.read(parse(source).root_node, source)
-    assert record == {
-        "orion": {"slot": 255, "cycle": 6.0, "bases": [5.0, 10.0, 1.0]},
-        "poppy": {"slot": 271, "cycle": 7.0, "bases": [0.5]},
-    }
+    tree = parse(source).root_node
+    assert ORION_BONUSES.read(tree, source) == {"slot": 255, "cycle": 6.0, "bases": [5.0, 10.0, 1.0]}
+    assert POPPY_BONUSES.read(tree, source) == {"slot": 271, "cycle": 7.0, "bases": [0.5]}
 
 
 def test_a_bonus_missing_from_the_list_is_refused() -> None:
     source = bonuses(["5*"], []).replace(b"}", b",", 1) + b"}"
     with pytest.raises(FactNotFound):
-        ORION_POPPY_BONUSES.read(parse(source).root_node, source)
+        ORION_BONUSES.read(parse(source).root_node, source)
 
 
 def screen(fill: str) -> bytes:

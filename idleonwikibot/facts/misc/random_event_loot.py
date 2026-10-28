@@ -35,6 +35,7 @@ from idleonwikibot.facts.shapes.ladder import Family, Pick
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class RandomEventDrop(Model):
@@ -115,4 +116,5 @@ RANDOM_EVENT_LOOT = Fact(
         record=_record,
     ),
     gives=RandomEventLootRecord,
+    place=Place("Random Events"),
 )

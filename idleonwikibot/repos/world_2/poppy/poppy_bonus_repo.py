@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.facts.world7.poppy_bonuses import POPPY_BONUSES
 from idleonwikibot.models.world_2.poppy.poppy_bonus import PoppyBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -28,8 +28,8 @@ class PoppyBonusRepo(Repository[PoppyBonus]):
 
     def build(self) -> None:
         rows = self.section()
-        found = self.fact(ORION_POPPY_BONUSES)
-        amounts = list(found.poppy.bases) if found is not None else []
+        found = self.fact(POPPY_BONUSES)
+        amounts = list(found.bases) if found is not None else []
         for index, row_at in enumerate(POPPY_BONUS_ROWS):
             try:
                 bonus = PoppyBonus(

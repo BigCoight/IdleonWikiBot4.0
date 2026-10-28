@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki.row import Row
 from idleonwikibot.core.wiki.rule_formula import CostRead, rule_cost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import ARCADE_COST
+from idleonwikibot.facts.world7.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.text_marks import Unit

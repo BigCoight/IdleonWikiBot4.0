@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.spent import Callers, Spent
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
+from idleonwikibot.repos._core.places import Place
 
 #: An enhanced talent's clause: the talent's own enhancement gates it.
 SKIP = (
@@ -48,4 +49,5 @@ KILL_TIME = Fact(
         flat=True,
     ),
     gives=KillTime,
+    place=Place("Breeding"),
 )

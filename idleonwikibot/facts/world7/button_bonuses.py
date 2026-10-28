@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Raw, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Slot(Model):
@@ -54,4 +55,5 @@ BUTTON_BONUSES = Fact(
         holes={"slot": Raw(inputs=True), "labels": Words(",", closed=True)},
     ),
     gives=ButtonBonusesRecord,
+    place=Place("The Button"),
 )

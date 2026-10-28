@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.holes import Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What pads the names list; not a raid.
 FILLER = "FILLER"
@@ -54,4 +55,5 @@ TOURNAMENT_RAID_NAMES = Fact(
         record=_record,
     ),
     gives=TournamentRaidNamesRecord,
+    place=Place("Tournament"),
 )

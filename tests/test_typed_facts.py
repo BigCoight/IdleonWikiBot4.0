@@ -91,8 +91,8 @@ class Held(Model):
     count: int
 
 
-HELD = Fact(name="held", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Held)
-HELD_RULES = Fact(name="held_rules", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Rules)
+HELD = Fact(name="held", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Held, place=Place("Rules"))
+HELD_RULES = Fact(name="held_rules", about="a test", at=WHOLE_FILE, read=lambda node, source: {}, gives=Rules, place=Place("Rules"))
 
 
 class HeldRepo(Repository[Held]):
@@ -156,6 +156,7 @@ PUBLISHED = Fact(
     at=WHOLE_FILE,
     read=lambda node, source: {},
     gives=Published,
+    place=Place("Rules"),
 )
 
 

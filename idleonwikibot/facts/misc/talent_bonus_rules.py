@@ -33,6 +33,7 @@ from typing import NotRequired, TypedDict
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.one.talent_bonus import TalentBonusRules
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class BoundRow(TypedDict):
@@ -76,4 +77,5 @@ TALENT_BONUS_RULES = Fact(
     about="the bounds the code puts on talents' bonuses, their buffs' times and the attacks a cast picks",
     read=TalentBonusRules(),
     gives=TalentBonusRulesRecord,
+    place=Place("Talents"),
 )

@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import ARCANE_RULES, LOG_RULES
+from idleonwikibot.facts.world7.arcane_rules import ARCANE_RULES
+from idleonwikibot.facts.world7.log_rules import LOG_RULES
 from idleonwikibot.models.account.minigames.arcane_crystal_step import ArcaneCrystalStep
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole

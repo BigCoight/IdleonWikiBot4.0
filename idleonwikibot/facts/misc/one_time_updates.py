@@ -15,6 +15,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.values import decimal, rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(read: Json) -> Record:
@@ -44,4 +45,5 @@ ONE_TIME_UPDATES = Fact(
     read=Collect("DoOnceREAL = $value", holes={"value": Number()}, anchor=Literal("DoOnceREAL"),
                  tests=(("$before > DoOnceREAL", {"before": Number()}),), record=_record),
     gives=OneTimeUpdatesRecord,
+    place=Place("Rules"),
 )

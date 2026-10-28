@@ -16,6 +16,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world_2.arcade.omega_ball_drop import OmegaBallDrop
+from idleonwikibot.repos._core.places import Place
 
 OMEGA_BALL_DROP = Fact(
     name="omega_ball_drop",
@@ -38,4 +39,5 @@ OMEGA_BALL_DROP = Fact(
         record=lambda holes: dict(holes),
     ),
     gives=OmegaBallDrop,
+    place=Place("Enemies"),
 )

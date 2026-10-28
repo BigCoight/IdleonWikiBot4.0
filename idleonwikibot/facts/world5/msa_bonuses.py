@@ -21,6 +21,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.rules import Parameters
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What gates a bonus: a block asked a key, by the gate's name.
 GATE = OneOf(
@@ -64,4 +65,5 @@ MSA_BONUSES = Fact(
         flat=True,
     ),
     gives=MsaBonusesRecord,
+    place=Place("Gaming"),
 )

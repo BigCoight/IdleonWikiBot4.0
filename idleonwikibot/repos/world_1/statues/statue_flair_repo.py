@@ -8,7 +8,7 @@ from typing import Any
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
-from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
+from idleonwikibot.facts.world7.royal_statues import ROYAL_STATUES
 from idleonwikibot.models.world_1.statues.statue_flair import StatueFlair, StatueFlairTier
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

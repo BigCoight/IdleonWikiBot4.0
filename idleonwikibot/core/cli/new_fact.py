@@ -30,9 +30,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         required=True,
         help="A string literal the code holds exactly once, as the game writes it, without quotes.",
     )
-    command.add_argument("--system", default="misc", help="Which package of facts/ to write into. Defaults to misc.")
     command.add_argument("--about", default="", help="What the fact is, in one line.")
-    command.add_argument("--place", help="The fact's system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`.")
+    command.add_argument("--place", required=True, help="The system whose code the fact reads, as `overrides/layout/places.toml` lists it: `Sneaking`, `The Caverns / The Bell`.")
     add_version(command)
     add_archive_root(command)
     command.set_defaults(handler=run)
@@ -55,8 +54,8 @@ def run(args: argparse.Namespace) -> int:
     try:
         code = new_fact.code_around(parse(source).root_node, source, args.string)
         drafted = new_fact.draft(
-            REPO_ROOT, args.name, args.system, args.string, code, args.about, resolved.label,
-            args.place, frozenset(one.name for one in all_facts()),
+            REPO_ROOT, args.name, args.place, args.string, code, args.about, resolved.label,
+            frozenset(one.name for one in all_facts()),
         )
         written = new_fact.write(drafted)
     except new_fact.DraftRefused as error:

@@ -9,7 +9,7 @@ from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.table_rules import SPELUNKING_COST
+from idleonwikibot.facts.world7.spelunking_cost_rule import SPELUNKING_COST
 from idleonwikibot.overrides.constants import pending, section_column
 from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.world_7.spelunking.spelunking_shop.spelunking_upgrade_repo import (

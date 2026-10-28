@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world3.flag_board import FLAG_BOARD
-from idleonwikibot.facts.world7.table_rules import FLAG_RULES
+from idleonwikibot.facts.world7.flag_rules import FLAG_RULES
 from idleonwikibot.models.world_3.construction.construction_flag_slot import (
     ConstructionFlagSlot,
 )

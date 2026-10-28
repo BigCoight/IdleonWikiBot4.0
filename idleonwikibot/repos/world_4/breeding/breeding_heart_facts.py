@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
+from idleonwikibot.facts.world7.breeding_rules import BREEDING_RULES
 from idleonwikibot.models.world_4.breeding.breeding_heart import BreedingHeart
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

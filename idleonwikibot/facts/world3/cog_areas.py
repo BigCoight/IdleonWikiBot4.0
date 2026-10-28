@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.composite import Within
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Area(Model):
@@ -48,4 +49,5 @@ COG_BOOST_AREAS = Fact(
         holes={"word": Text(), "entry": Within("this._dummynumber3 = $entry", {"entry": Int()}, absent=True)},
     ),
     gives=CogBoostAreasRecord,
+    place=Place("Construction"),
 )

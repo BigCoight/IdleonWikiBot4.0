@@ -14,6 +14,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.rules import function_rule
+from idleonwikibot.repos._core.places import Place
 
 #: The functions, by their name without ``_customBlock_``.
 NAMES = ("getLOG", "Log2")
@@ -25,4 +26,5 @@ GAME_MATH = Fact(
     read=Join({name: InBlock(name, function_rule) for name in NAMES},
               record=lambda parts: {"block": "", "rules": parts}),
     gives=Rules,
+    place=Place("Rules"),
 )

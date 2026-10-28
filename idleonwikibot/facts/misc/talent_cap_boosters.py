@@ -25,6 +25,7 @@ from idleonwikibot.facts.shapes.composite import Terms
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.values import number, rows, table, whole
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 TALENT = {"bonus": Int(), "talent": Int()}
 BUBBLE = {**TALENT, "cauldron": Int(), "bubble": Int()}
@@ -106,4 +107,5 @@ TALENT_CAP_BOOSTERS = Fact(
         RAISED, holes={"raised": Int(), "cap": CAP}, anchor=Literal("SkillLevelsMAX"), record=_record,
     ),
     gives=TalentCapBoostersRecord,
+    place=Place("Talents"),
 )

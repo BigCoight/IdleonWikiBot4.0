@@ -38,6 +38,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import decimal, dug, number, table
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.coral_reef.coral_rules import CoralRules
+from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's level, as the rules read it.
 LV = "OptionsListAccount[round($_ + 427)]"
@@ -162,4 +163,5 @@ CORAL_RULES = Fact(
         record=_record,
     ),
     gives=CoralRules,
+    place=(Place("Coral Reef", "Coral Kid"), Place("Coral Reef", "Dancing Coral")),
 )

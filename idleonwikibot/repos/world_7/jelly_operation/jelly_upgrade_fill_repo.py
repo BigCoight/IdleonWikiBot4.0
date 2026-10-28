@@ -11,8 +11,8 @@ from idleonwikibot.core.logic.run_rule import (
     player_states,
     run_rule,
 )
+from idleonwikibot.facts.world7.jelly_operation_rules import JELLY_OPERATION_RULES
 from idleonwikibot.facts.world7.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
-from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )

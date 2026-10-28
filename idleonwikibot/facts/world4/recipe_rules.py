@@ -33,6 +33,7 @@ from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The spices' sum, the window's width and the spices counted, as the branch keeps them.
 X, W, C = (f"DNSM.h.CookinPossibleRecpsDN{n}" for n in (1, 2, 3))
@@ -116,4 +117,5 @@ RECIPE_RULES = Fact(
     about="which meals a Cooking table's spices can unlock, their fire and odds",
     read=Join({"possible": POSSIBLE, "fire": FIRE, "odds": ODDS, "downward": DOWNWARD}, record=_record),
     gives=RecipeRulesRecord,
+    place=Place("Cooking"),
 )

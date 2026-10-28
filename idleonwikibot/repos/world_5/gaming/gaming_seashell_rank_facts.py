@@ -6,7 +6,7 @@ import math
 
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world5.gaming_pictures import SEASHELL_PICTURES
-from idleonwikibot.facts.world7.table_rules import GAMING_RULES
+from idleonwikibot.facts.world7.gaming_rules import GAMING_RULES
 from idleonwikibot.models.world_5.gaming.gaming_seashell_rank import GamingSeashellRank
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: What a kill tests: the dungeon the party is in.
 DUNGEON = (("$dungeon == Dungon()", {"dungeon": Int()}),)
@@ -79,4 +80,5 @@ DUNGEON_KILLS = Fact(
         Join({"monsters": MONSTERS, "items": ITEMS}, record=_record),
     ),
     gives=DungeonKillsRecord,
+    place=Place("Dungeons"),
 )

@@ -22,9 +22,10 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Within
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.inside import Every, Readings
-from idleonwikibot.facts.shapes.payouts import Place, ServerPayout
+from idleonwikibot.facts.shapes.payouts import CodePlace, ServerPayout
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Drop(Model):
@@ -71,7 +72,7 @@ DAILY_DIG = Fact(
         {
             # Where the kinds are tested, and the one field every kind tests.
             "read": Readings(
-                {"place": Place(), "field": Within(f"{FIELDS}[$kind_field]", {"kind_field": Int()})}, spread=("field",)
+                {"place": CodePlace(), "field": Within(f"{FIELDS}[$kind_field]", {"kind_field": Int()})}, spread=("field",)
             ),
             "fields_read": Int(),
             "dig": Readings({"kinds": Every(
@@ -86,4 +87,5 @@ DAILY_DIG = Fact(
         spread=("read", "dig"),
     ),
     gives=DailyDigRecord,
+    place=Place("Events"),
 )

@@ -27,6 +27,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 COUNT = Int()
 
@@ -99,4 +100,5 @@ EMPORIUM_UNLOCKS = Fact(
         record=_record,
     ),
     gives=EmporiumUnlocksRecord,
+    place=Place("Sneaking", "Jade Emporium"),
 )

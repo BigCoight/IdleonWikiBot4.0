@@ -24,6 +24,7 @@ from idleonwikibot.core.extract import rule_reads
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.rule_expressions import RulesRead, rule_of_branch
 from idleonwikibot.facts.rules import RuleCalls, Rules
+from idleonwikibot.repos._core.places import Place
 
 
 def _is_rules(fact: Fact[BaseModel]) -> TypeGuard[Fact[Rules]]:
@@ -66,4 +67,5 @@ RULE_CALLS = Fact(
     about="every branch a rules fact calls, once, with what it reads",
     read=CalledRules(),
     gives=RuleCalls,
+    place=Place("Rules"),
 )

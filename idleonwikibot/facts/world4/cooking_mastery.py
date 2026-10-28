@@ -25,6 +25,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class CookingMasteryRulesRecord(Model):
@@ -67,6 +68,7 @@ COOKING_MASTERY_RULES = Fact(
                               "ranks": [float(dug(one, str)) for one in entries(holes, "ranks")]},
     ),
     gives=CookingMasteryRulesRecord,
+    place=Place("Cooking", "Cooking Mastery"),
 )
 
 COOKING_MASTERY_FLAVOURS = Fact(
@@ -89,6 +91,7 @@ COOKING_MASTERY_FLAVOURS = Fact(
                               "smoky_soften": holes["smokySoften"], "smoky_scale": holes["smokyScale"]},
     ),
     gives=CookingMasteryFlavoursRecord,
+    place=Place("Cooking", "Cooking Mastery"),
 )
 
 COOKING_MASTERY_TEXTS = Fact(
@@ -102,4 +105,5 @@ COOKING_MASTERY_TEXTS = Fact(
         record=lambda holes: {"texts": list(entries(holes, "texts"))},
     ),
     gives=CookingMasteryTextsRecord,
+    place=Place("Cooking", "Cooking Mastery"),
 )

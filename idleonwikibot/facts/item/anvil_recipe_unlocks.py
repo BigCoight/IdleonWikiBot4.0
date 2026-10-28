@@ -37,6 +37,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.one.anvil_unlocks import AnvilRecipeUnlocks
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Drop(Model):
@@ -116,4 +117,5 @@ ANVIL_RECIPE_UNLOCKS = Fact(
     about="the anvil recipes the code unlocks: dropped, bought, dreamt, at a tab's start, by crafting, an achievement or a map",
     read=AnvilRecipeUnlocks(),
     gives=AnvilRecipeUnlocksRecord,
+    place=Place("Anvil"),
 )

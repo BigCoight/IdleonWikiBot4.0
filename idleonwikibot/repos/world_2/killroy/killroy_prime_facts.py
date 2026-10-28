@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import KILLROY_RULE
+from idleonwikibot.facts.world7.killroy_rule import KILLROY_RULE
 from idleonwikibot.models.world_2.killroy.killroy_prime_step import KillroyPrimeStep
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

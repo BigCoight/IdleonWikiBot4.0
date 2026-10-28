@@ -29,6 +29,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.scenes import ScenePortals
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Scene(Model):
@@ -50,4 +51,5 @@ SCENE_PORTALS = Fact(
     about="each scene's exits and the portals it makes, with their portal IDs",
     read=ScenePortals(portal_type=47),
     gives=ScenePortalsRecord,
+    place=Place("Maps"),
 )

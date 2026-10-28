@@ -23,6 +23,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.misc.stat_formulas import StatFormulasRecord
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal
 from idleonwikibot.facts.shapes.rules import RuleSet, SiteRule
+from idleonwikibot.repos._core.places import Place
 
 #: The block the rules are filed under.
 BLOCK = "Screen"
@@ -64,4 +65,5 @@ SCREEN_FORMULAS = Fact(
         alone=True,
     ),
     gives=StatFormulasRecord,
+    place=Place("Bonus Index"),
 )

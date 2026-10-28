@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import Int, Opening
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The bonus the screen shows, by its place.
 SHOWN = "this._GenINFO[64]"
@@ -86,4 +87,5 @@ GUILD_BONUS_SCREEN = Fact(
         record=_record,
     ),
     gives=GuildBonusScreenRecord,
+    place=Place("Guild Bonuses"),
 )

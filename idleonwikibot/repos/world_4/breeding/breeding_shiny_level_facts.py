@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.breeding_rules import BREEDING_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import (
     MENAGERIE_MAX_LEVELS,
     SHINY_RULE,
 )
-from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world_4.breeding.breeding_shiny_level import BreedingShinyLevel
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository

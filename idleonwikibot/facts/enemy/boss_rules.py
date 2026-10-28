@@ -42,6 +42,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.one.boss_rules import BossFightRules
 from idleonwikibot.models.enemies.bosses.boss_rules import BossRules
+from idleonwikibot.repos._core.places import Place
 
 BOSS_RULES = Fact(
     name="boss_rules",
@@ -49,4 +50,5 @@ BOSS_RULES = Fact(
     about="boss fight health, difficulties, damage rows and hits, the drops each kill rolls and splices, and world-boss spawns",
     read=BossFightRules(),
     gives=BossRules,
+    place=Place("Bosses"),
 )

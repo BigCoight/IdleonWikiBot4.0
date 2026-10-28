@@ -17,6 +17,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import entries
 from idleonwikibot.models._core.crucible_rules import CrucibleRules
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Json]) -> Record:
@@ -45,4 +46,5 @@ CRUCIBLE_RULES = Fact(
         record=_record,
     ),
     gives=CrucibleRules,
+    place=Place("Breeding", "Pet Arena"),
 )

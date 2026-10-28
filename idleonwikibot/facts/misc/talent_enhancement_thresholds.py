@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBlock
 from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The game's block holding the tests, and the rule a stat reads an enhancement through.
 BLOCK = "TalentEnh"
@@ -76,4 +77,5 @@ TALENT_ENHANCEMENT_THRESHOLDS = Fact(
         TEST, holes={"by": Int(), "at": Int()}, whole=("talent", Enhanced()), record=_record,
     )),
     gives=TalentEnhancementThresholdsRecord,
+    place=Place("Talents"),
 )

@@ -25,7 +25,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
+from idleonwikibot.facts.world7.minehead_cost_rule import MINEHEAD_COST
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill,

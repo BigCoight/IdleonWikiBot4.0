@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyRules
+from idleonwikibot.repos._core.places import Place
 
 #: The bubbles a cauldron has unlocked.
 UNLOCKED = "DNSM.h.CauldStatDN1"
@@ -62,4 +63,5 @@ ALCHEMY_RULES = Fact(
         agree=(("vial_dice", "against"),),
     ),
     gives=AlchemyRules,
+    place=Place("Alchemy"),
 )

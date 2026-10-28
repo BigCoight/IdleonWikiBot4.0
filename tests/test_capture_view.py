@@ -20,10 +20,12 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.offer import Where, body_tree, hole_offers, offers, snake
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import number, table
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write, written_test
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import _record
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.repos._core.places import Place
 
 #: A small bundle: a function with a roll in it.
 SOURCE = (
@@ -77,15 +79,13 @@ def load_declaration(path: Path, name: str) -> Fact[Any]:
 
 
 def checkout(tmp_path: Path) -> Path:
-    (tmp_path / "idleonwikibot" / "facts" / "world3").mkdir(parents=True)
-    (tmp_path / "idleonwikibot" / "facts" / "world3" / "__init__.py").write_text("", encoding="utf-8")
     (tmp_path / "tests").mkdir()
     return tmp_path
 
 
 def capture_of(offer: Any, name: str, branch: tuple[str, str] | None = None) -> Capture:
     return Capture(
-        name=name, system="world3", about="a captured roll", kind=offer.kind, anchor=offer.anchor,
+        name=name, system="Construction", about="a captured roll", kind=offer.kind, anchor=offer.anchor,
         pieces=offer.pieces, holes=offer.holes, record=offer.record, matched=offer.matched, branch=branch,
     )
 
@@ -153,6 +153,7 @@ TINY_COG_ROLL_122 = Fact(
         record=_record,
     ),
     gives=TinyCogRoll,
+    place=Place("Rules"),
 )
 
 
@@ -185,14 +186,15 @@ def test_the_tiny_cog_roll_is_captured_from_three_clicks(build_1_22: Archive, tm
         hole["hole"] = hole["hole"] and hole["code"] != "100"
     payload = {"query": query, "pieces": pieces, "chosen": {"holes": holes, "anchor": "CogSm"}}
     offered = capture_view.offer_payload(build_1_22, payload)["offers"][0]
-    expected = TINY_COG_ROLL_122.read(parse(source).root_node, source)
+    expected = table(TINY_COG_ROLL_122.read(parse(source).root_node, source))
     read = offered["record"]
     # The same values as the declared fact; its `kinds` is the last kind's
     # index plus one, which its record function adds.
-    assert sorted(read.values()) == sorted([*(v for k, v in expected.items() if k != "kinds"), expected["kinds"] - 1])
+    assert sorted(number(v) for v in table(read).values()) == sorted(
+        [*(number(v) for k, v in expected.items() if k != "kinds"), number(expected, "kinds") - 1])
 
     saved = capture_view.save_payload(
-        build_1_22, {**payload, "kind": "pieces", "name": "captured_tiny_cog_roll", "system": "world3"},
+        build_1_22, {**payload, "kind": "pieces", "name": "captured_tiny_cog_roll", "system": "Construction"},
         checkout(tmp_path),
     )
     assert saved["refused"] is None
@@ -215,7 +217,7 @@ def test_the_anvil_chain_is_captured_from_one_click(build_1_22: Archive, tmp_pat
     assert json.dumps(chain["record"]) == json.dumps(records["anvil_point_costs"])
 
     saved = capture_view.save_payload(
-        build_1_22, {**payload, "kind": "chain", "name": "captured_anvil_chain", "system": "world3"},
+        build_1_22, {**payload, "kind": "chain", "name": "captured_anvil_chain", "system": "Construction"},
         checkout(tmp_path),
     )
     assert saved["refused"] is None
@@ -289,7 +291,7 @@ def test_a_capture_from_a_rule_is_declared_on_its_branch_and_read_there(tmp_path
     for kind in ("pieces", "keyed"):
         offer = next(one for one in found if one.kind == kind)
         capture = Capture(
-            name=f"tower_{kind}", system="world3", about="tower costs", kind=kind, anchor=offer.anchor,
+            name=f"tower_{kind}", system="Construction", about="tower costs", kind=kind, anchor=offer.anchor,
             pieces=offer.pieces, holes=offer.holes, record=offer.record, matched=offer.matched,
             branch=body.branch,
         )
@@ -309,7 +311,7 @@ def test_a_capture_from_a_whole_function_is_declared_on_the_function(tmp_path: P
     offer = found[0]
     assert offer.kind == "pieces" and offer.anchor is None and offer.refused is None
     capture = Capture(
-        name="dungon_mark", system="world3", about="the mark", kind="pieces", anchor=None,
+        name="dungon_mark", system="Construction", about="the mark", kind="pieces", anchor=None,
         pieces=offer.pieces, holes=offer.holes, record=offer.record, matched=offer.matched, block=body.block,
     )
     declaration, test = write(capture, checkout(tmp_path), taken=set())
@@ -361,7 +363,7 @@ def test_a_test_on_a_term_that_fills_a_mark_is_offered_as_the_screens_fills(tmp_
     # The test holds every arm the record's keys come from, not only the one clicked.
     assert len(fills.matched) == 3
     capture = Capture(
-        name="x_fills", system="world3", about="a screen", kind="fills", anchor=fills.anchor, pieces=fills.pieces,
+        name="x_fills", system="Construction", about="a screen", kind="fills", anchor=fills.anchor, pieces=fills.pieces,
         holes=[], record=fills.record, matched=fills.matched, anchor_name=True,
     )
     declaration, test = write(capture, checkout(tmp_path), taken=set())

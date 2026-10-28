@@ -24,6 +24,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(holes: dict[str, Json]) -> Record:
@@ -87,4 +88,5 @@ TINY_COG_ROLL = Fact(
         for choice, chosen in CHOICES
     )),
     gives=TinyCogRoll,
+    place=Place("Construction"),
 )

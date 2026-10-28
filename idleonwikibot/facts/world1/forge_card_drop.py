@@ -36,6 +36,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.texts import Folded
 from idleonwikibot.facts.shapes.values import entries, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Roll(Model):
@@ -130,4 +131,5 @@ FORGE_CARD_DROP = Fact(
         record=_record,
     ),
     gives=ForgeCardDropRecord,
+    place=Place("Forge"),
 )

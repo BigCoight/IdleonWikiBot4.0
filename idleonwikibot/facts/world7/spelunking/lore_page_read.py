@@ -34,6 +34,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.rules import BranchRule
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class TryChance(Model):
@@ -87,4 +88,5 @@ LORE_PAGE_READ = Fact(
         spread=("test",),
     ),
     gives=LorePageReadRecord,
+    place=Place("Spelunking", "Spelunking Lore"),
 )

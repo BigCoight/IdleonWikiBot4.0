@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import COIN_DROP
+from idleonwikibot.facts.world7.coin_drop_rule import COIN_DROP
 from idleonwikibot.models.enemies.drop_count import DropCount
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository

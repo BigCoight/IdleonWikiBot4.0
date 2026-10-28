@@ -38,6 +38,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, number
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
+from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's level, the number of the upgrade asked about, and the
 #: operation's input (an upgrade, a level, a cell).
@@ -150,4 +151,5 @@ JELLY_RULES = Fact(
     about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
     read=Variants(tuple(_read(attack, stepped) for attack, stepped in ATTACKS)),
     gives=JellyRules,
+    place=Place("Jelly Operation"),
 )

@@ -22,6 +22,7 @@ from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The Palette colour's place, and the Superbits page's row of ``GamingUpg``.
 PLACE = "$place"
@@ -77,4 +78,5 @@ GAMING_LAYOUT = Fact(
         checks=("place", "row"),
     ),
     gives=GamingLayoutRecord,
+    place=(Place("Gaming", "Gaming Palette"), Place("Gaming", "Gaming Superbits")),
 )

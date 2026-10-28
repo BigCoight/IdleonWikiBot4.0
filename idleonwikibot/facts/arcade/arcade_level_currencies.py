@@ -17,6 +17,7 @@ from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.values import rows, whole
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A price paid from one counter at one level, written as a branch or a guard.
 _PAID = 'OptionsListAccount[$currency] >= DungeonCalc("ArcadeCost", $$$)'
@@ -59,4 +60,5 @@ ARCADE_LEVEL_CURRENCIES = Fact(
     about="the counter the Arcade Shop takes a bonus's next level from, by level",
     read=Collect(PATTERNS, holes=HOLES, anchor=Literal("ArcadeCost"), least=0, record=_record),
     gives=ArcadeLevelCurrenciesRecord,
+    place=Place("Arcade"),
 )

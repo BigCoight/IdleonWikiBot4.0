@@ -28,6 +28,7 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: A basic cog's name as the reward writes it: ``Cog`` and its tier, ``A``
 #: for a basic body, and the body's two digits once it is rolled.
@@ -94,4 +95,5 @@ BASIC_COG_ROLL = Fact(
         record=_record,
     ),
     gives=BasicCogRollRecord,
+    place=Place("Construction"),
 )

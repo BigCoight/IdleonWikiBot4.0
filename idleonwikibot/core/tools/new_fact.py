@@ -10,11 +10,10 @@ each one out.
 
 Three files, none overwritten:
 
-- ``idleonwikibot/facts/<system>/<name>.py``: the record's model, the reader,
-  and the :class:`~core.extract.facts.Fact`;
+- ``idleonwikibot/facts/<place>/<name>.py``: the record's model, the reader,
+  and the :class:`~core.extract.facts.Fact`, declaring its place;
 - ``idleonwikibot/repos/<place>/<name>_record_facts.py``: the fact published as a
-  repository of one row (:class:`~repos._core.published.OneRowFacts`), in
-  ``repos/_core/`` until its place is chosen (``move-places`` then moves it);
+  repository of one row (:class:`~repos._core.published.OneRowFacts`);
 - ``tests/test_fact_<name>.py``: the code read, as the smallest bundle that
   holds it, and the record the reader takes from it.
 
@@ -35,9 +34,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.tools.move_places.plan import CORE, folder_path
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
-from idleonwikibot.repos._core.places import Place, PlaceError, resolve
+from idleonwikibot.repos._core.places import Place, PlaceError, folder_path, resolve
 
 #: The most code around the string a drafted reader takes, in bytes.
 LIMIT = 400
@@ -69,12 +67,6 @@ def model_name(name: str) -> str:
     return "".join(part.capitalize() for part in name.split("_")) + "Record"
 
 
-def default_place(system: str) -> str:
-    """No default: a drafted fact's system is chosen from ``places.toml``, and
-    the places test refuses the draft until it is."""
-    return ""
-
-
 def code_around(root: Node, source: bytes, string: str) -> str:
     """The code a drafted reader takes for ``string``.
 
@@ -100,27 +92,29 @@ def test_bundle(code: str) -> str:
 
 
 def draft(
-    root: Path, name: str, system: str, string: str, code: str, about: str, label: str,
-    place: str | None = None, taken: frozenset[str] = frozenset(),
+    root: Path, name: str, place: str, string: str, code: str, about: str, label: str,
+    taken: frozenset[str] = frozenset(),
 ) -> FactDraft:
     """The three files, checked to be writable.
 
     Raises:
-        DraftRefused: If the name is not a fact name or is taken, the system is
-            no package of facts, a file is in the way, or the code read alone
-            does not read back.
+        DraftRefused: If the name is not a fact name or is taken, ``place``
+            (``Sneaking``, ``The Caverns / The Bell``) is not in ``places.toml``,
+            a file is in the way, or the code read alone does not read back.
     """
-    declaration_path = root / "idleonwikibot" / "facts" / system / f"{name}.py"
+    try:
+        folder = folder_path(resolve(Place.named(place)).folder)
+    except PlaceError as error:
+        raise DraftRefused(str(error)) from error
+    declaration_path = root / "idleonwikibot" / "facts" / folder / f"{name}.py"
     test_path = root / "tests" / f"test_fact_{name}.py"
-    place = place or default_place(system)
-    repository_path = root / "idleonwikibot" / "repos" / repository_folder(place) / f"{name}_record_facts.py"
+    repository_path = root / "idleonwikibot" / "repos" / folder / f"{name}_record_facts.py"
+    module = f"idleonwikibot.facts.{folder.replace('/', '.')}.{name}"
     problems = []
     if not NAME.match(name) or keyword.iskeyword(name):
         problems.append(f"{name!r} is not a fact name: lower case, digits and _")
     if name in taken:
         problems.append(f"a fact is already named {name!r}")
-    if not (declaration_path.parent / "__init__.py").is_file():
-        problems.append(f"facts/{system} is not a package of facts")
     problems += [f"{one} exists" for one in (declaration_path, repository_path, test_path) if one.exists()]
     bundle = test_bundle(code).encode()
     read_back = code_around(parse(bundle).root_node, bundle, string) if not problems else code
@@ -132,9 +126,9 @@ def draft(
         declaration_path,
         repository_path,
         test_path,
-        declaration_source(name, string, code, about, label),
-        repository_source(name, system, place),
-        test_source(name, system, code, label),
+        declaration_source(name, string, code, about, label, Place.named(place)),
+        repository_source(name, module, Place.named(place)),
+        test_source(name, module, code, label),
         code,
     )
 
@@ -159,21 +153,13 @@ def write(found: FactDraft) -> list[Path]:
     return [path for path, _text in written]
 
 
-def repository_folder(place: str) -> str:
-    """The repository's folder: its place's, or ``_core`` while the place is unchosen."""
-    try:
-        return folder_path(resolve(Place(place)).folder)
-    except PlaceError:
-        return CORE
-
-
-def repository_source(name: str, system: str, place: str) -> str:
+def repository_source(name: str, module: str, place: Place) -> str:
     model = model_name(name)
     return f'''"""The ``{name}`` code fact as a repository of one row."""
 
 from __future__ import annotations
 
-from idleonwikibot.facts.{system}.{name} import {name.upper()}, {model}
+from {module} import {name.upper()}, {model}
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.published import OneRowFacts
 
@@ -183,7 +169,7 @@ class {model}Facts(OneRowFacts[{model}]):
 
     source_fact = {name.upper()}
     key = "{name}"
-    place = Place("{place}")
+    place = {place.spelled()}
 '''
 
 
@@ -192,7 +178,7 @@ def _sentence(about: str) -> str:
     return text[0].upper() + text[1:] + ("" if text.endswith(".") else ".")
 
 
-def declaration_source(name: str, string: str, code: str, about: str, label: str) -> str:
+def declaration_source(name: str, string: str, code: str, about: str, label: str, place: Place) -> str:
     model = model_name(name)
     shown = "\n".join(f"    {line}" for line in code.replace("\\", "\\\\").splitlines()[:12])
     return f'''"""{_sentence(about)}
@@ -218,6 +204,7 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The string the reader starts from.
 ANCHOR = Literal({json.dumps(string, ensure_ascii=False)})
@@ -246,18 +233,19 @@ def _read(root: Node, source: bytes) -> Record:
     about={json.dumps(about.strip() or name, ensure_ascii=False)},
     read=_read,
     gives={model},
+    place={place.spelled()},
 )
 '''
 
 
-def test_source(name: str, system: str, code: str, label: str) -> str:
+def test_source(name: str, module: str, code: str, label: str) -> str:
     return f'''"""The ``{name}`` fact reads the code it was drafted from."""
 
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.{system}.{name} import {name.upper()}
+from {module} import {name.upper()}
 
 #: The code the fact read on {label}, as the bundle writes it.
 SOURCE = {json.dumps(test_bundle(code), ensure_ascii=False)}
@@ -277,10 +265,8 @@ __all__ = [
     "FactDraft",
     "code_around",
     "declaration_source",
-    "default_place",
     "draft",
     "model_name",
-    "repository_folder",
     "repository_source",
     "test_bundle",
     "test_source",

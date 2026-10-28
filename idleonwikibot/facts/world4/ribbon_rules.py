@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: The ribbon's rank, a name only within the rule.
 RANK = "$rank"
@@ -73,4 +74,5 @@ RIBBON_RULES = Fact(
         checks=('rank',),
     ),
     gives=RibbonRulesRecord,
+    place=Place("Cooking"),
 )

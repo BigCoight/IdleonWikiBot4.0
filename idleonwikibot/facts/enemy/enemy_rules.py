@@ -49,6 +49,7 @@ from idleonwikibot.facts.shapes.join import InBlock, Join, Read
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules
+from idleonwikibot.repos._core.places import Place
 
 #: The damage a monster deals, in ``MonsterDamage``: the defence it takes off, its scale, its floor.
 DAMAGE = InBlock("MonsterDamage", Read(Readings({
@@ -173,4 +174,5 @@ ENEMY_RULES = Fact(
     about="the damage a monster deals, crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
     read=RULES,
     gives=EnemyRules,
+    place=Place("Enemies"),
 )

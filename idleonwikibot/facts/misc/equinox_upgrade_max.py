@@ -29,6 +29,7 @@ from idleonwikibot.facts.shapes.holes import Int, Ordinal
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: An upgrade's most levels: its own, and what each kind of addition adds.
 SUM = Terms(
@@ -78,4 +79,5 @@ EQUINOX_UPGRADE_MAX = Fact(
         record=_upgrades,
     ),
     gives=EquinoxUpgradeMaxRecord,
+    place=Place("Equinox"),
 )

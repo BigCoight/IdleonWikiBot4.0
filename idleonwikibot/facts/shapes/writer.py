@@ -3,8 +3,8 @@
 The capture view's save calls :func:`write`. It writes two files and refuses to
 overwrite either:
 
-- ``idleonwikibot/facts/<system>/<name>.py``: the record's model and the
-  :class:`~core.extract.facts.Fact`, read by the shape. A new fact is one file,
+- ``idleonwikibot/facts/<place>/<name>.py``: the record's model and the
+  :class:`~core.extract.facts.Fact`, read by the shape and declaring its place. A new fact is one file,
   found by the registry with nothing else to edit;
 - ``tests/test_fact_<name>.py``: the code each piece matched, as the bundle
   wrote it, and the values captured from it. The test reads the fact from
@@ -27,6 +27,7 @@ from pathlib import Path
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.hole_offer import HoleOffer
 from idleonwikibot.facts.shapes.values import entries, table
+from idleonwikibot.repos._core.places import Place, PlaceError, folder_path, resolve
 
 #: A fact's name: what ``_customblocks.json`` files it under.
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -41,7 +42,8 @@ class Capture:
     """Everything a save writes from."""
 
     name: str
-    #: The subpackage of :mod:`facts` it goes in: ``world3``, ``misc``.
+    #: The system whose code the fact reads, as ``places.toml`` lists it: ``Sneaking``,
+    #: ``The Caverns / The Bell``. The fact goes in its place's folder.
     system: str
     about: str
     kind: str
@@ -61,10 +63,23 @@ class Capture:
     label: str = ""
 
 
+def _folder(capture: Capture) -> str:
+    """The package folder of the capture's place: ``world_5/the_caverns/the_bell``.
+
+    Raises:
+        PlaceError: If ``places.toml`` lists no such place.
+    """
+    return folder_path(resolve(Place.named(capture.system)).folder)
+
+
 def paths_for(capture: Capture, root: Path) -> tuple[Path, Path]:
-    """Where the declaration and the test go, under the checkout ``root``."""
+    """Where the declaration and the test go, under the checkout ``root``.
+
+    Raises:
+        PlaceError: If ``places.toml`` lists no such place.
+    """
     return (
-        root / "idleonwikibot" / "facts" / capture.system / f"{capture.name}.py",
+        root / "idleonwikibot" / "facts" / _folder(capture) / f"{capture.name}.py",
         root / "tests" / f"test_fact_{capture.name}.py",
     )
 
@@ -76,14 +91,18 @@ def write(capture: Capture, root: Path, taken: set[str]) -> list[Path]:
         taken: Every fact name already declared.
 
     Raises:
-        SaveRefused: If the name is not a fact name or is taken, the system is
-            not a package of :mod:`facts`, the capture read nothing, or a file
-            is in the way.
+        SaveRefused: If the name is not a fact name or is taken, the place is
+            not in ``places.toml``, the capture read nothing, or a file is in
+            the way.
     """
-    declaration, test = paths_for(capture, root)
+    try:
+        declaration, test = paths_for(capture, root)
+    except PlaceError as error:
+        raise SaveRefused(str(error)) from error
     problems = _problems(capture, declaration, test, taken)
     if problems:
         raise SaveRefused("; ".join(problems))
+    declaration.parent.mkdir(parents=True, exist_ok=True)
     declaration.write_text(declaration_source(capture), encoding="utf-8")
     test.write_text(written_test(capture), encoding="utf-8")
     return [declaration, test]
@@ -95,8 +114,6 @@ def _problems(capture: Capture, declaration: Path, test: Path, taken: set[str]) 
         problems.append(f"{capture.name!r} is not a fact name: lower case, digits and _")
     if capture.name in taken:
         problems.append(f"a fact is already named {capture.name!r}")
-    if not (declaration.parent / "__init__.py").is_file():
-        problems.append(f"facts/{capture.system} is not a package of facts")
     if capture.record is None:
         problems.append("the shape reads nothing on this build, so there is nothing to save")
     problems.extend(f"{one} exists" for one in (declaration, test) if one.exists())
@@ -164,6 +181,7 @@ from idleonwikibot.core.extract.facts import {extracted}
 {imports}from idleonwikibot.facts.shapes.holes import {", ".join(types)}
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class {_model(capture.name)}(Model):
@@ -185,6 +203,7 @@ class {_model(capture.name)}(Model):
         }},
     ),
     gives={_model(capture.name)},
+    place={Place.named(capture.system).spelled()},
 )
 '''
 
@@ -219,6 +238,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import {extracted}
 {imports}from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class {model}(Model):
@@ -233,6 +253,7 @@ class {model}(Model):
     about={json.dumps(capture.about)},
     read=Fills({anchor}start={json.dumps(capture.pieces[0])}),
     gives={model},
+    place={Place.named(capture.system).spelled()},
 )
 '''
 
@@ -289,6 +310,7 @@ from __future__ import annotations
 
 {imports}from idleonwikibot.facts.shapes.{"branches" if keyed else "chain"} import {reader}
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 {models}
@@ -300,13 +322,14 @@ from idleonwikibot.models._core.base import Model
     about={json.dumps(capture.about)},
     read={read},
     gives={model},
+    place={Place.named(capture.system).spelled()},
 )
 '''
 
 
 def written_test(capture: Capture) -> str:
     """The test: the matched code, read, against the values captured from it."""
-    module = f"idleonwikibot.facts.{capture.system}.{capture.name}"
+    module = f"idleonwikibot.facts.{_folder(capture).replace('/', '.')}.{capture.name}"
     return f'''"""The ``{capture.name}`` fact reads the code it was captured from."""
 
 from __future__ import annotations

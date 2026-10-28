@@ -29,6 +29,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.scenes import MapDrops, SceneWords
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 def _record(parts: dict[str, Json]) -> Record:
@@ -48,6 +49,7 @@ SCENE_PICTURES = Fact(
     about="every picture each map's own code gives an actor it placed or makes",
     read=SceneWords((("call", "setAnimation"), ("assign", "DummyText3"))),
     gives=ScenePicturesRecord,
+    place=Place("Maps"),
 )
 
 
@@ -71,4 +73,5 @@ SCENE_MONSTERS = Fact(
         record=_record,
     ),
     gives=SceneMonstersRecord,
+    place=Place("Maps"),
 )

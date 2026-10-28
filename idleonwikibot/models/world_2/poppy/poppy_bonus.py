@@ -15,7 +15,7 @@ class PoppyBonus(BonusCurved):
     the same row**: the side panel draws column 4 of rows 9 to 16 as a list of
     its own, and rows 10 to 16 are the seven bonuses the game's ``RooBonuses``
     rule computes, in order. ``amount`` is the code's
-    (``facts.world7.orion_poppy_bonuses``).
+    (``facts.world7.poppy_bonuses``).
     """
 
     #: Which of Poppy's bonuses, from 0: ``Owlz`` row ``index + 10``.

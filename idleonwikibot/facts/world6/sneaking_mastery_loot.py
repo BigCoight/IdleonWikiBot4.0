@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.inside import Every
 from idleonwikibot.facts.shapes.join import Read
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Loot(Model):
@@ -60,4 +61,5 @@ SNEAKING_MASTERY_LOOT = Fact(
         covers=("$_.NinjaInfo[$_].splice($_, 0, $value)", "value"),
     )),
     gives=SneakingMasteryLootRecord,
+    place=Place("Sneaking"),
 )

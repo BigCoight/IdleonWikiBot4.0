@@ -38,6 +38,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.one.minigames import EventScreens
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Tier(Model):
@@ -85,4 +86,5 @@ EVENT_SCREEN = Fact(
     about="the event screen's shop lineup, minigame, odds and prize chains",
     read=EventScreens(),
     gives=EventScreenRecord,
+    place=Place("Events"),
 )

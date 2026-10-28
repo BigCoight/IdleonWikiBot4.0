@@ -15,6 +15,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class JellyUpgradeFillsRecord(Model):
@@ -30,4 +31,5 @@ JELLY_UPGRADE_FILLS = Fact(
     about="what the Jelly Operator's upgrades screen fills each upgrade's $ with",
     read=Fills(anchor=Name("JellyUPG"), start="CustomLists.h.JellyUPG[$row][5]"),
     gives=JellyUpgradeFillsRecord,
+    place=Place("Jelly Operation"),
 )

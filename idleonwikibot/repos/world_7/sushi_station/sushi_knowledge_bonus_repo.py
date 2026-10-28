@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.rules import RuleRefused
-from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
+from idleonwikibot.facts.world7.sushi_rules import SUSHI_RULES
 from idleonwikibot.models.world_7.sushi_station.sushi_knowledge_bonus import (
     SushiKnowledgeBonus,
 )

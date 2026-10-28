@@ -26,6 +26,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.world_5.gaming.gaming_crowns import GamingCrowns
+from idleonwikibot.repos._core.places import Place
 
 #: The branches, by the game's key.
 KEYS = ("ImportItemBonus", "ImportItemCOST", "AcornShopBonus", "AcornShopCost",
@@ -35,6 +36,7 @@ KEYS = ("ImportItemBonus", "ImportItemCOST", "AcornShopBonus", "AcornShopCost",
 GAMING_SHOP_RULES = rules_fact(
     "gaming_shop_rules", "GamingStatType", KEYS,
     "how Gaming's imports, Acorn Shop, King Rat and Mutate upgrades pay out and are priced",
+    place=Place("Gaming"),
 )
 
 
@@ -76,6 +78,7 @@ GAMING_SHOP_TEXTS = Fact(
         record=_texts,
     ),
     gives=GamingShopTextsRecord,
+    place=Place("Gaming"),
 )
 
 
@@ -104,4 +107,5 @@ GAMING_CROWNS = Fact(
                               ("row_rolls", "row_chance", "column_rolls", "column_chance", "display_growth")},
     ),
     gives=GamingCrowns,
+    place=Place("Gaming"),
 )

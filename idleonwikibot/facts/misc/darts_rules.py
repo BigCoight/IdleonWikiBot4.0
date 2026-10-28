@@ -45,6 +45,7 @@ from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.texts import Term
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class Wind(Model):
@@ -173,4 +174,5 @@ DARTS_RULES = Fact(
     read=Join({"wind": WIND, "shown": SHOWN, "lowest_ring": LOWEST_RING, "rings": RINGS, "streak": STREAK},
               spread=("wind",)),
     gives=DartsRulesRecord,
+    place=Place("Minigames"),
 )

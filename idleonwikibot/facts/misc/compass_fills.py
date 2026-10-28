@@ -21,6 +21,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class CompassFillsRecord(Model):
@@ -36,4 +37,5 @@ COMPASS_FILLS = Fact(
     about="what the Compass screen fills each upgrade's $ with",
     read=Fills(anchor=Literal("CompassBonus"), start='Windwalker("CompassBonus", $upgrade, 0) / 100 + 1'),
     gives=CompassFillsRecord,
+    place=Place("Compass"),
 )

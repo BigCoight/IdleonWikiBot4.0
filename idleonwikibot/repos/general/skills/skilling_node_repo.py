@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable
 
 from idleonwikibot.facts.rules import GameRule, RuleRefused
-from idleonwikibot.facts.world7.table_rules import HARVEST_RULES
+from idleonwikibot.facts.world7.harvest_rules import HARVEST_RULES
 from idleonwikibot.models.general.skills.skilling_node import SkillingNode
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository

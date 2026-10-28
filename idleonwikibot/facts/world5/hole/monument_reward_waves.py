@@ -37,6 +37,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.inside import Every, Readings
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.values import dug, entries, maybe, rows, table
+from idleonwikibot.repos._core.places import Place
 
 
 class MonumentRewardWavesRecord(RootModel[dict[str, list[int]]]):
@@ -152,4 +153,5 @@ MONUMENT_REWARD_WAVES = Fact(
     about="the first wave each monument reward can be offered at",
     read=Join({"rolls": ROLLS, "shown": SHOWN}, record=_record),
     gives=MonumentRewardWavesRecord,
+    place=Place("The Caverns", "Monuments"),
 )

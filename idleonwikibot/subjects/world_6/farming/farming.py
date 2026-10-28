@@ -44,7 +44,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
+from idleonwikibot.facts.world7.market_cost_rule import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_6.farming.medal_seeds import MedalSeeds
 from idleonwikibot.overrides.constants import pending

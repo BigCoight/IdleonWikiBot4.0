@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.anchors import Prefix
 from idleonwikibot.facts.shapes.branches import Branches, PerBranch
 from idleonwikibot.facts.shapes.holes import FirstSentence
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: How long a text must be to be a description rather than a readout.
 SENTENCE = 40
@@ -45,4 +46,5 @@ RIFT_SCREEN = Fact(
         record=_record,
     ),
     gives=RiftScreenRecord,
+    place=Place("Rift"),
 )

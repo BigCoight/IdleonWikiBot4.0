@@ -15,8 +15,10 @@ Mode hold none of these branches.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.repos._core.places import Place
 
 SINGULARITY_RULES = rules_fact(
     "singularity_rules", "MenagerieStuff", ("CK_BaseValue", "CK_KillMulti", "CK_TimeMulti", "CK_TotalValue"),
     "the Singularity Spirals the Coral Kid's Transmute gives for Divinity PTS, active kills and Time Elapsed",
+    place=Place("Coral Reef", "Coral Kid"),
 )

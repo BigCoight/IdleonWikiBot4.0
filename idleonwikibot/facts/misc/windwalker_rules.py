@@ -38,6 +38,7 @@ from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models.world_6.compass.windwalker_rules import WindwalkerRules
+from idleonwikibot.repos._core.places import Place
 
 #: An abomination's row, and a Compass upgrade's row and level.
 TITAN = "CustomLists.h.Titans[$titan]"
@@ -110,4 +111,5 @@ WINDWALKER_RULES = Fact(
         record=_record,
     ),
     gives=WindwalkerRules,
+    place=Place("Compass"),
 )

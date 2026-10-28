@@ -25,6 +25,7 @@ moving a system to another world is one line there.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
@@ -46,6 +47,16 @@ class Place:
     system: str
     subsystem: str = ""
     plumbing: bool = False
+
+    @classmethod
+    def named(cls, text: str) -> Place:
+        """The place ``Sneaking`` or ``The Caverns / The Bell`` names."""
+        system, _, subsystem = (part.strip() for part in text.partition("/"))
+        return cls(system, subsystem)
+
+    def spelled(self) -> str:
+        """The place as its declaration writes it: ``Place("The Caverns", "The Bell")``."""
+        return f'Place("{self.system}", "{self.subsystem}")' if self.subsystem else f'Place("{self.system}")'
 
 
 @dataclass(frozen=True)
@@ -103,6 +114,16 @@ class PlaceError(ValueError):
 
 
 @cache
+def snake(name: str) -> str:
+    """``The Caverns`` -> ``the_caverns``."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def folder_path(folder: str) -> str:
+    """A place's export folder as a package path: ``World 5/The Caverns`` -> ``world_5/the_caverns``."""
+    return "/".join(snake(part) for part in folder.split("/"))
+
+
 def areas() -> tuple[Area, ...]:
     """``places.toml``'s areas, in order."""
     raw: list[dict[str, Any]] = load("places").get("area", [])

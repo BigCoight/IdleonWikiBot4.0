@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Ordinal
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 
 class FlurboKeychainsRecord(Model):
@@ -44,4 +45,5 @@ FLURBO_KEYCHAINS = Fact(
         layout={"tiers": [f"t{n}" for n in range(4)]},
     ),
     gives=FlurboKeychainsRecord,
+    place=Place("Dungeons", "Keychains"),
 )

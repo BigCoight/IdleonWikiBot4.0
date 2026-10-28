@@ -16,6 +16,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 #: One cell of a colour's row of ``GamingPalette``, in each rule (the colour is
 #: a different local in each).
@@ -58,4 +59,5 @@ PALETTE_RULES = Fact(
         checks=('colour', 'chosen',),
     ),
     gives=PaletteRulesRecord,
+    place=Place("Gaming", "Gaming Palette"),
 )

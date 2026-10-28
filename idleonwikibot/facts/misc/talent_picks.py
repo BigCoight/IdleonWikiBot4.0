@@ -14,6 +14,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.places import Place
 
 SKILL = Pieces(
     anchor=Name("KMexpreq"),
@@ -46,4 +47,5 @@ TALENT_PICKS = Fact(
     about="which skill Crystal Countdown picks and which god Polytheism links",
     read=Join({"skill": SKILL, "god": GOD}, flat=True),
     gives=TalentPicksRecord,
+    place=Place("Talents"),
 )

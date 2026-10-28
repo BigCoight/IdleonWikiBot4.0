@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
+from idleonwikibot.facts.world7.summoning_cost_rules import SUMMONING_COSTS
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.orion.mega_reward_facts import MegaRewardFacts

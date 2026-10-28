@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_ladles import (
     MenagerieLadles,
 )
+from idleonwikibot.repos._core.places import Place
 
 MENAGERIE_LADLES = Fact(
     name="menagerie_ladles",
@@ -35,4 +36,5 @@ MENAGERIE_LADLES = Fact(
         },
     ),
     gives=MenagerieLadles,
+    place=Place("Luminous Menagerie"),
 )
