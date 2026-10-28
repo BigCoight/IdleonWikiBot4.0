@@ -164,3 +164,21 @@ def test_after_reads_the_code_its_function_goes_on_to_run() -> None:
             'c.runLater(9,function(){k._customBlock_CreateMonster("later",1)});k._customBlock_CreateMonster("last",1)};')
     # The first created after the count, inside a callback the function hands on; none before it.
     assert read(reader, code) == [{"cap": 6, "monster": "later"}]
+
+
+def test_holding_reads_the_numbers_a_test_holds_at() -> None:
+    from idleonwikibot.facts.shapes.gathered import Holding
+
+    reader = Collect("q ? $test : $_", holes={"test": Holding(50)})
+    assert read(reader, "x=q?4>d||18<=d&&20>d||39==d:0") == [{"test": [0, 1, 2, 3, 18, 19, 39]}]
+    with pytest.raises(FactNotFound, match="cannot be evaluated"):
+        read(reader, "x=q?f(d)>1:0")
+
+
+def test_after_in_a_block_reads_only_the_rest_of_that_block() -> None:
+    from idleonwikibot.facts.shapes.inside import After, Every
+
+    later = After(Every("o.x = $n", {"n": Int()}, least=0, flat=True), block=True)
+    reader = Collect("o.y = $_", holes={}, anchor=Name("y"), whole=("set", later))
+    code = "q.f=function(){if(a){o.x=1;o.y=0;o.x=2}o.x=3};"
+    assert read(reader, code) == [{"set": [2]}]

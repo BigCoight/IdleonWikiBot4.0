@@ -108,6 +108,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Spelled` (`facts.shapes.gathered`): A number the code writes as a string: ``"0.08"`` reads ``0.08``
 - class `Parts` (`facts.shapes.gathered`): A test of parts joined by ``joined`` (``||`` or ``&&``), each read by ``pattern``'s one hole, as the list of their values in the code's order: ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType`` reads ``["a", "b"]``
 - class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``; with ``number``, the number alone, ``7``
+- class `Holding` (`facts.shapes.gathered`): The whole numbers from 0 below ``upto`` at which a test of one local holds, the test evaluated on its canonical tree: ``4 > d || d == 39`` reads ``[0, 1, 2, 3, 39]``
 - class `Preceding` (`facts.shapes.grants`): The code run before this code in its own sequence or block, as one run, read by ``hole``; nothing before it reads as an empty run
 - class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
 - class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
@@ -261,6 +262,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name` names it -- in order; None unless it holds both, or where a part is neither
 - class `MemberNames` (`facts.shapes.texts`): The names of every member the code reads whose name starts with ``prefix``, of any object, sorted: the lists a text reads (``this._DeadDialogue[...]``)
 - class `Term` (`facts.shapes.texts`): The term the code reads, as :func:`core.logic.run_rule.term_name` names it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``, ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``
+- class `Tiers` (`facts.shapes.tiers`): A chain of conditionals, each arm read as ``{"test": <test read>, **<arm read>}``, the last arm's test None: ``test`` reads an arm's test, ``arm`` the code it runs, as a mapping
+- class `ChainOf` (`facts.shapes.tiers`): The chain of conditionals whose arm holds this code, read from its top by ``tiers``; code in no arm refuses
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
 - class `Function` (`facts.shapes.trace`): A function holding marks, as the picker lists it
 - class `Trace` (`facts.shapes.trace`): One fact on one build

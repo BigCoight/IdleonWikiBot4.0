@@ -135,8 +135,7 @@ PICKER = Collect(
     {"heard": Int(), "every": Int()},
     whole=("body", Readings({
         "case": Entry(Within(f"{SLOT} = {ANY}", {"slot": Int()}), "slot"),
-        # A sequence ending in the pick is matched by its value too: the same row twice.
-        "picks": Every(f"{SLOT} = $drawn", {"slot": Int(), "drawn": DRAWN}, least=0, distinct=True, whole=("tests", Readings({
+        "picks": Every(f"{SLOT} = $drawn", {"slot": Int(), "drawn": DRAWN}, least=0, whole=("tests", Readings({
             "when": Guards(ATOMS, until=TURN),
             "lists": Preceding(Every("this._DT2 = $list", {"list": Text()}, least=0, flat=True)),
         }))),

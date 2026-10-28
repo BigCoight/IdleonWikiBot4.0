@@ -84,7 +84,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/wiki/picture_index.py": 406,
     "idleonwikibot/core/wiki/update_day.py": 528,
     "idleonwikibot/core/wiki/upload.py": 491,
-    "idleonwikibot/facts/world_1/anvil/anvil_unlocks_reader.py": 630,
     "idleonwikibot/facts/events/minigames_reader.py": 588,
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 422,
