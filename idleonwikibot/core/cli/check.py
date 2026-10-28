@@ -1,8 +1,8 @@
 """``check`` -- a worker's loop after a piece of work: what the change reaches, in seconds.
 
 Runs, on the files changed since ``--base`` (or the files named): ruff and mypy on the Python files,
-then one pytest run in this process holding the guard suite and only the tests that import a changed
-module (:mod:`core.tools.checks.affected`), naming the slowest. Each step says how long it took.
+then one pytest run holding the guard suite and only the tests that import a changed module
+(in this process for a few files, a worker per core for many) (:mod:`core.tools.checks.affected`), naming the slowest. Each step says how long it took.
 The whole suite is never run; a subject's data page is proven with ``output-compare --subject``.
 """
 
@@ -19,6 +19,9 @@ from idleonwikibot.core.tools import precommit
 from idleonwikibot.core.tools.checks import affected
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.paths import REPO_ROOT
+
+#: Above this many test files a run uses a worker per core; below it, worker start-up costs more than it saves.
+IN_PROCESS = bot_parameter(20, why="where worker start-up stops costing more than it saves")
 
 #: The slowest tests a run names, so a slow one is seen where it is added.
 SLOWEST = bot_parameter(5, why="how many of a run's slowest tests it names")
@@ -54,7 +57,8 @@ def run(args: argparse.Namespace) -> int:
     tests = [] if args.no_tests else [one for one in affected.tests_reaching(files) if one not in guards]
     print(f"tests: the guard suite ({len(guards)} files) and {len(tests)} files the change reaches")
     began = time.perf_counter()
-    code = pytest.main(["-q", "-n0", "-p", "no:cacheprovider", f"--durations={SLOWEST}", *guards, *tests])
+    workers = "auto" if len(tests) > IN_PROCESS else "0"
+    code = pytest.main(["-q", "-n", workers, "-p", "no:cacheprovider", f"--durations={SLOWEST}", *guards, *tests])
     print(f"-- tests: {'ok' if code == 0 else 'FAILED'} in {time.perf_counter() - began:.1f}s")
     print(f"check: {'ok' if passed and code == 0 else 'FAILED'} in {time.perf_counter() - started:.1f}s")
     return 0 if passed and code == 0 else 1
