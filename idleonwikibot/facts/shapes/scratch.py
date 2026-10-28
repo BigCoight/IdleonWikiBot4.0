@@ -49,7 +49,9 @@ class Pushed:
     names the behaviour whose push it is, where the code reads another
     behaviour's list (``getBehavior("ActorEvents_623")._GenINFO[68]``).
     ``shift`` reads the push that many places after the index: the entry a
-    behaviour pushes right after the one its code reads.
+    behaviour pushes right after the one its code reads. ``constant`` reads the
+    pushed code as the constant it computes (``"10 7".split(" ")`` is ``["10",
+    "7"]``), with nothing bound.
     """
 
     split: str | None = None
@@ -62,6 +64,7 @@ class Pushed:
     onto: bool = False
     of: str | None = None
     shift: int = 0
+    constant: bool = False
 
     def read(self, node: Canon) -> int:
         return Int(0).read(node)
@@ -90,6 +93,8 @@ class Pushed:
         prototype = prototypes[named]
         if self.onto:
             return [*pushed_lists(prototype, source, (index,))[index]]
+        if self.constant:
+            return _constant(push_at(prototype, index), index, source)
         if self.code or self.shaped is not None:
             value = push_at(prototype, index).child_by_field_name("arguments")
             pushed = value.named_children[0] if value is not None and value.named_children else None
@@ -111,6 +116,27 @@ class Pushed:
         if not isinstance(literal, str):
             raise FactNotFound(f"_GenINFO[{index}] is pushed `{literal!r}`, not a text to split")
         return [*literal.split(self.split)]
+
+
+def _constant(push: Node, index: int, source: bytes) -> Json:
+    """The constant a push's value computes.
+
+    Raises:
+        FactNotFound: If it pushes no value, or one that reads anything.
+    """
+    # Imported here: the evaluator reads the extraction's own values.
+    from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
+    from idleonwikibot.core.extract.evaluate import Evaluator
+
+    arguments = push.child_by_field_name("arguments")
+    pushed = arguments.named_children[0] if arguments is not None and arguments.named_children else None
+    if pushed is None:
+        raise FactNotFound(f"_GenINFO[{index}] is pushed with no value")
+    try:
+        found: Json = Evaluator().evaluate(pushed)
+    except (UnsupportedConstruct, UnknownIdentifier) as error:
+        raise FactNotFound(f"_GenINFO[{index}] is pushed `{text_of(pushed, source)[:60]}`, not a constant") from error
+    return found
 
 
 @dataclass(frozen=True, slots=True)

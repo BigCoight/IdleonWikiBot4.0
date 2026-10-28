@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.facts.events.event_boxes import INVENTORY
-from idleonwikibot.facts.events.minigames_reader import SCREEN
+from idleonwikibot.facts.events.event_minigames import SCREEN_NAME
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 REPLACES = {
     SourceKind.EventBox: f"{INVENTORY}.",
     SourceKind.ItemUse: f"{INVENTORY}.",
-    SourceKind.EventMinigame: f"{SCREEN}.",
+    SourceKind.EventMinigame: f"{SCREEN_NAME}.",
 }
 
 

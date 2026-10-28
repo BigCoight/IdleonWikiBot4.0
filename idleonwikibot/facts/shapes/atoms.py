@@ -9,7 +9,8 @@ same atom with the flag flipped; a test of no kind is ``{"code": <its code>}``.
 
 :class:`Guards` reads every test the code passes to reach a match;
 :class:`Alternatives` reads a condition of ``||``-joined parts, each the atoms
-of its ``&&``-joined tests.
+of its ``&&``-joined tests; :class:`Enclosing` reads the tests around code
+through the functions holding it.
 """
 
 from __future__ import annotations
@@ -128,3 +129,61 @@ class Alternatives(Around):
 
 def _conjoined(node: Canon) -> tuple[Canon, ...]:
     return node.children if node.kind == "binary" and node.label == "&&" else (node,)
+
+
+def _enclosing(node: Node) -> list[Node]:
+    """The tests guarding ``node``, nearest first, through every function holding
+    it: the test of each ``if`` or conditional whose consequence holds it (the
+    last of a sequence the minifier folded into it), the left of each ``&&``
+    whose right holds it."""
+    # Imported here: the guards module reads the syntax this module only names.
+    from idleonwikibot.core.extract.guards import valued
+
+    found: list[Node] = []
+    current = node
+    while current.parent is not None:
+        parent = current.parent
+        condition = parent.child_by_field_name("condition") if parent.type in {"if_statement", "ternary_expression"} else None
+        if condition is not None and parent.child_by_field_name("consequence") == current:
+            test = valued(condition)
+            while test.type == "sequence_expression" and test.named_children:
+                test = valued(test.named_children[-1])
+            found.append(test)
+        operator = parent.child_by_field_name("operator") if parent.type == "binary_expression" else None
+        left = parent.child_by_field_name("left")
+        if operator is not None and operator.type == "&&" and left is not None and parent.child_by_field_name("right") == current:
+            found.append(left)
+        current = parent
+    return found
+
+
+@dataclass(frozen=True, slots=True)
+class Enclosing(Around):
+    """What ``tests`` read in the tests guarding this code through every function
+    holding it (a callback is guarded by the tests around the call handing it
+    on), nearest first: each hole as the list of its values, every match in a
+    test counted."""
+
+    tests: tuple[tuple[str, Mapping[str, HoleType]], ...]
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> dict[str, Json]:
+        # Imported here: the anchors read holes, which read this module's neighbours.
+        from idleonwikibot.facts.shapes.anchors import canonical_of
+
+        at = root.descendant_for_byte_range(node.start, node.end)
+        found: dict[str, list[Json]] = {name: [] for _test, holes in self.tests for name in holes}
+        for test in _enclosing(at) if at is not None else []:
+            tree = canonical_of(test)
+            for wanted, holes in self.tests:
+                for one in sorted(tree.walk(), key=lambda one: one.start):
+                    for binding in matches(pattern(wanted), one):
+                        try:
+                            read = {name: read_hole(hole, binding[name], source, root) for name, hole in holes.items()}
+                        except HoleRefused:
+                            continue
+                        for name, value in read.items():
+                            found[name].append(value)
+        return {name: [*values] for name, values in found.items()}
+
+    def describe(self) -> str:
+        return "the tests around it, through the functions holding it"

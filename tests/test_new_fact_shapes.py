@@ -182,3 +182,21 @@ def test_after_in_a_block_reads_only_the_rest_of_that_block() -> None:
     reader = Collect("o.y = $_", holes={}, anchor=Name("y"), whole=("set", later))
     code = "q.f=function(){if(a){o.x=1;o.y=0;o.x=2}o.x=3};"
     assert read(reader, code) == [{"set": [2]}]
+
+
+def test_a_chain_is_read_arm_by_arm_from_code_in_one_of_its_arms() -> None:
+    from idleonwikibot.facts.shapes.atoms import Enclosing
+    from idleonwikibot.facts.shapes.holes import Raw
+    from idleonwikibot.facts.shapes.inside import Every, Readings
+    from idleonwikibot.facts.shapes.tiers import ChainOf, Tiers
+    from idleonwikibot.facts.shapes.written import WrittenNumber
+
+    pays = Readings({"paid": Every("o.p = $n", {"n": WrittenNumber()}, least=0, flat=True)})
+    chain = Readings({"chain": ChainOf(Tiers(Raw(), pays)), "around": Enclosing((("$k == q", {"k": Int()}),))})
+    reader = Collect("o.p = 2", holes={}, anchor=Name("p"), whole=("found", chain))
+    code = "f.g=function(){3==q&&c.runLater(9,function(){a>1?o.p=1e3:a>0?o.p=2:o.p=7})};"
+    [found] = read(reader, code)
+    assert found["found"]["chain"]["tiers"] == [
+        {"test": "a>1", "paid": [1000.0]}, {"test": "a>0", "paid": [2]}, {"test": None, "paid": [7]}]
+    # The test around the call that hands the callback on guards the chain.
+    assert found["found"]["around"] == {"k": [3]}

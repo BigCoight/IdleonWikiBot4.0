@@ -277,3 +277,24 @@ class Loop:
 
 def _breaks(node: Node) -> bool:
     return node.type == "break_statement" or any(_breaks(one) for one in node.named_children)
+
+
+@dataclass(frozen=True, slots=True)
+class WrittenNumber:
+    """A number literal as the bundle writes it: whole where written whole
+    (``10`` reads 10), a float otherwise (``3e3`` reads 3000.0), as the
+    extraction reads literals."""
+
+    def read(self, node: Canon) -> int | float:
+        raise HoleRefused("a written number needs the bundle it was matched in")
+
+    def read_from(self, node: Canon, source: bytes) -> int | float:
+        # Imported here: the evaluator's literals are the extraction's own.
+        from idleonwikibot.core.extract.evaluate_values import parse_number
+
+        if node.kind != "num" or not source:
+            raise HoleRefused(f"`{text(node)[:60]}` is not a number as written")
+        return parse_number(source[node.start : node.end].decode())
+
+    def describe(self) -> str:
+        return "a number, as written"

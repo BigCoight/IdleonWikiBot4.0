@@ -58,6 +58,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Atoms` (`facts.shapes.atoms`): A test read as an atom of the first of ``kinds`` that reads it; an ``&&`` of tests as ``{"all": [...]}``; any other test as ``{"code": ...}``, read by ``otherwise``
 - class `Guards` (`facts.shapes.atoms`): Every test the code passes to reach this code, outermost first, each read by ``atoms`` (a negated one negated); with ``until``, only the tests up to the first one matching that pattern, it included: the tests of one branch of a function, not the function's own
 - class `Alternatives` (`facts.shapes.atoms`): A condition of ``||``-joined parts, each read as the atoms of its ``&&``-joined tests: ``[[atom, ...], ...]``
+- class `Enclosing` (`facts.shapes.atoms`): What ``tests`` read in the tests guarding this code through every function holding it (a callback is guarded by the tests around the call handing it on), nearest first: each hole as the list of its values, every match in a test counted
 - `keyed_chain_around` (`facts.shapes.branches`): The first link of the keyed chain holding the code at ``start..end``
 - class `Value` (`facts.shapes.branches`): A number or a string the code writes, a whole number as an ``int``: a keyed chain's arm, which is a value or is refused
 - class `Branches` (`facts.shapes.branches`): What a ``PerBranch`` read: the terms tested, each key's reading in the code's order, and the reading for any other key (None for a dispatch)
@@ -288,6 +289,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Spliced` (`facts.shapes.written`): Code as the bundle writes it, spacing and all, with parts rewritten: each code matching a pattern of ``names`` is written as its name; each call of a block in ``calls`` by its template, ``{0}`` its first argument as written; ``Math.max`` is ``max``; a number in exponent form is written out (``5e3`` is ``5000``)
 - class `Written` (`facts.shapes.written`): Code as the bundle writes it, spacing collapsed and brackets around one name dropped, with each part matching a pattern of ``names`` written as its template, filled with what the part's holes read
 - class `Loop` (`facts.shapes.written`): The ``for`` loop whose body this hole is, written as a statement a rule runs: ``for(<counter's start>;<test>;<step>){<body>}``, the initializer cut to the assignment that starts its counter (the minifier folds earlier statements into it)
+- class `WrittenNumber` (`facts.shapes.written`): A number literal as the bundle writes it: whole where written whole (``10`` reads 10), a float otherwise (``3e3`` reads 3000.0), as the extraction reads literals
 - `facts.shapes.one`: a shape one fact uses, by that fact's name; not shared
 
 ## Rules and formulas
