@@ -1,28 +1,12 @@
-"""The opened-box shape: what each box the inventory opens can hold.
+"""The opened-box shape: the inventory's handler, its open functions, and each trigger's statements.
 
-A box is an item whose use runs code, not a table. The inventory's handler
-names the box (tested against the used slot, :func:`facts.shapes.rolls.used_slot`'s
-test), sets a trigger and calls one of its open functions::
-
-    if ("Quest85" == "" + h.string(InventoryOrder[slot]))
-        this._TRIGGERtext = "3rdYearAnni", this._customEvent_OpenEventBox2();
-
-and the open function rolls the box's contents in its branch for that trigger.
-
-**A box is read from the statements that test its own trigger**, in the order
-the function holds them: the branch that rolls it, and any later statement
-that overrides its outcome. The roll reader (:mod:`core.extract.rolls`) runs
-them with the trigger known, so the tests settle.
-
-**A box's counter** is the account slot its statements raise by one each time
-one is opened. A test of that slot in an outcome's path reads the count *after*
-the raise when the raise comes before the roll; ``counter`` records the slot
-and whether it is raised before the roll; a box whose statements raise no slot
-by one, or more than one, has none.
-
-**A box's rules** are what its own branch states beyond one roll's outcomes: a
-prize that replaces the roll on every Nth box (``rare``), and the formulas of a
-monster it spawns (``spawned``).
+The handler tests the used slot (:func:`facts.shapes.rolls.used_slot`'s test),
+sets a trigger and calls an open function; the open function's statements that
+test that trigger, in order, are run by the roll reader
+(:mod:`core.extract.rolls`) with the trigger known. Its counter is the account
+slot those statements raise by one, with whether the raise comes before the
+roll; its rules are a prize replacing the roll every Nth box (``rare``) and
+the formulas of a monster it spawns (``spawned``).
 """
 
 from __future__ import annotations

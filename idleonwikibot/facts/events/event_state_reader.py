@@ -1,18 +1,14 @@
-"""What a build says about its running event: the server key, the end, the names, the pity.
+"""The event-state shapes: the status block's comparisons, the name branches, the pity slot's sets.
 
-Three small facts, each read where the game keeps it:
-
-- **the running event**, ``_customBlock_eventStatus``: the server key the event
-  runs under (``"CropFun"==u.getServerVarLoadString("EventActive")``) and the
-  epochs, in milliseconds, it compares the clock with. Each epoch is kept with
-  the comparison it sits in, because which one is the start and which the end
-  is the comparison's to say, not this reader's;
-- **the event's names**, the ``Event_*`` branches of ``_customBlock_RunCodeOfType``
-  (from 1.09a): the game's name for it, the box item and its plural, the end
-  sentence, the big pet and the spectacular pet's type and cost, each the
-  literal its branch returns;
-- **the jackpot pity**, ``OptionsListAccount[344]``: the value it is set to, and
-  where it is set and counted down.
+- ``_customBlock_eventStatus``: each ``"<key>"==u.getServerVarLoadString(...)``
+  test, and each comparison of the clock with a number large enough to be an
+  epoch, kept whole;
+- the ``Event_*`` branches of ``_customBlock_RunCodeOfType``, each the literal
+  its branch returns, a branch of two keys naming both;
+- the pity slot: the ``OptionsListAccount`` entry the screen shows the jackpot's
+  plays left from (``"Jackpot_Guaranteed_in_" + OptionsListAccount[n] + ...``),
+  each assignment of a number to it and each of it less one, by the method
+  holding it.
 """
 
 from __future__ import annotations
@@ -33,6 +29,10 @@ from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import scan
+from idleonwikibot.facts.shapes.anchors import Prefix, scopes
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import dug
 
 
 @dataclass(frozen=True, eq=False)
@@ -66,7 +66,7 @@ class EventNames:
 
 @dataclass(frozen=True, eq=False)
 class JackpotPity:
-    """Where ``OptionsListAccount[344]`` is set to a number, and where it counts down.
+    """Where the pity slot is set to a number, and where it counts down.
 
     Raises:
         FactNotFound: If the slot is set nowhere.
@@ -88,8 +88,8 @@ EPOCH_FLOOR = 1e12
 #: The prefix of the event-name branches.
 NAMES = "Event_"
 
-#: The account slot holding the jackpot pity count.
-PITY = 344
+#: Where the screen shows the jackpot's plays left: the pity count's slot.
+SHOWN = '"Jackpot_Guaranteed_in_" + OptionsListAccount[$pity] + $_'
 
 
 def _read_event_status(body: Node, source: bytes) -> Record:
@@ -191,14 +191,28 @@ def _keys(condition: Node, source: bytes) -> list[str] | None:
     return None
 
 
+def _pity_slot(root: Node, source: bytes) -> int:
+    """The slot the screen shows the jackpot's plays left from.
+
+    Raises:
+        FactNotFound: If no screen shows it, or two slots are shown.
+    """
+    shown = {dug(found["pity"], int) for tree in scopes(root, source, Prefix("Jackpot_Guaranteed_in_"))
+             for one in tree.walk() if (found := read_on(SHOWN, one, {"pity": Int()})) is not None}
+    if len(shown) != 1:
+        raise FactNotFound(f"the jackpot's plays left are shown from {len(shown)} slots")
+    return shown.pop()
+
+
 def _read_jackpot_pity(root: Node, source: bytes) -> Record:
+    pity = _pity_slot(root, source)
     prototypes = behaviour_prototypes(root, source)
     sets = matches(
         root,
         "((assignment_expression left: (subscript_expression object: (call_expression"
         " arguments: (arguments (string (string_fragment) @list))) index: (number) @at)"
         ' right: (_) @value) @set (#eq? @list "OptionsListAccount") (#eq? @at "'
-        + str(PITY)
+        + str(pity)
         + '"))',
     )
     starts: list[dict[str, Json]] = []
@@ -211,7 +225,7 @@ def _read_jackpot_pity(root: Node, source: bytes) -> Record:
         elif _less_one(value, source):
             counts.append(place)
     if not starts:
-        raise FactNotFound(f"OptionsListAccount[{PITY}] is set to no number")
+        raise FactNotFound(f"OptionsListAccount[{pity}] is set to no number")
     return {"starts": [*starts], "counts_down_in": [*sorted(set(counts))]}
 
 

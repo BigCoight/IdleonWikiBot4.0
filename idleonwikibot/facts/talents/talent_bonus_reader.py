@@ -1,29 +1,12 @@
-"""What the game's code does with a talent's bonuses beyond its formula: bounds, buff times and casts.
+"""The talent-bonus shape: reads of ``GetTalentNumber(n, talent)`` and what bounds them.
 
-Three kinds of rule, each read wherever the bundle writes it:
-
-- **Bounds**: a bonus read inside ``Math.min(n, ...)`` or ``Math.max(n, ...)``, alone or as a
-  multiplier ``1 + bonus / 100``::
-
-      Math.min(4, GetTalentNumber(2, 483))                       # bonus 2 at most 4
-      Math.min(1.012, 1 + GetTalentNumber(1, 59) / 100)           # bonus 1 at most 1.2
-
-  A bound is kept only where every read of that bonus carries the same one (a read only compared,
-  ``0 < bonus``, takes no value and is not counted); a bonus read bare somewhere else is not
-  bounded there, and is listed in ``partial``.
-- **Buff times**: ``AddBuffType(t, seconds)``, a fixed number of seconds, the talent's own bonus,
-  or a number raised by another talent's bonus in percent (a talent started with different times
-  in different places is listed in ``mixed_buffs``)::
-
-      AddBuffType(318, 360)
-      AddBuffType(302, Math.ceil(30 * (1 + GetTalentNumber(1, 424) / 100)))
-
-- **Casts**: a talent whose cast picks another talent's attack by chance, in ``if (t == e)``::
-
-      .45 > c.randomFloat() ? CastAttackofID1(451) : .6 > c.randomFloat() ? CastAttackofID1(466)
-          : CastAttackofID1(467)
-
-  read as each attack and the chance it is picked (0.45, 0.55 x 0.6, the rest).
+- a read inside ``Math.min(k, ...)`` or ``Math.max(k, ...)``, alone or as
+  ``1 + read / 100``, the bound kept only where every read of that bonus
+  carries it;
+- ``AddBuffType(t, seconds)``: a literal, the talent's own read, or a literal
+  raised by another read in percent;
+- a cast chain ``p > c.randomFloat() ? CastAttackofID1(a) : ...`` in an
+  ``if (t == e)`` branch, each attack with the share of the draws reaching it.
 """
 
 from __future__ import annotations
@@ -39,7 +22,7 @@ from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number
-from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.links import number_of, read_on
 from idleonwikibot.facts.shapes.values import dug, number, whole
 
 
@@ -72,13 +55,8 @@ IFS = "(if_statement condition: (parenthesized_expression (binary_expression) @t
 
 
 def _number(node: Node, source: bytes) -> float | None:
-    node = unwrapped(node)
-    if node.type == "number":
-        return float(text_of(node, source))
-    if node.type == "unary_expression" and text_of(node, source).startswith("-"):
-        inner = _number(node.named_children[0], source)
-        return None if inner is None else -inner
-    return None
+    """A number the code writes, a negative one included, read on its canonical tree."""
+    return number_of(canonical_of(unwrapped(node)))
 
 
 def _up(node: Node) -> Node | None:

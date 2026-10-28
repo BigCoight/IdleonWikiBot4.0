@@ -126,7 +126,9 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
         f"{SLOT.format(n=344)}=59}};"
         'z["scripts.ActorEvents_670"]=ma,ma.__name__="scripts.ActorEvents_670",'
         "ma.prototype=E(ta.prototype,{_event_OwlEvent:function(){"
-        f"{SLOT.format(n=344)}=Math.round({SLOT.format(n=344)}-1)}}}});"
+        f"{SLOT.format(n=344)}=Math.round({SLOT.format(n=344)}-1)}},"
+        # Where the screen shows the plays left: the slot's own name.
+        f'_event_5:function(){{this._DT1="Jackpot_Guaranteed_in_"+{SLOT.format(n=344)}+"_plays!"}}}});'
     ).encode()
     assert JACKPOT_PITY.read(parse(source).root_node, source) == {
         "starts": [{"value": 59, "set_in": "ActorEvents_266._customBlock_OnPlayStart4"}],
