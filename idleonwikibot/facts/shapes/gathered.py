@@ -197,16 +197,18 @@ class Parts:
 
 @dataclass(frozen=True, slots=True)
 class Numbered:
-    """A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``."""
+    """A string of ``start`` and a whole number, read whole: ``"a7"`` with
+    ``start="a"``; with ``number``, the number alone, ``7``."""
 
     start: str
+    number: bool = False
 
-    def read(self, node: Canon) -> str:
+    def read(self, node: Canon) -> str | int:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         if not node.value.startswith(self.start) or not node.value.removeprefix(self.start).isdigit():
             raise HoleRefused(f"{node.value[:60]} is not {self.start} and a number")
-        return node.value
+        return int(node.value.removeprefix(self.start)) if self.number else node.value
 
     def describe(self) -> str:
         return f"{self.start} and a number"
