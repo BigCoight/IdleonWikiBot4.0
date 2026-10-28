@@ -35,7 +35,7 @@ class EmporiumUnlockFacts(Repository[EmporiumUnlock]):
             by.setdefault(one["upgrade"], {})["lab_bonus"] = int(str(rows[one["row"]][0]))
         for cell in found.sets:
             by.setdefault(int(str(cell["upgrade"])), {}).update(
-                set_list=str(cell["list"]), set_at=[int(at) for at in cell["at"]],  # type: ignore[attr-defined]
+                set_list=str(cell["list"]), set_at=[int(at) for at in cell["at"]],
                 set_value=int(str(cell["value"])))
         for run in found.ranges:
             by.setdefault(run["upgrade"], {}).update(range_from=run["from"], range_to=run["to"])

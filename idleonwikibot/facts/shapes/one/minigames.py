@@ -36,7 +36,6 @@ sets that letter.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -56,6 +55,8 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
 
 
 @dataclass(frozen=True, eq=False)
@@ -97,7 +98,7 @@ def _read(root: Node, source: bytes) -> Record:
     init = _method(prototype, source, "init")
     pushes = _pushed(init, source)
     reads = _scratch_reads(prototype, source)
-    record: dict[str, Any] = {}
+    record: dict[str, Json] = {}
     for name, index in (("lineup", LINEUP), ("selector", SELECTOR), ("odds", ODDS)):
         if index >= len(pushes):
             continue
@@ -105,12 +106,12 @@ def _read(root: Node, source: bytes) -> Record:
             raise FactNotFound(f"{SCREEN} pushes _GenINFO[{index}] and never reads it")
         record[name] = _constant(pushes[index], source)
     if isinstance(record.get("lineup"), list):
-        record["lineup"] = [int(one) for one in record["lineup"]]
+        record["lineup"] = [whole(one) for one in entries(record["lineup"])]
     if isinstance(record.get("odds"), str):
-        record["odds"] = record["odds"].split(",")
+        record["odds"] = [*dug(record["odds"], str).split(",")]
     elif "odds" not in record:
-        record["odds"] = _drawn_odds(prototype, source)
-    record["chains"] = _chains(prototype, source)
+        record["odds"] = None if (drawn := _drawn_odds(prototype, source)) is None else [*drawn]
+    record["chains"] = [*_chains(prototype, source)]
     wheel = _wheel(prototype, source)
     if wheel is not None:
         record["wheel"] = wheel
@@ -173,9 +174,10 @@ def _scratch_reads(prototype: Node, source: bytes) -> set[int]:
     return {int(literal(one["at"], source)) for one in found}
 
 
-def _constant(node: Node, source: bytes) -> Any:
+def _constant(node: Node, source: bytes) -> Json:
     try:
-        return Evaluator().evaluate(node)
+        evaluated: Json = Evaluator().evaluate(node)
+        return evaluated
     except (UnsupportedConstruct, UnknownIdentifier) as error:
         raise FactNotFound(f"`{text_of(node, source)[:60]}` is not a constant") from error
 
@@ -208,7 +210,7 @@ ANGLE, LANDED = "_DN1", "_DN2"
 TURN = 360
 
 
-def _wheel(prototype: Node, source: bytes) -> dict[str, Any] | None:
+def _wheel(prototype: Node, source: bytes) -> dict[str, Json] | None:
     """The wheel's slices, from the code that reads where it stopped; None if it has none.
 
     The wheel draws no odds. It turns to a resting angle and a chain of tests on
@@ -230,7 +232,7 @@ def _wheel(prototype: Node, source: bytes) -> dict[str, Any] | None:
         + LANDED
         + '"))',
     )
-    wheels: dict[str, dict[str, Any]] = {}
+    wheels: dict[str, dict[str, Json]] = {}
     for one in found:
         slices = _slices(one["chain"], source)
         if slices is None:
@@ -240,7 +242,7 @@ def _wheel(prototype: Node, source: bytes) -> dict[str, Any] | None:
             raise FactNotFound(f"{SCREEN}'s wheel slices do not rise to {TURN}: {bounds}")
         wheels[text_of(one["chain"], source)] = {
             "slot": _landed_in(one["chain"], source),
-            "slices": slices,
+            "slices": [[*one] for one in slices],
         }
     if not wheels:
         return None
@@ -316,7 +318,7 @@ def _slices(chain: Node, source: bytes) -> list[list[float | int]] | None:
 # Prize chains
 
 
-def _chains(prototype: Node, source: bytes) -> list[dict[str, Any]]:
+def _chains(prototype: Node, source: bytes) -> list[dict[str, Json]]:
     rows = matches(
         prototype,
         "((assignment_expression left: (member_expression property:"
@@ -338,7 +340,7 @@ def _chains(prototype: Node, source: bytes) -> list[dict[str, Any]]:
             continue
         tops[_top(arm).start_byte] = _top(arm)
     triggers = _trigger_selectors(prototype, source)
-    found: list[dict[str, Any]] = []
+    found: list[dict[str, Json]] = []
     for top in sorted(tops.values(), key=lambda one: one.start_byte):
         tiers = _tiers(top, source)
         if len(tiers) < 2 or not any(
@@ -354,7 +356,7 @@ def _chains(prototype: Node, source: bytes) -> list[dict[str, Any]]:
                 "method": _method_name(top, prototype, source),
                 "selector": selector,
                 "trigger": letter,
-                "tiers": tiers,
+                "tiers": [*tiers],
             }
         )
     return found
@@ -402,9 +404,9 @@ def _top(arm: Node) -> Node:
     return top
 
 
-def _tiers(top: Node, source: bytes) -> list[dict[str, Any]]:
+def _tiers(top: Node, source: bytes) -> list[dict[str, Json]]:
     """Each arm of a chain: its test, row and payout, the last with no test."""
-    tiers: list[dict[str, Any]] = []
+    tiers: list[dict[str, Json]] = []
     node: Node | None = top
     while node is not None and node.type in ("ternary_expression", "if_statement"):
         condition = node.child_by_field_name("condition")
@@ -427,9 +429,9 @@ def _tiers(top: Node, source: bytes) -> list[dict[str, Any]]:
     ]
 
 
-def _payout(arm: Node, source: bytes) -> dict[str, Any]:
+def _payout(arm: Node, source: bytes) -> dict[str, Json]:
     """What one arm pays: its row, slots raised, items and ribbons given."""
-    payout: dict[str, Any] = {"row": None, "slots": {}, "items": [], "ribbons": [], "computed": []}
+    payout: dict[str, Json] = {"row": None, "slots": {}, "items": [], "ribbons": [], "computed": []}
     stack = [arm]
     while stack:
         node = stack.pop()
@@ -460,31 +462,30 @@ def _sets_row(node: Node, source: bytes) -> bool:
     )
 
 
-def _assignment(node: Node, source: bytes, payout: dict[str, Any]) -> None:
+def _assignment(node: Node, source: bytes, payout: dict[str, Json]) -> None:
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     if left is None or right is None:
         return
     field = left.child_by_field_name("property")
     if field is not None and text_of(field, source) == ROW and unwrapped(right).type == "number":
-        if payout["row"] is None:
-            payout["row"] = literal(right, source)
+        payout["row"] = literal(right, source) if payout["row"] is None else payout["row"]
         return
     slot = account_slot(left, source)
     if slot is None:
         return
     added = raised_by(right, slot, source)
     if added is None:
-        payout["computed"].append(text_of(node, source))
+        entries(payout, "computed").append(text_of(node, source))
     else:
-        payout["slots"][str(slot)] = payout["slots"].get(str(slot), 0) + added
+        slots = table(payout["slots"])
+        slots[str(slot)] = number(slots.get(str(slot), 0)) + added
 
 
-#: The attribute the 1.04 form sets a ribbon's number into, and the shelf its
-#: loop places it on.
+#: The attribute the 1.04 form sets a ribbon's number into, and the shelf its loop places it on.
 SHELVED, SHELF = "DummyNumber2", "Ribbon"
 
 
-def _shelved(node: Node, arm: Node, source: bytes, payout: dict[str, Any]) -> None:
+def _shelved(node: Node, arm: Node, source: bytes, payout: dict[str, Json]) -> None:
     """A ribbon given the 1.04 way: ``DummyNumber2 = n`` in an arm that places it on the shelf."""
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     field = left.child_by_field_name("property") if left is not None else None
@@ -492,10 +493,10 @@ def _shelved(node: Node, arm: Node, source: bytes, payout: dict[str, Any]) -> No
         return
     shelf = matches(arm, f'((string (string_fragment) @s) (#eq? @s "{SHELF}"))')
     if shelf:
-        payout["ribbons"].append(literal(right, source))
+        entries(payout, "ribbons").append(literal(right, source))
 
 
-def _call(node: Node, source: bytes, payout: dict[str, Any]) -> None:
+def _call(node: Node, source: bytes, payout: dict[str, Json]) -> None:
     callee = node.child_by_field_name("function")
     arguments = node.child_by_field_name("arguments")
     if callee is None or arguments is None:
@@ -505,14 +506,14 @@ def _call(node: Node, source: bytes, payout: dict[str, Any]) -> None:
     if name.endswith(GIVE) and len(values) >= 2:
         item, count = unwrapped(values[0]), unwrapped(values[1])
         if item.type == "string" and count.type == "number":
-            payout["items"].append([literal(item, source), literal(count, source)])
+            entries(payout, "items").append([literal(item, source), literal(count, source)])
         else:
-            payout["computed"].append(text_of(node, source))
+            entries(payout, "computed").append(text_of(node, source))
     elif name.endswith(ACTION) and values and unwrapped(values[0]).type == "string":
         if literal(values[0], source) == RIBBON and len(values) >= 3:
             ribbon = unwrapped(values[2])
             if ribbon.type == "number":
-                payout["ribbons"].append(literal(ribbon, source))
+                entries(payout, "ribbons").append(literal(ribbon, source))
 
 
 def _enclosing(node: Node, source: bytes) -> tuple[int | None, str | None]:

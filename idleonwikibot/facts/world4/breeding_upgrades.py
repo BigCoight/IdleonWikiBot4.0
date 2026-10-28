@@ -16,15 +16,15 @@ the Breeding level reaches ``step * n + late_step * max(0, n - late_from)``.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.branches import PerBranch, Value
 from idleonwikibot.facts.shapes.composite import OneOf
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, table
 from idleonwikibot.models._core.base import Model
 
 #: An upgrade's level.
@@ -59,7 +59,7 @@ LOCK = Pieces(
 )
 
 
-def _bonus(arm: dict[str, Any]) -> dict[str, Any]:
+def _bonus(arm: dict[str, Json]) -> dict[str, Json]:
     kind = arm["kind"]
     if kind == "one_plus_achievement":
         return {"kind": "one_plus", "scale": arm["scale"], "most": arm["most"], "step": arm["step"],
@@ -71,12 +71,12 @@ def _bonus(arm: dict[str, Any]) -> dict[str, Any]:
     return {"kind": kind, "scale": arm["scale"]}
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"bonuses", "max_raised", "step", "late_step", "late_from"}``."""
-    lock = parts["lock"]
+    lock = table(parts, "lock")
     return {
-        "bonuses": {key: _bonus(arm) for key, arm in parts["bonuses"].items()},
-        "max_raised": sorted(set(parts["raised"]["raised"])),
+        "bonuses": {key: _bonus(table(arm)) for key, arm in table(parts, "bonuses").items()},
+        "max_raised": [*sorted({dug(one, int) for one in entries(parts, "raised", "raised")})],
         "step": lock["step"], "late_step": lock["late_step"], "late_from": lock["late_from"],
     }
 

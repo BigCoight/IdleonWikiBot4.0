@@ -37,16 +37,17 @@ from __future__ import annotations
 import math
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, unwrapped
 from idleonwikibot.core.extract.code_reads import text_or_blank
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
-from idleonwikibot.facts.shapes.holes import Code, Int
+from idleonwikibot.facts.shapes.holes import Code, HoleType, Int
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import number
 
 
 @dataclass(frozen=True, eq=False)
@@ -71,7 +72,7 @@ class AnvilRecipeUnlocks:
 #: The attribute a recipe's state is kept in.
 STATUS = "AnvilCraftStatus"
 #: A recipe computed in a loop: ``Math.round(base + s + Math.floor(s / 3))``.
-COMPUTED = ("round($base + $s + floor($s / 3))", {"base": Int(), "s": Code()})
+COMPUTED: tuple[str, dict[str, HoleType]] = ("round($base + $s + floor($s / 3))", {"base": Int(), "s": Code()})
 #: How far before a call its condition is looked for.
 REACH = 700
 #: How far after a loop's head its recipe drop may be.
@@ -82,7 +83,7 @@ WORLD_REACH = 6000
 OWNER_REACH = 200_000
 #: Past the last recipe any tab has.
 RECIPES = 200
-MERIT_TEST: tuple[str, dict[str, Any]] = ("$_ == Tasks[2][$_][$_]", {})
+MERIT_TEST: tuple[str, dict[str, HoleType]] = ("$_ == Tasks[2][$_][$_]", {})
 
 
 
@@ -160,10 +161,10 @@ def _sets(root: Node, source: bytes, value: str) -> list[tuple[Node, tuple[int, 
     return found
 
 
-def _giver(root: Node, source: bytes, at: int) -> dict[str, object]:
+def _giver(root: Node, source: bytes, at: int) -> dict[str, Json]:
     """The nearest condition before a drop: a quest, a monster, or an item."""
     low = max(0, at - REACH)
-    found: list[tuple[int, dict[str, object]]] = []
+    found: list[tuple[int, dict[str, Json]]] = []
     for node in _walk(_covering(root, low, at), low, at):
         if node.type == "ternary_expression" and node.start_byte >= low:
             # The item's test and roll come before the drop; the drop is in the ternary.
@@ -196,7 +197,7 @@ def _named_test(node: Node | None, source: bytes, name: str) -> str | None:
     return said if _word(said) and (tested.endswith(name) if name.startswith(".") else tested == name) else None
 
 
-def _quest(node: Node, source: bytes) -> dict[str, object] | None:
+def _quest(node: Node, source: bytes) -> dict[str, Json] | None:
     """``"NPC" == e && q == t``."""
     npc = _named_test(node.child_by_field_name("left"), source, "e")
     step = node.child_by_field_name("right")
@@ -212,7 +213,7 @@ def _monster(node: Node, source: bytes) -> str | None:
     return _named_test(node, source, "._MonsterType")
 
 
-def _item(node: Node, source: bytes) -> tuple[int, dict[str, object]] | None:
+def _item(node: Node, source: bytes) -> tuple[int, dict[str, Json]] | None:
     """``"<item>" == "" + h.string(InventoryOrder[...]) ? 1 == c.randomInt(1, n)``: where the roll ends, and the item."""
     test = node.child_by_field_name("condition")
     if test is None or _operator(test) != "==":
@@ -245,8 +246,8 @@ def _item(node: Node, source: bytes) -> tuple[int, dict[str, object]] | None:
     return roll.end_byte, {"by": "item", "name": item, "chance": 1 / int(_whole(given[1], source) or 1)}
 
 
-def _drops(root: Node, source: bytes) -> list[dict[str, object]]:
-    drops = []
+def _drops(root: Node, source: bytes) -> list[dict[str, Json]]:
+    drops: list[dict[str, Json]] = []
     for one in occurrences(root, source, Name("_customBlock_DropSomething")):
         call = one.parent.parent if one.parent is not None else None
         given = _arguments(call)
@@ -258,7 +259,7 @@ def _drops(root: Node, source: bytes) -> list[dict[str, object]]:
         tab = int(named.removeprefix("SmithingRecipes")) - 1
         recipe = _whole(given[2], source)
         if recipe is not None:
-            recipes = [recipe]
+            recipes: list[Json] = [recipe]
         else:
             computed = read_on(COMPUTED[0], canonical_of(given[2]), COMPUTED[1]) \
                 if text_or_blank(given[2].child_by_field_name("function"), source) == "Math.round" else None
@@ -267,7 +268,7 @@ def _drops(root: Node, source: bytes) -> list[dict[str, object]]:
             count = _loop(one, source)
             if count is None:
                 raise FactNotFound(f"recipe drop {text_or_blank(call, source)[:80]!r} computes its recipe outside a loop")
-            recipes = [round(computed["base"] + s + math.floor(s / 3)) for s in range(count)]
+            recipes = [round(number(computed["base"]) + s + math.floor(s / 3)) for s in range(count)]
         drops.append({"tab": tab, "recipes": recipes, **_giver(root, source, call.start_byte)})
     return drops
 
@@ -359,9 +360,9 @@ def _merit_guarded(node: Node, source: bytes) -> bool:
     return test is not None and read_on(MERIT_TEST[0], canonical_of(test), MERIT_TEST[1]) is not None
 
 
-def _dreams(root: Node, source: bytes) -> list[dict[str, int]]:
+def _dreams(root: Node, source: bytes) -> list[dict[str, Json]]:
     """``-1 == c.asNumber(WeeklyBoss.h.d_<n>) && (AnvilCraftStatus[t][r] = 0)``."""
-    dreams = []
+    dreams: list[dict[str, Json]] = []
     for one in occurrences(root, source, Literal("WeeklyBoss")):
         call = one.parent.parent if one.parent is not None else None
         held = call.parent if call is not None else None
@@ -524,9 +525,9 @@ def _span(loop: Node, source: bytes, tab: int) -> list[int]:
     return [base + at for at in range(count)] if base is not None else []
 
 
-def _crafted(root: Node, source: bytes) -> list[dict[str, int]]:
+def _crafted(root: Node, source: bytes) -> list[dict[str, Json]]:
     """Each recipe the anvil unlocks when the one named before it is crafted."""
-    out: list[dict[str, int]] = []
+    out: list[dict[str, Json]] = []
     for one in occurrences(root, source, Literal("Tutorial")):
         tutorial = _tutorial_test(one, source)
         joined = tutorial.parent if tutorial is not None else None
@@ -574,9 +575,9 @@ def _crafted_test(node: Node | None, source: bytes, at: int) -> int | None:
     return _whole(node.child_by_field_name("left"), source)
 
 
-def _achievements(root: Node, source: bytes) -> list[dict[str, int]]:
+def _achievements(root: Node, source: bytes) -> list[dict[str, Json]]:
     """``<n> == e ? AnvilCraftStatus[tab][recipe] = 2``."""
-    out = []
+    out: list[dict[str, Json]] = []
     for assigned, (tab, recipe) in _sets(root, source, "2"):
         ternary = assigned.parent
         test = ternary.child_by_field_name("condition") if ternary is not None and ternary.type == "ternary_expression" \
@@ -588,7 +589,7 @@ def _achievements(root: Node, source: bytes) -> list[dict[str, int]]:
     return out
 
 
-def _entered(root: Node, source: bytes) -> list[dict[str, int]]:
+def _entered(root: Node, source: bytes) -> list[dict[str, Json]]:
     """Each recipe a scene's ``init`` unlocks, before any function it holds, with the scene's id."""
     owners = []
     for one in occurrences(root, source, Name("__name__")):
@@ -600,7 +601,7 @@ def _entered(root: Node, source: bytes) -> list[dict[str, int]]:
             if said.startswith(prefix) and said[len(prefix):].isdigit() and assigned is not None:
                 owners.append((assigned.start_byte, kind, int(said[len(prefix):])))
     owners.sort()
-    out: list[dict[str, int]] = []
+    out: list[dict[str, Json]] = []
     inits: dict[int, tuple[Node, list[tuple[int, int]]]] = {}
     for assigned, cell in _sets(root, source, "0"):
         function = assigned.parent
@@ -635,11 +636,11 @@ def _read(root: Node, source: bytes) -> Record:
     if not drops or not merit or not starts:
         raise FactNotFound(f"{len(drops)} recipe drops, {len(merit)} Merit Shop chains and {len(starts)} starting tabs")
     return {
-        "drops": drops,
-        "merit": [{"world": world, "tab": tab, "recipes": recipes} for (world, tab), recipes in sorted(merit.items())],
-        "dreams": _dreams(root, source),
-        "starts": [{"tab": tab, "recipes": sorted(recipes)} for tab, recipes in sorted(starts.items())],
-        "crafted": _crafted(root, source),
-        "achievements": _achievements(root, source),
-        "scenes": _entered(root, source),
+        "drops": [*drops],
+        "merit": [{"world": world, "tab": tab, "recipes": [*recipes]} for (world, tab), recipes in sorted(merit.items())],
+        "dreams": [*_dreams(root, source)],
+        "starts": [{"tab": tab, "recipes": [*sorted(recipes)]} for tab, recipes in sorted(starts.items())],
+        "crafted": [*_crafted(root, source)],
+        "achievements": [*_achievements(root, source)],
+        "scenes": [*_entered(root, source)],
     }

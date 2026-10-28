@@ -9,18 +9,21 @@ size reads the Dreamcatcher's so::
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.values import number, rows, table
 from idleonwikibot.models._core.base import Model
 
 
-def _caps(groups: dict[str, list[dict[str, Any]]]) -> Record:
+def _caps(groups: Json) -> Record:
     """Each capped artifact's index, with the least cap any rule reads it under."""
-    return {"caps": {artifact: min(one["cap"] for one in found) for artifact, found in sorted(groups.items(), key=lambda one: int(one[0]))}}
+    return {"caps": {
+        artifact: min(number(one, "cap") for one in rows(found))
+        for artifact, found in sorted(table(groups).items(), key=lambda one: int(one[0]))
+    }}
 
 
 class SailingArtifactCaps(Model):

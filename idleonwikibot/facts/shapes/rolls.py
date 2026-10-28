@@ -10,7 +10,6 @@ test.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -22,6 +21,7 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rolls.common import (
     RANDOM_BETWEEN,
     RANDOM_FLOAT,
@@ -85,7 +85,7 @@ class ItemRoll:
         )
         if not leaves:
             raise FactNotFound(f"{self.item}'s branch draws nothing")
-        return {self.key: self.item, "outcomes": leaves}
+        return {self.key: self.item, "outcomes": [*leaves]}
 
 
 @dataclass(frozen=True, eq=False)
@@ -105,7 +105,7 @@ class UsedRolls:
 
     def __call__(self, node: Node, source: bytes) -> Record:
         prototype = one_screen(node, source, self.screen)
-        found: list[dict[str, Any]] = []
+        found: list[Json] = []
         seen: set[str] = set()
         for one in matches(prototype, USED):
             item, then = text_of(one["item"], source), one["then"]
@@ -116,7 +116,7 @@ class UsedRolls:
                 continue
             outcomes = RollReader(source, uses=True).leaves(then)
             if any(_drawn(leaf) for leaf in outcomes):
-                found.append({"item": item, "outcomes": outcomes})
+                found.append({"item": item, "outcomes": [*outcomes]})
         if not found:
             raise FactNotFound(f"{self.screen} uses no item with a draw")
         return {"items": found}
@@ -145,13 +145,13 @@ class LoopedRolls:
             item = text_of(one["item"], source)
             if item.startswith(self.prefix) and strings_equal_to(one["slot"], INVENTORY_ORDER):
                 slots.setdefault(item, text_of(one["slot"], source))
-        found: list[dict[str, Any]] = []
+        found: list[Json] = []
         for item, slot in sorted(slots.items()):
             statements = tested_statements(prototype, source, slot, item)
             loops = [one for statement in statements for one in _loops(statement)]
             if loops:
                 leaves = RollReader(source, {slot: item}).leaves_of(statements)
-                found.append({self.key: item, "passes": _passes(loops[0], source), "outcomes": leaves})
+                found.append({self.key: item, "passes": _passes(loops[0], source), "outcomes": [*leaves]})
         if not found:
             raise FactNotFound(f"no {self.prefix} in {self.screen} draws in a loop")
         return {self.into: found}
@@ -199,7 +199,7 @@ def _rolls(use: Node, source: bytes) -> bool:
     return bool(calls)
 
 
-def _drawn(outcome: dict[str, Any]) -> bool:
+def _drawn(outcome: dict[str, Json]) -> bool:
     """Whether an outcome turns on a draw."""
     randoms = (outcome["item"], outcome["quantity"], outcome.get("times"))
     return bool(outcome["ranges"] or outcome["picks"]) or any(

@@ -15,7 +15,9 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from typing import TypeGuard
 
+from pydantic import BaseModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import rule_reads
@@ -24,12 +26,17 @@ from idleonwikibot.core.extract.rule_expressions import RulesRead, rule_of_branc
 from idleonwikibot.facts.rules import RuleCalls, Rules
 
 
+def _is_rules(fact: Fact[BaseModel]) -> TypeGuard[Fact[Rules]]:
+    """Whether ``fact`` reads rules and gives them as :class:`Rules`."""
+    return isinstance(fact.read, RulesRead) and issubclass(fact.gives, Rules)
+
+
 def every_rules_fact() -> list[Fact[Rules]]:
     """The rules facts the package declares (:mod:`facts.registry`)."""
     # Imported here: the registry imports this module.
     from idleonwikibot.facts.registry import all_facts
 
-    return [fact for fact in all_facts() if isinstance(fact.read, RulesRead)]
+    return [fact for fact in all_facts() if _is_rules(fact)]
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,7 +57,7 @@ class CalledRules:
                 if branch is not None:
                     roots |= rule_reads.branch_reads(branch).followed(read.set_by_page(key))
         calls, unanswered = rule_reads.called_branches(roots, bundle, lambda one: rule_of_branch(one, source))
-        return {"calls": calls, "unanswered": unanswered}
+        return {"calls": calls, "unanswered": [*unanswered]}
 
 
 RULE_CALLS = Fact(

@@ -28,14 +28,14 @@ before bonuses.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, Screen
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.scratch import Pushed
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 #: The farming screen's behaviour, which holds the base chances.
@@ -76,12 +76,12 @@ BASE = Pieces(
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"base", "decay_column", "medal_seed", "medal_seconds", "seconds", "growth", "exp"}``."""
-    growth, exp = parts["growth"], parts["exp"]
+    growth, exp = table(parts, "growth"), table(parts, "exp")
     return {
-        "base": {"index": parts["chance"]["index"], **parts["base"]},
-        "decay_column": parts["chance"]["decay"],
+        "base": {"index": table(parts, "chance")["index"], **table(parts, "base")},
+        "decay_column": table(parts, "chance")["decay"],
         "medal_seed": growth["medal"],
         "medal_seconds": growth["medal_seconds"],
         "seconds": growth["seconds"],

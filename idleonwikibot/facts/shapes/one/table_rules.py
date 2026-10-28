@@ -29,6 +29,7 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.rule_expressions import (
@@ -42,6 +43,7 @@ from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.rules import (
     sub_expression,
 )
+from idleonwikibot.facts.shapes.values import dug, entries, table
 
 
 @dataclass(frozen=True, eq=False)
@@ -134,24 +136,23 @@ def _read_egg_rules(root: Node, source: bytes) -> Record:
         root, source, "the rarity rank-up chance",
         ("Math", ".", "pow", "(", ".3", "+", ".005", "*"), ("Breeding", '"', ")", "[", "2", "]", "[", "5"),
     )
-    power = branch_rule(breeding, source, "PetQTYonBreed")
-    rarity = power["inputs"][1] if len(power["inputs"]) > 1 else "i"
+    power = table(branch_rule(breeding, source, "PetQTYonBreed"))
+    inputs = entries(power, "inputs")
+    rarity = dug(inputs[1], str) if len(inputs) > 1 else "i"
     factor = sub_expression(
         breeding, source, "PetQTYonBreed's rarity factor",
         ("(", ".2", "*", rarity, "+", ".3", "*", "Math", ".", "floor"), kind="parenthesized_expression",
     )
-    return {
-        "block": "Breeding",
-        "rules": {
-            "exp": {"inputs": [], "statements": [], "expression": exp},
-            "rank_up": {
-                "inputs": _indexes_of(rank_up, '"Breeding")[0]'),
-                "statements": [],
-                "expression": rank_up,
-            },
-            "power": {"inputs": power["inputs"], "statements": [], "expression": factor},
+    rules: dict[str, Json] = {
+        "exp": {"inputs": [], "statements": [], "expression": exp},
+        "rank_up": {
+            "inputs": [*_indexes_of(rank_up, '"Breeding")[0]')],
+            "statements": [],
+            "expression": rank_up,
         },
+        "power": {"inputs": power["inputs"], "statements": [], "expression": factor},
     }
+    return {"block": "Breeding", "rules": rules}
 
 
 def _indexes_of(expression: str, owner: str) -> list[str]:
@@ -183,16 +184,16 @@ def read_killroy_rule(body: Node, source: bytes) -> Record:
     )
     return {
         "block": "RiftStuff",
-        "rules": {"KillroyDMG": {**rule, "expression": expression}},
+        "rules": {"KillroyDMG": {**table(rule), "expression": expression}},
     }
 
 
 def _read_killroy_rules(root: Node, source: bytes) -> Record:
-    found = read_killroy_rule(function_body(root, source, "RiftStuff"), source)
+    found = table(read_killroy_rule(function_body(root, source, "RiftStuff"), source))
     damage = sub_expression(
         root, source, "Killroy's damage term", ("Math", ".", "min", "(", "2", ","), ("KillroyDMG",)
     )
-    found["rules"]["damage"] = {"inputs": [], "statements": [], "expression": damage}
+    table(found["rules"])["damage"] = {"inputs": [], "statements": [], "expression": damage}
     return found
 
 
@@ -226,7 +227,7 @@ def _read_harvest_rules(root: Node, source: bytes) -> Record:
     chance = sub_expression(
         harvest, source, "the chance to harvest", ("1.512",), kind="ternary_expression", anchored=False
     )
-    rules = {"ChanceToHarvest": {"inputs": [], "statements": [], "expression": chance}}
+    rules: dict[str, Json] = {"ChanceToHarvest": {"inputs": [], "statements": [], "expression": chance}}
     stats = function_body(root, source, "SkillStats")
     for key in ORE_VALUES:
         value = sub_expression(

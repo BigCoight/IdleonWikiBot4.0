@@ -20,46 +20,51 @@ are ``0`` to the bound of its ``Math.min(n, ...)`` on the selected skill.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Screen
 from idleonwikibot.facts.shapes.drawn import Drawing
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.scratch import Pushed
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: The skill word the game pads its list with.
 FILLER = "FILLER"
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """Every Skill Mastery line per selectable skill, and Construct Mastery's.
 
     Raises:
         FactNotFound: If the templates and levels differ in count, or the
             drawing does not run.
     """
-    levels, words, drawing = values["levels"], values["words"], values["line"]
-    if len(values["templates"]) != len(levels):
-        raise FactNotFound(f"{len(values['templates'])} templates for {len(levels)} levels")
-    skills = [
+    levels, words, drawing = entries(values, "levels"), entries(values, "words"), values["line"]
+    run = getattr(drawing, "run", None)
+    if run is None:
+        raise FactNotFound("the skill mastery line is not a drawing")
+    templates = entries(values, "templates")
+    if len(templates) != len(levels):
+        raise FactNotFound(f"{len(templates)} templates for {len(levels)} levels")
+    selected = dug(values, int, "selected")
+    skills: list[Json] = [
         {
             "skill": skill,
             "word": None if skill >= len(words) or words[skill] == FILLER else words[skill],
             "line": line,
             "level": level,
-            "text": drawing.run(line, {values["selected"]: skill}),
+            "text": run(line, {selected: skill}),
         }
-        for skill in range(values["last"] + 1)
+        for skill in range(dug(values, int, "last") + 1)
         for line, level in enumerate(levels)
     ]
-    construct = [
+    construct: list[Json] = [
         {"line": line, "level": level, "text": text}
-        for line, (level, text) in enumerate(zip(values["construct_levels"], values["construct_lines"], strict=True))
+        for line, (level, text) in enumerate(zip(entries(values, "construct_levels"), entries(values, "construct_lines"), strict=True))
     ]
     return {"skills": skills, "construct": construct}
 

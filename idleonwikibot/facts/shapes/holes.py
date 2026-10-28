@@ -9,15 +9,13 @@ was -- is a refusal naming the hole, not a convincing wrong number.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Protocol
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.pattern import is_code_local
 from idleonwikibot.models._core.types import spaced
-
-#: A minifier's local, as the code holds it.
-_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
 
 
 class HoleRefused(ValueError):
@@ -27,7 +25,7 @@ class HoleRefused(ValueError):
 class HoleType(Protocol):
     """Reads the code in one hole, or refuses it."""
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         """The value ``node`` holds.
 
         Raises:
@@ -83,7 +81,7 @@ class Ordinal:
 
 @dataclass(frozen=True, slots=True)
 class Number:
-    """Any number, read as a float, from ``low`` to ``high`` where the game's
+    """A number, read as a float, from ``low`` to ``high`` where the game's
     code fixes them, both included; a bound left None is no bound. ``whole``
     reads a whole value as a whole number, as the code writes ``1``."""
 
@@ -133,7 +131,8 @@ class Chance:
 class Text:
     """A string literal, read as its value. ``choices``, when given, are the only
     values allowed. ``spaced`` reads the game's underscores as spaces;
-    ``suffix`` is an ending the literal must have, read without it;
+    ``suffix`` is an ending the literal must have, read without it, and
+    ``prefix`` a start;
     ``split_by`` names the hole holding the separator the record splits it on;
     ``numbered`` is a start the literal must have, read as the whole number
     after it (``"PodiumsOwned_Lv4"`` reads 4).
@@ -142,10 +141,11 @@ class Text:
     choices: tuple[str, ...] = ()
     spaced: bool = False
     suffix: str | None = None
+    prefix: str | None = None
     split_by: str | None = None
     numbered: str | None = None
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         if self.choices and node.value not in self.choices:
@@ -155,6 +155,10 @@ class Text:
             if not value.endswith(self.suffix):
                 raise HoleRefused(f"{value[:60]} does not end with {self.suffix}")
             value = value.removesuffix(self.suffix)
+        if self.prefix is not None:
+            if not value.startswith(self.prefix):
+                raise HoleRefused(f"{value[:60]} does not start with {self.prefix}")
+            value = value.removeprefix(self.prefix)
         if self.numbered is not None:
             number = value.removeprefix(self.numbered)
             if not value.startswith(self.numbered) or not number.isdigit():
@@ -180,7 +184,7 @@ class Words:
     #: The item the list must open with: the one list of its kind.
     first: str | None = None
 
-    def read(self, node: Canon) -> list[Any]:
+    def read(self, node: Canon) -> list[Json]:
         if node.kind != "str" or not isinstance(node.value, str):
             raise HoleRefused(f"`{text(node)[:60]}` is not a string")
         items = node.value.split(self.separator)
@@ -195,7 +199,7 @@ class Words:
                 return [float(one) for one in items]
             except ValueError as error:
                 raise HoleRefused(f"{node.label[:60]} holds an item that is not a number") from error
-        return items
+        return [*items]
 
     def describe(self) -> str:
         return f"a list packed with {self.separator!r}"
@@ -216,7 +220,7 @@ class Named:
 
 @dataclass(frozen=True, slots=True)
 class Code:
-    """Any code, read as its canonical text."""
+    """A code, read as its canonical text."""
 
     def read(self, node: Canon) -> str:
         return text(node)
@@ -227,7 +231,7 @@ class Code:
 
 @dataclass(frozen=True, slots=True)
 class Raw:
-    """Any code, read as the bundle writes it: a rule stored to be run
+    """A code, read as the bundle writes it: a rule stored to be run
     (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch
     report compares build to build. With ``inputs``, read as a rule:
     ``{"inputs": [the minifier's locals it reads], "expression": text}``.
@@ -239,7 +243,7 @@ class Raw:
     def read(self, node: Canon) -> str:
         raise HoleRefused("a raw hole needs the bundle it was matched in")
 
-    def read_from(self, node: Canon, source: bytes) -> Any:
+    def read_from(self, node: Canon, source: bytes) -> Json:
         if not source:
             raise HoleRefused("a raw hole needs the bundle it was matched in")
         written = source[node.start : node.end].decode("utf-8", "replace")
@@ -248,7 +252,7 @@ class Raw:
         if not self.inputs:
             return written
         locals_ = sorted(
-            (one.start, one.label) for one in node.walk() if one.kind == "name" and _LOCAL.fullmatch(one.label)
+            (one.start, one.label) for one in node.walk() if one.kind == "name" and is_code_local(one.label)
         )
         return {"inputs": list(dict.fromkeys(name for _at, name in locals_)), "expression": written}
 
@@ -265,7 +269,7 @@ class Calls:
     block: str
     key: str
 
-    def read(self, node: Canon) -> list[int]:
+    def read(self, node: Canon) -> list[Json]:
         calls = sorted(
             (
                 one for one in node.walk()
@@ -282,7 +286,7 @@ class Calls:
             values.append(int(argument.value))
         if not values:
             raise HoleRefused(f"`{text(node)[:60]}` calls no {self.block}({self.key!r})")
-        return values
+        return [*values]
 
     def describe(self) -> str:
         return f"the {self.block}({self.key!r}) calls"
@@ -294,7 +298,7 @@ class Opening:
     ``[the string, whether more follows]``. A line the screen finishes with a
     readout (``"...Next_in_" + TimerDisplay(...)``) is the first kind with more."""
 
-    def read(self, node: Canon) -> list[Any]:
+    def read(self, node: Canon) -> list[Json]:
         if node.kind == "str" and isinstance(node.value, str):
             return [node.value, False]
         if node.kind == "binary" and node.label == "+" and node.children and node.children[0].kind == "str":
@@ -313,7 +317,7 @@ class Cases:
 
     sort: bool = False
 
-    def read(self, node: Canon) -> list[int]:
+    def read(self, node: Canon) -> list[Json]:
         tests = node.children if node.kind == "binary" and node.label == "||" else (node,)
         terms: set[bytes] = set()
         numbers: list[int] = []
@@ -329,7 +333,7 @@ class Cases:
             numbers.append(int(whole[0].value or 0))
         if len(terms) != 1:
             raise HoleRefused(f"`{text(node)[:60]}` tests more than one term")
-        return sorted(numbers) if self.sort else numbers
+        return [*sorted(numbers)] if self.sort else [*numbers]
 
     def describe(self) -> str:
         return "the numbers one term is tested against"
@@ -345,7 +349,7 @@ class Members:
     of: str
     value: float | str | None = None
 
-    def read(self, node: Canon) -> list[str]:
+    def read(self, node: Canon) -> list[Json]:
         items = node.children if node.kind in {"seq", "block"} else (node,)
         names: list[str] = []
         for one in items:
@@ -357,7 +361,7 @@ class Members:
             if self.value is not None and given.value != self.value:
                 raise HoleRefused(f"`{text(one)[:60]}` does not give {self.value!r}")
             names.append(target.label)
-        return names
+        return [*names]
 
     def describe(self) -> str:
         return f"assignments to members of {self.of}"

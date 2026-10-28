@@ -13,15 +13,16 @@ Each read of a key under ``read`` (``DNSM.h.StarSigns.h.TimeCandy``) is one of:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import unwrapped
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, occurrences, read_wanted
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
+from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number, Text
+from idleonwikibot.facts.shapes.values import number, whole
 
 
 @dataclass(frozen=True, eq=False)
@@ -42,22 +43,22 @@ class SignDrops:
 
 NUMBER = Number()
 #: The key's read, as a chance in percent.
-CHANCE = ("random.randomFloatBetween(0, 100) < $read", {"read": Code()})
+CHANCE: tuple[str, dict[str, HoleType]] = ("random.randomFloatBetween(0, 100) < $read", {"read": Code()})
 #: The key's read, as a switch.
-SWITCH = ("1 <= $read", {"read": Code()})
+SWITCH: tuple[str, dict[str, HoleType]] = ("1 <= $read", {"read": Code()})
 #: The claim's length.
-HOURS = ("$hours <= $_._AwayTime / 3600", {"hours": NUMBER})
+HOURS: tuple[str, dict[str, HoleType]] = ("$hours <= $_._AwayTime / 3600", {"hours": NUMBER})
 #: One candy's threshold.
-BELOW = ("$below > DummyNumber", {"below": NUMBER})
+BELOW: tuple[str, dict[str, HoleType]] = ("$below > DummyNumber", {"below": NUMBER})
 #: One candy picked.
-PICKED = ("DummyText = $item", {"item": Text()})
+PICKED: tuple[str, dict[str, HoleType]] = ("DummyText = $item", {"item": Text()})
 #: The kill roll.
-ROLL = ("$_ == random.randomInt($low, $high)", {"low": Int(), "high": NUMBER})
+ROLL: tuple[str, dict[str, HoleType]] = ("$_ == random.randomInt($low, $high)", {"low": Int(), "high": NUMBER})
 #: The item the kill drops.
-DROP = ("DropSomething($item, $$$)", {"item": Text()})
+DROP: tuple[str, dict[str, HoleType]] = ("DropSomething($item, $$$)", {"item": Text()})
 
 
-def _key(found: dict[str, Any] | None, read: str) -> str | None:
+def _key(found: dict[str, Json] | None, read: str) -> str | None:
     """The sign key a read names, or None for another read."""
     if found is None or not str(found["read"]).startswith(read):
         return None
@@ -65,7 +66,7 @@ def _key(found: dict[str, Any] | None, read: str) -> str | None:
     return key if key.isidentifier() else None
 
 
-def _candy_item(found: dict[str, Any] | None) -> str | None:
+def _candy_item(found: dict[str, Json] | None) -> str | None:
     """The candy a pick names, or None for another pick."""
     return str(found["item"]) if found is not None and str(found["item"]).startswith("Timecandy") else None
 
@@ -121,12 +122,12 @@ def _candy(key: str, node: Node, source: bytes) -> Record:
     return {"key": key, "hours": hours, "odds": _odds(key, action)}
 
 
-def _odds(key: str, action: Node) -> list[dict[str, float | str | None]]:
+def _odds(key: str, action: Node) -> list[Json]:
     """The first candy chain in the action: each candy and the roll it is below; the last below none."""
     for node in _all(action, "ternary_expression"):
         if _candy_item(read_wanted(PICKED, unwrapped(nodes.field(node, "consequence")))) is None:
             continue
-        odds: list[dict[str, float | str | None]] = []
+        odds: list[Json] = []
         current: Node = node
         while current.type == "ternary_expression":
             below = read_wanted(BELOW, unwrapped(nodes.field(current, "condition")))
@@ -154,4 +155,4 @@ def _item(key: str, node: Node, source: bytes) -> Record | None:
     drop = next((found for part in parts if (found := read_wanted(DROP, part)) is not None), None)
     if roll is None or drop is None:
         return None
-    return {"key": key, "item": drop["item"], "one_in": int(roll["high"]) - roll["low"] + 1}
+    return {"key": key, "item": drop["item"], "one_in": whole(roll["high"]) - number(roll["low"]) + 1}

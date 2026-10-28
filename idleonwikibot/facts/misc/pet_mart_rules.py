@@ -19,13 +19,14 @@ given number of companion entries.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 
@@ -33,15 +34,15 @@ from idleonwikibot.models._core.base import Model
 class Percents:
     """An array literal of whole percents written as strings: ``["90", "85"]``."""
 
-    def read(self, node: Canon) -> list[int]:
+    def read(self, node: Canon) -> list[Json]:
         if node.kind != "array" or not node.children:
             raise HoleRefused(f"`{text(node)[:60]}` is not a list")
-        found = []
+        found: list[Json] = []
         for one in node.children:
             if one.kind != "str" or not isinstance(one.value, str) or not one.value.isdigit():
                 raise HoleRefused(f"`{text(one)[:60]}` is not a whole percent")
             found.append(int(one.value))
-        if any(not 0 < value < 100 for value in found):
+        if any(not 0 < dug(value, int) < 100 for value in found):
             raise HoleRefused(f"{found} holds a percent outside 1 to 99")
         return found
 
@@ -49,10 +50,10 @@ class Percents:
         return "a list of whole percents"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     return {
         "badges": holes["badges"],
-        "slots": len(holes["slot"]),
+        "slots": len(entries(holes, "slot")),
         "least_companions": holes["least"],
     }
 

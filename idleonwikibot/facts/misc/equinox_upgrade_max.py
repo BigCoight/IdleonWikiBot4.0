@@ -21,13 +21,13 @@ An upgrade the chain names in no arm takes its own most levels alone.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Terms
 from idleonwikibot.facts.shapes.holes import Int, Ordinal
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models._core.base import Model
 
 #: An upgrade's most levels: its own, and what each kind of addition adds.
@@ -43,14 +43,14 @@ SUM = Terms(
 )
 
 
-def _upgrades(values: dict[str, Any]) -> Record:
+def _upgrades(values: dict[str, Json]) -> Record:
     """Each upgrade's additions: clouds as ``[cloud number, levels]``, the win bonus, the super bit."""
-    upgrades: dict[str, dict[str, Any]] = {}
-    for upgrade, read in values["upgrades"].items():
-        terms = read["terms"]
-        clouds = [[one["cloud"], one.get("times", 1)] for one in terms if "cloud" in one]
+    upgrades: dict[str, Json] = {}
+    for upgrade, read in table(values["upgrades"]).items():
+        terms = rows(read, "terms")
+        clouds: list[Json] = [[one["cloud"], one.get("times", 1)] for one in terms if "cloud" in one]
         win = next((one["win"] for one in terms if "win" in one), None)
-        bit = next(([one["bit"], one.get("times", 1)] for one in terms if "bit" in one), None)
+        bit: Json = next(([one["bit"], one.get("times", 1)] for one in terms if "bit" in one), None)
         upgrades[str(upgrade)] = {"clouds": clouds, "win_bonus": win, "super_bit": bit}
     return {"upgrades": upgrades}
 
@@ -58,7 +58,7 @@ def _upgrades(values: dict[str, Any]) -> Record:
 class EquinoxUpgradeMaxRecord(Model):
     """The ``equinox_upgrade_max`` record: each named upgrade's additions, keyed by its number as text."""
 
-    upgrades: dict[str, dict[str, object]]
+    upgrades: dict[str, dict[str, Json]]
 
 
 #: What raises each Equinox upgrade's most levels.

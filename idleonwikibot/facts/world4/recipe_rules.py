@@ -25,13 +25,13 @@ fire level), and the first success ends the roll. With no bonus, the meal at
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 #: The spices' sum, the window's width and the spices counted, as the branch keeps them.
@@ -72,18 +72,18 @@ DOWNWARD = Pieces(
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The constants of ``PossibleRecipes2``, ``CookingFireREQ`` and the roll.
 
     Raises:
         FactNotFound: If the fire's cap and the point it grows past differ.
     """
-    possible, fire = parts["possible"], parts["fire"]
+    possible, fire = table(parts, "possible"), table(parts, "fire")
     if fire["fire_cap"] != fire["over"]:
         raise FactNotFound(f"CookingFireREQ caps at {fire['fire_cap']} but grows past {fire['over']}")
     names = ("first_below", "first_most", "second_below", "second_most", "second_less", "third_less")
     return {
-        "singles": possible["singles"], "odds": parts["odds"]["odds"],
+        "singles": possible["singles"], "odds": table(parts, "odds")["odds"],
         **{name: possible[name] for name in names},
         "window": possible["window"], "last_meal": possible["last_meal"],
         "fire_times": fire["fire_times"], "fire_cap": fire["fire_cap"], "fire_column": fire["fire_column"],

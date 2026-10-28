@@ -30,21 +30,25 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.core.logic.canonical_render import canonical_text
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, Name, scope_of, scopes
 from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain, chain_around
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
+from idleonwikibot.facts.shapes.hole_offer import HoleOffer, hole_offer
 from idleonwikibot.facts.shapes.keyed import read_keyed
 from idleonwikibot.facts.shapes.pattern import PatternError
 from idleonwikibot.facts.shapes.pieces import RUNS, Pieces, scopes_of
+from idleonwikibot.facts.shapes.values import (
+    entries,
+    maybe,
+)
 
 #: Literals left written by default: an argument, not a value.
 WRITTEN = frozenset({0.0, 1.0})
@@ -60,40 +64,6 @@ MATH = frozenset({"floor", "ceil", "round", "min", "max", "pow", "abs", "log", "
 
 
 @dataclass
-class HoleOffer:
-    """One literal of the selection, and what it would be as a hole."""
-
-    start: int
-    end: int
-    #: The literal as the code writes it.
-    code: str
-    value: float | str
-    hole: bool
-    name: str
-    type: str
-    low: float | None = None
-    high: float | None = None
-
-    def hole_type(self) -> HoleType:
-        """The declared type this offer stands for.
-
-        Raises:
-            ValueError: If the type is not one the library has.
-        """
-        if self.type == "Int":
-            return Int(None if self.low is None else int(self.low), None if self.high is None else int(self.high))
-        if self.type == "Number":
-            return Number(self.low, self.high)
-        if self.type == "Chance":
-            return Chance()
-        if self.type == "Text":
-            return Text()
-        if self.type == "Words":
-            return Words(" ")
-        raise ValueError(f"no hole type {self.type!r}")
-
-
-@dataclass
 class Offer:
     """One shape that could read the selection, and what it reads now."""
 
@@ -104,7 +74,7 @@ class Offer:
     #: One pattern per piece, holes written as ``$name``.
     pieces: list[str] = field(default_factory=list)
     holes: list[HoleOffer] = field(default_factory=list)
-    record: Any = None
+    record: Json = None
     refused: str | None = None
     #: For a chain anchored on its surroundings: the string one of its arms gives.
     holds: str | None = None
@@ -441,7 +411,7 @@ class Where:
 
 
 def offers(
-    selected: list[Canon], body: Canon, where: Where, source: bytes, chosen: Mapping[str, Any] | None = None
+    selected: list[Canon], body: Canon, where: Where, source: bytes, chosen: Mapping[str, Json] | None = None
 ) -> list[Offer]:
     """Every shape offered for the selected pieces, the pieces first; a chain is
     offered for the last piece selected.
@@ -449,8 +419,8 @@ def offers(
     Args:
         chosen: What the page sent back: ``holes`` and ``anchor``.
     """
-    holes = [HoleOffer(**one) for one in chosen["holes"]] if chosen and chosen.get("holes") else None
-    anchor = chosen.get("anchor") if chosen else None
+    holes = [hole_offer(one) for one in entries(chosen["holes"])] if chosen and chosen.get("holes") else None
+    anchor = maybe(chosen.get("anchor"), str) if chosen else None
     # A piece inside another piece is read by that one already.
     outer = [
         one for one in selected

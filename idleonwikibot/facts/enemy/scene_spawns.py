@@ -13,18 +13,22 @@ none.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Behaviour, Collect
 from idleonwikibot.facts.shapes.holes import Text
+from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
 
 
-def _scenes(groups: dict[str, list[dict[str, Any]]]) -> Record:
+def _scenes(groups: Json) -> Record:
     """Each scene's monsters, in the code's order, each once."""
-    return {"scenes": {scene: list(dict.fromkeys(one["monster"] for one in found)) for scene, found in groups.items()}}
+    scenes: dict[str, Json] = {
+        scene: list(dict.fromkeys(dug(one, str, "monster") for one in rows(found)))
+        for scene, found in table(groups).items()
+    }
+    return {"scenes": scenes}
 
 
 class SceneSpawns(Model):

@@ -14,13 +14,14 @@ the ``GetTalentNumber(1, t)`` beside it.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBlock
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
 
 #: The game's block holding the tests, and the rule a stat reads an enhancement through.
@@ -55,9 +56,9 @@ class Enhanced:
         return "the talent a test enables"
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(found: Json) -> Record:
     """Each talent with its threshold and the enhancing talent, in the code's order."""
-    return {"thresholds": [{"talent": one["talent"], "at": one["at"], "by": one["by"]} for one in found]}
+    return {"thresholds": [{"talent": one["talent"], "at": one["at"], "by": one["by"]} for one in rows(found)]}
 
 
 class TalentEnhancementThresholdsRecord(Model):

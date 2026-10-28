@@ -10,8 +10,8 @@ works out which tier a player has earned and runs a chain of tests on it,
     …
 
 **A tier is a test of one variable against a whole number**, the last test
-of a condition the minifier folded statements into (``if (…, 0 == U)``); the
-variable tested most is the tier. Each drop is kept with its quantity and the
+of a condition the minifier folded statements into (``if (…, 0 == U)``); every
+tier tests the same variable. Each drop is kept with its quantity and the
 count of the loops around it inside the tier, and each account slot the tier
 raises (the arcade's balls, ``OptionsListAccount[74] += 750``) or sets to a
 number is kept with it. How a player earns a tier is the code's arithmetic on
@@ -21,7 +21,11 @@ the player's name and is not read.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.crossover import CrossoverRewards
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.inside import Every, Readings
+from idleonwikibot.facts.shapes.payouts import Drops, Place, Raised, SlotSets
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
 
 
@@ -54,6 +58,18 @@ CROSSOVER_REWARDS = Fact(
     name="crossover_rewards",
     at=WHOLE_FILE,
     about="the Idle Skilling Crossover rewards: each tier's drops",
-    read=CrossoverRewards(),
+    read=Pieces(
+        ('if (e == "GiveIdleSkillingReward") { $$$branch } else { $$$ }',),
+        {"branch": Readings({
+            "place": Place(),
+            "tiers": Every(
+                "if ($tier == u) { $$$tier_body } else { $$$ }",
+                {"tier": Int(), "tier_body": Readings({"drops": Drops(), "raises": Raised(), "sets": SlotSets()})},
+                spread=("tier_body",),
+            ),
+        })},
+        anchor=Literal("GiveIdleSkillingReward"),
+        spread=("branch",),
+    ),
     gives=CrossoverRewardsRecord,
 )

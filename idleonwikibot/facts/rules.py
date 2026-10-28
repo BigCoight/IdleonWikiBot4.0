@@ -16,7 +16,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
@@ -152,8 +151,8 @@ class GameRule:
 
     def run(
         self,
-        *arguments: Any,
-        bindings: Mapping[str, Any] | None = None,
+        *arguments: object,
+        bindings: Mapping[str, object] | None = None,
         with_statements: bool = False,
     ) -> float:
         """The rule's value for these inputs and terms.

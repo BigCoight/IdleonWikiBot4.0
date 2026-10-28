@@ -20,7 +20,6 @@ from __future__ import annotations
 import itertools
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
@@ -28,6 +27,7 @@ from idleonwikibot.core.extract.code_literals import branch_value, literal
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import find_branch
 
 
@@ -65,15 +65,15 @@ class Count:
 
 
 #: The values one input is run with: a count, or the values themselves.
-type Inputs = Count | Sequence[Any]
+type Inputs = Count | Sequence[Json]
 
 
 @dataclass(frozen=True, slots=True)
 class Outcome:
     """One run: the inputs it was given, in order, and the value it gave."""
 
-    inputs: tuple[Any, ...]
-    value: Any
+    inputs: tuple[Json, ...]
+    value: Json
 
 
 @dataclass(frozen=True, eq=False)
@@ -85,7 +85,7 @@ class Run:
     #: The values of each input the code takes, in the order it takes them.
     inputs: tuple[Inputs, ...] = ()
     #: The functions the code may call, by name; ``Math`` is the namespace.
-    calls: Mapping[str, Callable[..., Any]] = field(default_factory=dict)
+    calls: Mapping[str, Callable[..., Json]] = field(default_factory=dict)
     #: The record from the outcomes, in input order; None is the outcomes'
     #: values as a list.
     record: Callable[[list[Outcome]], Record] | None = field(default=None)
@@ -109,7 +109,7 @@ class Run:
         grids = [one.values(node, source) if isinstance(one, Count) else one for one in self.inputs]
         found: list[Outcome] = []
         for given in itertools.product(*grids):
-            scope: dict[str, Any] = dict(zip(names, given, strict=False))
+            scope: dict[str, Json] = dict(zip(names, given, strict=False))
             scope["Math"] = {}
             try:
                 value = Evaluator(scope=scope, collectors=dict(self.calls)).evaluate(code)

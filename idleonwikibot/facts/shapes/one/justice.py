@@ -48,10 +48,12 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
-from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.holes import HoleType, Int
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import dug, number, rows
 
 
 @dataclass(frozen=True, eq=False)
@@ -73,9 +75,9 @@ CASES = Name("HolesInfo")
 CASES_AT = "62"
 #: Cases drawn from all of them.
 ANY = "random.randomInt(0, round(CustomLists.h.HolesInfo[62].length - 1))"
-RANGE = ("random.randomInt($from, $to)", {"from": Int(), "to": Int()})
+RANGE: tuple[str, dict[str, HoleType]] = ("random.randomInt($from, $to)", {"from": Int(), "to": Int()})
 #: The letters loop's slot formula: its base, its step and the size of a step's group.
-FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(), "step": Int(),
+FORMULA: tuple[str, dict[str, HoleType]] = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(), "step": Int(),
                                                               "size": Int()})
 #: How far after the letters the slot formula is written.
 FORMULA_WITHIN = 400
@@ -95,8 +97,8 @@ def _read(root: Node, source: bytes) -> Record:
     picker, heard, every = _picker(root, source)
     case = _case_slot(picker)
     reader = _Atoms(letters, case, heard, source)
-    picks: list[Record] = []
-    redraws: list[Record] = []
+    picks: list[Json] = []
+    redraws: list[Json] = []
     for node in _all(picker, "assignment_expression"):
         left = node.child_by_field_name("left")
         right = node.child_by_field_name("right")
@@ -113,20 +115,20 @@ def _read(root: Node, source: bytes) -> Record:
                     redraws.append({"when": [reader.atom(Guard(text_of(one, source), node=one))
                                              for one in conjoined(part, source)]})
             continue
-        drawn: Record
+        drawn: dict[str, Json]
         if (found := read_on(RANGE[0], drawn_tree, RANGE[1])) is not None:
             drawn = {"from": found["from"], "to": found["to"]}
         elif value.type == "number":
             drawn = {"cases": [int(literal(value, source))]}
         elif _from_list(value, source) and (listed := _listed(node, source)) is not None:
-            drawn = {"cases": listed}
+            drawn = {"cases": [*listed]}
         else:
             raise FactNotFound(f"a Justice pick is none of the known kinds: `{reader.plain(value)[:80]}`")
         picks.append({**drawn, "when": [reader.atom(one) for one in reversed(tests)]})
     if not picks:
         raise FactNotFound("the Justice picker sets no case")
     changes = _changes(root, source, reader)
-    return {"letters": letters, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
+    return {"letters": {**letters}, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
 
 
 
@@ -224,7 +226,7 @@ class _Atoms:
     def slots(self) -> dict[int, str]:
         return dict(self.names)
 
-    def atom(self, guard: Guard) -> Record:
+    def atom(self, guard: Guard) -> dict[str, Json]:
         if guard.node is None:
             return {"code": " ".join(guard.text.split())}
         found = self._one(guard.node)
@@ -236,7 +238,7 @@ class _Atoms:
             return {"not": [found]}
         return found
 
-    def _one(self, node: Node) -> Record:
+    def _one(self, node: Node) -> dict[str, Json]:
         source = self.source
         parts = self._and(node)
         if len(parts) > 1:
@@ -247,7 +249,7 @@ class _Atoms:
         if operator == "==" and left is not None and right is not None and _whole(left, source) is not None:
             one_in = read_on(RANGE[0], canonical_of(right), RANGE[1]) if _random_int(right, source) else None
             if one_in is not None:
-                return {"chance": f"1/{one_in['to'] - one_in['from'] + 1}"}
+                return {"chance": f"1/{number(one_in['to']) - number(one_in['from']) + 1}"}
             every = _every(node, source)
             if every is not None and every[1] == self.heard:
                 return {"every": every[2], "at": every[0]}
@@ -283,7 +285,7 @@ class _Atoms:
         return [*self._and(left), unwrapped(right)] if nodes.operator(left) == "&&" and left.type == "binary_expression" \
             else [unwrapped(left), unwrapped(right)]
 
-    def _held(self, node: Node) -> Record | None:
+    def _held(self, node: Node) -> dict[str, Json] | None:
         """``[!]hasOwnProperty.call(this._GenINFO[K].h, "W")``: the mark held, or not."""
         negated = node.type == "unary_expression" and nodes.operator(node) == "!"
         call = node.child_by_field_name("argument") if negated else node
@@ -319,7 +321,7 @@ class _Atoms:
         inner = _as_number(node, self.source)
         return _slot(inner if inner is not None else node, self.source)
 
-    def _compared(self, subject: Node, op: str, value: float) -> Record:
+    def _compared(self, subject: Node, op: str, value: float) -> dict[str, Json]:
         number: float | int = int(value) if value == int(value) else value
         inner = _as_number(subject, self.source)
         if inner is not None:
@@ -475,7 +477,7 @@ def _letters(root: Node, source: bytes) -> dict[str, int]:
             index = subscript.child_by_field_name("index") if subscript.type == "subscript_expression" else None
             formula = read_on(FORMULA[0], canonical_of(index), FORMULA[1]) if index is not None else None
             if formula is not None:
-                base, step, size = formula["base"], formula["step"], formula["size"]
+                base, step, size = dug(formula["base"], int), dug(formula["step"], int), dug(formula["size"], int)
                 return {letter: base + at + step * (at // size) for at, letter in enumerate(letters)}
     raise FactNotFound("the Justice letters loop is not found")
 
@@ -516,7 +518,7 @@ def _case_slot(picker: Node) -> int:
     for one in sorted(tree.walk(), key=lambda node: node.start):
         found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int()})
         if found is not None:
-            return int(found["slot"])
+            return dug(found["slot"], int)
     raise FactNotFound("the Justice picker draws no case from all of them")
 
 
@@ -594,7 +596,7 @@ def _changes(root: Node, source: bytes, reader: _Atoms) -> list[Record]:
             if value.type == "identifier":
                 value = _temporary(node, text_or_blank(value, source), source) or value
             what = {"stat": slots[slot]} if slot in slots else {"mark": mark or ""}
-            out.append({**what, "value": reader.expression(value), "when": atoms})
+            out.append({**what, "value": reader.expression(value), "when": [*atoms]})
     return out
 
 
@@ -629,12 +631,12 @@ def _functions(root: Node, source: bytes) -> list[Node]:
                        for other in listed)]
 
 
-def _about_justice(atom: Record) -> bool:
+def _about_justice(atom: dict[str, Json]) -> bool:
     """Whether an atom tests the monument's state: a case, a speaker, a verdict, a currency, a mark or a chance."""
     if "not" in atom:
-        return all(_about_justice(one) for one in atom["not"])
+        return all(_about_justice(one) for one in rows(atom["not"]))
     if "all" in atom:
-        return all(_about_justice(one) for one in atom["all"])
+        return all(_about_justice(one) for one in rows(atom["all"]))
     return "code" not in atom
 
 

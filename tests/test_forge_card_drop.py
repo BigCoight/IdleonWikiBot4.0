@@ -12,8 +12,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world1.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.models.world_1.forge.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos._core.version import Version
@@ -43,7 +45,9 @@ SCREEN = (
 def inventory(roll: str) -> str:
     return (
         'z["scripts.ActorEvents_38"]=ul,ul.__name__="scripts.ActorEvents_38",ul.prototype=E(ta.prototype,'
-        f"{{f:function(){{{roll}&&(i=this._DummyText2=4>{SLOT}?\"CardsC16\":\"CardsD16\")}}}});"
+        f'{{f:function(){{if("InventoryToForge"==this._TRIGGERtext)g();'
+        f'else if("ForgeToInventory"==this._TRIGGERtext&&(this._dummynumber3=0,{roll}))'
+        f"{{i=this._DummyText2=4>{SLOT}?\"CardsC16\":\"CardsD16\"}}}}}});"
     )
 
 
@@ -54,9 +58,9 @@ ROLL = (
 )
 
 
-def read(code: str) -> dict[str, object]:
+def read(code: str) -> dict[str, Json]:
     source = code.encode()
-    return dict(FORGE_CARD_DROP.read(parse(source).root_node, source))
+    return table(FORGE_CARD_DROP.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:
@@ -94,7 +98,7 @@ def test_a_roll_of_another_shape_is_refused() -> None:
 
 def test_a_roll_with_no_bar_bound_is_refused() -> None:
     # Without the bound the table would promise a card from one bar.
-    with pytest.raises(FactNotFound, match="lower bound matched 0 times"):
+    with pytest.raises(FactNotFound, match="holes not found: moved, more_than_bars"):
         read(DETAILS + STATS + inventory(ROLL.replace("3<this._dummynumber2&&", "")) + SCREEN)
 
 

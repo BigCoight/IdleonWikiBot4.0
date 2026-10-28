@@ -22,11 +22,11 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.core.logic.dispatch import scan
@@ -80,7 +80,7 @@ class Value:
     """A number or a string the code writes, a whole number as an ``int``: a
     keyed chain's arm, which is a value or is refused."""
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         if node.kind in {"num", "str"} and node.value is not None:
             value = node.value
             return int(value) if isinstance(value, float) and value.is_integer() else value
@@ -100,8 +100,8 @@ class Branches:
     code's order, and the reading for any other key (None for a dispatch)."""
 
     reads: tuple[str, ...]
-    keys: dict[str, Any]
-    otherwise: Any
+    keys: dict[str, Json]
+    otherwise: Json
     #: Each key's code, and the other key's, for the trace.
     code: dict[str, Canon] = field(default_factory=dict)
 
@@ -113,11 +113,11 @@ def _record(read: Branches) -> Record:
 def _rows(read: Branches, rows: tuple[str, str]) -> Record:
     """``read`` as rows (:attr:`PerBranch.rows`)."""
     into, name = rows
-    def row(key: str | None, value: Any) -> dict[str, Any]:
+    def row(key: str | None, value: Json) -> dict[str, Json]:
         number = int(key) if key is not None and key.lstrip("-").isdigit() else key
         return {name: number, **(value if isinstance(value, dict) else {"value": value})}
 
-    listed = [row(key, value) for key, value in read.keys.items()]
+    listed: list[Json] = [row(key, value) for key, value in read.keys.items()]
     return {into: listed + [row(None, read.otherwise)] if read.otherwise is not None else listed}
 
 
@@ -160,7 +160,7 @@ class PerBranch:
                 twice, or an arm does not read, naming its key.
         """
         arms, otherwise, reads = self._dispatch(node, source) if self.dispatch else self._chain(node, source)
-        keys: dict[str, Any] = {}
+        keys: dict[str, Json] = {}
         code: dict[str, Canon] = {}
         for found, arm in arms:
             value = self._read(arm, source, found, None)
@@ -237,14 +237,15 @@ class PerBranch:
             raise FactNotFound("the block dispatches on no key")
         return arms, None, (names[0],)
 
-    def _read(self, arm: Canon, source: bytes, keys: list[str], reader: Arm | None) -> Any:
+    def _read(self, arm: Canon, source: bytes, keys: list[str], reader: Arm | None) -> Json:
         read = self.arm if reader is None else reader
         try:
             if isinstance(read, Pieces):
                 values = read.values([arm], source)
                 return read.record(values) if read.record is not None else values
             reading = getattr(read, "read_from", None)
-            return reading(arm, source) if reading is not None else read.read(arm)
+            found: Json = reading(arm, source) if reading is not None else read.read(arm)
+            return found
         except (HoleRefused, FactNotFound) as error:
             raise FactNotFound(f"branch {', '.join(keys)}: {error}") from error
 

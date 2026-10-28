@@ -11,9 +11,8 @@ bonus are in it. ``unlock`` is the Menagerie unlock whose text adds them.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
@@ -29,7 +28,7 @@ class LegendTalentNames(Model):
     names: dict[str, str]
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     return {
         "unlock": holes["unlock"],
         "names": {str(holes["first"]): holes["first_name"], str(holes["second"]): holes["second_name"]},

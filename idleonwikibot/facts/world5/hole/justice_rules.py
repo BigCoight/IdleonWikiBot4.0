@@ -35,9 +35,8 @@ its slots, marks and verdict amounts named.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.one.justice import JusticeRules
 from idleonwikibot.models._core.base import Model
 
@@ -50,11 +49,11 @@ class JusticeRulesRecord(Model):
     #: The harbinger's turn: every this many cases.
     every: int
     #: Each pick: the case, range or list, and its tests.
-    picks: list[dict[str, Any]]
+    picks: list[dict[str, Json]]
     #: Each part of the redraw: a case drawn while it holds is drawn again.
-    redraws: list[dict[str, Any]]
+    redraws: list[dict[str, Json]]
     #: Each change to a currency (``stat``) or a mark under a case, speaker or verdict test.
-    changes: list[dict[str, Any]]
+    changes: list[dict[str, Json]]
 
 
 #: How the Justice monument picks its next case.

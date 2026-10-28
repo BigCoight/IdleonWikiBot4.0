@@ -17,6 +17,7 @@ import pytest
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import dug, table
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
@@ -54,11 +55,11 @@ def read(fact: Fact[Any], code: str) -> Record:
 
 class TestTheScreensFills:
     def test_every_filled_row_is_read_with_its_own_number(self) -> None:
-        dollar = read(SUSHI_UPGRADE_FILLS, SCREEN)["dollar"]
+        dollar = table(read(SUSHI_UPGRADE_FILLS, SCREEN), "dollar")
         assert list(dollar) == ["2", "3", "6"]
         # The row expression is written as the row's number, so a repository can
         # run it without knowing where on the screen the upgrade is listed.
-        assert 'Sushi")[2][0|c.asNumber(3)]' in dollar["3"]
+        assert 'Sushi")[2][0|c.asNumber(3)]' in dug(dollar, str, "3")
         assert dollar["6"] == '""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1)'
 
     def test_a_screen_not_in_the_shape_is_refused(self) -> None:

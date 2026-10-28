@@ -12,13 +12,13 @@ definition (no string sits in it for a shape to anchor on).
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, table
 from idleonwikibot.models.world_2.weekly_battles.weekly_digit_tasks import (
     WeeklyDigitTasks,
 )
@@ -35,10 +35,11 @@ TASKS = Pieces(
 GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number()}))
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The digit tasks by their place in ``WeeklyTASK``, and ``getLOG``'s divisor."""
-    tasks = parts["tasks"]
-    return {"tasks": sorted({*tasks["first"], *tasks["task"]}), "log_divisor": parts["log"]["divisor"]}
+    tasks = table(parts["tasks"])
+    digits: list[Json] = [*sorted({dug(one, int) for one in [*entries(tasks, "first"), *entries(tasks, "task")]})]
+    return {"tasks": digits, "log_divisor": table(parts["log"])["divisor"]}
 
 
 WEEKLY_DIGIT_TASKS = Fact(

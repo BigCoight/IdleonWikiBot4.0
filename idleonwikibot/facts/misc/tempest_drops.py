@@ -31,9 +31,8 @@ its rule's product starts with, as the bundle writes it.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Steps, Within
 from idleonwikibot.facts.shapes.gathered import Coefficient
@@ -41,6 +40,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.join import InBranch, Join, Read
 from idleonwikibot.facts.shapes.links import KindRule, Listed
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import entries, table
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops
 
 #: The dispatch function every rule here is a branch of.
@@ -75,18 +75,19 @@ CHANCES = (
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The rules, as the model lays them out."""
-    dust, medallion, accuracy = parts["dust_quantities"], parts["medallion"], parts["accuracy"]
+    dust, medallion, accuracy = table(parts["dust_quantities"]), table(parts["medallion"]), table(parts["accuracy"])
+    last = table(dust["last"])
     return {
         "dust_types": parts["dust_types"],
         "dust_quantities": [
-            *dust["steps"], {"type_from": 0.0, "after": 0.0, "divide": dust["last"]["divide"], "power": dust["last"]["power"]},
+            *entries(dust, "steps"), {"type_from": 0.0, "after": 0.0, "divide": last["divide"], "power": last["power"]},
         ],
         "weapons": parts["weapons"],
         "rings": parts["rings"],
-        "weakness_per": parts["weakness"]["per"],
-        "weakness_modulo": parts["weakness"]["modulo"],
+        "weakness_per": table(parts["weakness"])["per"],
+        "weakness_modulo": table(parts["weakness"])["modulo"],
         **{name: parts[name] for name, _key in CHANCES},
         "medallion_base": medallion["base"],
         "medallion_per": medallion["per"],

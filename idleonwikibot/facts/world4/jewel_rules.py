@@ -13,17 +13,17 @@ answered with their value alone, ``exempt`` (jewel numbers from 0).
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
 
 
-def _record(holes: dict[str, Any]) -> Record:
-    return {"node": holes["node"], "exempt": sorted({one - 100 for one in holes["exempt"]})}
+def _record(holes: dict[str, Json]) -> Record:
+    return {"node": holes["node"], "exempt": [*sorted({dug(one, int) - 100 for one in entries(holes, "exempt")})]}
 
 
 JEWEL_RULES = Fact(

@@ -23,17 +23,17 @@ prose of it is not left stale.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.models.world_7.jelly_operation.red_jelly_reread import RedJellyReread
 
 CHAPTERS = "CustomLists.h.SpelunkChapters"
@@ -51,8 +51,8 @@ TRY = f"""if (min($cap, ($_ + $offset) / $over) > random.randomFloat() && $_ >= 
 }}"""
 
 
-def _record(holes: dict[str, Any]) -> Record:
-    slots = {holes[name] for name in ("days", "reset", "rule_days", "tick_days")}
+def _record(holes: dict[str, Json]) -> Record:
+    slots = {dug(holes, int, name) for name in ("days", "reset", "rule_days", "tick_days")}
     if holes["keeps"] != holes["jelly"]:
         raise FactNotFound(f"side jelly {holes['jelly']} keeps days and side jelly {holes['keeps']} keeps page totals")
     if len(slots) != 1:

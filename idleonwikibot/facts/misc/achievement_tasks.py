@@ -9,28 +9,29 @@ one block per world.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
 
 NUMBER = Int()
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read: Json) -> Record:
     """The task, the block size, the achievements read and the filler name.
 
     Raises:
         FactNotFound: If the count is not found once.
     """
+    found = rows(read)
     exactly_one(found, "the achievement count")
     one = found[0]
     return {"task": one["task"], "per_world": one["per_world"], "counted": one["counted"], "skipped": one["skipped"]}

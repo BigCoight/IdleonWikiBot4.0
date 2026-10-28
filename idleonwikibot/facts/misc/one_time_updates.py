@@ -9,22 +9,25 @@ once loaded, and what a rule reading ``DoOnceREAL`` sees on a new account after 
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Number
+from idleonwikibot.facts.shapes.values import decimal, rows
 from idleonwikibot.models._core.base import Model
 
 
-def _record(found: list[dict[str, float]]) -> Record:
+def _record(read: Json) -> Record:
     """The last update's value; each must set a value past the one its guard tests.
 
     Raises:
         FactNotFound: An update guarded by a value at or past the one it sets.
     """
-    wrong = [one for one in found if float(one["value"]) <= float(one["before"])]
+    found = rows(read)
+    wrong = [one for one in found if decimal(one, "value") <= decimal(one, "before")]
     if wrong:
         raise FactNotFound(f"one-time updates setting a value at or below their guard: {wrong[:3]}")
-    return {"after_load": max(float(one["value"]) for one in found)}
+    return {"after_load": max(decimal(one, "value") for one in found)}
 
 
 class OneTimeUpdatesRecord(Model):

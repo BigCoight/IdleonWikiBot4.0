@@ -16,20 +16,20 @@ likely. The tier digit is the game's T1 to T10, less one.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The holes as the row: the last kind's index is one less than the kinds."""
     kept = {name: value for name, value in holes.items() if name not in {"lastKind", "tierCap", "limit"}}
-    return {**kept, "kinds": holes["lastKind"] + 1, "tierCap": holes["tierCap"]}
+    return {**kept, "kinds": dug(holes, int, "lastKind") + 1, "tierCap": holes["tierCap"]}
 
 
 START = (

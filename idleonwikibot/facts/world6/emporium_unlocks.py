@@ -17,32 +17,34 @@ the pushes onto the lab's bonuses and the reads of ``EmporiumBonus``.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.composite import MemberOf
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
 
 COUNT = Int()
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """Each upgrade's lab bonuses, the cells it sets and the ranges it keeps shut.
 
     Raises:
         FactNotFound: If none is found.
     """
-    lab = [
-        {"upgrade": loop["first_upgrade"] + at, "row": loop["first_row"] + at}
-        for loop in values["lab"] for at in range(loop["bound"])
+    lab: list[Json] = [
+        {"upgrade": dug(loop, int, "first_upgrade") + at, "row": dug(loop, int, "first_row") + at}
+        for loop in rows(values, "lab") for at in range(dug(loop, int, "bound"))
     ]
-    sets = [{"upgrade": one["upgrade"], "list": one["list"], "at": [one["a"], one["b"]], "value": one["value"]}
-            for one in values["sets"]]
-    ranges: list[Record] = []
-    for one in values["ranges"]:
+    sets: list[Json] = [{"upgrade": one["upgrade"], "list": one["list"], "at": [one["a"], one["b"]], "value": one["value"]}
+            for one in rows(values, "sets")]
+    ranges: list[Json] = []
+    for one in rows(values, "ranges"):
         ranged = {"upgrade": one["shut_by"], "from": one["from"], "to": one["to"]}
         if ranged not in ranges:
             ranges.append(ranged)
@@ -51,13 +53,21 @@ def _record(values: dict[str, Any]) -> Record:
     return {"lab": lab, "sets": sets, "ranges": ranges}
 
 
+class SetRow(TypedDict):
+    """One of ``EmporiumUnlocksRecord.sets``."""
+
+    upgrade: int
+    list: str
+    at: list[int]
+    value: int
+
 class EmporiumUnlocksRecord(Model):
     """The ``emporium_unlocks`` record."""
 
     #: Each upgrade and the ``NinjaInfo`` row it adds to the lab's bonuses.
     lab: list[dict[str, int]]
     #: Each upgrade, the list and cell it sets, and the value.
-    sets: list[dict[str, object]]
+    sets: list[SetRow]
     #: Each upgrade and the options passed over without it.
     ranges: list[dict[str, int]]
 

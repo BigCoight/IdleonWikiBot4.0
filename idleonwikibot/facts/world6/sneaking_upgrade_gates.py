@@ -16,8 +16,6 @@ row 4, and rank 5 opens row 0 behind row 1.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -25,15 +23,17 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.values import dug, rows
 from idleonwikibot.models._core.base import Model
 
 NUMBER = Int()
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(found: Json) -> Record:
     """Each rewritten column: the row, the row it now needs, and the rank that opens it.
 
     Raises:
@@ -41,11 +41,11 @@ def _record(found: list[dict[str, Any]]) -> Record:
     """
     if not found:
         raise FactNotFound("no mastery rank rewrites a NinjaUpg prerequisite")
-    slots = {one["slot"] for one in found}
+    slots = {dug(one, int, "slot") for one in rows(found)}
     exactly_one(slots, "the account slot the rank tests read")
     return {
         "rank_slot": slots.pop(),
-        "gates": [{name: one[name] for name in ("rank", "row", "needs")} for one in found],
+        "gates": [{name: one[name] for name in ("rank", "row", "needs")} for one in rows(found)],
     }
 
 

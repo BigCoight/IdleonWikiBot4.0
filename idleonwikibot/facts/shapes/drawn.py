@@ -19,7 +19,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
@@ -31,6 +30,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pattern import matches, pattern
@@ -48,14 +48,14 @@ class Drawn:
     prototype: Node
     source: bytes
     #: Each scratch index the drawing reads, read once.
-    _pushed: dict[int, Any] = field(default_factory=dict)
+    _pushed: dict[int, Json] = field(default_factory=dict)
 
     def reads(self) -> list[int]:
         """The ``this._GenINFO[n]`` indexes the drawing reads, from least to most."""
         found = pattern("this._GenINFO[$at]")
         return sorted({Int(0).read(binding["at"]) for one in canonical(self.node).walk() for binding in matches(found, one)})
 
-    def run(self, value: Any, setting: Mapping[int, Any]) -> Any:
+    def run(self, value: Json, setting: Mapping[int, Json]) -> Json:
         """The drawing's value for the variable at ``value``, with the scratch
         indexes in ``setting`` set and every other it reads as pushed onto.
 
@@ -63,19 +63,20 @@ class Drawn:
             FactNotFound: If a read index is not pushed, or the drawing does not run.
         """
         reads = self.reads()
-        scratch: list[Any] = [None] * (max([*reads, *setting], default=-1) + 1)
+        scratch: list[Json] = [None] * (max([*reads, *setting], default=-1) + 1)
         for index in reads:
             if index not in setting and index not in self._pushed:
-                self._pushed.update(pushed_lists(self.prototype, self.source, (index,)))
+                self._pushed.update({at: [*found] for at, found in pushed_lists(self.prototype, self.source, (index,)).items()})
             scratch[index] = setting[index] if index in setting else self._pushed[index]
-        return run_drawing(self.node, {"_GenINFO": scratch, "_DummyText": ""}, {self.variable: value})
+        drawn: Json = run_drawing(self.node, {"_GenINFO": scratch, "_DummyText": ""}, {self.variable: value})
+        return drawn
 
 
 @dataclass(frozen=True, slots=True)
 class Drawing:
     """The drawing around this hole, which is the variable it is run over."""
 
-    def read(self, node: Canon) -> Any:
+    def read(self, node: Canon) -> Json:
         raise HoleRefused("a drawing needs the bundle's tree")
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Drawn:

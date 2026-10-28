@@ -28,7 +28,11 @@ from __future__ import annotations
 from pydantic import Field, RootModel
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.mega import MegaRewards
+from idleonwikibot.facts.shapes.anchors import Literal, Screen
+from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.join import Join
+from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.scratch import Pushed
 from idleonwikibot.models._core.base import Model
 
 
@@ -54,10 +58,33 @@ class MegaRewardsRecord(RootModel[dict[str, MegaScreen]]):
     """The ``mega_rewards`` record: each owner's screen, by owner."""
 
 
+def _screen(kind: str) -> Pieces:
+    """One owner's screen: the names list its drawing of ``kind`` splits by
+    commas, the descriptions pushed after it, and how the last one repeats."""
+    return Pieces(
+        (
+            # The name drawn, and the fill of the last reward's description after it.
+            '$_ ? $_ : this._DT1 = ("" + this._GenINFO[$names]).split(",")[$_] + $kind, $$$, this._DT1 = engine.replace('
+            'this._DT1, "{", "" + round(10 * ($first + $step * (OptionsListAccount[$slot] - $from))) / 10)',
+            # The descriptions are the entry pushed right after the names.
+            '("" + this._GenINFO[$descriptions]).split(",")[$_] + $kind',
+        ),
+        {
+            "kind": Text(choices=(kind,), prefix="_"),
+            "names": Pushed(split=","),
+            "descriptions": Pushed(split="|", shift=1),
+            "first": Number(), "step": Number(), "from": Int(), "slot": Int(),
+        },
+        anchor=Screen((Literal(kind),)),
+        layout={"repeat": ("first", "step", "from", "slot")},
+        as_long=(("names", "descriptions"),),
+    )
+
+
 MEGA_REWARDS = Fact(
     name="mega_rewards",
     at=WHOLE_FILE,
     about="the Megafeathers and Megafish the final resets give, with their descriptions",
-    read=MegaRewards(),
+    read=Join({"orion": _screen("_Megafeather"), "poppy": _screen("_Megafish")}),
     gives=MegaRewardsRecord,
 )

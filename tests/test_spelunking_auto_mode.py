@@ -11,8 +11,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
     SPELUNKING_AUTO_MODE,
 )
@@ -65,16 +67,16 @@ CAVE = (
     'z["scripts.ActorEvents_713"]=ob,ob.__name__="scripts.ActorEvents_713",ob.prototype=E(ta.prototype,{'
     f"_event_4:function(){{{ACTION}}},"
     f'_event_2:function(){{if(1==q)if(0=={G}[96])f();else if(c.asNumber({G}[143])<c.asNumber({GA}("GemItemsPurchased")[43]))g()}},'
-    f'rock:function(){{h("CaveRockExit"+1),{G}[73]=1,1=={G}[96]&&({G}[100]=130)}},'
+    f'rock:function(){{{G}[47][0][1]=k._customBlock_addImgInst("CaveRockExit"+h.string({G}[50])+".png"),{G}[73]=1,1=={G}[96]&&({G}[100]=130)}},'
     f'swing:function(){{c.randomFloat()>Math.pow(m._customBlock_Spelunk("POW",0,0)/2,.6)?({G}[110][4]=1,f()):g()}},'
     f'_customEvent_InsideCavernStuff:function(){{if(-1!=this._TRIGGEREDtext.indexOf("q")){{{G}[110][1]=1,{G}[110][8]=1;'
     f"for(var i=0;144>i;){{var n=i++;1=={G}[46][n]&&.007>c.randomFloat()&&({G}[110][5]=1)}}}}}}}});"
 )
 
 
-def read(code: str) -> dict[str, object]:
+def read(code: str) -> dict[str, Json]:
     source = code.encode()
-    return dict(SPELUNKING_AUTO_MODE.read(parse(source).root_node, source))
+    return table(SPELUNKING_AUTO_MODE.read(parse(source).root_node, source))
 
 
 def test_the_rule_is_read() -> None:

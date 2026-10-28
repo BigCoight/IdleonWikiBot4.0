@@ -15,13 +15,13 @@ a base plus each source's value times its multiplier.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.composite import Called, Terms
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import rows, table, whole
 from idleonwikibot.models._core.base import Model
 
 #: ``Math.round(11 + (Math.min(1, <Block>("<bonus>", n, 0)) + ...))``: each source opens one more atom.
@@ -40,21 +40,22 @@ MAX_LEVEL = InBranch("AtomCollider", "AtomMaxLv", Pieces(
 ))
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"available": n, "opens": [...], "maxLevel": {"base": n, "sources": [...]}}``.
 
     Raises:
         FactNotFound: If either rule has no base or holds no source.
     """
-    opened, raised = parts["available"]["sum"], parts["most"]["sum"]
-    if opened["base"] is None or raised["base"] is None or not opened["terms"] or not raised["terms"]:
+    opened, raised = table(parts, "available", "sum"), table(parts, "most", "sum")
+    opened_terms, raised_terms = rows(opened, "terms"), rows(raised, "terms")
+    if opened["base"] is None or raised["base"] is None or not opened_terms or not raised_terms:
         raise FactNotFound("the Atom Collider's rules are not a base and sources")
     return {
-        "available": int(opened["base"]),
-        "opens": [one["call"] for one in opened["terms"]],
+        "available": whole(opened, "base"),
+        "opens": [one["call"] for one in opened_terms],
         "maxLevel": {
-            "base": int(raised["base"]),
-            "sources": [{**one["call"], "times": one.get("times", 1)} for one in raised["terms"]],
+            "base": whole(raised, "base"),
+            "sources": [{**table(one, "call"), "times": one.get("times", 1)} for one in raised_terms],
         },
     }
 

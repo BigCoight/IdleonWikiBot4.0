@@ -19,12 +19,12 @@ the screen replaces with nothing and draws as it stands.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Text, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: The cell under the mouse, and the fever picked.
@@ -32,16 +32,16 @@ CELL = "this._DN1"
 FEVER = "Research[7][13]"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The lists, the Organelle's special joined around ``{``, each effect split
     into its lines.
 
     Raises:
         FactNotFound: If the cells' or fevers' lists differ in length.
     """
-    names, passives, fevers = holes["names"], holes["passives"], holes["fevers"]
-    specials = (holes["special_head"] + "{" + holes["special_tail"]).split(",")
-    effects = holes["effects"]
+    names, passives, fevers = entries(holes, "names"), entries(holes, "passives"), entries(holes, "fevers")
+    specials: list[Json] = [*(dug(holes, str, "special_head") + "{" + dug(holes, str, "special_tail")).split(",")]
+    effects = entries(holes, "effects")
     if len(specials) != len(names):
         raise FactNotFound(f"Jelly screen: {len(names)} cell names and {len(specials)} specials")
     if len(passives) > len(names):
@@ -53,7 +53,7 @@ def _record(holes: dict[str, Any]) -> Record:
         "cell_specials": specials,
         "cell_passives": passives,
         "fever_names": fevers,
-        "fever_effects": [effect.split("|") for effect in effects],
+        "fever_effects": [[*dug(effect, str).split("|")] for effect in effects],
     }
 
 

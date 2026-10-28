@@ -10,22 +10,22 @@ No table says which unlock the second mode needs or which list holds its rounds.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import entries
 from idleonwikibot.models._core.crucible_rules import CrucibleRules
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The arena's list is the first the scan reads, the Crucible's the second.
 
     Raises:
         FactNotFound: If the scan reads other than two lists.
     """
-    lists = holes["list"]
+    lists = entries(holes, "list")
     if len(lists) != 2:
         raise FactNotFound(f"the arena scan reads {len(lists)} round lists, not the arena's and the Crucible's")
     return {"unlock": holes["unlock"], "arena_list": lists[0], "crucible_list": lists[1]}

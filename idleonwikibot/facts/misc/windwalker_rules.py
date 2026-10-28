@@ -26,17 +26,17 @@ least the server's ``DustCost`` can be, and the price the wiki shows.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models.world_6.compass.windwalker_rules import WindwalkerRules
 
 #: An abomination's row, and a Compass upgrade's row and level.
@@ -47,16 +47,17 @@ LV = "Compass[0][$upgrade]"
 WEAK = "WEAK_TO_"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The holes as the record, the screen's element names in element order.
 
     Raises:
         FactNotFound: If the screen does not name every element the rule
             chooses between.
     """
-    named = {**dict(zip(holes["shown"], holes["word"], strict=True)),
-             **dict(zip(holes["last_shown"], holes["last_word"], strict=True))}
-    if sorted(named) != list(range(holes["elements"])):
+    named = {dug(at, int): dug(word, str) for at, word in [
+        *zip(entries(holes, "shown"), entries(holes, "word"), strict=True),
+        *zip(entries(holes, "last_shown"), entries(holes, "last_word"), strict=True)]}
+    if sorted(named) != list(range(dug(holes, int, "elements"))):
         raise FactNotFound(f"the abomination screen names elements {sorted(named)}, not 0 to {holes['elements']}")
     return {
         "hp_base": holes["hp_base"], "hp_constant": holes["hp_constant"],
@@ -64,7 +65,7 @@ def _record(holes: dict[str, Any]) -> Record:
         "hp_square_scale": holes["hp_square_scale"], "hp_growth": holes["hp_growth"],
         "weakness_below": [
             {"below": below, "element": element}
-            for below, element in zip(holes["below"], holes["element"], strict=True)
+            for below, element in zip(entries(holes, "below"), entries(holes, "element"), strict=True)
         ],
         "weakness_column": holes["weakness_column"],
         "elements": [named[at].removeprefix(WEAK).title() for at in sorted(named)],

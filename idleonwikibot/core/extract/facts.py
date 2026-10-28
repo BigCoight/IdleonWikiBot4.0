@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable, Collection, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
@@ -35,6 +35,7 @@ from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 from idleonwikibot.overrides.constants import bot_parameter
 
@@ -48,8 +49,8 @@ if TYPE_CHECKING:
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
 
-#: One fact's record: named fields, ready to be written as JSON.
-Record = Mapping[str, Any]
+#: One fact's record: named fields, or the JSON a shape reads, ready to be written as JSON.
+Record = Json
 
 #: Reads one fact out of the code it lives in.
 Reader = Callable[[Node, bytes], Record]

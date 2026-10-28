@@ -9,12 +9,12 @@ row (``R == this._TriggerNUM``) and the row's level before the purchase
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.values import rows
 from idleonwikibot.models._core.base import Model
 
 #: What a purchase sets: a recipe's state, 0 being unlocked.
@@ -22,12 +22,13 @@ STATUS = "AnvilCraftStatus"
 NUMBER = Int()
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read: Json) -> Record:
     """Each unlock: the shop, the row, the level before the purchase, and the recipe's tab and place.
 
     Raises:
         FactNotFound: If no purchase unlocks a recipe under a shop, row and level test.
     """
+    found = rows(read)
     if not found:
         raise FactNotFound(f"no merit purchase sets {STATUS}")
     return {"unlocks": [{name: one[name] for name in ("shop", "row", "level", "tab", "recipe")} for one in found]}

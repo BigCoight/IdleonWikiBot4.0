@@ -6,7 +6,7 @@ writes beside it (``tiny_cog_bonus``), five rules about monsters
 pointed at and puts each part's record under its name; ``record`` reshapes the
 whole where a fact's record is laid out otherwise.
 
-**Any part refusing refuses the fact**, naming the part: a record missing one
+**Json part refusing refuses the fact**, naming the part: a record missing one
 of its readings would be published as whole.
 
 A part pointed elsewhere than the fact is wrapped in :class:`InBlock` or
@@ -17,13 +17,24 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import function_body
-from idleonwikibot.core.extract.facts import FactNotFound, Reader, Record
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import find_branch
+from idleonwikibot.facts.shapes.holes import HoleType
+from idleonwikibot.facts.shapes.values import table
+
+if TYPE_CHECKING:
+    from idleonwikibot.facts.shapes.collect import Collect
+    from idleonwikibot.facts.shapes.fills import Fills
+    from idleonwikibot.facts.shapes.pieces import Pieces
+
+#: A part of a join: read on the node the fact is pointed at.
+type Part = Callable[[Node, bytes], Json]
 
 
 @dataclass(frozen=True, eq=False)
@@ -32,9 +43,9 @@ class InBlock:
     bundle the fact is pointed at."""
 
     block: str
-    read: Reader
+    read: Part
 
-    def __call__(self, node: Node, source: bytes) -> Record:
+    def __call__(self, node: Node, source: bytes) -> Json:
         return self.read(self.body(node, source), source)
 
     def body(self, node: Node, source: bytes) -> Node:
@@ -54,9 +65,18 @@ class InBranch:
 
     block: str
     key: str
-    read: Reader
+    read: Part
+    #: The expression the branch returns as the dispatch scan finds it
+    #: (:func:`core.extract.code_literals.branch_value`), a branch the scan
+    #: refuses refused.
+    returned: bool = False
 
-    def __call__(self, node: Node, source: bytes) -> Record:
+    def __call__(self, node: Node, source: bytes) -> Json:
+        if self.returned:
+            # Imported here: the dispatch scan reads the logic corpus's names.
+            from idleonwikibot.core.extract.code_literals import branch_value
+
+            return self.read(branch_value(function_body(node, source, self.block), source, self.key), source)
         return self.read(self.body(node, source), source)
 
     def body(self, node: Node, source: bytes) -> Node:
@@ -78,26 +98,41 @@ class Join:
     """Named parts, each read on the fact's node, as one record. Compared and
     hashed as itself."""
 
-    parts: Mapping[str, Reader]
+    parts: Mapping[str, Part]
     #: The record from each part's record, by name; None is that itself.
-    record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    record: Callable[[dict[str, Json]], Json] | None = field(default=None)
     #: The parts' records as one, in the parts' order; a key two parts give refuses.
     flat: bool = False
+    #: Parts whose record is laid into the record in the part's place.
+    spread: tuple[str, ...] = ()
+    #: Where given, the refusal when every part reads empty.
+    some: str | None = None
 
-    def __call__(self, node: Node, source: bytes) -> Record:
-        read: dict[str, Any] = {}
+    def __call__(self, node: Node, source: bytes) -> Json:
+        read: dict[str, Json] = {}
         for name, part in self.parts.items():
             try:
                 read[name] = part(node, source)
             except FactNotFound as error:
                 raise FactNotFound(f"{name}: {error}") from error
+        if self.some is not None and not any(read.values()):
+            raise FactNotFound(self.some)
+        if self.spread:
+            laid: dict[str, Json] = {}
+            for name, value in read.items():
+                if name in self.spread:
+                    laid.update(table(value))
+                else:
+                    laid[name] = value
+            read = laid
         if self.flat:
-            merged: dict[str, Any] = {}
-            for name, part in read.items():
-                twice = sorted(set(merged) & set(part))
+            merged: dict[str, Json] = {}
+            for name, value in read.items():
+                given = table(value)
+                twice = sorted(set(merged) & set(given))
                 if twice:
                     raise FactNotFound(f"{name} gives {twice}, which an earlier part gives")
-                merged.update(part)
+                merged.update(given)
             read = merged
         return self.record(read) if self.record is not None else read
 
@@ -112,10 +147,10 @@ class Present:
         FactNotFound: If the gate finds the code and ``read`` refuses it.
     """
 
-    gate: Any
-    read: Reader
+    gate: Collect
+    read: Part
 
-    def __call__(self, node: Node, source: bytes) -> Any:
+    def __call__(self, node: Node, source: bytes) -> Json:
         return self.read(node, source) if self.gate.entries(node, source) else None
 
 
@@ -128,10 +163,10 @@ class Either:
         FactNotFound: If both refuse, naming both.
     """
 
-    first: Reader
-    second: Reader
+    first: Part
+    second: Part
 
-    def __call__(self, node: Node, source: bytes) -> Record:
+    def __call__(self, node: Node, source: bytes) -> Json:
         try:
             return self.first(node, source)
         except FactNotFound as error:
@@ -150,16 +185,36 @@ class Read:
         FactNotFound: If the hole refuses the code.
     """
 
-    hole: Any
+    hole: HoleType
 
-    def __call__(self, node: Node, source: bytes) -> Any:
+    def __call__(self, node: Node, source: bytes) -> Json:
         # Imported here: anchors and holes import the join's neighbours.
         from idleonwikibot.facts.shapes.anchors import canonical_of
         from idleonwikibot.facts.shapes.holes import HoleRefused
+        from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
+        from idleonwikibot.facts.shapes.pattern import one_reading
 
-        reading = getattr(self.hole, "read_from", None)
-        code = canonical_of(node)
         try:
-            return reading(code, source) if reading is not None else self.hole.read(code)
+            with one_reading(), in_bundle(node):
+                return read_hole(self.hole, canonical_of(node), source)
         except HoleRefused as error:
             raise FactNotFound(str(error)) from error
+
+
+@dataclass(frozen=True, eq=False)
+class Following:
+    """``read``'s values on the statements after ``fills``' start
+    (:meth:`facts.shapes.fills.Fills.following`): a chain a screen draws once it
+    has filled its first value. Compared and hashed as itself."""
+
+    fills: Fills
+    read: Pieces
+
+    def __call__(self, node: Node, source: bytes) -> Json:
+        # Imported here: the pieces and fills read holes the join's neighbours declare.
+        from idleonwikibot.facts.shapes.inside import in_bundle
+        from idleonwikibot.facts.shapes.pattern import one_reading
+        from idleonwikibot.facts.shapes.pieces import scopes_of
+
+        with one_reading(), in_bundle(node):
+            return dict(self.read.values(self.fills.following(scopes_of(node, source, self.fills.anchor), source), source))

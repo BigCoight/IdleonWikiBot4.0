@@ -14,8 +14,6 @@ and where the list is.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import (
@@ -24,21 +22,23 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.holes import Code, Int, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries
 
 #: The Beanstalk's food list in ``NinjaInfo``, read in strides.
 FOOD = "CustomLists.h.NinjaInfo[$list]"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The rule is the bonus added that reads a place's stack.
 
     Raises:
         FactNotFound: If not exactly one bonus reads a place's stack.
     """
-    terms = [one for one in holes["bonus"] if "Ninja" in one and "1e3*Math.pow(10," in one]
+    terms = [one for one in (dug(each, str) for each in entries(holes, "bonus")) if "Ninja" in one and "1e3*Math.pow(10," in one]
     exactly_one(terms, "the golden-food bonus reading the Beanstalk's stack")
     return {
         "block": "GoldFoodBonuses",

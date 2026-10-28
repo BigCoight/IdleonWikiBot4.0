@@ -15,7 +15,7 @@ replaces; the GIF writer replays them (:mod:`core.store.frame_replay`).
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Sequence
 
 from tree_sitter import Node
 
@@ -26,9 +26,11 @@ from idleonwikibot.core.extract.facts import (
     Record,
     exactly_one,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
 from idleonwikibot.models.npcs.frame_rules import FrameRules
 
 FRAME = Int()
@@ -201,39 +203,39 @@ CLOCKED_SCENERY2 = Pieces(
 READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE, KEEPERS, CLOCKED_SCENERY2)
 
 
-def _same(holes: dict[str, Any], *names: str) -> int:
+def _same(holes: dict[str, Json], *names: str) -> int:
     """One frame the code writes in several places."""
-    values = {holes[name] for name in names}
+    values = {number(holes, name) for name in names}
     if len(values) != 1:
         raise FactNotFound(f"{', '.join(names)} read {sorted(values)}, where the code means one frame")
-    return int(holes[names[0]])
+    return whole(holes, names[0])
 
 
-def _clock(every: list[int], calls: list[str], event: str) -> int:
+def _clock(every: Sequence[Json], calls: Sequence[Json], event: str) -> Json:
     """The period of the one clock that runs ``event``."""
-    found = [one for one, call in zip(every, calls, strict=True) if call.endswith(f"(this, this.{event})")]
+    found = [one for one, call in zip(every, calls, strict=True) if dug(call, str).endswith(f"(this, this.{event})")]
     exactly_one(found, f"the clock running {event}")
     return found[0]
 
 
-def _each(holes: dict[str, Any], *names: str) -> list[dict[str, Any]]:
+def _each(holes: dict[str, Json], *names: str) -> list[dict[str, Json]]:
     """An :class:`Each` piece's matches, each as its own holes."""
-    return [dict(zip(names, values, strict=True)) for values in zip(*(holes[name] for name in names), strict=True)]
+    return [dict(zip(names, values, strict=True)) for values in zip(*(entries(holes, name) for name in names), strict=True)]
 
 
-def _check(at: list[int], to: list[int], keeps: bool, every: int | None) -> dict[str, Any]:
-    return {"at": at, "to": to, "keeps": keeps, "every": every}
+def _check(at: Sequence[Json], to: Sequence[Json], keeps: bool, every: Json) -> dict[str, Json]:
+    return {"at": list(at), "to": list(to), "keeps": keeps, "every": every}
 
 
-def _record(h: dict[str, Any]) -> Record:
+def _record(h: dict[str, Json]) -> Record:
     """The holes as one rule per animation, each check as the code makes it.
 
     ``every`` is 0 for a check on every draw, None for one on a click.
     """
-    npc = _clock(h["npcEvery"], h["npcCall"], "_event_EveryNsecs")
-    scenery = _clock(h["sceneryEvery"], h["sceneryCall"], "_event_EveryNsecs")
-    button = _clock(h["buttonEvery"], h["buttonCall"], "_event_01sec")
-    rules = {
+    npc = _clock(entries(h, "npcEvery"), entries(h, "npcCall"), "_event_EveryNsecs")
+    scenery = _clock(entries(h, "sceneryEvery"), entries(h, "sceneryCall"), "_event_EveryNsecs")
+    button = _clock(entries(h, "buttonEvery"), entries(h, "buttonCall"), "_event_01sec")
+    rules: dict[str, list[dict[str, Json]]] = {
         "Bandit_Bob": [_check([h["bobAt"]], [h["bobTo"], h["bobBack"]], False, 0)],
         "Mr_Pigibank": [_check([h["pigAt"]], [h["pigTo"], h["pigBack"]], False, npc)],
         "Goldric": [_check([h["goldAt"]], [h["goldTo"], h["goldBack"]], True, npc)],
@@ -251,8 +253,8 @@ def _record(h: dict[str, Any]) -> Record:
         "ButtonG": [_check([h["buttonRest"], h["buttonEnd"]], [h["buttonBack"]], False, button),
                     _check([h["buttonRest"]], [h["buttonPress"]], True, None)],
     }
-    tenth = _clock(h["s2Every"], h["s2Call"], "_event_01sec")
-    second_clock = _clock(h["s2Every"], h["s2Call"], "_event_1sec")
+    tenth = _clock(entries(h, "s2Every"), entries(h, "s2Call"), "_event_01sec")
+    second_clock = _clock(entries(h, "s2Every"), entries(h, "s2Call"), "_event_1sec")
     rules |= {
         "GrassShopKeep": [_check([h["gkAt"]], [h["gkTo"], h["gkTo2"], h["gkTo3"], h["gkTo4"]], False, 0),
                           _check([h["gkEnd"]], [h["gkBack"]], False, 0),
@@ -274,7 +276,7 @@ def _record(h: dict[str, Any]) -> Record:
                          [h["skullTo"], h["skullTo2"], h["skullTo3"]], True, second_clock),
                   _check([h["skullLast"]], [h["skullFirst"]], False, second_clock),
                   _check([h["skullEnd"]], [h["skullLoop"]], False, tenth),
-                  _check([], list(h["skullSet"]), True, None)],
+                  _check([], entries(h, "skullSet"), True, None)],
     }
     for coral in _each(h, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4",
                        "coralFirst", "coralFirst2", "coralEnd", "coralEnd2"):
@@ -286,13 +288,13 @@ def _record(h: dict[str, Any]) -> Record:
     if h["buttonHeld"] == h["buttonRest"]:
         raise FactNotFound("The Button's click is refused on its resting frame, which would leave it never pressed")
     return {
-        "rules": [{"animation": name, "checks": checks} for name, checks in rules.items()],
+        "rules": [{"animation": name, "checks": list(checks)} for name, checks in rules.items()],
         "bobs": [{"animation": "Whattso", "amplitude": h["whattsoBob"], "step": h["sineStep"],
-                  "everyMs": _clock(h["sineEvery"], h["sineCall"], "_event_SineTimes")}],
+                  "everyMs": _clock(entries(h, "sineEvery"), entries(h, "sineCall"), "_event_SineTimes")}],
         "squashes": [{
             "animation": "JellyCube", "rest": [h["jellyBackX"], h["jellyBackY"]],
             "out": [h["jellyOutX"], h["jellyOutY"]], "outMs": h["jellyOutMs"],
-            "back": [h["jellyBackX"], h["jellyBackY"]], "backMs": round(1000 * h["jellyBack"]),
+            "back": [h["jellyBackX"], h["jellyBackY"]], "backMs": round(1000 * number(h, "jellyBack")),
             "everyMs": h["jellyEvery"],
         }],
     }
@@ -300,9 +302,9 @@ def _record(h: dict[str, Any]) -> Record:
 
 def _read(node: Node, source: bytes) -> Record:
     """Every reader's holes, each read in its own anchor's scopes, as one record."""
-    holes: dict[str, Any] = {}
+    holes: dict[str, Json] = {}
     for reader in READERS:
-        holes.update(reader(node, source))
+        holes.update(table(reader(node, source)))
     return _record(holes)
 
 

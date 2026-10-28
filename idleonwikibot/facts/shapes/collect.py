@@ -20,7 +20,6 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
@@ -30,13 +29,23 @@ from idleonwikibot.core.extract.code_literals import (
     place_of,
 )
 from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
-from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
-from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
-from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
+from idleonwikibot.facts.shapes.inside import guard_values, in_bundle, laid_out
+from idleonwikibot.facts.shapes.pattern import holes_in, pattern
+from idleonwikibot.facts.shapes.pieces import (
+    Found,
+    Scope,
+    candidates,
+    read_holes,
+    scopes_of,
+)
+
+#: A match's identity: its span, then each held hole's name and spans.
+type _Key = tuple[int | tuple[str, tuple[tuple[int, int], ...]], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,7 +90,7 @@ class Collect:
     holes: Mapping[str, HoleType]
     #: Where to look; several anchors' scopes are searched together. None
     #: looks in the node the fact is pointed at.
-    anchor: Anchor | tuple[Anchor, ...] | None = None
+    anchor: Scope = None
     by: By = None
     #: The fewest entries a build may have before the fact refuses.
     least: int = 1
@@ -97,18 +106,29 @@ class Collect:
     #: With ``tests``, a match a test guards nowhere refuses the fact, rather
     #: than being no entry.
     guarded: bool = False
+    #: Tests read as ``tests`` are, whose holes read None where no guard is one.
+    optional: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: Tests read in every guard that is one, each hole as the list of its values.
+    gathered: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: Each entry's holes in this order, where given.
+    order: tuple[str, ...] = ()
+    #: Holes whose mapping is laid into the entry in the hole's place.
+    spread: tuple[str, ...] = ()
+    #: The one entry, not a list: more or fewer refuses.
+    one: bool = False
     #: Each entry also reads ``key`` and ``unless``: the dispatch key it sits
     #: under and the other parameters' values that skip it
     #: (:func:`facts.shapes.dispatch.dispatch_key`).
     keyed: bool = False
     #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
     #: set, else ``[values, ...]``; None is that itself.
-    record: Callable[[Any], Record] | None = field(default=None)
+    record: Callable[[Json], Json] | None = field(default=None)
 
     def __post_init__(self) -> None:
         named = {name for one in self.alternatives() for name in holes_in(pattern(one))}
-        named |= {name for test, _holes in self.tests for name in holes_in(pattern(test))}
-        typed = set(self.holes) | {name for _test, holes in self.tests for name in holes}
+        guards = (*self.tests, *self.optional, *self.gathered)
+        named |= {name for test, _holes in guards for name in holes_in(pattern(test))}
+        typed = set(self.holes) | {name for _test, holes in guards for name in holes}
         untyped = sorted(named - typed)
         unused = sorted(set(self.holes) - named)
         if untyped or unused:
@@ -119,8 +139,9 @@ class Collect:
     def alternatives(self) -> tuple[str, ...]:
         return (self.patterns,) if isinstance(self.patterns, str) else self.patterns
 
-    def __call__(self, node: Node, source: bytes) -> Record:
-        grouped = self.grouped(self.entries(node, source))
+    def __call__(self, node: Node, source: bytes) -> Json:
+        with in_bundle(node):
+            grouped = self.grouped(self.entries(node, source))
         return self.record(grouped) if self.record is not None else grouped
 
     def entries(self, node: Node, source: bytes) -> list[Entry]:
@@ -135,7 +156,7 @@ class Collect:
             return []
         if not trees:
             raise FactNotFound(f"{self.anchor} is in no function of this build")
-        found: dict[tuple[int, int], Found] = {}
+        found: dict[_Key, Found] = {}
         refused: list[str] = []
         for one in self.alternatives():
             matched, why = candidates(pattern(one), self.holes, trees, source)
@@ -149,9 +170,12 @@ class Collect:
                         refused.append(str(error))
                         continue
                     match = Found(match.node, {**match.values, name: value}, {**match.spans, name: ((match.node.start, match.node.end),)})
-                found.setdefault((match.node.start, match.node.end), match)
+                # One entry per match: a run of statements a pattern matches twice
+                # is two, while alternatives reading the same code are one.
+                found.setdefault((match.node.start, match.node.end, *sorted(
+                    (name, spans) for name, spans in match.spans.items() if name in self.holes)), match)
         root = _root(node)
-        if self.tests:
+        if self.tests or self.optional or self.gathered:
             tested = {span: self._tested(match, root, source) for span, match in found.items()}
             unguarded = [match for span, match in found.items() if tested[span] is None]
             if self.guarded and unguarded:
@@ -166,6 +190,9 @@ class Collect:
             listed = [self._keyed(one, root, source) for one in listed]
         entries = [Entry(one, self._group(one, root, prototypes, source)) for one in listed]
         entries = [one for one in entries if one.group is not None or self.by is None]
+        if self.spread:
+            entries = [Entry(Found(one.found.node, laid_out(one.found.values, self.spread), one.found.spans), one.group)
+                       for one in entries]
         if len(entries) < self.least:
             reason = f"; a match refused: {refused[0]}" if refused else ""
             raise FactNotFound(f"{len(entries)} matches, fewer than {self.least}{reason}")
@@ -174,41 +201,29 @@ class Collect:
     def _keyed(self, match: Found, root: Node, source: bytes) -> Found:
         at = root.descendant_for_byte_range(match.node.start, match.node.end)
         key, unless = dispatch_key(at, source) if at is not None else (None, [])
-        return Found(match.node, {**match.values, "key": key, "unless": unless}, match.spans)
+        return Found(match.node, {**match.values, "key": key, "unless": [*unless]}, match.spans)
 
     def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
         """``match`` with each test's holes added, or None where a test guards it nowhere."""
         at = root.descendant_for_byte_range(match.node.start, match.node.end)
-        if at is None:
-            return None
-        held = [canonical_of(one) for one in guarded_by(at, source)]
-        values, spans = dict(match.values), dict(match.spans)
-        for test, holes in self.tests:
-            wanted = pattern(test)
-            read = None
-            for guard in held:
-                for binding in matches(wanted, guard):
-                    try:
-                        read = (read_holes(binding, holes, source), binding)
-                    except HoleRefused:
-                        continue
-                    break
-                if read is not None:
-                    break
-            if read is None:
-                return None
-            values.update(read[0])
-            spans.update({name: ((code.start, code.end),) for name, code in read[1].items()})
-        return Found(match.node, values, spans)
+        found = guard_values(at, source, self.tests, self.optional, self.gathered) if at is not None else None
+        return None if found is None else Found(match.node, {**match.values, **found}, match.spans)
 
-    def grouped(self, entries: list[Entry]) -> Any:
+    def grouped(self, entries: list[Entry]) -> Json:
         """The entries' values, grouped where ``by`` is set."""
+        if self.order:
+            entries = [Entry(Found(one.found.node, {name: one.found.values[name] for name in self.order}, one.found.spans),
+                             one.group) for one in entries]
+        if self.one:
+            if len(entries) != 1:
+                raise FactNotFound(f"{len(entries)} matches, wanted one")
+            return entries[0].found.values
         if self.by is None:
             return [one.found.values for one in entries]
-        groups: dict[str, list[dict[str, Any]]] = {}
+        groups: dict[str, list[dict[str, Json]]] = {}
         for one in entries:
             groups.setdefault(str(one.group), []).append(one.found.values)
-        return groups
+        return {key: [*rows] for key, rows in groups.items()}
 
     def _group(self, found: Found, root: Node, prototypes: dict[str, Node], source: bytes) -> str | None:
         if self.by is None:
@@ -264,11 +279,12 @@ class Kinds:
     into: str
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        found = [
-            (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
-            for name, (collect, fields) in self.kinds.items()
-            for one in collect.entries(node, source)
-        ]
+        with in_bundle(node):
+            found = [
+                (one.found.node.start, {"kind": name, **{field: one.found.values[field] for field in fields}})
+                for name, (collect, fields) in self.kinds.items()
+                for one in collect.entries(node, source)
+            ]
         if not found:
             raise FactNotFound(f"no entry of {', '.join(self.kinds)}")
         return {self.into: [row for _at, row in sorted(found, key=lambda pair: pair[0])]}

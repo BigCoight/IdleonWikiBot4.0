@@ -19,12 +19,12 @@ wiki calls each dungeon is not the bundle's to say.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import InBlock, Join
+from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
 
 #: What a kill tests: the dungeon the party is in.
@@ -35,25 +35,25 @@ MONSTERS = Collect("$_._MonsterType == $monster", holes={"monster": Text()}, tes
 ITEMS = Collect("DropSomething($item, $$$)", holes={"item": Text()}, tests=DUNGEON, by="dungeon", least=0)
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """Each dungeon's monsters and drops, each once, by the dungeon's number.
 
     Raises:
         FactNotFound: If the kill function tests no dungeon number.
     """
-    numbers = sorted({int(one) for part in parts.values() for one in part})
+    numbers = sorted({int(one) for part in parts.values() for one in table(part)})
     if not numbers:
         raise FactNotFound("the kill function tests no dungeon number")
-    return {
-        "dungeons": [
-            {
-                "dungeon": number,
-                "monsters": list(dict.fromkeys(one["monster"] for one in parts["monsters"].get(str(number), []))),
-                "items": list(dict.fromkeys(one["item"] for one in parts["items"].get(str(number), []))),
-            }
-            for number in numbers
-        ]
-    }
+    monsters, items = table(parts["monsters"]), table(parts["items"])
+    dungeons: list[Json] = [
+        {
+            "dungeon": number,
+            "monsters": [*dict.fromkeys(dug(one, str, "monster") for one in rows(monsters.get(str(number), [])))],
+            "items": [*dict.fromkeys(dug(one, str, "item") for one in rows(items.get(str(number), [])))],
+        }
+        for number in numbers
+    ]
+    return {"dungeons": dungeons}
 
 
 class Dungeon(Model):

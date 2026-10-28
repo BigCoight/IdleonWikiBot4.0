@@ -12,21 +12,21 @@ not a raid.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: What pads the names list; not a raid.
 FILLER = "FILLER"
 
 
-def _record(holes: dict[str, Any]) -> Record:
-    labels = [one.replace("_", " ") for one in holes["labels"]]
-    names = [one.replace("_", " ") for one in holes["names"] if one != FILLER]
+def _record(holes: dict[str, Json]) -> Record:
+    labels: list[Json] = [dug(one, str).replace("_", " ") for one in entries(holes, "labels")]
+    names: list[Json] = [dug(one, str).replace("_", " ") for one in entries(holes, "names") if one != FILLER]
     return {"names": names[: len(labels)], "labels": labels}
 
 

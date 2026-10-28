@@ -17,20 +17,20 @@ server variable it is read from (``getServerVarLoadString("A_friendBons")``).
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Prefix
 from idleonwikibot.facts.shapes.branches import PerBranch, Value
 from idleonwikibot.facts.shapes.composite import OneOf, Terms
 from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
 from idleonwikibot.models._core.base import Model
 
 NUMBER = Number()
@@ -74,29 +74,30 @@ SCREEN = Pieces(
 )
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The bonuses, the curve, what is offered and the companions' shares.
 
     Raises:
         FactNotFound: If the arms disagree on the curve, or no companion shares the multiplier.
     """
-    arms = parts["qty"]
-    curves = {(one["cap"], one["floor"], one.get("scale", 1.0), one["level"], one["half"]) for one in arms.values()}
+    arms = {index: table(arm) for index, arm in table(parts["qty"]).items()}
+    curves = {(number(one, "cap"), number(one, "floor"), number(one, "scale") if "scale" in one else 1.0,
+               number(one, "level"), number(one, "half")) for one in arms.values()}
     if len(curves) != 1:
         raise FactNotFound(f"the arms do not share one curve: {curves}")
     cap, floor, scale, level_cap, half = curves.pop()
-    screen = parts["screen"]
-    texts, offered = screen["texts"], screen["offered"]
-    bonuses = [{"index": int(index), "text": texts[int(index)].replace("_", " "), "base": arm["base"]}
+    screen = table(parts["screen"])
+    texts, offered = entries(screen, "texts"), table(screen["offered"])
+    bonuses: list[Json] = [{"index": int(index), "text": dug(texts[int(index)], str).replace("_", " "), "base": arm["base"]}
                for index, arm in arms.items() if int(index) < len(texts)]
-    shares = [{"companion": one["companion"], "percent": one["percent"], "plus": one["kind"] == 1}
-              for one in parts["shares"]["sum"]["terms"]]
+    shares: list[Json] = [{"companion": one["companion"], "percent": one["percent"], "plus": one["kind"] == 1}
+              for one in rows(parts, "shares", "sum", "terms")]
     if not shares:
         raise FactNotFound("FriendBonusXtraMulti: no companion shares it")
     return {
         "bonuses": bonuses,
         "curve": {"cap": cap, "floor": floor, "scale": scale, "level_cap": level_cap, "half": half},
-        "offered": [int(one) for one in offered["listed"].split(",") if one] if offered["kind"] == "listed" else None,
+        "offered": [int(one) for one in dug(offered, str, "listed").split(",") if one] if offered["kind"] == "listed" else None,
         "offered_by": offered.get("by"), "shares": shares,
     }
 

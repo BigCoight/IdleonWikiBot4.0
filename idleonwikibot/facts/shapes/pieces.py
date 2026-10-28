@@ -23,15 +23,16 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Anchor, Screen, scopes, screens
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
     Near,
@@ -39,10 +40,12 @@ from idleonwikibot.facts.shapes.pattern import (
     lone_term,
     matches,
     nearest,
+    one_reading,
     pattern,
 )
 from idleonwikibot.facts.shapes.record import Layout, Rows, assembled
 from idleonwikibot.facts.shapes.scratch import resolved
+from idleonwikibot.facts.shapes.values import dug, entries, whole
 
 #: Kinds that are a run of statements or sequenced values, matched alike.
 RUNS = frozenset({"block", "seq"})
@@ -53,7 +56,7 @@ class Found:
     """One piece's match: where it is and what its holes read."""
 
     node: Canon
-    values: dict[str, Any]
+    values: dict[str, Json]
     #: Each hole's code as ``(start, end)`` byte spans of the bundle: one for a
     #: hole read once, one per match for an :class:`Each` piece.
     spans: dict[str, tuple[tuple[int, int], ...]] = field(default_factory=dict)
@@ -106,9 +109,10 @@ class Each:
 
 @dataclass(frozen=True, slots=True)
 class Same:
-    """A piece matched one or more times, every match reading the same values."""
+    """A piece matched one or more times, every match alike in the holes ``alike`` names (all where None)."""
 
     pattern: str
+    alike: tuple[str, ...] | None = None
 
 
 #: One piece of a shape.
@@ -141,7 +145,7 @@ class Pieces:
     anchor: Scope = None
     #: The record from the holes' values, given in the order ``holes`` lists
     #: them; None is the values themselves.
-    record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+    record: Callable[[dict[str, Json]], Json] | None = field(default=None)
     #: Holes read to confirm the code, and left out of the record.
     checks: tuple[str, ...] = ()
     #: Holes gathered under one name (:mod:`facts.shapes.record`).
@@ -174,11 +178,12 @@ class Pieces:
             if isinstance(piece, Each) and piece.distinct and len(holes_in(pattern(piece.pattern))) != 1:
                 raise ValueError(f"distinct reads a one-hole piece, not {piece.pattern!r}")
 
-    def __call__(self, node: Node, source: bytes) -> Record:
-        values = self.values(scopes_of(node, source, self.anchor), source, node)
+    def __call__(self, node: Node, source: bytes) -> Json:
+        with one_reading(), in_bundle(node):
+            values = self.values(scopes_of(node, source, self.anchor), source, node)
         return self.record(values) if self.record is not None else values
 
-    def values(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> dict[str, Any]:
+    def values(self, trees: list[Canon], source: bytes = b"", root: Node | None = None) -> dict[str, Json]:
         """Every hole's value, read from the scopes' canonical trees; an
         :class:`Each` with ``into`` as its rows. ``root`` is the bundle's tree,
         which a :class:`~facts.shapes.scratch.Pushed` hole reads its push in.
@@ -187,7 +192,7 @@ class Pieces:
             FactNotFound: If the anchor is absent, or a piece does not match
                 exactly once.
         """
-        values: dict[str, Any] = {}
+        values: dict[str, Json] = {}
         for found in self.found(trees, source, root):
             for name, value in resolved(found.values, found.spans, self.holes, source, root).items():
                 # A hole two pieces name is one value read twice: the screen
@@ -197,7 +202,7 @@ class Pieces:
                 values[name] = value
         return self._assembled(values)
 
-    def _assembled(self, values: dict[str, Any]) -> dict[str, Any]:
+    def _assembled(self, values: dict[str, Json]) -> dict[str, Json]:
         rows = [
             # A row's holes in the order ``holes`` declares them, as the record's are.
             Rows(tuple(name for name in self.holes if name in holes_in(pattern(piece.pattern))), piece.into or piece.pattern, piece.keyed, piece.distinct, piece.spread, piece.repeated)
@@ -216,9 +221,9 @@ class Pieces:
             where = "no behaviour of this build" if isinstance(self.anchor, Screen) else "no function of this build"
             raise FactNotFound(f"{self.anchor} is in {where}")
         found: list[Found] = []
-        known: dict[str, Any] = {}
+        known: dict[str, Json] = {}
         # What earlier Each pieces read, which a later one's count may name.
-        counted: dict[str, Any] = {}
+        counted: dict[str, Json] = {}
         for index, piece in enumerate(self.pieces):
             try:
                 one = read_piece(piece, self.holes, trees, index, source, known, root, counted)
@@ -251,9 +256,9 @@ def read_piece(
     trees: list[Canon],
     index: int = 0,
     source: bytes = b"",
-    known: Mapping[str, Any] | None = None,
+    known: Mapping[str, Json] | None = None,
     root: Node | None = None,
-    counted: Mapping[str, Any] | None = None,
+    counted: Mapping[str, Json] | None = None,
 ) -> Found:
     """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
     A match whose holes disagree with ``known`` -- what earlier pieces read
@@ -280,7 +285,7 @@ def read_piece(
         )
         _complete(piece, each.values, {**(counted or {}), **(known or {})}, index)
         return each
-    if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
+    if isinstance(piece, Same) and found and len({repr([one.values[k] for k in piece.alike or one.values]) for one in found}) == 1:
         return found[0]
     if len(found) == 1 and not isinstance(piece, Each):
         return found[0]
@@ -304,7 +309,7 @@ def read_piece(
     )
 
 
-def _complete(piece: Each, values: Mapping[str, list[Any]], known: Mapping[str, Any], index: int) -> None:
+def _complete(piece: Each, values: Mapping[str, Json], known: Mapping[str, Json], index: int) -> None:
     """Refuse an :class:`Each` that matched fewer arms than the code holds.
 
     Raises:
@@ -312,15 +317,15 @@ def _complete(piece: Each, values: Mapping[str, list[Any]], known: Mapping[str, 
     """
     label = f"piece {index + 1}"
     if piece.arms is not None:
-        held = values[piece.arms]
+        held = [dug(one, int) for one in entries(values[piece.arms])]
         wanted = list(range(max(held) + 1)) if held else []
         if sorted(held) != wanted:
             missing = sorted(set(wanted) - set(held))
             raise FactNotFound(f"{label} reads arms {sorted(held)}: missing {missing}, or one read twice")
     if piece.count is not None:
         given = known[piece.count]
-        expected = len(given) if isinstance(given, list | tuple | str | dict) else int(given)
-        matched = len(next(iter(values.values()), []))
+        expected = len(given) if isinstance(given, list | str | dict) else whole(given)
+        matched = len(entries(next(iter(values.values()), [])))
         if matched != expected:
             raise FactNotFound(f"{label} matches {matched} arms; {piece.count} says {expected}")
 
@@ -359,7 +364,7 @@ def candidates(
 
 def read_holes(
     binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"", root: Node | None = None
-) -> dict[str, Any]:
+) -> dict[str, Json]:
     """Each hole's value from the code it matched; a hole that reads the code as
     written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.written.Formula`)
     is given the bundle, and one that reads the code around it
@@ -368,18 +373,10 @@ def read_holes(
     Raises:
         HoleRefused: If a hole's code is not its type, naming the hole.
     """
-    values: dict[str, Any] = {}
+    values: dict[str, Json] = {}
     for name, node in binding.items():
         try:
-            hole = holes[name]
-            around = getattr(hole, "read_in", None)
-            reading = getattr(hole, "read_from", None)
-            if around is not None:
-                if root is None:
-                    raise HoleRefused("code around it, and no bundle tree was given")
-                values[name] = around(node, source, root)
-            else:
-                values[name] = reading(node, source) if reading is not None else hole.read(node)
+            values[name] = read_hole(holes[name], node, source, root)
         except HoleRefused as error:
             raise HoleRefused(f"hole {name} holds {error}") from error
     for name, node in binding.items():

@@ -11,7 +11,8 @@ import importlib
 import pkgutil
 from functools import cache
 from types import ModuleType
-from typing import Any
+
+from pydantic import BaseModel
 
 from idleonwikibot import facts as package
 from idleonwikibot.core.extract.facts import Fact
@@ -21,7 +22,7 @@ class DuplicateFact(Exception):
     """Two declarations share one name, and one record could hold only one."""
 
 
-def discover(root: ModuleType) -> tuple[Fact[Any], ...]:
+def discover(root: ModuleType) -> tuple[Fact[BaseModel], ...]:
     """Every fact declared under the package ``root``, sorted by name.
 
     A fact imported into a second module is the same object and counted once.
@@ -29,7 +30,7 @@ def discover(root: ModuleType) -> tuple[Fact[Any], ...]:
     Raises:
         DuplicateFact: If two different declarations share a name.
     """
-    found: dict[str, Fact[Any]] = {}
+    found: dict[str, Fact[BaseModel]] = {}
     for info in pkgutil.walk_packages(root.__path__, prefix=f"{root.__name__}."):
         module = importlib.import_module(info.name)
         for value in vars(module).values():
@@ -44,7 +45,7 @@ def discover(root: ModuleType) -> tuple[Fact[Any], ...]:
 
 
 @cache
-def all_facts() -> tuple[Fact[Any], ...]:
+def all_facts() -> tuple[Fact[BaseModel], ...]:
     """Every fact under :mod:`facts`, sorted by name."""
     return discover(package)
 
@@ -64,7 +65,7 @@ def absent_from(name: str, source: bytes) -> bool:
     return bool(anchors) and not any(needle in source for one in anchors for needle in one.needles())
 
 
-def fact_named(name: str) -> Fact[Any]:
+def fact_named(name: str) -> Fact[BaseModel]:
     """The fact filed under ``name``.
 
     Raises:

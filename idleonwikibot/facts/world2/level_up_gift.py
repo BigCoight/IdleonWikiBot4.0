@@ -33,14 +33,59 @@ during which every gift also drops ``also``.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.level_up import LevelUpGifts
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.composite import Entry, MemberOf, OneOf, Within
+from idleonwikibot.facts.shapes.gathered import Indexes
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Text
+from idleonwikibot.facts.shapes.ladder import AllOf, Family, Ladder, Pick
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyLevelUpGift
+
+ROLL = "this._DummyNumber4"
+#: A band's test: its threshold on the roll, and the conditions beside it.
+TEST = AllOf((
+    (f"$below > {ROLL}", {"below": Number()}),
+    (f"$skill_level_below > Lv0[i] && $below_then > {ROLL} || $below > {ROLL}",
+     {"below": Number(), "skill_level_below": Number(), "below_then": Number()}),
+    ("$class_level_above < Lv0[0]", {"class_level_above": Number()}),
+    ("$skill == i", {"skill": Number()}),
+    ("$stamp_unowned == 0", {"stamp_unowned": Indexes("StampLevel")}),
+    ("$gifts_below > OptionsList[32]", {"gifts_below": Number()}),
+))
+#: An item, or a family picked alike or one tier per ``per`` class levels.
+ITEMS = Family((
+    Pick("random", "random.randomInt($low, $high)", {"low": Int(), "high": Int()}, "low", "high"),
+    Pick("class_level", "min(ceil(Lv0[0] / $per), $most)", {"per": Int(), "most": Int()}, 1, "most", ("per",)),
+))
+BELOW_LAST = (("below", None),)
+#: What a band gives: a chain of items on the same roll, or an item.
+GIVES: tuple[tuple[str, str, Mapping[str, HoleType]], ...] = (
+    ("chain", "this._DummyText = $bands", {"bands": Ladder(TEST, ITEMS, closing=BELOW_LAST)}),
+    ("item", "this._DummyText = $item", {"item": ITEMS}),
+)
+#: Or a condition between what it gives and what it gives otherwise.
+BAND = OneOf((
+    *GIVES,
+    ("gated", "$gate ? $then : this._DummyText = $otherwise",
+     {"then": OneOf(GIVES, key=None, spread=("item",)), "gate": TEST, "otherwise": Entry(ITEMS, "items")}),
+), key=None, spread=("item", "then", "gate"))
 
 LEVEL_UP_GIFT = Fact(
     name="level_up_gift",
     at=WHOLE_FILE,
     about="what the Level Up Gift bubble drops, on which roll and under which conditions",
-    read=LevelUpGifts(),
+    read=Pieces(
+        (f"{ROLL} = random.randomFloat(); $bands; $$$; $while_quest == 0 && $also",),
+        {
+            "bands": Ladder(TEST, BAND, closing=BELOW_LAST),
+            "while_quest": MemberOf(of="QuestComplete.h"),
+            "also": Within("DropSomething($also, $$$)", {"also": Text()}),
+        },
+        anchor=Literal("EquipmentHats21"),
+        spread=("also",),
+    ),
     gives=AlchemyLevelUpGift,
 )

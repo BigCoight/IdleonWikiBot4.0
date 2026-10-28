@@ -18,20 +18,20 @@ being the round fought counted from the first wave (``wave + cycle*rows``);
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Named, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, entries
 from idleonwikibot.models._core.base import Model
 
 #: What marks the second arena's formula: the round counted from the first wave.
 HARD_MARK = "_GenINFO"
 
 
-def _record(holes: dict[str, Any]) -> Record:
+def _record(holes: dict[str, Json]) -> Record:
     """The health, kept as the bundle writes it, as a rule of the slot: of the
     values written into a slot's column 9, the one that is a formula.
 
@@ -39,7 +39,13 @@ def _record(holes: dict[str, Any]) -> Record:
         FactNotFound: If not exactly one is.
     """
     formulas = {
-        (slot, health) for slot, health in zip(holes["slot"], holes["health"], strict=True) if "Math.pow" in health
+        (slot, health)
+        for slot, health in zip(
+            [dug(one, str) for one in entries(holes, "slot")],
+            [dug(one, str) for one in entries(holes, "health")],
+            strict=True,
+        )
+        if "Math.pow" in health
     }
     hard = {one for one in formulas if HARD_MARK in one[1]}
     plain = formulas - hard
@@ -48,10 +54,10 @@ def _record(holes: dict[str, Any]) -> Record:
             f"the arena's enemy health is computed in {len(plain)} places, not one, and {len(hard)} harder ones"
         )
 
-    def branch(slot: str, health: str) -> dict[str, Any]:
+    def branch(slot: str, health: str) -> dict[str, Json]:
         return {"inputs": [slot], "statements": [], "expression": health}
 
-    rules = {"health": branch(*plain.pop())}
+    rules: dict[str, Json] = {"health": branch(*plain.pop())}
     if hard:
         rules["hard_health"] = branch(*hard.pop())
     return {"rules": rules}

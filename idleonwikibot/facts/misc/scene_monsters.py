@@ -16,24 +16,24 @@ each list in the order the code first names the monster. It holds everything
 the code spawns -- nodes, critters, boss parts, tutorial monsters too; which of
 them a table shows is the reader's choice.
 
-Each scene's body is walked on the syntax tree. A drop is the first call
-after a ``N == CurrentMap &&`` test, within :data:`REACH` bytes and before the
-code reads ``CurrentMap`` again.
+Each scene's body is walked on the syntax tree. A drop is a call outside the
+scenes that a ``N == CurrentMap`` test guards: an ``if``, ``&&`` or
+conditional on the way to it.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.scenes import MapDrops, SceneWords
+from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """The scenes' spawns, and each map's drops."""
-    return {"scenes": parts["scenes"]["scenes"], "drops": parts["drops"]["drops"]}
+    return {"scenes": table(parts["scenes"])["scenes"], "drops": table(parts["drops"])["drops"]}
 
 
 class ScenePicturesRecord(Model):
@@ -66,8 +66,7 @@ SCENE_MONSTERS = Fact(
         {
             "scenes": SceneWords((("assign", "dummyMonsterTYPE"), ("call", "_customBlock_CreateMonster"))),
             # A quest item's drop calls a monster up where a map test guards it.
-            # A quest item's drop calls a monster up on a map.
-            "drops": MapDrops(reach=1500),
+            "drops": MapDrops(),
         },
         record=_record,
     ),

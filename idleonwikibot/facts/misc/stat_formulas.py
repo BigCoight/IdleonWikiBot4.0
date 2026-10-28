@@ -31,6 +31,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.extract.rule_expressions import rule_of_branch
 from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
@@ -149,7 +150,7 @@ def _number_key(condition: Node | None, param: str, source: bytes) -> str | None
     return None
 
 
-def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
+def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, Json]]:
     """Each branch of a block that is chosen by a number, by that number.
 
     Two shapes are read: a top-level ``if (N == e) { ...; return value }``, whose
@@ -163,10 +164,10 @@ def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
     if not definition.parameters:
         return {}
     param = definition.parameters[0]
-    found: dict[str, dict[str, object]] = {}
+    found: dict[str, dict[str, Json]] = {}
 
     def keep(key: str, statements: list[str], expression: Node) -> None:
-        found.setdefault(key, {"inputs": [param], "statements": statements,
+        found.setdefault(key, {"inputs": [param], "statements": list(statements),
                                "expression": text_of(expression, source)})
 
     for statement in body.named_children:
@@ -209,7 +210,7 @@ def kept_total(body: Node, source: bytes, attribute: str) -> str | None:
     return text_of(max(declared, key=lambda one: one.start_byte), source) if declared else None
 
 
-def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object], dict[str, str]]:
+def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, Json], dict[str, str]]:
     """Every readable branch of one block, and the reason each other one is not.
 
     A block with no dispatch is one rule, filed under the block's own name, as
@@ -217,7 +218,7 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     total the block computes before its branches (``AFKgainzzALL``) carries the
     statements that compute it, ahead of its own (:mod:`shared_statements`).
     """
-    rules: dict[str, object] = {}
+    rules: dict[str, Json] = {}
     refused: dict[str, str] = {}
     if block in NUMERIC_BLOCKS:
         numbered = numeric_branches(body, source)
@@ -258,13 +259,13 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     if block in SHARED_TOTALS:
         key, donor, total = SHARED_TOTALS[block]
         if totals.get(donor) and key not in rules:
-            rules[key] = {"inputs": [param], "statements": totals[donor], "expression": total}
+            rules[key] = {"inputs": [param], "statements": list(totals[donor]), "expression": total}
         else:
             refused[f"{block}.{key}"] = f"the {donor} branch shares no statements, or {key} is a branch"
     return rules, refused
 
 
-def _setting_rule(branch: Branch, source: bytes) -> dict[str, object]:
+def _setting_rule(branch: Branch, source: bytes) -> dict[str, Json]:
     """A branch that sets its values rather than returning one.
 
     ``AFKgains("MINING")`` writes the gain into the ``DNSM`` table and returns
@@ -272,13 +273,13 @@ def _setting_rule(branch: Branch, source: bytes) -> dict[str, object]:
     whole body is kept as statements and ``expression`` is None, so nothing
     reads a value that was never returned.
     """
-    statements = [text_of(one, source) for one in branch.prelude]
+    statements: list[Json] = [text_of(one, source) for one in branch.prelude]
     statements.append(text_of(branch.body, source))
     return {"inputs": list(branch.params), "statements": statements, "expression": None}
 
 
 def _read(root: Node, source: bytes) -> Record:
-    blocks: dict[str, dict[str, object]] = {}
+    blocks: dict[str, dict[str, Json]] = {}
     refused: dict[str, str] = {}
     bodies = function_bodies(root, source)
     for block in STAT_BLOCKS:
@@ -290,7 +291,7 @@ def _read(root: Node, source: bytes) -> Record:
         refused.update(skipped)
     if not blocks:
         raise FactNotFound("none of the stat blocks is defined")
-    return {"blocks": blocks, "refused": refused}
+    return {"blocks": dict(blocks), "refused": dict(refused)}
 
 
 class StatRule(Model):

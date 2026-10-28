@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS
+from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS, ArmRow
 from idleonwikibot.models.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop import (
     DungeonFlurboShop,
 )
@@ -36,7 +36,7 @@ class DungeonFlurboShopRepo(Repository[DungeonFlurboShop]):
             self.add(str(row.int_id), row)
 
 
-def _lock(arms: list[dict[str, object]], row: int) -> str:
+def _lock(arms: list[ArmRow], row: int) -> str:
     """The line of the first arm whose threshold is above ``row`` (the last arm past them all)."""
     arm = next((one for one in arms if one["below"] is None or row < int(str(one["below"]))), arms[-1])
     level = arm["level"]

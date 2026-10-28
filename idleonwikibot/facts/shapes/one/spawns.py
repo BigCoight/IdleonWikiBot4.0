@@ -22,6 +22,7 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.run_rule import term_name
 
 
@@ -45,7 +46,7 @@ class ScoreSpawns:
 
 def _read(root: Node, source: bytes, score: str, info: str) -> Record:
     """The chests, by kind."""
-    found: dict[str, dict[str, object]] = {}
+    found: dict[str, dict[str, Json]] = {}
     for one in matches(
         root,
         '((binary_expression left: (_) @score operator: ">" right: (_) @needed) @compared)',
@@ -65,7 +66,8 @@ def _read(root: Node, source: bytes, score: str, info: str) -> Record:
         }
     if not found:
         raise FactNotFound("no chest is spawned against the colosseum's score")
-    return {"chests": [found[key] for key in sorted(found)]}
+    chests: list[Json] = [found[key] for key in sorted(found)]
+    return {"chests": chests}
 
 
 def _chest_kind(said: str) -> bool:

@@ -205,17 +205,17 @@ class TalentBookCodeBooks:
         for one in fact.chat:
             if int(str(one["talent"])) == talent:
                 return {"phrase": str(one["phrase"])}
-        for one in fact.kills:
-            codes = [book_slot(str(code)) for code in one["codes"]]  # type: ignore[attr-defined]
+        for kill in fact.kills:
+            codes = [book_slot(str(code)) for code in kill["codes"]]
             if slot is not None and slot in codes:
-                names = [self._monster(str(each))[0] or str(each) for each in one["monsters"]]  # type: ignore[attr-defined]
-                return {"monsters": names, "merit_shop": int(str(one["shop"])), "merit_row": int(str(one["row"])),
-                        "chance": float(str(one["chance"])) / len(codes),
-                        "per_purchase": float(str(one["per_purchase"]))}
-        for one in fact.islands:
-            if slot is not None and book_slot(str(one["code"])) == slot:
-                chance = one.get("chance")
-                island = self.islands.get(str(one["island"])) if self.islands is not None else None
+                names = [self._monster(str(each))[0] or str(each) for each in kill["monsters"]]
+                return {"monsters": names, "merit_shop": int(str(kill["shop"])), "merit_row": int(str(kill["row"])),
+                        "chance": float(str(kill["chance"])) / len(codes),
+                        "per_purchase": float(str(kill["per_purchase"]))}
+        for place in fact.islands:
+            if slot is not None and book_slot(str(place["code"])) == slot:
+                chance = place.get("chance")
+                island = self.islands.get(str(place["island"])) if self.islands is not None else None
                 return {"island": str(island.name) if island is not None else ""} | (
                     {"chance": float(str(chance))} if chance else {})
         return {}

@@ -17,32 +17,34 @@ raised to the rescaled one.
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import Field
 
 from idleonwikibot.core.extract.facts import Block, Fact, Record, exactly_one
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
+from idleonwikibot.facts.shapes.values import dug, rows, table
 from idleonwikibot.models._core.base import Model
 
 COUNT = Int()
 
 
-def _record(values: dict[str, Any]) -> Record:
+def _record(values: dict[str, Json]) -> Record:
     """The rank's slot, each rescaled list by its number, and the first floor's figures of those lists.
 
     Raises:
         FactNotFound: If the lists read more than one rank slot.
     """
-    lists = values["lists"]
-    slot = exactly_one({one["rank_slot"] for one in lists.values()}, "the account slot the rescaling reads")
+    lists = table(values, "lists")
+    slot = exactly_one({dug(one, int, "rank_slot") for one in lists.values()}, "the account slot the rescaling reads")
     return {
         "rank_slot": slot,
-        "lists": [{"list": key, "factor": one["factor"], "base": one["base"]} for key, one in sorted(lists.items())],
+        # The lists are keyed by their number as the record writes it, as text.
+        "lists": [{"list": int(key), "factor": table(lists, key)["factor"], "base": table(lists, key)["base"]}
+                  for key in sorted(lists, key=int)],
         "first_floor": [
             {"list": one["floor_list"], "entry": one["entry"], "value": one["value"]}
-            for one in values["first_floor"] if one["floor_list"] in lists
+            for one in rows(values, "first_floor") if str(dug(one, int, "floor_list")) in lists
         ],
     }
 

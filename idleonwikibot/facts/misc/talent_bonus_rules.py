@@ -28,23 +28,46 @@ Three kinds of rule, each read wherever the bundle writes it:
 
 from __future__ import annotations
 
-from typing import Any
+from typing import NotRequired, TypedDict
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.one.talent_bonus import TalentBonusRules
 from idleonwikibot.models._core.base import Model
 
 
+class BoundRow(TypedDict):
+    """One of ``TalentBonusRulesRecord.bounds``."""
+
+    bonus: int
+    most: NotRequired[int | float]
+    least: NotRequired[int | float]
+
+
+class BuffRow(TypedDict):
+    """One of ``TalentBonusRulesRecord.buffs``."""
+
+    bonus: NotRequired[int]
+    seconds: NotRequired[int | float]
+    raised_by: NotRequired[int]
+    raised_bonus: NotRequired[int]
+
+
+class CastRow(TypedDict):
+    """One of ``TalentBonusRulesRecord.casts``."""
+
+    talent: int
+    chance: int | float
+
 class TalentBonusRulesRecord(Model):
     """The ``talent_bonus_rules`` record, each part keyed by the talent's id."""
 
-    bounds: dict[str, list[dict[str, Any]]]
+    bounds: dict[str, list[BoundRow]]
     #: Bonuses bounded in some reads and not in others, as ``talent:bonus``.
     partial: list[str]
-    buffs: dict[str, dict[str, Any]]
+    buffs: dict[str, BuffRow]
     #: Talents whose buff is started with different times in different places.
     mixed_buffs: list[str]
-    casts: dict[str, list[dict[str, Any]]]
+    casts: dict[str, list[CastRow]]
 
 
 TALENT_BONUS_RULES = Fact(

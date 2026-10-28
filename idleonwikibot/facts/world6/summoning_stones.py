@@ -26,7 +26,12 @@ its whole Deathnote list.
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
-from idleonwikibot.facts.shapes.one.summoning_stones import SummoningStones
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.composite import OneOf, Within
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.ladder import AllOf, Ladder
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.rules import Returned
 from idleonwikibot.models._core.base import Model
 
 
@@ -38,11 +43,39 @@ class SummoningStonesRecord(Model):
     fights: dict[str, int]
 
 
+#: The stone being played, and the opponent the screen picks for it.
+STONE, OPPONENT = "this._GenINFO[146]", "this._GenINFO[132]"
+#: Each stone's first opponent, then the Deathnote list every other stone reads.
+CHOICE = Ladder(
+    AllOf(((f"$stone == {STONE}", {"stone": Int()}),)),
+    Within("CustomLists.h.SummonEnemies[0].indexOf($opponent)", {"opponent": Text()}, one=True),
+    last=Within(f"CustomLists.h.DeathNoteMobs[{STONE} - $deathnote_offset]", {"deathnote_offset": Int()}, one=True),
+    into="first_opponent",
+    keyed="stone",
+)
+#: Each stone's count of fights, a number or a constant of the Thingies block,
+#: then the Deathnote list's length for every other stone.
+FIGHTS = Ladder(
+    AllOf((("$stone == $_", {"stone": Int()}),)),
+    OneOf((
+        ("number", "$fights", {"fights": Int()}),
+        ("constant", "Thingies($fights, 0, 0)", {"fights": Returned("Thingies", Int())}),
+    ), key=None),
+    last=Within("CustomLists.h.DeathNoteMobs[$_ - 1].length", {}),
+    into="fights",
+    keyed="stone",
+)
+
 SUMMONING_STONES = Fact(
     name="summoning_stones",
     at=WHOLE_FILE,
     about="the first opponent of each Summoning stone that walks on from one, the Deathnote offset of the rest,"
     " and the stones with their own count of fights",
-    read=SummoningStones(),
+    read=Pieces(
+        (f"{OPPONENT} = $choice", Same("this._DN5 = $fights")),
+        {"choice": CHOICE, "fights": FIGHTS},
+        anchor=(Name("SummonEnemies"), Name("_DN5")),
+        spread=("choice", "fights"),
+    ),
     gives=SummoningStonesRecord,
 )

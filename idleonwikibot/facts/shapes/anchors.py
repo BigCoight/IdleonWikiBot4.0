@@ -17,13 +17,14 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound, remembered
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.core.logic.canonical import unquoted as string_value
+from idleonwikibot.facts.shapes.holes import HoleType
 from idleonwikibot.facts.shapes.links import read_on
 
 #: Node types that are a function's whole body.
@@ -80,7 +81,7 @@ class Prefix:
         raw = node.text
         return node.type == "string" and raw is not None and string_value(raw.decode()).startswith(self.value)
 
-    def holds_value(self, value: object) -> bool:
+    def holds_value(self, value: Json) -> bool:
         return isinstance(value, str) and value.startswith(self.value)
 
 
@@ -223,6 +224,6 @@ def canonical_of(node: Node) -> Canon:
     return remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))
 
 
-def read_wanted(wanted: tuple[str, Mapping[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
+def read_wanted(wanted: tuple[str, Mapping[str, HoleType]], node: Node | Canon) -> dict[str, Json] | None:
     """The holes of a ``(pattern, holes)`` pair read on ``node``'s canonical tree, or None."""
     return read_on(wanted[0], node if isinstance(node, Canon) else canonical_of(node), wanted[1])

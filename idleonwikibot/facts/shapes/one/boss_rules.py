@@ -40,7 +40,6 @@ and canonical trees; a scene's span is a byte range between tree nodes.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -55,11 +54,13 @@ from idleonwikibot.core.extract.facts import (
     FactNotFound,
     Record,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
-from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import decimal, dug, entries, table, whole
 
 
 @dataclass(frozen=True, eq=False)
@@ -83,27 +84,27 @@ SCENE = 25000
 HIT_WITHIN, MINION_WITHIN, SPLICE_BEFORE, SPAWN_WITHIN = 2500, 3000, 260, 3000
 #: How close two kill marks are to be one handler's.
 MARKS_APART = 600
-TIMES = ("BossInfo[$boss][0] == 0", {"boss": DIGIT})
-TIMES_HEALTH = ("$times * BossInfo[$boss][1]", {"times": NUMBER, "boss": DIGIT})
-FORMULA = ("$base * pow($ratio, OptionsListAccount[$counter])", {"base": NUMBER, "ratio": NUMBER, "counter": COUNT})
-RAISE = ("$highest > BossInfo[this._GeneralInfo[4][6]][0]", {"highest": COUNT})
-RAISED = ("$boss == this._GeneralInfo[4][6]", {"boss": COUNT})
-LOAD = ("CustomLists.h.BossDetails[$row][round(4 + BossInfo[$row][0])]", {"row": DIGIT})
-SHARE = ("PlayerHPmax() / $divisor", {"divisor": NUMBER})
-CAP = ("$cap < dummyDamageDealt", {"cap": NUMBER})
-HEAL = ("BossHP + $heal * Thingies($name, $$$)", {"heal": NUMBER, "name": Text()})
-SHARES = (
+TIMES: tuple[str, dict[str, HoleType]] = ("BossInfo[$boss][0] == 0", {"boss": DIGIT})
+TIMES_HEALTH: tuple[str, dict[str, HoleType]] = ("$times * BossInfo[$boss][1]", {"times": NUMBER, "boss": DIGIT})
+FORMULA: tuple[str, dict[str, HoleType]] = ("$base * pow($ratio, OptionsListAccount[$counter])", {"base": NUMBER, "ratio": NUMBER, "counter": COUNT})
+RAISE: tuple[str, dict[str, HoleType]] = ("$highest > BossInfo[this._GeneralInfo[4][6]][0]", {"highest": COUNT})
+RAISED: tuple[str, dict[str, HoleType]] = ("$boss == this._GeneralInfo[4][6]", {"boss": COUNT})
+LOAD: tuple[str, dict[str, HoleType]] = ("CustomLists.h.BossDetails[$row][round(4 + BossInfo[$row][0])]", {"row": DIGIT})
+SHARE: tuple[str, dict[str, HoleType]] = ("PlayerHPmax() / $divisor", {"divisor": NUMBER})
+CAP: tuple[str, dict[str, HoleType]] = ("$cap < dummyDamageDealt", {"cap": NUMBER})
+HEAL: tuple[str, dict[str, HoleType]] = ("BossHP + $heal * Thingies($name, $$$)", {"heal": NUMBER, "name": Text()})
+SHARES: tuple[str, dict[str, HoleType]] = (
     "BossInfo[$boss][0] == 0 ? (DummyNumber = $first, $$$) : BossInfo[$_][0] == 1 ? (DummyNumber = $second, $$$)"
     " : (DummyNumber = $third, $$$)",
     {"boss": DIGIT, "first": NUMBER, "second": NUMBER, "third": NUMBER},
 )
-MERITS = (
+MERITS: tuple[tuple[str, dict[str, HoleType]], ...] = (
     ("Tasks[2][$world][$index] / $per > random.randomFloat() + $offset",
      {"world": DIGIT, "index": DIGIT, "per": COUNT, "offset": NUMBER}),
     ("Tasks[2][$world][$index] / $per > random.randomFloat()", {"world": DIGIT, "index": DIGIT, "per": COUNT}),
 )
-BELOW = ("$limit > OptionsListAccount[$counter]", {"limit": COUNT, "counter": COUNT})
-SPAWNS = (
+BELOW: tuple[str, dict[str, HoleType]] = ("$limit > OptionsListAccount[$counter]", {"limit": COUNT, "counter": COUNT})
+SPAWNS: tuple[tuple[str, dict[str, HoleType]], ...] = (
     ("min($cap, floor(pow(OptionsListAccount[$counter] - $offset, $power)))",
      {"cap": COUNT, "counter": COUNT, "offset": COUNT, "power": NUMBER}),
     ("min($cap, max(0, floor(pow(OptionsListAccount[$counter] - $offset, $power))))",
@@ -213,7 +214,7 @@ def _enclosing_if(one: Node) -> Node | None:
     return None
 
 
-def _times_health(root: Node, source: bytes) -> tuple[int, int, list[float]]:
+def _times_health(root: Node, source: bytes) -> tuple[int, int, list[Json]]:
     """The scene whose health is the row's times a multiplier per difficulty."""
     for one in occurrences(root, source, Literal("BossInfo")):
         statement = _enclosing_if(one)
@@ -221,18 +222,18 @@ def _times_health(root: Node, source: bytes) -> tuple[int, int, list[float]]:
         tested = read_on(TIMES[0], canonical_of(condition), TIMES[1]) if condition is not None else None
         if statement is None or tested is None or not _sets_health(statement.next_named_sibling, source):
             continue
-        times = [
+        times: list[Json] = [
             found["times"] for part in (statement.child_by_field_name("consequence"), statement.child_by_field_name("alternative"))
             if part is not None
             for node in sorted(canonical_of(part).walk(), key=lambda node: node.start)
             if (found := read_on(TIMES_HEALTH[0], node, TIMES_HEALTH[1])) is not None and found["boss"] == tested["boss"]
         ]
         if len(times) == 3:
-            return int(tested["boss"]), statement.start_byte, times
+            return whole(tested["boss"]), statement.start_byte, times
     raise FactNotFound("health: the multiplied scene is not the shape it was")
 
 
-def _formula_health(root: Node, source: bytes) -> tuple[int, dict[str, Any]]:
+def _formula_health(root: Node, source: bytes) -> tuple[int, dict[str, Json]]:
     """The scene whose health is a ``Thingies`` formula, and the formula."""
     for one in occurrences(root, source, Name("_customBlock_Thingies")):
         call = one.parent.parent if one.parent is not None else None
@@ -275,7 +276,7 @@ def _raisable(root: Node, source: bytes) -> tuple[list[int], int]:
             continue
         bosses = [_or_part(part, source) for part in _ors(unwrapped(before))]
         if bosses and all(boss is not None for boss in bosses):
-            return [int(boss or 0) for boss in bosses], int(highest["highest"])
+            return [int(boss or 0) for boss in bosses], whole(highest["highest"])
     raise FactNotFound("difficulties: the door's raise is not the shape it was")
 
 
@@ -290,7 +291,7 @@ def _ors(node: Node) -> list[Node]:
 def _or_part(node: Node, source: bytes) -> int | None:
     found = read_on(RAISED[0], canonical_of(node), RAISED[1]) if node.type == "binary_expression" else None
     left = node.child_by_field_name("left")
-    return found["boss"] if found is not None and left is not None and left.type == "number" else None
+    return whole(found["boss"]) if found is not None and left is not None and left.type == "number" else None
 
 
 def _loads(root: Node, source: bytes) -> list[tuple[int, int]]:
@@ -313,7 +314,7 @@ def _loads(root: Node, source: bytes) -> list[tuple[int, int]]:
             continue
         function = dnsm.child_by_field_name("function") if dnsm is not None else None
         named = function.child_by_field_name("property") if function is not None else None
-        loads.append(((named or dnsm).start_byte if dnsm is not None else assigned.start_byte, int(found["row"])))
+        loads.append(((named or dnsm).start_byte if dnsm is not None else assigned.start_byte, whole(found["row"])))
     return sorted(loads)
 
 
@@ -331,9 +332,9 @@ def _maps(root: Node, source: bytes) -> list[tuple[int, int, int]]:
     return found
 
 
-def _fights(root: Node, source: bytes) -> dict[str, Any]:
+def _fights(root: Node, source: bytes) -> dict[str, Json]:
     starts: dict[int, int] = dict(_own_health(root, source))
-    health: dict[int, dict[str, Any]] = {boss: {"kind": "row"} for boss in starts}
+    health: dict[int, dict[str, Json]] = {boss: {"kind": "row"} for boss in starts}
     times_boss, times_at, times = _times_health(root, source)
     starts[times_boss] = times_at
     health[times_boss] = {"kind": "row_times", "times": times}
@@ -346,7 +347,7 @@ def _fights(root: Node, source: bytes) -> dict[str, Any]:
     raisable, highest = _raisable(root, source)
     # A scene runs from its `init` to the next boss scene's, and no further than SCENE.
     order = sorted(starts.values())
-    fights = []
+    fights: list[Json] = []
     for boss in sorted(starts):
         at = starts[boss]
         later = [one for one in order if one > at]
@@ -361,7 +362,7 @@ def _fights(root: Node, source: bytes) -> dict[str, Any]:
             "damage_row": rows[0] if rows else boss,
             "difficulties": highest + 1 if boss in raisable else 1,
         })
-    if [one["boss"] for one in fights] != list(range(len(fights))):
+    if [table(one)["boss"] for one in fights] != list(range(len(fights))):
         raise FactNotFound(f"fights: bosses {sorted(starts)} are not one run from 0")
     return {"fights": fights}
 
@@ -370,11 +371,11 @@ def _within(tree: Canon, low: int, high: int) -> list[Canon]:
     return sorted((one for one in tree.walk() if low <= one.start and one.end <= high), key=lambda one: one.start)
 
 
-def _first(wanted: tuple[str, dict[str, Any]], nodes: list[Canon]) -> dict[str, Any] | None:
+def _first(wanted: tuple[str, dict[str, HoleType]], nodes: list[Canon]) -> dict[str, Json] | None:
     return next((found for one in nodes if (found := read_on(wanted[0], one, wanted[1])) is not None), None)
 
 
-def _emperor_hit(root: Node, source: bytes, thingy: str) -> dict[str, float]:
+def _emperor_hit(root: Node, source: bytes, thingy: str) -> dict[str, Json]:
     for one in occurrences(root, source, Name("_customEvent_Boss_HIT")):
         pair = one.parent
         value = pair.child_by_field_name("value") if pair is not None and pair.type == "pair" else None
@@ -399,7 +400,7 @@ def _map_test(node: Node | None, source: bytes) -> int | None:
     return int(said) if left is not None and left.type == "number" and said.isdigit() and _attribute(right, source, "CurrentMap") else None
 
 
-def _minion_heal(root: Node, source: bytes) -> dict[str, Any]:
+def _minion_heal(root: Node, source: bytes) -> dict[str, Json]:
     for one in occurrences(root, source, Literal("CurrentMap")):
         test = one.parent.parent.parent if one.parent is not None and one.parent.parent is not None else None
         map_at = _map_test(test, source)
@@ -482,7 +483,7 @@ def _round_ends(root: Node, source: bytes) -> int:
     raise FactNotFound("round: no hit ends a minigame")
 
 
-def _splices(root: Node, source: bytes, start: int, end: int) -> list[dict[str, Any]]:
+def _splices(root: Node, source: bytes, start: int, end: int) -> list[dict[str, Json]]:
     """Each ``x._DummyList3.push("item"), x._DummyList3.push(n)`` in the handler, with the tests just before it."""
     pushes = [one for one in occurrences(root, source, Name("_DummyList3")) if start <= one.start_byte < end]
     splices = [one.start_byte for one in occurrences(root, source, Name("splice")) if start <= one.start_byte < end]
@@ -508,12 +509,12 @@ def _splices(root: Node, source: bytes, start: int, end: int) -> list[dict[str, 
         merit = next((found for node in reversed(tests) for wanted in MERITS
                       if (found := read_on(wanted[0], node, wanted[1])) is not None), None)
         below = next((found for node in reversed(tests) if (found := read_on(BELOW[0], node, BELOW[1])) is not None), None)
-        record: dict[str, Any] = {"item": str(literal(given[0], source)), "quantity": following}
+        record: dict[str, Json] = {"item": str(literal(given[0], source)), "quantity": following}
         if merit is not None:
-            record["merit"] = {"world": merit["world"], "index": merit["index"], "per": float(merit["per"]),
-                               "offset": float(merit.get("offset", 0.0))}
+            record["merit"] = {"world": merit["world"], "index": merit["index"], "per": decimal(merit["per"]),
+                               "offset": decimal(merit.get("offset", 0.0))}
         if below is not None:
-            record["below"] = {"counter": below["counter"], "limit": float(below["limit"])}
+            record["below"] = {"counter": below["counter"], "limit": decimal(below["limit"])}
         out.append(record)
     return out
 
@@ -547,7 +548,7 @@ def _statement_of(node: Node) -> Node:
     return node
 
 
-def _kills(root: Node, source: bytes) -> list[dict[str, Any]]:
+def _kills(root: Node, source: bytes) -> list[dict[str, Json]]:
     marks = []
     for one in occurrences(root, source, Name("DummyText3")):
         member = one.parent
@@ -566,7 +567,7 @@ def _kills(root: Node, source: bytes) -> list[dict[str, Any]]:
         else:
             groups.append([mark])
     lengths = sorted(one.end_byte for one in occurrences(root, source, Name("_DummyList")) if _counted(one, source))
-    kills = []
+    kills: list[dict[str, Json]] = []
     for group in groups:
         start = group[0][0]
         end = next((at for at in lengths if at > start), -1)
@@ -575,7 +576,7 @@ def _kills(root: Node, source: bytes) -> list[dict[str, Any]]:
         splices = _splices(root, source, start, end) if end >= 0 else []
         if end < 0 or not rolls or not splices:
             raise FactNotFound(f"kill: the handler for {group[0][1]} is not the shape it was")
-        kills.append({"monsters": [key for _, key in group], "rolls": rolls, "splices": splices})
+        kills.append({"monsters": [key for _, key in group], "rolls": rolls, "splices": [*splices]})
     if len(kills) < 2:
         raise FactNotFound(f"kill: {len(kills)} boss kill handlers")
     return kills
@@ -610,8 +611,8 @@ def _rolls_once(one: Node, source: bytes) -> bool:
     return _block_called(call, source, "GenerateMonsterDrops") and bool(given) and text_or_blank(given[0], source) == "1"
 
 
-def _spawns(root: Node, source: bytes) -> list[dict[str, Any]]:
-    spawns: dict[str, dict[str, Any]] = {}
+def _spawns(root: Node, source: bytes) -> list[dict[str, Json]]:
+    spawns: dict[str, dict[str, Json]] = {}
     creates = [one for one in occurrences(root, source, Name("_customBlock_CreateMonster"))
                if _block_called(one.parent.parent if one.parent is not None else None, source, "CreateMonster")]
     for limit in _spawn_limits(root, source):
@@ -625,7 +626,7 @@ def _spawns(root: Node, source: bytes) -> list[dict[str, Any]]:
         if read is None:
             continue
         monster = str(literal(given[0], source))
-        one = {"monster": monster, "counter": read["counter"], "offset": float(read["offset"]),
+        one = {"monster": monster, "counter": read["counter"], "offset": decimal(read["offset"]),
                "power": read["power"], "cap": read["cap"]}
         held = spawns.setdefault(monster, one)
         if held != one:
@@ -658,12 +659,12 @@ def _spawn_limits(root: Node, source: bytes) -> list[Node]:
 
 def _read(root: Node, source: bytes) -> Record:
     fights = _fights(root, source)
-    formula = next(one["health"] for one in fights["fights"] if one["health"]["kind"] == "showdowns")
+    formula = next(table(table(one)["health"]) for one in entries(fights, "fights") if table(table(one)["health"])["kind"] == "showdowns")
     return {
         **fights,
-        "emperor_hit": _emperor_hit(root, source, formula["thingy"]),
+        "emperor_hit": _emperor_hit(root, source, dug(formula["thingy"], str)),
         "minion_heal": _minion_heal(root, source),
         "round_ends_on_map": _round_ends(root, source),
-        "kills": _kills(root, source),
-        "spawns": _spawns(root, source),
+        "kills": [*_kills(root, source)],
+        "spawns": [*_spawns(root, source)],
     }

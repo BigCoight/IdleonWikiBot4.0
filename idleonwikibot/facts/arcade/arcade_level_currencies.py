@@ -10,12 +10,12 @@ the gold balls).
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.values import rows, whole
 from idleonwikibot.models._core.base import Model
 
 #: A price paid from one counter at one level, written as a branch or a guard.
@@ -28,18 +28,20 @@ PATTERNS = (
 HOLES = {"level": Int(), "currency": Int()}
 
 
-def _record(found: list[dict[str, Any]]) -> Record:
+def _record(read: Json) -> Record:
     """The counter each level is paid from, and the one every other level is.
 
     Raises:
         FactNotFound: No level-guarded price, or not exactly one counter
             tested with no level.
     """
-    steps = {int(one["level"]): int(one["currency"]) for one in found if "level" in one}
-    base = {int(one["currency"]) for one in found if "level" not in one} - set(steps.values())
+    found = rows(read)
+    steps = {whole(one, "level"): whole(one, "currency") for one in found if "level" in one}
+    base = {whole(one, "currency") for one in found if "level" not in one} - set(steps.values())
     if not steps or len(base) != 1:
         raise FactNotFound(f"the arcade's buy code names levels {steps} and base counters {sorted(base)}")
-    return {"base": base.pop(), "steps": {str(level): currency for level, currency in sorted(steps.items())}}
+    ordered: dict[str, Json] = {str(level): currency for level, currency in sorted(steps.items())}
+    return {"base": base.pop(), "steps": ordered}
 
 
 class ArcadeLevelCurrenciesRecord(Model):

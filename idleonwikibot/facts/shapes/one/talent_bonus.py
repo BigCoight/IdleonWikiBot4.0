@@ -36,9 +36,11 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number
 from idleonwikibot.facts.shapes.links import read_on
+from idleonwikibot.facts.shapes.values import dug, number, whole
 
 
 @dataclass(frozen=True, eq=False)
@@ -136,7 +138,7 @@ def _read(node: Node) -> tuple[int, int] | None:
     for _, wanted in READS:
         found = read_on(wanted, tree, {"bonus": COUNT, "talent": COUNT})
         if found is not None:
-            return found["talent"], found["bonus"]
+            return dug(found["talent"], int), dug(found["bonus"], int)
     return None
 
 
@@ -150,8 +152,8 @@ def _reads(root: Node, source: bytes) -> dict[tuple[int, int], list[Node]]:
     return found
 
 
-def _bounds(root: Node, source: bytes) -> tuple[dict[str, list[Record]], list[str]]:
-    kept: dict[str, list[Record]] = defaultdict(list)
+def _bounds(root: Node, source: bytes) -> tuple[dict[str, Json], list[str]]:
+    kept: defaultdict[str, list[Json]] = defaultdict(list)
     partial: list[str] = []
     for (talent, bonus), reads in sorted(_reads(root, source).items()):
         # A read only tested (``0 < bonus``) takes no value, so it neither bounds nor frees the bonus.
@@ -161,15 +163,18 @@ def _bounds(root: Node, source: bytes) -> tuple[dict[str, list[Record]], list[st
         if bounds == {None}:
             continue
         if len(bounds) == 1:
-            kind, value = next(iter(bounds))  # type: ignore[misc]
+            only = next(iter(bounds))
+            if only is None:
+                continue
+            kind, value = only
             kept[str(talent)].append({"bonus": bonus, kind: value})
         else:
             partial.append(f"{talent}:{bonus}")
-    return dict(kept), partial
+    return {**kept}, partial
 
 
-def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
-    found: dict[str, list[Record]] = defaultdict(list)
+def _buffs(root: Node, source: bytes) -> tuple[dict[str, Json], list[str]]:
+    found: defaultdict[str, list[Json]] = defaultdict(list)
     for call in _called(root, source, BUFF):
         args = nodes.field(call, "arguments").named_children
         talent = _number(args[0], source) if len(args) == 2 else None
@@ -179,7 +184,7 @@ def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
         own = _read(unwrapped(args[1]))
         raised = read_on(RAISED, canonical_of(args[1]), {"seconds": Number(), "bonus": COUNT, "talent": COUNT})
         if seconds is not None:
-            read: Record = {"seconds": seconds}
+            read: Json = {"seconds": seconds}
         elif own is not None and own[0] == int(talent):
             read = {"bonus": own[1]}
         elif raised is not None:
@@ -192,9 +197,9 @@ def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
             sorted(key for key, reads in found.items() if len(reads) > 1))
 
 
-def _chain(node: Node, source: bytes) -> list[Record] | None:
+def _chain(node: Node, source: bytes) -> list[Json] | None:
     """A chain of ``p > c.randomFloat() ? Cast(a) : ...`` as each attack and its chance."""
-    out: list[Record] = []
+    out: list[Json] = []
     left = 1.0
     node = unwrapped(node)
     while node.type == "ternary_expression":
@@ -204,10 +209,11 @@ def _chain(node: Node, source: bytes) -> list[Record] | None:
         drawn = read_on(DRAW, canonical_of(test), {"chance": Number()})
         if drawn is None:
             return None
-        chance = drawn["chance"]
+        drawn_chance = drawn["chance"]
         cast = _cast(nodes.field(node, "consequence"))
-        if chance is None or cast is None:
+        if drawn_chance is None or cast is None:
             return None
+        chance = number(drawn_chance)
         out.append({"talent": cast, "chance": round(left * chance, 6)})
         left *= 1 - chance
         node = unwrapped(nodes.field(node, "alternative"))
@@ -224,12 +230,12 @@ def _cast(node: Node | None) -> int | None:
     for one in sorted(canonical_of(node).walk(), key=lambda one: one.start):
         found = read_on(CAST, one, {"talent": COUNT}) if one.kind == "call" else None
         if found is not None:
-            return int(found["talent"])
+            return whole(found["talent"])
     return None
 
 
-def _casts(root: Node, source: bytes) -> dict[str, list[Record]]:
-    found: dict[str, list[Record]] = {}
+def _casts(root: Node, source: bytes) -> dict[str, Json]:
+    found: dict[str, Json] = {}
     for one in matches(root, IFS):
         test = one["test"]
         if text_of(nodes.field(test, "operator"), source) != "==":
@@ -241,8 +247,8 @@ def _casts(root: Node, source: bytes) -> dict[str, list[Record]]:
         while body.type == "sequence_expression" and body.named_children:
             body = body.named_children[0]
         chain = _chain(body, source) if talent is not None else None
-        if chain:
-            found[str(int(talent))] = chain  # type: ignore[arg-type]
+        if chain and talent is not None:
+            found[str(int(talent))] = chain
     return found
 
 
@@ -252,4 +258,4 @@ def _read_record(root: Node, source: bytes) -> Record:
     casts = _casts(root, source)
     if not bounds or not buffs or not casts:
         raise FactNotFound(f"bounds {len(bounds)}, buffs {len(buffs)}, casts {len(casts)}: one kind is missing")
-    return {"bounds": bounds, "partial": partial, "buffs": buffs, "mixed_buffs": mixed, "casts": casts}
+    return {"bounds": bounds, "partial": [*partial], "buffs": buffs, "mixed_buffs": [*mixed], "casts": casts}

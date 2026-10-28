@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number
-from idleonwikibot.facts.shapes.pattern import is_hole, lone_term, matches, pattern
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Int, Number
+from idleonwikibot.facts.shapes.pattern import hold, is_hole, lone_term, matches, pattern
 
 
 def number_of(node: Canon) -> float | None:
@@ -32,9 +32,10 @@ def number_of(node: Canon) -> float | None:
     return None
 
 
-def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any] | None:
+def read_on(wanted: str, node: Canon, holes: Mapping[str, HoleType]) -> dict[str, Json] | None:
     """The holes of the pattern ``wanted`` matched on ``node`` itself, or None
-    where it does not match or a hole does not read."""
+    where it does not match or a hole does not read; the match's locals hold
+    for the rest of the reading (:func:`~facts.shapes.pattern.hold`)."""
     tree = pattern(wanted)
     if _cannot_match(tree, node):
         return None
@@ -45,6 +46,7 @@ def read_on(wanted: str, node: Canon, holes: Mapping[str, Any]) -> dict[str, Any
             continue
         for name, value in found.items():
             log(binding[name], value)
+        hold(binding)
         return found
     return None
 
@@ -101,23 +103,23 @@ def keyed_links(node: Canon) -> tuple[list[tuple[int, list[float]]], Canon]:
     return links, node
 
 
-def merged(links: list[tuple[int, list[float]]], by_kind: bool = True) -> dict[str, list[float]]:
+def merged(links: list[tuple[int, list[float]]], by_kind: bool = True) -> dict[str, Json]:
     """The numbers each kind is given for, every link of a kind merged: by kind,
     or in the order the code first gives each kind."""
     listed: dict[int, set[float]] = {}
     for kind, values in links:
         listed.setdefault(kind, set()).update(values)
     ordered = sorted(listed.items()) if by_kind else list(listed.items())
-    return {str(kind): sorted(values) for kind, values in ordered}
+    return {str(kind): [*sorted(values)] for kind, values in ordered}
 
 
-def kind_rule(chain: Canon) -> dict[str, Any] | None:
+def kind_rule(chain: Canon) -> dict[str, Json] | None:
     """A rule giving a kind by a number: ``listed`` numbers per kind, then each
     of ``ranges`` (``n >= start ? min(floor(n / per) % modulo, most)``), then the
     number ``otherwise``; None where the chain is another shape."""
     links, node = keyed_links(chain)
-    ranges = []
-    holes = {"start": Number(), "per": Number(), "modulo": Int(), "most": Int()}
+    ranges: list[Json] = []
+    holes: dict[str, HoleType] = {"start": Number(), "per": Number(), "modulo": Int(), "most": Int()}
     while node.kind == "ternary" and len(node.children) == 3:
         test, arm, rest = node.children
         start = read_on("$_ >= $start", test, holes)
@@ -154,7 +156,7 @@ class KindRule:
     """A hole: :func:`kind_rule` of its code, which must list numbers per kind
     and give ranges."""
 
-    def read(self, node: Canon) -> dict[str, Any]:
+    def read(self, node: Canon) -> dict[str, Json]:
         rule = kind_rule(node)
         if rule is None or not rule["listed"] or not rule["ranges"]:
             raise HoleRefused(f"`{text(node)[:60]}` is no rule giving a kind by a number")
@@ -167,12 +169,16 @@ class KindRule:
 @dataclass(frozen=True, slots=True)
 class Listed:
     """A hole: the links ``subject == n || ... ? kind : rest`` from its code,
-    merged (:func:`keyed_links`, :func:`merged`)."""
+    merged (:func:`keyed_links`, :func:`merged`); with ``by_number``, each
+    number tested as a whole number, by the kind it is given."""
 
     by_kind: bool = True
+    by_number: bool = False
 
-    def read(self, node: Canon) -> dict[str, list[float]]:
+    def read(self, node: Canon) -> dict[str, Json]:
         links, _rest = keyed_links(node)
+        if self.by_number:
+            return {str(int(number)): kind for kind, numbers in links for number in numbers}
         return merged(links, by_kind=self.by_kind)
 
     def describe(self) -> str:

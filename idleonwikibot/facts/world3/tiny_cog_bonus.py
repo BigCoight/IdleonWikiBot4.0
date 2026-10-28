@@ -12,22 +12,22 @@ three labels, each kind's.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import RulesRead
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.composite import Strings
 from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, entries, table
 
 
-def _record(parts: dict[str, Any]) -> Record:
+def _record(parts: dict[str, Json]) -> Record:
     """``{"block": "ResearchStuff", "rules": {"SmallCogBonus": ...}, "labels": [...]}``."""
     return {
-        **parts["rules"],
-        "labels": [one.replace("_", " ").strip() for one in parts["labels"]["labels"]],
+        **table(parts, "rules"),
+        "labels": [dug(one, str).replace("_", " ").strip() for one in entries(parts, "labels", "labels")],
     }
 
 
