@@ -1,0 +1,46 @@
+"""A rule on a repository's row, named, never restated: the writer and the page's range run it."""
+
+from __future__ import annotations
+
+from idleonwikibot.models._core.base import Model
+
+
+class RulePrice(Model):
+    """A row's rule, written by the formula writer as a calculator formula in the page's input.
+
+    The rule is named, not held: the fact by its name and the branch, with the row's arguments, so a
+    change to the rule shows on the rule, not on every row. Every term it reads comes from the build,
+    the fresh-account profile and the rules it calls (``context/decisions/rule-environment.md``).
+    """
+
+    fact: str
+    rule: str
+    arguments: list[float | str]
+    #: The page's input the formula is written in (``L``, ``gambitPoints``).
+    input: str
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"
+
+
+class RuleStep(Model):
+    """A row's rule run with one save slot at a step (the well's opals bought, a villager's level).
+
+    How far a page lists the steps is the page's; the repository holds only the rule and the slot.
+    """
+
+    fact: str
+    rule: str
+    arguments: list[float | str]
+    #: The save slot a step sets: its attribute, and the numbers into it (a path names every slot under it).
+    slot_attribute: str
+    slot_path: list[int]
+    #: How the screen draws the figure: the game's own ``Math`` call, by name.
+    shown: str | None = None
+
+    class Meta:
+        #: Where the step goes, not what the game gives a player.
+        hide = ("slot_attribute", "slot_path")
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"

@@ -17,13 +17,6 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from idleonwikibot.core.text import snake
-from idleonwikibot.core.wiki.draft_rows import (
-    row_name,
-    row_source,
-    view_name,
-    view_source,
-)
 from idleonwikibot.core.wiki.draft_schema import TABLE, Option, options_of
 from idleonwikibot.core.wiki.subject_draft import (
     ColumnDraft,
@@ -119,8 +112,8 @@ def part_source(draft: ColumnDraft) -> str:
     return f"col.{draft.kind}({head}, {py(path)}{kw})"
 
 
-def table_source(subject: str, table: TableDraft) -> str:
-    """One table's declaration as the subject's module writes it: over its View, with its row model."""
+def table_source(table: TableDraft, repo: type) -> str:
+    """One table's declaration as the subject's module writes it: over its repository's rows, as they stand."""
     known = table_options(table, table.name)
     options = "".join(f", {name}={source_of(known[name], value)}" for name, value in table.options.items())
     lines = []
@@ -132,7 +125,7 @@ def table_source(subject: str, table: TableDraft) -> str:
         lines.append(f"            {part_source(one)},")
     columns = "\n".join(lines)
     return (f"    {table.name} = Table(\n"
-            f"        {view_name(subject, table.name)}, row={row_name(subject, table.name)}, key={py(table.key)}{options},\n"
+            f"        {repo.__name__}, key={py(table.key)}{options},\n"
             f"        columns=[\n{columns}\n        ],\n    )")
 
 
@@ -145,38 +138,24 @@ def records_used(draft: SubjectDraft) -> list[str]:
 
 
 def module_source(draft: SubjectDraft, docstring: str, class_doc: str) -> str:
-    """The subject's module: its row models at the top, then its tables over its Views.
+    """The subject's module: its tables, each over its repository.
 
     Raises:
         ValueError: As :func:`subject_class`, so nothing is written that would not build.
     """
     subject_class(draft)
     repos = draft.repositories()
-    rows = [row_source(draft.name, table.name, repo.model_class()) for table, repo in zip(draft.tables, repos, strict=True)]
-    imports = {line for _text, needed in rows for line in needed} | {"from idleonwikibot.core.wiki.row import Row"}
-    imports.add(f"from {views_module(draft.name)} import {', '.join(view_name(draft.name, t.name) for t in draft.tables)}")
+    imports = {f"from {repo.__module__} import {repo.__name__}" for repo in repos}
     helpers = records_used(draft)
     if helpers:
         imports.add(f"from idleonwikibot.core.wiki.table import {', '.join(helpers)}")
-    body = "\n\n".join(table_source(draft.name, table) for table in draft.tables)
-    written_rows = "\n\n".join(text for text, _needed in rows)
+    body = "\n\n".join(table_source(table, repo) for table, repo in zip(draft.tables, repos, strict=True))
     return (f'"""{docstring}\n"""\n\nfrom __future__ import annotations\n\n'
             "from idleonwikibot.core.wiki import columns as col\n"
             "from idleonwikibot.core.wiki.subject import Subject, Table\n"
             + "\n".join(sorted(imports))
-            + f'\n\n\n{written_rows}\n\nclass {draft.name}(Subject):\n    """{class_doc}"""\n\n{body}\n')
-
-
-def views_module(subject: str) -> str:
-    """Where a drafted subject's Views are written: ``idleonwikibot.repos.<subject>_page_views``."""
-    return f"idleonwikibot.repos.{snake(subject)}_page_views"
-
-
-def views_source(draft: SubjectDraft) -> str:
-    """The drafted subject's View module."""
-    pairs = [(table.name, repo) for table, repo in zip(draft.tables, draft.repositories(), strict=True)]
-    return view_source(draft.name, pairs)
+            + f'\n\n\nclass {draft.name}(Subject):\n    """{class_doc}"""\n\n{body}\n')
 
 
 __all__ = ["module_source", "part_source", "py", "reader_source", "records_used", "repo_reference",
-           "source_of", "table_source", "views_module", "views_source"]
+           "source_of", "table_source"]

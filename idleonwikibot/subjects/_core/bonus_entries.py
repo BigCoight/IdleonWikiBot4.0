@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
-from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.curves import Figure, fitted_curve
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
@@ -132,11 +132,11 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         field, _, value = system.mark_where.partition("=")
         marked = not system.mark_where or str(_field(row, field, bonus.slot)) == value
         if made is not None and marked and system.mark == "}":
-            entry["secondCurve"] = made
+            entry["secondCurve"] = made.published()
         elif made is not None:
-            entry["curve"] = made
-            if made.get("kind") in GROWTH:
-                entry["growth"] = GROWTH[made["kind"]]
+            entry["curve"] = made.published()
+            if made.kind in GROWTH:
+                entry["growth"] = GROWTH[made.kind]
         if system.brace and marked:
             entry["brace"] = system.brace
         tiers = [_number(_field(row, one.strip(), bonus.slot)) for one in system.tiers.split(",") if one.strip()]
@@ -150,20 +150,20 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if system.second:
             other = row_curve(System(system.repository, system.system, curve=system.second), row, bonus.slot)
             if other is not None:
-                entry["secondCurve"] = other
+                entry["secondCurve"] = other.published()
         held = _field(row, system.marks, bonus.slot) if system.marks else None
         if isinstance(held, dict):
             drawn_marks = {mark: one_mark for mark, one in held.items()
-                           if isinstance(one, dict) and (one_mark := fitted_curve(LevelCurve.model_validate(one)))}
+                           if isinstance(one, dict) and (one_mark := _published(LevelCurve.model_validate(one)))}
             if drawn_marks:
                 entry["marks"] = drawn_marks
         dollar = _field(row, system.dollar, bonus.slot) if system.dollar else None
         if isinstance(dollar, dict) and "kind" in dollar:
-            drawn_dollar = fitted_curve(LevelCurve.model_validate(dollar))
+            drawn_dollar = _published(LevelCurve.model_validate(dollar))
             if drawn_dollar is not None:
                 entry["dollarCurve"] = drawn_dollar
-        entry.update(fill_curves(source, bonus.repository, row,
-                                  places.get(bonus.repository, {}).get(bonus.key, 0), fills))
+        entry.update({mark: one.published() for mark, one in fill_curves(source, bonus.repository, row,
+                                  places.get(bonus.repository, {}).get(bonus.key, 0), fills).items()})
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
@@ -268,3 +268,7 @@ def _told_apart(base: str, group: list[BonusKey], feeds: dict[BonusKey, list[str
     return names
 
 
+def _published(found: LevelCurve) -> dict[str, str | Figure] | None:
+    """A curve as the Bonuses page carries it, or None where the page cannot draw it."""
+    drawn = fitted_curve(found)
+    return None if drawn is None else drawn.published()

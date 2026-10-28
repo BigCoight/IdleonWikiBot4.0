@@ -1,11 +1,11 @@
-"""Where a subject module departs from the shape every subject takes (`.claude/rules/subjects.md`).
+"""Where a subject module departs from the shape every subject takes (`context/decisions/subject-pipeline.md`).
 
-A subject declares its tables, one line each (``Table(<View or repository>, row=<Row>, key=...)``),
-over typed row models at the top of its file; joins, grouping, totals and game maths live in its
-Views, and validation in repositories and override claims. Read from each module's syntax tree:
+A subject declares its tables over repositories, one line each (``Table(<repository>, key=...)``), each
+publishing its repository's row as it stands; joins, grouping, totals and game maths live in the
+repositories, and validation in repositories and override claims. Read from each module's syntax tree
+(the further shortcuts are :mod:`core.tools.checks.shortcuts`'):
 
 - ``string rows``: a table drawn from a method named by a string;
-- ``no row model``: a ``Table`` with no ``row=``;
 - ``Any``: an ``Any`` in a row model's fields;
 - ``validation``: ``needs(``, ``FactMissing``, ``raise``, or a raw ``load(`` of an override;
 - ``cast``: an ``int(`` or ``float(`` call;
@@ -52,7 +52,6 @@ def departures(source: str) -> Counter[str]:
             if called == "Table":
                 rows_arg = node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == "rows"), None)
                 found["string rows"] += isinstance(rows_arg, ast.Constant) and isinstance(rows_arg.value, str)
-                found["no row model"] += not any(k.arg == "row" for k in node.keywords)
             elif isinstance(node.func, ast.Name) and called in VALIDATION_CALLS:
                 found["validation"] += 1
             elif isinstance(node.func, ast.Name) and called in CASTS:

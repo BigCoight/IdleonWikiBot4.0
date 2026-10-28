@@ -45,22 +45,28 @@ from collections.abc import Callable
 from types import ModuleType
 from typing import Any, ClassVar
 
+from pydantic import BaseModel
+
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_table
+from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
+from idleonwikibot.core.wiki.row import Shown, published
+from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
 from idleonwikibot.core.wiki.subject_values import (
     expanded,
-    published_value,
 )
 from idleonwikibot.core.wiki.table import (
     AtLevel,
     Board,
     Group,
     Highlight,
-    Keyed,
     LevelBox,
     Notes,
     PageInput,
@@ -69,25 +75,6 @@ from idleonwikibot.core.wiki.table import (
     Tabs,
 )
 from idleonwikibot.repos._core.places import Place
-
-
-class FactMissing(LookupError):
-    """A page cannot be built because a code fact (or a rule) it needs is missing from the build.
-
-    The page is refused and named, and every other page still builds; nothing is built
-    from a missing fact, and the message says which one and how to read it.
-    """
-
-
-def needs[T](value: T | None, what: str) -> T:
-    """``value``, or ``FactMissing`` naming ``what`` when the build holds none (None or an empty list).
-
-    Raises:
-        FactMissing: Naming the fact. Never ``assert``: a missing fact skips its own pages only.
-    """
-    if value is None or (isinstance(value, (list, tuple, dict, set)) and not value):
-        raise FactMissing(f"{what} is missing from this build: run extract --facts-only")
-    return value
 
 
 class Subject(_Checks):
@@ -163,14 +150,11 @@ class Subject(_Checks):
         return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
                 if isinstance(value, Keyed)}
 
-    def keyed_rows(self, keyed: Keyed) -> dict[str, Any]:
-        """A keyed map's rows by their key, each published without it."""
-        out: dict[str, Any] = {}
-        for _key, one in self.source.repo(keyed.rows).items():
-            published = keyed.row.of(one, self.source).published(self.source.item_name)
-            key = str(published.pop(keyed.key))
-            out[key] = {name: published_value(value) for name, value in published.items()}
-        return out
+    @classmethod
+    def page_values(cls) -> dict[str, Values]:
+        """Every block of page values the subject declares, in the order written."""
+        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+                if isinstance(value, Values)}
 
     def module_keys(self) -> dict[str, Any]:
         """Keys a module of the subject's own reads from the same page; none by default."""
@@ -179,9 +163,11 @@ class Subject(_Checks):
     def payload(self) -> dict[str, Any]:
         """The data page's content."""
         out: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
-        out |= {name: self.keyed_rows(keyed) for name, keyed in self.keyed().items()}
+        out |= {name: keyed.published(self.source) for name, keyed in self.keyed().items()}
         out |= self.module_keys()
         declared = {name: self.declare(name, table) for name, table in self.tables().items()}
+        if self.page_values():
+            declared["values"] = values_table(self.source, self.page_values())
         if declared:
             out["_tables"] = declared
         return out
@@ -189,7 +175,7 @@ class Subject(_Checks):
     def page(self) -> DataPage:
         return DataPage(
             title=self.title(),
-            text=json.dumps(self.payload(), ensure_ascii=False, indent=1) + "\n",
+            text=json.dumps(self.payload(), ensure_ascii=False, indent=1, default=_typed) + "\n",
             content_model=JSON_MODEL,
             filename=f"{self.wiki_name()}-data.json",
         )
@@ -221,12 +207,26 @@ class Subject(_Checks):
         """
         if isinstance(table.rows, str):
             return list(getattr(self, table.rows)())
-        rows = [one for _key, one in self.source.repo(table.rows).items()]
+        source = table.rows
+        if isinstance(table, Table) and table.declared_rows() or isinstance(source, Sampled):
+            return self.declared_rows(table, source)
+        rows = [one for _key, one in self.source.repo(source).items()]
         if isinstance(table, Table) and table.row is not None:
             # A column table's columns read the row's own fields; a data-only table's rows are published.
             made = [table.row.of(one, self.source) for one in rows]
             return made if table.columns else [one.published(self.source.item_name) for one in made]
         return rows
+
+    def declared_rows(self, table: Table | Board, source: type | Sampled) -> list[BaseModel | dict[str, Json]]:
+        """A declared source's rows (:func:`core.wiki.blocks.rows_from`): published as they stand for a
+        data-only table, through a `Shown` row where one is named; a column table's rows as models."""
+        if not isinstance(table, Table):
+            return [*rows_from(self.source, source)]
+        found = rows_from(self.source, source, table.where, table.order)
+        if table.columns:
+            return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
+        shown = table.row if isinstance(table.row, type) and issubclass(table.row, Shown) else None
+        return [table.renamed(published(one, shown, self.source)) for one in found]
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:
@@ -246,7 +246,12 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     return sorted(found, key=lambda one: one.title())
 
 
-__all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
-           "Tabs", "discover", "expanded"]
+__all__ = ["AtLevel", "Board", "FactMissing", "Group", "Highlight", "Keyed", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
+           "Tabs", "Values", "discover", "expanded", "needs"]
 
 
+def _typed(value: object) -> object:
+    """A typed value a module key holds, as the data page carries it: a curve as its data."""
+    if isinstance(value, PerLevel):
+        return value.published()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

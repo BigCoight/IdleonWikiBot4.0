@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
 import tree_sitter_javascript
 from tree_sitter import Language, Node, Parser, Tree
@@ -34,6 +35,13 @@ from tree_sitter import Language, Node, Parser, Tree
 from idleonwikibot.core.extract import nodes
 
 JAVASCRIPT = Language(tree_sitter_javascript.language())
+
+
+class Rooted(Protocol):
+    """A parse tree's root, as the definition finders read it: a ``Tree``, or a node's own root."""
+
+    @property
+    def root_node(self) -> Node: ...
 
 
 @dataclass(frozen=True)
@@ -75,7 +83,7 @@ def _parameter_names(node: Node) -> tuple[str, ...]:
     )
 
 
-def find_definitions(tree: Tree) -> list[Definition]:
+def find_definitions(tree: Rooted) -> list[Definition]:
     """Every ``owner.name = function`` assignment, in the code's order.
 
     Found by a query rather than a walk in Python: four times faster on the
@@ -118,7 +126,7 @@ def _as_definition(node: Node) -> Definition | None:
     )
 
 
-def find_property_definitions(tree: Tree) -> list[Definition]:
+def find_property_definitions(tree: Rooted) -> list[Definition]:
     """Every ``name: function (...) { body }`` the bundle writes as a property.
 
     The other half of the inventory. The game's event handlers reach the bundle

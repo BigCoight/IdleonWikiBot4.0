@@ -17,7 +17,8 @@ The join is declared, never written by hand:
   as the primary's key through a template (``"Bonus {}"``) or as the primary's
   position (``to="position"``). ``where`` keeps the source rows of one kind;
   ``drop`` leaves out fields that only repeat the key; ``rename`` names a
-  field another source also holds.
+  field another source also holds; ``into`` holds the source's row whole under
+  one field (a priced rule as one column: ``Join(FountainPriceRepo, into="cost")``).
 
 A table holding one row for the whole system (a shop's level steps) is not one
 row per thing and is never joined: it stays its own repository.
@@ -71,9 +72,13 @@ class Join:
     drop: tuple[str, ...] = ()
     #: Source field -> its name in the combined row, for a name another source holds.
     rename: Mapping[str, str] = field(default_factory=dict)
+    #: The field the source's row is held under whole, in place of its fields one by one.
+    into: str | None = None
 
     def fields(self) -> tuple[str, ...]:
-        """The source model's fields the combined row takes, under their source names."""
+        """The source model's fields the combined row takes, under their source names; none where it is held whole."""
+        if self.into is not None:
+            return ()
         model = self.source.model_class()
         return tuple(name for name in model.model_fields if name not in self.drop)
 
@@ -176,6 +181,8 @@ class Combined[M: Model](Repository[M]):
             for one, rows in zip(self.joins, joined, strict=True):
                 found = rows.get(key) if key is not None else None
                 values.update({one.named(name): getattr(found, name, None) for name in one.fields()})
+                if one.into is not None:
+                    values[one.into] = found
             combined = typing.cast(M, model.model_validate(values))
             self._parts[id(combined)] = {
                 self.primary: row,
@@ -261,6 +268,11 @@ def combined_model(combined: type[Combined[Any]]) -> type[Model]:
             held[target] = one.source.__name__
             info = model.model_fields[name]
             extra[target] = (typing.cast(Any, info.annotation) | None, None)
+        if one.into is not None:
+            if one.into in held:
+                raise TypeError(f"{combined.__name__}: {one.source.__name__} is held as {one.into}, which {held[one.into]} also holds")
+            held[one.into] = one.source.__name__
+            extra[one.into] = (model | None, None)
     made: type[Model] = create_model(
         f"{combined.__name__}Row",
         __base__=base,
@@ -315,6 +327,8 @@ def recompose(keyed: Mapping[str, Any], combined: tuple[type[Combined[Any]], ...
                 row.update(
                     {exported_name(combined_model_, one.named(name)): read(found, name) for name in one.fields()}
                 )
+                if one.into is not None:
+                    row[exported_name(combined_model_, one.into)] = under.get(key)
         out[target] = rows
     return out
 

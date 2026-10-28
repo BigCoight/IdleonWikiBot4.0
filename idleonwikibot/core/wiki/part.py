@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, ClassVar
 
+from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.models._core.types import GameText, writes_as_integer
 
 
@@ -71,6 +72,8 @@ def said(value: Any) -> Any:
         return value
     if isinstance(value, float):
         return int(value) if writes_as_integer(value) else value
+    if isinstance(value, PerLevel):
+        return value.published()
     if isinstance(value, Mapping):
         return {str(key): said(one) for key, one in value.items()}
     if isinstance(value, (list, tuple)):

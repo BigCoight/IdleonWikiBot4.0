@@ -89,6 +89,7 @@ from tree_sitter import Node, Tree
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.locate import (
     Definition,
+    Rooted,
     find_definitions,
     find_property_definitions,
 )
@@ -595,7 +596,7 @@ def whole_function(definition: Definition) -> Branch:
     )
 
 
-def dispatch_by_function(tree: Tree, source: bytes) -> dict[str, Dispatch]:
+def dispatch_by_function(tree: Rooted, source: bytes) -> dict[str, Dispatch]:
     """Every logic function in the bundle the corpus can render, by short name.
 
     Three kinds reach the result. A function whose body dispatches on a string

@@ -10,6 +10,11 @@ index), and the export and the data pages are written there.
 
 A side's output is kept under ``<scratch>/<commit>/`` and reused by a later
 compare against the same commit and build.
+
+**Fast by default where it can be.** The build's code facts are taken from their histories
+(``facts-history``) wherever a history is of the commit's declaration, so the bundle is parsed
+only for a fact whose declaration changed. A compare of one subject builds that subject's pages
+alone, skipping the export: its pages are built from the same sections and repositories either way.
 """
 
 from __future__ import annotations
@@ -20,10 +25,16 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
+import time
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from idleonwikibot.core.extract.fact_history import VALUE_PARTS
+from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.paths import MAIN_CHECKOUT, REPO_ROOT
 
 #: The folders of one build's export a compare covers: the repositories, their
@@ -43,6 +54,9 @@ STEPS = "_steps.txt"
 
 #: Where the outputs are kept by default.
 SCRATCH = MAIN_CHECKOUT / "generated" / "compare"
+
+#: Where the facts' histories are read from: the main checkout's, which ``facts-history`` writes.
+HISTORIES = MAIN_CHECKOUT / "generated" / "facts" / "history"
 
 
 @dataclass
@@ -68,37 +82,87 @@ def resolve(commit: str, checkout: Path = REPO_ROOT) -> str:
     return _git(checkout, "rev-parse", "--verify", f"{commit}^{{commit}}").strip()
 
 
-def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = False) -> Path:
+def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = False, subject: str | None = None) -> Path:
     """The export of ``version`` built by ``commit``: ``<scratch>/<hash>/<version>``, built when absent.
 
-    With ``facts`` the build's code facts are reread by the commit's code first, kept apart as
-    ``<version>-facts``.
+    With ``facts`` the build's code facts are those the commit's declarations read, from their
+    histories where they hold them, kept apart as ``<version>-facts``. With ``subject`` only the
+    pages whose title names it are built, and no export (``<version>[-facts]-<subject>``).
 
     Raises:
         RuntimeError: When a step of the build fails; its output is in the message.
     """
     sha = resolve(commit)
-    out = scratch / sha / (f"{version}-facts" if facts else version)
+    name = f"{version}-facts" if facts else version
+    out = scratch / sha / (f"{name}-{subject.replace(' ', '_')}" if subject else name)
     if (out / "wiki" / "_pages.json").is_file():
         return out
     for left in (scratch / sha).glob("tree-*"):
         _discard(left)
     tree = scratch / sha / f"tree-{os.getpid()}"
-    _git(MAIN_CHECKOUT, "worktree", "add", "--detach", str(tree), sha)
+    _checkout(tree, sha)
     try:
         _seed(tree / "generated", version)
-        said = [_run(tree, "extract", "--version", version, "--facts-only")] if facts else []
-        said.append(_run(tree, "export", "--version", version, "--no-typescript", "--no-cache", strict=True))
-        said.append(_run(tree, "wiki-data", "--version", version))
+        said = [_facts(tree, version, scratch)] if facts else []
+        if subject is None:
+            said.append(_run(tree, "export", "--version", version, "--no-typescript", "--no-cache",
+                             "--archive-root", str(ARCHIVE), strict=True))
+        said.append(_run(tree, "wiki-data", "--version", version, "--archive-root", str(ARCHIVE),
+                         *(("--only", subject) if subject else ())))
         exported = tree / "generated" / "exported" / version
         if out.exists():
             shutil.rmtree(out)
-        for name in COMPARED:
-            shutil.copytree(exported / name, out / name)
+        for folder in ("wiki",) if subject else COMPARED:
+            shutil.copytree(exported / folder, out / folder)
         (out / STEPS).write_text("\n\n".join(said), encoding="utf-8")
     finally:
         _discard(tree)
     return out
+
+
+def _facts(tree: Path, version: str, scratch: Path) -> str:
+    """The build's code facts as the commit in ``tree`` declares them.
+
+    Kept per build under the digest of the code that decides a fact's value (``VALUE_PARTS``):
+    a commit whose facts code another compare already read takes its facts as they are. Otherwise
+    they are taken from their histories, the bundle read for the rest; a commit older than
+    ``--from-history`` reads them all from the bundle. Facts from an extract that did not exit 0
+    serve this compare only and are not kept.
+    """
+    section = tree / "generated" / "sections" / version / f"{FACTS_SECTION}.json"
+    kept = scratch / "facts" / version / code_digest(tree / "idleonwikibot", VALUE_PARTS) / section.name
+    if kept.is_file():
+        shutil.copy2(kept, section)
+        return f"$ facts kept for this facts code: {kept}"
+    try:
+        said = _run(tree, "extract", "--version", version, "--facts-only", "--from-history", str(HISTORIES),
+                    "--archive-root", str(ARCHIVE))
+    except RuntimeError as error:
+        if "--from-history" not in str(error):
+            raise
+        said = _run(tree, "extract", "--version", version, "--facts-only", "--archive-root", str(ARCHIVE))
+    if _clean(said):
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(section, kept)
+    return said
+
+
+def _clean(said: str) -> bool:
+    """Whether a step's output (as ``_run`` heads it) says the step exited 0."""
+    return "  (exit 0, " in said.splitlines()[0]
+
+
+#: The archive the steps read builds from: the main checkout's. A side's worktree leaves it out,
+#: three and a half gigabytes of bundles no step writes.
+ARCHIVE = MAIN_CHECKOUT / "archive"
+NOT_CHECKED_OUT = ("/archive/", "/archive-server/")
+
+
+def _checkout(tree: Path, sha: str) -> None:
+    """A worktree of ``sha`` at ``tree`` with everything but the archives checked out."""
+    _git(MAIN_CHECKOUT, "worktree", "add", "--no-checkout", "--detach", str(tree), sha)
+    _git(tree, "sparse-checkout", "set", "--no-cone", "/*", *(f"!{one}" for one in NOT_CHECKED_OUT))
+    _git(tree, "checkout", "--quiet", sha)
 
 
 def _discard(tree: Path) -> None:
@@ -114,6 +178,14 @@ def _discard(tree: Path) -> None:
     if tree.exists():
         raise RuntimeError(f"{tree} could not be deleted; close what holds it and run again")
     _git(MAIN_CHECKOUT, "worktree", "prune")
+
+
+def built_both(before: str, after: str, version: str, scratch: Path = SCRATCH, facts: bool = False,
+               subject: str | None = None) -> tuple[Path, Path]:
+    """:func:`built` for both commits, the two building at once."""
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        sides = [pool.submit(built, commit, version, scratch, facts, subject) for commit in (before, after)]
+        return sides[0].result(), sides[1].result()
 
 
 def compare(before: Path, after: Path) -> Difference:
@@ -151,10 +223,19 @@ def _seed(generated: Path, version: str) -> None:
         held = source / "exported" / version / name
         target = generated / "exported" / version / name
         if held.is_dir():
-            shutil.copytree(held, target)
+            # Linked, not copied: no step writes them, and the images alone are a hundred megabytes.
+            shutil.copytree(held, target, copy_function=_linked)
         elif held.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(held, target)
+
+
+def _linked(source: str, target: str) -> None:
+    """A hard link to ``source``, or a copy where the two folders cannot share one."""
+    try:
+        os.link(source, target)
+    except OSError:
+        shutil.copy2(source, target)
 
 
 def _run(tree: Path, *command: str, strict: bool = False) -> str:
@@ -164,15 +245,23 @@ def _run(tree: Path, *command: str, strict: bool = False) -> str:
     Raises:
         RuntimeError: When the step fails.
     """
+    started = time.monotonic()
     done = subprocess.run([sys.executable, "-m", "idleonwikibot", *command], cwd=tree,
                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    took = time.monotonic() - started
+    print(f"  {command[0]:<10} {took:6.1f}s  {tree.parent.name}", flush=True)
     if done.returncode not in ((0,) if strict else (0, 1)):
         raise RuntimeError(f"{' '.join(command)} exited {done.returncode}:\n{done.stdout[-4000:]}{done.stderr[-4000:]}")
-    return f"$ {' '.join(command)}  (exit {done.returncode})\n{done.stdout[-20000:]}{done.stderr[-4000:]}"
+    return f"$ {' '.join(command)}  (exit {done.returncode}, {took:.1f}s)\n{done.stdout[-20000:]}{done.stderr[-4000:]}"
+
+
+#: Two sides build at once; their worktrees are added and pruned one at a time.
+GIT_LOCK = threading.Lock()
 
 
 def _git(checkout: Path, *command: str, check: bool = True) -> str:
-    done = subprocess.run(["git", "-C", str(checkout), *command], capture_output=True, text=True, check=False)
+    with GIT_LOCK:
+        done = subprocess.run(["git", "-C", str(checkout), *command], capture_output=True, text=True, check=False)
     if done.returncode and check:
         raise RuntimeError(f"git {' '.join(command)}: {done.stderr.strip()}")
     return done.stdout

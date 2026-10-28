@@ -31,7 +31,7 @@ from typing import Any, Protocol
 
 from pydantic import ValidationError
 
-from idleonwikibot.core.wiki.curves import curve_text
+from idleonwikibot.core.wiki.curves import CURVES, curve_text, fitted_curve
 from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.values import reading
 from idleonwikibot.models._core.common.component import Component
@@ -273,7 +273,10 @@ def level_curve_said(curve: LevelCurve, names: Names) -> Subject:
     if curve.kind == "constant":
         return Subject(said=reading(curve.base))
     try:
-        said = curve_text(curve.model_dump())
+        drawn = fitted_curve(curve) if curve.kind in CURVES else None
+        if drawn is None:
+            raise ValueError(curve.kind)
+        said = curve_text(drawn)
     except ValueError:
         fields = ", ".join(f"{one} {reading(getattr(curve, one))}" for one in ("per", "base", "every", "x1", "x2"))
         return Subject(said=f"{curve.kind}: {fields}{f', rounded {curve.round}' if curve.round else ''}")

@@ -89,16 +89,10 @@ def _draft() -> SubjectDraft:
 
 
 def _written_class(draft: SubjectDraft, text: str) -> Any:
-    # The written imports name the repository's module and the View module; here the stand-in
-    # repository is handed to the View module, run as a module of its own, and its Views to the subject.
-    views = ModuleType(draft_source.views_module(draft.name))
-    views.__dict__["UpgradeRepo"] = REPO
-    sys.modules[views.__name__] = views
-    source = [one for one in draft_source.views_source(draft).split("\n") if "import UpgradeRepo" not in one]
-    exec(compile("\n".join(source), "written_views.py", "exec"), views.__dict__)
-    lines = [one for one in text.split("\n") if "import UpgradeRepo" not in one and views.__name__ not in one]
+    # The written module imports the repository by its module; here the stand-in is handed to it.
     written = ModuleType("written_subject")
-    written.__dict__.update({name: value for name, value in views.__dict__.items() if name.endswith("View")})
+    written.__dict__["UpgradeRepo"] = REPO
+    lines = [one for one in text.split("\n") if "import UpgradeRepo" not in one]
     sys.modules[written.__name__] = written
     exec(compile("\n".join(lines), "written.py", "exec"), written.__dict__)
     return written.__dict__[draft.name]

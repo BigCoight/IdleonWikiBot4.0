@@ -15,13 +15,49 @@ look like the game's.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models._core.base import Model
 
-__all__ = ["GameRule", "RuleBranch", "RuleRefused", "Rules"]
+__all__ = ["GameRule", "RuleBranch", "RuleCalls", "RuleReads", "RuleRefused", "Rules", "SaveSlot", "SectionPick"]
+
+
+class SectionPick(Model):
+    """A row of a section an argument picks: the section, and the indices before it (a number, or
+    another argument picking an outer row)."""
+
+    section: str
+    path: list[int | str] = []
+
+
+class SaveSlot(Model):
+    """A save slot a rule reads by number: the attribute and the numbers, outermost first."""
+
+    attribute: str
+    path: list[int]
+
+
+class RuleReads(Model):
+    """What one branch reads, by kind (:mod:`core.extract.rule_reads`), each sorted."""
+
+    arguments: list[str] = []
+    #: Sections of the build, read as ``CustomLists.h.<section>``.
+    data: list[str] = []
+    #: Other game attributes: the save, the game's scratch map, a count it keeps.
+    attributes: list[str] = []
+    #: The engine's own state: the scene, a server variable, a random draw.
+    engine: list[str] = []
+    #: Other rules, ``<Block>.<key>`` or a whole function's name.
+    calls: list[str] = []
+    #: Anything else: refused by the runner where it reaches one.
+    unknown: list[str] = []
+    #: Each argument that picks a row of a section, by the argument.
+    indexes: dict[str, SectionPick] = {}
+    #: The save slots read by number.
+    slots: list[SaveSlot] = []
 
 
 class RuleBranch(Model):
@@ -32,6 +68,18 @@ class RuleBranch(Model):
     #: What runs before the return, the minifier's folded prelude first.
     statements: list[str]
     expression: str
+    reads: RuleReads = RuleReads()
+    #: The terms a page sets rather than the game, by the page's name for each (``L``).
+    page_inputs: dict[str, str] = {}
+
+
+class RuleCalls(Model):
+    """Every branch the rules facts call, once per build (``facts/rule_calls.py``)."""
+
+    #: The branches, by the name each call uses (``Holes2.Cglunko_upgBon``, ``Log2``).
+    calls: dict[str, RuleBranch] = {}
+    #: Calls no branch answers: a key worked out at run time, a function that returns nothing.
+    unanswered: list[str] = []
 
 
 class Rules(Model):
@@ -59,6 +107,8 @@ class Rules(Model):
             inputs=tuple(branch.inputs),
             statements=tuple(branch.statements),
             expression=branch.expression,
+            reads=branch.reads,
+            page_inputs=dict(branch.page_inputs),
         )
 
     def all(self) -> dict[str, GameRule]:
@@ -77,6 +127,28 @@ class GameRule:
     #: report; a repository binds the terms these compute.
     statements: tuple[str, ...]
     expression: str
+    reads: RuleReads = field(default_factory=RuleReads)
+    #: The terms a page sets, by the page's name for each.
+    page_inputs: Mapping[str, str] = field(default_factory=dict)
+
+    def at(self, environment: Environment, *arguments: GameValue, **page: GameValue) -> float:
+        """The rule's value for these arguments in ``environment``, with the page's inputs by name.
+
+        Every term comes from the environment (the build, the fresh-account profile, the rules
+        this one calls); a page passes only the inputs the fact declares (``L=3``).
+
+        Raises:
+            RuleRefused: If a page input is not declared, the rule reads a term no kind answers,
+                or returns something that is not a number.
+        """
+        undeclared = sorted(set(page) - set(self.page_inputs))
+        if undeclared:
+            raise RuleRefused(f"{self.name} declares no page input {', '.join(undeclared)}")
+        terms = {self.page_inputs[name]: value for name, value in page.items()}
+        value = run_branch(self, arguments, environment, inputs=terms)
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            raise RuleRefused(f"{self.name} returned {value!r}, not a number")
+        return float(value)
 
     def run(
         self,

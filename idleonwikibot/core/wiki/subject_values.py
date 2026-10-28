@@ -7,11 +7,10 @@ import functools
 import json
 import re
 from collections.abc import Iterator, Mapping, Sequence
-from enum import Enum
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
-from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import (
     Part,
@@ -23,6 +22,7 @@ from idleonwikibot.core.wiki.table import (
     Notes,
     Table,
 )
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.repos._core.overrides import load
 
 if TYPE_CHECKING:
@@ -84,8 +84,11 @@ def published_value(value: Any) -> Any:
         return {str(key): published_value(one) for key, one in value.items()}
     if isinstance(value, (list, tuple)):
         return [published_value(one) for one in value]
-    if hasattr(value, "kind") and not isinstance(value, Enum):
-        return fitted_curve(value)
+    if isinstance(value, PerLevel):
+        return value.published()
+    if isinstance(value, LevelCurve):
+        drawn = fitted_curve(value)
+        return None if drawn is None else drawn.published()
     return said(value)
 
 

@@ -618,9 +618,7 @@
 "core/wiki/changelog_store.py" = 8
 "core/wiki/client.py" = 4
 "core/wiki/columns.py" = 19
-"core/wiki/curves.py" = 8
 "core/wiki/draft_guess.py" = 12
-"core/wiki/draft_rows.py" = 3
 "core/wiki/draft_schema.py" = 5
 "core/wiki/draft_source.py" = 4
 "core/wiki/effect_notes.py" = 3
@@ -645,12 +643,12 @@
 "core/wiki/schedule.py" = 2
 "core/wiki/shared_names.py" = 2
 "core/wiki/source.py" = 2
-"core/wiki/subject.py" = 10
+"core/wiki/subject.py" = 8
 "core/wiki/subject_checks.py" = 3
 "core/wiki/subject_declare.py" = 20
 "core/wiki/subject_draft.py" = 17
 "core/wiki/subject_values.py" = 18
-"core/wiki/table.py" = 12
+"core/wiki/table.py" = 10
 "core/wiki/update_day.py" = 3
 "core/wiki/update_plan.py" = 8
 "core/wiki/wiki_calls.py" = 2
@@ -780,7 +778,7 @@
 "models/_core/base.py" = 7
 "models/_core/columns.py" = 4
 "models/_core/common/component.py" = 2
-"models/_core/common/level_curve.py" = 3
+"models/_core/common/level_curve.py" = 2
 "models/_core/definition.py" = 4
 "models/_core/types.py" = 6
 "models/enemies/drop.py" = 3
@@ -932,7 +930,7 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 4
 "repos/world_7/the_button/button_press_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 9
-"subjects/_core/bonus_curves.py" = 10
+"subjects/_core/bonus_curves.py" = 8
 "subjects/_core/bonus_entries.py" = 13
 "subjects/_core/bonus_systems.py" = 2
 "subjects/_core/boxes.py" = 8
@@ -956,7 +954,7 @@
 "subjects/account/upgrade_vault/upgrade_vault.py" = 10
 "subjects/all_systems/bonus_list.py" = 11
 "subjects/all_systems/bonuses.py" = 4
-"subjects/all_systems/royal_guardian.py" = 11
+"subjects/all_systems/royal_guardian.py" = 10
 "subjects/cards/card_packs/card_pack.py" = 11
 "subjects/enemies/bosses/boss.py" = 12
 "subjects/enemies/enemy.py" = 4
@@ -1011,9 +1009,9 @@
 "subjects/world_3/construction/salt_lick/salt_lick.py" = 4
 "subjects/world_3/equinox/equinox.py" = 9
 "subjects/world_3/trapping/trapping.py" = 9
-"subjects/world_3/worship/worship.py" = 13
+"subjects/world_3/worship/worship.py" = 12
 "subjects/world_4/breeding/breeding.py" = 17
-"subjects/world_4/breeding/breeding_tables.py" = 8
+"subjects/world_4/breeding/breeding_tables.py" = 7
 "subjects/world_4/cooking/cooking.py" = 19
 "subjects/world_4/laboratory/lab_rotation.py" = 7
 "subjects/world_4/laboratory/laboratory.py" = 14
@@ -1022,7 +1020,7 @@
 "subjects/world_5/divinity/divinity.py" = 10
 "subjects/world_5/gaming/fertilizer.py" = 2
 "subjects/world_5/gaming/gaming.py" = 21
-"subjects/world_5/gaming/palette.py" = 3
+"subjects/world_5/gaming/palette.py" = 2
 "subjects/world_5/gaming/superbits.py" = 2
 "subjects/world_5/sailing/sailing.py" = 24
 "subjects/world_5/the_caverns/buff_caverns.py" = 11
@@ -1034,7 +1032,7 @@
 "subjects/world_5/the_caverns/villagers.py" = 2
 "subjects/world_5/the_caverns/workshop.py" = 8
 "subjects/world_6/compass/windwalker.py" = 22
-"subjects/world_6/farming/farming.py" = 17
+"subjects/world_6/farming/farming.py" = 16
 "subjects/world_6/grimoire/grimoire.py" = 3
 "subjects/world_6/royal_armory/fills.py" = 2
 "subjects/world_6/royal_armory/royal_armory.py" = 10
@@ -1047,7 +1045,7 @@
 "subjects/world_7/gallery/gallery.py" = 3
 "subjects/world_7/jelly_operation/jelly_operator.py" = 20
 "subjects/world_7/legend_talents/legend_talents.py" = 6
-"subjects/world_7/luminous_menagerie/menagerie.py" = 5
+"subjects/world_7/luminous_menagerie/menagerie.py" = 3
 "subjects/world_7/meritocracy/multi_meritocracy.py" = 2
 "subjects/world_7/minehead/minehead.py" = 6
 "subjects/world_7/research/research.py" = 8
@@ -1058,8 +1056,7 @@
 "subjects/world_7/spelunking/tables.py" = 7
 "subjects/world_7/sushi_station/sushi_station.py" = 10
 "subjects/world_7/the_button/button.py" = 5
-"subjects/world_7/the_clamworks/clamworks.py" = 9
-
+"subjects/world_7/the_clamworks/clamworks.py" = 7
 ["cast"]
 "facts/shapes/scenes.py" = 1
 "facts/shapes/writer.py" = 1

@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.cli import new_declared
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive
@@ -81,8 +82,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing.",
     )
     new.add_argument(
+        "--rule",
+        help="Write a declared repository instead: the rules fact's branch it runs, "
+        "<module>:<FACT>.<Branch> (idleonwikibot.facts.world7.table_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG).",
+    )
+    new.add_argument("--over", help="With --rule: the repository whose rows it runs on, <module>:<Class>.")
+    new.add_argument("--stepped", action="store_true",
+                     help="With --rule: a rule at each step of a save slot (Stepped), not a price (Priced).")
+    new.add_argument(
         "--section",
-        required=True,
         help="Which extracted section it reads, e.g. JadeUpg. Its row 0 is read "
         "so the generated columns carry the game's real values beside them.",
     )
@@ -105,6 +113,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
+    if args.rule:
+        return _declared(args)
+    if not args.section:
+        return fail("give --section (a section's rows) or --rule with --over (a rule on another repository's rows)")
     try:
         directory, resolved = sections_for(
             Archive(args.archive_root), args.version, args.sections_root
@@ -154,6 +166,19 @@ def run(args: argparse.Namespace) -> int:
     print("    .venv/Scripts/python.exe -m pytest && "
           ".venv/Scripts/python.exe -m ruff check . && "
           ".venv/Scripts/python.exe -m mypy")
+    return 0
+
+
+def _declared(args: argparse.Namespace) -> int:
+    """Write a declared repository and its test (:mod:`core.cli.new_declared`)."""
+    if not args.over:
+        return fail("--rule needs --over: the repository whose rows the rule runs on")
+    try:
+        written = new_declared.write(new_declared.resolved(args))
+    except (new_declared.Unresolved, FileExistsError) as error:
+        return fail(error)
+    for path in written:
+        print(f"wrote {path.relative_to(REPO_ROOT)}")
     return 0
 
 

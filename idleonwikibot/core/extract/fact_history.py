@@ -34,7 +34,10 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from pydantic import BaseModel
+
 from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
 
@@ -256,6 +259,29 @@ def wanted(
             if (label, sha[:12]) not in done:
                 missing.setdefault(label, []).append(fact.name)
     return missing
+
+
+def held_records(
+    facts: Iterable[Fact[BaseModel]], label: str, root: Path = HISTORY_ROOT
+) -> tuple[dict[str, Json], list[str]]:
+    """Each fact's record on build ``label`` as its history holds it, and the facts it does not hold.
+
+    A history holds a fact when it is of the declaration as it stands and has read ``label``; a
+    build the declaration refused leaves the fact out, as a reread would. Every other fact is
+    returned by name, to be read from the bundle.
+    """
+    held: dict[str, Json] = {}
+    missing: list[str] = []
+    for fact in facts:
+        history = load(fact.name, root)
+        read = None
+        if history is not None and history.declaration == declaration_hash(fact):
+            read = next((one for one in history.builds if one.label == label), None)
+        if history is None or read is None:
+            missing.append(fact.name)
+        elif read.value is not None:
+            held[fact.name] = history.values[read.value]
+    return held, missing
 
 
 #: What one process reading a build peaks at: its parse and what the pass remembers (2.3 GB on 1.23).

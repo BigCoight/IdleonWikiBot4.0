@@ -48,7 +48,7 @@ def _number(text: str) -> float | None:
 PER_LEVEL = ("bonusPerLevel", "perLevel")
 
 
-def _curve(row: Any) -> dict[str, Any] | None:
+def _curve(row: Any) -> curves.PerLevel | None:
     """The row's one bonus curve, or ``None`` where it has none or several.
 
     A row with no curve but a bonus a level (``bonusPerLevel``) has the curve that adds it.
@@ -70,7 +70,7 @@ def _curve(row: Any) -> dict[str, Any] | None:
     if not found:
         per = next((row[one] for one in PER_LEVEL if isinstance(row.get(one), (int, float))), None)
         return None if per is None or isinstance(per, bool) else curves.curve("add", per=per)
-    return found[0] if len(found) == 1 else None
+    return curves.PerLevel.model_validate(found[0]) if len(found) == 1 else None
 
 
 def filled(text: str, row: Any) -> str:

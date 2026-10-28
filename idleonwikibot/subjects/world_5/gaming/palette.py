@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import per_level
+from idleonwikibot.core.wiki.curves import PerLevel, curve, per_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
@@ -41,13 +41,13 @@ def palette_text(one: GamingPalette, rule: GamingPaletteRule) -> str:
     return text.replace("#", bonus).replace("\0", bonus).replace("\1", times)
 
 
-def palette_curve(one: GamingPalette, rule: GamingPaletteRule) -> dict[str, Any]:
+def palette_curve(one: GamingPalette, rule: GamingPaletteRule) -> PerLevel:
     """The colour's bonus by level as Module:PerLevel's curve: ``value × level``,
     or ``value × level ÷ (decay_half + level)`` for a decay colour."""
     value = float(one.bonus_value)
     if int(one.uses_decay):
-        return {"kind": "decay", "x1": value, "x2": rule.decay_half}
-    return {"kind": "add", "per": value}
+        return curve("decay", x1=value, x2=rule.decay_half)
+    return curve("add", per=value)
 
 
 def level_up_formula(one: GamingPalette, rule: GamingPaletteRule) -> str:
