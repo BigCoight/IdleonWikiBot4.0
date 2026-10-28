@@ -279,7 +279,10 @@ class DrawnDrops(Around):
             return [drop for part in node.named_children for drop in self._drops(part, source, share, when)]
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         if node.type == "ternary_expression":
-            test = unwrapped(node.child_by_field_name("condition"))
+            tested = node.child_by_field_name("condition")
+            if tested is None:
+                return []
+            test = unwrapped(tested)
             then, otherwise = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
             chance = _drawn_below(test, source)
             if chance is not None:

@@ -314,6 +314,6 @@ class BranchReaders:
     key: str
     outside: Screen
 
-    def __call__(self, root: Node, source: bytes) -> list[dict[str, Any]]:
+    def __call__(self, root: Node, source: bytes) -> Any:
         screen = one_screen(root, source, self.outside)
         return readers(calls_of(root, self.block, self.key), screen, behaviour_prototypes(root, source), source)

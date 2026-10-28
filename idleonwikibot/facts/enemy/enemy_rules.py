@@ -143,7 +143,7 @@ MEETING = Collect(
 )
 
 
-def _code_drops(parts: dict[str, Any]) -> list[dict[str, Any]]:
+def _code_drops(parts: dict[str, Any]) -> Any:
     """The drops the code hands over, each at certain chance, held-once drops first.
 
     Raises:
