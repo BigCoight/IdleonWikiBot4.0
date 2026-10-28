@@ -1,0 +1,494 @@
+# Subject modules not yet in the shape, per departure kind (tests/test_subject_shape.py). Only fall.
+
+["subjects/_core/bonus_curves.py"]
+"cast" = 6
+
+["subjects/_core/bonus_entries.py"]
+"cast" = 1
+"regex" = 2
+
+["subjects/_core/bonus_systems.py"]
+"validation" = 2
+
+["subjects/_core/boxes.py"]
+"cast" = 2
+"validation" = 4
+
+["subjects/_core/editions.py"]
+"cast" = 3
+"validation" = 8
+
+["subjects/_core/shared.py"]
+"cast" = 3
+"regex" = 3
+
+["subjects/_core/uses.py"]
+"cast" = 1
+"validation" = 4
+
+["subjects/account/character_slots/mechanics.py"]
+"cast" = 2
+"regex" = 1
+"string rows" = 4
+
+["subjects/account/friends/friend_bonuses.py"]
+"cast" = 2
+"string rows" = 1
+
+["subjects/account/gem_shop/gemshop.py"]
+"cast" = 2
+"string rows" = 1
+
+["subjects/account/gem_shop/limited_specials.py"]
+"cast" = 4
+"regex" = 1
+"string rows" = 1
+
+["subjects/account/guild_bonuses/guilds.py"]
+"cast" = 2
+"string rows" = 4
+
+["subjects/account/minigames/minigames.py"]
+"cast" = 10
+"string rows" = 4
+
+["subjects/account/pack_mule/pack_mule.py"]
+"cast" = 6
+"string rows" = 3
+
+["subjects/account/pack_mule/pack_mule_hard.py"]
+"regex" = 1
+
+["subjects/account/pet_mart/pet_mart.py"]
+"cast" = 1
+"string rows" = 6
+
+["subjects/account/pets/companion.py"]
+"string rows" = 1
+
+["subjects/account/pets/event_pets.py"]
+"string rows" = 1
+"validation" = 1
+
+["subjects/account/tasks/tasks.py"]
+"cast" = 8
+"string rows" = 6
+
+["subjects/account/tome/tome.py"]
+"cast" = 4
+"string rows" = 5
+
+["subjects/account/tournament/leaderboards.py"]
+"cast" = 1
+"string rows" = 5
+
+["subjects/account/tournament/tournament.py"]
+"cast" = 4
+"string rows" = 8
+
+["subjects/account/upgrade_vault/upgrade_vault.py"]
+"cast" = 10
+"regex" = 4
+"string rows" = 3
+
+["subjects/all_systems/bonus_list.py"]
+"regex" = 1
+"validation" = 1
+
+["subjects/all_systems/royal_guardian.py"]
+"cast" = 14
+"string rows" = 4
+"validation" = 1
+
+["subjects/cards/card_packs/card_pack.py"]
+"cast" = 11
+"regex" = 6
+"string rows" = 3
+
+["subjects/enemies/bosses/boss.py"]
+"cast" = 21
+"string rows" = 3
+
+["subjects/enemies/enemy.py"]
+"cast" = 13
+
+["subjects/enemies/enemy_drops.py"]
+"cast" = 20
+
+["subjects/enemies/enemy_places.py"]
+"cast" = 3
+"validation" = 4
+
+["subjects/enemies/enemy_stats.py"]
+"cast" = 5
+
+["subjects/enemies/masterclass_drops.py"]
+"cast" = 3
+"string rows" = 1
+
+["subjects/events/birthday_card.py"]
+"string rows" = 2
+
+["subjects/events/event_shop/event_shop.py"]
+"cast" = 1
+"string rows" = 1
+"validation" = 1
+
+["subjects/events/page.py"]
+"string rows" = 8
+
+["subjects/general/maps/area.py"]
+"cast" = 4
+"string rows" = 3
+
+["subjects/general/maps/portal_requirements.py"]
+"cast" = 8
+"string rows" = 1
+
+["subjects/general/maps/worlds.py"]
+"cast" = 11
+"string rows" = 1
+"validation" = 1
+
+["subjects/general/random_events/random_events.py"]
+"cast" = 2
+"string rows" = 1
+
+["subjects/general/skills/skilling.py"]
+"string rows" = 3
+
+["subjects/items/equipment_sets/set_bonuses.py"]
+"cast" = 1
+"string rows" = 1
+
+["subjects/items/item.py"]
+"cast" = 1
+
+["subjects/items/item_source.py"]
+"validation" = 2
+
+["subjects/items/skeleton_key.py"]
+"cast" = 4
+"regex" = 1
+"string rows" = 1
+"validation" = 2
+
+["subjects/items/vendors/vendors.py"]
+"cast" = 3
+"string rows" = 1
+
+["subjects/npcs/npc.py"]
+"cast" = 1
+
+["subjects/talents/classes/classes.py"]
+"cast" = 1
+"string rows" = 4
+
+["subjects/talents/talent.py"]
+"cast" = 13
+"string rows" = 1
+"validation" = 8
+
+["subjects/talents/talent_book_library/talent_book_library.py"]
+"cast" = 20
+"string rows" = 1
+
+["subjects/talents/talent_tab.py"]
+"string rows" = 1
+
+["subjects/world_1/anvil/anvil.py"]
+"cast" = 6
+"regex" = 1
+"string rows" = 2
+
+["subjects/world_1/colosseum/colosseum.py"]
+"cast" = 2
+"string rows" = 2
+
+["subjects/world_1/dungeons/dungeon.py"]
+"cast" = 3
+"regex" = 3
+"string rows" = 7
+
+["subjects/world_1/dungeons/dungeon_items.py"]
+"regex" = 1
+"string rows" = 1
+
+["subjects/world_1/dungeons/dungeons.py"]
+"cast" = 7
+"regex" = 4
+"string rows" = 8
+
+["subjects/world_1/forge/forging.py"]
+"cast" = 9
+"string rows" = 3
+
+["subjects/world_1/orion/orion.py"]
+"cast" = 4
+"string rows" = 2
+
+["subjects/world_1/stamps/stamps.py"]
+"cast" = 1
+"regex" = 1
+
+["subjects/world_1/star_signs/star_signs.py"]
+"cast" = 5
+"string rows" = 3
+
+["subjects/world_2/alchemy/alchemy.py"]
+"cast" = 5
+"string rows" = 5
+
+["subjects/world_2/bonus_ballot/bonus_ballot.py"]
+"string rows" = 1
+
+["subjects/world_2/island_expeditions/islands.py"]
+"cast" = 1
+
+["subjects/world_2/killroy/killroy.py"]
+"string rows" = 3
+
+["subjects/world_2/obols/obols.py"]
+"cast" = 3
+"regex" = 1
+"string rows" = 4
+
+["subjects/world_2/poppy/poppy.py"]
+"cast" = 3
+"string rows" = 3
+"validation" = 4
+
+["subjects/world_2/post_office/post_office.py"]
+"cast" = 5
+"regex" = 1
+"string rows" = 6
+
+["subjects/world_2/weekly_battles/weekly_battles.py"]
+"cast" = 3
+"string rows" = 6
+
+["subjects/world_3/atom_collider/atom_collider.py"]
+"cast" = 3
+"regex" = 1
+"string rows" = 2
+"validation" = 1
+
+["subjects/world_3/bubba/bubba.py"]
+"cast" = 8
+"string rows" = 1
+
+["subjects/world_3/construction/construction.py"]
+"cast" = 18
+"regex" = 1
+"string rows" = 10
+"validation" = 4
+
+["subjects/world_3/construction/salt_lick/salt_lick.py"]
+"cast" = 4
+"string rows" = 1
+
+["subjects/world_3/equinox/equinox.py"]
+"cast" = 2
+"string rows" = 2
+
+["subjects/world_3/trapping/trapping.py"]
+"string rows" = 3
+
+["subjects/world_3/worship/worship.py"]
+"cast" = 2
+"string rows" = 5
+"validation" = 1
+
+["subjects/world_4/breeding/breeding.py"]
+"cast" = 2
+"regex" = 2
+"string rows" = 12
+
+["subjects/world_4/breeding/breeding_tables.py"]
+"cast" = 15
+
+["subjects/world_4/cooking/cooking.py"]
+"cast" = 4
+"regex" = 1
+"string rows" = 8
+
+["subjects/world_4/laboratory/lab_rotation.py"]
+"cast" = 1
+"string rows" = 3
+"validation" = 1
+
+["subjects/world_4/laboratory/laboratory.py"]
+"cast" = 9
+"regex" = 3
+"string rows" = 4
+"validation" = 3
+
+["subjects/world_4/rift/skill_mastery/skill_mastery.py"]
+"cast" = 8
+"string rows" = 3
+
+["subjects/world_4/rift/the_rift.py"]
+"cast" = 1
+"regex" = 3
+"string rows" = 2
+
+["subjects/world_5/divinity/divinity.py"]
+"cast" = 10
+"string rows" = 5
+"validation" = 7
+
+["subjects/world_5/gaming/fertilizer.py"]
+"cast" = 1
+"validation" = 2
+
+["subjects/world_5/gaming/gaming.py"]
+"cast" = 10
+"regex" = 3
+"string rows" = 16
+"validation" = 1
+
+["subjects/world_5/gaming/palette.py"]
+"cast" = 12
+"validation" = 1
+
+["subjects/world_5/gaming/superbits.py"]
+"cast" = 3
+
+["subjects/world_5/gaming/upgrades.py"]
+"regex" = 6
+
+["subjects/world_5/sailing/sailing.py"]
+"cast" = 6
+"regex" = 8
+"string rows" = 8
+
+["subjects/world_5/the_caverns/buff_caverns.py"]
+"cast" = 7
+"validation" = 2
+
+["subjects/world_5/the_caverns/camp.py"]
+"cast" = 2
+
+["subjects/world_5/the_caverns/monuments.py"]
+"cast" = 5
+"regex" = 3
+
+["subjects/world_5/the_caverns/page.py"]
+"string rows" = 17
+
+["subjects/world_5/the_caverns/scaling.py"]
+"cast" = 6
+
+["subjects/world_5/the_caverns/villagers.py"]
+"cast" = 1
+
+["subjects/world_5/the_caverns/workshop.py"]
+"cast" = 19
+
+["subjects/world_6/compass/windwalker.py"]
+"cast" = 9
+"regex" = 3
+"string rows" = 3
+
+["subjects/world_6/farming/farming.py"]
+"cast" = 2
+"string rows" = 9
+
+["subjects/world_6/grimoire/grimoire.py"]
+"cast" = 2
+"regex" = 2
+"string rows" = 1
+
+["subjects/world_6/royal_armory/fills.py"]
+"cast" = 13
+"validation" = 4
+
+["subjects/world_6/royal_armory/royal_armory.py"]
+"cast" = 10
+"string rows" = 1
+
+["subjects/world_6/sneaking/sneaking.py"]
+"cast" = 3
+"string rows" = 11
+
+["subjects/world_6/summoning/summoning.py"]
+"cast" = 2
+"string rows" = 4
+
+["subjects/world_6/tesseract/tesseract.py"]
+"cast" = 2
+"string rows" = 1
+
+["subjects/world_7/big_fish/big_fish.py"]
+"cast" = 1
+"string rows" = 1
+
+["subjects/world_7/coral_reef/coral_reef.py"]
+"cast" = 11
+"regex" = 3
+"string rows" = 6
+"validation" = 4
+
+["subjects/world_7/gallery/gallery.py"]
+"string rows" = 2
+
+["subjects/world_7/jelly_operation/jelly_operator.py"]
+"cast" = 19
+"string rows" = 5
+
+["subjects/world_7/legend_talents/legend_talents.py"]
+"cast" = 11
+"regex" = 1
+"string rows" = 1
+
+["subjects/world_7/luminous_menagerie/menagerie.py"]
+"cast" = 9
+"string rows" = 1
+
+["subjects/world_7/meritocracy/multi_meritocracy.py"]
+"string rows" = 1
+
+["subjects/world_7/minehead/minehead.py"]
+"cast" = 5
+"regex" = 2
+"string rows" = 2
+
+["subjects/world_7/research/research.py"]
+"cast" = 8
+"string rows" = 1
+"validation" = 1
+
+["subjects/world_7/spelunking/auto.py"]
+"cast" = 8
+
+["subjects/world_7/spelunking/page.py"]
+"string rows" = 8
+
+["subjects/world_7/spelunking/rocks.py"]
+"cast" = 16
+"regex" = 1
+
+["subjects/world_7/spelunking/shop.py"]
+"cast" = 7
+
+["subjects/world_7/spelunking/tables.py"]
+"cast" = 6
+"regex" = 1
+
+["subjects/world_7/sushi_station/sushi_station.py"]
+"cast" = 11
+"string rows" = 2
+
+["subjects/world_7/the_button/button.py"]
+"cast" = 1
+"regex" = 1
+"string rows" = 1
+
+["subjects/world_7/the_clamworks/clamworks.py"]
+"cast" = 9
+"regex" = 1
+"string rows" = 3
+"validation" = 2
+
+["subjects/world_7/zenith_market/zenith_market.py"]
+"cast" = 3

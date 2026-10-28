@@ -19,31 +19,32 @@ from idleonwikibot.paths import REPO_ROOT
 #: The flags beyond ``strict`` that refuse ``Any`` in every form.
 FLAGS = ("--disallow-any-expr", "--disallow-any-explicit", "--disallow-any-decorated", "--disallow-any-unimported")
 CASES = REPO_ROOT / "tests" / "any_type_cases.toml"
-_ERROR = re.compile(r"^(?P<path>[^:]+\.py):\d+: error:")
+_ERROR = re.compile(r"^(?P<path>[^:]+\.py):\d+: error:.*\[(?P<code>[a-z-]+)\]$")
 
 
-def counted(files: list[str]) -> Counter[str]:
-    """Each file's errors under the flags, by its path under the repository (forward slashes)."""
+def counted(files: list[str]) -> Counter[tuple[str, str]]:
+    """Each file's errors under the flags, by its path under the repository (forward slashes) and error code."""
     done = subprocess.run([sys.executable, "-m", "mypy", *FLAGS, "--no-error-summary", *files],
                           cwd=REPO_ROOT, capture_output=True, text=True)
-    found: Counter[str] = Counter()
+    found: Counter[tuple[str, str]] = Counter()
     for line in done.stdout.splitlines():
         match = _ERROR.match(line)
         if match:
-            found[match["path"].replace("\\", "/")] += 1
+            found[(match["path"].replace("\\", "/"), match["code"])] += 1
     return found
 
 
-def listed() -> dict[str, int]:
-    held: dict[str, int] = tomllib.loads(CASES.read_text(encoding="utf-8"))["files"]
+def listed() -> dict[str, dict[str, int]]:
+    """Per file, per error code: today's counts."""
+    held: dict[str, dict[str, int]] = tomllib.loads(CASES.read_text(encoding="utf-8"))
     return held
 
 
 def risen(files: list[str]) -> list[str]:
-    """The files whose count passed what is listed, each with both numbers."""
+    """Each file and error code whose count passed what is listed: one kind cannot pay for another."""
     allowed = listed()
-    return [f"{path}: {count} (listed {allowed.get(path, 0)})"
-            for path, count in sorted(counted(files).items()) if count > allowed.get(path, 0)]
+    return [f"{path} [{code}]: {count} (listed {allowed.get(path, {}).get(code, 0)})"
+            for (path, code), count in sorted(counted(files).items()) if count > allowed.get(path, {}).get(code, 0)]
 
 
 def main() -> int:

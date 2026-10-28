@@ -2,147 +2,30 @@
 
 from __future__ import annotations
 
+import tomllib
+from collections import Counter
+from pathlib import Path
+
 from idleonwikibot.core.tools.checks.subject_shape import departures, scan
 
-#: The subject modules not yet in the shape, with how often each departs from it. A rebuilt
-#: subject leaves the list; a count only falls; a new subject is written in the shape.
-EXCEPTIONS: dict[str, int] = {
-    "subjects/_core/bonus_curves.py": 6,
-    "subjects/_core/bonus_entries.py": 3,
-    "subjects/_core/bonus_systems.py": 2,
-    "subjects/_core/boxes.py": 6,
-    "subjects/_core/editions.py": 11,
-    "subjects/_core/shared.py": 6,
-    "subjects/_core/uses.py": 5,
-    "subjects/account/character_slots/mechanics.py": 7,
-    "subjects/account/friends/friend_bonuses.py": 3,
-    "subjects/account/gem_shop/gemshop.py": 3,
-    "subjects/account/gem_shop/limited_specials.py": 6,
-    "subjects/account/guild_bonuses/guilds.py": 6,
-    "subjects/account/minigames/minigames.py": 14,
-    "subjects/account/pack_mule/pack_mule.py": 9,
-    "subjects/account/pack_mule/pack_mule_hard.py": 1,
-    "subjects/account/pet_mart/pet_mart.py": 7,
-    "subjects/account/pets/companion.py": 1,
-    "subjects/account/pets/event_pets.py": 2,
-    "subjects/account/tasks/tasks.py": 14,
-    "subjects/account/tome/tome.py": 9,
-    "subjects/account/tournament/leaderboards.py": 6,
-    "subjects/account/tournament/tournament.py": 12,
-    "subjects/account/upgrade_vault/upgrade_vault.py": 17,
-    "subjects/all_systems/bonus_list.py": 2,
-    "subjects/all_systems/royal_guardian.py": 19,
-    "subjects/cards/card_packs/card_pack.py": 20,
-    "subjects/enemies/bosses/boss.py": 24,
-    "subjects/enemies/enemy.py": 13,
-    "subjects/enemies/enemy_drops.py": 20,
-    "subjects/enemies/enemy_places.py": 7,
-    "subjects/enemies/enemy_stats.py": 5,
-    "subjects/enemies/masterclass_drops.py": 4,
-    "subjects/events/birthday_card.py": 2,
-    "subjects/events/event_shop/event_shop.py": 3,
-    "subjects/events/page.py": 8,
-    "subjects/general/maps/area.py": 7,
-    "subjects/general/maps/portal_requirements.py": 9,
-    "subjects/general/maps/worlds.py": 13,
-    "subjects/general/random_events/random_events.py": 3,
-    "subjects/general/skills/skilling.py": 3,
-    "subjects/items/equipment_sets/set_bonuses.py": 2,
-    "subjects/items/item.py": 1,
-    "subjects/items/item_source.py": 2,
-    "subjects/items/skeleton_key.py": 8,
-    "subjects/items/vendors/vendors.py": 4,
-    "subjects/npcs/npc.py": 1,
-    "subjects/talents/classes/classes.py": 5,
-    "subjects/talents/talent.py": 22,
-    "subjects/talents/talent_book_library/talent_book_library.py": 21,
-    "subjects/talents/talent_tab.py": 1,
-    "subjects/world_1/anvil/anvil.py": 9,
-    "subjects/world_1/colosseum/colosseum.py": 4,
-    "subjects/world_1/dungeons/dungeon.py": 13,
-    "subjects/world_1/dungeons/dungeon_items.py": 2,
-    "subjects/world_1/dungeons/dungeons.py": 19,
-    "subjects/world_1/forge/forging.py": 12,
-    "subjects/world_1/orion/orion.py": 6,
-    "subjects/world_1/stamps/stamps.py": 2,
-    "subjects/world_1/star_signs/star_signs.py": 8,
-    "subjects/world_2/alchemy/alchemy.py": 10,
-    "subjects/world_2/bonus_ballot/bonus_ballot.py": 1,
-    "subjects/world_2/island_expeditions/islands.py": 1,
-    "subjects/world_2/killroy/killroy.py": 3,
-    "subjects/world_2/obols/obols.py": 8,
-    "subjects/world_2/poppy/poppy.py": 10,
-    "subjects/world_2/post_office/post_office.py": 12,
-    "subjects/world_2/weekly_battles/weekly_battles.py": 9,
-    "subjects/world_3/atom_collider/atom_collider.py": 7,
-    "subjects/world_3/bubba/bubba.py": 9,
-    "subjects/world_3/construction/construction.py": 33,
-    "subjects/world_3/construction/salt_lick/salt_lick.py": 5,
-    "subjects/world_3/equinox/equinox.py": 4,
-    "subjects/world_3/trapping/trapping.py": 3,
-    "subjects/world_3/worship/worship.py": 8,
-    "subjects/world_4/breeding/breeding.py": 16,
-    "subjects/world_4/breeding/breeding_tables.py": 15,
-    "subjects/world_4/cooking/cooking.py": 13,
-    "subjects/world_4/laboratory/lab_rotation.py": 5,
-    "subjects/world_4/laboratory/laboratory.py": 19,
-    "subjects/world_4/rift/skill_mastery/skill_mastery.py": 11,
-    "subjects/world_4/rift/the_rift.py": 6,
-    "subjects/world_5/divinity/divinity.py": 22,
-    "subjects/world_5/gaming/fertilizer.py": 3,
-    "subjects/world_5/gaming/gaming.py": 30,
-    "subjects/world_5/gaming/palette.py": 13,
-    "subjects/world_5/gaming/superbits.py": 3,
-    "subjects/world_5/gaming/upgrades.py": 6,
-    "subjects/world_5/sailing/sailing.py": 22,
-    "subjects/world_5/the_caverns/buff_caverns.py": 9,
-    "subjects/world_5/the_caverns/camp.py": 2,
-    "subjects/world_5/the_caverns/monuments.py": 8,
-    "subjects/world_5/the_caverns/page.py": 17,
-    "subjects/world_5/the_caverns/scaling.py": 6,
-    "subjects/world_5/the_caverns/villagers.py": 1,
-    "subjects/world_5/the_caverns/workshop.py": 19,
-    "subjects/world_6/compass/windwalker.py": 15,
-    "subjects/world_6/farming/farming.py": 11,
-    "subjects/world_6/grimoire/grimoire.py": 5,
-    "subjects/world_6/royal_armory/fills.py": 17,
-    "subjects/world_6/royal_armory/royal_armory.py": 11,
-    "subjects/world_6/sneaking/sneaking.py": 14,
-    "subjects/world_6/summoning/summoning.py": 6,
-    "subjects/world_6/tesseract/tesseract.py": 3,
-    "subjects/world_7/big_fish/big_fish.py": 2,
-    "subjects/world_7/coral_reef/coral_reef.py": 24,
-    "subjects/world_7/gallery/gallery.py": 2,
-    "subjects/world_7/jelly_operation/jelly_operator.py": 24,
-    "subjects/world_7/legend_talents/legend_talents.py": 13,
-    "subjects/world_7/luminous_menagerie/menagerie.py": 10,
-    "subjects/world_7/meritocracy/multi_meritocracy.py": 1,
-    "subjects/world_7/minehead/minehead.py": 9,
-    "subjects/world_7/research/research.py": 10,
-    "subjects/world_7/spelunking/auto.py": 8,
-    "subjects/world_7/spelunking/page.py": 8,
-    "subjects/world_7/spelunking/rocks.py": 17,
-    "subjects/world_7/spelunking/shop.py": 7,
-    "subjects/world_7/spelunking/tables.py": 7,
-    "subjects/world_7/sushi_station/sushi_station.py": 13,
-    "subjects/world_7/the_button/button.py": 3,
-    "subjects/world_7/the_clamworks/clamworks.py": 15,
-    "subjects/world_7/zenith_market/zenith_market.py": 3,
-}
+#: The subject modules not yet in the shape, per departure kind (`subject_shape_cases.toml`).
+#: Each kind's count only falls: a file cannot lose one kind of departure by gaining another.
+EXCEPTIONS: dict[str, dict[str, int]] = tomllib.loads((Path(__file__).parent / "subject_shape_cases.toml").read_text(encoding="utf-8"))
 
 
 def test_no_subject_departs_further_from_the_shape() -> None:
-    found = {path: sum(kinds.values()) for path, kinds in scan().items()}
-    over = {path: (count, EXCEPTIONS.get(path, 0), dict(scan()[path])) for path, count in found.items()
-            if count > EXCEPTIONS.get(path, 0)}
-    assert not over, "write it in the subject shape (.claude/rules/subjects.md; subjects/world_2/arcade/arcade.py)"
+    over = [f"{path}: {kind} {count} (listed {EXCEPTIONS.get(path, {}).get(kind, 0)})"
+            for path, kinds in scan().items() for kind, count in kinds.items()
+            if count > EXCEPTIONS.get(path, {}).get(kind, 0)]
+    assert not over, "write it in the subject shape (.claude/context/decisions/subject-pipeline.md):\n" + "\n".join(over)
 
 
 def test_a_listed_count_is_not_loose() -> None:
-    found = {path: sum(kinds.values()) for path, kinds in scan().items()}
-    loose = {path: (listed, found.get(path, 0)) for path, listed in EXCEPTIONS.items() if found.get(path, 0) < listed}
-    assert not loose, f"lower or remove these rows: {loose}"
-
+    found = scan()
+    loose = [f"{path}: {kind} listed {count}, found {found.get(path, Counter()).get(kind, 0)}"
+             for path, kinds in EXCEPTIONS.items() for kind, count in kinds.items()
+             if found.get(path, Counter()).get(kind, 0) < count]
+    assert not loose, "lower or remove these rows:\n" + "\n".join(loose)
 
 def test_each_departure_is_told_apart() -> None:
     source = '''
