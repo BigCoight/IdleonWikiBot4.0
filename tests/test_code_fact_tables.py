@@ -60,9 +60,6 @@ from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     ClamworksUpgradeRepo,
 )
 
-#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
-pytestmark = pytest.mark.bonus_index
-
 
 def test_snail_ranks_are_the_gaming_screens_own_list(cut_build: Version) -> None:
     ranks = GamingSnailRankFacts.load(cut_build)

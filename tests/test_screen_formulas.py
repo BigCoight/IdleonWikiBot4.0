@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-import pytest
-
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.shapes.rules import enclosing
@@ -15,9 +13,6 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_names
 from idleonwikibot.repos.world_2.island_expeditions.fractal_island_bonus_facts import (
     FractalIslandBonusFacts,
 )
-
-#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
-pytestmark = pytest.mark.bonus_index
 
 
 def test_a_site_reads_the_expression_around_its_term() -> None:

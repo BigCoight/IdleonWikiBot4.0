@@ -207,6 +207,8 @@ def tmp_build(tmp_path: Path) -> Callable[..., Version]:
 
     return make
 
+pytest_plugins = ["marks_by_file"]
+
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(

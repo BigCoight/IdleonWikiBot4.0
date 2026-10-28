@@ -2,14 +2,9 @@
 
 from __future__ import annotations
 
-import pytest
-
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
-
-#: Builds the bonus index (every repository) over a cut: about 30 seconds once per worker.
-pytestmark = pytest.mark.bonus_index
 
 
 def test_each_rule_is_a_base_and_its_sources_with_their_multipliers(cut_source: Source) -> None:
