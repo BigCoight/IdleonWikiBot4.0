@@ -14,6 +14,8 @@ class CampEntry(Model):
 
     class Meta:
         match_on = "index"
+        #: The entry's place in its list: the key, not a value a player reads.
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.text}"

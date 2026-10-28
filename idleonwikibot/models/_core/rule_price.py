@@ -38,5 +38,9 @@ class RuleStep(Model):
     #: How the screen draws the figure: the game's own ``Math`` call, by name.
     shown: str | None = None
 
+    class Meta:
+        #: Where the step goes, not what the game gives a player.
+        hide = ("slot_attribute", "slot_path")
+
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"
