@@ -40,3 +40,5 @@ NOT: behaviour inside a command (identical output); the subjects (W105).
 OPEN QUESTIONS: the verb list, shown with every command placed under one; recommend it.
 
 DONE WHEN: the maintainer approved the surface; every command sits under its verb or is retired; old names point to new ones; the docs match `--help`; `.claude/logs/W106.md` is written; the ready message is sent in the form `standards/merge_review.md` gives.
+
+- **The changelog sentence registry** (`core/diff/subjects.py`, `SAID` and `said_of`): typed, never `Any`. Each model paired with its sentence function through a TypeVar, `type[Model]` not `type[Any]`, the model's `meta` read as a typed field, not through `getattr` (the maintainer, 2026-10-28). Its rows leave `tests/banned_pattern_cases.toml`.
