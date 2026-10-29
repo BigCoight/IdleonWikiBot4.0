@@ -3762,7 +3762,7 @@
 
 ["idleonwikibot/repos/cards/card_drop_chance_repo.py"]
 "explicit-any" = 1
-"misc" = 21
+"misc" = 3
 
 ["idleonwikibot/repos/cards/card_packs/card_pack_card_repo.py"]
 "explicit-any" = 1
@@ -3770,12 +3770,6 @@
 
 ["idleonwikibot/repos/cards/card_packs/card_pack_facts.py"]
 "misc" = 1
-
-["idleonwikibot/repos/cards/card_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/cards/card_sets/card_set_repo.py"]
-"misc" = 7
 
 ["idleonwikibot/repos/enemies/bosses/boss_detail_repo.py"]
 "explicit-any" = 1
