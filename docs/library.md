@@ -168,6 +168,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Repository` (`repos._core.base`): A repository of ``T`` rows
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
+- `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
 - `scaling` (`subjects._core.shared`): One scaling as three fields, or three blanks where there is none
 - `name_key` (`subjects._core.shared`): A talent's name in a form a Cargo query can carry
 - `says` (`subjects._core.shared`): One description split into what it does and what the game reads out

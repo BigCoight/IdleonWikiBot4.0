@@ -19,6 +19,7 @@ from pathlib import Path
 
 from idleonwikibot import repos
 from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.declared_sections import row_sections
 from idleonwikibot.repos._core.places import PlaceError, folder_of
 from idleonwikibot.repos._core.view import View
 
@@ -45,6 +46,7 @@ def all_repositories() -> tuple[type[AnyRepository], ...]:
                 issubclass(obj, Repository)
                 and obj is not Repository
                 and not inspect.isabstract(obj)
+                and builds_rows(obj)
                 and not issubclass(obj, View)
                 and obj.__module__ == info.name
             ):
@@ -76,3 +78,9 @@ def by_name(name: str) -> type[AnyRepository]:
         f"No repository named {name!r}. Known: "
         + ", ".join(sorted(r.__name__ for r in all_repositories()))
     )
+
+
+def builds_rows(repository: type[AnyRepository]) -> bool:
+    """Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row
+    section. A base that declares none and leaves the build to its subclasses (`RulesRepository`) does not."""
+    return repository.build is not Repository.build or len(row_sections(repository)) == 1
