@@ -24,7 +24,7 @@ class MasterClassTaskFacts(Repository[MasterClassTask]):
             return
         for task in found.tasks:
             try:
-                row = MasterClassTask.model_validate(task)
+                row = MasterClassTask.from_record(task)
             except ValueError as error:
                 self.version.problem(f"{MASTER_CLASS_TASKS.name} {task.class_id}: {error}")
                 continue

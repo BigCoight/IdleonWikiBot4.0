@@ -1001,7 +1001,6 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"repos/talents/classes/master_class_task_facts.py" = 1
 "repos/world_1/anvil/anvil_point_cost_facts.py" = 1
 "repos/world_1/anvil/anvil_recipe_repo.py" = 1
 "repos/world_1/dungeons/dungeon_kill_facts.py" = 1
