@@ -9,12 +9,15 @@ from typing import Any
 from idleonwikibot.facts.world_2.alchemy.cauldron_names import CAULDRON_NAMES
 from idleonwikibot.models._core.common.component import Component, component_for
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.group import Group
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble import (
     AlchemyBubble,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Value
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.places import Place
 
@@ -92,6 +95,8 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
         "AlchemyVialQTYreq",
     )
     columns_from = "AlchemyDescription"
+    descriptions = GroupedSection(Texts, "AlchemyDescription")
+    vial_chances = Value(Texts, "AlchemyVialItemsPCT")
     place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:
@@ -99,37 +104,39 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
         if drawn is None:
             self.version.problem(f"{CAULDRON_NAMES.name} read no cauldron; each is named by its group")
         names = cauldron_names(drawn.names if drawn is not None else {}, self.version.problem)
-        groups = self.section("AlchemyDescription")
+        groups = self.descriptions
         chances = self._vial_chances(groups, names)
         if len(names) != len(groups):
             self.version.problem(
                 f"AlchemyDescription holds {len(groups)} group(s) but the cauldron screen and "
                 f"overrides/tables/cauldrons.toml name {len(names)}"
             )
-        for group, rows in enumerate(groups):
+        for held in groups:
+            group, rows = held.position, held.rows
             cauldron = names[group] if group < len(names) else f"Cauldron {group}"
-            for index, row in enumerate(rows):
+            for index, entry in rows.items():
+                row = entry.values
                 name = str(row[NAME]).replace("_", " ").strip()
                 self.add(
                     f"{cauldron}: {name}",
-                    AlchemyBubble(
-                        cauldron=cauldron,
-                        index=index,
-                        name=row[NAME],
-                        scaling=Scaling(func=str(row[SCALING]), x1=row[X1], x2=row[X2]),
-                        description=row[DESCRIPTION] if len(row) > DESCRIPTION else "",
-                        bonus_key=str(row[-1]),
-                        requirements=self._ingredients(cauldron, index, row),
-                        chance=chances.get((cauldron, index)),
-                        cost_growth=row[COST_GROWTH] if group == LIQUID_SHOP else None,
-                    ),
+                    AlchemyBubble.model_validate({
+                        "cauldron": cauldron,
+                        "index": index,
+                        "name": row[NAME],
+                        "scaling": Scaling.model_validate({"func": str(row[SCALING]), "x1": row[X1], "x2": row[X2]}),
+                        "description": row[DESCRIPTION] if len(row) > DESCRIPTION else "",
+                        "bonus_key": str(row[-1]),
+                        "requirements": self._ingredients(cauldron, index, row),
+                        "chance": chances.get((cauldron, index)),
+                        "cost_growth": row[COST_GROWTH] if group == LIQUID_SHOP else None,
+                    }),
                 )
 
     def groups(self) -> list[str]:
         """Each group's name in the section's order: the cauldrons, then the vials and the Liquid Shop."""
         return list(dict.fromkeys(str(one.cauldron) for one in self.as_list))
 
-    def _vial_chances(self, groups: Any, names: list[str]) -> dict[tuple[str, int], Any]:
+    def _vial_chances(self, groups: list[Group[Texts]], names: list[str]) -> dict[tuple[str, int], str]:
         """Each vial's brew chance, keyed by the row it belongs to.
 
         ``AlchemyVialItemsPCT`` is a flat list in step with the vial group of
@@ -143,8 +150,8 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
         would put the wrong per cent on 86 rows.
         """
         cauldron = names[VIALS] if len(names) > VIALS else None
-        rows = groups[VIALS] if len(groups) > VIALS else []
-        chances = self.section("AlchemyVialItemsPCT")
+        rows = groups[VIALS].rows if len(groups) > VIALS else {}
+        chances = self.vial_chances.values
         if cauldron is None or len(rows) != len(chances):
             self.version.problem(
                 f"AlchemyVialItemsPCT holds {len(chances)} chance(s) and the vial "

@@ -1401,69 +1401,6 @@
 ["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/alchemy/alchemy_vial_level_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/alchemy/alchemy_vial_repo.py"]
-"raw section" = 4
-
-["raw sections"."repos/world_2/arcade/arcade_level_step_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/arcade/arcade_reward_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/bonus_ballot/ballot_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/fishing/fishing_pool_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/fishing/fishing_toolkit_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/obols/base.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/obols/obol_slot_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/poppy/poppy_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/poppy/poppy_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/post_office/post_office_box_cap_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/post_office/post_office_box_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/post_office/post_office_order_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/post_office/post_office_reward_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/weekly_battles/weekly_boss_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/weekly_battles/weekly_boss_shop_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_3/bubba/bubba_bonus_repo.py"]
 "raw section" = 1
 

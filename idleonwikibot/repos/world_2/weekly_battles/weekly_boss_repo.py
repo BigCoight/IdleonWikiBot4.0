@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.weekly_battles.weekly_boss import WeeklyBoss
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_2.weekly_battles import FIRST_TASK
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.weekly_battles.weekly_task_repo import WeeklyTaskRepo
 
@@ -21,14 +23,15 @@ class WeeklyBossRepo(Repository[WeeklyBoss]):
     to nothing. The tasks themselves stay in their own repository.
     """
 
-    sections = ("WeeklyBOSS",)
+    bosses = Section(Texts, "WeeklyBOSS")
     place = Place("Weekly Battles")
 
     tasks: WeeklyTaskRepo
 
     def build(self) -> None:
         available = len(self.tasks.as_list)
-        for index, row in enumerate(self.section()):
+        for index, entry in self.bosses.items():
+            row = entry.values
             indices = [int(row[n]) for n in range(FIRST_TASK, LAST_TASK + 1)]
             missing = [n for n in indices if not 0 <= n < available]
             if missing:

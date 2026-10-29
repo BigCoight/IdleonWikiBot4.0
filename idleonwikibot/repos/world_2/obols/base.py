@@ -11,16 +11,18 @@ abstract repository stays out of discovery.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import ClassVar
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.obols.named_index import NamedIndex
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 
 
 class NamedListRepo(Repository[NamedIndex]):
     """A list of names, keyed by the name and ordered by the position.
 
-    Subclasses declare only ``sections`` and ``category``.
+    Subclasses declare only ``names`` and ``category``.
 
     **The position is data, not bookkeeping.** An obol's rarity reaches the save
     and the item tables as the number, and this list is the only thing that says
@@ -28,13 +30,10 @@ class NamedListRepo(Repository[NamedIndex]):
     than being left implicit in the ordering.
     """
 
+    #: The list of names, declared by each subclass.
+    names: ClassVar[Value[Texts]]
+
     def build(self) -> None:
-        rows: Any = self.section()
-        if not isinstance(rows, list):
-            self.version.problem(
-                f"{self.sections[0]} is a {type(rows).__name__}, not the list of "
-                f"names this repository reads"
-            )
-            return
-        for index, name in enumerate(rows):
-            self.add(str(name), NamedIndex(index=index, name=str(name)))
+        for index, name in enumerate(self.names.values):
+            self.add(name, NamedIndex(index=index, name=name))
+

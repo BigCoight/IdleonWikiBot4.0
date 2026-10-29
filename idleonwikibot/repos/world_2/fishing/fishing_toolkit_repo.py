@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_2.fishing.fishing_toolkit import FishingToolkit
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -27,27 +28,22 @@ class FishingToolkitRepo(Repository[FishingToolkit]):
     for the third would produce keys no item could ever match.
     """
 
-    sections = ("FishToolkitInfo",)
+    toolkits = GroupedSection(FishingToolkit, "FishToolkitInfo")
     place = Place("Fishing")
     ts_keyed = True
     names_from = NameSource.ITEM
 
     def build(self) -> None:
-        groups = self.section()
+        groups = self.toolkits
         if len(groups) != len(TOOLKIT_GROUPS):
             self.version.problem(
                 f"FishToolkitInfo holds {len(groups)} group(s); "
                 f"repos/world_2/fishing/fishing_toolkit_repo.py names "
                 f"{len(TOOLKIT_GROUPS)}: {', '.join(TOOLKIT_GROUPS)}"
             )
-        for index, rows in enumerate(groups):
-            if index >= len(TOOLKIT_GROUPS):
+        for group in groups:
+            if group.position >= len(TOOLKIT_GROUPS):
                 continue
-            kind = TOOLKIT_GROUPS[index]
-            for position, raw in enumerate(rows):
-                try:
-                    toolkit = FishingToolkit.from_row(raw)
-                except ValueError as error:
-                    self.version.problem(f"FishToolkitInfo {kind}{position}: {error}")
-                    continue
+            kind = TOOLKIT_GROUPS[group.position]
+            for position, toolkit in group.rows.items():
                 self.add(f"{kind}{position}", toolkit)

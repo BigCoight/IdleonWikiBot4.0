@@ -31,6 +31,7 @@ from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
     Shown,
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -41,6 +42,7 @@ from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer im
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import readable
 
@@ -92,13 +94,13 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
     without their tier, rewards rolled out or bonus.
     """
 
-    sections = ("SkullShopDesc",)
+    offers = Section(Texts, "SkullShopDesc")
     place = Place("Killroy", "Skull Shop")
     facts_optional = True
 
     def build(self) -> None:
         fact = self.fact(KILLROY_SHOP)
-        rows = self.section()
+        rows = [one.values for one in self.offers.values()]
         tiers: dict[int, tuple[int, str | None, int | None]] = {}
         bonuses: dict[int, KillroyShopBonus] = {}
         if fact is not None:
@@ -112,25 +114,25 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 drops = str(raw[DROPS]) != "0"
                 reward = str(raw[REWARD]) if drops else None
                 tier, unlocked_by, unlocked_at = tiers.get(index, (None, None, None))
-                offer = KillroySkullShopOffer(
-                    offer=index,
-                    description=raw[DESCRIPTION],
-                    price=raw[PRICE],
-                    drops_item=drops,
-                    reward_id=reward,
-                    quantity=raw[QUANTITY] if drops else None,
-                    rewards=_rewards(reward, fact.candy if fact else None),
-                    tier=tier,
-                    unlocked_by=unlocked_by,
-                    unlocked_at=unlocked_at,
-                    bonus=bonuses.get(index),
-                )
+                offer = KillroySkullShopOffer.model_validate({
+                    "offer": index,
+                    "description": raw[DESCRIPTION],
+                    "price": raw[PRICE],
+                    "drops_item": drops,
+                    "reward_id": reward,
+                    "quantity": raw[QUANTITY] if drops else None,
+                    "rewards": _rewards(reward, fact.candy if fact else None),
+                    "tier": tier,
+                    "unlocked_by": unlocked_by,
+                    "unlocked_at": unlocked_at,
+                    "bonus": bonuses.get(index),
+                })
             except (ValueError, IndexError) as error:
                 self.version.problem(f"SkullShopDesc row {index}: {error}")
                 continue
             self.add(str(index), offer)
 
-    def _bonuses(self, fact: KillroyShopRecord, rows: list[list[Any]]) -> dict[int, KillroyShopBonus]:
+    def _bonuses(self, fact: KillroyShopRecord, rows: list[list[str]]) -> dict[int, KillroyShopBonus]:
         """Each printed bonus, by offer.
 
         Raises:

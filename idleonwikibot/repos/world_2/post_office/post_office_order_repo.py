@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.world_2.post_office.post_office_order import (
     PostOfficeExtra,
     PostOfficeOrder,
@@ -12,6 +11,7 @@ from idleonwikibot.models.world_2.post_office.post_office_order import (
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_2.post_office import PART_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -36,11 +36,11 @@ class PostOfficeOrderRepo(Repository[PostOfficeOrder]):
     that is not three wide.
     """
 
-    sections = ("PostOfficePossibleOrders",)
+    boxes = GroupedSection(TextRows, "PostOfficePossibleOrders")
     place = Place("Post Office", plumbing=True)
 
     def build(self) -> None:
-        groups = self.section()
+        groups = self.boxes
         names = [str(name) for name in load("post_offices")["names"]]
 
         if len(names) != len(groups):
@@ -49,11 +49,12 @@ class PostOfficeOrderRepo(Repository[PostOfficeOrder]):
                 f"overrides/tables/post_offices.toml names {len(names)}"
             )
 
-        for index, group in enumerate(groups):
+        for group in groups:
+            index = group.position
             if index >= len(names):
                 continue
-            orders, _ = self._parts(names[index], "orders", group[ORDERS])
-            rewards, wide = self._parts(names[index], "rewards", group[REWARDS])
+            orders, _ = self._parts(names[index], "orders", group.rows[ORDERS].values)
+            rewards, wide = self._parts(names[index], "rewards", group.rows[REWARDS].values)
             self.add(
                 names[index],
                 PostOfficeOrder(
@@ -66,7 +67,7 @@ class PostOfficeOrderRepo(Repository[PostOfficeOrder]):
             )
 
     def _parts(
-        self, box: str, which: str, rows: Any
+        self, box: str, which: str, rows: list[list[str]]
     ) -> tuple[list[PostOfficePart], PostOfficeExtra | None]:
         """Split a group into its three-wide lines and the one that is not.
 

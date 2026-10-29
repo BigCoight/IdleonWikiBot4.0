@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.world_2.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 
@@ -18,24 +17,11 @@ class ArcadeRewardRepo(Repository[ArcadeReward]):
     would keep one of them.
     """
 
-    sections = ("ArcadeRewardPossibilities",)
+    tiers = GroupedSection(ArcadeReward, "ArcadeRewardPossibilities", group="tier")
     place = Place("Arcade")
 
     def build(self) -> None:
-        tiers: Any = self.section()
-        if not isinstance(tiers, list):
-            self.version.problem(
-                f"ArcadeRewardPossibilities is a {type(tiers).__name__}, not the "
-                f"one list per tier this repository reads"
-            )
-            return
-        for tier, rewards in enumerate(tiers):
-            for index, raw in enumerate(rewards):
-                try:
-                    reward = ArcadeReward.from_row(raw, tier=tier)
-                except ValueError as error:
-                    self.version.problem(
-                        f"ArcadeRewardPossibilities[{tier}][{index}]: {error}"
-                    )
-                    continue
-                self.add(f"{tier}:{reward.id}", reward)
+        for tier in self.tiers:
+            for reward in tier.rows.values():
+                self.add(f"{tier.position}:{reward.id}", reward)
+

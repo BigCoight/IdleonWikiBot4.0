@@ -4205,21 +4205,21 @@
 "misc" = 1
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
-"explicit-any" = 4
-"misc" = 50
+"explicit-any" = 3
+"misc" = 18
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
 "explicit-any" = 1
-"misc" = 19
+"misc" = 4
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
 "misc" = 3
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_vial_level_repo.py"]
-"misc" = 4
+"misc" = 1
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_vial_repo.py"]
-"misc" = 22
+"misc" = 1
 
 ["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
 "misc" = 3
@@ -4229,7 +4229,7 @@
 
 ["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
 "explicit-any" = 1
-"misc" = 18
+"misc" = 13
 
 ["idleonwikibot/repos/world_2/arcade/arcade_odds_repo.py"]
 "explicit-any" = 1
@@ -4242,19 +4242,8 @@
 "explicit-any" = 8
 "misc" = 3
 
-["idleonwikibot/repos/world_2/arcade/arcade_reward_repo.py"]
-"explicit-any" = 1
-"misc" = 11
-
-["idleonwikibot/repos/world_2/bonus_ballot/ballot_bonus_repo.py"]
-"misc" = 8
-
 ["idleonwikibot/repos/world_2/fishing/fishing_pool_repo.py"]
-"explicit-any" = 1
-"misc" = 21
-
-["idleonwikibot/repos/world_2/fishing/fishing_toolkit_repo.py"]
-"misc" = 10
+"misc" = 1
 
 ["idleonwikibot/repos/world_2/island_expeditions/island_expedition_facts.py"]
 "explicit-any" = 2
@@ -4269,52 +4258,32 @@
 "misc" = 31
 
 ["idleonwikibot/repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
-"explicit-any" = 2
-"misc" = 32
-
-["idleonwikibot/repos/world_2/obols/base.py"]
 "explicit-any" = 1
-"misc" = 8
+"misc" = 18
 
 ["idleonwikibot/repos/world_2/obols/obol_rule_repo.py"]
 "explicit-any" = 3
 "misc" = 14
 
-["idleonwikibot/repos/world_2/obols/obol_slot_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/world_2/obols/obol_stack_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_2/poppy/poppy_bonus_repo.py"]
-"misc" = 2
-
-["idleonwikibot/repos/world_2/poppy/poppy_upgrade_repo.py"]
-"misc" = 5
-
 ["idleonwikibot/repos/world_2/post_office/post_office_box_cap_repo.py"]
 "explicit-any" = 1
-"misc" = 17
-
-["idleonwikibot/repos/world_2/post_office/post_office_box_upgrade_repo.py"]
-"misc" = 14
-
-["idleonwikibot/repos/world_2/post_office/post_office_order_repo.py"]
-"explicit-any" = 1
-"misc" = 16
-
-["idleonwikibot/repos/world_2/post_office/post_office_reward_repo.py"]
-"explicit-any" = 4
-"misc" = 25
-
-["idleonwikibot/repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
 "misc" = 11
 
-["idleonwikibot/repos/world_2/weekly_battles/weekly_boss_repo.py"]
-"misc" = 6
+["idleonwikibot/repos/world_2/post_office/post_office_box_upgrade_repo.py"]
+"misc" = 5
 
-["idleonwikibot/repos/world_2/weekly_battles/weekly_boss_shop_repo.py"]
-"misc" = 10
+["idleonwikibot/repos/world_2/post_office/post_office_order_repo.py"]
+"misc" = 2
+
+["idleonwikibot/repos/world_2/post_office/post_office_reward_repo.py"]
+"explicit-any" = 3
+"misc" = 18
+
+["idleonwikibot/repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
+"misc" = 1
 
 ["idleonwikibot/repos/world_2/weekly_battles/weekly_shop_pick_facts.py"]
 "misc" = 2

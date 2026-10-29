@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.world_2.fishing.fish_pool import FishingPoolEntry
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
 
 #: The six parallel lists a pool is made of, in the order the section holds them.
@@ -36,32 +36,32 @@ class FishingPoolRepo(Repository[FishingPoolEntry]):
     the last fish of every pool.
     """
 
-    sections = ("FishPools",)
+    pools = KeyedSection(TextRows, "FishPools")
     place = Place("Fishing", plumbing=True)
 
     def build(self) -> None:
-        pools: dict[str, Any] = self.section()
-        for pool, lists in pools.items():
+        for pool, held in self.pools.items():
+            lists = held.values
             if len(lists) != CARD_CHANCE + 1:
                 self.version.problem(
                     f"FishPools[{pool}] holds {len(lists)} list(s); a pool is "
                     f"{CARD_CHANCE + 1}"
                 )
                 continue
-            efficiency = list(lists[EFFICIENCY])
+            efficiency: list[str | int] = list(lists[EFFICIENCY])
             if len(efficiency) == len(lists[FISH]) - 1:
                 efficiency = [0, *efficiency]
             for index, fish in enumerate(lists[FISH]):
                 self.add(
                     f"{pool}:{index}",
-                    FishingPoolEntry(
-                        fish=fish,
-                        pool=pool,
-                        slot=index,
-                        exp_given=lists[EXP][index],
-                        damage_dealt=lists[DAMAGE][index],
-                        efficiency_required=efficiency[index],
-                        card_drop=lists[CARD][index],
-                        card_chance=lists[CARD_CHANCE][index],
-                    ),
+                    FishingPoolEntry.model_validate({
+                        "fish": fish,
+                        "pool": pool,
+                        "slot": index,
+                        "exp_given": lists[EXP][index],
+                        "damage_dealt": lists[DAMAGE][index],
+                        "efficiency_required": efficiency[index],
+                        "card_drop": lists[CARD][index],
+                        "card_chance": lists[CARD_CHANCE][index],
+                    }),
                 )
