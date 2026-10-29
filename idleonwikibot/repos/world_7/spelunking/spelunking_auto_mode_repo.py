@@ -86,7 +86,7 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
         if rule.decay_quantity is not None:
             decay = self.potions.require(str(rule.decay_quantity + 1)).quantity
         not_while = rule.not_while_effect
-        return SpelunkingAutoElixir.model_validate({
+        return SpelunkingAutoElixir.from_entry({
             "elixir": self.potions.require(str(position)).position,
             "when": rule.when,
             "source": rule.source,
