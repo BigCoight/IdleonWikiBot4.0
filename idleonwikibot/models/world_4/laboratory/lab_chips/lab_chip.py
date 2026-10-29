@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.types import DisplayText, Flag, Numeric
 
@@ -14,13 +15,13 @@ class LabChip(Model):
     consecutively from column 3.
     """
 
-    name: DisplayText
-    bonus: DisplayText
-    description: DisplayText
+    name: DisplayText = column(0)
+    bonus: DisplayText = column(1)
+    description: DisplayText = column(2)
     requirements: list[Component] = []
-    bool1: Flag
-    stat: DisplayText
-    base_value: Numeric
+    bool1: Flag = column(9)
+    stat: DisplayText = column(10)
+    base_value: Numeric = column(11)
 
     class Meta:
         match_on = "name"

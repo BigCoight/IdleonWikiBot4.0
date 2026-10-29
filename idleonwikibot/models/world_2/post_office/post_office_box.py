@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import DisplayText, Numeric
 from idleonwikibot.models.world_2.post_office.post_office_upgrade import PostOfficeUpgrade
 
@@ -15,9 +16,9 @@ class PostOfficeBox(Model):
     investment requirement from ``12 + i`` -- except the first, which is free.
     """
 
-    name: DisplayText
+    name: DisplayText = column(0)
     bonuses: list[PostOfficeUpgrade] = []
-    max_level: Numeric
+    max_level: Numeric = column(15)
 
     class Meta:
         match_on = "name"

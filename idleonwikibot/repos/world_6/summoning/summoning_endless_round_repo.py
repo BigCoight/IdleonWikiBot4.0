@@ -45,13 +45,13 @@ class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):
         for index, (bonus, amount, modifier) in enumerate(zip(*found, strict=True)):
             try:
                 name, said = modifiers[int(str(modifier))]
-                row = SummoningEndlessRound.model_validate({
-                    "index": index,
-                    "win_bonus": int(str(bonus)) - 1,
-                    "amount": amount,
-                    "modifier": name,
-                    "modifier_description": said.replace("|", " "),
-                })
+                row = SummoningEndlessRound(
+                    index=index,
+                    win_bonus=int(str(bonus)) - 1,
+                    amount=amount,
+                    modifier=name,
+                    modifier_description=said.replace("|", " "),
+                )
             except (IndexError, ValueError) as error:
                 self.version.problem(f"SummonEnemies[{BONUS}][{index}]: {error}")
                 continue

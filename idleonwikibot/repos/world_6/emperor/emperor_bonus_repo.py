@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_6.emperor.emperor_bonus import EmperorBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
@@ -61,10 +61,10 @@ class EmperorBonusRepo(Repository[EmperorBonus]):
         for identifier, text in enumerate(texts):
             self.add(
                 str(identifier),
-                EmperorBonus.model_validate({
-                    "id": identifier,
-                    "bonus": str(text),
-                    "value": values[identifier],
-                    "awarded_at": awarded[identifier],
-                }),
+                EmperorBonus(
+                    id=identifier,
+                    bonus=str(text),
+                    value=number_of(values[identifier]),
+                    awarded_at=awarded[identifier],
+                ),
             )

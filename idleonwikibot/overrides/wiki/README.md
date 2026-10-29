@@ -2,7 +2,7 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-18 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+19 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ A file here claims how the wiki writes something this project already holds; onl
 | `source_names.toml` | What the wiki calls a source the game leaves unnamed, and its page. | `subjects/items/item_source.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `table_pictures.toml` | The wiki file that pictures a row of a bot table, where it is not the file the table's rule names. | `core/wiki/subject_values.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `talent_enhancement_marks.toml` | What the talent screen shows in place of a mark in a talent's enhancement text. | `subjects/talents/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `talent_names.toml` | Talents whose displayed name is not what title-casing the game's own gives. | `core/wiki/override_claims.py`, `repos/talents/talent_detail_repo.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each talent the bot spells differently still exists in the build. |
 | `talent_pictures.toml` | The wiki file that pictures a talent, where it is not `<talent name>.png`. | `subjects/talents/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `wiki_prose.toml` | What the wiki says about a thing, read off the wiki itself. | `core/cli/wiki_prose.py`, `core/wiki/prose.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `world_feature_pictures.toml` | The wiki file that pictures a feature of an area on the Worlds tables, where Module:Worlds' rule names another file or none (a portal, a scenery sprite). | `subjects/general/maps/worlds.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.overrides import ignored_enemies, maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
@@ -38,7 +40,7 @@ class MapRepo(Repository[Map]):
     a reader has one or the other in hand.
     """
 
-    sections = ("MapAFKtarget",)
+    targets = Value(Texts, "MapAFKtarget")
     place = Place("Maps")
     ts_keyed = True
 
@@ -48,7 +50,7 @@ class MapRepo(Repository[Map]):
     scenes: MapSceneRepo | None
 
     def build(self) -> None:
-        targets = self.section()
+        targets = self.targets.values
         names = worlds()
         per_world = maps_per_world()
         rules = self.fact(ENEMY_RULES)

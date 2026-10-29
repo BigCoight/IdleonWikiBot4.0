@@ -45,9 +45,7 @@ class DungeonKeychainBonusRepo(Repository[DungeonKeychainBonuses]):
                 self.version.problem(f"DungKEYCHAINS row {index}: only {len(row)} columns")
                 continue
             try:
-                bonus = DungeonKeychainBonus.model_validate(
-                    {"bonus": row[1], "lvl1": row[2], "lvl2": row[3], "lvl3": row[4]}
-                )
+                bonus = DungeonKeychainBonus.from_row(row)
             except ValueError as error:
                 self.version.problem(f"DungKEYCHAINS row {index}: {error}")
                 continue

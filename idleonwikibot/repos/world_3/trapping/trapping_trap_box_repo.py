@@ -54,11 +54,10 @@ class TrappingTrapBoxRepo(Repository[TrapBox]):
                     )
                     continue
                 times.append(
-                    TrapBoxTime.model_validate({
-                        "time": row[TIME],
-                        "qty_x": row[QTY],
-                        "exp_x": row[MULTIPLIER] if kind == EXPERIENCE else 0,
-                        "shiny_x": row[MULTIPLIER] if kind == SHINY else 0,
-                    })
+                    TrapBoxTime.from_row(
+                        row,
+                        exp_x=row[MULTIPLIER] if kind == EXPERIENCE else 0,
+                        shiny_x=row[MULTIPLIER] if kind == SHINY else 0,
+                    )
                 )
             self.add(f"TrapBoxSet{index}", TrapBox(times=times))

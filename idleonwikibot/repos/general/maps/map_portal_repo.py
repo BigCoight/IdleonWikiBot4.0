@@ -4,10 +4,17 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import (
+    FigureRows,
+    flag_of,
+    whole_of,
+    wholes_of,
+)
 from idleonwikibot.models.general.maps.map_info import MapInfo
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.overrides.constants.general.maps import LABEL_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: Lists in a `MapDetails` row: the portal requirements, then a list whose first
@@ -40,11 +47,12 @@ class MapPortalRepo(Repository[MapInfo]):
     no label position rather than dropped: its portals are still the game's.
     """
 
-    sections = ("MapDetails",)
+    details = Section(FigureRows, "MapDetails")
     place = Place("Maps")
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
+        for index, detail in self.details.items():
+            row = detail.values
             if len(row) <= CROWD or not row[CROWD]:
                 self.version.problem(
                     f"MapDetails[{index}] holds {len(row)} list(s); expected the "
@@ -52,7 +60,7 @@ class MapPortalRepo(Repository[MapInfo]):
                     f"[{CROWD}][0]"
                 )
                 continue
-            label = row[LABEL] if len(row) > LABEL else []
+            label: list[int | float | None] = list(row[LABEL]) if len(row) > LABEL else []
             if len(label) != LABEL_WIDTH:
                 self.version.problem(
                     f"MapDetails[{index}][{LABEL}] is {label!r}; expected "
@@ -62,11 +70,11 @@ class MapPortalRepo(Repository[MapInfo]):
             try:
                 info = MapInfo(
                     id=index,
-                    portal_requirements=row[PORTALS],
-                    max_on_screen=row[CROWD][0],
-                    world_map_label_x=label[LABEL_X] if _shown(label) else None,
-                    world_map_label_y=label[LABEL_Y] if _shown(label) else None,
-                    world_map_unlock_only=label[LABEL_UNLOCK_ONLY] or False,
+                    portal_requirements=wholes_of(row[PORTALS]),
+                    max_on_screen=whole_of(row[CROWD][0]),
+                    world_map_label_x=whole_of(label[LABEL_X]) if _shown(label) else None,
+                    world_map_label_y=whole_of(label[LABEL_Y]) if _shown(label) else None,
+                    world_map_unlock_only=flag_of(label[LABEL_UNLOCK_ONLY] or 0),
                 )
             except ValueError as error:
                 self.version.problem(f"MapDetails[{index}]: {error}")

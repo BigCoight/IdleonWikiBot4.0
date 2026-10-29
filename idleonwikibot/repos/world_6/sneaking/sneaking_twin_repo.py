@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_6.sneaking.sneaking_twin import SneakingTwin
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Entries
@@ -36,12 +36,12 @@ class SneakingTwinRepo(Repository[SneakingTwin]):
         floors, required, offsets = (one.values for one in found)
         for slot, floor in enumerate(floors):
             try:
-                twin = SneakingTwin.model_validate({
-                    "slot": slot,
-                    "start_floor": floor,
-                    "untie_required": required[slot],
-                    "untie_bar_x_offset": offsets[slot],
-                })
+                twin = SneakingTwin(
+                    slot=slot,
+                    start_floor=whole_of(floor),
+                    untie_required=number_of(required[slot]),
+                    untie_bar_x_offset=number_of(offsets[slot]),
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Ninja Twin slot {slot}: {error}")
                 continue

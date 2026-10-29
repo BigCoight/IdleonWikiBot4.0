@@ -77,12 +77,12 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     if hard is not None
                     else []
                 )
-                wave = BreedingInfiniteTerritory.model_validate({
-                    "enemies": [enemy for _, enemy in slots],
-                    "unread_column_20": row[X1],
-                    "hp_by_cycle": health,
-                    "hp_hard_by_cycle": hard_health,
-                })
+                wave = BreedingInfiniteTerritory.from_row(
+                    row,
+                    enemies=[enemy for _, enemy in slots],
+                    hp_by_cycle=health,
+                    hp_hard_by_cycle=hard_health,
+                )
             except RuleRefused as error:
                 self.refused(f"{PET_ARENA_RULES.name}", error)
                 return

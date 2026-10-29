@@ -44,22 +44,15 @@ class ConstructionBuildingRepo(Repository[ConstructionBuilding]):
                 continue
             parts = row[1].split(BONUS_MARKER)
             try:
-                building = ConstructionBuilding.model_validate({
-                    "name": row[0],
-                    "description": parts[0],
-                    "bonus": parts[1] if len(parts) > 1 else "",
-                    "level_up_req": [
-                        component_for(row[at], row[at + QUANTITY_OFFSET])
-                        for at in COST_COLUMNS
-                        if row[at] != EMPTY
-                    ],
-                    "max_level": row[8],
-                    "cost_increment": row[9],
-                    "bonus_increment": row[2:4],
-                    "misc": row[10],
-                    "build_requirement_base": _number(_nth(bases, index)),
-                    "unbuilt_description": _nth(unbuilt, index),
-                })
+                building = ConstructionBuilding.from_row(
+                    row,
+                    description=parts[0],
+                    bonus=parts[1] if len(parts) > 1 else '',
+                    level_up_req=[component_for(row[at], row[at + QUANTITY_OFFSET]) for at in COST_COLUMNS if row[at] != EMPTY],
+                    bonus_increment=row[2:4],
+                    build_requirement_base=_number(_nth(bases, index)),
+                    unbuilt_description=_nth(unbuilt, index),
+                )
             except ValueError as error:
                 self.version.problem(f"TowerInfo row {index}: {error}")
                 continue

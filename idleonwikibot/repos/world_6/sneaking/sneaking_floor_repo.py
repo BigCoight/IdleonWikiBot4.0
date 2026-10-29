@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts, values_by_position
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_6.sneaking.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world_6.sneaking.sneaking_loot import SneakingLoot
 from idleonwikibot.repos._core.base import Repository
@@ -49,16 +49,16 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
             return
         for floor in range(len(doors)):
             try:
-                row = SneakingFloor.model_validate({
-                    "floor": floor,
-                    "door_hp": doors[floor],
-                    "detection": section[DETECTION][floor],
-                    "coins": section[COINS][floor],
-                    "exp": section[EXP][floor],
-                    "loot": self._loot(floor, section[FIRST_LOOT + floor]),
-                    "boss_y_offset": section[BOSS_Y_OFFSET][floor],
-                    "door_x_offset": section[DOOR_X_OFFSET][floor],
-                })
+                row = SneakingFloor(
+                    floor=floor,
+                    door_hp=number_of(doors[floor]),
+                    detection=number_of(section[DETECTION][floor]),
+                    coins=number_of(section[COINS][floor]),
+                    exp=number_of(section[EXP][floor]),
+                    loot=self._loot(floor, section[FIRST_LOOT + floor]),
+                    boss_y_offset=number_of(section[BOSS_Y_OFFSET][floor]),
+                    door_x_offset=number_of(section[DOOR_X_OFFSET][floor]),
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Sneaking floor {floor}: {error}")
                 continue
@@ -80,10 +80,10 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
             if known is None:
                 self.version.problem(f"{where} drops {item!r}, which NjEQ has not got")
             loot.append(
-                SneakingLoot.model_validate({
-                    "item": item,
-                    "item_name": known.name if known is not None else None,
-                    "chance": entry[at + 1],
-                })
+                SneakingLoot(
+                    item=item,
+                    item_name=known.name if known is not None else None,
+                    chance=number_of(entry[at + 1]),
+                )
             )
         return loot

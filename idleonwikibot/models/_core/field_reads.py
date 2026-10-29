@@ -11,6 +11,7 @@ from __future__ import annotations
 import types
 import typing
 from collections.abc import Mapping
+from typing import NamedTuple
 
 from pydantic import BaseModel
 from pydantic.fields import FieldInfo
@@ -77,6 +78,48 @@ def dumped(model: BaseModel) -> dict[str, object]:
     """``model``'s fields as pydantic dumps them (a held model as its own fields), for a one-line rendering."""
     found: dict[str, object] = model.model_dump()
     return found
+
+
+class FieldShape(NamedTuple):
+    """What a field's declared type takes: nothing or not, its core type, and the metadata it carries."""
+
+    allows_none: bool
+    #: The core type, wrapping metadata aside; ``list`` for any list.
+    kind: object
+    metadata: tuple[object, ...]
+
+
+def field_shape(info: FieldInfo) -> FieldShape:
+    """``info``'s declared type as :class:`FieldShape` reads it (``Count | None``: nothing allowed, ``int``)."""
+    held: object = info.annotation
+    metadata: list[object] = info.metadata
+    return _shape(held, tuple(metadata))
+
+
+def _origin(held: object) -> object:
+    found: object = typing.get_origin(held)
+    return found
+
+
+def _args(held: object) -> tuple[object, ...]:
+    found: tuple[object, ...] = typing.get_args(held)
+    return found
+
+
+def _shape(held: object, metadata: tuple[object, ...]) -> FieldShape:
+    origin, args = _origin(held), _args(held)
+    if origin in ANNOTATED:
+        return _shape(args[0], (*metadata, *args[1:]))
+    if origin in UNIONS:
+        kept = [one for one in args if one is not type(None)]
+        inner = _shape(kept[0], metadata) if len(kept) == 1 else FieldShape(False, tuple(kept), metadata)
+        return FieldShape(inner.allows_none or len(kept) < len(args), inner.kind, inner.metadata)
+    return FieldShape(False, list if origin is list else held, metadata)
+
+
+def marks_of(alias: object) -> tuple[object, ...]:
+    """The metadata an ``Annotated`` alias adds (``MaybeNumeric``'s validator and serialiser)."""
+    return _args(alias)[1:] if _origin(alias) in ANNOTATED else ()
 
 
 def class_attributes(klass: type) -> dict[str, object]:

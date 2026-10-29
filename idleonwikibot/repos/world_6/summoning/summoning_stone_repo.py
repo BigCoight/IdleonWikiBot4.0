@@ -5,7 +5,13 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.facts.world_6.summoning.summoning_stones import SUMMONING_STONES
-from idleonwikibot.models._core.plain_values import Texts, values_by_position, values_of
+from idleonwikibot.models._core.plain_values import (
+    Texts,
+    number_of,
+    number_or_none,
+    values_by_position,
+    values_of,
+)
 from idleonwikibot.models.world_6.summoning.summoning_stone import SummoningStone
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
@@ -64,17 +70,17 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         boss_first = ids.index(first[BOSS_MODE]) if first.get(BOSS_MODE) in ids else None
         for stone in range(len(enemies[BOSS_HP])):
             try:
-                row = SummoningStone.model_validate({
-                    "stone": stone,
-                    "opponents": self._opponents(
+                row = SummoningStone(
+                    stone=stone,
+                    opponents=self._opponents(
                         stone, ids, first, offset, deathnote, fights
                     ),
-                    "boss": boss_first + stone if boss_first is not None else None,
-                    "boss_damage": enemies[BOSS_DAMAGE][stone]
+                    boss=boss_first + stone if boss_first is not None else None,
+                    boss_damage=number_of(enemies[BOSS_DAMAGE][stone])
                     if stone < len(enemies[BOSS_DAMAGE])
                     else None,
-                    "boss_hp": enemies[BOSS_HP][stone],
-                })
+                    boss_hp=number_or_none(enemies[BOSS_HP][stone]),
+                )
             except ValueError as error:
                 self.version.problem(f"Summoning stone {stone}: {error}")
                 continue

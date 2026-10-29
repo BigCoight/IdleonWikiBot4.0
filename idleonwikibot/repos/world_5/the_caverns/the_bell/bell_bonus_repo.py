@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_5.the_caverns.the_bell.bell import BellBonus
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Value
@@ -35,9 +35,9 @@ class BellBonusRepo(Repository[BellBonus]):
         for index in range(len(entries) // 2):
             self.add(
                 str(index),
-                BellBonus.model_validate({
-                    "index": index,
-                    "description": entries[index * 2],
-                    "value": entries[index * 2 + 1],
-                }),
+                BellBonus(
+                    index=index,
+                    description=entries[index * 2],
+                    value=number_of(entries[index * 2 + 1]),
+                ),
             )

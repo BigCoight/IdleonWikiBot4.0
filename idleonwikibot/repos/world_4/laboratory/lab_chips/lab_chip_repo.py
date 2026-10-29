@@ -32,15 +32,10 @@ class LabChipRepo(Repository[LabChip]):
                 if row[at] != EMPTY:
                     requirements.append(component_for(row[at], row[at + 1]))
             try:
-                chip = LabChip.model_validate({
-                    "name": row[0],
-                    "bonus": row[1],
-                    "description": row[2],
-                    "requirements": requirements,
-                    "bool1": row[9],
-                    "stat": row[10],
-                    "base_value": row[11],
-                })
+                chip = LabChip.from_row(
+                    row,
+                    requirements=requirements,
+                )
             except ValueError as error:
                 self.version.problem(f"ChipDesc row {index}: {error}")
                 continue

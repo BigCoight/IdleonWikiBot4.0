@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.world_4.rift.rift_monster import RiftMonster
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import OptionalValue
@@ -50,7 +50,7 @@ class RiftMonsterRepo(Repository[RiftMonster]):
         seen: set[str] = set()
         for index, monster in enumerate(monsters):
             key = str(monster)
-            rung = RiftMonster.model_validate({"index": index, "monster": key, "hue": hues[index]})
+            rung = RiftMonster(index=index, monster=key, hue=whole_of(hues[index]))
             if key in seen:
                 self.append_named(key, rung)
                 continue

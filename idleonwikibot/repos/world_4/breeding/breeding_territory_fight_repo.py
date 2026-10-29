@@ -28,15 +28,11 @@ class BreedingTerritoryFightRepo(Repository[BreedingTerritoryFight]):
         for index, territory in self.territories.items():
             row = territory.values
             try:
-                fight = BreedingTerritoryFight.model_validate({
-                    "image": row[0],
-                    "trek_req": row[1],
-                    "fight_power": row[2],
-                    "enemy_attack": row[3],
-                    "battle_name": row[4],
-                    "enemies": enemies_from_row(row, self.ENEMY_START),
-                    "placeholder": str(row[4]) == self.PLACEHOLDER,
-                })
+                fight = BreedingTerritoryFight.from_row(
+                    row,
+                    enemies=enemies_from_row(row, self.ENEMY_START),
+                    placeholder=str(row[4]) == self.PLACEHOLDER,
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"TerritoryInfo row {index}: {error}")
                 continue

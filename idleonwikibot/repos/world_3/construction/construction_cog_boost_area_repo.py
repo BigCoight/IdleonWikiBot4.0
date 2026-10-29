@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_3.construction.cog_areas import COG_BOOST_AREAS
-from idleonwikibot.models._core.plain_values import FigureRows
+from idleonwikibot.models._core.plain_values import FigureRows, wholes_of
 from idleonwikibot.models.world_3.construction.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
@@ -46,9 +46,9 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
                 )
                 continue
             try:
-                entry = ConstructionCogBoostArea.model_validate({
-                    "index": index, "offsets": offsets, "area_word": words.get(index)
-                })
+                entry = ConstructionCogBoostArea(
+                    index=index, offsets=[wholes_of(one) for one in offsets], area_word=words.get(index)
+                )
             except ValueError as error:
                 self.version.problem(f"CogMatrices[{index}]: {error}")
                 continue

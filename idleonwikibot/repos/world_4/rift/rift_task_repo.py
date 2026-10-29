@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_4.rift.rift_task import RiftTask
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import OptionalValue
@@ -62,10 +62,10 @@ class RiftTaskRepo(Repository[RiftTask]):
         for task, description in enumerate(descriptions):
             self.add(
                 str(task),
-                RiftTask.model_validate({
-                    "id": task,
-                    "description": str(description),
-                    "requirement": requirements[task],
-                    "levels": levels[task],
-                }),
+                RiftTask(
+                    id=task,
+                    description=str(description),
+                    requirement=number_of(requirements[task]),
+                    levels=levels[task],
+                ),
             )

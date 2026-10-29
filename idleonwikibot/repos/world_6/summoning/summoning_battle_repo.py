@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts, values_by_position
+from idleonwikibot.models._core.plain_values import (
+    Texts,
+    maybe_number_of,
+    number_of,
+    values_by_position,
+    whole_of,
+)
 from idleonwikibot.models.world_6.summoning.summoning_battle import SummoningBattle
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
@@ -57,16 +63,16 @@ class SummoningBattleRepo(Repository[SummoningBattle]):
             if name == NO_OPPONENT:
                 continue
             try:
-                battle = SummoningBattle.model_validate({
-                    "index": index,
-                    "enemy_id": lists[ENEMY_ID][index],
-                    "picture_x_offset": lists[PICTURE_X_OFFSET][index],
-                    "picture_y_offset": lists[PICTURE_Y_OFFSET][index],
-                    "name": name,
-                    "win_bonus": lists[WIN_BONUS][index],
-                    "win_bonus_value": lists[WIN_BONUS_VALUE][index],
-                    "difficulty": lists[DIFFICULTY][index],
-                })
+                battle = SummoningBattle(
+                    index=index,
+                    enemy_id=lists[ENEMY_ID][index],
+                    picture_x_offset=number_of(lists[PICTURE_X_OFFSET][index]),
+                    picture_y_offset=number_of(lists[PICTURE_Y_OFFSET][index]),
+                    name=name,
+                    win_bonus=whole_of(lists[WIN_BONUS][index]),
+                    win_bonus_value=number_of(lists[WIN_BONUS_VALUE][index]),
+                    difficulty=maybe_number_of(lists[DIFFICULTY][index]),
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"SummonEnemies opponent {index}: {error}")
                 continue

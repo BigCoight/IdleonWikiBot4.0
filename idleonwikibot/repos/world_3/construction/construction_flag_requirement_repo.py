@@ -24,7 +24,7 @@ class ConstructionFlagRequirementRepo(Repository[ConstructionFlagRequirement]):
     def build(self) -> None:
         for slot, value in enumerate(self.requirements.values):
             try:
-                entry = ConstructionFlagRequirement.model_validate({"slot": slot, "requirement": value})
+                entry = ConstructionFlagRequirement(slot=slot, requirement=value)
             except ValueError as error:
                 self.version.problem(f"FlagReqs[{slot}]: {error}")
                 continue

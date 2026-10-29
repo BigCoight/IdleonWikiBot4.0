@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_3.construction.boost_cog_roll import BOOST_COG_ROLL
-from idleonwikibot.models._core.plain_values import TextsByKey
+from idleonwikibot.models._core.plain_values import GameTextsByKey
 from idleonwikibot.models.world_3.construction.boost_cog_tier import (
     BoostCogArea,
     BoostCogStat,
@@ -19,7 +19,7 @@ KEYS = "CogMapKeys"
 class BoostCogTierRepo(Repository[BoostCogTier]):
     """One row per cog tier, keyed by the tier from 0, from the ``boost_cog_roll`` code fact."""
 
-    labels = Value(TextsByKey, KEYS)
+    labels = Value(GameTextsByKey, KEYS)
     place = Place("Construction")
 
     def build(self) -> None:
@@ -29,7 +29,7 @@ class BoostCogTierRepo(Repository[BoostCogTier]):
         keys = self.labels.values
         for tier, one in enumerate(fact.tiers):
             stats = [
-                BoostCogStat(letter=letter, label=str(keys.get(letter, letter)).replace("_", " ").strip(),
+                BoostCogStat(letter=letter, label=str(keys.get(letter, letter)),
                              chance=chance, low=one.ranges[letter][0], high=one.ranges[letter][1])
                 for letter, chance in one.stats.items()
             ]

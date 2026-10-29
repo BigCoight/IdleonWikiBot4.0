@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Figures, Texts, values_by_position
+from idleonwikibot.models._core.plain_values import (
+    Figures,
+    Numbers,
+    Texts,
+    values_by_position,
+)
 from idleonwikibot.models.world_2.alchemy.alchemy_vial import AlchemyVial
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -32,7 +37,7 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
     """
 
     items_of = Value(Texts, "AlchemyVialItems")
-    chances = Value(Texts, "AlchemyVialItemsPCT")
+    chances = Value(Numbers, "AlchemyVialItemsPCT")
     levels = Value(Figures, "AlchemyVialQTYreq")
     descriptions = GroupedSection(Texts, "AlchemyDescription")
     columns_from = "AlchemyVialItems"
@@ -54,16 +59,13 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
         for index, item in enumerate(items):
             if index not in names or index >= len(chances):
                 continue
-            name = str(names[index][NAME]).replace("_", " ").strip()
-            self.add(
-                name,
-                AlchemyVial.model_validate({
-                    "index": index,
-                    "name": names[index][NAME],
-                    "item": str(item),
-                    "chance": chances[index],
-                }),
+            vial = AlchemyVial(
+                index=index,
+                name=names[index][NAME],
+                item=item,
+                chance=chances[index],
             )
+            self.add(str(vial.name), vial)
 
     @property
     def thresholds(self) -> list[int]:

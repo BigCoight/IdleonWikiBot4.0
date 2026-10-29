@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.general.maps.map_name import MapName
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 #: The internal name the game pads unused map slots with. It is not in
@@ -23,7 +25,8 @@ class MapNameRepo(Repository[MapName]):
     This stays the place to come with a map's internal name and nothing else.
     """
 
-    sections = ("MapName", "MapDispName")
+    internal_names = Value(Texts, "MapName")
+    display_names = Value(Texts, "MapDispName")
     place = Place("Maps")
     ts_keyed = True
 
@@ -37,8 +40,8 @@ class MapNameRepo(Repository[MapName]):
         return key == PADDING or super().is_placeholder(key, value)
 
     def build(self) -> None:
-        internal = self.section("MapName")
-        display = self.section("MapDispName")
+        internal = self.internal_names.values
+        display = self.display_names.values
         if len(internal) != len(display):
             self.version.problem(
                 f"MapName holds {len(internal)} entries against MapDispName's "

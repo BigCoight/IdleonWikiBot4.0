@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import number_of
 from idleonwikibot.models.world_5.the_caverns.the_bell.bell_method import BellMethod
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
@@ -31,12 +32,12 @@ class BellMethodRepo(Repository[BellMethod]):
         costs, texts, multipliers = found
         for index, text in enumerate(texts):
             try:
-                method = BellMethod.model_validate({
-                    "index": index,
-                    "description": text,
-                    "base_cost": costs[index],
-                    "building_multiplier": multipliers[index],
-                })
+                method = BellMethod(
+                    index=index,
+                    description=text,
+                    base_cost=number_of(costs[index]),
+                    building_multiplier=number_of(multipliers[index]),
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{TEXTS}][{index}]: {error}")
                 continue

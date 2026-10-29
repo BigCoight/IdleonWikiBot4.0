@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.types import despace
 from idleonwikibot.models.npcs.quests.quest_meta import MainQuestLine
 from idleonwikibot.overrides.constants.npcs.quests import LISTS
 from idleonwikibot.repos._core.base import Repository
@@ -47,4 +48,4 @@ class MainQuestRepo(Repository[MainQuestLine]):
             except ValueError as error:
                 self.version.problem(f"MainQuests[{npc}]: {error}")
                 continue
-            self.add(str(npc).replace("_", " ").strip(), entry)
+            self.add(despace(str(npc)), entry)

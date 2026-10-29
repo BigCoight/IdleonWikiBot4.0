@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_type import JarType
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
@@ -28,7 +29,7 @@ class JarTypeRepo(Repository[JarType]):
         descriptions, bars = found
         for index, text in enumerate(descriptions):
             try:
-                jar = JarType.model_validate({"index": index, "description": text, "bar_image": bars[index]})
+                jar = JarType(index=index, description=text, bar_image=whole_of(bars[index]))
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{DESCRIPTIONS}][{index}]: {error}")
                 continue

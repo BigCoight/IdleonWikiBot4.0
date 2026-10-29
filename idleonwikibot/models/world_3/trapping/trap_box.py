@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, ShippedName
 
 
@@ -21,8 +22,8 @@ class TrapBoxTime(Model):
     kind of multiplier would otherwise silently become a row of zeroes.
     """
 
-    time: Count
-    qty_x: Count
+    time: Count = column(0)
+    qty_x: Count = column(1)
     exp_x: Count
     shiny_x: Count
 

@@ -58,3 +58,22 @@ written twice) and joins held whole (exported rows nest; output changes). `Join`
 collection of combined repositories holds `AnyCombined`.
 
 The pydantic mypy plugin is on: a model class holds no `Any` and is built with its fields' types.
+
+## Values, groups, helpers and columns (the maintainer, 2026-10-29)
+
+- **Values not in the row** come in through the declaration: `Section(Model, "X", position="index")`
+  (`start=1` for a count from 1) puts the row's position (its key, in a `KeyedSection`) into that field.
+- **Grouped sections** are one type: `GroupedSection(Model, "X", group="tier", position=...)` reads row by
+  row and gives `list[Group[Model]]` (`models/_core/group.py`: `position`, `rows`); a bad row is
+  `<Section>[<g>] row <i>: <error>` and its group stays.
+- **Repeated comprehensions are library helpers**: `values_of(rows)`, `values_by_position(rows)`.
+- **Column mappings done properly**: a game row reaches its model through `from_row`/`from_entry` or a
+  declared section, its positions declared on the model (`column`, `held`); a value for a typed field from a
+  parallel list is converted by the model's own types (`number_of`, `whole_of`, `flag_of`, `numbers_of`,
+  `wholes_of`). `model_validate` outside `models/`, `repos/_core/combined.py`,
+  `repos/_core/repository_facts.py` and `core/extract/` is a banned pattern ("model built from a dict";
+  today's 47 cases in 43 files listed in `tests/banned_pattern_cases.toml`, only falling).
+- **Game text is spaced by the library**: a name read from a section is spaced by `despace` (the rule
+  `GameText` applies) or read from the model's `DisplayText` field, never by a hand
+  `.replace("_", " ").strip()`; text assembled in a repository whose pipes must stay uses `spaced`
+  (the existing `"spaced"` banned pattern; its listed cases only fall).

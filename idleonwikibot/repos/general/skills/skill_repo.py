@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.general.skills.skill import Skill
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
 
 #: The game's blank, used for a statistic slot a skill does not fill.
@@ -24,13 +26,14 @@ class SkillRepo(Repository[Skill]):
     Mining, and `ExpType` reserves 0 for the class level, which is not a skill.
     """
 
-    sections = ("SkillNames", "SkillDescriptions")
+    skill_names = Value(Texts, "SkillNames")
+    descriptions = Section(Texts, "SkillDescriptions")
     columns_from = "SkillNames"
     place = Place("Skills", plumbing=True)
 
     def build(self) -> None:
-        names = self.section("SkillNames")
-        panels = self.section("SkillDescriptions")
+        names = self.skill_names.values
+        panels = values_of(self.descriptions)
 
         if len(panels) != len(names):
             self.version.problem(
@@ -40,14 +43,12 @@ class SkillRepo(Repository[Skill]):
 
         for index, name in enumerate(names):
             labels = panels[index] if index < len(panels) else []
-            self.add(
-                str(name).replace("_", " ").strip(),
-                Skill(
-                    index=index,
-                    name=name,
-                    statistics=[str(one) for one in labels if str(one) != BLANK],
-                ),
+            skill = Skill(
+                index=index,
+                name=name,
+                statistics=[str(one) for one in labels if str(one) != BLANK],
             )
+            self.add(str(skill.name), skill)
 
     def is_placeholder(self, key: str, value: Skill) -> bool:
         """The four spare slots, whose names are the numbers 21 to 24."""

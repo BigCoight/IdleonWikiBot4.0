@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.post_office.post_office_box import PostOfficeBox
 from idleonwikibot.models.world_2.post_office.post_office_upgrade import PostOfficeUpgrade
@@ -30,26 +29,15 @@ class PostOfficeBoxUpgradeRepo(Repository[PostOfficeBox]):
                 )
                 continue
             try:
-                box = PostOfficeBox.model_validate({
-                    "name": row[0],
-                    "max_level": row[MAX_LEVEL_COLUMN],
-                    "bonuses": [
-                        PostOfficeUpgrade.model_validate({
-                            "bonus": row[slot * 4 + 4],
-                            "scaling": Scaling.model_validate({
-                                "x1": row[slot * 4 + 1],
-                                "x2": row[slot * 4 + 2],
-                                "func": str(row[slot * 4 + 3]),
-                            }),
-                            "bonus_key": row[KEY_OFFSET + slot],
-                            # The first upgrade needs no prior investment.
-                            "investment_req": 0
-                            if slot == 0
-                            else row[INVESTMENT_OFFSET + slot],
-                        })
-                        for slot in range(UPGRADES)
-                    ],
-                })
+                box = PostOfficeBox.from_row(row, bonuses=[
+                    PostOfficeUpgrade.from_row([
+                        *row[slot * 4 + 1 : slot * 4 + 5],
+                        row[KEY_OFFSET + slot],
+                        # The first upgrade needs no prior investment.
+                        "0" if slot == 0 else row[INVESTMENT_OFFSET + slot],
+                    ])
+                    for slot in range(UPGRADES)
+                ])
             except ValueError as error:
                 self.version.problem(f"PostOffUpgradeInfo row {index}: {error}")
                 continue

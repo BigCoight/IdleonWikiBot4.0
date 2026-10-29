@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_5.the_caverns.the_well.well_sediment import WellSediment
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
@@ -24,7 +25,7 @@ class WellSedimentRepo(Repository[WellSediment]):
             return
         for index, rocks in enumerate(found[0]):
             try:
-                sediment = WellSediment.model_validate({"index": index, "rocks_to_clear": rocks})
+                sediment = WellSediment(index=index, rocks_to_clear=whole_of(rocks))
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{ROCKS}][{index}]: {error}")
                 continue

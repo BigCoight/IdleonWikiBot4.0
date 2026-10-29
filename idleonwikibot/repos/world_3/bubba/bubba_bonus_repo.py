@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_3.bubba.bubba_bonus import BubbaBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -52,9 +52,9 @@ class BubbaBonusRepo(Repository[BubbaBonus]):
 
         for index in range(FIRST_BONUS, min(len(texts), len(per_level))):
             try:
-                bonus = BubbaBonus.model_validate({
-                    "index": index, "bonus": texts[index], "bonus_per_level": per_level[index]
-                })
+                bonus = BubbaBonus(
+                    index=index, bonus=texts[index], bonus_per_level=number_of(per_level[index])
+                )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{TEXTS}][{index}]: {error}")
                 continue

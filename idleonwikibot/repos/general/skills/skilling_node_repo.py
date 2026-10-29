@@ -7,10 +7,12 @@ from collections.abc import Callable
 
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.general.skills.harvest_rules import HARVEST_RULES
+from idleonwikibot.models._core.plain_values import Figures
 from idleonwikibot.models.general.skills.skilling_node import SkillingNode
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
@@ -76,7 +78,7 @@ class SkillingNodeRepo(Repository[SkillingNode]):
     gives it, which is checked to be one of the node's own maps where both are known.
     """
 
-    sections = ("BugNestCurrentMap",)
+    nest_map_values = Value(Figures, "BugNestCurrentMap")
     place = Place("Skills")
 
     monsters: MonsterRepo
@@ -125,7 +127,7 @@ class SkillingNodeRepo(Repository[SkillingNode]):
         nest = self.monsters.get(f"{NEST}{number}") if number.isdigit() else None
         if nest is None:
             return ""
-        nest_maps = self.section("BugNestCurrentMap")
+        nest_maps = self.nest_map_values.values
         maps = self.maps.as_list
         at = int(nest_maps[int(number) - 1]) if int(number) <= len(nest_maps) else -1
         # Map 99 and the like are the game's filler ("Z"), and 999 is past the maps: no place to check.

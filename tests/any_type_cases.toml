@@ -336,7 +336,7 @@
 
 ["idleonwikibot/core/coverage/column_reads.py"]
 "explicit-any" = 10
-"misc" = 41
+"misc" = 25
 
 ["idleonwikibot/core/coverage/fact_reads.py"]
 "explicit-any" = 5
@@ -2134,8 +2134,8 @@
 "explicit-any" = 3
 
 ["idleonwikibot/models/_core/definition.py"]
-"explicit-any" = 7
-"misc" = 17
+"explicit-any" = 3
+"misc" = 14
 
 ["idleonwikibot/models/_core/field_reads.py"]
 "misc" = 23
@@ -2708,9 +2708,6 @@
 ["idleonwikibot/models/world_1/colosseum/colosseum_chest.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_1/dungeons/dungeon_enemy.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_1/dungeons/dungeon_enhancement.py"]
 "explicit-any" = 1
 
@@ -2745,9 +2742,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_1/dungeons/frog_part.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_1/dungeons/keychains/dungeon_keychain_bonus.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_1/dungeons/keychains/dungeon_keychain_bonuses.py"]
@@ -2789,18 +2783,12 @@
 ["idleonwikibot/models/world_1/star_signs/star_chart_constellation.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_1/star_signs/star_sign.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_1/statues/statue.py"]
 "explicit-any" = 2
 "misc" = 2
 
 ["idleonwikibot/models/world_1/statues/statue_flair.py"]
 "explicit-any" = 2
-
-["idleonwikibot/models/world_2/alchemy/alchemy_bubbles/alchemy_bubble.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fill.py"]
 "explicit-any" = 1
@@ -2875,9 +2863,6 @@
 ["idleonwikibot/models/world_2/killroy/killroy_room_upgrade.py"]
 "explicit-any" = 3
 
-["idleonwikibot/models/world_2/killroy/skull_shop/killroy_skull_shop_offer.py"]
-"explicit-any" = 4
-
 ["idleonwikibot/models/world_2/obols/named_index.py"]
 "explicit-any" = 1
 
@@ -2896,9 +2881,6 @@
 ["idleonwikibot/models/world_2/poppy/poppy_bonus.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_2/post_office/post_office_box.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_2/post_office/post_office_box_cap.py"]
 "explicit-any" = 1
 
@@ -2911,13 +2893,7 @@
 ["idleonwikibot/models/world_2/post_office/post_office_streak.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_2/post_office/post_office_upgrade.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_2/weekly_battles/weekly_boss.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/weekly_battles/weekly_boss_action.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/weekly_battles/weekly_boss_shop.py"]
@@ -2964,9 +2940,6 @@
 
 ["idleonwikibot/models/world_3/construction/boost_cog_tier.py"]
 "explicit-any" = 3
-
-["idleonwikibot/models/world_3/construction/construction_building.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_3/construction/construction_cog_boost_area.py"]
 "explicit-any" = 1
@@ -3020,9 +2993,6 @@
 ["idleonwikibot/models/world_3/pen_pals/pen_pals_bonus.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_3/trapping/trap_box.py"]
-"explicit-any" = 2
-
 ["idleonwikibot/models/world_3/trapping/trapping_critter.py"]
 "explicit-any" = 1
 
@@ -3056,9 +3026,6 @@
 ["idleonwikibot/models/world_4/breeding/breeding_heart.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_4/breeding/breeding_infinite_territory.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_4/breeding/breeding_pet_stat.py"]
 "explicit-any" = 1
 
@@ -3066,9 +3033,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_4/breeding/breeding_territory_enemy.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_4/breeding/breeding_territory_fight.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_4/breeding/breeding_upgrade_effect.py"]
@@ -3117,9 +3081,6 @@
 "explicit-any" = 3
 
 ["idleonwikibot/models/world_4/laboratory/lab_bonus.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_4/laboratory/lab_chips/lab_chip.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_4/laboratory/lab_jewels/lab_jewel.py"]
@@ -3908,12 +3869,6 @@
 ["idleonwikibot/repos/events/running_event_facts.py"]
 "misc" = 15
 
-["idleonwikibot/repos/general/hints/hint_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/general/maps/map_character_lock_repo.py"]
-"misc" = 2
-
 ["idleonwikibot/repos/general/maps/map_exit_repo.py"]
 "explicit-any" = 2
 "misc" = 33
@@ -3922,24 +3877,12 @@
 "explicit-any" = 6
 "misc" = 144
 
-["idleonwikibot/repos/general/maps/map_name_repo.py"]
-"misc" = 11
-
 ["idleonwikibot/repos/general/maps/map_portal_repo.py"]
 "explicit-any" = 1
-"misc" = 25
-
-["idleonwikibot/repos/general/maps/map_repo.py"]
-"misc" = 2
-
-["idleonwikibot/repos/general/random_events/random_event_reward_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/general/skills/skill_repo.py"]
-"misc" = 15
+"misc" = 3
 
 ["idleonwikibot/repos/general/skills/skilling_node_repo.py"]
-"misc" = 7
+"misc" = 5
 
 ["idleonwikibot/repos/items/carry_capacity_repo.py"]
 "explicit-any" = 1
@@ -4163,17 +4106,11 @@
 ["idleonwikibot/repos/world_1/colosseum/colosseum_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_1/dungeons/dungeon_enemy_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_1/dungeons/dungeon_trait_repo.py"]
 "misc" = 11
 "var-annotated" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_1/dungeons/keychains/dungeon_keychain_bonus_repo.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/rng_items/dungeon_item_repo.py"]
@@ -4183,15 +4120,12 @@
 "explicit-any" = 1
 "misc" = 10
 
-["idleonwikibot/repos/world_1/forge/forge_material_repo.py"]
-"misc" = 8
-
 ["idleonwikibot/repos/world_1/forge/forge_upgrade_repo.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_1/star_signs/star_sign_repo.py"]
 "explicit-any" = 2
-"misc" = 17
+"misc" = 12
 
 ["idleonwikibot/repos/world_1/statues/statue_flair_repo.py"]
 "explicit-any" = 3
@@ -4202,7 +4136,7 @@
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
 "explicit-any" = 3
-"misc" = 18
+"misc" = 16
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
 "explicit-any" = 1
@@ -4210,12 +4144,6 @@
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
 "misc" = 3
-
-["idleonwikibot/repos/world_2/alchemy/alchemy_vial_level_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_2/alchemy/alchemy_vial_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
 "misc" = 3
@@ -4238,9 +4166,6 @@
 "explicit-any" = 8
 "misc" = 3
 
-["idleonwikibot/repos/world_2/fishing/fishing_pool_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_2/island_expeditions/island_expedition_facts.py"]
 "explicit-any" = 2
 "misc" = 14
@@ -4255,7 +4180,7 @@
 
 ["idleonwikibot/repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
 "explicit-any" = 1
-"misc" = 18
+"misc" = 17
 
 ["idleonwikibot/repos/world_2/obols/obol_rule_repo.py"]
 "explicit-any" = 3
@@ -4268,9 +4193,6 @@
 "explicit-any" = 1
 "misc" = 11
 
-["idleonwikibot/repos/world_2/post_office/post_office_box_upgrade_repo.py"]
-"misc" = 5
-
 ["idleonwikibot/repos/world_2/post_office/post_office_order_repo.py"]
 "misc" = 2
 
@@ -4278,14 +4200,8 @@
 "explicit-any" = 3
 "misc" = 18
 
-["idleonwikibot/repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_2/weekly_battles/weekly_shop_pick_facts.py"]
 "misc" = 2
-
-["idleonwikibot/repos/world_3/bubba/bubba_bonus_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_3/bubba/bubba_charisma_repo.py"]
 "misc" = 11
@@ -4293,20 +4209,8 @@
 ["idleonwikibot/repos/world_3/bubba/bubba_fills_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_3/bubba/bubba_gift_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_3/bubba/bubba_megaflesh_repo.py"]
 "misc" = 10
-
-["idleonwikibot/repos/world_3/construction/construction_building_repo.py"]
-"misc" = 3
-
-["idleonwikibot/repos/world_3/construction/construction_cog_boost_area_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_3/construction/construction_flag_requirement_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_3/construction/refinery_salt_rank_repo.py"]
 "explicit-any" = 3
@@ -4318,9 +4222,6 @@
 ["idleonwikibot/repos/world_3/pen_pals/pen_pals_bonus_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_3/trapping/trapping_trap_box_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_3/worship/worship_totem_repo.py"]
 "misc" = 6
 
@@ -4328,12 +4229,9 @@
 "misc" = 2
 
 ["idleonwikibot/repos/world_4/breeding/breeding_infinite_territory_repo.py"]
-"misc" = 5
+"misc" = 2
 
 ["idleonwikibot/repos/world_4/breeding/breeding_shiny_level_facts.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_4/breeding/breeding_territory_fight_repo.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
@@ -4350,21 +4248,12 @@
 ["idleonwikibot/repos/world_4/cooking/cooking_ribbon_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_4/laboratory/lab_chips/lab_chip_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_4/rift/rift_construct_mastery_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/rift_level_repo.py"]
 "explicit-any" = 1
 "misc" = 4
-
-["idleonwikibot/repos/world_4/rift/rift_monster_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_4/rift/rift_task_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py"]
 "misc" = 1
@@ -4407,9 +4296,6 @@
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_5/the_caverns/bolaia_studies/bolaia_study_repo.py"]
-"misc" = 5
-
 ["idleonwikibot/repos/world_5/the_caverns/cove/cove_upgrade_repo.py"]
 "misc" = 1
 
@@ -4423,9 +4309,6 @@
 ["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
 "misc" = 8
 
-["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_type_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_5/the_caverns/measurements/hole_measurement_repo.py"]
 "misc" = 3
 
@@ -4435,31 +4318,13 @@
 ["idleonwikibot/repos/world_5/the_caverns/monuments/justice_rule_facts.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_5/the_caverns/monuments/monument_reward_repo.py"]
-"misc" = 3
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/monument_unlock_repo.py"]
-"misc" = 5
-
-["idleonwikibot/repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_5/the_caverns/the_bell/bell_method_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_5/the_caverns/the_den/den_amplifier_repo.py"]
 "misc" = 11
 
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
 "misc" = 5
 
-["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_string_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_5/the_caverns/the_well/well_sediment_repo.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_5/the_slab/slab_rules_repo.py"]
@@ -4472,17 +4337,8 @@
 "explicit-any" = 4
 "misc" = 24
 
-["idleonwikibot/repos/world_6/emperor/emperor_bonus_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_6/farming/crop_scientist/farming_crop_scientist_repo.py"]
 "misc" = 9
-
-["idleonwikibot/repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_6/farming/stickers/farming_sticker_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_6/royal_armory/armory_upgrade_repo.py"]
 "explicit-any" = 1
@@ -4512,23 +4368,11 @@
 ["idleonwikibot/repos/world_6/sneaking/jade_emporium/jade_emporium_rules_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_6/sneaking/sneaking_floor_repo.py"]
-"misc" = 2
-
 ["idleonwikibot/repos/world_6/sneaking/sneaking_mastery_loot_repo.py"]
 "misc" = 10
 
-["idleonwikibot/repos/world_6/sneaking/sneaking_twin_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_6/summoning/summoning_battle_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_6/summoning/summoning_endless_round_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_6/summoning/summoning_stone_repo.py"]
-"misc" = 1
+"misc" = 8
 
 ["idleonwikibot/repos/world_6/summoning/summoning_win_bonus_repo.py"]
 "misc" = 9

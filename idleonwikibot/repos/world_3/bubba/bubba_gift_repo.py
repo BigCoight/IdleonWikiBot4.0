@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_3.bubba.bubba_gift import BubbaGift
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import OptionalValue
@@ -48,12 +48,12 @@ class BubbaGiftRepo(Repository[BubbaGift]):
 
         for index in range(reach):
             try:
-                gift = BubbaGift.model_validate({
-                    "index": index,
-                    "name": names[index],
-                    "description": said[index],
-                    "bonus": bonuses[index],
-                })
+                gift = BubbaGift(
+                    index=index,
+                    name=names[index],
+                    description=said[index],
+                    bonus=number_of(bonuses[index]),
+                )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{NAMES}][{index}]: {error}")
                 continue

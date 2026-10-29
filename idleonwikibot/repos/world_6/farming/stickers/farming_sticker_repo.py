@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_6.farming.stickers.farming_sticker import FarmingSticker
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Entries
@@ -45,13 +45,13 @@ class FarmingStickerRepo(Repository[FarmingSticker]):
         seeds = self.seeds.as_list
         for index, name in enumerate(names):
             try:
-                sticker = FarmingSticker.model_validate({
-                    "index": index,
-                    "name": name,
-                    "description": descriptions[index],
-                    "value_per_sticker": values[index],
-                    "seed": seeds[index].name if index < len(seeds) else None,
-                })
+                sticker = FarmingSticker(
+                    index=index,
+                    name=name,
+                    description=descriptions[index],
+                    value_per_sticker=number_of(values[index]),
+                    seed=seeds[index].name if index < len(seeds) else None,
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Research[{NAMES}..{VALUES}] {index}: {error}")
                 continue

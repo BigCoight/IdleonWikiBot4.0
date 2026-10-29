@@ -25,13 +25,11 @@ class WeeklyBossActionRepo(Repository[WeeklyBossAction]):
             # underscores, so the closing bracket is the reliable split point.
             kind, _, description = row[0].partition(")")
             try:
-                action = WeeklyBossAction.model_validate({
-                    "action_type": kind.lstrip("("),
-                    "description": description,
-                    "scaling": row[1],
-                    "max": row[2],
-                    "key": row[3],
-                })
+                action = WeeklyBossAction.from_row(
+                    row,
+                    action_type=kind.lstrip('('),
+                    description=description,
+                )
             except ValueError as error:
                 self.version.problem(f"WeeklyACTION row {index}: {error}")
                 continue

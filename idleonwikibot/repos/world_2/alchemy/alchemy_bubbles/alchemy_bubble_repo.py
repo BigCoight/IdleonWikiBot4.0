@@ -8,7 +8,6 @@ from typing import Any
 
 from idleonwikibot.facts.world_2.alchemy.cauldron_names import CAULDRON_NAMES
 from idleonwikibot.models._core.common.component import Component, component_for
-from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.group import Group
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.types import spaced
@@ -116,21 +115,17 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
             cauldron = names[group] if group < len(names) else f"Cauldron {group}"
             for index, entry in rows.items():
                 row = entry.values
-                name = str(row[NAME]).replace("_", " ").strip()
-                self.add(
-                    f"{cauldron}: {name}",
-                    AlchemyBubble.model_validate({
-                        "cauldron": cauldron,
-                        "index": index,
-                        "name": row[NAME],
-                        "scaling": Scaling.model_validate({"func": str(row[SCALING]), "x1": row[X1], "x2": row[X2]}),
-                        "description": row[DESCRIPTION] if len(row) > DESCRIPTION else "",
-                        "bonus_key": str(row[-1]),
-                        "requirements": self._ingredients(cauldron, index, row),
-                        "chance": chances.get((cauldron, index)),
-                        "cost_growth": row[COST_GROWTH] if group == LIQUID_SHOP else None,
-                    }),
+                made = AlchemyBubble.from_row(
+                    row,
+                    cauldron=cauldron,
+                    index=index,
+                    description=row[DESCRIPTION] if len(row) > DESCRIPTION else '',
+                    bonus_key=str(row[-1]),
+                    requirements=self._ingredients(cauldron, index, row),
+                    chance=chances.get((cauldron, index)),
+                    cost_growth=row[COST_GROWTH] if group == LIQUID_SHOP else None,
                 )
+                self.add(f"{cauldron}: {made.name}", made)
 
     def groups(self) -> list[str]:
         """Each group's name in the section's order: the cauldrons, then the vials and the Liquid Shop."""

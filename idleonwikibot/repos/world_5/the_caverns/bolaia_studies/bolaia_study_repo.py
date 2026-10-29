@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.text import nth
+from idleonwikibot.models._core.plain_values import number_or_none
 from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
     BolaiaStudy,
 )
@@ -35,12 +36,12 @@ class BolaiaStudyRepo(Repository[BolaiaStudy]):
         caverns, texts, values = found
         for index, cavern in enumerate(caverns):
             try:
-                study = BolaiaStudy.model_validate({
-                    "index": index,
-                    "cavern": cavern,
-                    "description": nth(texts, index),
-                    "bonus_per_level": nth(values, index),
-                })
+                study = BolaiaStudy(
+                    index=index,
+                    cavern=cavern,
+                    description=nth(texts, index),
+                    bonus_per_level=number_or_none(nth(values, index)),
+                )
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{CAVERNS}][{index}]: {error}")
                 continue

@@ -9,17 +9,12 @@ from idleonwikibot.facts.world_1.star_signs.star_sign_keys import STAR_SIGN_KEYS
 from idleonwikibot.facts.world_1.star_signs.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.star_signs.star_sign import StarSign
-from idleonwikibot.overrides.constants import section_column
+from idleonwikibot.models.world_1.star_signs.star_sign_interface import StarSignInterface
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
-UI_INDEX = section_column(0)
-UI_X = section_column(1)
-UI_Y = section_column(2)
-UI_PREVIOUS = section_column(3)
-UI_COST = section_column(4)
 
 
 class StarSignRepo(Repository[StarSign]):
@@ -33,7 +28,7 @@ class StarSignRepo(Repository[StarSign]):
     """
 
     signs = Section(Texts, "StarSigns")
-    interface = Section(Texts, "SSignInfoUI")
+    interface = Section(StarSignInterface, "SSignInfoUI")
     place = Place("Star Signs")
     facts_optional = True
 
@@ -55,44 +50,41 @@ class StarSignRepo(Repository[StarSign]):
                     f"StarSigns[{index}] ({row[0]!r}) has no SSignInfoUI row, so "
                     f"where the interface draws it is unknown"
                 )
-            self.add(
-                str(row[0]).replace("_", " ").strip(),
-                StarSign.model_validate({
-                    "index": index,
-                    "name": row[0],
-                    # `_` is the game's blank, and a sign with one bonus pads the
-                    # other two slots with it.
-                    "bonuses": [str(v) for v in row[1:] if str(v) != "_"],
-                    "keys": list(keys.get(str(index), [])),
-                    "starts_unlocked": str(row[0]) in starts,
-                    **_drops(keys.get(str(index), []), candy, items),
-                    "x": ui[UI_X] if ui else 0,
-                    "y": ui[UI_Y] if ui else 0,
-                    "interface_row": rows.get(str(index)),
-                    "previous_required": ui[UI_PREVIOUS] if ui else 0,
-                    "cost": ui[UI_COST] if ui else 0,
-                }),
+            star_sign = StarSign.from_row(
+                row,
+                index=index,
+                # `_` is the game's blank, and a sign with one bonus pads the
+                # other two slots with it.
+                bonuses=[value for value in row[1:] if value != "_"],
+                keys=list(keys.get(str(index), [])),
+                starts_unlocked=row[0] in starts,
+                **_drops(keys.get(str(index), []), candy, items),
+                x=ui.x if ui else 0,
+                y=ui.y if ui else 0,
+                interface_row=rows.get(str(index)),
+                previous_required=ui.previous_required if ui else 0,
+                cost=ui.cost if ui else 0,
             )
+            self.add(str(star_sign.name), star_sign)
 
     def _rows(self) -> dict[str, int]:
         """Each sign's row in the interface, by the index the row names."""
         found: dict[str, int] = {}
         for row, entry in self.interface.items():
-            found.setdefault(entry.values[UI_INDEX], row)
+            found.setdefault(entry.sign, row)
         return found
 
-    def _placement(self) -> dict[str, list[str]]:
+    def _placement(self) -> dict[str, StarSignInterface]:
         """Interface rows by the index they name, not by their position."""
-        found: dict[str, list[str]] = {}
+        found: dict[str, StarSignInterface] = {}
         for entry in self.interface.values():
-            row = entry.values
-            key = row[UI_INDEX]
+            key = entry.sign
             if key in found:
                 self.version.problem(
                     f"SSignInfoUI names sign {key} more than once; keeping the first"
                 )
                 continue
-            found[key] = row
+            found[key] = entry
         return found
 
 

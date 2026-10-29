@@ -93,6 +93,10 @@ class _Rows(list[Any]):
     def _note(self, index: str) -> None:
         self._version.reads.note(self._section, self._depth, index, self._version.reader())
 
+    def recording(self, values: object) -> object:
+        """``values``, a model's copy of this list, read through a recording list at this list's depth."""
+        return self._version.wrap(values, self._section, self._depth)
+
 
 class _Keyed(dict[str, Any]):
     """A mapping whose values are wrapped one level down; keys are not columns."""
@@ -133,7 +137,7 @@ class RecordingVersion(Version):
         building: list[str] = getattr(loader, "building", [])
         return building[-1] if building else ""
 
-    def wrap(self, value: Any, section: str, depth: int) -> Any:
+    def wrap(self, value: object, section: str, depth: int) -> Any:
         """``value`` as a recording list or mapping; anything else as it is."""
         if type(value) is list:
             rows = _Rows(value)

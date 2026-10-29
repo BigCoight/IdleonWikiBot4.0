@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import FiguresByKey, whole_of
 from idleonwikibot.models.general.random_events.random_event_reward import (
     RandomEventReward,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -25,11 +27,11 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
     """
 
     randolist: RandoListRepo
-    sections = ("RandoMap",)
+    odds_of = Value(FiguresByKey, "RandoMap")
     place = Place("Random Events")
 
     def build(self) -> None:
-        odds = self.section("RandoMap")
+        odds = self.odds_of.values
         bosses = self.randolist.require(BOSSES)
         seen: set[str] = set()
         for event, boss in enumerate(bosses.elements):
@@ -49,7 +51,7 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
                     continue
                 try:
                     entry = RandomEventReward(
-                        item=item, one_in=odds[item], event=event, boss=boss
+                        item=item, one_in=whole_of(odds[item]), event=event, boss=boss
                     )
                 except ValueError as error:
                     self.version.problem(f"RandoMap[{item!r}]: {error}")

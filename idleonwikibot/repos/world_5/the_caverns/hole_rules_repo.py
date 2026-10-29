@@ -23,14 +23,13 @@ class HoleRulesRepo(Repository[HoleRules]):
     place = Place("The Caverns")
 
     def build(self) -> None:
-        held: dict[str, list[str]] = {
-            "villager_descriptions": self._entry("HolesInfo", "VillagerDescriptions"),
-            "cavern_titles": self._entry("HolesInfo", "CavernTitles"),
-            "motherlode_efficiencies": self._entry("HolesInfo", "MotherlodeEfficiencies"),
-            "motherlode_drops": self._entry("HolesInfo", "MotherlodeDrops"),
-            "motherlode_layers": self._entry("HolesInfo", "MotherlodeLayers"),
-        }
-        self.add(ONLY, HoleRules.model_validate(held))
+        self.add(ONLY, HoleRules(
+            villager_descriptions=self._entry("HolesInfo", "VillagerDescriptions"),
+            cavern_titles=self._entry("HolesInfo", "CavernTitles"),
+            motherlode_efficiencies=self._entry("HolesInfo", "MotherlodeEfficiencies"),
+            motherlode_drops=self._entry("HolesInfo", "MotherlodeDrops"),
+            motherlode_layers=self._entry("HolesInfo", "MotherlodeLayers"),
+        ))
 
 
     def _entry(self, section: str, name: str) -> list[str]:

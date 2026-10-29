@@ -1143,9 +1143,6 @@
 ["raw sections"."repos/_core/misc/upgrades/base.py"]
 "raw section" = 1
 
-["raw sections"."repos/_core/repository_facts.py"]
-"raw section" = 2
-
 ["raw sections"."repos/_core/repository_sections.py"]
 "raw section" = 1
 
@@ -1248,31 +1245,7 @@
 ["raw sections"."repos/events/event_shop_history_repo.py"]
 "raw section" = 3
 
-["raw sections"."repos/general/hints/hint_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/general/maps/map_character_lock_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/general/maps/map_layout_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/general/maps/map_name_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/general/maps/map_portal_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/general/maps/map_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/general/random_events/random_event_reward_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/general/skills/skill_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/general/skills/skilling_node_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/items/carry_capacity_repo.py"]
@@ -1393,9 +1366,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/talents/talent_tree_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
 
 ["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]

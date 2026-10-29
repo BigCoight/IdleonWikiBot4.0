@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -15,14 +16,14 @@ class ConstructionBuilding(Model):
     columns: names at 4 and 5, quantities at 6 and 7.
     """
 
-    name: DisplayText
+    name: DisplayText = column(0)
     description: DisplayText
     bonus: DisplayText
     level_up_req: list[Component] = []
-    max_level: Count
-    cost_increment: Numeric
+    max_level: Count = column(8)
+    cost_increment: Numeric = column(9)
     bonus_increment: list[Numeric] = []
-    misc: Count
+    misc: Count = column(10)
     #: The build requirement's base: `TowerBuildReq` is this times
     #: `cost_increment` to the building's level (`RANDOlist[13]`).
     build_requirement_base: Numeric | None = None

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.text import nth
+from idleonwikibot.models._core.plain_values import whole_or_none
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_unlock import (
     MonumentUnlock,
 )
@@ -42,13 +43,13 @@ class MonumentUnlockRepo(Repository[MonumentUnlock]):
         for spot, text in enumerate(bonuses):
             monument, position = divmod(spot, EACH)
             try:
-                unlock = MonumentUnlock.model_validate({
-                    "monument": monument,
-                    "monument_name": nth(names, monument),
-                    "position": position,
-                    "hours_required": nth(hours, position),
-                    "description": text,
-                })
+                unlock = MonumentUnlock(
+                    monument=monument,
+                    monument_name=nth(names, monument),
+                    position=position,
+                    hours_required=whole_or_none(nth(hours, position)),
+                    description=text,
+                )
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{BONUSES}][{spot}]: {error}")
                 continue

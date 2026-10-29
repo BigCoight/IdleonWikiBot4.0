@@ -114,19 +114,18 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 drops = str(raw[DROPS]) != "0"
                 reward = str(raw[REWARD]) if drops else None
                 tier, unlocked_by, unlocked_at = tiers.get(index, (None, None, None))
-                offer = KillroySkullShopOffer.model_validate({
-                    "offer": index,
-                    "description": raw[DESCRIPTION],
-                    "price": raw[PRICE],
-                    "drops_item": drops,
-                    "reward_id": reward,
-                    "quantity": raw[QUANTITY] if drops else None,
-                    "rewards": _rewards(reward, fact.candy if fact else None),
-                    "tier": tier,
-                    "unlocked_by": unlocked_by,
-                    "unlocked_at": unlocked_at,
-                    "bonus": bonuses.get(index),
-                })
+                offer = KillroySkullShopOffer.from_row(
+                    raw,
+                    offer=index,
+                    drops_item=drops,
+                    reward_id=reward,
+                    quantity=raw[QUANTITY] if drops else None,
+                    rewards=_rewards(reward, fact.candy if fact else None),
+                    tier=tier,
+                    unlocked_by=unlocked_by,
+                    unlocked_at=unlocked_at,
+                    bonus=bonuses.get(index),
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"SkullShopDesc row {index}: {error}")
                 continue

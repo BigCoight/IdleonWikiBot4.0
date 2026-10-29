@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_6.farming.land_ranks.farming_rules import FARMING_RULES
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_6.farming.land_ranks.farming_land_rank_upgrade import (
     FarmingLandRankUpgrade,
 )
@@ -46,15 +46,15 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
         for index, name in enumerate(names):
             curved = rules is not None and index not in rules.linear
             try:
-                upgrade = FarmingLandRankUpgrade.model_validate({
-                    "index": index,
-                    "name": name,
-                    "description": descriptions[index],
-                    "value": values[index],
-                    "rank_required": ranks[index],
-                    "curve_most": rules.curve_most if curved and rules else None,
-                    "curve_half": rules.curve_half if curved and rules else None,
-                })
+                upgrade = FarmingLandRankUpgrade(
+                    index=index,
+                    name=name,
+                    description=descriptions[index],
+                    value=number_of(values[index]),
+                    rank_required=whole_of(ranks[index]),
+                    curve_most=rules.curve_most if curved and rules else None,
+                    curve_half=rules.curve_half if curved and rules else None,
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(
                     f"NinjaInfo[{NAMES}..{RANKS_REQUIRED}] {index}: {error}"

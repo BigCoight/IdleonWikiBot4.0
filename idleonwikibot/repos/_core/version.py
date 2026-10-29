@@ -17,6 +17,7 @@ from pydantic import BaseModel
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.game_values import Json, listed, mapped, records, whole
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.repos._core.handler_sections import SCENES_SECTION
@@ -115,6 +116,13 @@ class Version:
     def section_records(self, name: str) -> list[dict[str, Json]]:
         """A section of named records (scenes, resources): :meth:`section`, refused if an entry is not a map."""
         return records(self.section(name), f"{self.version} section {name}")
+
+    def fact_records(self) -> dict[str, Json]:
+        """Every code fact as this build's facts section holds it, by name; empty on a build without one.
+
+        For what keeps a record as written (the history files); a repository reads a fact as its model.
+        """
+        return self.section_map(FACTS_SECTION) if self.has_section(FACTS_SECTION) else {}
 
     def scene_names(self) -> dict[int, str]:
         """The game's scene names by scene number (``_scenes``); empty on a build captured without them."""
