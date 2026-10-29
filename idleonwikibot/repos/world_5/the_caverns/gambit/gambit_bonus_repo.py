@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import flag_of, number_of
 from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import GambitBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_5.the_caverns import GAMBIT_BONUS_FIELDS
@@ -45,14 +46,12 @@ class GambitBonusRepo(Repository[GambitBonus]):
                 )
                 continue
             try:
-                bonus = GambitBonus.from_entry(
-                    {
-                        "index": index,
-                        "value": fields[VALUE],
-                        "grows_with_points": fields[GROWS],
-                        "note": None if fields[NOTE] == NO_NOTE else fields[NOTE],
-                        "description": fields[DESCRIPTION],
-                    }
+                bonus = GambitBonus(
+                    index=index,
+                    value=number_of(fields[VALUE]),
+                    grows_with_points=flag_of(fields[GROWS]),
+                    note=None if fields[NOTE] == NO_NOTE else fields[NOTE],
+                    description=fields[DESCRIPTION],
                 )
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{BONUSES}][{index}]: {error}")

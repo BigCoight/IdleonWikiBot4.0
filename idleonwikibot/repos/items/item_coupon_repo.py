@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import number_of
 from idleonwikibot.models.items.item_coupon import ItemCoupon
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -37,14 +38,12 @@ class ItemCouponRepo(Repository[ItemCoupon]):
             lengths.add(len(values))
             for index in range(len(values) // 2):
                 try:
-                    # The list holds strings; validation reads the quantity.
-                    row = ItemCoupon.from_entry(
-                        {
-                            "coupon": coupon,
-                            "index": index,
-                            "item": values[2 * index],
-                            "quantity": values[2 * index + 1],
-                        }
+                    # The list holds strings.
+                    row = ItemCoupon(
+                        coupon=coupon,
+                        index=index,
+                        item=values[2 * index],
+                        quantity=number_of(values[2 * index + 1]),
                     )
                 except ValueError as error:
                     self.version.problem(f"{listing} pair {index}: {error}")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.plain_values import Record
 from idleonwikibot.models.talents.active_talent import ActiveTalent
 from idleonwikibot.repos._core.base import Repository
@@ -38,8 +39,8 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
                 self.version.problem(
                     f"Attack move {name!r} has no {', '.join(missing)}"
                 )
-            read = {key: value for key, value in move.items() if key in FIELDS}
-            talent = ActiveTalent.from_entry(read, name=name)
+            read: dict[str, Json] = {"name": name, **{key: value for key, value in move.items() if key in FIELDS}}
+            talent = ActiveTalent.from_entry(read)
             self.add(move_key(talent.name), talent)
 
 

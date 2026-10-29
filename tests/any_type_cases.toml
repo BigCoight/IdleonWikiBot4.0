@@ -1442,10 +1442,6 @@
 ["idleonwikibot/facts/_core/registry.py"]
 "misc" = 5
 
-["idleonwikibot/facts/_core/roll_leaf.py"]
-"explicit-any" = 7
-"misc" = 2
-
 ["idleonwikibot/facts/account/achievements/achievement_tasks.py"]
 "explicit-any" = 1
 
@@ -1530,7 +1526,6 @@
 "explicit-any" = 6
 
 ["idleonwikibot/facts/events/event_minigames.py"]
-"explicit-any" = 4
 "misc" = 11
 
 ["idleonwikibot/facts/events/event_pet_gambles.py"]
@@ -1779,7 +1774,6 @@
 "explicit-any" = 8
 
 ["idleonwikibot/facts/world_2/arcade/arcade_grants.py"]
-"explicit-any" = 4
 "misc" = 4
 
 ["idleonwikibot/facts/world_2/arcade/arcade_level_currencies.py"]
@@ -2038,9 +2032,6 @@
 
 ["idleonwikibot/facts/world_7/research/research_shape_text.py"]
 "explicit-any" = 1
-
-["idleonwikibot/facts/world_7/spelunking/spelunking_auto_mode.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/facts/world_7/spelunking/spelunking_lore/lore_page_read.py"]
 "explicit-any" = 2
@@ -3583,17 +3574,6 @@
 "explicit-any" = 1
 "misc" = 6
 
-["idleonwikibot/repos/enemies/monster_repo.py"]
-"explicit-any" = 1
-"misc" = 1
-
-["idleonwikibot/repos/events/crossover_reward_facts.py"]
-"explicit-any" = 1
-"misc" = 2
-
-["idleonwikibot/repos/events/daily_dig_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/events/event_box_counts.py"]
 "misc" = 2
 
@@ -3611,7 +3591,7 @@
 
 ["idleonwikibot/repos/events/event_pet_history_repo.py"]
 "explicit-any" = 1
-"misc" = 27
+"misc" = 26
 
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "explicit-any" = 4
@@ -3620,9 +3600,6 @@
 
 ["idleonwikibot/repos/events/event_shop_lineup_repo.py"]
 "misc" = 6
-
-["idleonwikibot/repos/events/running_event_facts.py"]
-"misc" = 2
 
 ["idleonwikibot/repos/general/maps/map_exit_repo.py"]
 "explicit-any" = 2
@@ -3654,8 +3631,7 @@
 "misc" = 24
 
 ["idleonwikibot/repos/items/item_use_outcome_repo.py"]
-"explicit-any" = 1
-"misc" = 6
+"misc" = 5
 
 ["idleonwikibot/repos/items/rewards.py"]
 "explicit-any" = 1
@@ -4957,8 +4933,7 @@
 "misc" = 8
 
 ["tests/test_item.py"]
-"explicit-any" = 1
-"misc" = 7
+"misc" = 6
 
 ["tests/test_item_bonus_text.py"]
 "explicit-any" = 1

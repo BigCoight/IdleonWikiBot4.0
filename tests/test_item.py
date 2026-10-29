@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.shims import registration_kind
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import TitleText
@@ -14,7 +15,7 @@ from idleonwikibot.models.items.item_detail import ItemDetail
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 
-COMMON = {
+COMMON: dict[str, Json] = {
     "displayName": "Copper_Ore",
     "sellPrice": 3,
     "typeGen": "bOre",
@@ -24,10 +25,8 @@ COMMON = {
 }
 
 
-def build(**overrides: object) -> ItemDetail:
-    return ItemDetail.from_entry(
-        {**COMMON, **overrides}, internal_name="Copper", kind="Consumable"
-    )
+def build(**overrides: Json) -> ItemDetail:
+    return ItemDetail.from_entry({**COMMON, **overrides, "internalName": "Copper", "kind": "Consumable"})
 
 
 class TestCraftRequirement:
@@ -83,8 +82,8 @@ class TestRegistrationKind:
 
     def test_kind_distinguishes_quests_from_consumables(self) -> None:
         """The only thing that can: both produce common+consumable blocks."""
-        quest = ItemDetail.from_entry(COMMON, internal_name="Q", kind="Quest")
-        consumable = ItemDetail.from_entry(COMMON, internal_name="C", kind="Consumable")
+        quest = ItemDetail.from_entry({**COMMON, "internalName": "Q", "kind": "Quest"})
+        consumable = ItemDetail.from_entry({**COMMON, "internalName": "C", "kind": "Consumable"})
         assert quest.kind != consumable.kind
 
 

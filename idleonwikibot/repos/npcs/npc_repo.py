@@ -15,6 +15,7 @@ other -- see `PlacementEvidence`.
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import Component, reward_kind
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.general.maps.map_file import MapFiles
 from idleonwikibot.models.npcs.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npcs.dialogue_definition import (
@@ -299,7 +300,7 @@ class NpcRepo(Repository[Npc]):
         breaks at export time rather than here.
         """
         return [
-            Component.from_entry({"item": item, "quantity": count, "kind": reward_kind(item)})
+            Component(item=item, quantity=count, kind=reward_kind(item))
             for item, count in zip(args.item_type_req, args.item_num_req, strict=False)
         ]
 
@@ -315,8 +316,11 @@ class NpcRepo(Repository[Npc]):
                 )
                 continue
             found.append(
-                NpcCustomRequirement.from_entry(
-                    {"description": entry[0], "target": entry[1], "comparison": entry[2], "start": entry[3]}
+                NpcCustomRequirement(
+                    description=entry[0],
+                    target=entry[1],
+                    comparison=entry[2],
+                    start=entry[3],
                 )
             )
         return found
@@ -334,12 +338,10 @@ class NpcRepo(Repository[Npc]):
                 f"not a whole number of item-and-quantity pairs"
             )
         return [
-            Component.from_entry(
-                {
-                    "item": str(raw[at]),
-                    "quantity": raw[at + 1],
-                    "kind": reward_kind(str(raw[at])),
-                }
+            Component(
+                item=str(raw[at]),
+                quantity=whole_of(raw[at + 1]),
+                kind=reward_kind(str(raw[at])),
             )
             for at in range(0, len(raw) - 1, 2)
         ]

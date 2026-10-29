@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.events.daily_dig import DAILY_DIG
-from idleonwikibot.models.events.daily_dig_kind import DailyDigKind
+from idleonwikibot.models.events.daily_dig_kind import DailyDigDrop, DailyDigKind
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -19,7 +18,9 @@ class DailyDigFacts(Repository[DailyDigKind]):
             return
         for kind in found.kinds:
             try:
-                row = DailyDigKind.from_entry({**as_record(kind), "kind_field": found.kind_field})
+                row = DailyDigKind(
+                    kind=kind.kind, kind_field=found.kind_field, drops=DailyDigDrop.from_records(kind.drops), raises=kind.raises
+                )
             except ValueError as error:
                 self.version.problem(f"{DAILY_DIG.name} kind {kind.kind}: {error}")
                 continue

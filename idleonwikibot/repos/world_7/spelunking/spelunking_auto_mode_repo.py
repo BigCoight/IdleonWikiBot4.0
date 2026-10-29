@@ -86,14 +86,14 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
         if rule.decay_quantity is not None:
             decay = self.potions.require(str(rule.decay_quantity + 1)).quantity
         not_while = rule.not_while_effect
-        return SpelunkingAutoElixir.from_entry({
-            "elixir": self.potions.require(str(position)).position,
-            "when": rule.when,
-            "source": rule.source,
-            "not_while": None if not_while is None else not_while + 1,
-            "fraction": rule.fraction,
-            "chance": rule.chance,
-            "cells": rule.cells,
-            "decay_base": rule.decay_base,
-            "decay_percent": decay,
-        })
+        return SpelunkingAutoElixir(
+            elixir=self.potions.require(str(position)).position,
+            when=rule.when,
+            source=rule.source,
+            not_while=None if not_while is None else not_while + 1,
+            fraction=rule.fraction,
+            chance=rule.chance,
+            cells=rule.cells,
+            decay_base=rule.decay_base,
+            decay_percent=decay,
+        )

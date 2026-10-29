@@ -40,6 +40,10 @@ from idleonwikibot.facts.shapes.join import InBranch, Join, Read
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.world_7.spelunking.auto_mode import (
+    AutoElixirWhen,
+    AutoFlagSource,
+)
 from idleonwikibot.repos._core.places import Place
 
 
@@ -47,9 +51,9 @@ class Elixir(Model):
     """One of ``SpelunkingAutoModeRecord.elixirs``."""
 
     elixir: int
-    when: str
+    when: AutoElixirWhen
     effect: int | None = None
-    source: str | None = None
+    source: AutoFlagSource | None = None
     fraction: float | None = None
     decay_base: int | None = None
     decay_quantity: int | None = None

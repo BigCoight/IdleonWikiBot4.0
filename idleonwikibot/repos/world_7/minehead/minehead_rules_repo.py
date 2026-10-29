@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_7.minehead.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.minehead.minehead_rules import MineheadRules
@@ -43,4 +42,10 @@ class MineheadRulesRepo(Repository[MineheadRules]):
         if not boards:
             self.version.problem(f"Research has no entry {BOARDS}; no board sizes")
         sizes = [[int(side) for side in str(one).split(",")] for one in boards]
-        self.add(ONLY, MineheadRules.from_entry(as_record(found), board_sizes=sizes))
+        self.add(ONLY, MineheadRules(
+            base=found.base,
+            step=found.step,
+            every=found.every,
+            every_2=found.every_2,
+            board_sizes=sizes,
+        ))

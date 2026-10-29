@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.core.extract.game_values import JsonLike
 from idleonwikibot.models._core.plain_values import Entry
 from idleonwikibot.models.enemies.monster import Monster
 from idleonwikibot.repos._core.base import Repository
@@ -63,17 +62,14 @@ class MonsterRepo(Repository[Monster]):
                 self.version.problem(
                     f"Monster {key} has fields this does not model: {sorted(unknown)}"
                 )
-            values: dict[str, Any] = {
-                field: entry[game] for game, field in FIELDS.items() if game in entry
+            # Still the game's entry, its fields under the model's names.
+            values: dict[str, JsonLike] = {
+                "internal_name": key,
+                **{field: entry[game] for game, field in FIELDS.items() if game in entry},
+                "boss_hp_bar": None if bars is None else key in bars,
             }
             try:
-                monster = Monster.from_entry(
-                    {
-                        "internal_name": key,
-                        **values,
-                        "boss_hp_bar": None if bars is None else key in bars,
-                    }
-                )
+                monster = Monster.from_entry(values)
             except ValueError as error:
                 self.version.problem(f"Monster {key}: {error}")
                 continue

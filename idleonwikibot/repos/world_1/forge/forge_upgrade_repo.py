@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_1.forge.forge_upgrade import ForgeUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -36,8 +37,9 @@ class ForgeUpgradeRepo(Repository[ForgeUpgrade]):
             return
         for index, value in enumerate(levels):
             try:
-                upgrade = ForgeUpgrade.from_entry(
-                    {"index": index, "max_level": value}
+                upgrade = ForgeUpgrade(
+                    index=index,
+                    max_level=whole_of(value),
                 )
             except ValueError as error:
                 self.version.problem(f"RANDOlist {MAX_LEVELS} {index}: {error}")

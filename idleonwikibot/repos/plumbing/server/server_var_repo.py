@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.plumbing.server.server_documents import ServerReading
-from idleonwikibot.models.plumbing.server.server_var import ServerVar
+from idleonwikibot.models.plumbing.server.server_var import ServerVar, server_value
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
@@ -22,7 +22,7 @@ class ServerVarRepo(Repository[ServerVar]):
         reading = self.reading
         for name, value in sorted(reading.fields.items()):
             try:
-                row = ServerVar.from_entry({"value": value}, name=name, taken=reading.taken, updated=reading.updated)
+                row = ServerVar(value=server_value(value), name=name, taken=reading.taken, updated=reading.updated)
             except ValueError as error:
                 self.version.problem(f"{VARS} {name}: {error}")
                 continue

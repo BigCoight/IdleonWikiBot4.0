@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_4.tome_epilogue.tome_epilogue_bonus import (
     TomeEpilogueBonus,
 )
@@ -55,13 +55,11 @@ class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):
         for index in range(min(len(texts), len(numbers))):
             parts = str(numbers[index]).split(DELIMITER)
             try:
-                bonus = TomeEpilogueBonus.from_entry(
-                    {
-                        "index": index,
-                        "bonus": texts[index],
-                        "bonus_max": parts[MAXIMUM],
-                        "tome_score_threshold": parts[THRESHOLD],
-                    }
+                bonus = TomeEpilogueBonus(
+                    index=index,
+                    bonus=texts[index],
+                    bonus_max=number_of(parts[MAXIMUM]),
+                    tome_score_threshold=number_of(parts[THRESHOLD]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Spelunky[{NUMBERS}][{index}]: {error}")

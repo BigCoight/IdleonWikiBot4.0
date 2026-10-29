@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Figures, Texts
+from idleonwikibot.models._core.plain_values import Figures, Texts, number_of, whole_of
 from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.models.world_1.dungeons.rng_items.dungeon_item import DungeonItem
 from idleonwikibot.overrides.constants import section_column
@@ -57,19 +57,17 @@ class DungeonItemRepo(Repository[DungeonItem]):
                 continue
             unlocker = self._unlocker(key, unlocks)
             try:
-                item = DungeonItem.from_entry(
-                    {
-                        "name": row[NAME],
-                        "bonus": row[BONUS],
-                        "increment": row[INCREMENT],
-                        "rarity": RARITIES[rarity],
-                        "description": row[DESC],
-                        "level_text": row[LEVEL_TEXT],
-                        "base_value": row[BASE],
-                        "max_level": row[MAX_LEVEL],
-                        "unlock_achievement": None if unlocker is None else unlocker.name,
-                        "unlock_world": None if unlocker is None else unlocker.world,
-                    }
+                item = DungeonItem(
+                    name=row[NAME],
+                    bonus=row[BONUS],
+                    increment=number_of(row[INCREMENT]),
+                    rarity=RARITIES[rarity],
+                    description=row[DESC],
+                    level_text=row[LEVEL_TEXT],
+                    base_value=number_of(row[BASE]),
+                    max_level=whole_of(row[MAX_LEVEL]),
+                    unlock_achievement=None if unlocker is None else unlocker.name,
+                    unlock_world=None if unlocker is None else unlocker.world,
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"DungItems[{key}]: {error}")

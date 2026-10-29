@@ -41,13 +41,13 @@ is named for what it is not: a flag called ``shouldCompare`` whose ``False`` mea
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from typing import ClassVar, Literal, Self
+from collections.abc import Iterable, Mapping, Sequence
+from typing import ClassVar, Literal, Self, overload
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
-from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.game_values import Json, JsonLike
 from idleonwikibot.models._core.columns import (
     COLUMN_KEY,
     CURVE_KEY,
@@ -271,17 +271,45 @@ class Model(BaseModel):
         return cls.model_validate(values)
 
     @classmethod
-    def from_entry(cls, entry: Mapping[str, Json], **extra: object) -> Self:
+    def from_entry(cls, entry: Mapping[str, JsonLike]) -> Self:
         """Build from a keyed game entry, as produced by the item and monster
-        definitions."""
-        values: dict[str, object] = {**entry, **extra}
+        definitions. Only game data still in its JSON form comes in here; a model
+        made from values already typed is built by its constructor, which the type
+        checker reads field by field."""
+        values: dict[str, JsonLike] = {**entry}
         return cls.model_validate(values)
 
+    @overload
     @classmethod
-    def from_record(cls, record: BaseModel) -> Self:
+    def from_record(cls, record: BaseModel) -> Self: ...
+
+    @overload
+    @classmethod
+    def from_record(cls, record: None) -> None: ...
+
+    @classmethod
+    def from_record(cls, record: BaseModel | None) -> Self | None:
         """Build from a code fact's record model (``facts/``), or a part of one, read by field
-        name as ``from_attributes`` reads an object: the record's fields this model declares."""
+        name as ``from_attributes`` reads an object: the record's fields this model declares.
+        A part the record does not hold is none here too."""
+        if record is None:
+            return None
         return cls.model_validate(record)
+
+    @overload
+    @classmethod
+    def from_records(cls, records: Iterable[BaseModel]) -> list[Self]: ...
+
+    @overload
+    @classmethod
+    def from_records(cls, records: None) -> None: ...
+
+    @classmethod
+    def from_records(cls, records: Iterable[BaseModel] | None) -> list[Self] | None:
+        """Each of ``records`` as :meth:`from_record` reads it, in order; none where the record holds none."""
+        if records is None:
+            return None
+        return [cls.model_validate(one) for one in records]
 
     # ------------------------------------------------------------------
     # Rendering

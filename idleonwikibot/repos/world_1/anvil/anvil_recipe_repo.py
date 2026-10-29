@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import Component, component_for
-from idleonwikibot.models._core.plain_values import TextRows, Texts, values_of
+from idleonwikibot.models._core.plain_values import TextRows, Texts, values_of, whole_of
 from idleonwikibot.models.world_1.anvil.recipe import (
     DetailedComponent,
     DetailedRecipe,
@@ -74,16 +74,13 @@ class AnvilRecipeRepo(Repository[Recipe]):
                 )
                 continue
             try:
-                # The level columns arrive as the strings the game wrote them
-                # as, so validation does the coercion rather than the caller.
-                recipe = Recipe.from_entry(
-                    {
-                        "internal_name": names[index],
-                        "level_req_to_craft": level[0],
-                        "exp_given": level[1],
-                        "craft_number": index + 1,
-                        "tab": tab + 1,
-                    },
+                # The level columns arrive as the strings the game wrote them as.
+                recipe = Recipe(
+                    internal_name=names[index],
+                    level_req_to_craft=whole_of(level[0]),
+                    exp_given=whole_of(level[1]),
+                    craft_number=index + 1,
+                    tab=tab + 1,
                     components=[
                         component_for(part, quantity)
                         for part, quantity in costs[index]

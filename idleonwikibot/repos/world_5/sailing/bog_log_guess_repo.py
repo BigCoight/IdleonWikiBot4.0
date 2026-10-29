@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_5.sailing.bog_log_guess import BogLogGuess
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -45,12 +46,10 @@ class BogLogGuessRepo(Repository[BogLogGuess]):
         rounds = max(_last_change(deaths), _last_change(hours)) + 1
         for round_ in range(rounds):
             try:
-                guess = BogLogGuess.from_entry(
-                    {
-                        "guess": round_ + 1,
-                        "death_cards": deaths[min(round_, len(deaths) - 1)],
-                        "hours_won": hours[min(round_, len(hours) - 1)],
-                    }
+                guess = BogLogGuess(
+                    guess=round_ + 1,
+                    death_cards=whole_of(deaths[min(round_, len(deaths) - 1)]),
+                    hours_won=whole_of(hours[min(round_, len(hours) - 1)]),
                 )
             except ValueError as error:
                 self.version.problem(f"RandoListo2 Bog Log round {round_}: {error}")

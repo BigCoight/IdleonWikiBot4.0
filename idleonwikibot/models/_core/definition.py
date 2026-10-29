@@ -264,8 +264,8 @@ def detail_of(internal_name: str, entry: Mapping[str, Json]) -> ItemDetail:
         KeyError: If the entry has no ``common`` block.
         ValueError: If the block is not a map, or does not validate.
     """
-    return ItemDetail.from_entry(
-        mapped(entry["common"], f"item {internal_name} common"),
-        internal_name=internal_name,
-        kind=entry.get("registeredBy", "Item"),
-    )
+    return ItemDetail.from_entry({
+        **mapped(entry["common"], f"item {internal_name} common"),
+        "internal_name": internal_name,
+        "kind": entry.get("registeredBy", "Item"),
+    })

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import number_of
 from idleonwikibot.models.world_3.pen_pals.pen_pals_bonus import PenPalsBonus
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
@@ -36,8 +37,10 @@ class PenPalsBonusRepo(Repository[PenPalsBonus]):
             return
         for index, amount in enumerate(amounts):
             try:
-                bonus = PenPalsBonus.from_entry(
-                    {"index": index, "score": SCORE_STEP * (index + 1), "amount": amount}
+                bonus = PenPalsBonus(
+                    index=index,
+                    score=SCORE_STEP * (index + 1),
+                    amount=number_of(amount),
                 )
             except ValueError as error:
                 self.version.problem(f"RANDOlist {REWARDS} {index}: {error}")

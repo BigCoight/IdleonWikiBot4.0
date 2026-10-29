@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_3.bubba.bubba_fills import BUBBA_FILLS
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.bubba.bubba_fills import BubbaFills
@@ -48,5 +47,11 @@ class BubbaFillsRepo(Repository[BubbaFills]):
             )
         self.add(
             ONLY,
-            BubbaFills.from_entry(as_record(found), smoke_meat_multipliers=[float(one) for one in multipliers]),
+            BubbaFills(
+                pats_cap=found.pats_cap,
+                happiness_most=found.happiness_most,
+                happiness_half=found.happiness_half,
+                discounts=found.discounts,
+                smoke_meat_multipliers=[float(one) for one in multipliers],
+            ),
         )

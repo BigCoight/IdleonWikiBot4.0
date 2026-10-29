@@ -88,7 +88,7 @@ class _Declared[M: Model]:
             return rows[self.entry] if 0 <= self.entry < len(rows) else None
         return held
 
-    def placed(self, at: int | str) -> dict[str, object]:
+    def placed(self, at: int | str) -> dict[str, Json]:
         """The row's position as its declared field holds it; nothing where no field is declared."""
         if self.position is None:
             return {}
@@ -99,12 +99,12 @@ class _Declared[M: Model]:
         return self.optional and not version.has_section(self.name)
 
 
-def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, object] | None = None) -> M:
+def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, Json] | None = None) -> M:
     """``raw`` as ``model``: a list as a row, a map as an entry, a list of plain values as one."""
     if issubclass(model, PlainValues):
         return model.of(raw, where)
     if isinstance(raw, dict):
-        return model.from_entry(raw, **(extra or {}))
+        return model.from_entry({**raw, **(extra or {})})
     return model.from_row(listed(raw, where), **(extra or {}))
 
 

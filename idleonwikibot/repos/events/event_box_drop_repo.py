@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.events.event_box_drop import EVENT_BOX_DROP
-from idleonwikibot.models.events.event_box_drop import EventBoxDrop
+from idleonwikibot.models.events.event_box_drop import (
+    EventBoxCapReward,
+    EventBoxDrop,
+    EventBoxLevelStep,
+    EventBoxSlotCap,
+    EventToken,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
@@ -33,23 +39,21 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
                 self.version.problem(f"{EVENT_BOX_DROP.name}: the box is {named}, which this build does not name")
         terms = found.one_in_terms
         try:
-            row = EventBoxDrop.from_entry(
-                {
-                    "item": item,
-                    "item_from": named,
-                    "place": found.place,
-                    "one_in": found.one_in,
-                    "one_in_at_least": terms.at_least if terms else None,
-                    "one_in_base": terms.base if terms else None,
-                    "one_in_level_cap": terms.level_cap if terms else None,
-                    "level_above": found.level_above,
-                },
+            row = EventBoxDrop(
+                item=item,
+                item_from=named,
+                place=found.place,
+                one_in=found.one_in,
+                one_in_at_least=terms.at_least if terms else None,
+                one_in_base=terms.base if terms else None,
+                one_in_level_cap=terms.level_cap if terms else None,
+                level_above=found.level_above,
                 gates=found.gates,
-                one_in_steps=terms.steps if terms else [],
-                caps=found.caps,
+                one_in_steps=EventBoxLevelStep.from_records(terms.steps if terms else []),
+                caps=EventBoxSlotCap.from_records(found.caps),
                 on_drop=found.on_drop,
-                at_cap=found.at_cap,
-                tokens=found.tokens,
+                at_cap=EventBoxCapReward.from_record(found.at_cap),
+                tokens=EventToken.from_records(found.tokens),
             )
         except (KeyError, ValueError) as error:
             self.version.problem(f"{EVENT_BOX_DROP.name}: {error}")

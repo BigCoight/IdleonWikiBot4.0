@@ -9,7 +9,10 @@ from idleonwikibot.facts.events.event_minigames import (
     TURN,
     EventScreenRecord,
 )
-from idleonwikibot.models.events.event_minigame_prize import EventMinigamePrize
+from idleonwikibot.models.events.event_minigame_prize import (
+    EventMinigamePrize,
+    EventMinigamePrizeItem,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -60,22 +63,20 @@ def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePr
         for tier, one in enumerate(chain.tiers):
             shown = odds[tier] if paired else None
             try:
-                prize = EventMinigamePrize.from_entry(
-                    {
-                        "index": index,
-                        "minigame": chain.selector,
-                        "live": is_live,
-                        "method": chain.method,
-                        "trigger": chain.trigger,
-                        "tier": tier,
-                        "test": one.test,
-                        "row": one.row,
-                        "chance_shown": shown,
-                        "chance": spun[tier] if spun is not None else _fraction(shown),
-                    },
+                prize = EventMinigamePrize(
+                    index=index,
+                    minigame=chain.selector,
+                    live=is_live,
+                    method=chain.method,
+                    trigger=chain.trigger,
+                    tier=tier,
+                    test=one.test,
+                    row=one.row,
+                    chance_shown=shown,
+                    chance=spun[tier] if spun is not None else _fraction(shown),
                     account_slots=one.slots,
                     items=[
-                        {"item": item, "quantity": quantity}
+                        EventMinigamePrizeItem(item=item, quantity=quantity)
                         for item, quantity in one.items
                     ],
                     ribbons=one.ribbons,

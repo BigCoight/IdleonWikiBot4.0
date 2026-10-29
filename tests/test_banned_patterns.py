@@ -7,12 +7,14 @@ shrinks. A later duplicate that is folded into a helper adds a row here.
 
 from __future__ import annotations
 
+import ast
 import tomllib
 from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.tools.checks import habits
+from idleonwikibot.core.tools.checks import habits, scan
+from idleonwikibot.paths import PACKAGE_ROOT
 
 pytestmark = pytest.mark.guard
 
@@ -143,3 +145,22 @@ def test_a_listed_case_that_was_fixed_leaves_the_list() -> None:
             if found.get(rel, 0) < count
         ]
     assert not loose, "lower or remove these rows:\n" + "\n".join(loose)
+
+
+#: Where a game entry may be assembled before it is validated: the model layer and the declared sections.
+ENTRY_HOMES = ("models/", "repos/_core/declared_sections.py")
+
+
+def test_from_entry_is_given_game_data() -> None:
+    """``from_entry`` validates game data still in its JSON form. A dict written out in the call is a model made
+    from values the code already holds, so it goes through the constructor, which the type checker reads field by
+    field; a dict hides a wrong name or type until a row reaches it."""
+    wrong = [
+        f"{one.rel}:{node.lineno}"
+        for one in scan.scan(PACKAGE_ROOT)
+        if not one.rel.startswith(ENTRY_HOMES)
+        for node in ast.walk(ast.parse(one.path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "from_entry"
+        and node.args and isinstance(node.args[0], ast.Dict)
+    ]
+    assert not wrong, "a model built from a dict written in the call; use its constructor:\n" + "\n".join(wrong)

@@ -792,8 +792,6 @@
 "repos/enemies/drop_count_facts.py" = 2
 "repos/enemies/drop_table_repo.py" = 2
 "repos/enemies/giant_monster_chance_repo.py" = 2
-"repos/enemies/monster_repo.py" = 2
-"repos/events/crossover_reward_facts.py" = 2
 "repos/events/event_box_rules.py" = 9
 "repos/events/event_minigame_prize_facts.py" = 2
 "repos/events/event_pet_history_repo.py" = 2
@@ -803,7 +801,6 @@
 "repos/items/equipment_sets/equipment_set_member_repo.py" = 3
 "repos/items/equipment_sets/equipment_set_repo.py" = 2
 "repos/items/item_code_grant_repo.py" = 3
-"repos/items/item_use_outcome_repo.py" = 2
 "repos/items/rewards.py" = 2
 "repos/items/timely_source_repo.py" = 6
 "repos/npcs/npc_head_repo.py" = 2

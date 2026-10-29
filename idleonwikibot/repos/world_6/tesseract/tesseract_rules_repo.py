@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_6.tesseract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.tesseract.tesseract_rules import TesseractRules
@@ -47,5 +46,16 @@ class TesseractRulesRepo(Repository[TesseractRules]):
         if not maps:
             self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
         self.add(
-            ONLY, TesseractRules.from_entry(as_record(found), maps_without_arcane_energy=maps)
+            ONLY, TesseractRules(
+                prisma_base=found.prisma_base,
+                prisma_growth=found.prisma_growth,
+                prisma_mult_base=found.prisma_mult_base,
+                prisma_mult_cap=found.prisma_mult_cap,
+                charge_start=found.charge_start,
+                charge_floor=found.charge_floor,
+                charge_bonus_cap=found.charge_bonus_cap,
+                tenteyecle_talent=found.tenteyecle_talent,
+                cosmos_base=found.cosmos_base,
+                maps_without_arcane_energy=maps,
+            )
         )

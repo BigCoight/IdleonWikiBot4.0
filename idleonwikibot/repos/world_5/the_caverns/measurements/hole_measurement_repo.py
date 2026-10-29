@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.text import nth
+from idleonwikibot.models._core.plain_values import number_of, whole_of
 from idleonwikibot.models.world_5.the_caverns.measurements.hole_measurement import (
     HoleMeasurement,
 )
@@ -40,16 +41,14 @@ class HoleMeasurementRepo(Repository[HoleMeasurement]):
             try:
                 base = str(bases[index])
                 stat = int(stats[index])
-                measurement = HoleMeasurement.from_entry(
-                    {
-                        "index": index,
-                        "description": text,
-                        "stat_index": stat,
-                        "stat": nth(stat_names, stat),
-                        "cost_resource": resources[index],
-                        "base_bonus": base.removesuffix(APPROACHES),
-                        "approaches_cap": base.endswith(APPROACHES),
-                    }
+                measurement = HoleMeasurement(
+                    index=index,
+                    description=text,
+                    stat_index=stat,
+                    stat=nth(stat_names, stat),
+                    cost_resource=whole_of(resources[index]),
+                    base_bonus=number_of(base.removesuffix(APPROACHES)),
+                    approaches_cap=base.endswith(APPROACHES),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{BONUSES}][{index}]: {error}")
