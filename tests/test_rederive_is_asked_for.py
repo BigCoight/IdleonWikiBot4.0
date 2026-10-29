@@ -20,6 +20,7 @@ from pathlib import Path
 from unittest import mock
 
 import pytest
+from captures import full_manifest
 
 from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store import rederived_cache as cache
@@ -63,7 +64,7 @@ MAY_REDERIVE = {
 }
 
 #: The three calls that can put the pipeline over an archived bundle.
-STARTS_ONE = {"rederive", "rederive_pair", "read_or_rederive"}
+STARTS_ONE = {"rederive", "rederive_pair", "holding"}
 
 
 def _calls(path: Path) -> set[str]:
@@ -350,7 +351,7 @@ def update_archive(tmp_path: Path, previous: int, current: int) -> Archive:
         # The smallest each comparison will read. What is compared is not the
         # subject here -- which question the report answers is.
         payloads = {
-            Artefact.MANIFEST: json.dumps({"version": label, "sections": []}),
+            Artefact.MANIFEST: json.dumps(full_manifest({"version": label, "sections": []})),
             Artefact.ASSETS: "[]",
             Artefact.RULES: "{}",
             Artefact.DATA: "{}",

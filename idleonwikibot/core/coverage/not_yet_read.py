@@ -41,7 +41,6 @@ from idleonwikibot.core.logic.handlers import (
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.models._core.rule_branches import RuleBranches
 from idleonwikibot.repos._core.declared_sections import value_of
@@ -533,15 +532,11 @@ def _previous(label: str, archive: Archive, exported_root: Path) -> _Previous:
     before = order[order.index(label) - 1]
     archived = archive.by_label(before)
     try:
-        manifest = archived.read(Artefact.MANIFEST)
-        sections: set[str] | None = {
-            one["name"] for one in manifest.get("sections", []) if one.get("status") == "extracted"
-        }
+        sections: set[str] | None = set(archived.manifest().extracted_sections())
     except MissingArtefact:
         sections = None
     try:
-        raw = archived.read(Artefact.RULES)
-        rules: dict[str, str] | None = {name: str(one["formula"]) for name, one in raw.items()}
+        rules: dict[str, str] | None = {name: one.formula for name, one in archived.rules().records.items()}
     except MissingArtefact:
         rules = None
     handlers: dict[str, str] | None = None

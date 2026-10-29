@@ -75,7 +75,7 @@ def linked_rules_by_repo(archive: Archive, label: str) -> dict[str, list[str]]:
     index once here beats recomputing it on 61 separate requests.
     """
     version = archive.by_label(label)
-    data: dict[str, Any] = version.read(Artefact.DATA)
+    data = version.data().values
     repo_classes = {key: _repo_class(key) for key in data}
     crossref = _crossref(version)
     if crossref is None:
@@ -98,7 +98,7 @@ def data_browser_context(
         KeyError: If ``label`` names a capture that is not in the archive.
     """
     version = archive.by_label(resolve_label(archive, label, Artefact.DATA))
-    data: dict[str, Any] = version.read(Artefact.DATA)
+    data = version.data().values
     repos = sorted(data)
     selected = repo if repo in data else None
     return DataBrowserContext(

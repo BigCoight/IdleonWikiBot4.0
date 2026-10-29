@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot.core.app.views.common import AssetPreview
 from idleonwikibot.core.app.views.unrenderable import _unrenderable_preview
@@ -15,6 +14,7 @@ from idleonwikibot.core.extract.images import NotAnImage, png_dimensions
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.images import picture_bytes
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 
 # ----------------------------------------------------------------------
 # changelog
@@ -61,8 +61,8 @@ def _viewable(archive: Archive, digest: str | None, suffix: str) -> bool:
 def _asset_previews(
     archive: Archive,
     redrawn: list[AssetChange],
-    old_rows: dict[str, dict[str, Any]],
-    new_rows: dict[str, dict[str, Any]],
+    old_rows: dict[str, AssetRecord],
+    new_rows: dict[str, AssetRecord],
     label: str,
     sections: SectionDiff | None,
 ) -> list[AssetPreview]:
@@ -80,7 +80,7 @@ def _asset_previews(
     """
     previews = []
     for change in redrawn:
-        kind = str(new_rows.get(change.id, {}).get("kind", "IMAGE"))
+        kind = new_rows[change.id].kind if change.id in new_rows else "IMAGE"
         if kind == "IMAGE":
             previews.append(
                 _third_pane(
@@ -131,8 +131,8 @@ def _font_preview(
     archive: Archive,
     change: AssetChange,
     kind: str,
-    old_rows: dict[str, dict[str, Any]],
-    new_rows: dict[str, dict[str, Any]],
+    old_rows: dict[str, AssetRecord],
+    new_rows: dict[str, AssetRecord],
 ) -> AssetPreview:
     """A font's metrics, shown as the glyphs they measure.
 
@@ -141,8 +141,8 @@ def _font_preview(
     the metrics file renders both as the same broken slot.
     """
     companion = str(Path(change.id).with_suffix(".png")).replace("\\", "/")
-    old_hash = old_rows.get(companion, {}).get("hash")
-    new_hash = new_rows.get(companion, {}).get("hash")
+    old_hash = _hash_of(old_rows, companion)
+    new_hash = _hash_of(new_rows, companion)
     if new_hash is None:
         note = "The font's metrics changed. No glyph sheet is archived beside it."
     elif old_hash != new_hash:
@@ -205,3 +205,11 @@ def _third_pane(
         diff_src=f"/diff/{old_digest}/{new_digest}{suffix}",
         pixels=found.describe(),
     )
+
+
+def _hash_of(rows: dict[str, AssetRecord], path: str) -> str | None:
+    """The packed hash of the file at ``path``; none where the capture lists no such file or no hash."""
+    row = rows.get(path)
+    if row is None:
+        return None
+    return row.hash

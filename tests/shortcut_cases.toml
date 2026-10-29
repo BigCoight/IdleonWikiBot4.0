@@ -632,8 +632,8 @@
 "rounding" = 1
 
 [subjects."subjects/world_4/laboratory/laboratory.py"]
-"formula" = 9
-"lambda" = 3
+"formula" = 8
+"lambda" = 2
 "lookup" = 18
 "method" = 18
 "rounding" = 1

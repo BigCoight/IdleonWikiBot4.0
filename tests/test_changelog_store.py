@@ -15,6 +15,7 @@ from idleonwikibot.core.diff.data import diff_keyed
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changelog_store as store
+from idleonwikibot.models._core.exported_data import ExportedData
 
 CARDS = "Cards/CardRepo"
 OLD = {CARDS: {"A0": {"displayName": "Green Mushroom Card", "perTier": 1}, "A1": {"displayName": "Frog Card"}}}
@@ -44,7 +45,7 @@ class _Names:
 
 def _version(label: str, rows: dict[str, Any], tmp_path: Path) -> Any:
     return SimpleNamespace(
-        label=label, directory=tmp_path / label, read=lambda _artefact: rows, has_bundle=False, archive=None
+        label=label, directory=tmp_path / label, data=lambda: ExportedData(values=rows), has_bundle=False, archive=None
     )
 
 

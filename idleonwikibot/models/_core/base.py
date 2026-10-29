@@ -42,7 +42,7 @@ is named for what it is not: a flag called ``shouldCompare`` whose ``False`` mea
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from typing import ClassVar, Literal, Self, overload
+from typing import ClassVar, Literal, Self
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -279,37 +279,30 @@ class Model(BaseModel):
         values: dict[str, JsonLike] = {**entry}
         return cls.model_validate(values)
 
-    @overload
     @classmethod
-    def from_record(cls, record: BaseModel) -> Self: ...
-
-    @overload
-    @classmethod
-    def from_record(cls, record: None) -> None: ...
-
-    @classmethod
-    def from_record(cls, record: BaseModel | None) -> Self | None:
+    def from_record(cls, record: BaseModel) -> Self:
         """Build from a code fact's record model (``facts/``), or a part of one, read by field
-        name as ``from_attributes`` reads an object: the record's fields this model declares.
-        A part the record does not hold is none here too."""
-        if record is None:
-            return None
+        name as ``from_attributes`` reads an object: the record's fields this model declares."""
         return cls.model_validate(record)
 
-    @overload
     @classmethod
-    def from_records(cls, records: Iterable[BaseModel]) -> list[Self]: ...
+    def from_record_or_none(cls, record: BaseModel | None) -> Self | None:
+        """:meth:`from_record`, for a part the record may not hold: none where it holds none."""
+        if record is None:
+            return None
+        return cls.from_record(record)
 
-    @overload
     @classmethod
-    def from_records(cls, records: None) -> None: ...
+    def from_records(cls, records: Iterable[BaseModel]) -> list[Self]:
+        """Each of ``records`` as :meth:`from_record` reads it, in order."""
+        return [cls.from_record(one) for one in records]
 
     @classmethod
-    def from_records(cls, records: Iterable[BaseModel] | None) -> list[Self] | None:
-        """Each of ``records`` as :meth:`from_record` reads it, in order; none where the record holds none."""
+    def from_records_or_none(cls, records: Iterable[BaseModel] | None) -> list[Self] | None:
+        """:meth:`from_records`, for a list the record may not hold: none where it holds none."""
         if records is None:
             return None
-        return [cls.model_validate(one) for one in records]
+        return cls.from_records(records)
 
     # ------------------------------------------------------------------
     # Rendering

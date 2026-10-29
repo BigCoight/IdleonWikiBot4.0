@@ -282,11 +282,11 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], lis
 def _keys(job: tuple[Path, str, frozenset[str]]) -> tuple[str, dict[str, list[str]]]:
     """One archived build's row keys of the named repositories (run in a worker)."""
     root, label, wanted = job
-    data = Archive(root).by_label(label).read(Artefact.DATA)
+    data = Archive(root).by_label(label).data().values
     return label, {
-        path.rpartition("/")[2]: [str(key) for key in rows]
+        path.rpartition("/")[2]: list(rows)
         for path, rows in data.items()
-        if path.rpartition("/")[2] in wanted and isinstance(rows, Mapping)
+        if path.rpartition("/")[2] in wanted
     }
 
 
@@ -437,7 +437,7 @@ def from_archive(
         path = folder_of(exported_root / label, Tree.CHANGES) / DATA_FILE
         if path.is_file():
             pages.append(json.loads(path.read_text(encoding="utf-8")))
-    history = build(pages).with_entities(entities(newest.read(Artefact.DATA), names))
+    history = build(pages).with_entities(entities(newest.data().values, names))
     return history, introduced(archive, history.repositories())
 
 

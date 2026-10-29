@@ -30,7 +30,9 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord, AssetRecords
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,7 +164,7 @@ def _family(identifier: str) -> str:
     return name.rstrip("0123456789") or name
 
 
-def load_assets(version: str, sections_root: Path) -> list[dict[str, Any]]:
+def load_assets(version: str, sections_root: Path) -> list[AssetRecord]:
     """Read one version's asset list.
 
     Raises:
@@ -173,8 +175,8 @@ def load_assets(version: str, sections_root: Path) -> list[dict[str, Any]]:
         raise FileNotFoundError(
             f"No asset list for version {version}. Run `extract` for it first: {path}"
         )
-    assets: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
-    return assets
+    assets: Json = json.loads(path.read_text(encoding="utf-8"))
+    return AssetRecords.of(assets, f"{version} assets").values
 
 
 def load_names(version: str, exported_root: Path) -> dict[str, str]:
@@ -194,8 +196,8 @@ def load_names(version: str, exported_root: Path) -> dict[str, str]:
 
 
 def diff_assets(
-    old: list[dict[str, Any]],
-    new: list[dict[str, Any]],
+    old: list[AssetRecord],
+    new: list[AssetRecord],
     names: dict[str, str] | None = None,
     old_names: dict[str, str] | None = None,
     old_version: str = "old",
@@ -204,8 +206,8 @@ def diff_assets(
     """Compare two asset lists."""
     names = names or {}
     old_names = old_names or {}
-    before = {asset["id"]: asset for asset in old}
-    after = {asset["id"]: asset for asset in new}
+    before = {asset.id: asset for asset in old}
+    after = {asset.id: asset for asset in new}
 
     def named(identifier: str) -> str | None:
         return names.get(identifier) or old_names.get(identifier)
@@ -213,20 +215,18 @@ def diff_assets(
     result = AssetDiff(
         old_version=old_version,
         new_version=new_version,
-        hashed=any("hash" in a for a in old) and any("hash" in a for a in new),
-        image_hashed=(
-            any("imageHash" in a for a in old) and any("imageHash" in a for a in new)
-        ),
+        hashed=any(a.hashed for a in old) and any(a.hashed for a in new),
+        image_hashed=any(a.image_hashed for a in old) and any(a.image_hashed for a in new),
     )
     result.added = [
         AssetChange(
-            i, named(i), 0, after[i].get("bytes", 0), new_hash=after[i].get("hash")
+            i, named(i), 0, after[i].bytes, new_hash=after[i].hash
         )
         for i in sorted(set(after) - set(before))
     ]
     result.removed = [
         AssetChange(
-            i, named(i), before[i].get("bytes", 0), 0, old_hash=before[i].get("hash")
+            i, named(i), before[i].bytes, 0, old_hash=before[i].hash
         )
         for i in sorted(set(before) - set(after))
     ]
@@ -236,12 +236,12 @@ def diff_assets(
         change = AssetChange(
             identifier,
             named(identifier),
-            was.get("bytes", 0),
-            now.get("bytes", 0),
-            old_hash=was.get("hash"),
-            new_hash=now.get("hash"),
-            old_image=was.get("imageHash"),
-            new_image=now.get("imageHash"),
+            was.bytes,
+            now.bytes,
+            old_hash=was.hash,
+            new_hash=now.hash,
+            old_image=was.image_hash,
+            new_image=now.image_hash,
         )
         bucket = _bucket(result, change, was, now)
         if bucket is None:
@@ -252,7 +252,7 @@ def diff_assets(
 
 
 def _bucket(
-    result: AssetDiff, change: AssetChange, was: dict[str, Any], now: dict[str, Any]
+    result: AssetDiff, change: AssetChange, was: AssetRecord, now: AssetRecord
 ) -> list[AssetChange] | None:
     """Which list one surviving asset belongs in, or None for unchanged.
 
@@ -279,7 +279,7 @@ def _bucket(
         ):
             return result.repacked
         return result.redrawn
-    if was.get("bytes") != now.get("bytes"):
+    if was.bytes != now.bytes:
         return result.resized
     return None
 

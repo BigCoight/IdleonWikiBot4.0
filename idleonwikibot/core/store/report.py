@@ -25,7 +25,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot.core.diff import changelog_render
 from idleonwikibot.core.diff.assets import AssetDiff, diff_assets
@@ -36,10 +35,10 @@ from idleonwikibot.core.diff.data import ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
-from idleonwikibot.core.logic.rules import RuleRecord
+from idleonwikibot.core.logic.rules import SavedRules
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.rederive import read_or_rederive
+from idleonwikibot.core.store.rederive import holding
 from idleonwikibot.core.tools.scenes import map_diff
 
 #: What produced the artefacts a report compared. Printed in every header,
@@ -319,8 +318,8 @@ def _absent(artefact: Artefact, title: str, error: MissingArtefact) -> Compariso
     return Comparison(artefact=artefact, title=title, body=str(error), made=False)
 
 
-def _read(version: ArchivedVersion, artefact: Artefact) -> Any:
-    """One artefact, produced from the archived bundle if the capture lacks it.
+def _holding(version: ArchivedVersion, artefact: Artefact) -> ArchivedVersion:
+    """The version that holds one artefact, produced from the archived bundle if the capture lacks it.
 
     The extract-on-demand path, in the one place every comparison already went
     through. A capture that kept its inputs can answer for an artefact it never
@@ -328,16 +327,16 @@ def _read(version: ArchivedVersion, artefact: Artefact) -> Any:
     command that writes it, exactly as before.
     """
     if version.holds(artefact) or version.archive is None:
-        return version.read(artefact)
-    return read_or_rederive(version.archive, version, artefact)
+        return version
+    return holding(version.archive, version, artefact)
 
 
 def _sections(old: ArchivedVersion, new: ArchivedVersion) -> Comparison:
     title = "1. SECTIONS -- what the bundle gained or lost"
     try:
         result = diff_manifests(
-            _read(old, Artefact.MANIFEST),
-            _read(new, Artefact.MANIFEST),
+            _holding(old, Artefact.MANIFEST).manifest(),
+            _holding(new, Artefact.MANIFEST).manifest(),
             old_version=old.label,
             new_version=new.label,
         )
@@ -356,8 +355,8 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     title = "2. DATA -- which rows and fields moved"
     try:
         result = diff_keyed(
-            _read(old, Artefact.DATA),
-            _read(new, Artefact.DATA),
+            _holding(old, Artefact.DATA).data().values,
+            _holding(new, Artefact.DATA).data().values,
             old_version=old.label,
             new_version=new.label,
         )
@@ -381,22 +380,21 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     )
 
 
-def _formulas(raw: dict[str, Any]) -> dict[str, str]:
-    """An archived RULES payload, reduced to plain bodies for the notation diff.
+def _formulas(saved: SavedRules) -> dict[str, str]:
+    """A capture's saved rules, reduced to plain bodies for the notation diff.
 
-    ``RuleRecord.from_json`` also accepts the bare-string form older captures
-    wrote, so those compare exactly as the richer ones do -- they just cannot
-    supply Uses/Reads/Inputs until re-captured.
+    An older capture's bare formulas compare exactly as the richer ones do -- they
+    just cannot supply Uses/Reads/Inputs until re-captured.
     """
-    return {name: RuleRecord.from_json(value).formula for name, value in raw.items()}
+    return {name: record.formula for name, record in saved.records.items()}
 
 
 def _logic(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     title = "3. LOGIC -- which of the game's rules changed"
     try:
         result = diff_rules(
-            _formulas(_read(old, Artefact.RULES)),
-            _formulas(_read(new, Artefact.RULES)),
+            _formulas(_holding(old, Artefact.RULES).rules()),
+            _formulas(_holding(new, Artefact.RULES).rules()),
             old_version=old.label,
             new_version=new.label,
         )
@@ -415,8 +413,8 @@ def _assets(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Compariso
     title = "4. ASSETS -- what art was added, removed or redrawn"
     try:
         result = diff_assets(
-            _read(old, Artefact.ASSETS),
-            _read(new, Artefact.ASSETS),
+            _holding(old, Artefact.ASSETS).assets(),
+            _holding(new, Artefact.ASSETS).assets(),
             names=new.asset_names(),
             old_names=old.asset_names(),
             old_version=old.label,
@@ -450,8 +448,8 @@ def _maps(
     """
     title = "5. MAPS -- which places changed, and what they look like now"
     try:
-        was = map_diff.from_export(map_diff.maps_repo(_read(old, Artefact.DATA)))
-        now = map_diff.from_export(map_diff.maps_repo(_read(new, Artefact.DATA)))
+        was = map_diff.from_export(map_diff.maps_repo(_holding(old, Artefact.DATA).data().values))
+        now = map_diff.from_export(map_diff.maps_repo(_holding(new, Artefact.DATA).data().values))
     except MissingArtefact as error:
         return Comparison(artefact=None, title=title, body=str(error), made=False)
     if not was or not now:

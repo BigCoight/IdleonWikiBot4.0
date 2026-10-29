@@ -341,10 +341,8 @@ def rederive_pair(
     )
 
 
-def read_or_rederive(
-    archive: Archive, version: ArchivedVersion, artefact: Artefact
-) -> object:
-    """One artefact, from the capture if it holds it and from the bundle if not.
+def holding(archive: Archive, version: ArchivedVersion, artefact: Artefact) -> ArchivedVersion:
+    """The version that holds one artefact: the capture if it holds it, its re-derivation from the bundle if not.
 
     This is the extract-on-demand path in its smallest form: a capture that is
     missing an artefact but kept its inputs can still answer, and one that kept
@@ -352,11 +350,11 @@ def read_or_rederive(
     names the command that writes it.
     """
     if version.holds(artefact):
-        return version.read(artefact)
+        return version
     if not archive.has_bundle(version.entry.sha256):
         raise MissingArtefact(
             f"{version.label} has no {artefact.filename} and no archived bundle to "
             f"rebuild one from, so {artefact.describes} cannot be compared.\n"
             f"It is written by:\n    {artefact.produced_by(version.label)}"
         )
-    return rederive(archive, version.entry).version.read(artefact)
+    return rederive(archive, version.entry).version

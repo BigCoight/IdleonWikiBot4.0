@@ -7,8 +7,8 @@ from typing import Any
 
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, monster_worlds
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive
+from idleonwikibot.models._core.exported_data import ExportedData, whole_in
 from idleonwikibot.repos._core.places import key_of
 
 
@@ -63,14 +63,14 @@ def find_sheets(
             instead; the archived ``data.json`` is never rewritten.
     """
     data = _sheet_data(version, archive)
-    assets = data.get(key_of("AssetRepo"), {})
-    monsters = data.get(key_of("MonsterRepo"), {})
+    assets = data.rows(key_of("AssetRepo"))
+    monsters = data.rows(key_of("MonsterRepo"))
     worlds = monster_worlds(data)
-    companions = set(data.get(key_of("CompanionRepo"), {}))
+    companions = set(data.rows(key_of("CompanionRepo")))
     found: list[Sheet] = []
     refused: dict[str, str] = {}
     for path, row in assets.items():
-        if not isinstance(row, dict) or row.get("namedBy") != "Sprite":
+        if row.get("namedBy") != "Sprite":
             continue
         display = str(row.get("displayName") or "")
         key = row.get("monster")
@@ -91,10 +91,10 @@ def find_sheets(
                 path=str(path),
                 monster=monster,
                 display_name=display,
-                frames=int(row["frames"]),
-                moving_frame=int(monsters[monster].get("movingFrame") or 0),
-                death_frame=int(monsters[monster].get("deathFrame") or 0),
-                height_of_monster=int(monsters[monster].get("heightOfMonster") or 0),
+                frames=whole_in(row, "frames"),
+                moving_frame=whole_in(monsters[monster], "movingFrame"),
+                death_frame=whole_in(monsters[monster], "deathFrame"),
+                height_of_monster=whole_in(monsters[monster], "heightOfMonster"),
                 world=worlds.get(display, ""),
                 companion=monster in companions,
             )
@@ -102,24 +102,20 @@ def find_sheets(
     return found, refused
 
 
-def _sheet_data(version: ArchivedVersion, archive: Archive | None) -> dict[str, Any]:
+def _sheet_data(version: ArchivedVersion, archive: Archive | None) -> ExportedData:
     """The capture's data, or its re-derivation if the sheets carry no key.
 
     ``rebuild=True``: the cache cannot see a model that changed today, and the
     key is exactly that.
     """
-    data: dict[str, Any] = version.read(Artefact.DATA)
-    rows = data.get(key_of("AssetRepo"), {})
-    if archive is None or any(
-        isinstance(row, dict) and "monster" in row for row in rows.values()
-    ):
+    data = version.data()
+    if archive is None or any("monster" in row for row in data.rows(key_of("AssetRepo")).values()):
         return data
     try:
         rebuilt = rederive(archive, version.entry, rebuild=True)
     except CannotRederive:
         return data
-    again: dict[str, Any] = rebuilt.version.read(Artefact.DATA)
-    return again
+    return rebuilt.version.data()
 
 
 def _monsters_named(monsters: dict[str, Any], display: str) -> list[str]:

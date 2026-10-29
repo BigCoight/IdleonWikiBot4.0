@@ -46,8 +46,8 @@ def outcomes_of(found: EventBoxesRecord) -> tuple[list[tuple[str, EventBoxOutcom
                     trigger=box.trigger,
                     opens_with=box.opens_with,
                     **outcome_fields(leaf),
-                    counter=BoxCounter.from_record(box.counter),
-                    rare=BoxRarePrize.from_record(box.rules.rare if box.rules else None),
+                    counter=BoxCounter.from_record_or_none(box.counter),
+                    rare=BoxRarePrize.from_record_or_none(box.rules.rare if box.rules else None),
                     spawned={name: SpawnedStat.from_record(stat) for name, stat in box.rules.spawned.items()} if box.rules else {},
                 )
             except ValueError as error:

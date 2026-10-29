@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from idleonwikibot.core.app import page_cache
 from idleonwikibot.core.app.views.asset_previews import _asset_previews
@@ -20,21 +19,17 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog, build_changelog
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 
 
-def _manifest_rows(version: ArchivedVersion) -> dict[str, dict[str, Any]]:
+def _manifest_rows(version: ArchivedVersion) -> dict[str, AssetRecord]:
     """One capture's asset manifest, by path.
 
     The manifest and not the exported `AssetRepo`: it is what `diff_assets`
     already reads, it carries the kind and the content hash, and it is there
     for every capture the archive holds.
     """
-    rows = version.read(Artefact.ASSETS)
-    if not isinstance(rows, list):
-        return {}
-    return {
-        str(row["id"]): row for row in rows if isinstance(row, dict) and row.get("id")
-    }
+    return {row.id: row for row in version.assets() if row.id}
 
 
 #: Building one pair's comparison, measured on 1.21 to 1.22: 31.6 s.
@@ -96,8 +91,8 @@ def build_comparison(archive: Archive, old: ArchivedVersion, new: ArchivedVersio
     sections = inventory if isinstance(inventory, SectionDiff) else None
     try:
         asset_diff = diff_assets(
-            old.read(Artefact.ASSETS),
-            new.read(Artefact.ASSETS),
+            old.assets(),
+            new.assets(),
             names=new.asset_names(),
             old_names=old.asset_names(),
             old_version=old.label,

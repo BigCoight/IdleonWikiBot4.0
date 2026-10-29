@@ -2,7 +2,7 @@
 
 ["idleonwikibot/core/app/browse_routes.py"]
 "explicit-any" = 1
-"misc" = 17
+"misc" = 15
 
 ["idleonwikibot/core/app/capture_routes.py"]
 "misc" = 27
@@ -86,21 +86,12 @@
 "explicit-any" = 4
 "misc" = 7
 
-["idleonwikibot/core/app/views/asset_previews.py"]
-"explicit-any" = 2
-"misc" = 17
-
-["idleonwikibot/core/app/views/common.py"]
-"explicit-any" = 1
-"misc" = 13
-
 ["idleonwikibot/core/app/views/comparison.py"]
-"explicit-any" = 1
-"misc" = 11
+"misc" = 2
 
 ["idleonwikibot/core/app/views/data.py"]
-"explicit-any" = 4
-"misc" = 7
+"explicit-any" = 2
+"misc" = 1
 
 ["idleonwikibot/core/app/views/review.py"]
 "explicit-any" = 4
@@ -182,7 +173,7 @@
 "misc" = 1
 
 ["idleonwikibot/core/cli/images.py"]
-"misc" = 8
+"misc" = 7
 
 ["idleonwikibot/core/cli/logic.py"]
 "misc" = 19
@@ -228,7 +219,7 @@
 "misc" = 1
 
 ["idleonwikibot/core/cli/sections.py"]
-"misc" = 21
+"misc" = 11
 
 ["idleonwikibot/core/cli/server.py"]
 "misc" = 42
@@ -346,11 +337,10 @@
 
 ["idleonwikibot/core/coverage/not_yet_read.py"]
 "explicit-any" = 5
-"misc" = 69
+"misc" = 64
 
 ["idleonwikibot/core/diff/assets.py"]
-"explicit-any" = 4
-"misc" = 60
+"misc" = 4
 
 ["idleonwikibot/core/diff/canonical.py"]
 "misc" = 5
@@ -397,10 +387,6 @@
 "misc" = 7
 "var-annotated" = 1
 
-["idleonwikibot/core/diff/sections.py"]
-"explicit-any" = 4
-"misc" = 41
-
 ["idleonwikibot/core/diff/stored_change.py"]
 "explicit-any" = 4
 "misc" = 47
@@ -433,8 +419,8 @@
 "misc" = 12
 
 ["idleonwikibot/core/export/images.py"]
-"explicit-any" = 5
-"misc" = 36
+"explicit-any" = 1
+"misc" = 1
 
 ["idleonwikibot/core/export/json_export.py"]
 "explicit-any" = 3
@@ -666,8 +652,8 @@
 "misc" = 3
 
 ["idleonwikibot/core/logic/rules.py"]
-"explicit-any" = 3
-"misc" = 17
+"explicit-any" = 2
+"misc" = 6
 
 ["idleonwikibot/core/logic/run_rule.py"]
 "misc" = 5
@@ -773,16 +759,14 @@
 "misc" = 4
 
 ["idleonwikibot/core/store/archived_version.py"]
-"explicit-any" = 6
-"misc" = 40
-"var-annotated" = 2
+"misc" = 1
 
 ["idleonwikibot/core/store/capture.py"]
 "explicit-any" = 7
 "misc" = 43
 
 ["idleonwikibot/core/store/coins.py"]
-"misc" = 9
+"misc" = 8
 
 ["idleonwikibot/core/store/doubled.py"]
 "misc" = 15
@@ -808,10 +792,6 @@
 "misc" = 141
 "var-annotated" = 1
 
-["idleonwikibot/core/store/images.py"]
-"explicit-any" = 3
-"misc" = 11
-
 ["idleonwikibot/core/store/latest.py"]
 "misc" = 1
 
@@ -822,17 +802,11 @@
 "explicit-any" = 2
 "misc" = 15
 
-["idleonwikibot/core/store/npcs.py"]
-"misc" = 1
-
 ["idleonwikibot/core/store/published.py"]
 "misc" = 1
 
 ["idleonwikibot/core/store/recover.py"]
 "misc" = 9
-
-["idleonwikibot/core/store/rederive.py"]
-"misc" = 2
 
 ["idleonwikibot/core/store/rederived_cache.py"]
 "misc" = 5
@@ -844,16 +818,14 @@
 "misc" = 1
 
 ["idleonwikibot/core/store/report.py"]
-"explicit-any" = 2
-"misc" = 20
+"misc" = 7
 
 ["idleonwikibot/core/store/sprites/export.py"]
-"misc" = 14
+"misc" = 3
 
 ["idleonwikibot/core/store/sprites/find.py"]
-"explicit-any" = 4
-"misc" = 44
-"var-annotated" = 3
+"explicit-any" = 1
+"misc" = 6
 
 ["idleonwikibot/core/store/sprites/report.py"]
 "misc" = 3
@@ -893,7 +865,7 @@
 
 ["idleonwikibot/core/tools/assets/grid_check.py"]
 "explicit-any" = 1
-"misc" = 7
+"misc" = 6
 
 ["idleonwikibot/core/tools/assets/unnamed_images.py"]
 "misc" = 7
@@ -1165,7 +1137,7 @@
 
 ["idleonwikibot/core/wiki/changelog_history.py"]
 "explicit-any" = 18
-"misc" = 191
+"misc" = 185
 
 ["idleonwikibot/core/wiki/changelog_page/cells.py"]
 "call-overload" = 1
@@ -1182,7 +1154,7 @@
 
 ["idleonwikibot/core/wiki/changelog_page/page.py"]
 "explicit-any" = 8
-"misc" = 85
+"misc" = 79
 
 ["idleonwikibot/core/wiki/changelog_page/rows.py"]
 "explicit-any" = 12
@@ -1194,7 +1166,7 @@
 
 ["idleonwikibot/core/wiki/changelog_store.py"]
 "explicit-any" = 7
-"misc" = 41
+"misc" = 29
 
 ["idleonwikibot/core/wiki/changes.py"]
 "misc" = 13
@@ -4361,7 +4333,7 @@
 
 ["idleonwikibot/subjects/world_4/laboratory/laboratory.py"]
 "explicit-any" = 13
-"misc" = 78
+"misc" = 73
 
 ["idleonwikibot/subjects/world_4/rift/skill_mastery/skill_mastery.py"]
 "explicit-any" = 10
@@ -4608,17 +4580,17 @@
 
 ["tests/test_app_views.py"]
 "explicit-any" = 3
-"misc" = 108
+"misc" = 98
 
 ["tests/test_arcade_rotations.py"]
 "explicit-any" = 1
 "misc" = 20
 
 ["tests/test_archive.py"]
-"misc" = 5
+"misc" = 1
 
 ["tests/test_archive_inputs.py"]
-"misc" = 29
+"misc" = 25
 
 ["tests/test_armory_fills.py"]
 "explicit-any" = 12
@@ -4705,7 +4677,7 @@
 
 ["tests/test_changelog_store.py"]
 "explicit-any" = 2
-"misc" = 16
+"misc" = 15
 
 ["tests/test_clamworks_class_exp.py"]
 "explicit-any" = 1
@@ -4785,10 +4757,10 @@
 "misc" = 4
 
 ["tests/test_diff_package.py"]
-"misc" = 5
+"misc" = 3
 
 ["tests/test_diffs.py"]
-"misc" = 27
+"misc" = 20
 
 ["tests/test_display_names.py"]
 "explicit-any" = 1
@@ -5072,7 +5044,7 @@
 
 ["tests/test_monster_sheets.py"]
 "explicit-any" = 1
-"misc" = 20
+"misc" = 8
 
 ["tests/test_name_rules.py"]
 "misc" = 1
@@ -5206,7 +5178,7 @@
 "misc" = 11
 
 ["tests/test_rederive_is_asked_for.py"]
-"misc" = 11
+"misc" = 8
 
 ["tests/test_refused_reads_reported.py"]
 "explicit-any" = 2
@@ -5214,7 +5186,7 @@
 
 ["tests/test_renamed.py"]
 "explicit-any" = 2
-"misc" = 39
+"misc" = 36
 
 ["tests/test_repo_base.py"]
 "explicit-any" = 1

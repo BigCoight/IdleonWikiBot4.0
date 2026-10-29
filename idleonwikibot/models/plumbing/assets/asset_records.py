@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.plain_values import PlainValues
 
 
 class AssetRecord(Model):
@@ -12,9 +13,19 @@ class AssetRecord(Model):
     kind: str
     bytes: int
     preload: bool
-    hash: str | None
+    hash: str | None = None
     image_hash: str | None = None
     path_group: list[str] = []
+
+    @property
+    def hashed(self) -> bool:
+        """Whether the extraction that listed this file recorded its packed hash (older captures did not)."""
+        return "hash" in self.model_fields_set
+
+    @property
+    def image_hashed(self) -> bool:
+        """Whether the extraction recorded the hash of the decoded picture."""
+        return "image_hash" in self.model_fields_set
 
 
 class ResourceAnimation(Model):
@@ -45,3 +56,9 @@ class ResourceRecord(Model):
     animations: list[ResourceAnimation] = []
     aligned: int | None = None
     default_animation: int | None = None
+
+
+class AssetRecords(PlainValues):
+    """A capture's ``assets.json``: every file the build ships, in the order the extraction listed them."""
+
+    values: list[AssetRecord]

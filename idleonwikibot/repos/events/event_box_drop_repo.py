@@ -52,7 +52,7 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
                 one_in_steps=EventBoxLevelStep.from_records(terms.steps if terms else []),
                 caps=EventBoxSlotCap.from_records(found.caps),
                 on_drop=found.on_drop,
-                at_cap=EventBoxCapReward.from_record(found.at_cap),
+                at_cap=EventBoxCapReward.from_record_or_none(found.at_cap),
                 tokens=EventToken.from_records(found.tokens),
             )
         except (KeyError, ValueError) as error:

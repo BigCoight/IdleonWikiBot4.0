@@ -20,7 +20,6 @@ from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, PictureSource, picture_source
 from idleonwikibot.core.store.sprites.find import Sheet, find_sheets
 from idleonwikibot.core.text import file_stem
@@ -242,7 +241,7 @@ def export_version_sprites(
             disambiguation. See `_claim`.
     """
     entry = version.entry
-    assets = version.read(Artefact.ASSETS)
+    assets = version.assets()
     source = picture_source(pictures, entry, assets)
     overrides = sprite_grids()
     root = destination / IMAGES_DIR
@@ -329,7 +328,7 @@ def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
     the sheets belonging to the actors that can be named at all, how many are
     named", and every other sprite would only pad the denominator.
     """
-    rows = version.read(Artefact.DATA).get(key_of("AssetRepo"), {})
+    rows = version.data().rows(key_of("AssetRepo"))
     cut = {sheet.path for sheet in found}
     sprites = {
         match.group(1)

@@ -8,7 +8,6 @@ import pytest
 
 from idleonwikibot.core.diff.data import diff_keyed
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core import renamed
 from idleonwikibot.repos._core.registry import all_repositories
@@ -102,8 +101,8 @@ def test_1_21_against_1_22_reports_no_repository_removed_for_a_rename() -> None:
     # the two share, which is all of them but the ones 1.22 added.
     archive = Archive()
     try:
-        old = archive.by_label("1.21").read(Artefact.DATA)
-        new = archive.by_label("1.22").read(Artefact.DATA)
+        old = archive.by_label("1.21").data().values
+        new = archive.by_label("1.22").data().values
     except Exception as error:  # noqa: BLE001 -- an absent capture is a skip
         pytest.skip(f"1.21 or 1.22 is not archived here: {error}")
     result = diff_keyed(old, new, "1.21", "1.22")

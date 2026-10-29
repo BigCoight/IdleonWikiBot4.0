@@ -3,19 +3,28 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from idleonwikibot.core.export.images import Category
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.logic.rules import SavedRules
 from idleonwikibot.core.sprites.grouping import NO_WORLD as _NO_WORLD
 from idleonwikibot.core.sprites.grouping import sprite_folder
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.models._core.exported_data import ExportedData, ExportedRow
+from idleonwikibot.models._core.manifest import ExtractionManifest
+from idleonwikibot.models._core.plain_values import Document
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord, AssetRecords
 from idleonwikibot.repos._core.places import key_of
 from idleonwikibot.repos._core.renamed import current_keyed
 
 if TYPE_CHECKING:
     from idleonwikibot.core.store.archive import Archive
+    from idleonwikibot.repos._core.base import AnyRepository
+    from idleonwikibot.repos._core.overrides.names import FamilyBinding
 
 
 #: Where a picture of an item goes, and a picture of a monster. These are
@@ -79,13 +88,8 @@ class ArchivedVersion:
         ]
         return "+".join(held) or "-"
 
-    def read(self, artefact: Artefact) -> Any:
-        """One artefact's contents.
-
-        The data artefact comes back under today's repository and field names.
-        A capture keeps the names its code used when it was stored, and a
-        reader asking for ``Enemies/MonsterMapRepo`` of a capture that stored it
-        as ``Enemies/MapDataRepo`` would otherwise find nothing and carry on.
+    def _content(self, artefact: Artefact) -> Json:
+        """One artefact's file, as JSON.
 
         Raises:
             MissingArtefact: If this capture does not hold it. The message names
@@ -100,8 +104,46 @@ class ArchivedVersion:
                 f"cannot be compared.\nIt is written by:\n    "
                 f"{artefact.produced_by(self.label)}"
             )
-        content = json.loads(path.read_text(encoding="utf-8"))
-        return current_keyed(content) if artefact is Artefact.DATA else content
+        content: Json = json.loads(path.read_text(encoding="utf-8"))
+        return content
+
+    def manifest(self) -> ExtractionManifest:
+        """What the extraction found, and each section's outcome.
+
+        Raises:
+            MissingArtefact: If this capture holds no manifest.
+        """
+        return ExtractionManifest.from_entry(Document.of(self._content(Artefact.MANIFEST), f"{self.label} manifest").values)
+
+    def assets(self) -> list[AssetRecord]:
+        """Every file the build ships.
+
+        Raises:
+            MissingArtefact: If this capture holds no asset manifest.
+        """
+        return AssetRecords.of(self._content(Artefact.ASSETS), f"{self.label} assets").values
+
+    def rules(self) -> SavedRules:
+        """The game's rules as the capture saved them.
+
+        Raises:
+            MissingArtefact: If this capture holds no rules.
+        """
+        return SavedRules.from_json(self._content(Artefact.RULES), f"{self.label} rules")
+
+    def data(self) -> ExportedData:
+        """The data export, under today's repository and field names.
+
+        A capture keeps the names its code used when it was stored, and a
+        reader asking for ``Enemies/MonsterMapRepo`` of a capture that stored it
+        as ``Enemies/MapDataRepo`` would otherwise find nothing and carry on.
+
+        Raises:
+            MissingArtefact: If this capture holds no data export.
+        """
+        what = f"{self.label} data"
+        stored = ExportedData.of(self._content(Artefact.DATA), what)
+        return ExportedData.of(current_keyed(stored.values), what)
 
     def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.
@@ -144,15 +186,13 @@ class ArchivedVersion:
 
         if not self.holds(Artefact.DATA):
             return {}
-        data = self.read(Artefact.DATA)
-        rows = data.get(key_of("AssetRepo"), {})
-        if not isinstance(rows, dict):
-            return {}
-        monsters = set(data.get(key_of("MonsterRepo"), {}))
-        items = data.get(key_of("ItemDetailRepo"), {})
+        data = self.data()
+        rows = data.rows(key_of("AssetRepo"))
+        monsters = set(data.rows(key_of("MonsterRepo")))
+        items = data.rows(key_of("ItemDetailRepo"))
         worlds = monster_worlds(data)
         keys = _monster_keys(data)
-        companions = set(data.get(key_of("CompanionRepo"), {}))
+        companions = set(data.rows(key_of("CompanionRepo")))
         bindings = bound_asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
@@ -161,8 +201,6 @@ class ArchivedVersion:
 
         categories: dict[str, Category] = {}
         for key, row in rows.items():
-            if not isinstance(row, dict):
-                continue
             if row.get("namedBy") == "Item":
                 categories[key] = Category(
                     ITEM_CATEGORY, _item_type(items, str(row.get("name") or ""))
@@ -180,7 +218,7 @@ class ArchivedVersion:
                     monster, worlds.get(display, ""), monster in companions
                 )
                 categories[key] = Category(ENEMY_CATEGORY, f"{SPRITES}/{folder}")
-            elif (category := bound.get(row.get("family") or "")) is not None:
+            elif (category := bound.get(str(row.get("family") or ""))) is not None:
                 family = str(row.get("family") or "")
                 within = _row_category(data, category, bindings[family], row)
                 categories[key] = Category(category, within)
@@ -199,34 +237,20 @@ class ArchivedVersion:
         """
         if not self.holds(Artefact.DATA):
             return {}
-        rows = self.read(Artefact.DATA).get(key_of("AssetRepo"), {})
-        if not isinstance(rows, dict):
-            return {}
-        return {
-            key: row["displayName"]
-            for key, row in rows.items()
-            if isinstance(row, dict) and row.get("displayName")
-        }
+        return self.data().texts(key_of("AssetRepo"), "displayName")
 
 
-def _monster_keys(data: dict[str, Any]) -> dict[str, str]:
+def _monster_keys(data: ExportedData) -> dict[str, str]:
     """Monster display name -> registration key, from the archived export.
 
     A sprite sheet's row carries the name and not the key, and the key is what
     `sprite_groups` is written against -- `Pet0` rather than `Squirrel`, because
     a registration key is stable across the renames a display name goes through.
     """
-    rows = data.get(key_of("MonsterRepo"), {})
-    if not isinstance(rows, dict):
-        return {}
-    return {
-        row["name"]: str(key)
-        for key, row in rows.items()
-        if isinstance(row, dict) and row.get("name")
-    }
+    return {name: key for key, name in data.texts(key_of("MonsterRepo"), "name").items()}
 
 
-def monster_worlds(data: dict[str, Any]) -> dict[str, str]:
+def monster_worlds(data: ExportedData) -> dict[str, str]:
     """Monster display name -> the world the map table places it in.
 
     Keyed by display name rather than by registration key, because a sprite
@@ -239,17 +263,12 @@ def monster_worlds(data: dict[str, Any]) -> dict[str, str]:
     in the data, and inventing one from the shape of their ids would be a guess
     that reads as a fact.
     """
-    rows = data.get(key_of("MonsterMapRepo"), {})
-    if not isinstance(rows, dict):
-        return {}
-    return {
-        row["displayName"]: row["world"]
-        for row in rows.values()
-        if isinstance(row, dict) and row.get("displayName") and row.get("world")
-    }
+    names = data.texts(key_of("MonsterMapRepo"), "displayName")
+    worlds = data.texts(key_of("MonsterMapRepo"), "world")
+    return {names[key]: worlds[key] for key in data.rows(key_of("MonsterMapRepo")) if key in names and key in worlds}
 
 
-def _item_type(items: Any, internal_name: str) -> str:
+def _item_type(items: dict[str, ExportedRow], internal_name: str) -> str:
     """The item's own ``Type`` -- ``Helmet``, ``Monster Drop``, ``Boost Food``.
 
     The item's own type field is the category where it has one: 2,458 items carry
@@ -259,18 +278,11 @@ def _item_type(items: Any, internal_name: str) -> str:
     Empty where the item has none, and the picture then sits in `Item/` itself.
     Inventing a folder for it would be a claim the data does not make.
     """
-    if not isinstance(items, dict):
-        return ""
-    row = items.get(internal_name)
-    if not isinstance(row, dict):
-        return ""
-    kind = row.get("Type")
+    kind = items.get(internal_name, {}).get("Type")
     return kind.strip() if isinstance(kind, str) else ""
 
 
-def _row_category(
-    data: dict[str, Any], category: str, binding: Any, row: dict[str, Any]
-) -> str:
+def _row_category(data: ExportedData, category: str, binding: FamilyBinding, row: ExportedRow) -> str:
     """The bound row's own category, where the archived export can reach it.
 
     Empty whenever anything is missing -- an offset binding, an index past the
@@ -281,17 +293,11 @@ def _row_category(
     index = row.get("index")
     if not binding.key or index is None:
         return ""
-    rows = data.get(f"{category}/{binding.repo}")
-    if not isinstance(rows, dict):
-        return ""
-    target = rows.get(binding.key.format(index=index))
-    if not isinstance(target, dict):
-        return ""
-    within = target.get("category")
+    within = data.rows(f"{category}/{binding.repo}").get(binding.key.format(index=index), {}).get("category")
     return within.strip() if isinstance(within, str) else ""
 
 
-def _category_of(repo: str, by_name: Any) -> str:
+def _category_of(repo: str, by_name: Callable[[str], type[AnyRepository]]) -> str:
     """The export folder of a repository named in a family binding.
 
     Falls back to `General` for a binding naming a repository that no longer

@@ -21,7 +21,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot.core.export.images import (
     Category,
@@ -38,6 +37,7 @@ from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 
 #: The asset kind whose bytes are wanted.
 IMAGE_KIND = "IMAGE"
@@ -55,13 +55,9 @@ class PictureSource:
     origin: str
 
 
-def image_hashes(assets: list[dict[str, Any]]) -> dict[str, str]:
+def image_hashes(assets: list[AssetRecord]) -> dict[str, str]:
     """``asset id -> packed content hash``, for the images that have one."""
-    return {
-        str(row["id"]): str(row["hash"])
-        for row in assets
-        if row.get("kind") == IMAGE_KIND and row.get("hash")
-    }
+    return {row.id: row.hash for row in assets if row.kind == IMAGE_KIND and row.hash}
 
 
 @dataclass(frozen=True)
@@ -93,7 +89,7 @@ class Pictures:
 
 
 def picture_source(
-    pictures: Pictures, entry: VersionEntry, assets: list[dict[str, Any]]
+    pictures: Pictures, entry: VersionEntry, assets: list[AssetRecord]
 ) -> PictureSource:
     """Decide where this version's pictures are read from.
 
@@ -140,7 +136,7 @@ def picture_source(
 def export_version_images(
     pictures: Pictures,
     entry: VersionEntry,
-    assets: list[dict[str, Any]],
+    assets: list[AssetRecord],
     names: dict[str, str],
     destination: Path,
     entry_categories: dict[str, Category] | None = None,

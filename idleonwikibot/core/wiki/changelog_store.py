@@ -192,8 +192,7 @@ def store(report: Changelog, names: Names) -> Stored:
         absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
     )
     recorded = _Recorded(names)
-    export = {key: _ReadRows(rows) if isinstance(rows, dict) else rows
-              for key, rows in report.new.read(Artefact.DATA).items()}
+    export = {key: _ReadRows(rows) for key, rows in report.new.data().values.items()}
     _drawn(stored, None, recorded, export)
     stored.names = dict(sorted(recorded.said.items()))
     stored.rows = {key: dict(rows.read) for key, rows in export.items()

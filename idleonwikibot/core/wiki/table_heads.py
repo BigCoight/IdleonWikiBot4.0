@@ -88,3 +88,13 @@ def listed_heads(field: str) -> Callable[[Records], list[str]]:
         return [str(one) for one in first_row_list(rows, field)]
 
     return heads
+
+
+def first_row_line(template: str) -> Callable[[Records], str]:
+    """A line from the first row's fields written into ``template`` (``"Effect (Base/{node_for_jewels} Node)"``);
+    nothing without rows."""
+
+    def line(rows: Records) -> str:
+        return template.format_map(rows[0]) if rows else ""
+
+    return line

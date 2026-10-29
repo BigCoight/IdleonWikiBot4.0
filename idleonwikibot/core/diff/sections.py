@@ -14,7 +14,10 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.manifest import ExtractionManifest
+from idleonwikibot.models._core.plain_values import Document
 
 
 @dataclass
@@ -98,7 +101,7 @@ class SectionDiff:
         return "\n".join(lines)
 
 
-def load_manifest(version: str, sections_root: Path) -> dict[str, Any]:
+def load_manifest(version: str, sections_root: Path) -> ExtractionManifest:
     """One version's extraction manifest, or a message saying how to make it.
 
     Raises:
@@ -110,13 +113,13 @@ def load_manifest(version: str, sections_root: Path) -> dict[str, Any]:
         raise FileNotFoundError(
             f"No manifest for version {version}. Run `extract` for it first: {path}"
         )
-    manifest: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-    return manifest
+    manifest: Json = json.loads(path.read_text(encoding="utf-8"))
+    return ExtractionManifest.from_entry(Document.of(manifest, f"{version} manifest").values)
 
 
 def diff_manifests(
-    old: dict[str, Any],
-    new: dict[str, Any],
+    old: ExtractionManifest,
+    new: ExtractionManifest,
     size_threshold: int = 0,
     old_version: str = "old",
     new_version: str = "new",
@@ -136,21 +139,12 @@ def diff_manifests(
             could detect was wrong.
         new_version: What to call the later side.
     """
-    before = {section["name"]: section for section in old["sections"]}
-    after = {section["name"]: section for section in new["sections"]}
+    before = {section.name: section for section in old.sections}
+    after = {section.name: section for section in new.sections}
+    old_ok, new_ok = old.extracted_sections(), new.extracted_sections()
 
-    def extracted(index: dict[str, Any]) -> set[str]:
-        return {
-            name
-            for name, section in index.items()
-            if section["status"] == "extracted"
-        }
-
-    old_ok = extracted(before)
-    new_ok = extracted(after)
-
-    recorded = (str(old.get("extracted_as", "")), str(new.get("extracted_as", "")))
-    old_sha, new_sha = str(old.get("sha256", "")), str(new.get("sha256", ""))
+    recorded = (old.extracted_as, new.extracted_as)
+    old_sha, new_sha = old.sha256, new.sha256
     result = SectionDiff(
         old_version=old_version,
         new_version=new_version,
@@ -161,14 +155,14 @@ def diff_manifests(
     )
 
     for name in sorted(new_ok & old_ok):
-        was, now = before[name]["entries"], after[name]["entries"]
+        was, now = before[name].entries, after[name].entries
         if abs(now - was) > size_threshold:
             result.resized.append((name, was, now))
 
     for name in sorted(set(after) & set(before)):
-        old_status, new_status = before[name]["status"], after[name]["status"]
+        old_status, new_status = before[name].status, after[name].status
         if old_status == "extracted" and new_status == "failed":
-            result.newly_failing.append((name, after[name]["error"] or "unknown"))
+            result.newly_failing.append((name, after[name].error or "unknown"))
         elif old_status == "failed" and new_status == "extracted":
             result.newly_working.append(name)
 

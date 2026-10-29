@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 
 import pytest
+from captures import full_asset, full_manifest
 
 from idleonwikibot.core import cli
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archive_edits import LabelConflict
 from idleonwikibot.core.store.archived_version import MissingArtefact
@@ -29,14 +31,14 @@ def extract(
     sha256: str | None = "aa" * 32,
     build_id: str | None = None,
     entries: int = 2,
-    assets: list[dict[str, object]] | None = None,
+    assets: list[dict[str, Json]] | None = None,
 ) -> Path:
     """Write what `extract` would have written for one version."""
     directory = sections_root / version
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "_manifest.json").write_text(
         json.dumps(
-            {
+            full_manifest({
                 "extracted_as": version,
                 "source": f"{version}.js",
                 "sha256": sha256,
@@ -46,19 +48,19 @@ def extract(
                     {"name": f"Table{n}", "status": "extracted", "entries": 1 + n}
                     for n in range(entries)
                 ],
-            }
+            })
         ),
         encoding="utf-8",
     )
     if assets is not None:
-        (directory / "_assets.json").write_text(json.dumps(assets), encoding="utf-8")
+        (directory / "_assets.json").write_text(json.dumps([full_asset(one) for one in assets]), encoding="utf-8")
     return directory
 
 
 def export(
     exported_root: Path,
     version: str,
-    repos: dict[str, dict[str, object]] | None = None,
+    repos: dict[str, dict[str, Json]] | None = None,
     rules: dict[str, str] | None = None,
 ) -> None:
     """Write what `export` and `logic --markdown` would have written."""
@@ -73,7 +75,7 @@ def export(
         (logic / "_rules.json").write_text(json.dumps(rules), encoding="utf-8")
 
 
-def image(identifier: str, digest: str, size: int = 10) -> dict[str, object]:
+def image(identifier: str, digest: str, size: int = 10) -> dict[str, Json]:
     return {"id": identifier, "kind": "IMAGE", "bytes": size, "hash": digest}
 
 
@@ -118,7 +120,7 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
         "rules.json",
     ]
     # Read under today's folder, wherever the capture filed it.
-    assert version.read(Artefact.DATA) == {
+    assert version.data().values == {
         key_of("JadeEmporiumUpgradeRepo"): {"row": {"cost": 1}},
         # Joined from its source, as a capture before the combined repository reads.
         key_of("JadeEmporiumUpgrade"): {"row": {"cost": 1}},
@@ -252,7 +254,7 @@ def test_a_missing_artefact_names_the_command_that_writes_it(tmp_path: Path) -> 
     extract(tmp_path / "sections", "1.18")
     archive = take(tmp_path, "1.18")
     with pytest.raises(MissingArtefact, match="idleonwikibot logic --version 1.18"):
-        archive.by_label("1.18").read(Artefact.RULES)
+        archive.by_label("1.18").rules()
 
 
 def test_a_comparison_that_cannot_be_made_does_not_report_no_changes(

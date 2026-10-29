@@ -49,7 +49,6 @@ from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.facts.npcs.frame_rules import FRAME_RULES
@@ -202,7 +201,7 @@ def export_version_actor(
         data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
     )
     sprite = actor_sprite(source, pak, actor)
-    read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
+    read = picture_source(pictures, entry, version.assets()).read
     root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
     rules, result.rules_refused = frame_rules(source)

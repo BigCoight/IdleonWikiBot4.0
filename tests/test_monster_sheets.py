@@ -73,12 +73,10 @@ def captures() -> list[Capture]:
         version = archive.open(entry)
         if not version.holds(Artefact.DATA):
             continue
-        data = version.read(Artefact.DATA)
-        rows = data.get("Misc/AssetRepo", {})
-        if any(
-            isinstance(row, dict) and row.get("namedBy") == "Sprite" for row in rows.values()
-        ):
-            found.append((entry.label, rows, data.get("Enemies/MonsterRepo", {})))
+        data = version.data()
+        rows = data.rows("Misc/AssetRepo")
+        if any(row.get("namedBy") == "Sprite" for row in rows.values()):
+            found.append((entry.label, rows, data.rows("Enemies/MonsterRepo")))
     return found
 
 
@@ -159,7 +157,7 @@ class TestAgainstThePictures:
         sizes: dict[str, tuple[int, int]] = {}
         for label, rows, _ in held:
             version = archive.by_label(label)
-            assets = version.read(Artefact.ASSETS)
+            assets = version.assets()
             hashes = image_hashes(assets)
             # Opened on the first picture this run has not already sized:
             # reaching a capture's pictures unpacks its archived bundle, and

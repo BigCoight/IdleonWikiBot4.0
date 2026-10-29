@@ -7,14 +7,15 @@ from pathlib import Path
 
 from test_archive import export, extract, image, take
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.new import gather, markdown, write_new
 from idleonwikibot.core.store.report import Changelog, build_changelog
 
 
 def _pair(
     tmp_path: Path,
-    old_assets: list[dict[str, object]],
-    new_assets: list[dict[str, object]],
+    old_assets: list[dict[str, Json]],
+    new_assets: list[dict[str, Json]],
     old_rules: dict[str, str],
     new_rules: dict[str, str],
 ) -> Changelog:

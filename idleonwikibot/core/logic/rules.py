@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json, listed, mapped
 from idleonwikibot.core.logic.report import Deciphered, Decipherer
 
 #: Written beside the markdown pages, and the only thing the diff needs.
@@ -71,7 +72,7 @@ class RuleRecord:
         return payload
 
     @classmethod
-    def from_json(cls, payload: dict[str, Any] | str) -> RuleRecord:
+    def from_json(cls, payload: Json) -> RuleRecord:
         """Read one saved rule back.
 
         A bare string is a rule captured before this format existed -- the
@@ -83,12 +84,35 @@ class RuleRecord:
         """
         if isinstance(payload, str):
             return cls(formula=payload)
+        saved = mapped(payload, "saved rule")
         return cls(
-            formula=str(payload["formula"]),
-            calls=list(payload.get("calls", [])),
-            state=list(payload.get("state", [])),
-            params=list(payload.get("params", [])),
-            draws=str(payload.get("draws", "")),
+            formula=str(saved["formula"]),
+            calls=_texts(saved.get("calls", [])),
+            state=_texts(saved.get("state", [])),
+            params=_texts(saved.get("params", [])),
+            draws=str(saved.get("draws", "")),
+        )
+
+
+def _texts(value: Json) -> list[str]:
+    return [str(one) for one in listed(value, "saved rule field")]
+
+
+@dataclass(frozen=True, slots=True)
+class SavedRules:
+    """A capture's saved rules, by name; ``detailed`` where they carry their calls, reads and inputs, which an
+    older capture's bare formulas do not."""
+
+    records: dict[str, RuleRecord]
+    detailed: bool
+
+    @classmethod
+    def from_json(cls, payload: Json, what: str) -> SavedRules:
+        """A saved ``rules.json`` read back; ``what`` names it in the refusal."""
+        saved = mapped(payload, what)
+        return cls(
+            {name: RuleRecord.from_json(value) for name, value in saved.items()},
+            any(isinstance(value, dict) for value in saved.values()),
         )
 
 

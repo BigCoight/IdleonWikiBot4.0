@@ -94,6 +94,7 @@ from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.plumbing.assets.asset import split_family
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 from idleonwikibot.repos._core.overrides import scale_families
 
 #: Where the exported images go, under ``exported/<version>/``. Gitignored with
@@ -322,8 +323,8 @@ Progress = Callable[[int, int, str], None]
 
 
 def _catalogued(
-    assets: list[dict[str, Any]], result: ImageExport
-) -> list[dict[str, Any]]:
+    assets: list[AssetRecord], result: ImageExport
+) -> list[AssetRecord]:
     """The image rows worth writing, recording why each of the rest is not.
 
     What comes out is the real denominator for the run: every scale copy has
@@ -332,9 +333,9 @@ def _catalogued(
     """
     keeping = []
     for row in assets:
-        if row.get("kind") != IMAGE_KIND:
+        if row.kind != IMAGE_KIND:
             continue
-        identifier = str(row["id"])
+        identifier = row.id
         reason = _left_out(identifier)
         if reason:
             result.excluded[identifier] = reason
@@ -366,7 +367,7 @@ def _readable(source: Source, identifier: str, result: ImageExport) -> bytes | N
 
 
 def export_images(
-    assets: list[dict[str, Any]],
+    assets: list[AssetRecord],
     names: dict[str, str],
     source: Source,
     destination: Path,
@@ -401,14 +402,14 @@ def export_images(
     root.mkdir(parents=True, exist_ok=True)
     result = ImageExport(root=root)
 
-    every_image = [row for row in assets if row.get("kind") == IMAGE_KIND]
+    every_image = [row for row in assets if row.kind == IMAGE_KIND]
     images = _catalogued(assets, result)
     filenames = _filenames(images, names)
     folders = _folders(images, categories or {})
     made: set[Path] = set()
     total = len(images)
     for written_so_far, row in enumerate(images, start=1):
-        identifier = str(row["id"])
+        identifier = row.id
         if progress is not None:
             progress(written_so_far, total, "")
         filename = filenames[identifier]
@@ -433,7 +434,7 @@ def export_images(
         result.written += 1
     result.directories = len(made - {Path(OTHER) / LOOSE})
     result.groups = len({f.parent for f in made if f.parent != Path()})
-    result.reconcile([str(row["id"]) for row in every_image])
+    result.reconcile([row.id for row in every_image])
     (root / INDEX).write_text(
         json.dumps(result.index(version), indent=1), encoding="utf-8"
     )
@@ -478,7 +479,7 @@ def _refuse_shared_directories(
 
 
 def _folders(
-    images: list[dict[str, Any]], categories: dict[str, Category]
+    images: list[AssetRecord], categories: dict[str, Category]
 ) -> dict[str, Path]:
     """Which directory each image belongs in.
 
@@ -496,7 +497,7 @@ def _folders(
             See `_refuse_shared_directories`.
     """
     family_of = {
-        str(row["id"]): split_family(file_stem(str(row["id"])))[0] for row in images
+        row.id: split_family(file_stem(row.id))[0] for row in images
     }
     sizes = Counter(f for f in family_of.values() if f is not None)
     directoried = {
@@ -540,7 +541,7 @@ def _folders(
 
 
 def _filenames(
-    images: list[dict[str, Any]], names: dict[str, str]
+    images: list[AssetRecord], names: dict[str, str]
 ) -> dict[str, str]:
     """One unique, readable stem per asset.
 
@@ -561,7 +562,7 @@ def _filenames(
     """
     wanted: dict[str, str] = {}
     for row in images:
-        identifier = str(row["id"])
+        identifier = row.id
         display = names.get(identifier, "")
         wanted[identifier] = _clean(display) or file_stem(identifier)
 

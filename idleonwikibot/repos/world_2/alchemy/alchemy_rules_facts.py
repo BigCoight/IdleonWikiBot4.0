@@ -30,7 +30,7 @@ class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
             return
         for index, reward in sorted(found.purchases.items(), key=lambda pair: int(pair[0])):
             self.add(index, AlchemyShopReward(
-                steps=AlchemyShopStep.from_records(reward.steps),
+                steps=AlchemyShopStep.from_records_or_none(reward.steps),
                 item=reward.item,
                 quantity=reward.quantity,
                 index=int(index),
