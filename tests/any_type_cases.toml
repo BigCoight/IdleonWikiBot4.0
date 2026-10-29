@@ -3579,9 +3579,6 @@
 "explicit-any" = 1
 "misc" = 5
 
-["idleonwikibot/repos/cards/card_packs/card_pack_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/enemies/drop_count_facts.py"]
 "explicit-any" = 1
 "misc" = 5

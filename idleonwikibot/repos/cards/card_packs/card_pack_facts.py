@@ -24,7 +24,7 @@ class CardPackFacts(Repository[CardPackOutcome]):
         for pack in found.packs:
             for index, leaf in enumerate(pack.outcomes):
                 try:
-                    outcome = CardPackOutcome.model_validate(
+                    outcome = CardPackOutcome.from_entry(
                         {
                             "index": index,
                             "pack": pack.pack,

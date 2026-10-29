@@ -1001,7 +1001,6 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"repos/cards/card_packs/card_pack_facts.py" = 1
 "repos/enemies/monster_repo.py" = 1
 "repos/events/birthday_card_repo.py" = 1
 "repos/events/crossover_reward_facts.py" = 1
