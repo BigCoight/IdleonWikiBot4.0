@@ -7,6 +7,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.never_shown import NeverShown
@@ -82,6 +83,11 @@ class _Rows[T: Model]:
             return
         self._by_key[key] = value
         self._items.append(value)
+
+    def add_rows(self, rows: Mapping[int, T], key: str | None = None) -> None:
+        """Record a declared section's rows, each under its field ``key``, or under its position where none is named."""
+        for index, row in rows.items():
+            self.add(str(index) if key is None else str(field_value(row, key)), row)
 
     def append(self, value: T) -> None:
         """Record a model that has no meaningful key."""

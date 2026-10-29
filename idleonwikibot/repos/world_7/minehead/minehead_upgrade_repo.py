@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import curves_from_fills
 from idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo import (
@@ -20,17 +21,11 @@ class MineheadUpgradeRepo(Repository[SushiStationUpgrade]):
     stays at its default rather than being invented.
     """
 
-    sections = ("MineheadUPG",)
+    rows = Section(SushiStationUpgrade, "MineheadUPG")
     place = Place("Minehead")
 
     fills: MineheadUpgradeFillRepo
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                upgrade = SushiStationUpgrade.from_row(row)
-            except ValueError as error:
-                self.version.problem(f"MineheadUPG row {index}: {error}")
-                continue
-            self.add(str(upgrade.name), upgrade)
+        self.add_rows(self.rows, key="name")
         curves_from_fills(self.by_key.values(), self.fills.as_list)

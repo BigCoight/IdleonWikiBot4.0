@@ -6,18 +6,13 @@ from idleonwikibot.models.world_3.equinox.equinox_clouds.equinox_challenge impor
     EquinoxChallenge,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
 class EquinoxChallengeRepo(Repository[EquinoxChallenge]):
-    sections = ("DreamChallenge",)
+    rows = Section(EquinoxChallenge, "DreamChallenge")
     place = Place("Equinox", "Equinox Clouds")
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = EquinoxChallenge.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"DreamChallenge row {index}: {error}")
-                continue
-            self.add(f"{index}", row)
+        self.add_rows(self.rows)

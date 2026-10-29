@@ -13,6 +13,7 @@ from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.plain_values import Numbers, Texts
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import (
+    GroupedSection,
     KeyedSection,
     OptionalValue,
     Section,
@@ -37,6 +38,21 @@ class _Upgrade(Model):
 
 class _Named(Model):
     name: str
+
+
+class _Tiered(Model):
+    name: str = column(0)
+    tier: int
+    index: int
+
+
+class _Tiers(Repository[_Tiered]):
+    tiers = GroupedSection(_Tiered, "Tiers", position="index", start=1, group="tier")
+
+    def build(self) -> None:
+        for group in self.tiers:
+            for row in group.rows.values():
+                self.add(f"{group.position}:{row.name}", row)
 
 
 class _Upgrades(Repository[_Upgrade]):
@@ -79,3 +95,11 @@ def test_a_required_section_is_one_the_repository_reads() -> None:
 def test_a_section_reshaped_by_a_patch_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Upgrades is dict where a list is read"):
         _Upgrades.load(_build(tmp_path, Upgrades={"a": 1}, Ragged=[], ClassNames=[]))
+
+
+def test_grouped_rows_carry_their_group_and_position_and_a_bad_row_leaves_its_group(tmp_path: Path) -> None:
+    version = _build(tmp_path, Tiers=[[["Crit"], []], [["Luck"]]])
+    repo = _Tiers.load(version)
+    assert [(group.position, list(group.rows)) for group in repo.tiers] == [(0, [0]), (1, [0])]
+    assert (repo.require("1:Luck").tier, repo.require("1:Luck").index) == (1, 1)
+    assert any(problem.startswith("Tiers[0] row 1:") for problem in version.warnings)

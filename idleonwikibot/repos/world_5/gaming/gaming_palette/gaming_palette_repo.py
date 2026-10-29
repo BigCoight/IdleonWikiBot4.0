@@ -7,6 +7,7 @@ from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette import (
     GamingPalette,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts import (
     ONLY as PALETTE_RULE,
@@ -17,19 +18,13 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts
 
 
 class GamingPaletteRepo(Repository[GamingPalette]):
-    sections = ("GamingPalette",)
+    rows = Section(GamingPalette, "GamingPalette")
     place = Place("Gaming", "Gaming Palette")
 
     palette_rules: GamingPaletteRuleFacts
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = GamingPalette.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"GamingPalette row {index}: {error}")
-                continue
-            self.add(str(row.name), row)
+        self.add_rows(self.rows, key="name")
         found = self.palette_rules.by_key.get(PALETTE_RULE)
         for one in self.as_list:
             # The colour's value a level, or `value × level ÷ (decay_half + level)`

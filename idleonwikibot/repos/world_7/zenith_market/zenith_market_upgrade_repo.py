@@ -6,18 +6,13 @@ from idleonwikibot.models.world_7.zenith_market.zenith_market_upgrade import (
     ZenithMarketUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
 class ZenithMarketUpgradeRepo(Repository[ZenithMarketUpgrade]):
-    sections = ("ZenithMarket",)
+    rows = Section(ZenithMarketUpgrade, "ZenithMarket")
     place = Place("Zenith Market")
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = ZenithMarketUpgrade.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"ZenithMarket row {index}: {error}")
-                continue
-            self.add(str(row.name), row)
+        self.add_rows(self.rows, key="name")

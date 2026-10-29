@@ -1173,22 +1173,13 @@
 ["raw sections"."repos/account/friends/friend_bonus_history_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/account/gem_shop/gem_shop_evolving_bundle_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/account/gem_shop/gem_shop_item_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/account/gem_shop/limited_specials_history_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/account/guild_bonuses/guild_bonus_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/account/guild_bonuses/guild_icon_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/guild_bonuses/guild_task_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/account/merit_shops/task_shop_upgrade_repo.py"]
@@ -1198,9 +1189,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/account/pets/companion_pool_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/pets/companion_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/account/tasks/task_repo.py"]
@@ -1419,9 +1407,6 @@
 ["raw sections"."repos/world_1/anvil/anvil_recipe_source_repo.py"]
 "raw section" = 3
 
-["raw sections"."repos/world_1/bribes/bribe_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_1/colosseum/colosseum_chest_repo.py"]
 "raw section" = 1
 
@@ -1443,9 +1428,6 @@
 ["raw sections"."repos/world_1/dungeons/dungeon_trait_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_1/dungeons/keychains/dungeon_keychain_bonus_repo.py"]
 "raw section" = 1
 
@@ -1459,9 +1441,6 @@
 "raw section" = 2
 
 ["raw sections"."repos/world_1/orion/orion_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/orion/orion_feather_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_1/orion/orion_upgrade_repo.py"]
@@ -1479,9 +1458,6 @@
 ["raw sections"."repos/world_1/star_signs/star_sign_repo.py"]
 "raw section" = 3
 
-["raw sections"."repos/world_1/statues/statue_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
 "raw section" = 2
 
@@ -1493,12 +1469,6 @@
 
 ["raw sections"."repos/world_2/alchemy/alchemy_vial_repo.py"]
 "raw section" = 4
-
-["raw sections"."repos/world_2/alchemy/sigils/alchemy_sigil_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_2/arcade/arcade_bonus_repo.py"]
-"raw section" = 1
 
 ["raw sections"."repos/world_2/arcade/arcade_level_step_repo.py"]
 "raw section" = 1
@@ -1551,12 +1521,6 @@
 ["raw sections"."repos/world_2/weekly_battles/weekly_boss_shop_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_2/weekly_battles/weekly_task_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/atom_collider/atom_collider_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_3/bubba/bubba_bonus_repo.py"]
 "raw section" = 1
 
@@ -1587,21 +1551,6 @@
 ["raw sections"."repos/world_3/construction/refinery_salt_rank_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_3/construction/salt_lick/salt_lick_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/shrines/construction_shrine_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/equinox/equinox_clouds/equinox_challenge_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/equinox/equinox_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/trapping/trapping_critter_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_3/trapping/trapping_trap_box_repo.py"]
 "raw section" = 1
 
@@ -1611,16 +1560,10 @@
 ["raw sections"."repos/world_3/worship/worship_totem_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_3/worship/worship_tower_trait_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_3/worship/worship_trial_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_3/worship/worship_wave_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/breeding/breeding_gene_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_4/breeding/breeding_infinite_territory_repo.py"]
@@ -1632,13 +1575,7 @@
 ["raw sections"."repos/world_4/breeding/breeding_territory_fight_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_4/breeding/breeding_upgrades/breeding_upgrade_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_4/breeding/pet_arena/breeding_arena_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/cooking/meals/cooking_meal_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_4/laboratory/lab_bonus_repo.py"]
@@ -1671,28 +1608,10 @@
 ["raw sections"."repos/world_5/divinity/divinity_style_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_5/gaming/gaming_box_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/gaming/gaming_fertilizer/gaming_upgrade_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_5/gaming/gaming_palette/gaming_palette_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/gaming/gaming_palette/gaming_palette_tip_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/gaming/gaming_superbits/gaming_superbit_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/sailing/captains/sailing_captain_bonus_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_5/sailing/sailing_island_repo.py"]
@@ -1713,16 +1632,10 @@
 ["raw sections"."repos/world_5/the_caverns/holes_info.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_5/the_caverns/occurrence_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/the_caverns/the_lamp/lamp_wish_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_5/the_slab/slab_item_order_repo.py"]
@@ -1740,16 +1653,7 @@
 ["raw sections"."repos/world_6/emperor/emperor_bonus_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_6/farming/exotic_market/exotic_market_upgrade_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_6/farming/farming_crop_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/farming/farming_market/farming_market_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/farming/farming_seed_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
@@ -1759,9 +1663,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_6/orblet_market/orblet_market_price_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/orblet_market/orblet_market_upgrade_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_6/royal_armory/armory_upgrade_repo.py"]
@@ -1780,9 +1681,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/jade_emporium/jade_emporium_upgrade_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_6/sneaking/sneaking_floor_repo.py"]
@@ -1806,9 +1704,6 @@
 ["raw sections"."repos/world_6/summoning/summoning_stone_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_6/summoning/summoning_unit_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_6/summoning/summoning_upgrade_repo.py"]
 "raw section" = 1
 
@@ -1822,9 +1717,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_7/coral_reef/coral_reef_fish_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_7/coral_reef/coral_reef_upgrade_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_7/coral_reef/dancing_coral/dancing_coral_upgrade_repo.py"]
@@ -1869,9 +1761,6 @@
 ["raw sections"."repos/world_7/minehead/minehead_upgrade_fill_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_7/minehead/minehead_upgrade_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_7/research/research_grid_bonus_repo.py"]
 "raw section" = 1
 
@@ -1891,9 +1780,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_7/spelunking/spelunking_shop/spelunking_upgrade_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_7/spelunking/spelunking_tunnel_repo.py"]
@@ -1927,7 +1813,4 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_7/the_clamworks/clamworks_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_7/zenith_market/zenith_market_upgrade_repo.py"]
 "raw section" = 1

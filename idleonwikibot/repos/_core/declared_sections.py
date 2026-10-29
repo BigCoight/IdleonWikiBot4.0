@@ -15,7 +15,12 @@ not the shape declared (a map where rows are declared) refuses loudly.
 
 - :class:`Section`: rows by position (``dict[int, M]``), each a list (:meth:`Model.from_row`) or a
   map (:meth:`Model.from_entry`).
+- :class:`GroupedSection`: a list of groups of rows (``list[Group[M]]``), read row by row; a row that
+  does not fit is ``<Section>[<group>] row <i>: <error>`` and its group stays.
 - :class:`KeyedSection`: a map's entries by key (``dict[str, M]``).
+
+``position="index"`` puts each row's position (its key, in a :class:`KeyedSection`) into that field,
+counted from ``start``; ``group="tier"`` puts a grouped row's group position into that field.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
   entry, as one model; a list of plain values is a
   :class:`~idleonwikibot.models._core.plain_values.PlainValues` (``Texts``, ``Numbers``).
@@ -31,6 +36,7 @@ from typing import Protocol, Self, overload
 
 from idleonwikibot.core.extract.game_values import Json, listed, mapped
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.group import Group
 from idleonwikibot.models._core.plain_values import PlainValues
 from idleonwikibot.repos._core.version import Version
 
@@ -48,11 +54,14 @@ _DECLARED: dict[type, list[tuple[str, bool]]] = {}
 class _Declared[M: Model]:
     """What every declared section holds: its model, the section's name and the entry the rows sit in."""
 
-    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False) -> None:
+    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
+                 position: str | None = None, start: int = 0) -> None:
         self.model = model
         self.name = name
         self.entry = entry
         self.optional = optional
+        self.position = position
+        self.start = start
         self.attribute = ""
 
     def __set_name__(self, owner: type, attribute: str) -> None:
@@ -74,25 +83,32 @@ class _Declared[M: Model]:
             return rows[self.entry] if 0 <= self.entry < len(rows) else None
         return held
 
+    def placed(self, at: int | str) -> dict[str, object]:
+        """The row's position as its declared field holds it; nothing where no field is declared."""
+        if self.position is None:
+            return {}
+        return {self.position: at + self.start if isinstance(at, int) else at}
+
     def absent(self, version: Version) -> bool:
         """Whether an optional section is missing from this build."""
         return self.optional and not version.has_section(self.name)
 
 
-def _one[M: Model](model: type[M], raw: Json, where: str) -> M:
+def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, object] | None = None) -> M:
     """``raw`` as ``model``: a list as a row, a map as an entry, a list of plain values as one."""
     if issubclass(model, PlainValues):
         return model.of(raw, where)
     if isinstance(raw, dict):
-        return model.from_entry(raw)
-    return model.from_row(listed(raw, where))
+        return model.from_entry(raw, **(extra or {}))
+    return model.from_row(listed(raw, where), **(extra or {}))
 
 
 class Section[M: Model](_Declared[M]):
     """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out."""
 
-    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False) -> None:
-        super().__init__(model, name, entry, optional)
+    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
+                 position: str | None = None, start: int = 0) -> None:
+        super().__init__(model, name, entry, optional, position, start)
         self._read: weakref.WeakKeyDictionary[_Reads, dict[int, M]] = weakref.WeakKeyDictionary()
 
     @overload
@@ -111,7 +127,7 @@ class Section[M: Model](_Declared[M]):
         if not self.absent(version):
             for index, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
                 try:
-                    found[index] = _one(model, raw, f"{self.where} row {index}")
+                    found[index] = _one(model, raw, f"{self.where} row {index}", self.placed(index))
                 except ValueError as error:
                     version.problem(f"{self.where} row {index}: {error}")
         self._read[instance] = found
@@ -121,8 +137,9 @@ class Section[M: Model](_Declared[M]):
 class KeyedSection[M: Model](_Declared[M]):
     """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out."""
 
-    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False) -> None:
-        super().__init__(model, name, entry, optional)
+    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
+                 position: str | None = None) -> None:
+        super().__init__(model, name, entry, optional, position)
         self._read: weakref.WeakKeyDictionary[_Reads, dict[str, M]] = weakref.WeakKeyDictionary()
 
     @overload
@@ -141,11 +158,52 @@ class KeyedSection[M: Model](_Declared[M]):
         if not self.absent(version):
             for key, raw in mapped(self.value(version), f"{version.version} section {self.where}").items():
                 try:
-                    found[key] = _one(model, raw, f"{self.where} row {key}")
+                    found[key] = _one(model, raw, f"{self.where} row {key}", self.placed(key))
                 except ValueError as error:
                     version.problem(f"{self.where} row {key}: {error}")
         self._read[instance] = found
         return found
+
+
+class GroupedSection[M: Model](_Declared[M]):
+    """A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left
+    out, and its group stays."""
+
+    def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
+                 position: str | None = None, start: int = 0, group: str | None = None) -> None:
+        super().__init__(model, name, entry, optional, position, start)
+        self.group = group
+        self._read: weakref.WeakKeyDictionary[_Reads, list[Group[M]]] = weakref.WeakKeyDictionary()
+
+    @overload
+    def __get__(self, instance: None, owner: type) -> Self: ...
+    @overload
+    def __get__(self, instance: _Reads, owner: type) -> list[Group[M]]: ...
+    def __get__(self, instance: _Reads | None, owner: type) -> Self | list[Group[M]]:
+        if instance is None:
+            return self
+        held = self._read.get(instance)
+        if held is not None:
+            return held
+        version = instance.version
+        found: list[Group[M]] = []
+        if not self.absent(version):
+            for at, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
+                found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"))))
+        self._read[instance] = found
+        return found
+
+    def _rows(self, version: Version, at: int, raws: list[Json]) -> dict[int, M]:
+        """Group ``at``'s rows, each with its position and the group's where declared."""
+        rows: dict[int, M] = {}
+        for index, raw in enumerate(raws):
+            where = f"{self.where}[{at}] row {index}"
+            extra = self.placed(index) | ({} if self.group is None else {self.group: at})
+            try:
+                rows[index] = _one(self.model, raw, where, extra)
+            except ValueError as error:
+                version.problem(f"{where}: {error}")
+        return rows
 
 
 class Value[M: Model](_Declared[M]):

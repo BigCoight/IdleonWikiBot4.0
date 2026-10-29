@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import LampWish
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -20,17 +21,11 @@ class LampWishRepo(Repository[LampWish]):
     """`LampWishes` in the Lamp's order. Each wish's ``mark_curves`` are its text's
     marks (``{}~`` or ``#$``, in that order) as so much per level of the wish."""
 
-    sections = ("LampWishes",)
+    rows = Section(LampWish, "LampWishes")
     place = Place("The Caverns", "The Lamp")
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = LampWish.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"LampWishes row {index}: {error}")
-                continue
-            self.add(str(row.name), row)
+        self.add_rows(self.rows, key="name")
         values = wish_values()
         for at, wish in enumerate(self.as_list):
             text = str(wish.desc)
