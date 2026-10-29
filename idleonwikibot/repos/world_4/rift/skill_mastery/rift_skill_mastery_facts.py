@@ -24,7 +24,7 @@ class RiftSkillMasteryFacts(Repository[RiftSkillMastery]):
             return
         for row in found.skills:
             try:
-                mastery = RiftSkillMastery.model_validate(
+                mastery = RiftSkillMastery.from_entry(
                     {
                         "skill": row.skill,
                         "skill_word": row.word,

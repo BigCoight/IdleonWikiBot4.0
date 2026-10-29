@@ -18,7 +18,7 @@ class RiftConstructMasteryFacts(Repository[RiftConstructMastery]):
             return
         for row in found.construct_:
             try:
-                mastery = RiftConstructMastery.model_validate(
+                mastery = RiftConstructMastery.from_entry(
                     {"line": row.line, "level_required": row.level, "bonus": row.text}
                 )
             except ValueError as error:

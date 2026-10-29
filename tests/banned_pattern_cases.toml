@@ -1001,9 +1001,6 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"repos/world_4/rift/rift_construct_mastery_facts.py" = 1
-"repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py" = 1
-"repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py" = 1
 "repos/world_5/sailing/bog_log_guess_repo.py" = 1
 "repos/world_5/the_caverns/cove/cove_upgrade_repo.py" = 1
 "repos/world_5/the_caverns/gambit/gambit_bonus_repo.py" = 1

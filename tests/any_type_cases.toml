@@ -3865,18 +3865,9 @@
 ["idleonwikibot/repos/world_4/cooking/cooking_ribbon_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_4/rift/rift_construct_mastery_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_4/rift/rift_level_repo.py"]
 "explicit-any" = 1
 "misc" = 4
-
-["idleonwikibot/repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py"]
-"misc" = 1
-
-["idleonwikibot/repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_5/divinity/divinity_offering_cost_repo.py"]
 "explicit-any" = 2

@@ -55,7 +55,7 @@ class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):
         for index in range(min(len(texts), len(numbers))):
             parts = str(numbers[index]).split(DELIMITER)
             try:
-                bonus = TomeEpilogueBonus.model_validate(
+                bonus = TomeEpilogueBonus.from_entry(
                     {
                         "index": index,
                         "bonus": texts[index],
