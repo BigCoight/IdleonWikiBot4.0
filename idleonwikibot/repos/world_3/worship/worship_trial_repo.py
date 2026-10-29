@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import FigureRows
+from idleonwikibot.models._core.plain_values import FigureRows, values_of
 from idleonwikibot.models.world_3.worship.worship_trial import WorshipTrial
 from idleonwikibot.models.world_3.worship.worship_wave import WorshipWave
 from idleonwikibot.overrides.constants import section_column
@@ -38,7 +38,7 @@ class WorshipTrialRepo(Repository[WorshipTrial]):
     waves: WorshipWaveRepo
 
     def build(self) -> None:
-        paths = [one.values for one in self.trial_paths.values()]
+        paths = values_of(self.trial_paths)
         totems = self.totems.as_list
         if len(paths) != len(totems):
             self.version.problem(

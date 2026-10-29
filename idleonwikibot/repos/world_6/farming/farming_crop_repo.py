@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_6.farming.crop_rules import CROP_RULES
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_6.farming.farming_crop import FarmingCrop
 from idleonwikibot.models.world_6.farming.farming_seed import FarmingSeed
 from idleonwikibot.repos._core.base import Repository
@@ -31,7 +31,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
         rules = self.fact(CROP_RULES)
         if rules is None:
             return
-        raw = [one.values for one in self.seeds.values()]
+        raw = values_of(self.seeds)
         base = rules.base
         chance = float(raw[base.seed][base.column])
         for index, row in enumerate(raw):

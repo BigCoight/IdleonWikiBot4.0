@@ -31,7 +31,7 @@ from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
     Shown,
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -100,7 +100,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
 
     def build(self) -> None:
         fact = self.fact(KILLROY_SHOP)
-        rows = [one.values for one in self.offers.values()]
+        rows = values_of(self.offers)
         tiers: dict[int, tuple[int, str | None, int | None]] = {}
         bonuses: dict[int, KillroyShopBonus] = {}
         if fact is not None:

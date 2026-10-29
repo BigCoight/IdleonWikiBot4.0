@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section, Value
@@ -35,7 +35,7 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
     place = Place("The Caverns")
 
     def build(self) -> None:
-        rows = [one.values for one in self.buildings.values()]
+        rows = values_of(self.buildings)
         order = self.order_values.values
         positions: dict[int, int] = {}
         for position, raw in enumerate(order):

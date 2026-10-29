@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleBranch, RuleRefused
 from idleonwikibot.facts.world_4.breeding.pet_arena_rules import PET_ARENA_RULES
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_4.breeding.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )
@@ -55,7 +55,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
     place = Place("Breeding")
 
     def build(self) -> None:
-        rows = [one.values for one in self.waves.values()]
+        rows = values_of(self.waves)
         found = self.fact(PET_ARENA_RULES)
         rule = found.rules.health if found is not None else None
         hard = found.rules.hard_health if found is not None else None

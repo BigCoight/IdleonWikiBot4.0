@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.facts.world_6.summoning.summoning_stones import SUMMONING_STONES
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_by_position, values_of
 from idleonwikibot.models.world_6.summoning.summoning_stone import SummoningStone
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
@@ -47,8 +47,8 @@ class SummoningStoneRepo(Repository[SummoningStone]):
     _fields: set[int]
 
     def build(self) -> None:
-        enemies = {at: one.values for at, one in self.enemy_lists.items()}
-        deathnote = [one.values for one in self.deathnote_rows.values()]
+        enemies = values_by_position(self.enemy_lists)
+        deathnote = values_of(self.deathnote_rows)
         if len(enemies) <= BOSS_HP:
             self.version.problem(
                 f"SummonEnemies has {len(enemies)} sub-lists; the bosses need {BOSS_HP + 1}"

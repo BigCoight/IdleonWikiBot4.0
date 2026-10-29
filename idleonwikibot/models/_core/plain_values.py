@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Self
+from collections.abc import Mapping
+from typing import Protocol, Self
 
 from idleonwikibot.core.extract.game_values import Json, listed, mapped
 from idleonwikibot.models._core.base import Model
@@ -68,6 +69,29 @@ class TextsByKey(ByKey):
     values: dict[str, str]
 
 
+#: One plain value of a record: text, a number, a flag or nothing.
+type Plain = str | int | float | bool | None
+
+
+class Record(ByKey):
+    """A map of plain values of any kind the game ships as one entry (a code grant, an attack move)."""
+
+    values: dict[str, Plain]
+
+
+class Entry(ByKey):
+    """A map of plain values, and lists of them, the game ships as one entry (a monster's definition)."""
+
+    values: dict[str, Plain | list[Plain]]
+
+
+class Document(ByKey):
+    """A map the game ships as one entry whose values nest (an item's definition), each value as it ships;
+    a model of the layer below reads it."""
+
+    values: dict[str, Json]
+
+
 class FiguresByKey(ByKey):
     """A map of numbers the game ships as one entry (``WorshipMapType``: a map to its totem)."""
 
@@ -78,3 +102,20 @@ class Numbers(PlainValues):
     """A list of numbers the game ships as one entry, as numbers or their text (``HolesInfo`` building order)."""
 
     values: list[float]
+
+
+class HoldsValues[V](Protocol):
+    """A plain-value model: what it holds, as :attr:`values`."""
+
+    @property
+    def values(self) -> V: ...
+
+
+def values_of[V](rows: Mapping[int, HoldsValues[V]]) -> list[V]:
+    """Each row's values, in the section's order (a declared section of plain values, read as lists)."""
+    return [one.values for one in rows.values()]
+
+
+def values_by_position[V](rows: Mapping[int, HoldsValues[V]]) -> dict[int, V]:
+    """Each row's values by its position in the section: an entry the game did not ship stays absent."""
+    return {at: one.values for at, one in rows.items()}

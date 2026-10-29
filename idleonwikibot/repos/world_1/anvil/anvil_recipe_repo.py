@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import Component, component_for
-from idleonwikibot.models._core.plain_values import TextRows, Texts
+from idleonwikibot.models._core.plain_values import TextRows, Texts, values_of
 from idleonwikibot.models.world_1.anvil.recipe import (
     DetailedComponent,
     DetailedRecipe,
@@ -44,8 +44,8 @@ class AnvilRecipeRepo(Repository[Recipe]):
             )
         for tab in range(min(len(names), len(costs), len(levels))):
             if tab in names:
-                self._build_tab(tab, names[tab].values, [one.values for one in costs[tab].rows.values()],
-                                [one.values for one in levels[tab].rows.values()])
+                self._build_tab(tab, names[tab].values, values_of(costs[tab].rows),
+                                values_of(levels[tab].rows))
 
         # Expansion is a second pass because a recipe's ingredients are very
         # often other recipes, and a recipe declared in tab 1 can be made of one

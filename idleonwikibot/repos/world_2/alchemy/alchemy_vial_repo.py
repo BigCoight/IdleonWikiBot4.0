@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Figures, Texts
+from idleonwikibot.models._core.plain_values import Figures, Texts, values_by_position
 from idleonwikibot.models.world_2.alchemy.alchemy_vial import AlchemyVial
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -43,7 +43,7 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
         chances = self.chances.values
         groups = self.descriptions
 
-        names = {at: one.values for at, one in groups[VIALS].rows.items()} if len(groups) > VIALS else {}
+        names = values_by_position(groups[VIALS].rows) if len(groups) > VIALS else {}
         if not len(items) == len(chances) == len(names):
             self.version.problem(
                 f"The vial tables are not in step: AlchemyVialItems has "

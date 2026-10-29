@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_4.laboratory.lab_bonus import LabBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -31,11 +31,11 @@ class LabBonusRepo(Repository[LabBonus]):
     place = Place("Laboratory")
 
     def build(self) -> None:
-        rows = [one.values for one in self.bonuses.values()]
+        rows = values_of(self.bonuses)
         highest = max((_number(row) for row in rows), default=-1)
         extra = [
             row
-            for row in (one.values for one in self.ninja.values())
+            for row in values_of(self.ninja)
             if len(row) == LAB_WIDTH and _number(row) > highest
         ]
         if not extra:

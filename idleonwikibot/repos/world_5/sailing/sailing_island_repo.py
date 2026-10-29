@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import FigureRows, Figures, Texts
+from idleonwikibot.models._core.plain_values import FigureRows, Figures, Texts, values_of
 from idleonwikibot.models.world_5.sailing.sailing_island import SailingIsland
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -37,8 +37,8 @@ class SailingIslandRepo(Repository[SailingIsland]):
     place = Place("Sailing")
 
     def build(self) -> None:
-        rows = [one.values for one in self.islands.values()]
-        boxes = [one.values for one in self.infoboxes.values()]
+        rows = values_of(self.islands)
+        boxes = values_of(self.infoboxes)
         names = [str(name) for name in load("sailing_islands")["names"]]
 
         if len(boxes) != len(rows):
@@ -47,7 +47,7 @@ class SailingIslandRepo(Repository[SailingIsland]):
                 f"{len(boxes)}; they are joined by position"
             )
 
-        paths = [one.values for one in self.map_paths.values()]
+        paths = values_of(self.map_paths)
         if len(paths) != len(rows):
             self.version.problem(
                 f"IslandInfo holds {len(rows)} island(s) and SailingMapPaths "

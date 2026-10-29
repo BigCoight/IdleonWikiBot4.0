@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_6.summoning.summoning_battle import SummoningBattle
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
@@ -46,7 +46,7 @@ class SummoningBattleRepo(Repository[SummoningBattle]):
     place = Place("Summoning")
 
     def build(self) -> None:
-        lists = {at: one.values for at, one in self.enemy_lists.items()}
+        lists = values_by_position(self.enemy_lists)
         if len(lists) <= DIFFICULTY:
             self.version.problem(
                 f"SummonEnemies has {len(lists)} sub-lists; the opponents need "

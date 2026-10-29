@@ -9,7 +9,7 @@ from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_gates import (
 from idleonwikibot.facts.world_6.sneaking.sneaking_upgrade_open import (
     SNEAKING_UPGRADE_OPEN,
 )
-from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_6.sneaking.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -48,7 +48,7 @@ class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
         gates = self.fact(SNEAKING_UPGRADE_GATES)
         opened = self.fact(SNEAKING_UPGRADE_OPEN)
         ranked = {one.row: one for one in gates.gates} if gates is not None else {}
-        raw_rows = [one.values for one in self.upgrade_rows.values()]
+        raw_rows = values_of(self.upgrade_rows)
         for index, raw in enumerate(raw_rows):
             required = (
                 index - first_row + 1
