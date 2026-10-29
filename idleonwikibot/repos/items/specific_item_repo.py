@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.models._core.definition import ItemDefinition
+from idleonwikibot.models._core.plain_values import Document
 from idleonwikibot.models._core.type_gen import TypeGen
 from idleonwikibot.models.items.armour_item import ArmourItem
 from idleonwikibot.models.items.base_item import BaseItem
@@ -27,6 +28,7 @@ from idleonwikibot.models.items.tool_item import ToolItem
 from idleonwikibot.models.items.trap_box_item import TrapBoxItem
 from idleonwikibot.models.items.weapon_item import WeaponItem
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import keyed_rows_of
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_drop_chance_repo import CardDropChanceRepo
@@ -151,7 +153,8 @@ class SpecificItemRepo(Repository[BaseItem]):
         builders = self._builders()
         unhandled: dict[str, int] = {}
         for section_name in self.resolved_sections():
-            for internal_name, entry in self.section(section_name).items():
+            for internal_name, held in keyed_rows_of(self.version, Document, section_name).items():
+                entry = held.values
                 try:
                     definition = ItemDefinition.parse(internal_name, entry)
                 except (KeyError, ValueError) as error:

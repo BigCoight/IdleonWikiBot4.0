@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures, Texts, values_of, whole_of
 from idleonwikibot.models.items.vendors.vendor import Vendor, VendorStock
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
 
 
@@ -16,14 +18,16 @@ class VendorRepo(Repository[Vendor]):
     to produce a label its own reader can look up.
     """
 
-    sections = ("ShopNames", "ShopQTY", "ShopLocations")
+    shop_names = Section(Texts, "ShopNames")
+    shop_quantities = Section(Texts, "ShopQTY")
+    shop_locations = Value(Figures, "ShopLocations")
     columns_from = "ShopNames"
     place = Place("Vendors")
 
     def build(self) -> None:
-        items = self.section("ShopNames")
-        counts = self.section("ShopQTY")
-        maps = self.section("ShopLocations")
+        items = values_of(self.shop_names)
+        counts = values_of(self.shop_quantities)
+        maps = self.shop_locations.values
 
         if not len(items) == len(counts) == len(maps):
             self.version.problem(
@@ -42,9 +46,9 @@ class VendorRepo(Repository[Vendor]):
             self.add(
                 str(maps[index]),
                 Vendor(
-                    map_index=maps[index],
+                    map_index=whole_of(maps[index]),
                     stock=[
-                        VendorStock(item=str(item), quantity=counts[index][at])
+                        VendorStock(item=str(item), quantity=whole_of(counts[index][at]))
                         for at, item in enumerate(stocked)
                         if at < len(counts[index])
                     ],

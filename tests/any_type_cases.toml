@@ -3848,10 +3848,6 @@
 ["idleonwikibot/repos/general/skills/skilling_node_repo.py"]
 "misc" = 5
 
-["idleonwikibot/repos/items/carry_capacity_repo.py"]
-"explicit-any" = 1
-"misc" = 10
-
 ["idleonwikibot/repos/items/crafted.py"]
 "misc" = 2
 
@@ -3860,25 +3856,18 @@
 
 ["idleonwikibot/repos/items/equipment_sets/equipment_set_member_repo.py"]
 "explicit-any" = 2
-"misc" = 27
+"misc" = 8
 
 ["idleonwikibot/repos/items/equipment_sets/equipment_set_repo.py"]
-"explicit-any" = 2
-"misc" = 18
+"explicit-any" = 1
+"misc" = 1
 
 ["idleonwikibot/repos/items/item_code_grant_repo.py"]
 "explicit-any" = 2
-"misc" = 27
+"misc" = 24
 
 ["idleonwikibot/repos/items/item_coupon_repo.py"]
 "misc" = 1
-
-["idleonwikibot/repos/items/item_detail_repo.py"]
-"misc" = 9
-
-["idleonwikibot/repos/items/item_equip_note_repo.py"]
-"explicit-any" = 1
-"misc" = 4
 
 ["idleonwikibot/repos/items/item_use_outcome_repo.py"]
 "explicit-any" = 1
@@ -3891,18 +3880,9 @@
 ["idleonwikibot/repos/items/shops.py"]
 "misc" = 6
 
-["idleonwikibot/repos/items/specific_item_repo.py"]
-"misc" = 5
-
-["idleonwikibot/repos/items/storage_order_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/items/timely_source_repo.py"]
 "explicit-any" = 5
 "misc" = 62
-
-["idleonwikibot/repos/items/vendors/vendor_repo.py"]
-"misc" = 21
 
 ["idleonwikibot/repos/npcs/npc_appearance_facts.py"]
 "misc" = 1

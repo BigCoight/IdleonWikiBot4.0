@@ -1206,33 +1206,6 @@
 ["raw sections"."repos/general/maps/map_layout_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/items/carry_capacity_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/equipment_sets/equipment_set_member_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/equipment_sets/equipment_set_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/item_code_grant_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/item_detail_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/item_equip_note_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/specific_item_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/storage_order_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/items/vendors/vendor_repo.py"]
-"raw section" = 3
-
 ["raw sections"."repos/npcs/npc_appearance_facts.py"]
 "raw section" = 1
 

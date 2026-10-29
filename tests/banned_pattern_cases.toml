@@ -826,11 +826,9 @@
 "repos/general/maps/map_exit_repo.py" = 3
 "repos/general/maps/map_layout_repo.py" = 8
 "repos/general/maps/map_portal_repo.py" = 2
-"repos/items/carry_capacity_repo.py" = 2
 "repos/items/equipment_sets/equipment_set_member_repo.py" = 3
-"repos/items/equipment_sets/equipment_set_repo.py" = 3
+"repos/items/equipment_sets/equipment_set_repo.py" = 2
 "repos/items/item_code_grant_repo.py" = 3
-"repos/items/item_equip_note_repo.py" = 2
 "repos/items/item_use_outcome_repo.py" = 2
 "repos/items/rewards.py" = 2
 "repos/items/timely_source_repo.py" = 6

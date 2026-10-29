@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import TextRows, number_of, whole_of
 from idleonwikibot.models.items.equipment_sets.equipment_set import EquipmentSet
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.items.equipment_sets import META_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -36,15 +38,15 @@ class EquipmentSetRepo(Repository[EquipmentSet]):
     first time.
     """
 
-    sections = ("EquipmentSets",)
+    set_lists = KeyedSection(TextRows, "EquipmentSets")
     place = Place("Equipment Sets")
 
     rando: RandoListRepo
 
     def build(self) -> None:
         order = self._order()
-        sets: dict[str, Any] = self.section()
-        for name, lists in sets.items():
+        for name, held in self.set_lists.items():
+            lists = held.values
             if len(lists) != META + 1:
                 self.version.problem(
                     f"EquipmentSets[{name}] holds {len(lists)} list(s); a set is "
@@ -66,9 +68,9 @@ class EquipmentSetRepo(Repository[EquipmentSet]):
                     armour=_items(lists[ARMOUR]),
                     tools=_items(lists[TOOLS]),
                     weapons=_items(lists[WEAPONS]),
-                    tools_required=meta[0],
-                    weapons_required=meta[1],
-                    bonus_value=meta[2],
+                    tools_required=whole_of(meta[0]),
+                    weapons_required=whole_of(meta[1]),
+                    bonus_value=number_of(meta[2]),
                     description=meta[3],
                     description_wide=meta[4],
                 ),

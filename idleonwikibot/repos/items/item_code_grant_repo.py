@@ -25,8 +25,10 @@ import re
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import Record
 from idleonwikibot.models.items.item_code_grant import ItemCodeGrant, ItemCodeGrants
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
@@ -51,7 +53,7 @@ class ItemCodeGrantRepo(Repository[ItemCodeGrants]):
     recovered are families whose whole membership the item list settles.
     """
 
-    sections = ("_grants",)
+    grant_rows = Section(Record, "_grants")
     place = Place("Items")
     ts_keyed = True
     names_from = NameSource.ITEM
@@ -70,7 +72,8 @@ class ItemCodeGrantRepo(Repository[ItemCodeGrants]):
         known = frozenset(self.details.by_key)
         found: dict[str, list[ItemCodeGrant]] = defaultdict(list)
         self._refused: set[str] = set()
-        for row in self.section("_grants"):
+        for held in self.grant_rows.values():
+            row = held.values
             for item, runtime in self._items_of(row, known):
                 found[item].append(_grant(row, runtime))
 
