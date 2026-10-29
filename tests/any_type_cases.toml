@@ -3893,32 +3893,20 @@
 
 ["idleonwikibot/repos/world_5/sailing/bog_log_guess_repo.py"]
 "explicit-any" = 1
-"misc" = 4
+"misc" = 3
 
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
-
-["idleonwikibot/repos/world_5/the_caverns/cove/cove_upgrade_repo.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
 "explicit-any" = 3
 "misc" = 18
 
-["idleonwikibot/repos/world_5/the_caverns/gambit/gambit_bonus_repo.py"]
-"misc" = 9
-
 ["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
 "misc" = 8
 
-["idleonwikibot/repos/world_5/the_caverns/measurements/hole_measurement_repo.py"]
-"misc" = 3
-
 ["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
 "misc" = 11
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/justice_rule_facts.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/the_den/den_amplifier_repo.py"]
 "misc" = 11

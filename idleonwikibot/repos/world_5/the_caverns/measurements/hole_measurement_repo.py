@@ -40,7 +40,7 @@ class HoleMeasurementRepo(Repository[HoleMeasurement]):
             try:
                 base = str(bases[index])
                 stat = int(stats[index])
-                measurement = HoleMeasurement.model_validate(
+                measurement = HoleMeasurement.from_entry(
                     {
                         "index": index,
                         "description": text,

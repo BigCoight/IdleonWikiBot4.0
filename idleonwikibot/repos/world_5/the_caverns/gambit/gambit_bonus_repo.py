@@ -45,7 +45,7 @@ class GambitBonusRepo(Repository[GambitBonus]):
                 )
                 continue
             try:
-                bonus = GambitBonus.model_validate(
+                bonus = GambitBonus.from_entry(
                     {
                         "index": index,
                         "value": fields[VALUE],

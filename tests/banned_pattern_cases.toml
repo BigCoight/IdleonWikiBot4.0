@@ -1001,11 +1001,6 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"repos/world_5/sailing/bog_log_guess_repo.py" = 1
-"repos/world_5/the_caverns/cove/cove_upgrade_repo.py" = 1
-"repos/world_5/the_caverns/gambit/gambit_bonus_repo.py" = 1
-"repos/world_5/the_caverns/measurements/hole_measurement_repo.py" = 1
-"repos/world_5/the_caverns/monuments/justice_rule_facts.py" = 1
 "repos/world_7/spelunking/spelunking_auto_mode_repo.py" = 1
 "subjects/_core/bonus_curves.py" = 1
 "subjects/_core/bonus_entries.py" = 2

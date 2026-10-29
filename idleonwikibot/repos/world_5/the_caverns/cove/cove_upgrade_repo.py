@@ -43,7 +43,7 @@ class CoveUpgradeRepo(Repository[CoveUpgrade]):
             return
         for index, name in enumerate(names):
             try:
-                upgrade = CoveUpgrade.model_validate(
+                upgrade = CoveUpgrade.from_entry(
                     {
                         "index": index,
                         "page": index // PER_PAGE,

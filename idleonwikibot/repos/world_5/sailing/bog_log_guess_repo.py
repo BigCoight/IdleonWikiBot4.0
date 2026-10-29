@@ -45,7 +45,7 @@ class BogLogGuessRepo(Repository[BogLogGuess]):
         rounds = max(_last_change(deaths), _last_change(hours)) + 1
         for round_ in range(rounds):
             try:
-                guess = BogLogGuess.model_validate(
+                guess = BogLogGuess.from_entry(
                     {
                         "guess": round_ + 1,
                         "death_cards": deaths[min(round_, len(deaths) - 1)],
