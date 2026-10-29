@@ -60,7 +60,7 @@ class ColumnDraft:
                    dict(data.get("options") or {}), str(data.get("sample") or ""))
 
     def as_json(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"kind": self.kind, "head": self.head, "field": self.field}
+        out: dict[str, object] = {"kind": self.kind, "head": self.head, "field": self.field}
         if self.options:
             out["options"] = self.options
         if self.sample:

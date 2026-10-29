@@ -1205,8 +1205,7 @@
 
 ["idleonwikibot/core/wiki/columns.py"]
 "explicit-any" = 17
-"misc" = 147
-"no-any-return" = 1
+"misc" = 117
 
 ["idleonwikibot/core/wiki/cost_checks.py"]
 "misc" = 17
@@ -1307,8 +1306,8 @@
 "misc" = 1
 
 ["idleonwikibot/core/wiki/part.py"]
-"explicit-any" = 17
-"misc" = 107
+"explicit-any" = 2
+"misc" = 39
 
 ["idleonwikibot/core/wiki/picture_index.py"]
 "explicit-any" = 6
@@ -1398,11 +1397,11 @@
 
 ["idleonwikibot/core/wiki/subject_declare.py"]
 "explicit-any" = 16
-"misc" = 165
+"misc" = 164
 
 ["idleonwikibot/core/wiki/subject_draft.py"]
-"explicit-any" = 17
-"misc" = 131
+"explicit-any" = 16
+"misc" = 130
 
 ["idleonwikibot/core/wiki/subject_values.py"]
 "explicit-any" = 17
@@ -5401,8 +5400,8 @@
 "misc" = 109
 
 ["tests/test_subject_draft.py"]
-"explicit-any" = 7
-"misc" = 74
+"explicit-any" = 4
+"misc" = 71
 
 ["tests/test_subject_modules.py"]
 "explicit-any" = 9

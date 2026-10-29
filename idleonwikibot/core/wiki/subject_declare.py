@@ -7,7 +7,14 @@ from dataclasses import fields
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from idleonwikibot.core.wiki.cost_formula import notation
-from idleonwikibot.core.wiki.part import Reader, RowFields, _declared, entry_reader, said
+from idleonwikibot.core.wiki.part import (
+    Reader,
+    RowFields,
+    _declared,
+    entries_of,
+    entry_reader,
+    said,
+)
 from idleonwikibot.core.wiki.subject_values import (
     _board,
     _fields_of,
@@ -114,7 +121,7 @@ class _Declaring:
             own = isinstance(row, Mapping) and one in row and one not in table.fields
             value = row[one] if own else read(row, one)
             fields = table.records.get(one)
-            out[one] = ([published_value({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
+            out[one] = ([published_value({name: entry_reader(entry, name) for name in fields}) for entry in entries_of(value, one)]
                         if fields else published_value(value))
         for one, how in table.computed.items():
             out[one] = published_value(how(row))

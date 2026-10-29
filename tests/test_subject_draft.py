@@ -22,8 +22,9 @@ from idleonwikibot.core.wiki import draft_guess, draft_schema, draft_source, sub
 from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, SubjectDraft, TableDraft
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core import registry
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 
 
@@ -37,7 +38,7 @@ class Cost(BaseModel):
     qty: int
 
 
-class Upgrade(BaseModel):
+class Upgrade(Model):
     name: str
     description: str
     max_level: int
@@ -56,7 +57,7 @@ ROWS = [
 ]
 
 
-class UpgradeRepo:
+class UpgradeRepo(AnyRepository):
     """Stands in for a repository: its model and its rows, nothing else a draft reads."""
 
     @classmethod

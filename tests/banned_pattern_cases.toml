@@ -392,7 +392,7 @@
 "core/tools/scenes/map_picture/paste.py" = 5
 "core/wiki/bonus_notes_check.py" = 4
 "core/wiki/changelog_history.py" = 1
-"core/wiki/columns.py" = 6
+"core/wiki/columns.py" = 3
 "core/wiki/data_pages.py" = 2
 "core/wiki/draft_schema.py" = 1
 "core/wiki/enemy.py" = 2
@@ -742,7 +742,7 @@
 "core/wiki/module_layout.py" = 5
 "core/wiki/notes.py" = 3
 "core/wiki/override_claims.py" = 5
-"core/wiki/part.py" = 20
+"core/wiki/part.py" = 3
 "core/wiki/picture_index.py" = 7
 "core/wiki/prose.py" = 4
 "core/wiki/prose_file.py" = 3
@@ -755,7 +755,7 @@
 "core/wiki/shared_names.py" = 2
 "core/wiki/subject_checks.py" = 3
 "core/wiki/subject_declare.py" = 18
-"core/wiki/subject_draft.py" = 16
+"core/wiki/subject_draft.py" = 15
 "core/wiki/subject_values.py" = 18
 "core/wiki/update_day.py" = 3
 "core/wiki/update_plan.py" = 8

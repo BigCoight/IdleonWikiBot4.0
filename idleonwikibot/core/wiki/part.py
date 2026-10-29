@@ -29,10 +29,16 @@ import string
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, overload
 
+from pydantic import BaseModel
+
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.models._core.types import GameText, writes_as_integer
+
+if TYPE_CHECKING:
+    from idleonwikibot.core.wiki.table import Drawn
 
 
 class UnknownField(AttributeError):
@@ -56,7 +62,15 @@ def with_breaks(text: str) -> str:
     return BREAKS.sub("<br>", text).strip().removeprefix("<br>").removesuffix("<br>")
 
 
-def said(value: Any) -> Any:
+@overload
+def said(value: str) -> str: ...
+
+
+@overload
+def said(value: object) -> Json: ...
+
+
+def said(value: object) -> Json:
     """A value as a page shows it: the game's underscores made spaces, numbers plain.
 
     Text keeps everything else the game wrote, its marks and ``@`` breaks
@@ -73,13 +87,15 @@ def said(value: Any) -> Any:
     if isinstance(value, float):
         return int(value) if writes_as_integer(value) else value
     if isinstance(value, PerLevel):
-        return value.published()
+        curve: dict[str, Json] = dict(value.published())
+        return curve
     if isinstance(value, Mapping):
         return {str(key): said(one) for key, one in value.items()}
     if isinstance(value, (list, tuple)):
         return [said(one) for one in value]
     if isinstance(value, Enum):
-        return said(value.value)
+        held: object = value.value
+        return said(held)
     raise TypeError(
         f"{type(value).__name__} cannot be published as it stands; a list of records "
         f"is a List column, and anything else is a value= or a subject method"
@@ -149,11 +165,11 @@ class Part:
 
     def __init__(
         self,
-        head: str | Callable[[Sequence[Any]], str] | None = None,
+        head: str | Callable[[Sequence[Drawn]], str] | None = None,
         field: str | None = None,
         *,
         id: str | None = None,  # noqa: A002 -- the name T.draw and the notes use
-        value: Callable[[Any], Any] | None = None,
+        value: Callable[[Drawn], object] | None = None,
         before: str | Field = "",
         after: str | Field = "",
         bold: bool = False,
@@ -192,7 +208,7 @@ class Part:
         for one in [*self.settings.values(), self.then, self.under]:
             yield from _parts_in(one)
 
-    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+    def publish(self, read: Reader, row: Drawn, into: dict[str, Json]) -> None:
         """Write the values this part and the parts inside it read, into a row's data."""
         if self.field:
             found = self.value(row) if self.value is not None else read(row, self.field)
@@ -200,7 +216,7 @@ class Part:
         self.publish_fields(read, row, into)
         self.publish_nested(read, row, into)
 
-    def publish_nested(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+    def publish_nested(self, read: Reader, row: Drawn, into: dict[str, Json]) -> None:
         """Write the values the parts inside this one read from the row (its
         options' parts, ``then`` and ``under``; not a list's entries)."""
         for name, one in [*self.settings.items(), ("then", self.then), ("under", self.under)]:
@@ -208,7 +224,7 @@ class Part:
                 for part in _parts_in(one):
                     part.publish(read, row, into)
 
-    def publish_fields(self, read: Reader, row: Any, into: dict[str, Any],
+    def publish_fields(self, read: Reader, row: Drawn, into: dict[str, Json],
                        only: tuple[str, ...] | None = None) -> None:
         """Write the options this part reads per row (``Field``), its own only."""
         for name, one in [*self.settings.items(), *self.common.items()]:
@@ -219,13 +235,13 @@ class Part:
     #: Options whose parts read the elements of a list, not the row (a list's ``each``).
     nested_rows: ClassVar[tuple[str, ...]] = ()
 
-    def prepare(self, value: Any) -> Any:
+    def prepare(self, value: object) -> Json:
         """The value as the data page carries it."""
         return said(value)
 
-    def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
+    def declaration(self, read: Reader, rows: Sequence[Drawn]) -> dict[str, object]:
         """The part as the data page declares it, for the Lua kind to read."""
-        out: dict[str, Any] = {"kind": self.kind}
+        out: dict[str, object] = {"kind": self.kind}
         if self.head is not None:
             out["head"] = self.head(rows) if callable(self.head) else self.head
         if self.id and (self.head is not None or self.id != self.field):
@@ -270,10 +286,11 @@ class Noted:
     args: str | None = None
 
 
-Reader = Callable[[Any, str], Any]
+#: How a part reads a row's field: the subject's method of that name, else the row's own.
+type Reader = Callable[[Drawn, str], object]
 
 
-def fields_in(one: Any) -> Iterator[Field]:
+def fields_in(one: object) -> Iterator[Field]:
     """The options read per row anywhere in an option's value, a part's own excluded."""
     if isinstance(one, Field):
         yield one
@@ -288,7 +305,7 @@ def fields_in(one: Any) -> Iterator[Field]:
             yield from fields_in(each)
 
 
-def _parts_in(one: Any) -> Iterator[Part]:
+def _parts_in(one: object) -> Iterator[Part]:
     if isinstance(one, Part):
         yield one
     elif isinstance(one, Mapping):
@@ -299,7 +316,7 @@ def _parts_in(one: Any) -> Iterator[Part]:
             yield from _parts_in(each)
 
 
-def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
+def _declared(one: object, read: Reader, rows: Sequence[Drawn]) -> object:
     if isinstance(one, Part):
         return one.declaration(read, rows)
     if isinstance(one, Field):
@@ -315,14 +332,14 @@ def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
     return one
 
 
-class RowFields(dict[str, Any]):
+class RowFields(dict[str, Json]):
     """The row's fields for a file-name rule, read on demand."""
 
-    def __init__(self, read: Reader, row: Any) -> None:
+    def __init__(self, read: Reader, row: Drawn) -> None:
         super().__init__()
         self.read, self.row = read, row
 
-    def __missing__(self, key: str) -> Any:
+    def __missing__(self, key: str) -> Json:
         return said(self.read(self.row, key))
 
 
@@ -334,7 +351,34 @@ def named_in(formats: Sequence[str]) -> Iterator[str]:
                 yield name
 
 
-def entry_reader(entry: Any, name: str) -> Any:
+def entries_of(value: object, field: str) -> list[object]:
+    """A field's entries as a part walks them: a list or tuple, or nothing for an empty or missing one.
+
+    Raises:
+        TypeError: For a value that holds no entries.
+    """
+    if not value:
+        return []
+    if isinstance(value, (list, tuple)):
+        return [*value]
+    raise TypeError(f"{field} holds {type(value).__name__}, not a list of entries")
+
+
+def records_of(value: object, field: str) -> list[Drawn]:
+    """A field's entries that are records, each drawn as a row of its own (:func:`entries_of`).
+
+    Raises:
+        TypeError: For an entry that is neither a model nor a map.
+    """
+    found: list[Drawn] = []
+    for one in entries_of(value, field):
+        if not isinstance(one, (BaseModel, Mapping)):
+            raise TypeError(f"{field} holds a {type(one).__name__} entry, not a record")
+        found.append(one)
+    return found
+
+
+def entry_reader(entry: object, name: str) -> object:
     if isinstance(entry, Mapping):
         return entry[name]
     return getattr(entry, name)
