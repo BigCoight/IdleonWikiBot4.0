@@ -39,6 +39,6 @@ class DropTableReads:
             return {}
         return {
             whole(row["id"], f"{section} id"): str(row.get("name") or "")
-            for row in records(self.version.section(section), f"{self.version.version} section {section}")
+            for row in records(self.version.section(section), section)
             if row.get("id") is not None
         }
