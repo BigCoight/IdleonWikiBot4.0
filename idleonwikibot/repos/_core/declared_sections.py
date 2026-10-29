@@ -109,7 +109,12 @@ def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, objec
 
 
 class Section[M: Model](_Declared[M]):
-    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out."""
+    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
+
+    Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
+    or a map (``_assets``: ``[{"id": ..., "kind": ..., ...}, ...]``); with ``entry=``, the list one entry of a
+    ragged section or a map's payload holds. :mod:`~idleonwikibot.repos._core.section_kinds` says which fits.
+    """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None, start: int = 0) -> None:
@@ -140,7 +145,11 @@ class Section[M: Model](_Declared[M]):
 
 
 class KeyedSection[M: Model](_Declared[M]):
-    """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out."""
+    """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out.
+
+    Fits a map of rows, each a list or a map (``AccountWideQuests``: ``{"Obol_Altar1": ["Obol_Altar", "1", "0"],
+    ...}``).
+    """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None) -> None:
@@ -172,7 +181,11 @@ class KeyedSection[M: Model](_Declared[M]):
 
 class GroupedSection[M: Model](_Declared[M]):
     """A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left
-    out, and its group stays."""
+    out, and its group stays.
+
+    Fits a list of groups, each a list of rows (``CardStuff``: ``[[["mushG", "A0", "5", "+{_Base_HP"], ...],
+    ...]``).
+    """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None, start: int = 0, group: str | None = None) -> None:
@@ -213,6 +226,10 @@ class GroupedSection[M: Model](_Declared[M]):
 
 class Value[M: Model](_Declared[M]):
     """The whole section, or its entry, as one ``M``.
+
+    Fits a list of plain values (``ClassNames``: ``["0", "BEGINNER", ...]``, as ``Texts``), a map of them
+    (``IDforCardBonus``: ``{"1": "+{_Base_HP", ...}``, as ``TextsByKey``), a map nesting deeper (``Document``)
+    or one plain value (``get_platformName``: ``"HTML5"``, as ``Single``).
 
     Raises:
         ValueError: On reading, if the value does not fit: the repository cannot build without it.

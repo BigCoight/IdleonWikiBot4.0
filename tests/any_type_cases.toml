@@ -200,8 +200,7 @@
 "misc" = 4
 
 ["idleonwikibot/core/cli/new_repo.py"]
-"explicit-any" = 6
-"misc" = 54
+"misc" = 17
 
 ["idleonwikibot/core/cli/new_subject.py"]
 "misc" = 30
@@ -1068,7 +1067,7 @@
 "misc" = 29
 
 ["idleonwikibot/core/tools/port/port.py"]
-"misc" = 49
+"misc" = 47
 
 ["idleonwikibot/core/tools/port/port_coverage.py"]
 "explicit-any" = 8
@@ -5016,8 +5015,7 @@
 "misc" = 6
 
 ["tests/test_export.py"]
-"explicit-any" = 1
-"misc" = 29
+"misc" = 27
 
 ["tests/test_export_cache.py"]
 "misc" = 1

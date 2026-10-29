@@ -7,7 +7,7 @@ from typing import Protocol, Self, runtime_checkable
 
 from pydantic import TypeAdapter
 
-from idleonwikibot.core.extract.game_values import Json, listed, mapped
+from idleonwikibot.core.extract.game_values import Json, NotThatShape, listed, mapped
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models._core.types import (
@@ -94,6 +94,24 @@ class TextsByKey(ByKey):
 
 #: One plain value of a record: text, a number, a flag or nothing.
 type Plain = str | int | float | bool | None
+
+
+class Single(PlainValues):
+    """One plain value the game ships as a whole section (``get_platformName``: ``"HTML5"``)."""
+
+    values: Plain
+
+    @classmethod
+    def of(cls, value: Json, what: str) -> Self:
+        """``value`` read as one plain value; ``what`` names it in the refusal.
+
+        Raises:
+            NotThatShape: If it is a list or a map.
+        """
+        if isinstance(value, list | dict):
+            raise NotThatShape(what, value, "one plain value")
+        given: dict[str, Json] = {"values": value}
+        return cls.model_validate(given)
 
 
 class Record(ByKey):

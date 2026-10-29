@@ -34,6 +34,12 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/asset_files.py",
     ),
     "Declared repositories": ("repos/_core/declared.py",),
+    "Reading a section (which declaration fits: `docs/sections.md`)": (
+        "repos/_core/section_kinds.py",
+        "repos/_core/declared_sections.py",
+        "models/_core/plain_values.py",
+        "models/_core/group.py",
+    ),
     "Overrides": ("repos/_core/overrides/loader.py",),
     "Models, repositories and subjects": (
         "models/_core/base.py",

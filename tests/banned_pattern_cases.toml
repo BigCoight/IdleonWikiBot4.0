@@ -608,7 +608,6 @@
 "core/app/work_routes.py" = 6
 "core/bonuses/resolve.py" = 14
 "core/bonuses/terms.py" = 5
-"core/cli/new_repo.py" = 7
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
 "core/cli/wiki_history_calls.py" = 2

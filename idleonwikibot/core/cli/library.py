@@ -1,16 +1,18 @@
-"""``library`` -- write the docs/ catalogues of shared helpers by need."""
+"""``library`` -- write the docs/ catalogues of shared helpers by need, and the sections page."""
 
 from __future__ import annotations
 
 import argparse
 
-from idleonwikibot.core.tools import library
+from idleonwikibot.core.tools import library, sections_page
+from idleonwikibot.paths import SECTIONS_ROOT
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     command = subcommands.add_parser(
         "library",
-        help="Write docs/library.md and docs/fact_library.md: every shared function and class by the need it answers.",
+        help="Write docs/library.md and docs/fact_library.md: every shared function and class by the need it "
+        "answers; and docs/sections.md: every section of the newest build, its shape and the declaration that fits.",
     )
     command.set_defaults(handler=run)
 
@@ -18,4 +20,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 def run(args: argparse.Namespace) -> int:
     for path, lines in library.write().items():
         print(f"{path}: {lines} lines")
+    page = sections_page.write()
+    if page is None:
+        print(f"{sections_page.SECTIONS_FILE}: not written, no build is extracted under {SECTIONS_ROOT}")
+    else:
+        print(f"{sections_page.SECTIONS_FILE}: {page} lines")
     return 0
