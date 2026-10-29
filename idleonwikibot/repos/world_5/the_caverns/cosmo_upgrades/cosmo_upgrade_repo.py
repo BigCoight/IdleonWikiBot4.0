@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (
     CosmoUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -31,25 +31,20 @@ class CosmoUpgradeRepo(Repository[CosmoUpgrade]):
     position; one the list does not reach has none.
     """
 
-    sections = ("CosmoUpgrades", "HolesInfo")
+    cosmo_groups = GroupedSection(Texts, "CosmoUpgrades")
+    holes = Section(Texts, "HolesInfo")
     columns_from = "CosmoUpgrades"
     place = Place("The Caverns", "Cosmo Upgrades")
 
     def build(self) -> None:
-        groups: Any = self.section("CosmoUpgrades")
-        holes = self.section("HolesInfo")
-        if not isinstance(groups, list):
-            self.version.problem(
-                f"CosmoUpgrades is a {type(groups).__name__}, not the one list "
-                f"per group this repository reads"
-            )
-            return
-        for group, upgrades in enumerate(groups):
-            for index, raw in enumerate(upgrades):
+        holes = self.holes
+        for held in self.cosmo_groups:
+            group = held.position
+            for index, raw in held.rows.items():
                 try:
-                    caps = holes[ENHANCE_MAX + group] if ENHANCE_MAX + group < len(holes) else []
+                    caps = holes[ENHANCE_MAX + group].values if ENHANCE_MAX + group in holes else []
                     upgrade = CosmoUpgrade.from_row(
-                        raw,
+                        raw.values,
                         group=group,
                         index=index,
                         enhance_max_level=caps[index] if index < len(caps) else None,

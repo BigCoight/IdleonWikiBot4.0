@@ -39,12 +39,12 @@ class HarpStringRepo(Repository[HarpString]):
                 )
                 continue
             try:
-                string = HarpString(
-                    index=index,
-                    strum_effect=strum,
-                    level_bonus=bonus,
-                    level_bonus_per_level=per_level[index],
-                )
+                string = HarpString.model_validate({
+                    "index": index,
+                    "strum_effect": strum,
+                    "level_bonus": bonus,
+                    "level_bonus_per_level": per_level[index],
+                })
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{TEXTS}][{index}]: {error}")
                 continue

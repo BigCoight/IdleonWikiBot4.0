@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
 from idleonwikibot.models.world_5.the_caverns.measurements.hole_measurement import (
     HoleMeasurement,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, at, entries
+from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 
 #: The paid-in resource, the multiplying stat, the stat names, the bonus text
 #: and the base bonus, by position.
@@ -44,7 +45,7 @@ class HoleMeasurementRepo(Repository[HoleMeasurement]):
                         "index": index,
                         "description": text,
                         "stat_index": stat,
-                        "stat": at(stat_names, stat),
+                        "stat": nth(stat_names, stat),
                         "cost_resource": resources[index],
                         "base_bonus": base.removesuffix(APPROACHES),
                         "approaches_cap": base.endswith(APPROACHES),

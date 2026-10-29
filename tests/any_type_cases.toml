@@ -4376,15 +4376,12 @@
 ["idleonwikibot/repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_5/divinity/divinity_god_repo.py"]
-"misc" = 6
-
 ["idleonwikibot/repos/world_5/divinity/divinity_offering_cost_repo.py"]
 "explicit-any" = 2
 "misc" = 7
 
 ["idleonwikibot/repos/world_5/divinity/divinity_style_repo.py"]
-"misc" = 5
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/gaming/gaming_fertilizer/gaming_fertilizer_repo.py"]
 "explicit-any" = 2
@@ -4400,9 +4397,6 @@
 ["idleonwikibot/repos/world_5/gaming/gaming_palette/gaming_palette_rule_facts.py"]
 "misc" = 4
 
-["idleonwikibot/repos/world_5/gaming/gaming_palette/gaming_palette_tip_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
 "explicit-any" = 2
 "misc" = 31
@@ -4415,14 +4409,10 @@
 "misc" = 4
 
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
-"misc" = 40
+"misc" = 2
 
 ["idleonwikibot/repos/world_5/the_caverns/bolaia_studies/bolaia_study_repo.py"]
-"misc" = 13
-
-["idleonwikibot/repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py"]
-"explicit-any" = 1
-"misc" = 18
+"misc" = 5
 
 ["idleonwikibot/repos/world_5/the_caverns/cove/cove_upgrade_repo.py"]
 "misc" = 1
@@ -4431,56 +4421,35 @@
 "explicit-any" = 3
 "misc" = 18
 
-["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py"]
-"explicit-any" = 1
-"misc" = 16
-
 ["idleonwikibot/repos/world_5/the_caverns/gambit/gambit_bonus_repo.py"]
 "misc" = 9
-
-["idleonwikibot/repos/world_5/the_caverns/hole_building_repo.py"]
-"misc" = 14
-
-["idleonwikibot/repos/world_5/the_caverns/hole_rules_repo.py"]
-"explicit-any" = 2
-"misc" = 9
-
-["idleonwikibot/repos/world_5/the_caverns/holes_info.py"]
-"explicit-any" = 3
-"misc" = 7
 
 ["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
 "misc" = 8
 
 ["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_type_repo.py"]
-"misc" = 10
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/measurements/hole_measurement_repo.py"]
-"misc" = 21
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_enemy_repo.py"]
-"misc" = 7
+"misc" = 3
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
-"misc" = 11
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/justice_case_repo.py"]
 "misc" = 11
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/justice_rule_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/monument_reward_repo.py"]
-"misc" = 13
+"misc" = 3
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/monument_unlock_repo.py"]
-"misc" = 13
+"misc" = 5
 
 ["idleonwikibot/repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
-"misc" = 6
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/the_bell/bell_method_repo.py"]
-"misc" = 13
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/the_den/den_amplifier_repo.py"]
 "misc" = 11
@@ -4489,16 +4458,13 @@
 "misc" = 5
 
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_string_repo.py"]
-"misc" = 12
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_5/the_caverns/the_well/well_sediment_repo.py"]
-"misc" = 8
-
-["idleonwikibot/repos/world_5/the_slab/slab_item_order_repo.py"]
-"misc" = 4
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/the_slab/slab_rules_repo.py"]
 "misc" = 2

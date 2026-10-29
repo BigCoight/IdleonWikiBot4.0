@@ -24,7 +24,7 @@ class WellSedimentRepo(Repository[WellSediment]):
             return
         for index, rocks in enumerate(found[0]):
             try:
-                sediment = WellSediment(index=index, rocks_to_clear=rocks)
+                sediment = WellSediment.model_validate({"index": index, "rocks_to_clear": rocks})
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{ROCKS}][{index}]: {error}")
                 continue

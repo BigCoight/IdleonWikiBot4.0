@@ -14,6 +14,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `ItemId` (`models._core.types`): An item's id as the game writes it (``ArcBallOmega``)
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
+- `nth` (`core.text`): ``values[index]``, or ``None`` past the end
 
 ## Numbers and words on a page
 

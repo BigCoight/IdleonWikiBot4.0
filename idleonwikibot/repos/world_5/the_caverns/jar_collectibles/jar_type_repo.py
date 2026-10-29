@@ -28,7 +28,7 @@ class JarTypeRepo(Repository[JarType]):
         descriptions, bars = found
         for index, text in enumerate(descriptions):
             try:
-                jar = JarType(index=index, description=text, bar_image=bars[index])
+                jar = JarType.model_validate({"index": index, "description": text, "bar_image": bars[index]})
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{DESCRIPTIONS}][{index}]: {error}")
                 continue

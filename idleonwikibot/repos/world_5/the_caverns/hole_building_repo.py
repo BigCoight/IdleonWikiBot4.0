@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -27,13 +29,14 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
     than a row to lose.
     """
 
-    sections = ("HolesBuildings", "HolesInfo")
+    buildings = Section(Texts, "HolesBuildings")
+    order_values = Value(Texts, "HolesInfo", entry=BUILDING_ORDER)
     columns_from = "HolesBuildings"
     place = Place("The Caverns")
 
     def build(self) -> None:
-        rows = self.section("HolesBuildings")
-        order = self.section("HolesInfo")[BUILDING_ORDER]
+        rows = [one.values for one in self.buildings.values()]
+        order = self.order_values.values
         positions: dict[int, int] = {}
         for position, raw in enumerate(order):
             row = int(float(raw))
@@ -57,9 +60,9 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
                 f"HolesInfo[{BUILDING_ORDER}] places {len(order)}; row(s) "
                 f"{unplaced} keep their rows with no position"
             )
-        for index, row in enumerate(rows):
+        for index, columns in enumerate(rows):
             try:
-                building = HoleBuilding.from_row(row, position=positions.get(index))
+                building = HoleBuilding.from_row(columns, position=positions.get(index))
             except ValueError as error:
                 self.version.problem(f"HolesBuildings row {index}: {error}")
                 continue

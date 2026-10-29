@@ -31,12 +31,12 @@ class BellMethodRepo(Repository[BellMethod]):
         costs, texts, multipliers = found
         for index, text in enumerate(texts):
             try:
-                method = BellMethod(
-                    index=index,
-                    description=text,
-                    base_cost=costs[index],
-                    building_multiplier=multipliers[index],
-                )
+                method = BellMethod.model_validate({
+                    "index": index,
+                    "description": text,
+                    "base_cost": costs[index],
+                    "building_multiplier": multipliers[index],
+                })
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{TEXTS}][{index}]: {error}")
                 continue

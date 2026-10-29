@@ -901,11 +901,7 @@
 "repos/world_5/gaming/gaming_mutation_repo.py" = 2
 "repos/world_5/gaming/gaming_shop_upgrade_repo.py" = 2
 "repos/world_5/sailing/bog_log_guess_repo.py" = 2
-"repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py" = 2
 "repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py" = 4
-"repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py" = 2
-"repos/world_5/the_caverns/hole_rules_repo.py" = 3
-"repos/world_5/the_caverns/holes_info.py" = 4
 "repos/world_6/compass/compass_upgrade_fill_repo.py" = 5
 "repos/world_6/emperor/emperor_bonus_repo.py" = 2
 "repos/world_6/royal_armory/armory_upgrade_repo.py" = 2

@@ -1401,43 +1401,10 @@
 ["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_5/divinity/divinity_god_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/divinity/divinity_style_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/world_5/gaming/gaming_palette/gaming_palette_tip_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/sailing/sailing_island_repo.py"]
-"raw section" = 3
-
-["raw sections"."repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/the_caverns/hole_building_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_5/the_caverns/hole_rules_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/the_caverns/holes_info.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_5/the_slab/slab_item_order_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_6/compass/compass_titan_repo.py"]

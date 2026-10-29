@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import BraveryEnemy
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, at, entries
+from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 
 #: The foes' names and their lines, by wave.
 NAMES, LINES = section_indexes("HolesInfo", "Bravery_EnemyName", "BraveryEnemyLines")
@@ -30,7 +31,7 @@ class BraveryEnemyRepo(Repository[BraveryEnemy]):
         for wave in range(max(len(names), len(lines))):
             try:
                 enemy = BraveryEnemy(
-                    wave=wave, name=at(names, wave), line=at(lines, wave)
+                    wave=wave, name=nth(names, wave), line=nth(lines, wave)
                 )
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{NAMES}] wave {wave}: {error}")

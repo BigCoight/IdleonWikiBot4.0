@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_caverns.the_bell.bell import BellBonus
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -20,11 +22,11 @@ class BellBonusRepo(Repository[BellBonus]):
     readable, so a list that no longer pairs is a change worth seeing.
     """
 
-    sections = ("HolesInfo",)
+    bonus_values = Value(Texts, "HolesInfo", entry=BELL_BONUSES)
     place = Place("The Caverns", "The Bell")
 
     def build(self) -> None:
-        entries = self.section()[BELL_BONUSES]
+        entries = self.bonus_values.values
         if len(entries) % 2:
             self.version.problem(
                 f"HolesInfo[{BELL_BONUSES}] holds {len(entries)} entries, which "
@@ -33,9 +35,9 @@ class BellBonusRepo(Repository[BellBonus]):
         for index in range(len(entries) // 2):
             self.add(
                 str(index),
-                BellBonus(
-                    index=index,
-                    description=entries[index * 2],
-                    value=entries[index * 2 + 1],
-                ),
+                BellBonus.model_validate({
+                    "index": index,
+                    "description": entries[index * 2],
+                    "value": entries[index * 2 + 1],
+                }),
             )

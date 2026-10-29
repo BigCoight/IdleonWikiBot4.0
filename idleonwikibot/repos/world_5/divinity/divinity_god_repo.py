@@ -9,6 +9,7 @@ from idleonwikibot.facts.world_5.divinity.divinity_blessings import DIVINITY_BLE
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -26,17 +27,12 @@ class DivinityGodRepo(Repository[DivinityGod]):
     ``divinity_blessing_scale`` fact's.
     """
 
-    sections = ("GodsInfo",)
+    gods = Section(DivinityGod, "GodsInfo")
     place = Place("Divinity")
 
     def build(self) -> None:
-        rows = self.section("GodsInfo")
-        for index, row in enumerate(rows):
-            try:
-                god = DivinityGod.from_row(row)
-            except ValueError as error:
-                self.version.problem(f"GodsInfo row {index}: {error}")
-                continue
+        rows = self.gods
+        for index, god in rows.items():
             if not 0 <= god.bonus_index < len(rows):
                 self.version.problem(
                     f"GodsInfo[{index}] ({god.name}) points its bonus text at "

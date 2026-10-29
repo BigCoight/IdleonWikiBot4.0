@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward import (
     MonumentReward,
 )
@@ -12,7 +13,6 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.holes_info import (
     MONUMENT_NAMES,
     SECTION,
-    at,
     entries,
 )
 
@@ -41,13 +41,13 @@ class MonumentRewardRepo(Repository[MonumentReward]):
         for spot, text in enumerate(rewards):
             monument, position = divmod(spot, EACH)
             try:
-                reward = MonumentReward(
-                    monument=monument,
-                    monument_name=at(names, monument),
-                    position=position,
-                    description=text,
-                    value=values[spot],
-                )
+                reward = MonumentReward.model_validate({
+                    "monument": monument,
+                    "monument_name": nth(names, monument),
+                    "position": position,
+                    "description": text,
+                    "value": values[spot],
+                })
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{REWARDS}][{spot}]: {error}")
                 continue

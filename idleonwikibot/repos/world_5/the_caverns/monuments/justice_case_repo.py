@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import JusticeCase
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.overrides.constants.world_5.the_caverns import JUSTICE_CASE_FIELDS
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, at, entries
+from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 
 #: The cases, and the names of the people who bring them.
 CASES, NPCS = section_indexes("HolesInfo", "JusticeCases", "Justice_EnemyName")
@@ -51,7 +52,7 @@ class JusticeCaseRepo(Repository[JusticeCase]):
                 case = JusticeCase(
                     index=index,
                     npc_index=npc,
-                    npc=at(npcs, npc),
+                    npc=nth(npcs, npc),
                     text=fields[TEXT],
                     approve_effects=fields[APPROVE],
                     reject_effects=fields[REJECT],
