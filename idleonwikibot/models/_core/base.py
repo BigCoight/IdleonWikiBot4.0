@@ -277,6 +277,12 @@ class Model(BaseModel):
         values: dict[str, object] = {**entry, **extra}
         return cls.model_validate(values)
 
+    @classmethod
+    def from_record(cls, record: BaseModel) -> Self:
+        """Build from a code fact's record model (``facts/``), or a part of one, read by field
+        name as ``from_attributes`` reads an object: the record's fields this model declares."""
+        return cls.model_validate(record)
+
     # ------------------------------------------------------------------
     # Rendering
     # ------------------------------------------------------------------

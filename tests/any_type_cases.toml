@@ -3548,9 +3548,6 @@
 "explicit-any" = 2
 "misc" = 21
 
-["idleonwikibot/repos/account/guild_bonuses/guild_giftbox_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "misc" = 4
 
