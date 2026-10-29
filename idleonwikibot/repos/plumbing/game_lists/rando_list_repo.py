@@ -21,9 +21,11 @@ from __future__ import annotations
 import typing
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -49,13 +51,13 @@ class RandoListRepo(Repository[RandoList]):
     names_override: typing.ClassVar[str] = "randolist"
 
     def build(self) -> None:
-        rows: list[list[str]] = self.section()
+        rows = values_of(rows_of(self.version, Texts, self.section_name))
         names = self._names()
 
         for index, elements in enumerate(rows):
             name = names.get(index, {}).get("name", "")
             entry = RandoList(
-                index=index, name=name, elements=[str(x) for x in elements]
+                index=index, name=name, elements=list(elements)
             )
             # Unnamed entries have no key worth using, but must keep their slot in
             # the ordered view because the game indexes into this array.

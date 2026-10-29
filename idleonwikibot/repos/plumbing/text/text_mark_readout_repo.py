@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.bonuses import marks
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.models._core.types import despace
 from idleonwikibot.models.plumbing.text.text_mark_readout import (
     MarkVerdict,
@@ -12,6 +14,7 @@ from idleonwikibot.models.plumbing.text.text_mark_readout import (
     TextMarkReadout,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.text.text_mark_cells import (
@@ -151,7 +154,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                 self._purposes(block, name, rows)
             self._rows(block, name, rows, block.get("name_column"))
 
-    def _addressed(self, name: str, depth: int) -> list[tuple[str, Any]]:
+    def _addressed(self, name: str, depth: int) -> list[tuple[str, Json]]:
         """Every row of a section, by the address an entry writes it with.
 
         ``depth`` is how many indices it takes to reach a row. A flat section is
@@ -174,7 +177,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         a purpose and a position are the two indices it takes to reach one of
         its sentences. The caller settles that; here it is one more nested one.
         """
-        found = entries(self.section(name))
+        found = entries(value_of(self.version, Shipped, name).values)
         if depth == 1:
             return found
         return [
@@ -184,7 +187,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         ]
 
     def _columns(
-        self, block: dict[str, Any], name: str, rows: dict[str, list[Any]]
+        self, block: dict[str, Any], name: str, rows: dict[str, Json]
     ) -> None:
         """The readings that cover a whole column of a section."""
         for entry in block.get("reading", []):
@@ -204,7 +207,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
                 continue
             self._hold(f"{name}[{column}]", name, column, mark_count(reading, counted))
 
-    def _purposes(self, block: dict[str, Any], name: str, rows: dict[str, Any]) -> None:
+    def _purposes(self, block: dict[str, Any], name: str, rows: dict[str, Json]) -> None:
         """The readings that cover a whole purpose of a transposed section.
 
         ``NinjaInfo[38]`` is a whole table of sentences and ``NinjaInfo[38][0]``
@@ -240,7 +243,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         self,
         block: dict[str, Any],
         name: str,
-        rows: dict[str, list[Any]],
+        rows: dict[str, Json],
         at_name: Any,
     ) -> None:
         """The readings that belong to one row, overriding their column's."""
@@ -366,7 +369,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
 
     def _text(self, section: str, column: int, at: str) -> str:
         """One row's text, by the address an entry writes it with."""
-        held: Any = self.section(section)
+        held = value_of(self.version, Shipped, section).values
         for step in at.split(":"):
             found = dict(entries(held))
             if step not in found:

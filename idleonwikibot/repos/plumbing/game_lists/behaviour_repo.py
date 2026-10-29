@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.plumbing.game_lists.behaviour import (
     Behaviour,
     BehaviourBlock,
     BehaviourEvent,
     BehaviourSetting,
 )
+from idleonwikibot.models.plumbing.game_lists.game_list_records import (
+    BehaviourAttributeRecord,
+    BehaviourBlockRecord,
+    BehaviourEventRecord,
+    BehaviourRecord,
+)
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -28,15 +33,15 @@ class BehaviourRepo(Repository[Behaviour]):
     script that reads it, not a name for a slot of it.
     """
 
-    sections = ("_behaviours",)
+    behaviours = Section(BehaviourRecord, "_behaviours")
     place = Place("Game Lists")
 
     def build(self) -> None:
-        for row in self.section("_behaviours"):
-            self.add(str(row["name"]), _behaviour(row))
+        for row in self.behaviours.values():
+            self.add(row.name, _behaviour(row))
 
 
-def _settings(row: dict[str, Any]) -> dict[str, BehaviourSetting]:
+def _settings(row: BehaviourRecord) -> dict[str, BehaviourSetting]:
     """A script's settings, keyed by the name the editor showed.
 
     Unique within a script on every build measured. A repeat would be two
@@ -44,53 +49,53 @@ def _settings(row: dict[str, Any]) -> dict[str, BehaviourSetting]:
     the id a map's configured value names still resolves.
     """
     found: dict[str, BehaviourSetting] = {}
-    for one in row.get("attributes") or []:
-        found.setdefault(str(one.get("fullName", "")), _setting(one))
+    for one in row.attributes:
+        found.setdefault(one.full_name, _setting(one))
     return found
 
 
-def _behaviour(row: dict[str, Any]) -> Behaviour:
+def _behaviour(row: BehaviourRecord) -> Behaviour:
     return Behaviour(
-        id=row["id"],
-        name=row["name"],
-        classname=row.get("classname", ""),
-        package=row.get("package", ""),
-        type=row.get("type", ""),
-        actor_id=row.get("actorId", 0),
-        scene_id=row.get("sceneId", 0),
-        description=row.get("description", ""),
-        draw_order=row.get("drawOrder", 0),
+        id=row.id,
+        name=row.name,
+        classname=row.classname,
+        package=row.package,
+        type=row.type,
+        actor_id=row.actor_id,
+        scene_id=row.scene_id,
+        description=row.description,
+        draw_order=row.draw_order,
         settings=_settings(row),
-        events=[_event(one) for one in row.get("events") or []],
-        blocks=[_block(one) for one in row.get("blocks") or []],
+        events=[_event(one) for one in row.events],
+        blocks=[_block(one) for one in row.blocks],
     )
 
 
-def _setting(row: dict[str, Any]) -> BehaviourSetting:
+def _setting(row: BehaviourAttributeRecord) -> BehaviourSetting:
     return BehaviourSetting(
-        id=row["id"],
-        full_name=row.get("fullName", ""),
-        name=row.get("name", ""),
-        type=row.get("type", ""),
-        order=row.get("order", 0),
-        hidden=row.get("hidden", False),
-        description=row.get("description", ""),
-        dropdown=row.get("dropdown", ""),
+        id=row.id,
+        full_name=row.full_name,
+        name=row.name,
+        type=row.type,
+        order=row.order,
+        hidden=row.hidden,
+        description=row.description,
+        dropdown=row.dropdown,
     )
 
 
-def _event(row: dict[str, Any]) -> BehaviourEvent:
+def _event(row: BehaviourEventRecord) -> BehaviourEvent:
     return BehaviourEvent(
-        id=row["id"],
-        name=row.get("name", ""),
-        display_name=row.get("displayName", ""),
-        order=row.get("order", 0),
-        enabled=row.get("enabled", True),
-        repeats=row.get("repeats", False),
+        id=row.id,
+        name=row.name,
+        display_name=row.display_name,
+        order=row.order,
+        enabled=row.enabled,
+        repeats=row.repeats,
     )
 
 
-def _block(row: dict[str, Any]) -> BehaviourBlock:
+def _block(row: BehaviourBlockRecord) -> BehaviourBlock:
     return BehaviourBlock(
-        id=row["id"], block_id=row.get("blockId", 0), type=row.get("type", "")
+        id=row.id, block_id=row.block_id, type=row.type
     )

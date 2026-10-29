@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.game_values import Json, records, whole
 from idleonwikibot.facts.plumbing.text.language_fonts import LANGUAGE_FONTS
-from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
+from idleonwikibot.models.plumbing.text.font_glyph import (
+    FontGlyph,
+    FontRecord,
+    GlyphRecord,
+)
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: The section the font pass writes.
@@ -27,7 +31,7 @@ class FontGlyphRepo(Repository[FontGlyph]):
     ``language_fonts`` record keeps every font and records why.
     """
 
-    sections = (FONTS,)
+    fonts = Section(FontRecord, FONTS)
     place = Place("Text")
 
     def build(self) -> None:
@@ -35,28 +39,28 @@ class FontGlyphRepo(Repository[FontGlyph]):
             return
         found = self.fact(LANGUAGE_FONTS)
         skipped = set(found.fonts) if found is not None else set()
-        for font in self.version.section_records(FONTS):
-            if font["font"] in skipped:
+        for font in self.fonts.values():
+            if font.font in skipped:
                 continue
-            for glyph in records(font["glyphs"], f"{FONTS} glyphs"):
+            for glyph in font.glyphs:
                 self._add(font, glyph)
 
-    def _add(self, font: dict[str, Json], glyph: dict[str, Json]) -> None:
+    def _add(self, font: FontRecord, glyph: GlyphRecord) -> None:
         try:
-            row = FontGlyph.model_validate({
-                "font": font["font"],
-                "code_point": glyph["id"],
-                "character": chr(whole(glyph["id"], f"{FONTS} glyph id")),
-                "page": font["page"],
-                "x": glyph["x"],
-                "y": glyph["y"],
-                "width": glyph["width"],
-                "height": glyph["height"],
-                "x_offset": glyph["xOffset"],
-                "y_offset": glyph["yOffset"],
-                "advance": glyph["advance"],
-            })
-        except (KeyError, ValueError) as error:
-            self.version.problem(f"{FONTS} font {font.get('font')} glyph {glyph.get('id')}: {error}")
+            row = FontGlyph(
+                font=font.font,
+                code_point=glyph.id,
+                character=chr(glyph.id),
+                page=font.page,
+                x=glyph.x,
+                y=glyph.y,
+                width=glyph.width,
+                height=glyph.height,
+                x_offset=glyph.x_offset,
+                y_offset=glyph.y_offset,
+                advance=glyph.advance,
+            )
+        except ValueError as error:
+            self.version.problem(f"{FONTS} font {font.font} glyph {glyph.id}: {error}")
             return
         self.add(glyph_key(row.font, row.code_point), row)

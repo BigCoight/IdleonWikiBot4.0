@@ -154,6 +154,19 @@ class Numbers(PlainValues):
     values: list[float]
 
 
+class Shipped(PlainValues):
+    """A section whole, any shape, as the game ships it: for a reader that walks sections named in data (the
+    text-mark readouts). A repository reading a section of its own declares that section's model instead."""
+
+    values: Json
+
+    @classmethod
+    def of(cls, value: Json, what: str) -> Self:
+        """``value`` held as it ships; ``what`` is not needed, as nothing is refused."""
+        given: dict[str, Json] = {"values": value}
+        return cls.model_validate(given)
+
+
 class HoldsValues[V](Protocol):
     """A plain-value model: what it holds, as :attr:`values`."""
 

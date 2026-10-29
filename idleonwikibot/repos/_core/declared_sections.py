@@ -24,7 +24,7 @@ counted from ``start``; ``group="tier"`` puts a grouped row's group position int
 - :class:`Entries`: several entries of a ragged section, in the order named, or ``None`` where the
   section stops short of one.
 - :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`Section` reads them;
-  :func:`keyed_rows_of` the same for a map section.
+  :func:`keyed_rows_of` the same for a map section; :func:`value_of` a section whole, by a name held in data.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
   entry, as one model; a list of plain values is a
   :class:`~idleonwikibot.models._core.plain_values.PlainValues` (``Texts``, ``Numbers``).
@@ -300,6 +300,12 @@ def keyed_rows_of[M: Model](version: Version, model: type[M], name: str) -> dict
     """A map section's entries read into ``model``, as a declared :class:`KeyedSection` reads them, for a
     repository that reads every section of a prefix (``ItemDefinitions1`` on)."""
     return KeyedSection(model, name).__get__(_Build(version), _Build)
+
+
+def value_of[M: Model](version: Version, model: type[M], name: str) -> M:
+    """``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads
+    sections named in data rather than declared (each still lists the sections it reads)."""
+    return Value(model, name).__get__(_Build(version), _Build)
 
 
 def declared_sections(owner: type) -> list[tuple[str, bool]]:

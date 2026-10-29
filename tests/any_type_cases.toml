@@ -2574,39 +2574,6 @@
 ["idleonwikibot/models/npcs/quests/quest_name.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/plumbing/assets/asset.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/bonus_index/named_bonus.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/bonus_index/stat_bonus.py"]
-"explicit-any" = 5
-
-["idleonwikibot/models/plumbing/game_lists/behaviour.py"]
-"explicit-any" = 4
-
-["idleonwikibot/models/plumbing/game_lists/game_attribute.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/plumbing/game_lists/rando_list.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/rules/cost_rule.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/rules/organic_labels.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/text/display_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/text/font_glyph.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/text/text_mark_readout.py"]
-"explicit-any" = 2
-
 ["idleonwikibot/models/talents/classes/class_drops.py"]
 "explicit-any" = 5
 "misc" = 2
@@ -3826,10 +3793,6 @@
 "explicit-any" = 2
 "misc" = 16
 
-["idleonwikibot/repos/plumbing/assets/asset_repo.py"]
-"explicit-any" = 1
-"misc" = 34
-
 ["idleonwikibot/repos/plumbing/bonus_index/named_bonus_repo.py"]
 "misc" = 8
 
@@ -3839,14 +3802,6 @@
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_lists.py"]
 "misc" = 21
-
-["idleonwikibot/repos/plumbing/game_lists/behaviour_repo.py"]
-"explicit-any" = 5
-"misc" = 67
-
-["idleonwikibot/repos/plumbing/game_lists/game_attribute_repo.py"]
-"explicit-any" = 4
-"misc" = 31
 
 ["idleonwikibot/repos/plumbing/game_lists/rando_list_repo.py"]
 "explicit-any" = 2
@@ -3864,16 +3819,12 @@
 "explicit-any" = 1
 "misc" = 14
 
-["idleonwikibot/repos/plumbing/text/font_glyph_repo.py"]
+["idleonwikibot/repos/plumbing/text/text_mark_cells.py"]
 "misc" = 1
 
-["idleonwikibot/repos/plumbing/text/text_mark_cells.py"]
-"explicit-any" = 2
-"misc" = 11
-
 ["idleonwikibot/repos/plumbing/text/text_mark_readout_repo.py"]
-"explicit-any" = 6
-"misc" = 83
+"explicit-any" = 4
+"misc" = 44
 
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_code.py"]
 "explicit-any" = 3
@@ -4886,9 +4837,8 @@
 "union-attr" = 11
 
 ["tests/test_asset_repo.py"]
-"assignment" = 1
-"explicit-any" = 6
-"misc" = 31
+"explicit-any" = 3
+"misc" = 10
 
 ["tests/test_atoms.py"]
 "explicit-any" = 1

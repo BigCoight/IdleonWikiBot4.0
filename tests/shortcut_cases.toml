@@ -1158,27 +1158,6 @@
 ["raw sections"."repos/npcs/npc_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/plumbing/assets/asset_repo.py"]
-"raw section" = 6
-
-["raw sections"."repos/plumbing/game_lists/behaviour_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/game_lists/game_attribute_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/game_lists/rando_list_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/text/display_name_repo.py"]
-"raw section" = 3
-
-["raw sections"."repos/plumbing/text/font_glyph_repo.py"]
-"raw section" = 3
-
-["raw sections"."repos/plumbing/text/text_mark_readout_repo.py"]
-"raw section" = 2
-
 ["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]
 "raw section" = 1
 

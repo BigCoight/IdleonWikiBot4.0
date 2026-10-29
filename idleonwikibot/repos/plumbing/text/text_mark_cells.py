@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models.plumbing.text.text_mark_readout import (
     MarkVerdict,
     TextMarkReading,
@@ -14,7 +13,7 @@ from idleonwikibot.models.plumbing.text.text_mark_readout import (
 KEPT = (MarkVerdict.Presentation, MarkVerdict.NotAMark)
 
 
-def entries(held: Any) -> list[tuple[str, Any]]:
+def entries(held: Json) -> list[tuple[str, Json]]:
     """One level of a section, as ``(address, value)``.
 
     An array is addressed by position and an object by its own key, which is
@@ -29,7 +28,7 @@ def entries(held: Any) -> list[tuple[str, Any]]:
     return []
 
 
-def cell(row: Any, column: int) -> str:
+def cell(row: Json, column: int) -> str:
     """The text of one row, whether or not the row has columns.
 
     Most of the game's sections are rows of columns and the text is one of them.
