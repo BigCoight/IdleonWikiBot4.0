@@ -36,8 +36,8 @@ from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
-from idleonwikibot.core.extract.game_values import records
 from idleonwikibot.core.store.report import Changelog
+from idleonwikibot.models._core.manifest import ManifestSections
 from idleonwikibot.repos._core.version import Version
 
 #: Written beside a build's export, read by the app's report page.
@@ -172,9 +172,9 @@ def refused_facts(version: Version) -> dict[str, str]:
     """Every fact the extraction recorded as failed, by name, and why."""
     prefix = f"{FACTS_SECTION}."
     return {
-        str(one["name"]).removeprefix(prefix): str(one.get("error") or "")
-        for one in records(version.manifest().get("sections", []), "manifest sections")
-        if str(one.get("name", "")).startswith(prefix) and one.get("status") == "failed"
+        one.name.removeprefix(prefix): one.error or ""
+        for one in ManifestSections.of(version.manifest().get("sections", []), "manifest sections").values
+        if one.name.startswith(prefix) and one.status == "failed"
     }
 
 

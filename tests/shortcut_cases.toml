@@ -1089,50 +1089,17 @@
 [repositories."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
 "hand rule" = 1
 
-["raw sections"."core/cli/update_checklist.py"]
-"raw section" = 4
-
 ["raw sections"."core/coverage/column_reads.py"]
 "raw section" = 1
 
 ["raw sections"."core/coverage/not_yet_read.py"]
-"raw section" = 4
-
-["raw sections"."core/export/cache.py"]
-"raw section" = 1
-
-["raw sections"."core/harness/environment.py"]
-"raw section" = 1
-
-["raw sections"."core/naming/subjects/save_slots.py"]
-"raw section" = 1
-
-["raw sections"."core/save/evidence.py"]
-"raw section" = 1
+"raw section" = 2
 
 ["raw sections"."core/save/state.py"]
 "raw section" = 1
 
-["raw sections"."core/store/update_report.py"]
-"raw section" = 1
-
-["raw sections"."core/tools/assets/unnamed_images.py"]
-"raw section" = 1
-
-["raw sections"."core/tools/checks/oracle.py"]
-"raw section" = 1
-
-["raw sections"."core/tools/reports/index_atlas.py"]
-"raw section" = 1
-
 ["raw sections"."core/tools/reports/unread_sections.py"]
 "raw section" = 1
-
-["raw sections"."core/tools/saves/save_spans.py"]
-"raw section" = 1
-
-["raw sections"."core/wiki/override_claims.py"]
-"raw section" = 4
 
 ["raw sections"."repos/_core/repository_sections.py"]
 "raw section" = 1

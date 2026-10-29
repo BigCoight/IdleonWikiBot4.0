@@ -35,7 +35,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/bonuses/resolve.py": 464,
     "idleonwikibot/core/bonuses/stacking.py": 408,
     "idleonwikibot/core/cli/sweep.py": 582,
-    "idleonwikibot/core/coverage/not_yet_read.py": 528,
+    "idleonwikibot/core/coverage/not_yet_read.py": 526,
     "idleonwikibot/core/diff/logic.py": 729,
     "idleonwikibot/core/diff/reading.py": 803,
     "idleonwikibot/core/diff/whole.py": 452,

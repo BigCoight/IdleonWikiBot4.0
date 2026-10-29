@@ -13,13 +13,14 @@ from collections import Counter
 from string import capwords
 from typing import Any
 
-from idleonwikibot.core.extract.game_values import listed
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.currency import CountedCurrency
+from idleonwikibot.models._core.plain_values import Shipped, TextRows
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
+from idleonwikibot.repos._core.declared_sections import groups_of, rows_of
 from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
 from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.version import Version
@@ -44,12 +45,12 @@ def index_claims(version: Version) -> list[str]:
             continue
         if one.evidence == "rule" and one.name.encode() not in code:
             continue
-        section = version.section_list(one.section)
+        section = rows_of(version, Shipped, one.section)
         where = f"{one.section}[{one.index}] ({one.name})"
         if len(section) <= one.index:
             out.append(f"{where}: the section has {len(section)} entries")
             continue
-        entry = section[one.index]
+        entry = section[one.index].values
         held = entry[0] if isinstance(entry, list) and entry else None
         if held != one.first:
             out.append(f"{where}: starts with {held!r}, recorded as {one.first!r}")
@@ -123,13 +124,13 @@ def table_claims(version: Version) -> list[str]:
         if str(one["ours"]) not in spelled:
             out.append(f"talent_names: no talent of the build is spelled {one['ours']} by the bot")
     if version.has_section("MTXinfo"):
-        groups = version.section_list("MTXinfo")
+        groups = groups_of(version, TextRows, "MTXinfo")
         shop = load("gem_shop").get("section", [])
         if len(shop) != len(groups):
             out.append(f"gem_shop: {len(shop)} groups named; MTXinfo has {len(groups)}")
         for named, held in zip(shop, groups, strict=False):
-            if len(named["names"]) != len(listed(held, "MTXinfo")):
-                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(listed(held, 'MTXinfo'))}")
+            if len(named["names"]) != len(held.rows):
+                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(held.rows)}")
     return out
 
 

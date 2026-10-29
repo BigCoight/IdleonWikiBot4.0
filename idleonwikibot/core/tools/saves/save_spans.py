@@ -55,6 +55,8 @@ from idleonwikibot.core.extract.writes import (
 from idleonwikibot.core.naming.collect import spelled_slots
 from idleonwikibot.core.save.evidence import Corpus, load_corpus, shape_of
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides import SaveIndex, save_indexes, save_spans
 from idleonwikibot.repos._core.version import Version
 
@@ -345,7 +347,7 @@ def _aligned_tables(
         rows = 0
         if known is not None:
             try:
-                held = known.section(alignment.table)
+                held = value_of(known, Shipped, alignment.table).values
             except (SectionNotFound, FileNotFoundError, OSError):
                 held = None
             rows = len(held) if isinstance(held, list) else 0

@@ -47,6 +47,8 @@ from idleonwikibot.core.tools.checks.statements import Budget, Draws, Store, run
 from idleonwikibot.core.tools.checks.value_bundle import Names, engine_classes
 from idleonwikibot.core.tools.checks.value_eval import Undecidable
 from idleonwikibot.core.tools.checks.value_page import Unsupported
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: The wrapper every recorded call goes through.
@@ -298,7 +300,7 @@ class _Sections:
     def _read(self, path: str) -> Any:
         name, _, rest = path.partition("[")
         try:
-            current: Any = self.version.section(name)
+            current: Any = value_of(self.version, Shipped, name).values
         except Exception:  # noqa: BLE001 -- any unreadable section is simply not an answer
             return None
         while rest:

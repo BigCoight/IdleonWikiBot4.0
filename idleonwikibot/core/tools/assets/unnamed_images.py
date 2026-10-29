@@ -55,6 +55,8 @@ from idleonwikibot.core.export.images import SCALE_SUFFIX
 from idleonwikibot.core.tools.assets.asset_families import MIN_MEMBERS
 from idleonwikibot.models.plumbing.assets.asset import Asset
 from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
+from idleonwikibot.models.plumbing.assets.asset_records import ResourceRecord
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import bound_asset_families
 from idleonwikibot.repos._core.registry import all_repositories
@@ -145,10 +147,10 @@ def blank_resources(version: Version) -> set[str]:
     if not version.has_section(RESOURCES_SECTION):
         return set()
     blank: set[str] = set()
-    for record in version.section_records(RESOURCES_SECTION):
-        if str(record.get("name") or ""):
+    for record in rows_of(version, ResourceRecord, RESOURCES_SECTION).values():
+        if record.name:
             continue
-        for number in (record.get("id"), record.get("spriteId")):
+        for number in (record.id, record.sprite_id):
             if number is None:
                 continue
             blank.update(

@@ -44,6 +44,8 @@ from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: Written beside a build's export, read by the app's two pages and the report.
@@ -311,7 +313,7 @@ def _rule_readers(rules: dict[str, str]) -> dict[str, list[str]]:
 
 def _shape(version: Version, name: str) -> tuple[int, int | None]:
     """A section's row count, and its width where every row shares one."""
-    data = version.section(name)
+    data = value_of(version, Shipped, name).values
     rows = list(data.values()) if isinstance(data, dict) else data
     if not isinstance(rows, list):
         return 1, None
@@ -497,10 +499,8 @@ def _code(
 
 def _ruled_branches(version: Version) -> set[str]:
     """The rule branches a ``Rules`` fact holds, as ``Block.key``."""
-    if not version.has_section(FACTS_SECTION):
-        return set()
     found: set[str] = set()
-    for record in version.section_map(FACTS_SECTION).values():
+    for record in version.fact_records().values():
         if isinstance(record, dict) and "block" in record and "rules" in record:
             found |= {f"{record['block']}.{key}" for key in mapped(record["rules"], f"{FACTS_SECTION} {record['block']}")}
     return found

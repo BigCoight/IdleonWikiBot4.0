@@ -646,7 +646,7 @@
 
 ["idleonwikibot/core/harness/environment.py"]
 "explicit-any" = 8
-"misc" = 39
+"misc" = 38
 
 ["idleonwikibot/core/harness/run.py"]
 "explicit-any" = 7
@@ -749,7 +749,7 @@
 "misc" = 8
 
 ["idleonwikibot/core/naming/subjects/save_slots.py"]
-"misc" = 9
+"misc" = 4
 
 ["idleonwikibot/core/naming/subjects/section_indexes.py"]
 "misc" = 7
@@ -763,7 +763,7 @@
 
 ["idleonwikibot/core/save/evidence.py"]
 "explicit-any" = 5
-"misc" = 46
+"misc" = 44
 
 ["idleonwikibot/core/save/state.py"]
 "explicit-any" = 11
@@ -975,7 +975,7 @@
 
 ["idleonwikibot/core/tools/checks/oracle.py"]
 "explicit-any" = 19
-"misc" = 83
+"misc" = 82
 
 ["idleonwikibot/core/tools/checks/output_compare.py"]
 "misc" = 2
@@ -1096,7 +1096,7 @@
 "misc" = 11
 
 ["idleonwikibot/core/tools/reports/index_atlas.py"]
-"misc" = 53
+"misc" = 51
 
 ["idleonwikibot/core/tools/reports/item_routes.py"]
 "explicit-any" = 1
@@ -1152,7 +1152,7 @@
 
 ["idleonwikibot/core/tools/saves/save_spans.py"]
 "explicit-any" = 3
-"misc" = 29
+"misc" = 27
 
 ["idleonwikibot/core/tools/scenes/animated_crop.py"]
 "misc" = 10

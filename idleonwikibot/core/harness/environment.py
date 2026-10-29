@@ -32,6 +32,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.save.state import Fragment, SaveState
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: Attributes the game holds as a cache rather than as data. Empty is the right
@@ -81,7 +83,7 @@ def build(save: SaveState, version: Version, who: int = MAIN) -> Environment:
     """
     found = Environment()
     for name in sorted(_section_names(version)):
-        found.sections[name] = version.section(name)
+        found.sections[name] = value_of(version, Shipped, name).values
     for attribute, fragments in save.account.items():
         found.attributes[attribute] = _assemble(fragments)
     for attribute, per_character in save.characters.items():

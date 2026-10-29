@@ -84,11 +84,7 @@ class ExportCache:
 
     def _fact_digest(self, fact: str) -> str:
         if self._facts is None:
-            self._facts = (
-                self.version.section_map(FACTS_SECTION)
-                if self.version.has_section(FACTS_SECTION)
-                else {}
-            )
+            self._facts = self.version.fact_records()
         record = self._facts.get(fact) if isinstance(self._facts, dict) else None
         return "absent" if record is None else digest_json(record)
 

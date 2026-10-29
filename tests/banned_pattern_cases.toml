@@ -375,7 +375,6 @@
 "core/store/update.py" = 1
 "core/store/update_report.py" = 1
 "core/tools/assets/asset_families.py" = 1
-"core/tools/assets/unnamed_images.py" = 1
 "core/tools/checks/constants_scan.py" = 1
 "core/tools/checks/known_failures.py" = 1
 "core/tools/checks/scan.py" = 1

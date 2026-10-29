@@ -13,12 +13,15 @@ from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.report import Changelog, Comparison
 from idleonwikibot.core.store.update_report import build_report, load_report, write_report
 
+#: Each entry as the extractor writes it, only the name, status and error set to the case.
+_ENTRY = {"owner": "N", "module": None, "offset": 0, "entries": 0, "error": None}
+
 MANIFEST = {
     "sections": [
-        {"name": "_customblocks", "status": "extracted"},
-        {"name": "_customblocks.anvil_point_costs", "status": "failed",
+        {**_ENTRY, "name": "_customblocks", "status": "extracted"},
+        {**_ENTRY, "name": "_customblocks.anvil_point_costs", "status": "failed",
          "error": "_customBlock_RunCodeOfType is not in this build"},
-        {"name": "JellyUPG", "status": "extracted"},
+        {**_ENTRY, "name": "JellyUPG", "status": "extracted"},
     ]
 }
 
