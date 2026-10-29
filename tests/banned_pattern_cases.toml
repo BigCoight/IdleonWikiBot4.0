@@ -829,7 +829,6 @@
 "repos/items/rewards.py" = 2
 "repos/items/timely_source_repo.py" = 6
 "repos/npcs/npc_head_repo.py" = 2
-"repos/npcs/npc_repo.py" = 7
 "repos/plumbing/assets/asset_naming.py" = 2
 "repos/plumbing/bonus_index/stat_bonus_repo.py" = 3
 "repos/plumbing/game_lists/rando_list_repo.py" = 3
@@ -1038,7 +1037,6 @@
 "repos/items/item_coupon_repo.py" = 1
 "repos/items/item_use_outcome_repo.py" = 1
 "repos/items/timely_source_repo.py" = 1
-"repos/npcs/npc_repo.py" = 2
 "repos/talents/classes/master_class_task_facts.py" = 1
 "repos/world_1/anvil/anvil_point_cost_facts.py" = 1
 "repos/world_1/anvil/anvil_recipe_repo.py" = 1

@@ -2546,33 +2546,8 @@
 "explicit-any" = 1
 "misc" = 1
 
-["idleonwikibot/models/npcs/dialogue.py"]
-"explicit-any" = 3
-
-["idleonwikibot/models/npcs/dialogue_line.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/npcs/frame_rules.py"]
-"explicit-any" = 5
-
-["idleonwikibot/models/npcs/npc.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/npcs/npc_appearance.py"]
-"explicit-any" = 1
 "misc" = 1
-
-["idleonwikibot/models/npcs/npc_head.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/npcs/npc_place.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/npcs/quests/quest_meta.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/npcs/quests/quest_name.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/talents/classes/class_drops.py"]
 "explicit-any" = 5
@@ -3786,8 +3761,7 @@
 "var-annotated" = 1
 
 ["idleonwikibot/repos/npcs/npc_repo.py"]
-"explicit-any" = 5
-"misc" = 65
+"misc" = 1
 
 ["idleonwikibot/repos/plumbing/assets/asset_naming.py"]
 "explicit-any" = 2
