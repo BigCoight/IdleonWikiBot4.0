@@ -3884,9 +3884,6 @@
 "explicit-any" = 5
 "misc" = 62
 
-["idleonwikibot/repos/npcs/npc_appearance_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/npcs/npc_head_repo.py"]
 "explicit-any" = 1
 "misc" = 31
@@ -3895,17 +3892,6 @@
 ["idleonwikibot/repos/npcs/npc_repo.py"]
 "explicit-any" = 5
 "misc" = 65
-
-["idleonwikibot/repos/npcs/quests/account_wide_quest_repo.py"]
-"explicit-any" = 1
-"misc" = 4
-
-["idleonwikibot/repos/npcs/quests/main_quest_repo.py"]
-"explicit-any" = 1
-"misc" = 4
-
-["idleonwikibot/repos/npcs/quests/quest_name_repo.py"]
-"misc" = 20
 
 ["idleonwikibot/repos/plumbing/assets/asset_naming.py"]
 "explicit-any" = 2

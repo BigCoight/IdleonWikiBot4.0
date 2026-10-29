@@ -1206,20 +1206,8 @@
 ["raw sections"."repos/general/maps/map_layout_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/npcs/npc_appearance_facts.py"]
-"raw section" = 1
-
 ["raw sections"."repos/npcs/npc_repo.py"]
 "raw section" = 5
-
-["raw sections"."repos/npcs/quests/account_wide_quest_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/npcs/quests/main_quest_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/npcs/quests/quest_name_repo.py"]
-"raw section" = 3
 
 ["raw sections"."repos/plumbing/assets/asset_repo.py"]
 "raw section" = 6

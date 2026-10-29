@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import re
 
+from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
 
 TITLE = section_column(0)
@@ -35,14 +37,16 @@ class QuestNameRepo(Repository[QuestName]):
     `QuestsToRECLAIM` names the 40 quests that can be handed in again.
     """
 
-    sections = ("SceneNPCquestInfo", "SceneNPCquestOrder", "QuestsToRECLAIM")
+    infos = Section(Texts, "SceneNPCquestInfo")
+    quest_order = Value(Texts, "SceneNPCquestOrder")
+    reclaim = Value(Texts, "QuestsToRECLAIM")
     columns_from = "SceneNPCquestInfo"
     place = Place("Quests")
 
     def build(self) -> None:
-        order = self.section("SceneNPCquestOrder")
-        reclaimable = {str(one) for one in self.section("QuestsToRECLAIM")}
-        rows = self.section("SceneNPCquestInfo")
+        order = self.quest_order.values
+        reclaimable = set(self.reclaim.values)
+        rows = self.infos
 
         if len(order) != len(rows):
             self.version.problem(
@@ -51,24 +55,25 @@ class QuestNameRepo(Repository[QuestName]):
                 f"joined by position"
             )
 
-        for index, row in enumerate(rows):
-            if str(row[DIALOGUE_INDEX]) == BLANK:
+        for index, info in rows.items():
+            row = info.values
+            if row[DIALOGUE_INDEX] == BLANK:
                 continue
-            difficulty = LEADING_DIGITS.match(str(row[DIFFICULTY]))
+            difficulty = LEADING_DIGITS.match(row[DIFFICULTY])
             if difficulty is None:
                 self.version.problem(
                     f"SceneNPCquestInfo row {index} ({row[TITLE]!r}) has "
                     f"{row[DIFFICULTY]!r} where every other row has a number"
                 )
                 continue
-            npc = str(row[NPC]).replace("_", " ")
+            npc = row[NPC].replace("_", " ")
             self.add(
                 f"{npc}{row[DIALOGUE_INDEX]}",
                 QuestName(
                     npc=npc,
-                    dialogue_index=row[DIALOGUE_INDEX],
-                    internal_name=str(order[index]) if index < len(order) else "",
-                    reclaimable=str(order[index]) in reclaimable
+                    dialogue_index=whole_of(row[DIALOGUE_INDEX]),
+                    internal_name=order[index] if index < len(order) else "",
+                    reclaimable=order[index] in reclaimable
                     if index < len(order)
                     else False,
                     name=row[TITLE],

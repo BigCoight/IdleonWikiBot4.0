@@ -834,8 +834,6 @@
 "repos/items/timely_source_repo.py" = 6
 "repos/npcs/npc_head_repo.py" = 2
 "repos/npcs/npc_repo.py" = 7
-"repos/npcs/quests/account_wide_quest_repo.py" = 2
-"repos/npcs/quests/main_quest_repo.py" = 2
 "repos/plumbing/assets/asset_naming.py" = 2
 "repos/plumbing/assets/asset_repo.py" = 2
 "repos/plumbing/bonus_index/stat_bonus_repo.py" = 3
