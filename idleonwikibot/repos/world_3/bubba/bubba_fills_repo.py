@@ -48,8 +48,5 @@ class BubbaFillsRepo(Repository[BubbaFills]):
             )
         self.add(
             ONLY,
-            BubbaFills(
-                **as_record(found),
-                smoke_meat_multipliers=[float(one) for one in multipliers],
-            ),
+            BubbaFills.from_entry(as_record(found), smoke_meat_multipliers=[float(one) for one in multipliers]),
         )

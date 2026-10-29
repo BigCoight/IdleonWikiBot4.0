@@ -636,7 +636,7 @@
 "core/extract/behaviours.py" = 6
 "core/extract/code_literals.py" = 12
 "core/extract/fact_history.py" = 14
-"core/extract/facts.py" = 7
+"core/extract/facts.py" = 2
 "core/extract/facts_pass.py" = 4
 "core/extract/font_pass.py" = 3
 "core/extract/maps.py" = 9

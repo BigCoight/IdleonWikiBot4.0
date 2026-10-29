@@ -20,4 +20,4 @@ class LampWishCostFacts(Repository[LampWishCost]):
         if found is None:
             return
         for wish, cost in found.root.items():
-            self.add(wish, LampWishCost(wish=int(wish), **as_record(cost)))
+            self.add(wish, LampWishCost.from_entry(as_record(cost), wish=int(wish)))

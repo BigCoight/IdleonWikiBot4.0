@@ -486,8 +486,8 @@
 "misc" = 96
 
 ["idleonwikibot/core/extract/facts.py"]
-"explicit-any" = 6
-"misc" = 27
+"explicit-any" = 1
+"misc" = 10
 
 ["idleonwikibot/core/extract/facts_pass.py"]
 "explicit-any" = 3
@@ -3559,7 +3559,7 @@
 "misc" = 1
 
 ["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
-"misc" = 2
+"misc" = 1
 
 ["idleonwikibot/repos/account/upgrade_vault/vault_upgrade_repo.py"]
 "explicit-any" = 1
@@ -3770,13 +3770,10 @@
 "misc" = 4
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
-"misc" = 3
+"misc" = 2
 
 ["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
 "misc" = 3
-
-["idleonwikibot/repos/world_2/arcade/arcade_grant_facts.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
 "explicit-any" = 1
@@ -3825,9 +3822,6 @@
 ["idleonwikibot/repos/world_3/bubba/bubba_charisma_repo.py"]
 "misc" = 11
 
-["idleonwikibot/repos/world_3/bubba/bubba_fills_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_3/bubba/bubba_megaflesh_repo.py"]
 "misc" = 10
 
@@ -3845,7 +3839,7 @@
 "misc" = 2
 
 ["idleonwikibot/repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
-"misc" = 3
+"misc" = 2
 
 ["idleonwikibot/repos/world_4/cooking/cooking_meal_level_cost_repo.py"]
 "explicit-any" = 4
@@ -3907,9 +3901,6 @@
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
 "misc" = 3
 
-["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_5/the_slab/slab_rules_repo.py"]
 "misc" = 2
 
@@ -3960,9 +3951,6 @@
 ["idleonwikibot/repos/world_6/summoning/summoning_win_bonus_repo.py"]
 "misc" = 9
 
-["idleonwikibot/repos/world_6/tesseract/tesseract_rules_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_7/coral_reef/coral_reef_fill_facts.py"]
 "explicit-any" = 3
 "misc" = 17
@@ -3997,9 +3985,6 @@
 
 ["idleonwikibot/repos/world_7/minehead/minehead_opponent_fight_repo.py"]
 "explicit-any" = 1
-"misc" = 1
-
-["idleonwikibot/repos/world_7/minehead/minehead_rules_repo.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_7/minehead/minehead_upgrade_fill_repo.py"]

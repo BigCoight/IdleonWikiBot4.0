@@ -27,4 +27,4 @@ class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
         if found is None:
             return
         for index, reward in sorted(found.purchases.items(), key=lambda pair: int(pair[0])):
-            self.add(index, AlchemyShopReward(index=int(index), **as_record(reward)))
+            self.add(index, AlchemyShopReward.from_entry(as_record(reward), index=int(index)))

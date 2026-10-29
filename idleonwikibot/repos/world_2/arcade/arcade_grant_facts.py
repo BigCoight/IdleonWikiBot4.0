@@ -19,7 +19,7 @@ class ArcadeGrantFacts(Repository[ArcadeGrant]):
             return
         for reward, grant in fact.grants.items():
             try:
-                row = ArcadeGrant(id=reward, **as_record(grant))
+                row = ArcadeGrant.from_entry(as_record(grant), id=reward)
             except ValueError as error:
                 self.version.problem(f"{ARCADE_GRANTS.name} {reward}: {error}")
                 continue

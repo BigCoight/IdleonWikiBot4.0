@@ -43,4 +43,4 @@ class MineheadRulesRepo(Repository[MineheadRules]):
         if not boards:
             self.version.problem(f"Research has no entry {BOARDS}; no board sizes")
         sizes = [[int(side) for side in str(one).split(",")] for one in boards]
-        self.add(ONLY, MineheadRules(**as_record(found), board_sizes=sizes))
+        self.add(ONLY, MineheadRules.from_entry(as_record(found), board_sizes=sizes))

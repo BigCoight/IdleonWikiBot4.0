@@ -47,5 +47,5 @@ class TesseractRulesRepo(Repository[TesseractRules]):
         if not maps:
             self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
         self.add(
-            ONLY, TesseractRules(**as_record(found), maps_without_arcane_energy=maps)
+            ONLY, TesseractRules.from_entry(as_record(found), maps_without_arcane_energy=maps)
         )

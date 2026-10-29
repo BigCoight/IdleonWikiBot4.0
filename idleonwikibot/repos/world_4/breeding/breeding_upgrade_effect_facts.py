@@ -33,8 +33,7 @@ class BreedingUpgradeEffectFacts(Repository[BreedingUpgradeEffect]):
             slot = number - 1
             level = 0 if slot < 0 else found.step * slot + found.late_step * max(0, slot - found.late_from)
             try:
-                row = BreedingUpgradeEffect(index=number, unlock_level=max(1, level),
-                                            minehead_max=number in found.max_raised, **as_record(bonus))
+                row = BreedingUpgradeEffect.from_entry(as_record(bonus), index=number, unlock_level=max(1, level), minehead_max=number in found.max_raised)
             except ValueError as error:
                 self.version.problem(f"{BREEDING_UPGRADES.name} upgrade {index}: {error}")
                 continue

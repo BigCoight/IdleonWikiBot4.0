@@ -33,5 +33,5 @@ class TomeRulesFacts(Repository[TomeRules]):
             for one in fact.bonuses
         ]
         reset = self.fact(TOME_NAMETAG_RESET)
-        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**as_record(fact.epilogue)),
+        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape.from_entry(as_record(fact.epilogue)),
                                  nametag_reset_seconds=None if reset is None else reset.seconds))
