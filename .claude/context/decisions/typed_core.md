@@ -77,3 +77,5 @@ The pydantic mypy plugin is on: a model class holds no `Any` and is built with i
   `GameText` applies) or read from the model's `DisplayText` field, never by a hand
   `.replace("_", " ").strip()`; text assembled in a repository whose pipes must stay uses `spaced`
   (the existing `"spaced"` banned pattern; its listed cases only fall).
+- **The `model_validate` cases are this task's to clear** (the maintainer, 2026-10-29): every listed
+  "model built from a dict" case goes before READY, not only the ones a piece touches.
