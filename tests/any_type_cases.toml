@@ -5520,3 +5520,1290 @@
 ["idleonwikibot/subjects/world_7/the_clamworks/clamworks.py"]
 "explicit-any" = 6
 "misc" = 20
+
+["tests/builds_held.py"]
+"misc" = 8
+
+["tests/conftest.py"]
+"explicit-any" = 5
+"misc" = 16
+
+["tests/cuts.py"]
+"explicit-any" = 8
+"misc" = 52
+
+["tests/marks_by_file.py"]
+"misc" = 1
+
+["tests/pages.py"]
+"explicit-any" = 2
+"misc" = 2
+
+["tests/test_a_run_says_what_it_has.py"]
+"misc" = 3
+
+["tests/test_achievement_tasks.py"]
+"explicit-any" = 1
+"misc" = 9
+
+["tests/test_alchemy_rules.py"]
+"misc" = 1
+
+["tests/test_animation_files.py"]
+"explicit-any" = 1
+"misc" = 23
+
+["tests/test_app_commands.py"]
+"explicit-any" = 1
+"misc" = 7
+
+["tests/test_app_commit.py"]
+"explicit-any" = 2
+"misc" = 27
+
+["tests/test_app_coverage.py"]
+"misc" = 4
+
+["tests/test_app_crawl.py"]
+"misc" = 7
+
+["tests/test_app_crawl_archive.py"]
+"misc" = 8
+
+["tests/test_app_crossref.py"]
+"misc" = 1
+
+["tests/test_app_docs.py"]
+"misc" = 4
+
+["tests/test_app_jobs.py"]
+"misc" = 16
+
+["tests/test_app_labelling.py"]
+"explicit-any" = 2
+"misc" = 28
+
+["tests/test_app_progress.py"]
+"misc" = 2
+
+["tests/test_app_server.py"]
+"explicit-any" = 3
+"misc" = 90
+
+["tests/test_app_subjects.py"]
+"explicit-any" = 2
+"misc" = 28
+
+["tests/test_app_views.py"]
+"explicit-any" = 3
+"misc" = 108
+
+["tests/test_arcade_rotations.py"]
+"explicit-any" = 1
+"misc" = 20
+
+["tests/test_archive.py"]
+"misc" = 5
+
+["tests/test_archive_inputs.py"]
+"misc" = 29
+
+["tests/test_armory_fills.py"]
+"explicit-any" = 12
+"misc" = 93
+"union-attr" = 11
+
+["tests/test_asset_repo.py"]
+"assignment" = 1
+"explicit-any" = 6
+"misc" = 31
+
+["tests/test_atoms.py"]
+"explicit-any" = 1
+"misc" = 7
+
+["tests/test_birthday_gift.py"]
+"explicit-any" = 1
+"misc" = 4
+
+["tests/test_bonus_fields.py"]
+"misc" = 3
+
+["tests/test_bonus_stacking.py"]
+"explicit-any" = 2
+"misc" = 6
+
+["tests/test_bonuses.py"]
+"attr-defined" = 1
+"explicit-any" = 13
+"misc" = 86
+
+["tests/test_boss_rules.py"]
+"explicit-any" = 1
+"misc" = 4
+"union-attr" = 1
+
+["tests/test_breeding_gaming_dungeons.py"]
+"explicit-any" = 1
+"misc" = 140
+
+["tests/test_bubble_caps.py"]
+"explicit-any" = 1
+"misc" = 12
+
+["tests/test_build_1_23_rules.py"]
+"misc" = 59
+
+["tests/test_canonical.py"]
+"misc" = 2
+
+["tests/test_capture_structures.py"]
+"misc" = 1
+
+["tests/test_capture_view.py"]
+"explicit-any" = 6
+"misc" = 155
+
+["tests/test_card_pack_card_repo.py"]
+"explicit-any" = 3
+"misc" = 13
+
+["tests/test_caverns_tables.py"]
+"explicit-any" = 6
+"misc" = 44
+
+["tests/test_changelog_hiding.py"]
+"explicit-any" = 14
+"misc" = 91
+
+["tests/test_changelog_history.py"]
+"explicit-any" = 5
+"misc" = 130
+"type-var" = 1
+
+["tests/test_changelog_maps.py"]
+"explicit-any" = 3
+"misc" = 75
+
+["tests/test_changelog_page.py"]
+"misc" = 89
+
+["tests/test_changelog_pages.py"]
+"explicit-any" = 8
+"misc" = 148
+
+["tests/test_changelog_store.py"]
+"explicit-any" = 2
+"misc" = 16
+
+["tests/test_clamworks_class_exp.py"]
+"explicit-any" = 1
+"misc" = 6
+
+["tests/test_clamworks_scurgeworks.py"]
+"explicit-any" = 5
+"misc" = 8
+
+["tests/test_cli.py"]
+"explicit-any" = 1
+"misc" = 15
+
+["tests/test_code_fact_tables.py"]
+"attr-defined" = 7
+"misc" = 9
+
+["tests/test_code_grants.py"]
+"explicit-any" = 3
+"misc" = 12
+
+["tests/test_code_literal_tables.py"]
+"explicit-any" = 1
+"misc" = 1
+
+["tests/test_code_literals.py"]
+"misc" = 5
+
+["tests/test_combined.py"]
+"explicit-any" = 1
+"misc" = 18
+
+["tests/test_companions.py"]
+"explicit-any" = 2
+"misc" = 40
+
+["tests/test_cooking_recipes.py"]
+"misc" = 2
+
+["tests/test_coral_kid_swaps.py"]
+"explicit-any" = 1
+"misc" = 6
+
+["tests/test_coral_kid_text.py"]
+"no-untyped-def" = 3
+
+["tests/test_coral_rules.py"]
+"misc" = 23
+
+["tests/test_cost_formula.py"]
+"arg-type" = 4
+"explicit-any" = 1
+"misc" = 101
+"type-var" = 9
+"union-attr" = 1
+
+["tests/test_coverage_column_reads.py"]
+"misc" = 8
+
+["tests/test_coverage_fact_reads.py"]
+"explicit-any" = 1
+
+["tests/test_coverage_not_data.py"]
+"misc" = 4
+
+["tests/test_coverage_structures.py"]
+"misc" = 3
+
+["tests/test_darts_rules.py"]
+"explicit-any" = 4
+"misc" = 7
+
+["tests/test_declared_subjects.py"]
+"misc" = 9
+
+["tests/test_derivation_is_a_pure_function.py"]
+"misc" = 4
+
+["tests/test_diff_package.py"]
+"misc" = 5
+
+["tests/test_diffs.py"]
+"misc" = 27
+
+["tests/test_display_names.py"]
+"explicit-any" = 1
+"misc" = 7
+
+["tests/test_distortion.py"]
+"misc" = 2
+
+["tests/test_docs.py"]
+"misc" = 15
+
+["tests/test_dungeon_kills.py"]
+"explicit-any" = 3
+"misc" = 11
+
+["tests/test_emporium_unlocks.py"]
+"explicit-any" = 1
+"misc" = 11
+
+["tests/test_enemy_group.py"]
+"explicit-any" = 1
+"misc" = 105
+
+["tests/test_enemy_rules.py"]
+"explicit-any" = 4
+"misc" = 8
+
+["tests/test_equinox_upgrade_max.py"]
+"explicit-any" = 2
+"misc" = 18
+
+["tests/test_evaluate.py"]
+"misc" = 12
+
+["tests/test_event_box_rules.py"]
+"explicit-any" = 1
+"misc" = 44
+"var-annotated" = 1
+
+["tests/test_event_boxes.py"]
+"explicit-any" = 1
+
+["tests/test_event_gap_readers.py"]
+"explicit-any" = 2
+"misc" = 2
+
+["tests/test_event_pets.py"]
+"explicit-any" = 2
+"misc" = 22
+
+["tests/test_event_shop_history.py"]
+"misc" = 19
+
+["tests/test_event_wheel.py"]
+"misc" = 6
+
+["tests/test_export.py"]
+"explicit-any" = 1
+"misc" = 29
+
+["tests/test_export_cache.py"]
+"misc" = 1
+
+["tests/test_fact_history.py"]
+"explicit-any" = 1
+"misc" = 10
+
+["tests/test_fact_invariants.py"]
+"explicit-any" = 5
+"misc" = 33
+
+["tests/test_fact_read_errors.py"]
+"explicit-any" = 3
+"misc" = 2
+
+["tests/test_fact_shapes.py"]
+"explicit-any" = 2
+"misc" = 25
+
+["tests/test_fact_trace.py"]
+"explicit-any" = 3
+"misc" = 31
+
+["tests/test_farming_crops.py"]
+"attr-defined" = 1
+"misc" = 14
+
+["tests/test_farming_exotic.py"]
+"explicit-any" = 7
+"misc" = 42
+
+["tests/test_file_sizes.py"]
+"misc" = 1
+
+["tests/test_find_index.py"]
+"misc" = 31
+
+["tests/test_flurbo_shop_locks.py"]
+"explicit-any" = 1
+"misc" = 16
+
+["tests/test_font_glyphs.py"]
+"explicit-any" = 2
+"misc" = 22
+
+["tests/test_forge_card_drop.py"]
+"explicit-any" = 3
+"misc" = 18
+
+["tests/test_formula_tables.py"]
+"comparison-overlap" = 1
+
+["tests/test_frame_replay.py"]
+"explicit-any" = 2
+"misc" = 2
+
+["tests/test_friend_bonuses.py"]
+"explicit-any" = 2
+"misc" = 28
+
+["tests/test_gaming_shop_upgrades.py"]
+"explicit-any" = 5
+"misc" = 57
+
+["tests/test_gem_shop_evolving_bundle.py"]
+"attr-defined" = 4
+"misc" = 4
+
+["tests/test_glimbo_uses.py"]
+"explicit-any" = 1
+
+["tests/test_harness.py"]
+"misc" = 9
+
+["tests/test_hint.py"]
+"attr-defined" = 2
+"misc" = 2
+
+["tests/test_image_groups.py"]
+"misc" = 3
+
+["tests/test_input_naming.py"]
+"misc" = 8
+
+["tests/test_item.py"]
+"explicit-any" = 1
+"misc" = 7
+
+["tests/test_item_bonus_text.py"]
+"explicit-any" = 1
+"misc" = 14
+
+["tests/test_item_leaves.py"]
+"explicit-any" = 1
+"misc" = 28
+
+["tests/test_item_picture.py"]
+"misc" = 31
+
+["tests/test_item_routes.py"]
+"misc" = 7
+
+["tests/test_item_source.py"]
+"misc" = 3
+
+["tests/test_item_source_names.py"]
+"explicit-any" = 3
+"misc" = 30
+
+["tests/test_item_source_repo.py"]
+"arg-type" = 2
+"call-overload" = 2
+"explicit-any" = 10
+"index" = 4
+"misc" = 124
+"union-attr" = 16
+
+["tests/test_jelly_operator.py"]
+"explicit-any" = 12
+"misc" = 110
+"operator" = 2
+
+["tests/test_jelly_upgrade_repo.py"]
+"misc" = 1
+
+["tests/test_justice_rules.py"]
+"explicit-any" = 2
+"misc" = 26
+
+["tests/test_kill_time.py"]
+"misc" = 1
+
+["tests/test_killroy_and_lore_rules.py"]
+"explicit-any" = 8
+"misc" = 95
+
+["tests/test_lab_rotation.py"]
+"misc" = 31
+
+["tests/test_labelling_evidence.py"]
+"misc" = 3
+
+["tests/test_labelling_existing.py"]
+"misc" = 1
+
+["tests/test_labelling_shapes.py"]
+"explicit-any" = 2
+"misc" = 69
+
+["tests/test_labels.py"]
+"misc" = 1
+
+["tests/test_latest.py"]
+"misc" = 2
+
+["tests/test_layout.py"]
+"misc" = 28
+
+["tests/test_leaf_repos.py"]
+"explicit-any" = 1
+"misc" = 24
+"operator" = 3
+
+["tests/test_library_book_max.py"]
+"explicit-any" = 1
+
+["tests/test_limited_specials_history.py"]
+"explicit-any" = 3
+"misc" = 63
+
+["tests/test_logic.py"]
+"explicit-any" = 6
+"misc" = 28
+
+["tests/test_logic_inputs.py"]
+"misc" = 18
+
+["tests/test_logic_presentation.py"]
+"misc" = 3
+
+["tests/test_manifest.py"]
+"misc" = 1
+
+["tests/test_manifest_record.py"]
+"misc" = 7
+
+["tests/test_map_diff.py"]
+"explicit-any" = 1
+"misc" = 59
+
+["tests/test_map_join.py"]
+"explicit-any" = 1
+"misc" = 8
+
+["tests/test_marks.py"]
+"explicit-any" = 1
+"misc" = 3
+
+["tests/test_masterclass_drops.py"]
+"explicit-any" = 5
+"misc" = 30
+
+["tests/test_max_levels.py"]
+"misc" = 68
+
+["tests/test_mbs.py"]
+"misc" = 11
+
+["tests/test_mbs_repos.py"]
+"explicit-any" = 2
+"misc" = 42
+
+["tests/test_measurement_rules.py"]
+"explicit-any" = 1
+"misc" = 10
+
+["tests/test_menagerie.py"]
+"explicit-any" = 3
+"misc" = 28
+
+["tests/test_merit_recipe_unlocks.py"]
+"explicit-any" = 1
+
+["tests/test_model_base.py"]
+"explicit-any" = 19
+"misc" = 19
+
+["tests/test_monster_sheets.py"]
+"explicit-any" = 1
+"misc" = 20
+
+["tests/test_name_rules.py"]
+"misc" = 1
+
+["tests/test_named_bonuses.py"]
+"explicit-any" = 4
+"misc" = 22
+
+["tests/test_named_columns.py"]
+"explicit-any" = 1
+
+["tests/test_naming_persist.py"]
+"misc" = 1
+
+["tests/test_naming_store.py"]
+"misc" = 2
+
+["tests/test_new_account.py"]
+"misc" = 11
+
+["tests/test_new_directory.py"]
+"misc" = 6
+
+["tests/test_new_fact_shapes.py"]
+"explicit-any" = 2
+"misc" = 28
+
+["tests/test_new_subject_and_preview.py"]
+"explicit-any" = 2
+"misc" = 3
+
+["tests/test_no_regex_over_source.py"]
+"misc" = 1
+
+["tests/test_npc_appearance.py"]
+"explicit-any" = 1
+"misc" = 10
+
+["tests/test_npc_group.py"]
+"explicit-any" = 3
+"misc" = 52
+
+["tests/test_npc_placement.py"]
+"explicit-any" = 10
+"misc" = 86
+
+["tests/test_npcs.py"]
+"misc" = 1
+
+["tests/test_obol_stack_repo.py"]
+"misc" = 3
+
+["tests/test_old_archive_in_place.py"]
+"misc" = 3
+
+["tests/test_old_exporter.py"]
+"misc" = 1
+
+["tests/test_one_captures_work_is_done_once.py"]
+"misc" = 3
+
+["tests/test_oracle.py"]
+"misc" = 5
+
+["tests/test_organic_labels.py"]
+"misc" = 2
+
+["tests/test_orion_poppy_facts.py"]
+"explicit-any" = 1
+
+["tests/test_override_claims.py"]
+"explicit-any" = 7
+"misc" = 19
+
+["tests/test_overrides_store.py"]
+"misc" = 13
+"var-annotated" = 1
+
+["tests/test_pack_mule.py"]
+"explicit-any" = 4
+"misc" = 62
+
+["tests/test_paired_index.py"]
+"misc" = 2
+
+["tests/test_parallel_list_tables.py"]
+"attr-defined" = 7
+"explicit-any" = 1
+"misc" = 50
+"operator" = 2
+
+["tests/test_parent_repositories.py"]
+"attr-defined" = 42
+"misc" = 53
+
+["tests/test_paths.py"]
+"misc" = 2
+
+["tests/test_pet_mart.py"]
+"explicit-any" = 1
+"misc" = 21
+
+["tests/test_picture_index.py"]
+"misc" = 8
+
+["tests/test_places.py"]
+"misc" = 9
+
+["tests/test_port_coverage.py"]
+"explicit-any" = 1
+"misc" = 42
+
+["tests/test_posty_notes.py"]
+"explicit-any" = 1
+"misc" = 4
+
+["tests/test_questions.py"]
+"misc" = 4
+
+["tests/test_rando_list.py"]
+"misc" = 19
+
+["tests/test_reasons_are_specific.py"]
+"misc" = 1
+
+["tests/test_recover.py"]
+"misc" = 3
+
+["tests/test_rederive_early.py"]
+"explicit-any" = 3
+"misc" = 11
+
+["tests/test_rederive_is_asked_for.py"]
+"misc" = 11
+
+["tests/test_refused_reads_reported.py"]
+"explicit-any" = 2
+"misc" = 18
+
+["tests/test_renamed.py"]
+"explicit-any" = 2
+"misc" = 39
+
+["tests/test_repo_base.py"]
+"explicit-any" = 1
+"misc" = 16
+
+["tests/test_repository_layer_holds_no_wiki.py"]
+"explicit-any" = 1
+"misc" = 4
+
+["tests/test_research_grid.py"]
+"explicit-any" = 5
+"misc" = 54
+
+["tests/test_research_shape_text.py"]
+"explicit-any" = 1
+"misc" = 2
+
+["tests/test_rolls.py"]
+"explicit-any" = 2
+"misc" = 135
+
+["tests/test_row_declarations.py"]
+"explicit-any" = 3
+"misc" = 8
+
+["tests/test_royal_guardian.py"]
+"explicit-any" = 16
+"misc" = 73
+
+["tests/test_rule_environment.py"]
+"explicit-any" = 6
+"misc" = 22
+
+["tests/test_rule_formula.py"]
+"explicit-any" = 3
+"misc" = 87
+
+["tests/test_run_rule.py"]
+"misc" = 32
+
+["tests/test_run_statements.py"]
+"explicit-any" = 2
+"misc" = 13
+
+["tests/test_runner.py"]
+"misc" = 11
+
+["tests/test_sailing_frame_heads.py"]
+"explicit-any" = 1
+"misc" = 4
+
+["tests/test_save_evidence.py"]
+"explicit-any" = 2
+"misc" = 28
+
+["tests/test_save_slots.py"]
+"misc" = 24
+
+["tests/test_save_state.py"]
+"explicit-any" = 2
+"misc" = 48
+
+["tests/test_scene_gates.py"]
+"explicit-any" = 3
+"misc" = 27
+
+["tests/test_screen_fills.py"]
+"explicit-any" = 8
+"misc" = 77
+
+["tests/test_screen_formulas.py"]
+"explicit-any" = 3
+
+["tests/test_section_index_names.py"]
+"misc" = 1
+
+["tests/test_server_data.py"]
+"explicit-any" = 3
+"misc" = 60
+"union-attr" = 3
+
+["tests/test_server_fetch.py"]
+"explicit-any" = 3
+"misc" = 66
+
+["tests/test_server_record.py"]
+"attr-defined" = 1
+"explicit-any" = 10
+"misc" = 164
+"union-attr" = 11
+
+["tests/test_shape_drawn.py"]
+"explicit-any" = 1
+"misc" = 14
+
+["tests/test_shape_rows_and_pushes.py"]
+"explicit-any" = 4
+"misc" = 84
+
+["tests/test_shape_variants.py"]
+"explicit-any" = 1
+
+["tests/test_shop_task_purchases.py"]
+"explicit-any" = 1
+"misc" = 11
+
+["tests/test_skeleton_key.py"]
+"explicit-any" = 1
+"misc" = 14
+
+["tests/test_slot_indexes.py"]
+"misc" = 7
+
+["tests/test_sneaking_facts.py"]
+"explicit-any" = 3
+"misc" = 2
+
+["tests/test_spans.py"]
+"misc" = 4
+
+["tests/test_specific_item.py"]
+"misc" = 12
+
+["tests/test_spelunking_auto_mode.py"]
+"explicit-any" = 2
+"misc" = 9
+
+["tests/test_spelunking_tables.py"]
+"explicit-any" = 3
+"misc" = 19
+
+["tests/test_sprites.py"]
+"explicit-any" = 3
+"misc" = 49
+
+["tests/test_star_sign_drops.py"]
+"explicit-any" = 1
+
+["tests/test_starting_star_signs.py"]
+"explicit-any" = 1
+
+["tests/test_stated_version.py"]
+"misc" = 19
+
+["tests/test_statements.py"]
+"explicit-any" = 2
+"misc" = 22
+
+["tests/test_store_update_report.py"]
+"misc" = 13
+
+["tests/test_structured_sections.py"]
+"explicit-any" = 1
+"misc" = 10
+
+["tests/test_subject.py"]
+"explicit-any" = 15
+"misc" = 109
+
+["tests/test_subject_draft.py"]
+"explicit-any" = 7
+"misc" = 74
+
+["tests/test_subject_modules.py"]
+"explicit-any" = 9
+"misc" = 28
+
+["tests/test_summoning_stones.py"]
+"explicit-any" = 1
+
+["tests/test_table_pictures.py"]
+"explicit-any" = 1
+"misc" = 16
+
+["tests/test_talent_book_conditions.py"]
+"explicit-any" = 2
+"misc" = 27
+
+["tests/test_talent_book_library.py"]
+"explicit-any" = 2
+"misc" = 18
+
+["tests/test_talent_book_repo.py"]
+"explicit-any" = 4
+"misc" = 54
+
+["tests/test_talent_cap_boosters.py"]
+"explicit-any" = 3
+"misc" = 30
+
+["tests/test_talent_cap_bubble.py"]
+"explicit-any" = 4
+"misc" = 61
+
+["tests/test_talent_enhancements.py"]
+"misc" = 35
+"type-arg" = 1
+
+["tests/test_talent_join.py"]
+"explicit-any" = 1
+"misc" = 7
+
+["tests/test_talent_max_routes.py"]
+"explicit-any" = 1
+
+["tests/test_task_tables.py"]
+"attr-defined" = 1
+"explicit-any" = 1
+"misc" = 15
+
+["tests/test_tesseract_rules.py"]
+"explicit-any" = 1
+"misc" = 9
+
+["tests/test_text_effect.py"]
+"explicit-any" = 1
+"misc" = 13
+
+["tests/test_text_effect_facts.py"]
+"explicit-any" = 1
+"misc" = 4
+
+["tests/test_timely_sources.py"]
+"list-item" = 6
+"misc" = 8
+
+["tests/test_tome_level.py"]
+"misc" = 17
+
+["tests/test_tome_nametag_reset.py"]
+"explicit-any" = 1
+"misc" = 2
+
+["tests/test_totem_and_nest_names.py"]
+"explicit-any" = 4
+"misc" = 5
+
+["tests/test_tournament_level_up_history.py"]
+"misc" = 6
+"union-attr" = 4
+
+["tests/test_tournament_raids.py"]
+"explicit-any" = 2
+"misc" = 36
+"union-attr" = 7
+
+["tests/test_transposed_sections.py"]
+"explicit-any" = 7
+"misc" = 26
+
+["tests/test_ts_export.py"]
+"explicit-any" = 5
+"misc" = 19
+
+["tests/test_two_section_repos.py"]
+"explicit-any" = 1
+"misc" = 31
+"operator" = 1
+
+["tests/test_typed_facts.py"]
+"explicit-any" = 2
+"misc" = 3
+
+["tests/test_typed_rows.py"]
+"explicit-any" = 2
+"misc" = 4
+
+["tests/test_unread_rows.py"]
+"misc" = 6
+
+["tests/test_update_checklist.py"]
+"misc" = 19
+
+["tests/test_update_day.py"]
+"explicit-any" = 1
+"misc" = 20
+
+["tests/test_update_schedule.py"]
+"misc" = 13
+
+["tests/test_update_steps.py"]
+"misc" = 9
+
+["tests/test_upgrade_vault_hints.py"]
+"attr-defined" = 1
+"misc" = 2
+
+["tests/test_upgrade_vault_rules.py"]
+"arg-type" = 1
+"attr-defined" = 1
+"explicit-any" = 1
+"misc" = 31
+
+["tests/test_validate.py"]
+"misc" = 1
+
+["tests/test_vendors.py"]
+"explicit-any" = 1
+"misc" = 6
+
+["tests/test_version.py"]
+"misc" = 5
+
+["tests/test_whole_values.py"]
+"misc" = 4
+
+["tests/test_wiki_account_subjects.py"]
+"explicit-any" = 10
+"misc" = 84
+"var-annotated" = 1
+
+["tests/test_wiki_account_upgrades.py"]
+"attr-defined" = 2
+"comparison-overlap" = 1
+"explicit-any" = 12
+"misc" = 127
+
+["tests/test_wiki_alchemy.py"]
+"explicit-any" = 3
+"misc" = 67
+
+["tests/test_wiki_anvil.py"]
+"explicit-any" = 2
+"misc" = 66
+
+["tests/test_wiki_area.py"]
+"explicit-any" = 2
+"misc" = 31
+
+["tests/test_wiki_armory_and_sushi.py"]
+"arg-type" = 3
+"explicit-any" = 2
+"index" = 6
+"misc" = 58
+"operator" = 1
+"union-attr" = 6
+
+["tests/test_wiki_beanstalk.py"]
+"explicit-any" = 2
+"misc" = 19
+
+["tests/test_wiki_bonuses.py"]
+"explicit-any" = 24
+"misc" = 193
+
+["tests/test_wiki_boss.py"]
+"explicit-any" = 10
+"misc" = 65
+
+["tests/test_wiki_card_pack.py"]
+"attr-defined" = 3
+"explicit-any" = 6
+"misc" = 51
+
+["tests/test_wiki_caverns.py"]
+"explicit-any" = 12
+"misc" = 62
+
+["tests/test_wiki_changed_only.py"]
+"explicit-any" = 3
+"misc" = 49
+
+["tests/test_wiki_class_and_stat_tables.py"]
+"explicit-any" = 9
+"misc" = 122
+
+["tests/test_wiki_client_console.py"]
+"explicit-any" = 3
+"misc" = 4
+
+["tests/test_wiki_client_files_and_sandbox.py"]
+"explicit-any" = 9
+"misc" = 97
+
+["tests/test_wiki_colosseum.py"]
+"explicit-any" = 4
+"misc" = 21
+
+["tests/test_wiki_data_pages.py"]
+"misc" = 8
+
+["tests/test_wiki_dungeon_and_gaming_tables.py"]
+"explicit-any" = 9
+"misc" = 78
+
+["tests/test_wiki_dungeon_data.py"]
+"explicit-any" = 3
+"misc" = 25
+
+["tests/test_wiki_dungeon_subjects.py"]
+"explicit-any" = 2
+"misc" = 16
+
+["tests/test_wiki_enemy.py"]
+"explicit-any" = 12
+"misc" = 83
+
+["tests/test_wiki_enemy_store.py"]
+"misc" = 2
+
+["tests/test_wiki_event_shop.py"]
+"explicit-any" = 5
+"misc" = 27
+
+["tests/test_wiki_events.py"]
+"explicit-any" = 10
+"misc" = 143
+
+["tests/test_wiki_files_plan.py"]
+"explicit-any" = 3
+"misc" = 13
+
+["tests/test_wiki_glyphs.py"]
+"explicit-any" = 1
+"misc" = 10
+
+["tests/test_wiki_item_page.py"]
+"arg-type" = 7
+"misc" = 20
+"no-untyped-def" = 20
+"operator" = 11
+"union-attr" = 7
+
+["tests/test_wiki_limited_specials.py"]
+"explicit-any" = 1
+"misc" = 6
+
+["tests/test_wiki_notes_reader.py"]
+"explicit-any" = 1
+"misc" = 15
+
+["tests/test_wiki_npc.py"]
+"explicit-any" = 2
+"misc" = 20
+
+["tests/test_wiki_npc_store.py"]
+"misc" = 6
+
+["tests/test_wiki_obol_reroll.py"]
+"explicit-any" = 1
+"misc" = 20
+
+["tests/test_wiki_obols.py"]
+"explicit-any" = 1
+"misc" = 25
+
+["tests/test_wiki_pacing.py"]
+"attr-defined" = 2
+"misc" = 13
+"no-untyped-def" = 5
+
+["tests/test_wiki_portal_requirements.py"]
+"explicit-any" = 3
+"misc" = 47
+
+["tests/test_wiki_post_office.py"]
+"explicit-any" = 4
+"misc" = 46
+
+["tests/test_wiki_prose.py"]
+"explicit-any" = 9
+"misc" = 46
+
+["tests/test_wiki_random_events.py"]
+"explicit-any" = 2
+"misc" = 26
+
+["tests/test_wiki_retry.py"]
+"arg-type" = 1
+"misc" = 6
+"no-untyped-def" = 2
+
+["tests/test_wiki_sailing_map.py"]
+"misc" = 6
+
+["tests/test_wiki_sailing_ships.py"]
+"explicit-any" = 8
+"misc" = 69
+
+["tests/test_wiki_sandbox.py"]
+"explicit-any" = 7
+"misc" = 42
+
+["tests/test_wiki_scratch_commands.py"]
+"explicit-any" = 3
+"misc" = 6
+
+["tests/test_wiki_settle.py"]
+"explicit-any" = 3
+"misc" = 36
+
+["tests/test_wiki_skill_mastery.py"]
+"explicit-any" = 5
+"misc" = 48
+
+["tests/test_wiki_skilling.py"]
+"explicit-any" = 6
+"misc" = 36
+
+["tests/test_wiki_stamps.py"]
+"explicit-any" = 4
+"misc" = 14
+
+["tests/test_wiki_star_charts.py"]
+"explicit-any" = 2
+"misc" = 21
+
+["tests/test_wiki_system_tables.py"]
+"explicit-any" = 7
+"misc" = 60
+
+["tests/test_wiki_talent_subject.py"]
+"misc" = 4
+
+["tests/test_wiki_tasks.py"]
+"explicit-any" = 12
+"misc" = 98
+
+["tests/test_wiki_third_batch_tables.py"]
+"explicit-any" = 4
+"misc" = 35
+
+["tests/test_wiki_trees.py"]
+"misc" = 5
+
+["tests/test_wiki_update.py"]
+"explicit-any" = 2
+"misc" = 44
+
+["tests/test_wiki_update_purge.py"]
+"arg-type" = 4
+"attr-defined" = 4
+"list-item" = 1
+"misc" = 14
+"no-untyped-def" = 4
+
+["tests/test_wiki_upload.py"]
+"explicit-any" = 4
+"misc" = 47
+
+["tests/test_wiki_world3_and_signs.py"]
+"explicit-any" = 3
+"misc" = 12
+
+["tests/test_wiki_world3_tables.py"]
+"explicit-any" = 16
+"misc" = 251
+
+["tests/test_wiki_world4_subjects.py"]
+"explicit-any" = 11
+"misc" = 123
+
+["tests/test_wiki_world6_subjects.py"]
+"explicit-any" = 7
+"misc" = 72
+
+["tests/test_wiki_world7_subjects.py"]
+"explicit-any" = 8
+"misc" = 202
+
+["tests/test_wiki_world_maps.py"]
+"misc" = 6
+
+["tests/test_wiki_worlds.py"]
+"explicit-any" = 6
+"misc" = 52
+
+["tests/test_wiki_written_source.py"]
+"misc" = 46
+"no-untyped-call" = 13
+"no-untyped-def" = 13
+
+["tests/test_windwalker_rules.py"]
+"explicit-any" = 3
+"misc" = 51
+
+["tests/test_world3_account_and_dungeon_tables.py"]
+"explicit-any" = 2
+"misc" = 2
+
+["tests/test_world6.py"]
+"explicit-any" = 2
+"misc" = 7
+
+["tests/test_world7_tables.py"]
+"explicit-any" = 1
+"misc" = 1
+
+["tests/test_world_titles.py"]
+"misc" = 1
+
+["tests/test_written_questions.py"]
+"misc" = 1
+
+["tests/test_zenith_market_cost.py"]
+"explicit-any" = 1
+"misc" = 6
