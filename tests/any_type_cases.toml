@@ -2228,9 +2228,6 @@
 ["idleonwikibot/models/enemies/map_scene.py"]
 "explicit-any" = 2
 
-["idleonwikibot/models/enemies/monster.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/enemies/scene_spawn.py"]
 "explicit-any" = 1
 

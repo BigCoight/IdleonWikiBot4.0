@@ -24,8 +24,9 @@ from typing import Any
 from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.base import AnyRepository, Repository
-from idleonwikibot.repos._core.declared_sections import rows_of
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Reads, rows_of
+from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -139,7 +140,7 @@ def _find(sample: list[str], rows: list[list[str]]) -> int | None:
     return best_index
 
 
-def listed(repo: AnyRepository, name: str) -> list[str] | None:
+def listed(repo: Reads, name: str) -> list[str] | None:
     """The elements of the `RANDOlist` entry called ``name``, for another repository.
 
     For a repository that joins one entry onto rows of its own. Read through
@@ -158,3 +159,16 @@ def listed(repo: AnyRepository, name: str) -> list[str] | None:
         )
         return None
     return list(entry.elements)
+
+
+def membership(repo: Reads, name: str) -> Membership[str]:
+    """The names the `RANDOlist` entry called ``name`` lists (:func:`listed`); unknown without it."""
+    return Membership.of(listed(repo, name))
+
+
+def numbered_membership(repo: Reads, name: str) -> Membership[int]:
+    """:func:`membership`, for an entry that lists numbers (talent ids)."""
+    found = listed(repo, name)
+    if found is None:
+        return Membership[int].of(None)
+    return Membership.of(int(one) for one in found)

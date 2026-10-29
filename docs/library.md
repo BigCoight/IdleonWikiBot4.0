@@ -106,6 +106,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its kind and the model its rows become
 - `shape_of` (`repos._core.section_kinds`): A section's raw shape in words: ``list[list[text]]``, ``map[number|text]``
 - `fit_of` (`repos._core.section_kinds`): The kind that reads ``value``, its rows named ``row``; None where no kind fits
+- class `Reads` (`repos._core.declared_sections`): What reads a declared section: a repository, with the build it reads
+- class `PerKey` (`repos._core.declared_sections`): A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)
+- class `Joined` (`repos._core.declared_sections`): What a declared section joins onto each row: worked out once per read, from the repository reading it
 - class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
 - class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
 - class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays

@@ -37,6 +37,7 @@ on a build without it.
 from __future__ import annotations
 
 import weakref
+from collections.abc import Mapping
 from typing import Protocol, Self, overload
 
 from idleonwikibot.core.extract.game_values import Json, listed, mapped
@@ -46,10 +47,22 @@ from idleonwikibot.models._core.plain_values import PlainValues
 from idleonwikibot.repos._core.version import Version
 
 
-class _Reads(Protocol):
+class Reads(Protocol):
     """What reads a declared section: a repository, with the build it reads."""
 
     version: Version
+
+
+class PerKey(Protocol):
+    """A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)."""
+
+    def value_of(self, key: str) -> Json: ...
+
+
+class Joined(Protocol):
+    """What a declared section joins onto each row: worked out once per read, from the repository reading it."""
+
+    def __call__(self, reads: Reads) -> PerKey: ...
 
 
 #: Each class's declared sections, by name, and whether each is optional.
@@ -119,13 +132,13 @@ class Section[M: Model](_Declared[M]):
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None, start: int = 0) -> None:
         super().__init__(model, name, entry, optional, position, start)
-        self._read: weakref.WeakKeyDictionary[_Reads, dict[int, M]] = weakref.WeakKeyDictionary()
+        self._read: weakref.WeakKeyDictionary[Reads, dict[int, M]] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> dict[int, M]: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | dict[int, M]:
+    def __get__(self, instance: Reads, owner: type) -> dict[int, M]: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | dict[int, M]:
         if instance is None:
             return self
         held = self._read.get(instance)
@@ -152,15 +165,17 @@ class KeyedSection[M: Model](_Declared[M]):
     """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
-                 position: str | None = None) -> None:
+                 position: str | None = None, joined: Mapping[str, Joined] | None = None) -> None:
         super().__init__(model, name, entry, optional, position)
-        self._read: weakref.WeakKeyDictionary[_Reads, dict[str, M]] = weakref.WeakKeyDictionary()
+        #: Fields each row takes from elsewhere, by field: merged into the entry before it is validated.
+        self.joined = dict(joined or {})
+        self._read: weakref.WeakKeyDictionary[Reads, dict[str, M]] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> dict[str, M]: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | dict[str, M]:
+    def __get__(self, instance: Reads, owner: type) -> dict[str, M]: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | dict[str, M]:
         if instance is None:
             return self
         held = self._read.get(instance)
@@ -170,9 +185,11 @@ class KeyedSection[M: Model](_Declared[M]):
         model = self.model
         found: dict[str, M] = {}
         if not self.absent(version):
+            readers = {field: join(instance) for field, join in self.joined.items()}
             for key, raw in mapped(self.value(version), f"{version.version} section {self.where}").items():
+                extra = self.placed(key) | {field: reader.value_of(key) for field, reader in readers.items()}
                 try:
-                    found[key] = _one(model, raw, f"{self.where} row {key}", self.placed(key))
+                    found[key] = _one(model, raw, f"{self.where} row {key}", extra)
                 except ValueError as error:
                     version.problem(f"{self.where} row {key}: {error}")
         self._read[instance] = found
@@ -191,13 +208,13 @@ class GroupedSection[M: Model](_Declared[M]):
                  position: str | None = None, start: int = 0, group: str | None = None) -> None:
         super().__init__(model, name, entry, optional, position, start)
         self.group = group
-        self._read: weakref.WeakKeyDictionary[_Reads, list[Group[M]]] = weakref.WeakKeyDictionary()
+        self._read: weakref.WeakKeyDictionary[Reads, list[Group[M]]] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> list[Group[M]]: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | list[Group[M]]:
+    def __get__(self, instance: Reads, owner: type) -> list[Group[M]]: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | list[Group[M]]:
         if instance is None:
             return self
         held = self._read.get(instance)
@@ -237,13 +254,13 @@ class Value[M: Model](_Declared[M]):
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None) -> None:
         super().__init__(model, name, entry)
-        self._read: weakref.WeakKeyDictionary[_Reads, M] = weakref.WeakKeyDictionary()
+        self._read: weakref.WeakKeyDictionary[Reads, M] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> M: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | M:
+    def __get__(self, instance: Reads, owner: type) -> M: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | M:
         if instance is None:
             return self
         held = self._read.get(instance)
@@ -257,13 +274,13 @@ class OptionalValue[M: Model](_Declared[M]):
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None) -> None:
         super().__init__(model, name, entry, optional=True)
-        self._read: weakref.WeakKeyDictionary[_Reads, M | None] = weakref.WeakKeyDictionary()
+        self._read: weakref.WeakKeyDictionary[Reads, M | None] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> M | None: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | M | None:
+    def __get__(self, instance: Reads, owner: type) -> M | None: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | M | None:
         if instance is None:
             return self
         if instance not in self._read:
@@ -284,13 +301,13 @@ class Entries[M: Model](_Declared[M]):
     def __init__(self, model: type[M], name: str, *entries: int) -> None:
         super().__init__(model, name)
         self.entries = entries
-        self._read: weakref.WeakKeyDictionary[_Reads, list[M] | None] = weakref.WeakKeyDictionary()
+        self._read: weakref.WeakKeyDictionary[Reads, list[M] | None] = weakref.WeakKeyDictionary()
 
     @overload
     def __get__(self, instance: None, owner: type) -> Self: ...
     @overload
-    def __get__(self, instance: _Reads, owner: type) -> list[M] | None: ...
-    def __get__(self, instance: _Reads | None, owner: type) -> Self | list[M] | None:
+    def __get__(self, instance: Reads, owner: type) -> list[M] | None: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | list[M] | None:
         if instance is None:
             return self
         if instance not in self._read:

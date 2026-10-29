@@ -119,6 +119,20 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "types (`number_of`, `whole_of`, `flag_of` in models/_core/plain_values.py); never a dict handed to "
         "`model_validate`, which hides a wrong type from the type checker",
     ),
+    (
+        "membership by hand",
+        r"None if (\w+) is None else [^#]*\bin \1\b",
+        ("repos/_core/membership.py",),
+        "`Membership` (repos/_core/membership.py): `Membership.of(keys)`, `membership`/`numbered_membership` for a "
+        "`RANDOlist` entry, then `holds(key)`/`lacks(key)`, unknown where the build has no such list",
+    ),
+    (
+        "model copied with an update",
+        r"\.model_copy\(update=",
+        ("models/",),
+        "a declared section's `joined=` (a value per row, validated with it) or the model's constructor; "
+        "`model_copy(update=...)` skips validation",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.

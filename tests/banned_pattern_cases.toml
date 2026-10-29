@@ -980,3 +980,29 @@
 "facts/shapes/writer.py" = 1
 "repos/_core/combined.py" = 1
 "repos/world_1/forge/forge_card_drop_repo.py" = 1
+
+["membership by hand"]
+"core/extract/facts.py" = 1
+"subjects/account/tasks/tasks.py" = 1
+
+["model copied with an update"]
+"core/wiki/curves.py" = 1
+"repos/account/merit_shops/task_shop_upgrade_repo.py" = 2
+"repos/account/tasks/task_repo.py" = 1
+"repos/events/event_box_rules.py" = 3
+"repos/general/skills/skilling_node_repo.py" = 1
+"repos/items/drops.py" = 1
+"repos/npcs/npc_repo.py" = 1
+"repos/plumbing/bonus_index/stat_bonus_repo.py" = 4
+"repos/plumbing/text/text_mark_cells.py" = 1
+"repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py" = 1
+"repos/world_2/arcade/arcade_page_views.py" = 1
+"repos/world_3/equinox/equinox_upgrade_repo.py" = 1
+"repos/world_5/divinity/divinity_style_repo.py" = 1
+"repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
+"subjects/_core/bonus_curves.py" = 3
+"subjects/enemies/bosses/boss.py" = 1
+"subjects/world_2/arcade/arcade.py" = 2
+"subjects/world_2/post_office/post_office.py" = 1
+"subjects/world_5/divinity/divinity.py" = 1
+"subjects/world_6/sneaking/sneaking.py" = 1

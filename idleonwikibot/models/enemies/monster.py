@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+from pydantic import AliasChoices, Field
+from pydantic.alias_generators import to_camel
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, DisplayText
+
+
+def _game(name: str, field: str) -> AliasChoices:
+    """The game's spelling of a field, then the export's and the field's own (a row read back from an export)."""
+    return AliasChoices(name, to_camel(field), field)
 
 
 class Monster(Model):
@@ -23,27 +31,29 @@ class Monster(Model):
     """
 
     internal_name: str
-    name: DisplayText
-    afk_type: str
-    monster_face: Count
-    monster_offset_x: int
-    monster_offset_y: int
-    height_of_monster: int
-    monster_moving: Count
-    moving_frame: Count
-    death_frame: Count
-    respawn_time: Count
-    monster_hp_total: Count
-    type: str
-    special_type: str
-    exp_given: Count
-    exp_type: Count
-    defence: Count
-    move_speed: Count
-    damages: list[int] = []
+    name: DisplayText = Field(validation_alias=_game("Name", "name"))
+    afk_type: str = Field(validation_alias=_game("AFKtype", "afk_type"))
+    monster_face: Count = Field(validation_alias=_game("MonsterFace", "monster_face"))
+    monster_offset_x: int = Field(validation_alias=_game("MonsterOffsetX", "monster_offset_x"))
+    monster_offset_y: int = Field(validation_alias=_game("MonsterOffsetY", "monster_offset_y"))
+    height_of_monster: int = Field(validation_alias=_game("HeightOfMonster", "height_of_monster"))
+    monster_moving: Count = Field(validation_alias=_game("MonsterMoving", "monster_moving"))
+    moving_frame: Count = Field(validation_alias=_game("MovingFrame", "moving_frame"))
+    death_frame: Count = Field(validation_alias=_game("DeathFrame", "death_frame"))
+    respawn_time: Count = Field(validation_alias=_game("RespawnTime", "respawn_time"))
+    monster_hp_total: Count = Field(validation_alias=_game("MonsterHPTotal", "monster_hp_total"))
+    type: str = Field(validation_alias=_game("Type", "type"))
+    special_type: str = Field(validation_alias=_game("SpecialType", "special_type"))
+    exp_given: Count = Field(validation_alias=_game("ExpGiven", "exp_given"))
+    exp_type: Count = Field(validation_alias=_game("ExpType", "exp_type"))
+    defence: Count = Field(validation_alias=_game("Defence", "defence"))
+    move_speed: Count = Field(validation_alias=_game("MoveSPEED", "move_speed"))
+    damages: list[int] = Field([], validation_alias=_game("Damages", "damages"))
     #: Whether the game draws a boss health bar over it (`RANDOlist[65]`).
     #: `None` on a build that has no such list.
     boss_hp_bar: bool | None = None
+    #: The registration's own record of how the shims added it; read so a definition validates whole, never exported.
+    registered_by: str | None = Field(None, validation_alias="registeredBy", exclude=True)
 
     class Meta:
         match_on = "internal_name"

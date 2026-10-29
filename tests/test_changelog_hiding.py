@@ -99,8 +99,8 @@ def test_a_hidden_field_is_still_exported(model: type[Model]) -> None:
     assert hidden, f"{model.__name__} hides nothing, so this asserts nothing"
     # Read off the schema rather than a dump, because the models differ in what
     # they need to be built at all and the claim is about every one of them:
-    # the field is still declared, still aliased, still written.
-    exported = model.model_json_schema(by_alias=True)["properties"]
+    # the field is still declared, still aliased, still written (the schema of what is written, not read).
+    exported = model.model_json_schema(by_alias=True, mode="serialization")["properties"]
     for name in hidden:
         key = model.model_fields[name].alias or name
         assert key in exported, f"{model.__name__}.{name} is hidden and unexported"
