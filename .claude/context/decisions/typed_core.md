@@ -79,3 +79,12 @@ The pydantic mypy plugin is on: a model class holds no `Any` and is built with i
   (the existing `"spaced"` banned pattern; its listed cases only fall).
 - **The `model_validate` cases are this task's to clear** (the maintainer, 2026-10-29): every listed
   "model built from a dict" case goes before READY, not only the ones a piece touches.
+
+## The homes of a model built by name (the maintainer, 2026-10-29)
+
+- `core/wiki/curves.py`: `PerLevel.from_entry`, a published curve read back from a data page or an export,
+  validates there; it is a wiki-side model, not a game model in `models/`.
+- `core/wiki/row.py`: `Row.of` builds a published row from its source row's fields of the same names as
+  `combined.py` builds a joined row: `model_validate(RowParts(...), from_attributes=True)`, `RowParts` in
+  `models/_core/field_reads.py` beside `JoinedParts`, a nested row made by its own `of`.
+- Both are allowed homes of the "model built from a dict" pattern; no other file is.
