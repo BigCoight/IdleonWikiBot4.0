@@ -1216,7 +1216,6 @@
 "misc" = 18
 
 ["idleonwikibot/core/wiki/curves.py"]
-"explicit-any" = 1
 "misc" = 4
 
 ["idleonwikibot/core/wiki/data_pages.py"]

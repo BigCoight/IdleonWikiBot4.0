@@ -997,7 +997,4 @@
 "repos/world_1/forge/forge_card_drop_repo.py" = 1
 
 ["model built from a dict"]
-"core/diff/subjects.py" = 1
-"core/store/npcs.py" = 1
-"core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1

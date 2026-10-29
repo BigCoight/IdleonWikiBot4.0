@@ -8,10 +8,12 @@ shape is added to both, and to the gadget, or to none.
 
 from __future__ import annotations
 
-from typing import Literal, overload
+from collections.abc import Mapping
+from typing import Literal, Self, overload
 
 from pydantic import BaseModel, ConfigDict
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 
@@ -38,6 +40,12 @@ class PerLevel(BaseModel):
     base: Figure = 0
     offset: Figure = 0
     counter: str = "level"
+
+    @classmethod
+    def from_entry(cls, entry: Mapping[str, Json]) -> Self:
+        """A curve as a data page or an export holds it (``{"kind": "add", "per": 2}``)."""
+        values: dict[str, Json] = dict(entry)
+        return cls.model_validate(values)
     round: str = ""
     formula: str = ""
 

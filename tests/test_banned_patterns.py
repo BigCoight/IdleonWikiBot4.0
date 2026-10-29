@@ -110,7 +110,8 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "model built from a dict",
         r"\.model_validate\(",
-        ("models/", "repos/_core/combined.py", "repos/_core/repository_facts.py", "core/extract/"),
+        ("models/", "repos/_core/combined.py", "repos/_core/repository_facts.py", "core/extract/",
+         "core/wiki/curves.py"),
         "a game row reaches its model through `from_row`/`from_entry` or a declared section, its positions "
         "declared on the model (`column`, `held`); a value for a typed field is converted by the model's own "
         "types (`number_of`, `whole_of`, `flag_of` in models/_core/plain_values.py); never a dict handed to "

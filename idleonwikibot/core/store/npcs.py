@@ -221,7 +221,7 @@ def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
     records, refused = read_facts(parse(source), source, (FRAME_RULES,))
     if FRAME_RULES.name not in records:
         return None, refused.get(FRAME_RULES.name, "not read")
-    return FrameRules.model_validate(records[FRAME_RULES.name]), ""
+    return FRAME_RULES.validate(records[FRAME_RULES.name]), ""
 
 
 def _write_one(

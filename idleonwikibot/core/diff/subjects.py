@@ -355,6 +355,6 @@ def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None
     if make is None:
         return None
     try:
-        return make(model.model_validate(value), names)
+        return make(model.from_entry(value), names)
     except ValidationError:
         return None
