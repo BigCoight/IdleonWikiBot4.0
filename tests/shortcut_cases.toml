@@ -1093,18 +1093,12 @@
 "raw section" = 1
 
 ["raw sections"."core/coverage/not_yet_read.py"]
-"raw section" = 2
-
-["raw sections"."core/save/state.py"]
 "raw section" = 1
 
 ["raw sections"."core/tools/reports/unread_sections.py"]
 "raw section" = 1
 
 ["raw sections"."repos/_core/repository_sections.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/gem_shop/limited_specials_history_repo.py"]
 "raw section" = 1
 
 ["repository text"."repos/account/gem_shop/limited_specials_history_repo.py"]

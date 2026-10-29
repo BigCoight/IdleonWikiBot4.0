@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.plain_values import PlainValues
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -61,3 +62,17 @@ class LimitedSpecialsPeriod(Model):
         return f"{self.first}-{self.last}: " + ", ".join(
             str(one.name) for one in self.offers
         )
+
+
+class GemShopGrid(PlainValues):
+    """The gem shop's grid (``MTXinfo``) as the game ships it: groups of lists of slots, each a row of text."""
+
+    values: list[list[list[list[str]]]]
+
+
+class LineupSlot(Model):
+    """One slot a Limited Specials lineup sells: its place in the panel, counting from one, and the shop's
+    row as written, read by ``GemShopItem.from_row``."""
+
+    slot: int
+    row: list[str]

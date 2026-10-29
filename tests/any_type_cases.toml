@@ -766,8 +766,8 @@
 "misc" = 44
 
 ["idleonwikibot/core/save/state.py"]
-"explicit-any" = 11
-"misc" = 55
+"explicit-any" = 8
+"misc" = 33
 
 ["idleonwikibot/core/server/auth.py"]
 "misc" = 17
@@ -844,7 +844,7 @@
 
 ["idleonwikibot/core/store/history.py"]
 "explicit-any" = 11
-"misc" = 147
+"misc" = 141
 "var-annotated" = 1
 
 ["idleonwikibot/core/store/images.py"]
@@ -855,8 +855,7 @@
 "misc" = 1
 
 ["idleonwikibot/core/store/limited_specials.py"]
-"explicit-any" = 3
-"misc" = 23
+"misc" = 6
 
 ["idleonwikibot/core/store/new.py"]
 "explicit-any" = 2
@@ -2184,9 +2183,6 @@
 
 ["idleonwikibot/models/account/gem_shop/gem_shop_item.py"]
 "explicit-any" = 1
-
-["idleonwikibot/models/account/gem_shop/limited_specials_period.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/models/account/guild_bonuses/guild_bonus.py"]
 "explicit-any" = 1
@@ -3592,8 +3588,8 @@
 "var-annotated" = 1
 
 ["idleonwikibot/repos/account/gem_shop/limited_specials_history_repo.py"]
-"explicit-any" = 6
-"misc" = 50
+"explicit-any" = 2
+"misc" = 21
 
 ["idleonwikibot/repos/account/guild_bonuses/guild_giftbox_facts.py"]
 "misc" = 1
@@ -5187,7 +5183,7 @@
 
 ["tests/test_limited_specials_history.py"]
 "explicit-any" = 3
-"misc" = 63
+"misc" = 47
 
 ["tests/test_logic.py"]
 "explicit-any" = 6
@@ -5444,14 +5440,14 @@
 
 ["tests/test_save_evidence.py"]
 "explicit-any" = 2
-"misc" = 28
+"misc" = 26
 
 ["tests/test_save_slots.py"]
 "misc" = 24
 
 ["tests/test_save_state.py"]
-"explicit-any" = 2
-"misc" = 48
+"explicit-any" = 1
+"misc" = 30
 
 ["tests/test_scene_gates.py"]
 "explicit-any" = 3

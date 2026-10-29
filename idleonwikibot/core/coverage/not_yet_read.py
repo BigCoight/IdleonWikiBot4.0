@@ -32,8 +32,6 @@ from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
 from idleonwikibot.core.coverage.not_data import listed
 from idleonwikibot.core.coverage.structures import Structure, find_structures
-from idleonwikibot.core.extract.facts import FACTS_SECTION
-from idleonwikibot.core.extract.game_values import mapped
 from idleonwikibot.core.logic.handlers import (
     HANDLERS_FILE,
     find_handlers,
@@ -45,6 +43,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.models._core.rule_branches import RuleBranches
 from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
@@ -502,7 +501,7 @@ def _ruled_branches(version: Version) -> set[str]:
     found: set[str] = set()
     for record in version.fact_records().values():
         if isinstance(record, dict) and "block" in record and "rules" in record:
-            found |= {f"{record['block']}.{key}" for key in mapped(record["rules"], f"{FACTS_SECTION} {record['block']}")}
+            found |= {f"{record['block']}.{key}" for key in RuleBranches.from_entry(record).rules}
     return found
 
 

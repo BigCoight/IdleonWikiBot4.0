@@ -19,19 +19,14 @@ from idleonwikibot.core.save.evidence import (
     words,
 )
 from idleonwikibot.core.save.state import SaveState
+from idleonwikibot.models._core.save_key import SaveKey
 
 
 def save(values: dict[str, Any]) -> SaveState:
     return SaveState(
         dict(values),
         [
-            {
-                "key": key,
-                "attribute": key,
-                "path": "",
-                "kind": "addSaveEntryList",
-                "suffix": "",
-            }
+            SaveKey(key=key, attribute=key, path="", kind="addSaveEntryList", suffix="")
             for key in values
         ],
     )

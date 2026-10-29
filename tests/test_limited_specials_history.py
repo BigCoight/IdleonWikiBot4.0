@@ -15,7 +15,7 @@ from idleonwikibot.core.store import published as published_module
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import capture
 from idleonwikibot.core.store.entry import VersionEntry
-from idleonwikibot.core.store.limited_specials import lineup
+from idleonwikibot.core.store.limited_specials import lineup, recorded
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.gem_shop.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
@@ -50,7 +50,7 @@ def test_a_lineup_keeps_only_the_slots_the_shop_sells() -> None:
         )
     )
     assert found is not None
-    assert [(one["slot"], one["row"][1]) for one in found] == [
+    assert [(one.slot, one.row[1]) for one in found] == [
         (1, "INSTA_OPERATION"),
         (3, "EQUINOX_PENGUINS"),
     ]
@@ -98,7 +98,7 @@ def _history(root: Path) -> None:
             "sha256": f"{index:02d}" * 32,
             "manifest": None,
             "published": when,
-            "lineup": lineup(mtx) or [],
+            "lineup": recorded(lineup(mtx)),
         }
         for index, (label, when, mtx) in enumerate(BUILDS)
     ]

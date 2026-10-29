@@ -680,7 +680,7 @@
 "core/naming/subjects/aligned.py" = 3
 "core/save/dating.py" = 3
 "core/save/evidence.py" = 5
-"core/save/state.py" = 10
+"core/save/state.py" = 7
 "core/server/firestore.py" = 5
 "core/server/leaderboards.py" = 7
 "core/server/record.py" = 8
@@ -694,7 +694,6 @@
 "core/store/fingerprint.py" = 2
 "core/store/history.py" = 12
 "core/store/images.py" = 4
-"core/store/limited_specials.py" = 4
 "core/store/new.py" = 3
 "core/store/report.py" = 3
 "core/store/sprites/find.py" = 5
@@ -802,7 +801,7 @@
 "repos/_core/repository_sections.py" = 2
 "repos/_core/rule_text.py" = 9
 "repos/_core/screen_fill.py" = 4
-"repos/account/gem_shop/limited_specials_history_repo.py" = 7
+"repos/account/gem_shop/limited_specials_history_repo.py" = 3
 "repos/account/pets/companion_food_facts.py" = 2
 "repos/account/upgrade_vault/vault_upgrade_repo.py" = 2
 "repos/cards/card_drop_chance_repo.py" = 2

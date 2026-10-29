@@ -13,7 +13,6 @@ import datetime as dt
 import json
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -22,6 +21,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.save import dating
 from idleonwikibot.core.save.state import SaveState, load_save
+from idleonwikibot.models._core.save_key import SaveKey
 from idleonwikibot.repos._core.version import Version
 
 SAVES = ["latest", "live-game-2026-01-11", "live-game-2025-10-26", "live-game-2025-08-23"]
@@ -33,14 +33,8 @@ def entry(
     path: str = "",
     kind: str = "addSaveEntryList",
     suffix: str = "",
-) -> dict[str, Any]:
-    return {
-        "key": key,
-        "attribute": attribute,
-        "path": path,
-        "kind": kind,
-        "suffix": suffix,
-    }
+) -> SaveKey:
+    return SaveKey(key=key, attribute=attribute, path=path, kind=kind, suffix=suffix)
 
 
 def test_a_literal_key_is_the_whole_attribute() -> None:

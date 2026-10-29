@@ -48,6 +48,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.models._core.save_key import SaveKey, SaveKeys
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: Serialisers whose value arrives as a JSON string rather than as JSON. The
@@ -152,7 +154,7 @@ class SaveState:
         entries: ``_savekeys.json`` for the build this save belongs to.
     """
 
-    def __init__(self, raw: dict[str, Any], entries: list[dict[str, Any]]) -> None:
+    def __init__(self, raw: dict[str, Any], entries: list[SaveKey]) -> None:
         self.raw = raw
         #: attribute -> the fragments of it the save carries.
         self.account: dict[str, list[Fragment]] = {}
@@ -164,7 +166,7 @@ class SaveState:
         # one win would invent a `PersonalValuesMap` member called `tStarSign`.
         # One consequence is deliberate: `PldTraps` is listed twice, under two
         # attribute names for the same data, and only the first placement stands.
-        for entry in sorted(entries, key=lambda one: -len(one["key"])):
+        for entry in sorted(entries, key=lambda one: -len(one.key)):
             self._place(entry, used)
         #: Keys the game's own table does not account for. Twelve of them are
         #: written by the server and by nothing in the bundle.
@@ -172,8 +174,8 @@ class SaveState:
 
     # -- placing ------------------------------------------------------
 
-    def _place(self, entry: dict[str, Any], used: set[str]) -> None:
-        key, path, suffix = entry["key"], entry["path"], entry["suffix"]
+    def _place(self, entry: SaveKey, used: set[str]) -> None:
+        key, path, suffix = entry.key, entry.path, entry.suffix
         if not suffix:
             if key in self.raw:
                 self._account(entry, key, _steps(path), used)
@@ -184,7 +186,7 @@ class SaveState:
             self._templated(entry, candidate, candidate[len(key) :], used)
 
     def _templated(
-        self, entry: dict[str, Any], key: str, rest: str, used: set[str]
+        self, entry: SaveKey, key: str, rest: str, used: set[str]
     ) -> None:
         """One key built by appending something to a prefix.
 
@@ -195,7 +197,7 @@ class SaveState:
         ``PV`` -> ``PVStatList_3`` does both at once, which is why the character
         is looked for after a token has been taken rather than instead of one.
         """
-        path = entry["path"]
+        path = entry.path
         wants = _MEMBER if _MEMBER in path else (_INDEX if _INDEX in path else "")
         reading = next(
             (
@@ -212,17 +214,17 @@ class SaveState:
         if who is None:
             self._account(entry, key, _steps(spot), used)
         else:
-            fragments = self.characters.setdefault(entry["attribute"], {}).setdefault(
+            fragments = self.characters.setdefault(entry.attribute, {}).setdefault(
                 who, []
             )
-            fragments.append(Fragment(_steps(spot), _decode(entry["kind"], self.raw[key]), key))
+            fragments.append(Fragment(_steps(spot), _decode(entry.kind, self.raw[key]), key))
             used.add(key)
 
     def _account(
-        self, entry: dict[str, Any], key: str, steps: tuple[int | str, ...], used: set[str]
+        self, entry: SaveKey, key: str, steps: tuple[int | str, ...], used: set[str]
     ) -> None:
-        value = _decode(entry["kind"], self.raw[key])
-        self.account.setdefault(entry["attribute"], []).append(Fragment(steps, value, key))
+        value = _decode(entry.kind, self.raw[key])
+        self.account.setdefault(entry.attribute, []).append(Fragment(steps, value, key))
         used.add(key)
 
     # -- reading ------------------------------------------------------
@@ -307,5 +309,4 @@ def load_save(path: Path, version: Version) -> SaveState:
             Pairing a save to a build is :mod:`save.dating`'s job, not this one's.
     """
     raw = json.loads(path.read_text(encoding="utf-8"))
-    entries = version.section_records("_savekeys")
-    return SaveState(raw, entries)
+    return SaveState(raw, value_of(version, SaveKeys, "_savekeys").values)
