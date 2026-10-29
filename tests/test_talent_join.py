@@ -51,12 +51,11 @@ def test_the_join_survives_the_underscores_both_tables_write(
     tmp_build: BuildVersion,
 ) -> None:
     # Two spellings break this join and both are silent. `TalentIconNames` says
-    # `FIST_OF_RAGE`, the move table says the same, and the move is keyed with
-    # spaces -- joining on the raw name matches 13 of the game's 93 instead of
-    # 92. And a talent's name reaches the join title-cased for display, so case
-    # has to level too.
-    assert move_key("FIST_OF_RAGE") == "FIST OF RAGE"
-    assert move_key("Fist Of Rage") == "FIST OF RAGE"
+    # `FIST_OF_RAGE` and the move table says the same; both reach the join spaced
+    # by the model layer (the move's `DisplayText` name, the talent's title-cased
+    # one), and joining on the raw name matches 13 of the game's 93 instead of 92.
+    # A talent's name is title-cased for display, so case has to level too.
+    assert move_key("Fist Of Rage") == move_key("FIST OF RAGE") == "FIST OF RAGE"
     repo = talents(tmp_build, **{"scripts.CustomMaps": {"FIST_OF_RAGE": MOVE}})
     assert repo.require("0").active is not None
 

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures, Texts
 from idleonwikibot.models.talents.talent_book_library.talent_library_vip import (
     TalentLibraryVip,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -26,14 +28,15 @@ class TalentLibraryVipRepo(Repository[TalentLibraryVip]):
     """`RANDOlist[57]` with `TalentOrder[641 + i]`, keyed by the talent's name."""
 
     randolist: RandoListRepo
-    sections = ("TalentOrder", "TalentIconNames")
+    talent_order = Value(Figures, "TalentOrder")
+    icon_names = Value(Texts, "TalentIconNames")
     columns_from = "TalentOrder"
     place = Place("Talent Book Library")
 
     def build(self) -> None:
         thresholds = self.randolist.elements(THRESHOLDS)
-        order = self.section("TalentOrder")
-        names = self.section("TalentIconNames")
+        order = self.talent_order.values
+        names = self.icon_names.values
         for index, required in enumerate(thresholds[:BOOKS]):
             position = FIRST_TALENT + index
             if position >= len(order):

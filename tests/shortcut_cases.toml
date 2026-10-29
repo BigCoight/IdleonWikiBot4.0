@@ -1344,30 +1344,6 @@
 ["raw sections"."repos/plumbing/text/text_mark_readout_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/talents/active_talent_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/talents/family_bonuses/game_class_repo.py"]
-"raw section" = 5
-
-["raw sections"."repos/talents/talent_book_library/talent_book_code.py"]
-"raw section" = 1
-
-["raw sections"."repos/talents/talent_book_library/talent_book_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/talents/talent_book_library/talent_library_vip_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/talents/talent_detail_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/talents/talent_enhancement_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/talents/talent_tree_repo.py"]
-"raw section" = 2
-
 ["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]
 "raw section" = 1
 

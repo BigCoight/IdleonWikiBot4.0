@@ -2640,9 +2640,6 @@
 ["idleonwikibot/models/plumbing/text/text_mark_readout.py"]
 "explicit-any" = 2
 
-["idleonwikibot/models/talents/active_talent.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/talents/classes/class_drops.py"]
 "explicit-any" = 5
 "misc" = 2
@@ -2651,9 +2648,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/talents/family_bonuses/family_bonus_breakpoint.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/talents/family_bonuses/game_class.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/talents/talent.py"]
@@ -2673,9 +2667,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/talents/talent_cap_bubble.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/talents/talent_detail.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/talents/talent_enhancement.py"]
@@ -4051,48 +4042,27 @@
 "explicit-any" = 6
 "misc" = 83
 
-["idleonwikibot/repos/talents/active_talent_repo.py"]
-"explicit-any" = 1
-"misc" = 8
-
-["idleonwikibot/repos/talents/family_bonuses/game_class_repo.py"]
-"explicit-any" = 2
-"misc" = 35
-
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_code.py"]
-"explicit-any" = 4
-"misc" = 43
+"explicit-any" = 3
+"misc" = 16
 
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_levels.py"]
 "explicit-any" = 1
 "misc" = 7
 
-["idleonwikibot/repos/talents/talent_book_library/talent_book_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_sources.py"]
 "explicit-any" = 1
 "misc" = 5
-
-["idleonwikibot/repos/talents/talent_book_library/talent_library_vip_repo.py"]
-"misc" = 6
 
 ["idleonwikibot/repos/talents/talent_cap_bubble_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/talents/talent_detail_repo.py"]
 "explicit-any" = 4
-"misc" = 27
-
-["idleonwikibot/repos/talents/talent_enhancement_repo.py"]
-"explicit-any" = 2
-"misc" = 9
+"misc" = 12
 
 ["idleonwikibot/repos/talents/talent_total_bonus_facts.py"]
 "misc" = 2
-
-["idleonwikibot/repos/talents/talent_tree_repo.py"]
-"misc" = 8
 
 ["idleonwikibot/repos/world_1/anvil/anvil_point_cost_facts.py"]
 "misc" = 1

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures, GameTexts
+from idleonwikibot.models._core.types import shipped
 from idleonwikibot.models.talents.talent_tree import TalentTree
 from idleonwikibot.overrides.constants.talents import PER_CLASS, PER_SPECIAL, SPECIAL_TABS
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 
@@ -33,17 +36,18 @@ class TalentTreeRepo(Repository[TalentTree]):
     another tab are the price, and they are the reason this held ids before.
     """
 
-    sections = ("TalentOrder", "ClassNames")
+    talent_order = Value(Figures, "TalentOrder")
+    class_names = Value(GameTexts, "ClassNames")
     columns_from = "TalentOrder"
     place = Place("Talents")
 
     talents: TalentRepo
 
     def build(self) -> None:
-        order = self.section("TalentOrder")
+        order = [int(one) for one in self.talent_order.values]
         # The first entry of `ClassNames` is not a class: the game writes a `0`
         # there.
-        classes = [str(name) for name in self.section("ClassNames")[1:]]
+        classes = self.class_names.values[1:]
 
         wanted = len(classes) * PER_CLASS + SPECIAL_TABS * PER_SPECIAL
         if wanted != len(order):
@@ -60,10 +64,10 @@ class TalentTreeRepo(Repository[TalentTree]):
                 )
 
         for index, name in enumerate(classes):
-            if name == BLANK:
+            if shipped(name) == BLANK:
                 continue
             self._tab(
-                str(name).replace("_", " ").strip(),
+                name,
                 order[index * PER_CLASS : (index + 1) * PER_CLASS],
                 special=False,
             )

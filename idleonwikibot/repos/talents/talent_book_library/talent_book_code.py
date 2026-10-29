@@ -10,6 +10,7 @@ from idleonwikibot.facts.talents.talent_book_library.talent_book_conditions impo
 from idleonwikibot.facts.world_2.alchemy.liquid_shop_book_levels import (
     LIQUID_SHOP_BOOK_LEVELS,
 )
+from idleonwikibot.models._core.plain_values import Plain, Record
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
@@ -17,6 +18,7 @@ from idleonwikibot.models.talents.talent_book_library.talent_book import (
     book_level,
     book_slot,
 )
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.handler_sections import (
     RESOURCES_SECTION,
     SCENE_PREFIX,
@@ -121,10 +123,10 @@ class TalentBookCodeBooks:
                     )
                 )
 
-    def _grants(self) -> list[dict[str, Any]]:
+    def _grants(self) -> list[dict[str, Plain]]:
         if not self.version.has_section(GRANTS):
             return []
-        return [row for row in self.version.section_records(GRANTS) if row.get("item") == BOOK]
+        return [row.values for row in rows_of(self.version, Record, GRANTS).values() if row.values.get("item") == BOOK]
 
     def _code(self, found: dict[int, list[TalentBook]]) -> None:
         """Every book the game's own code hands over, named by what its handler is.
