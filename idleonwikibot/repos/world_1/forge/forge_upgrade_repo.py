@@ -36,7 +36,7 @@ class ForgeUpgradeRepo(Repository[ForgeUpgrade]):
             return
         for index, value in enumerate(levels):
             try:
-                upgrade = ForgeUpgrade.model_validate(
+                upgrade = ForgeUpgrade.from_entry(
                     {"index": index, "max_level": value}
                 )
             except ValueError as error:

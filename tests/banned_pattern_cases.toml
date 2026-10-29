@@ -1001,13 +1001,6 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"repos/world_1/anvil/anvil_point_cost_facts.py" = 1
-"repos/world_1/anvil/anvil_recipe_repo.py" = 1
-"repos/world_1/dungeons/dungeon_kill_facts.py" = 1
-"repos/world_1/dungeons/frog_chop_summon_facts.py" = 1
-"repos/world_1/dungeons/frog_part_facts.py" = 1
-"repos/world_1/dungeons/rng_items/dungeon_item_repo.py" = 1
-"repos/world_1/forge/forge_upgrade_repo.py" = 1
 "repos/world_3/atom_collider/atom_rules_facts.py" = 2
 "repos/world_3/pen_pals/pen_pals_bonus_repo.py" = 1
 "repos/world_4/rift/rift_construct_mastery_facts.py" = 1

@@ -76,18 +76,18 @@ class AnvilRecipeRepo(Repository[Recipe]):
             try:
                 # The level columns arrive as the strings the game wrote them
                 # as, so validation does the coercion rather than the caller.
-                recipe = Recipe.model_validate(
+                recipe = Recipe.from_entry(
                     {
                         "internal_name": names[index],
-                        "components": [
-                            component_for(part, quantity)
-                            for part, quantity in costs[index]
-                        ],
                         "level_req_to_craft": level[0],
                         "exp_given": level[1],
                         "craft_number": index + 1,
                         "tab": tab + 1,
-                    }
+                    },
+                    components=[
+                        component_for(part, quantity)
+                        for part, quantity in costs[index]
+                    ],
                 )
             except ValueError as error:
                 self.version.problem(f"recipe {names[index]!r}: {error}")

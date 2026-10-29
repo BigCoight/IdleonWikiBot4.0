@@ -21,7 +21,7 @@ class FrogPartFacts(Repository[FrogPart]):
             return
         for part in found.parts:
             try:
-                row = FrogPart.model_validate(part)
+                row = FrogPart.from_record(part)
             except ValueError as error:
                 self.version.problem(f"{FROG_CAULDRON.name} part {part.part}: {error}")
                 continue

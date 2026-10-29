@@ -39,7 +39,7 @@ class AnvilPointCostFacts(Repository[AnvilPointCost]):
                 total = None if rules is None or end is None else round(
                     sum(_cost(rules[COST], bought) for bought in range(int(start), int(end)))
                 )
-                cost = AnvilPointCost.model_validate(
+                cost = AnvilPointCost.from_entry(
                     {
                         "index": index,
                         "bought_from": start,

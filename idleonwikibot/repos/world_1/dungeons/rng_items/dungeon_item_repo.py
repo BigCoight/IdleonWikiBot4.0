@@ -57,7 +57,7 @@ class DungeonItemRepo(Repository[DungeonItem]):
                 continue
             unlocker = self._unlocker(key, unlocks)
             try:
-                item = DungeonItem.model_validate(
+                item = DungeonItem.from_entry(
                     {
                         "name": row[NAME],
                         "bonus": row[BONUS],
