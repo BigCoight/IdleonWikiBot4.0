@@ -30,7 +30,7 @@ LINEUP = ["170,0;170,0;170,0", "170,0;171,0;171,0", "172,1;173,1;173,1"]
 def _version(tmp_path: Path, days: list[dict[str, Any]] | None = None) -> Version:
     sections = tmp_path / "sections" / "1.00"
     sections.mkdir(parents=True)
-    companions = [[f"pet{n}", "", 0, 0, 0, 0, 0, 0] for n in range(174)]
+    companions = [[f"pet{n}", "", "0", "0", "0", "0", "0", "0"] for n in range(174)]
     (sections / "CompanionDB.json").write_text(json.dumps(companions), encoding="utf-8")
     reading = {"taken": "2026-10-14T06:11:46Z", "fields": {"S": 238, "RD": 114, "RR": LOOT, "RL": LINEUP}}
     (sections / f"{TOURNAMENT}.json").write_text(json.dumps(reading), encoding="utf-8")
@@ -51,7 +51,7 @@ def test_the_last_reading_gives_each_difficulty_s_loot_and_roster(tmp_path: Path
         (0, "pet170", 20), (1, "pet170", 15), (1, "pet172", 30),
         (2, "pet170", 10), (2, "pet172", 25), (2, "pet173", 50),
     ]
-    assert loot.get("2:pet173").raid_day == 114
+    assert loot.by_key["2:pet173"].raid_day == 114
     lineup = TournamentRaidLineupRepo.load(version)
     assert [(one.difficulty, one.companion_id, one.plus, one.count) for one in lineup.as_list] == [
         (0, "pet170", False, 3), (1, "pet170", False, 1), (1, "pet171", False, 2),
@@ -76,7 +76,7 @@ def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
         {"day": 244, "at": "2026-10-20T06:47:34Z", "season": "6", "eos": 1795000000, "r": [0, 16, 70]},
     ]
     seasons = TournamentSeasonRepo.load(_version(tmp_path, days))
-    five, six = seasons.get("5"), seasons.get("6")
+    five, six = seasons.by_key["5"], seasons.by_key["6"]
     assert (five.start, five.end, five.first_day, five.last_day) == (None, "2026-10-18T20:00:00Z", 238, 239)
     assert six.start == "2026-10-18T20:00:00Z"
     assert six.division_points == [0, 16, 70]

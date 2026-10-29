@@ -205,7 +205,7 @@ def _raid_board() -> dict[str, Any]:
 
 
 def _read(path: Path) -> list[dict[str, Any]]:
-    return leaderboards.read_lines(path.with_name(leaderboards.HISTORY))
+    return record.read_lines(path.with_name(leaderboards.HISTORY))
 
 
 def test_six_boards_are_read_and_a_changed_top_three_appends(tmp_path: Path) -> None:
@@ -288,7 +288,7 @@ def test_a_day_with_two_lines_keeps_the_last_in_the_repository(tmp_path: Path) -
     server_pass("ab" * 32, sections, 1, path.parent)
     found = LeaderboardHistoryRepo.load(Version("1.00", tmp_path / "sections"))
     assert sorted(found.by_key) == ["T0:7:1", "T0:7:2", "T0:7:3"]
-    first = found.get("T0:7:1")
+    first = found.by_key["T0:7:1"]
     assert (first.name, first.score, first.kind, first.index) == (
         "Ann",
         1000,
@@ -308,17 +308,17 @@ def test_the_repository_has_one_row_per_day_per_companion(tmp_path: Path) -> Non
     record.run(_credentials(tmp_path), path, Fake(_document(4, 100)), _now(18))
     sections = tmp_path / "sections" / "1.00"
     sections.mkdir(parents=True)
-    companions = [[f"pet{n}", "", 0, 0, 0, 0, 0, 0] for n in range(3)]
+    companions = [[f"pet{n}", "", "0", "0", "0", "0", "0", "0"] for n in range(3)]
     (sections / "CompanionDB.json").write_text(json.dumps(companions), encoding="utf-8")
     results = server_pass("ab" * 32, sections, 1, path.parent)
     assert [one.name for one in results] == [HISTORY_SECTION]
     found = TournamentShopHistoryRepo.load(Version("1.00", tmp_path / "sections"))
     assert sorted(found.by_key) == ["3:pet1", "3:pet2", "4:pet1", "4:pet2"]
-    assert found.get("3:pet1").discounted is True
-    assert found.get("4:pet1").discounted is False
-    assert found.get("3:pet1").base_price == 100
-    assert found.get("3:pet1").price == 90
-    assert found.get("3:pet1").updated == "2026-09-29T00:00:00Z"
+    assert found.by_key["3:pet1"].discounted is True
+    assert found.by_key["4:pet1"].discounted is False
+    assert found.by_key["3:pet1"].base_price == 100
+    assert found.by_key["3:pet1"].price == 90
+    assert found.by_key["3:pet1"].updated == "2026-09-29T00:00:00Z"
 
 
 # -- the workflow --------------------------------------------------------------

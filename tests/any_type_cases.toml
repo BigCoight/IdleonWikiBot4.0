@@ -2598,39 +2598,6 @@
 ["idleonwikibot/models/plumbing/rules/organic_labels.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/plumbing/server/leaderboard_history.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/server_var.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/server_var_reading.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_division_points.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_level_up.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_level_up_history.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_raid_lineup.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/plumbing/server/tournament_raid_loot.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/plumbing/server/tournament_season.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_shop_history.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/plumbing/server/tournament_shop_item.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/plumbing/text/display_name.py"]
 "explicit-any" = 1
 
@@ -3890,43 +3857,8 @@
 "explicit-any" = 1
 "misc" = 11
 
-["idleonwikibot/repos/plumbing/server/leaderboard_history_repo.py"]
-"explicit-any" = 1
-"misc" = 22
-
-["idleonwikibot/repos/plumbing/server/server_var_history_repo.py"]
-"misc" = 3
-
-["idleonwikibot/repos/plumbing/server/server_var_repo.py"]
-"misc" = 9
-
-["idleonwikibot/repos/plumbing/server/tournament_division_points_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/plumbing/server/tournament_level_up_history_repo.py"]
-"misc" = 18
-
-["idleonwikibot/repos/plumbing/server/tournament_level_up_repo.py"]
-"misc" = 8
-
-["idleonwikibot/repos/plumbing/server/tournament_raid_history_repo.py"]
-"explicit-any" = 1
-"misc" = 15
-
 ["idleonwikibot/repos/plumbing/server/tournament_raid_repo.py"]
-"explicit-any" = 4
-"misc" = 34
-
-["idleonwikibot/repos/plumbing/server/tournament_season_repo.py"]
-"explicit-any" = 1
-"misc" = 28
-
-["idleonwikibot/repos/plumbing/server/tournament_shop_history_repo.py"]
-"misc" = 16
-
-["idleonwikibot/repos/plumbing/server/tournament_shop_item_repo.py"]
-"explicit-any" = 2
-"misc" = 34
+"misc" = 1
 
 ["idleonwikibot/repos/plumbing/text/display_name_repo.py"]
 "explicit-any" = 1

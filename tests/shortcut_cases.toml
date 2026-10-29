@@ -1170,39 +1170,6 @@
 ["raw sections"."repos/plumbing/game_lists/rando_list_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/plumbing/server/leaderboard_history_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/plumbing/server/server_var_history_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/server_var_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/tournament_division_points_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/tournament_level_up_history_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/plumbing/server/tournament_level_up_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/tournament_raid_history_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/tournament_raid_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/plumbing/server/tournament_season_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/plumbing/server/tournament_shop_history_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/plumbing/server/tournament_shop_item_repo.py"]
-"raw section" = 2
-
 ["raw sections"."repos/plumbing/text/display_name_repo.py"]
 "raw section" = 3
 

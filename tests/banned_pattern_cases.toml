@@ -838,11 +838,6 @@
 "repos/plumbing/game_lists/game_attribute_repo.py" = 5
 "repos/plumbing/game_lists/rando_list_repo.py" = 3
 "repos/plumbing/rules/cost_rule_repo.py" = 2
-"repos/plumbing/server/leaderboard_history_repo.py" = 2
-"repos/plumbing/server/tournament_raid_history_repo.py" = 2
-"repos/plumbing/server/tournament_raid_repo.py" = 5
-"repos/plumbing/server/tournament_season_repo.py" = 2
-"repos/plumbing/server/tournament_shop_item_repo.py" = 6
 "repos/plumbing/text/display_name_repo.py" = 2
 "repos/plumbing/text/text_mark_cells.py" = 3
 "repos/plumbing/text/text_mark_readout_repo.py" = 9
