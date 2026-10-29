@@ -107,6 +107,15 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         (),
         "type the value where it is made; a cast hides a wrong type instead of fixing it",
     ),
+    (
+        "model built from a dict",
+        r"\.model_validate\(",
+        ("models/", "repos/_core/combined.py", "repos/_core/repository_facts.py", "core/extract/"),
+        "a game row reaches its model through `from_row`/`from_entry` or a declared section, its positions "
+        "declared on the model (`column`, `held`); a value for a typed field is converted by the model's own "
+        "types (`number_of`, `whole_of`, `flag_of` in models/_core/plain_values.py); never a dict handed to "
+        "`model_validate`, which hides a wrong type from the type checker",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.
