@@ -11,9 +11,9 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
-import tomllib
 from collections import Counter
 
+from idleonwikibot.core.tools.checks import held_counts
 from idleonwikibot.paths import REPO_ROOT
 
 #: The flags beyond ``strict`` that refuse ``Any`` in every form.
@@ -34,26 +34,9 @@ def counted(files: list[str]) -> Counter[tuple[str, str]]:
     return found
 
 
-def listed() -> dict[str, dict[str, int]]:
-    """Per file, per error code: today's counts."""
-    held: dict[str, dict[str, int]] = tomllib.loads(CASES.read_text(encoding="utf-8"))
-    return held
-
-
-def risen(files: list[str]) -> list[str]:
-    """Each file and error code whose count passed what is listed: one kind cannot pay for another."""
-    allowed = listed()
-    return [f"{path} [{code}]: {count} (listed {allowed.get(path, {}).get(code, 0)})"
-            for (path, code), count in sorted(counted(files).items()) if count > allowed.get(path, {}).get(code, 0)]
-
-
 def main() -> int:
     """Check the files named, or the whole package, against the list."""
-    files = sys.argv[1:] or ["idleonwikibot"]
-    wrong = risen(files)
-    for line in wrong:
-        print(f"Any where a type belongs: {line}", file=sys.stderr)
-    return 1 if wrong else 0
+    return held_counts.run(counted, CASES, "Any where a type belongs")
 
 
 if __name__ == "__main__":

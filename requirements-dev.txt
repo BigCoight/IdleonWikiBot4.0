@@ -4,6 +4,9 @@ pytest>=8.0
 mypy>=1.11
 ruff>=0.6
 
+# The checker Pylance runs, in strict mode ([tool.basedpyright] in pyproject.toml), so the IDE and the gate agree.
+basedpyright>=1.40
+
 # Runs the suite across every core. The fifth dependency and the second taken by
 # decision rather than by necessity. Parallelism is lossless where sampling is
 # not: it makes the same 2,182 assertions, so nothing stops being checked in

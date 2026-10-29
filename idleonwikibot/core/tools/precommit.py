@@ -63,7 +63,8 @@ def run() -> int:
     steps = [("guard suite", guard_command())]
     if files:
         steps = [("ruff", ["ruff", "check", *files]), ("mypy", ["mypy", *files]),
-                 ("Any types", ["idleonwikibot.core.tools.checks.any_types", *files])] + steps
+                 ("Any types", ["idleonwikibot.core.tools.checks.any_types", *files]),
+                 ("Pylance types", ["idleonwikibot.core.tools.checks.pyright_types", *files])] + steps
     return 0 if all(_step(label, command) for label, command in steps) else 1
 
 
