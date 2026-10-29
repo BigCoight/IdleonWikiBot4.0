@@ -1,8 +1,11 @@
 """The ``build()`` a shape generates, and the shape a generated ``build()`` has.
 
-Every preset of :mod:`.shapes` has one ``build()``, written here: the loops read
-the rows :func:`.shapes.rows` reads, ``from_row`` makes each one, and ``add``
-keys it by its place (``"0:3"``) or by a column. Numbers the layout depends on
+Every preset of :mod:`.shapes` has one ``build()``, written here. Flat rows, a map's entries and rows
+two levels down are a declared section (``rows = Section(Model, "Section")``, ``KeyedSection``,
+``GroupedSection``) the repository adds with ``add_rows`` or one loop, keyed by its place
+(``"0:3"``) or by a column; the base reads the rows into models. Groups, parallel lists, packed
+text and a single column, which no declared section reads, are read by loops over the section
+that ``from_row`` makes each row of. Numbers the layout depends on
 are module constants, as in every hand-written repository: ``ELEMENT`` (the
 section's element the rows sit in), ``GROUP`` (values per row) and ``COLUMNS``
 (the elements read as columns).
@@ -27,6 +30,8 @@ if TYPE_CHECKING:
 
 #: The import ``parallel`` builds read their columns through.
 IN_STEP_IMPORT = "from idleonwikibot.repos._core.entries import in_step"
+#: The declared sections a generated repository reads its rows through.
+DECLARED_KINDS = ("Section", "KeyedSection", "GroupedSection")
 
 
 @dataclass(slots=True)
@@ -40,12 +45,26 @@ class Build:
     attributes: list[str] = field(default_factory=list)
     #: ``def build(self) -> None:`` and its body, indented as a method.
     method: list[str] = field(default_factory=list)
+    #: Whether the rows are a declared section, which names the section the repository reads.
+    declares: bool = False
 
 
 def build(labels: TableLabels) -> Build:
     """The parts of the repository module that read ``labels.shape``."""
     shape = labels.shape
     made = Build()
+    declared = _declared(labels)
+    if declared is not None:
+        kind, arguments, body = declared
+        made.declares = True
+        made.imports.append(f"from idleonwikibot.repos._core.declared_sections import {kind}")
+        if shape.element is not None:
+            made.constants.append(f"ELEMENT = {shape.element}")
+        made.attributes.append(f"    rows = {kind}({labels.name}, {json.dumps(labels.section)}{arguments})")
+        if shape.preset == "flat" and shape.element is not None:
+            made.attributes.append(f"    row_path = (ELEMENT, {json.dumps(shape.separator)})")
+        made.method = ["    def build(self) -> None:", *body]
+        return made
     source = "self.section()"
     if shape.element is not None:
         made.constants.append(f"ELEMENT = {shape.element}")
@@ -67,6 +86,27 @@ def build(labels: TableLabels) -> Build:
     else:
         made.method = head + _flat(labels, source)
     return made
+
+
+def _declared(labels: TableLabels) -> tuple[str, str, list[str]] | None:
+    """The declared section's kind, its arguments after the section's name, and the ``build()`` body;
+    None for a shape no declared section reads."""
+    shape = labels.shape
+    entry = ", entry=ELEMENT" if shape.element is not None else ""
+    key = f", key={json.dumps(labels.key)}" if labels.key else ""
+    if shape.preset == "flat" and not shape.separator and not shape.single:
+        return "Section", entry, [f"        self.add_rows(self.rows{key})"]
+    if shape.preset == "dict":
+        return "KeyedSection", f"{entry}, position={json.dumps(shape.levels[0])}", [f"        self.add_rows(self.rows{key})"]
+    if shape.preset == "nested" and len(shape.levels) == 2:
+        outer, inner = shape.levels
+        added = f"str(row.{labels.key})" if labels.key else 'f"{group.position}:{index}"'
+        return "GroupedSection", f"{entry}, group={json.dumps(outer)}, position={json.dumps(inner)}", [
+            "        for group in self.rows:",
+            "            for index, row in group.rows.items():",
+            f"                self.add({added}, row)",
+        ]
+    return None
 
 
 def _cells(shape: Shape) -> str:
@@ -146,17 +186,76 @@ def _parallel(labels: TableLabels) -> list[str]:
 def recover(module: ast.Module, method: ast.FunctionDef, labels: TableLabels) -> TableLabels | None:
     """``labels`` with the shape and key ``method`` was generated from; None if hand-written."""
     constants = _constants(module)
-    candidate = _candidate(method, constants)
+    declaration = _declaration(module)
+    candidate = _from_declaration(declaration, method, constants) if declaration else _candidate(method, constants)
     if candidate is None:
         return None
     shape, key = candidate
     wanted = replace(labels, shape=shape, key=key)
-    written = ast.parse("class _:\n" + "\n".join(build(wanted).method)).body[0]
+    made = build(wanted)
+    written = ast.parse("class _:\n" + "\n".join([*made.attributes, *made.method])).body[0]
     assert isinstance(written, ast.ClassDef)
-    same = ast.dump(written.body[0], include_attributes=False) == ast.dump(
+    same = ast.dump(written.body[-1], include_attributes=False) == ast.dump(
         _bare(method), include_attributes=False
     )
+    if declaration is not None:
+        same = same and ast.dump(written.body[0], include_attributes=False) == ast.dump(
+            declaration, include_attributes=False
+        )
     return wanted if same else None
+
+
+def _declaration(module: ast.Module) -> ast.Assign | None:
+    """The ``rows = Section(...)`` (or ``KeyedSection``, ``GroupedSection``) a generated repository declares."""
+    for node in ast.walk(module):
+        if (isinstance(node, ast.Assign) and [ast.unparse(one) for one in node.targets] == ["rows"]
+                and isinstance(node.value, ast.Call) and ast.unparse(node.value.func) in DECLARED_KINDS):
+            return node
+    return None
+
+
+def _from_declaration(
+    declaration: ast.Assign, method: ast.FunctionDef, constants: dict[str, object],
+) -> tuple[Shape, str] | None:
+    """The shape a declared section's arguments name, and the key its ``build()`` adds rows by."""
+    if not isinstance(declaration.value, ast.Call):
+        return None
+    kind = ast.unparse(declaration.value.func)
+    named = {one.arg: one.value for one in declaration.value.keywords if one.arg}
+    entry = named.get("entry")
+    element = constants.get("ELEMENT") if entry is not None and ast.unparse(entry) == "ELEMENT" else None
+    shape = Shape(element=element if isinstance(element, int) else None)
+    if kind == "KeyedSection" and "position" in named:
+        shape.preset, shape.levels = "dict", [written_text(named["position"])]
+    elif kind == "GroupedSection" and {"group", "position"} <= set(named):
+        shape.preset = "nested"
+        shape.levels = [written_text(named["group"]), written_text(named["position"])]
+    elif kind != "Section":
+        return None
+    return shape, _added_key(method)
+
+
+def written_text(node: ast.expr) -> str:
+    """A string literal's text as the source writes it (``"name"`` is ``name``)."""
+    return ast.unparse(node).strip("'\"")
+
+
+def rows_key(statement: ast.Expr) -> str | None:
+    """The key a lone ``self.add_rows(self.rows, key=...)`` adds rows by; ``""`` for the place; None for any other statement."""
+    call = statement.value
+    if not isinstance(call, ast.Call) or ast.unparse(call.func) != "self.add_rows" or len(call.args) != 1:
+        return None
+    given = next((one.value for one in call.keywords if one.arg == "key"), None)
+    return "" if given is None else written_text(given)
+
+
+def _added_key(method: ast.FunctionDef) -> str:
+    """The column a declared build adds rows by: ``add_rows``'s ``key``, or ``add``'s ``str(row.<key>)``."""
+    for node in ast.walk(method):
+        if isinstance(node, ast.Call) and ast.unparse(node.func) == "self.add_rows":
+            given = next((one.value for one in node.keywords if one.arg == "key"), None)
+            return written_text(given) if given is not None else ""
+    return _key(method)
 
 
 def _bare(method: ast.FunctionDef) -> ast.FunctionDef:
@@ -248,4 +347,4 @@ def _key(method: ast.FunctionDef) -> str:
     return ""
 
 
-__all__ = ["IN_STEP_IMPORT", "Build", "build", "recover"]
+__all__ = ["IN_STEP_IMPORT", "Build", "build", "recover", "rows_key", "written_text"]

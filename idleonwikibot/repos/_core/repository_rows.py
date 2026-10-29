@@ -84,7 +84,7 @@ class _Rows[T: Model]:
         self._by_key[key] = value
         self._items.append(value)
 
-    def add_rows(self, rows: Mapping[int, T], key: str | None = None) -> None:
+    def add_rows(self, rows: Mapping[int, T] | Mapping[str, T], key: str | None = None) -> None:
         """Record a declared section's rows, each under its field ``key``, or under its position where none is named."""
         for index, row in rows.items():
             self.add(str(index) if key is None else str(field_value(row, key)), row)

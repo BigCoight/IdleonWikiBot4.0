@@ -209,6 +209,8 @@ def _comment_above(lines: list[str], lineno: int) -> tuple[int, list[str]]:
 
 def _generated_key(build: ast.FunctionDef, model: str) -> str | None:
     """The field the generated ``build()`` keys on; ``""`` for the index; None if hand-written."""
+    if len(build.body) == 1 and isinstance(build.body[0], ast.Expr):
+        return builds.rows_key(build.body[0])
     if len(build.body) != 1 or not isinstance(build.body[0], ast.For):
         return None
     loop = build.body[0]

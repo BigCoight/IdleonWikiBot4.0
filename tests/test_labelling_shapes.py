@@ -266,7 +266,9 @@ def test_reopening_finds_the_shape_a_build_was_generated_from(shape: Shape) -> N
 
 
 def test_a_hand_edited_build_is_not_taken_for_a_generated_one() -> None:
-    source = render.repository_source(_hint_labels()).replace("in_world", "worlds")
+    written = render.repository_source(_hint_labels())
+    source = written.replace('f"{group.position}:{index}"', 'f"{group.position}-{index}"')
+    assert source != written
     module = ast.parse(source)
     method = next(node for node in ast.walk(module) if isinstance(node, ast.FunctionDef))
     assert builds.recover(module, method, _hint_labels(Shape())) is None
