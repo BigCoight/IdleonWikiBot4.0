@@ -416,7 +416,6 @@
 "models/items/det_drops.py" = 1
 "models/items/stamp_item.py" = 1
 "repos/_core/code_rules.py" = 1
-"repos/_core/drop_tables.py" = 1
 "repos/_core/history_runs.py" = 1
 "repos/_core/screen_fill.py" = 1
 "repos/account/gem_shop/limited_specials_history_repo.py" = 1
@@ -791,7 +790,6 @@
 "models/world_1/statues/statue.py" = 2
 "models/world_5/the_caverns/building.py" = 2
 "repos/_core/base.py" = 2
-"repos/_core/bonusmap/base.py" = 3
 "repos/_core/history_runs.py" = 5
 "repos/_core/misc/upgrades/base.py" = 3
 "repos/_core/never_shown.py" = 2
@@ -804,7 +802,6 @@
 "repos/_core/renamed.py" = 10
 "repos/_core/repository_sections.py" = 2
 "repos/_core/rule_text.py" = 9
-"repos/_core/rules_repository.py" = 3
 "repos/_core/screen_fill.py" = 4
 "repos/account/gem_shop/limited_specials_history_repo.py" = 7
 "repos/account/pets/companion_food_facts.py" = 2

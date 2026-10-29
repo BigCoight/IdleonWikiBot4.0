@@ -3498,10 +3498,6 @@
 "misc" = 49
 "unreachable" = 4
 
-["idleonwikibot/repos/_core/bonusmap/base.py"]
-"explicit-any" = 2
-"misc" = 16
-
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 7
 
@@ -3517,7 +3513,7 @@
 
 ["idleonwikibot/repos/_core/misc/upgrades/base.py"]
 "explicit-any" = 2
-"misc" = 8
+"misc" = 2
 
 ["idleonwikibot/repos/_core/never_shown.py"]
 "explicit-any" = 1
@@ -3528,7 +3524,7 @@
 
 ["idleonwikibot/repos/_core/overrides/bonuses.py"]
 "explicit-any" = 1
-"misc" = 31
+"misc" = 25
 
 ["idleonwikibot/repos/_core/overrides/layout.py"]
 "misc" = 27
@@ -3571,19 +3567,15 @@
 
 ["idleonwikibot/repos/_core/renamed.py"]
 "explicit-any" = 9
-"misc" = 52
+"misc" = 51
 
 ["idleonwikibot/repos/_core/repository_sections.py"]
 "explicit-any" = 1
-"misc" = 2
+"misc" = 1
 
 ["idleonwikibot/repos/_core/rule_text.py"]
 "explicit-any" = 8
 "misc" = 41
-
-["idleonwikibot/repos/_core/rules_repository.py"]
-"explicit-any" = 2
-"misc" = 3
 
 ["idleonwikibot/repos/_core/screen_fill.py"]
 "explicit-any" = 3
@@ -5141,12 +5133,8 @@
 "misc" = 30
 
 ["tests/test_item_source_repo.py"]
-"arg-type" = 2
-"call-overload" = 2
 "explicit-any" = 10
-"index" = 4
-"misc" = 124
-"union-attr" = 16
+"misc" = 120
 
 ["tests/test_jelly_operator.py"]
 "explicit-any" = 12

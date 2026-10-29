@@ -25,9 +25,6 @@ from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
 from idleonwikibot.repos._core.version import Version
 
-#: The build's scene list, as the extract writes it.
-SCENES = "_scenes"
-
 #: The save-container verdict for an attribute the game recomputes rather than saves.
 CACHE = "cache"
 
@@ -49,7 +46,7 @@ def environment(repository: ReadsFacts, slots: Mapping[str, int] | None = None) 
     """
     version = repository.version
     updates = repository.fact(ONE_TIME_UPDATES)
-    scenes = [str(scene["name"]) for scene in version.section_records(SCENES)] if version.has_section(SCENES) else []
+    scenes = list(version.scene_names().values())
     build = Build(
         section=version.section_read_by_rules,
         scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),

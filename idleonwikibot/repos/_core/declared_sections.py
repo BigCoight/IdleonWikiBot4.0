@@ -24,7 +24,7 @@ counted from ``start``; ``group="tier"`` puts a grouped row's group position int
 - :class:`Entries`: several entries of a ragged section, in the order named, or ``None`` where the
   section stops short of one.
 - :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`Section` reads them;
-  :func:`keyed_rows_of` the same for a map section; :func:`value_of` a section whole, by a name held in data.
+  :func:`keyed_rows_of` the same for a map section; :func:`value_of` a section whole, by a name held in data; :func:`entry_of` one entry, for a base class.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
   entry, as one model; a list of plain values is a
   :class:`~idleonwikibot.models._core.plain_values.PlainValues` (``Texts``, ``Numbers``).
@@ -306,6 +306,12 @@ def value_of[M: Model](version: Version, model: type[M], name: str) -> M:
     """``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads
     sections named in data rather than declared (each still lists the sections it reads)."""
     return Value(model, name).__get__(_Build(version), _Build)
+
+
+def entry_of[M: Model](version: Version, model: type[M], name: str, entry: int) -> M | None:
+    """Entry ``entry`` of ``name`` as ``model``, as a declared :class:`OptionalValue` reads it: ``None`` where
+    the section stops short of it. For a base class whose subclasses name the entries they read."""
+    return OptionalValue(model, name, entry).__get__(_Build(version), _Build)
 
 
 def declared_sections(owner: type) -> list[tuple[str, bool]]:

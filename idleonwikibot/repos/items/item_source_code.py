@@ -8,9 +8,7 @@ from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.repos._core.handler_sections import (
-    RESOURCES_SECTION,
     SCENE_PREFIX,
-    SCENES_SECTION,
 )
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos.items import rewards
@@ -25,7 +23,7 @@ class ItemSourceCodeRoutes:
     """The sources the game's code names: the handlers that grant an item, and the maps and worlds they run in."""
 
     if TYPE_CHECKING:
-        def _table(self, section: str) -> dict[int, str]: ...
+        def _actor_names(self) -> dict[int, str]: ...
         code: ItemCodeGrantRepo
         maps: MapRepo
         version: Version
@@ -63,10 +61,10 @@ class ItemSourceCodeRoutes:
         evidence, so an entry whose evidence no longer matches is describing
         something else: it is dropped with a problem recorded, never carried.
         Where the table is absent there is nothing to check against and the entry
-        stands, for the reason :meth:`_table` gives.
+        stands, for the reason :meth:`_actor_names` gives.
         """
-        actors = self._table(RESOURCES_SECTION)
-        scenes = self._table(SCENES_SECTION)
+        actors = self._actor_names()
+        scenes = self.version.scene_names()
         resolved: dict[str, tuple[str, SourceNamedBy]] = {}
         for one in code_grant_names().values():
             table = scenes if one.handler.startswith(SCENE_PREFIX) else actors

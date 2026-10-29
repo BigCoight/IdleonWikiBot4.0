@@ -41,13 +41,10 @@ from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo, _unique
 
 
 class _Version:
-    """A build, as much of one as the naming routes here ever touch.
+    """A build, as much of one as the naming routes touch: ``sections`` holds the numbered tables the handler
+    route checks against; empty is a capture with no packed asset blob, where a written entry stands."""
 
-    ``sections`` holds the numbered tables the handler route checks its evidence
-    against. Leaving it empty is the case of a capture with no packed asset blob,
-    where there is nothing to check and a written entry stands.
-    """
-
+    version = "1.00"
     def __init__(self, sections: dict[str, list[dict[str, Any]]] | None = None) -> None:
         self.sections = sections or {}
         self.problems: list[str] = []
@@ -60,6 +57,9 @@ class _Version:
 
     def problem(self, message: str) -> None:
         self.problems.append(message)
+
+    def scene_names(self) -> dict[int, str]:
+        return {int(row["id"]): str(row["name"]) for row in self.sections.get("_scenes", [])}
 
 
 class _Rows:
@@ -553,7 +553,7 @@ def test_an_entry_whose_evidence_moved_is_dropped_and_reported() -> None:
     # names something else -- so it is refused and said out loud, rather than
     # quietly putting "Killing a monster" on whatever now sits at that id.
     repo = _repo()
-    version = _Version({"_resources": [{"id": 1, "name": "SomethingElse"}]})
+    version = _Version({"_resources": [{"id": 1, "kind": 1, "name": "SomethingElse"}]})
     repo.version = version  # type: ignore[assignment]
     found = _DefaultDict()
     repo._code(found)

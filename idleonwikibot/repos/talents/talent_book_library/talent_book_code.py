@@ -20,9 +20,7 @@ from idleonwikibot.models.talents.talent_book_library.talent_book import (
 )
 from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.handler_sections import (
-    RESOURCES_SECTION,
     SCENE_PREFIX,
-    SCENES_SECTION,
 )
 from idleonwikibot.repos._core.overrides import code_grant_names
 
@@ -53,7 +51,7 @@ class TalentBookCodeBooks:
 
     if TYPE_CHECKING:
         def _monster(self, reference: str) -> tuple[str, SourceNamedBy]: ...
-        def _table(self, section: str) -> dict[int, str]: ...
+        def _actor_names(self) -> dict[int, str]: ...
         def _talent(self, slot: int | None) -> int | None: ...
         def fact[M: BaseModel](self, fact: Fact[M]) -> M | None: ...
         flurbo: DungeonFlurboShopRepo | None
@@ -228,8 +226,8 @@ class TalentBookCodeBooks:
 
     def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
         """Every code handler a person or a map names, as `ItemSourceRepo` reads them."""
-        actors = self._table(RESOURCES_SECTION)
-        scenes = self._table(SCENES_SECTION)
+        actors = self._actor_names()
+        scenes = self.version.scene_names()
         resolved: dict[str, tuple[str, SourceNamedBy]] = {}
         for one in code_grant_names().values():
             table = scenes if one.handler.startswith(SCENE_PREFIX) else actors

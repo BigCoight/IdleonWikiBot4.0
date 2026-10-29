@@ -1134,22 +1134,7 @@
 ["raw sections"."core/wiki/override_claims.py"]
 "raw section" = 4
 
-["raw sections"."repos/_core/bonusmap/base.py"]
-"raw section" = 1
-
-["raw sections"."repos/_core/drop_tables.py"]
-"raw section" = 3
-
-["raw sections"."repos/_core/misc/upgrades/base.py"]
-"raw section" = 1
-
 ["raw sections"."repos/_core/repository_sections.py"]
-"raw section" = 1
-
-["raw sections"."repos/_core/rule_runs.py"]
-"raw section" = 1
-
-["raw sections"."repos/_core/rules_repository.py"]
 "raw section" = 1
 
 ["raw sections"."repos/account/gem_shop/limited_specials_history_repo.py"]
