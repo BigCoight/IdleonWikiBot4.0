@@ -259,7 +259,7 @@ def test_reopening_finds_the_shape_a_build_was_generated_from(shape: Shape) -> N
     labels = _hint_labels(shape)
     source = render.repository_source(labels)
     module = ast.parse(source)
-    method = next(node for node in ast.walk(module) if isinstance(node, ast.FunctionDef))
+    method = next((node for node in ast.walk(module) if isinstance(node, ast.FunctionDef)), None)
     found = builds.recover(module, method, _hint_labels(Shape()))
     assert found is not None
     assert (found.shape, found.key) == (shape, "")

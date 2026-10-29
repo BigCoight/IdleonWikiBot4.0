@@ -4,17 +4,18 @@ from __future__ import annotations
 
 import ast
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from idleonwikibot.core.logic.handlers import HANDLERS_FILE
 from idleonwikibot.core.tools.labelling import render
+from idleonwikibot.core.tools.labelling.builds import recover
 from idleonwikibot.core.tools.labelling.evidence import (
     column_readers,
     links,
     section_evidence,
     suggest,
 )
-from idleonwikibot.core.tools.labelling.existing import _generated_key
 from idleonwikibot.core.tools.labelling.labels import (
     ColumnLabel,
     NeverShownLabel,
@@ -134,8 +135,10 @@ def test_an_item_link_needs_its_route() -> None:
 def test_the_rendered_repository_has_the_shape_reopening_recognises() -> None:
     labels = _labels()
     tree = ast.parse(render.repository_source(labels))
-    build = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef))
-    assert _generated_key(build, labels.name) == "code"
+    assert not any(isinstance(node, ast.FunctionDef) for node in ast.walk(tree))
+    found = recover(tree, None, replace(labels, key=""))
+    assert found is not None
+    assert found.key == "code"
 
 
 def test_the_rendered_model_reads_rows_as_labelled() -> None:

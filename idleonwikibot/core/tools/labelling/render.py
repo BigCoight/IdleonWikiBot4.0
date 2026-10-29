@@ -127,8 +127,7 @@ def repository_source(labels: TableLabels) -> str:
         f'    place = Place("{labels.system}")',
         *made.attributes,
         *never_shown_block(labels),
-        "",
-        *made.method,
+        *(["", *made.method] if made.method else []),
     ]
     constants = "\n".join(made.constants) + "\n\n\n" if made.constants else ""
     return (

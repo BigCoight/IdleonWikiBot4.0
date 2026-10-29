@@ -127,7 +127,7 @@ def open_repository(repo_class: type[AnyRepository]) -> Opened:
             NeverShownLabel(one.field, one.value, one.reason) for one in repo_class.never_shown
         ],
     )
-    written = builds.recover(tree, build, labels) if build is not None else None
+    written = builds.recover(tree, build, labels)
     key = _generated_key(build, model.__name__) if build is not None and written is None else None
     if written is not None:
         labels = written
@@ -209,8 +209,6 @@ def _comment_above(lines: list[str], lineno: int) -> tuple[int, list[str]]:
 
 def _generated_key(build: ast.FunctionDef, model: str) -> str | None:
     """The field the generated ``build()`` keys on; ``""`` for the index; None if hand-written."""
-    if len(build.body) == 1 and isinstance(build.body[0], ast.Expr):
-        return builds.rows_key(build.body[0])
     if len(build.body) != 1 or not isinstance(build.body[0], ast.For):
         return None
     loop = build.body[0]
@@ -386,10 +384,10 @@ def _key_edit(tree: ast.ClassDef, lines: list[str], key: str) -> Edit:
 
 
 def _build_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:
-    """The whole generated ``build()``, written again for ``wanted``'s key."""
-    method = next(
-        one for one in tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"
-    )
+    """The generated ``build()``, or a build-less repository's ``row_key``, written again for ``wanted``'s key."""
+    method = next((one for one in tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"), None)
+    if method is None:
+        return Edit(*builds.key_lines(tree, wanted.key))
     text = "\n".join(builds.build(wanted).method)
     return Edit(method.lineno, method.end_lineno or method.lineno, text)
 
