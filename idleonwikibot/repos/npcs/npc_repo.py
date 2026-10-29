@@ -16,13 +16,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.game_values import listed, records
 from idleonwikibot.models._core.common.component import Component, reward_kind
+from idleonwikibot.models.general.maps.map_file import MapFiles
 from idleonwikibot.models.npcs.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.overrides.constants.npcs import REQUIREMENT_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
@@ -37,12 +38,6 @@ QUEST_KINDS = frozenset({"addLine_Custom", "addLine_ItemsAndSpaceRequired"})
 
 #: A custom requirement is four values: what it says, the target, how it
 #: compares, and where it starts.
-
-#: The decoded map files, one entry per map the game ships. Read by name rather
-#: than through `MapLayoutRepo`, which cannot be built for a capture extracted
-#: before the map reader existed: an NPC's dialogue must not stop arriving
-#: because a section a later patch added is missing.
-MAPS_SECTION = "_maps"
 
 #: What the resource table calls the actor type every NPC is drawn as. The
 #: type's own name is the whole claim -- an id is a number a rebuild can move,
@@ -60,6 +55,10 @@ class NpcRepo(Repository[Npc]):
 
     sections = ("scripts.DialogueDefinitions", "scripts.DialogueDefinitions2")
     place = Place("NPCs")
+    #: The decoded map files, read here rather than through `MapLayoutRepo`, which cannot be built for a
+    #: capture extracted before the map reader existed: an NPC's dialogue must not stop arriving because a
+    #: section a later patch added is missing.
+    map_files = OptionalValue(MapFiles, "_maps")
 
     heads: NpcHeadRepo
     account_wide: AccountWideQuestRepo
@@ -129,23 +128,17 @@ class NpcRepo(Repository[Npc]):
         costs this half of the answer and reports nothing: a section a later
         patch added is not a fault in an earlier build.
         """
-        if not self.version.has_section(MAPS_SECTION):
-            return {}
-        payload = self.version.section(MAPS_SECTION)
-        if not isinstance(payload, dict):
-            self.version.problem(
-                f"{MAPS_SECTION} is not the object this expects, so no NPC "
-                f"could be placed by a map's own actors"
-            )
+        files = self.map_files
+        if files is None:
             return {}
         found: dict[str, list[str]] = {}
-        for row in records(payload.get("maps") or [], f"{MAPS_SECTION} maps"):
-            where = str(row["name"])
-            for actor in records(row.get("actors") or [], f"{MAPS_SECTION} {where} actors"):
-                if actor.get("typeName") != NPC_ACTOR:
+        for row in files.maps:
+            where = row.name
+            for actor in row.actors:
+                if actor.type_name != NPC_ACTOR:
                     continue
-                for who in listed(actor.get("animationFromCode") or [], f"{MAPS_SECTION} {where} actor"):
-                    standing = found.setdefault(str(who), [])
+                for who in actor.animation_from_code:
+                    standing = found.setdefault(who, [])
                     if where not in standing:
                         standing.append(where)
         return found

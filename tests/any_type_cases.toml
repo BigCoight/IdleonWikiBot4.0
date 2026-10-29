@@ -3837,10 +3837,6 @@
 "explicit-any" = 2
 "misc" = 33
 
-["idleonwikibot/repos/general/maps/map_layout_repo.py"]
-"explicit-any" = 6
-"misc" = 144
-
 ["idleonwikibot/repos/general/maps/map_portal_repo.py"]
 "explicit-any" = 1
 "misc" = 3
