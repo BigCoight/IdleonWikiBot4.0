@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world_7.jelly_operation.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world_7.jelly_operation.jelly_screen import JELLY_SCREEN
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.jelly_operation.jelly_cell import JellyCell
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -32,6 +34,7 @@ class JellyCellRepo(Repository[JellyCell]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Jelly Operation")
 
     def build(self) -> None:
@@ -39,7 +42,7 @@ class JellyCellRepo(Repository[JellyCell]):
         rules = self.fact(JELLY_RULES)
         if screen is None or rules is None:
             return
-        research = self.section("Research")
+        research = values_by_position(self.research_lists)
         if len(research) <= SHAPES:
             self.version.problem(
                 f"Research has {len(research)} entries; the Jelly cell shapes are at {SHAPES}"

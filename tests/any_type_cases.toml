@@ -4380,50 +4380,20 @@
 ["idleonwikibot/repos/world_6/tesseract/tesseract_rules_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_7/big_fish/big_fish_bonus_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_7/coral_reef/coral_kid/coral_kid_upgrade_repo.py"]
-"misc" = 11
-
 ["idleonwikibot/repos/world_7/coral_reef/coral_reef_fill_facts.py"]
 "explicit-any" = 3
 "misc" = 17
 
-["idleonwikibot/repos/world_7/coral_reef/coral_reef_fish_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_7/coral_reef/dancing_coral/dancing_coral_upgrade_repo.py"]
-"misc" = 12
-
-["idleonwikibot/repos/world_7/jelly_operation/jelly_cell_repo.py"]
-"misc" = 6
-
-["idleonwikibot/repos/world_7/jelly_operation/jelly_obstruction_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/world_7/jelly_operation/jelly_upgrade_fill_repo.py"]
 "explicit-any" = 3
-"misc" = 24
-
-["idleonwikibot/repos/world_7/jelly_operation/jelly_upgrade_repo.py"]
-"misc" = 6
+"misc" = 18
 
 ["idleonwikibot/repos/world_7/legend_talents/legend_talent_fill_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_7/legend_talents/legend_talent_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_boost_repo.py"]
-"misc" = 8
+"misc" = 5
 
 ["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_jelly_repo.py"]
 "explicit-any" = 3
 "misc" = 14
-
-["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_mission_repo.py"]
-"misc" = 9
 
 ["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_rank_repo.py"]
 "misc" = 2
@@ -4433,14 +4403,11 @@
 "misc" = 8
 
 ["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_unlock_repo.py"]
-"misc" = 22
+"misc" = 5
 
 ["idleonwikibot/repos/world_7/menagerie_doublers.py"]
 "explicit-any" = 3
 "misc" = 12
-
-["idleonwikibot/repos/world_7/meritocracy/meritocracy_bonus_repo.py"]
-"misc" = 8
 
 ["idleonwikibot/repos/world_7/minehead/minehead_glimbo_trade_repo.py"]
 "misc" = 12
@@ -4449,18 +4416,12 @@
 "explicit-any" = 1
 "misc" = 1
 
-["idleonwikibot/repos/world_7/minehead/minehead_opponent_repo.py"]
-"misc" = 15
-
 ["idleonwikibot/repos/world_7/minehead/minehead_rules_repo.py"]
-"misc" = 8
+"misc" = 1
 
 ["idleonwikibot/repos/world_7/minehead/minehead_upgrade_fill_repo.py"]
-"explicit-any" = 5
-"misc" = 39
-
-["idleonwikibot/repos/world_7/research/research_grid_bonus_repo.py"]
-"misc" = 4
+"explicit-any" = 4
+"misc" = 29
 
 ["idleonwikibot/repos/world_7/research/research_lens_fill_repo.py"]
 "explicit-any" = 1
@@ -4469,29 +4430,14 @@
 ["idleonwikibot/repos/world_7/research/research_magnifier_repo.py"]
 "misc" = 10
 
-["idleonwikibot/repos/world_7/research/research_posty_note_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_7/research/research_shape_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_7/spelunking/elixirs/spelunking_elixir_repo.py"]
-"misc" = 10
-
 ["idleonwikibot/repos/world_7/spelunking/spelunking_amber_repo.py"]
 "misc" = 8
 
 ["idleonwikibot/repos/world_7/spelunking/spelunking_auto_mode_repo.py"]
 "misc" = 7
 
-["idleonwikibot/repos/world_7/spelunking/spelunking_discovery_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_7/spelunking/spelunking_haul_repo.py"]
-"misc" = 13
-
 ["idleonwikibot/repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py"]
-"misc" = 14
+"misc" = 6
 
 ["idleonwikibot/repos/world_7/spelunking/spelunking_page_read_facts.py"]
 "explicit-any" = 2
@@ -4503,42 +4449,21 @@
 ["idleonwikibot/repos/world_7/spelunking/spelunking_tool_repo.py"]
 "misc" = 12
 
-["idleonwikibot/repos/world_7/spelunking/spelunking_tunnel_repo.py"]
-"misc" = 16
-
 ["idleonwikibot/repos/world_7/sushi_station/sushi_knowledge_bonus_repo.py"]
-"explicit-any" = 2
-"misc" = 18
-
-["idleonwikibot/repos/world_7/sushi_station/sushi_repo.py"]
-"misc" = 25
-
-["idleonwikibot/repos/world_7/sushi_station/sushi_station_upgrade_repo.py"]
-"misc" = 14
+"explicit-any" = 1
+"misc" = 1
 
 ["idleonwikibot/repos/world_7/sushi_station/sushi_upgrade_fills_repo.py"]
 "explicit-any" = 3
-"misc" = 25
+"misc" = 21
 
 ["idleonwikibot/repos/world_7/the_button/button_press_repo.py"]
 "explicit-any" = 2
-"misc" = 14
-
-["idleonwikibot/repos/world_7/the_button/button_task_repo.py"]
-"misc" = 11
+"misc" = 9
 
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_fill_repo.py"]
 "explicit-any" = 6
-"misc" = 39
-
-["idleonwikibot/repos/world_7/the_clamworks/clamworks_promotion_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_7/the_clamworks/clamworks_upgrade_repo.py"]
-"misc" = 12
+"misc" = 32
 
 ["idleonwikibot/subjects/_core/bonus_curves.py"]
 "explicit-any" = 6

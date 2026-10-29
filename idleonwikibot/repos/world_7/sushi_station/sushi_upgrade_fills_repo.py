@@ -6,6 +6,7 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import (
     ReadsSave,
     RuleRefused,
@@ -72,7 +73,7 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
         rules = self.rules(SUSHI_RULES)
         if fills is None or rules is None:
             return
-        upgrades = self.section(SECTION)
+        upgrades = self.version.section_read_by_rules(SECTION)
         found = {}
         for row, expression in fills.dollar.items():
             # The screen writes the number as text (`"" + ...`); the value is the right side.
@@ -85,7 +86,7 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
             ))
 
 
-def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> float:
+def _run(expression: str, rules: Any, upgrades: GameValue, row: int, level: int) -> float:
     """``expression`` with upgrade ``row`` at ``level`` and every other upgrade at 0.
 
     Raises:

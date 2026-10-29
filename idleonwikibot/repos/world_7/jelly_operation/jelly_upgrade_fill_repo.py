@@ -5,6 +5,7 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import (
     ReadsSave,
     RuleRefused,
@@ -17,10 +18,12 @@ from idleonwikibot.facts.world_7.jelly_operation.jelly_operation_rules import (
 from idleonwikibot.facts.world_7.jelly_operation.jelly_upgrade_fills import (
     JELLY_UPGRADE_FILLS,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
@@ -55,7 +58,7 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     for rows 999 and 9999, which no upgrade has) is left out.
     """
 
-    sections = (SECTION,)
+    upgrade_rows = Section(Texts, SECTION)
     place = Place("Jelly Operation", plumbing=True)
 
     boosts: MenagerieBoostRepo
@@ -65,11 +68,12 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
         rules = self.rules(JELLY_OPERATION_RULES)
         if fills is None or rules is None:
             return
-        upgrades = self.section(SECTION)
+        upgrades = self.version.section_read_by_rules(SECTION)
+        count = len(self.upgrade_rows)
         found = {}
         for row, expression in fills.dollar.items():
-            if int(row) < len(upgrades):
-                found[row] = fitted(self, f"row {row}", partial(_run, number_part(expression), rules, upgrades, int(row)))
+            if int(row) < count:
+                found[row] = fitted(self, f"row {row}", partial(_run, number_part(expression), rules, upgrades, count, int(row)))
         doublers = doubler_names(self, self.boosts) if any(one.filled for one in found.values()) else {}
         for row, one in found.items():
             self.add(row, JellyUpgradeFill(
@@ -77,13 +81,13 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
             ))
 
 
-def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> float:
+def _run(expression: str, rules: Any, upgrades: GameValue, count: int, row: int, level: int) -> float:
     """``expression`` with upgrade ``row`` at ``level`` and every other upgrade at 0.
 
     Raises:
         RuleRefused: The expression reads the operation's state, or returns no number.
     """
-    levels = [0] * len(upgrades)
+    levels = [0] * count
     levels[row] = level
     bindings: dict[str, Any] = {
         "CustomLists": {"h": {SECTION: upgrades}},

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
 from idleonwikibot.facts.world_7.coral_reef.coral_rules import CORAL_RULES
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.coral_reef.coral_kid.coral_kid_upgrade import (
     CoralKidUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -19,12 +22,13 @@ class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
     numbers from `CoralRulesFacts` joined on by position."""
 
     sections = ("Spelunky",)
+    spelunky_lists = Section(Texts, "Spelunky")
     columns_from = "Spelunky"
     place = Place("Coral Reef", "Coral Kid")
 
     def build(self) -> None:
         rules = self.fact(CORAL_RULES)
-        section = self.section()
+        section = values_by_position(self.spelunky_lists)
         if len(section) <= SPELUNKY_ROW:
             self.version.problem(
                 f"Spelunky has {len(section)} entries; the Coral Kid upgrades were "
@@ -47,16 +51,11 @@ class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
                 upgrade = CoralKidUpgrade(
                     index=index,
                     description=text,
-                    cost_growth=_nth(rules.kid_level_growth, index) if rules else None,
-                    bonus=_nth(rules.kid_bonuses, index) if rules else None,
-                    unlock_level=_nth(rules.kid_unlock_levels, index) if rules else None,
+                    cost_growth=nth(rules.kid_level_growth, index) if rules else None,
+                    bonus=nth(rules.kid_bonuses, index) if rules else None,
+                    unlock_level=nth(rules.kid_unlock_levels, index) if rules else None,
                 )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{SPELUNKY_ROW}][{index}]: {error}")
                 continue
             self.add(str(index), upgrade)
-
-
-def _nth[T](values: list[T], index: int) -> T | None:
-    """``values[index]``, or ``None`` past the end."""
-    return values[index] if index < len(values) else None

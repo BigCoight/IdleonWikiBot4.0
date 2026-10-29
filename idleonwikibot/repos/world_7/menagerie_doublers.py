@@ -17,6 +17,7 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
     MENAGERIE_DOUBLER_RULES,
 )
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
@@ -61,7 +62,7 @@ def doubler_names(repo: AnyRepository, boosts: MenagerieBoostRepo) -> dict[str, 
         owned.run(0, 0, bindings={"MenagerieStuff(...)": menagerie, "Thingies(...)": _zero})
         boost = next((int(t) for name, t in asked if name == BOOST), None)
         if boost in texts:
-            name = _LEAD.sub("", texts[boost]).replace("_", " ").strip()
+            name = spaced(_LEAD.sub("", texts[boost])).strip()
             found.update(dict.fromkeys(lists, name))
     return found
 

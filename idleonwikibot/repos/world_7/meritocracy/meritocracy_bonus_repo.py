@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.meritocracy.meritocracy_bonus import MeritocracyBonus
 from idleonwikibot.overrides.constants.world_7.meritocracy import WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -20,10 +22,11 @@ class MeritocracyBonusRepo(Repository[MeritocracyBonus]):
     """
 
     sections = ("NinjaInfo",)
+    ninja_info_lists = Section(Texts, "NinjaInfo")
     place = Place("Meritocracy")
 
     def build(self) -> None:
-        entries = self.section()
+        entries = values_by_position(self.ninja_info_lists)
         if len(entries) <= BONUSES:
             self.version.problem(f"NinjaInfo has no entry {BONUSES}")
             return

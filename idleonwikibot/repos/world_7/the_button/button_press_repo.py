@@ -39,8 +39,8 @@ class ButtonPressRepo(Repository[ButtonPress]):
         screen = self.fact(BUTTON_BONUSES)
         if rules is None or screen is None:
             return
-        lists = {"h": {"ButtonTasks": self.section("ButtonTasks"),
-                       "Research": self.section("Research")}}
+        lists = {"h": {"ButtonTasks": self.version.section_read_by_rules("ButtonTasks"),
+                       "Research": self.version.section_read_by_rules("Research")}}
         slot = screen.slot
         for press in PRESSES:
             made = press - 1

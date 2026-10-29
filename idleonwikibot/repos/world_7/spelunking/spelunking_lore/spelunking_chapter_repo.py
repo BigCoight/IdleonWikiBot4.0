@@ -10,6 +10,7 @@ from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read impor
     LORE_PAGE_READ,
     LorePageReadRecord,
 )
+from idleonwikibot.models._core.plain_values import TextRows, values_by_position
 from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
     SpelunkingChapter,
     SpelunkingChapterBonus,
@@ -17,6 +18,7 @@ from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.overrides.constants.world_7.spelunking import PAGES_COLUMN
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
@@ -52,13 +54,14 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
     """
 
     sections = ("SpelunkChapters",)
+    spelunk_chapters_lists = Section(TextRows, "SpelunkChapters")
     place = Place("Spelunking", "Spelunking Lore")
     facts_optional = True
 
     details: ItemDetailRepo
 
     def build(self) -> None:
-        groups = self.section()
+        groups = values_by_position(self.spelunk_chapters_lists)
         names = self._names()
         read = self.fact(LORE_PAGE_READ)
         if read is not None and int(read.pages_column) != PAGES_COLUMN:
@@ -68,7 +71,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
             )
             read = None
 
-        for index, rows in enumerate(groups):
+        for index, rows in groups.items():
             if index not in names:
                 self.version.problem(f"chapter {index} has no {PAGE_TYPE} item naming it")
                 continue

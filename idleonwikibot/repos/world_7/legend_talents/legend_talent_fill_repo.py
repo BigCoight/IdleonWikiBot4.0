@@ -12,11 +12,13 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.facts.world_7.legend_talents.legend_talent_fills import (
     LEGEND_TALENT_FILLS,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
     LegendTalentFill,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
 
@@ -35,17 +37,17 @@ class LegendTalentFillRepo(Repository[LegendTalentFill]):
     refused, and its row holds no curve.
     """
 
-    sections = (SECTION,)
+    talent_rows = Section(Texts, SECTION)
     place = Place("Legend Talents", plumbing=True)
 
     def build(self) -> None:
         fills = self.fact(LEGEND_TALENT_FILLS)
         if fills is None:
             return
-        talents = self.section(SECTION)
+        talents = self.talent_rows
         for index, expression in fills.dollar.items():
             at = int(index)
-            per = float(talents[at][PER_LEVEL]) if at < len(talents) else 0.0
+            per = float(talents[at].values[PER_LEVEL]) if at in talents else 0.0
             one = fitted(self, f"talent {at}", partial(_run, number_part(expression), per))
             self.add(index, LegendTalentFill(index=at, curve=one.curve, shows=one.shows))
 

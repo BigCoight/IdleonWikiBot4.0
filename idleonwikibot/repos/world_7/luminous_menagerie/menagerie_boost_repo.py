@@ -8,8 +8,10 @@ from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_cost_growth import
     MENAGERIE_COST_GROWTH,
 )
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieBoost
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -39,11 +41,12 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Luminous Menagerie")
     source = "derived"
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         rules = self.fact(MENAGERIE_RULES)
         growths = self.fact(MENAGERIE_COST_GROWTH)
         if len(section) <= PER_LEVEL or rules is None or growths is None:
@@ -70,7 +73,7 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
                 one = MenagerieBoost(
                     position=position,
                     text=texts[position],
-                    per_level=amounts[position],
+                    per_level=number_of(amounts[position]),
                     rank=rank,
                     growth=growth,
                     cost_formula=formula,

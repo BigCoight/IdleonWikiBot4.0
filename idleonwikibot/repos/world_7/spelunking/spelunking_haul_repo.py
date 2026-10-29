@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.spelunking.haul import SpelunkingHaul
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -33,13 +35,14 @@ class SpelunkingHaulRepo(Repository[SpelunkingHaul]):
     """
 
     sections = ("Spelunky",)
+    spelunky_lists = Section(Texts, "Spelunky")
     place = Place("Spelunking")
     #: `uses_per_run` comes from entry 3, one value per drop -- not a column of a row,
     #: because no entry here holds a whole row.
     row_path = (NUMBERS, "")
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.spelunky_lists)
         if len(section) <= NAMES:
             self.version.problem(
                 f"Spelunky has {len(section)} entries; the drops were at "
@@ -67,7 +70,7 @@ class SpelunkingHaulRepo(Repository[SpelunkingHaul]):
                     position=index + 1,
                     name=names[index],
                     colour=colours[index],
-                    uses_per_run=numbers[index],
+                    uses_per_run=number_of(numbers[index]),
                 )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{NAMES}][{index}]: {error}")

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.spelunking.tunnel import SpelunkingTunnel
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
@@ -31,12 +33,13 @@ class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
     """
 
     sections = ("Spelunky",)
+    spelunky_lists = Section(Texts, "Spelunky")
     place = Place("Spelunking")
 
     discoveries: SpelunkingDiscoveryRepo
 
     def build(self) -> None:
-        rows = self.section()
+        rows = values_by_position(self.spelunky_lists)
         if len(rows) <= LORE:
             self.version.problem(
                 f"Spelunky holds {len(rows)} entries; the tunnel rows go up to {LORE}"
@@ -59,16 +62,14 @@ class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
         for index, name in enumerate(names):
             found = by_tunnel.get(index, [])
             empty += not found
-            self.add(
-                str(name).replace("_", " ").strip(),
-                SpelunkingTunnel(
-                    index=index,
-                    name=name,
-                    boss_depth=(int(depths[index]) + 1 if index < len(depths) else 0),
-                    lore_bonus=lore[index] if index < len(lore) else "",
-                    discoveries=found,
-                ),
+            tunnel = SpelunkingTunnel(
+                index=index,
+                name=name,
+                boss_depth=(int(depths[index]) + 1 if index < len(depths) else 0),
+                lore_bonus=lore[index] if index < len(lore) else "",
+                discoveries=found,
             )
+            self.add(str(tunnel.name), tunnel)
         if empty:
             self.version.problem(
                 f"{empty} of the {len(names)} tunnels have no rocks in "

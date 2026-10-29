@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_7.research.posty_notes import POSTY_NOTES
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.research.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -22,12 +24,13 @@ class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Research")
     facts_optional = True
     row_path = (POSITIONS, DELIMITER)
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         if len(section) <= TEXTS:
             self.version.problem(
                 f"Research has {len(section)} entries; the Posty Notes were at "

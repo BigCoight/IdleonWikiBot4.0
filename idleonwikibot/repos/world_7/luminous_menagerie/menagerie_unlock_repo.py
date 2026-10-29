@@ -7,8 +7,10 @@ import re
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieUnlock
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -46,11 +48,12 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Luminous Menagerie")
     source = "derived"
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         rules = self.fact(MENAGERIE_RULES)
         if len(section) <= TEXTS or rules is None:
             return

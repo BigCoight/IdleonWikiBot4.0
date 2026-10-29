@@ -6,10 +6,12 @@ from typing import Any
 
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_7.sushi_station.sushi_rules import SUSHI_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.sushi_station.sushi_knowledge_bonus import (
     SushiKnowledgeBonus,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.sushi_station.sushi_repo import CATEGORY, SushiRepo
@@ -33,7 +35,7 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
     category 0 here as in the game.
     """
 
-    sections = (SECTION,)
+    research_rows = Section(Texts, SECTION)
     place = Place("Sushi Station")
 
     sushi: SushiRepo
@@ -42,7 +44,7 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
         rules = self.rules(SUSHI_RULES)
         if rules is None:
             return
-        research = _padded(self.section(SECTION), len(self.sushi.as_list))
+        research = _padded(self.research_rows, len(self.sushi.as_list))
         for one in self.sushi.as_list:
             index = int(one.index)
             try:
@@ -61,20 +63,20 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
             )
 
 
-def _padded(research: Any, sushi: int) -> list[Any]:
+def _padded(research: dict[int, Texts], sushi: int) -> list[list[str | int]]:
     """``Research`` with its category row run out to every sushi with 0.
 
     The game reads ``Research[33][t]`` past the row's end for the newest sushi,
     and ``asNumber`` makes the missing entry 0: they take the first knowledge
     type. The rule is run on the row as the game reads it.
     """
-    rows = list(research)
-    categories = list(rows[CATEGORY])
+    rows: list[list[str | int]] = [list(one.values) for one in research.values()]
+    categories = rows[CATEGORY]
     rows[CATEGORY] = categories + [0] * max(0, sushi - len(categories))
     return rows
 
 
-def _bindings(research: Any, index: int, perfected: int) -> dict[str, Any]:
+def _bindings(research: list[list[str | int]], index: int, perfected: int) -> dict[str, Any]:
     """What the rule reads, with sushi ``index`` at knowledge level 1."""
     return {
         "CustomLists": {"h": {SECTION: research}},

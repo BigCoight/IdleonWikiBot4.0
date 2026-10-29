@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.minehead.minehead_opponent import MineheadOpponent
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -34,10 +36,11 @@ class MineheadOpponentRepo(Repository[MineheadOpponent]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Minehead")
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         if len(section) <= max(ORDER, NAMES, *BY_POSITION):
             self.version.problem(
                 f"Research has {len(section)} entries; the Minehead opponents "
@@ -67,7 +70,7 @@ class MineheadOpponentRepo(Repository[MineheadOpponent]):
                     ordinal=section[ORDINALS][position],
                     title=section[TITLES][position],
                     bonus=section[BONUSES][position],
-                    bonus_amount=section[AMOUNTS][position],
+                    bonus_amount=number_of(section[AMOUNTS][position]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Research[{ORDER}] position {position}: {error}")

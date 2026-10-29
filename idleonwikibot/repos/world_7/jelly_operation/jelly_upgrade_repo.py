@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -30,14 +32,16 @@ class JellyUpgradeRepo(Repository[SushiStationUpgrade]):
     """
 
     sections = ("JellyUPG", "Research")
+    jelly_upg_lists = Section(Texts, "JellyUPG")
+    research_lists = Section(Texts, "Research")
     columns_from = "JellyUPG"
     place = Place("Jelly Operation")
 
     def build(self) -> None:
-        rows = self.section("JellyUPG")
-        places = self._places(len(rows), self.section("Research")[UPGRADE_ORDER])
+        rows = values_by_position(self.jelly_upg_lists)
+        places = self._places(len(rows), self.research_lists[UPGRADE_ORDER].values)
 
-        for index, row in enumerate(rows):
+        for index, row in rows.items():
             try:
                 upgrade = SushiStationUpgrade.from_row(
                     row, display_order=places.get(index, -1)
@@ -47,7 +51,7 @@ class JellyUpgradeRepo(Repository[SushiStationUpgrade]):
                 continue
             self.add(str(upgrade.name), upgrade)
 
-    def _places(self, width: int, order: list[object]) -> dict[int, int]:
+    def _places(self, width: int, order: list[str]) -> dict[int, int]:
         """Each row's position in the buying order, checked against the table.
 
         Returns:

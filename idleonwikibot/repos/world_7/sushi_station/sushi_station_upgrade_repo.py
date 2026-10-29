@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import curves_from_fills
@@ -27,14 +29,16 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
     """
 
     sections = ("SushiUPG", "Research")
+    sushi_upg_lists = Section(Texts, "SushiUPG")
+    research_lists = Section(Texts, "Research")
     columns_from = "SushiUPG"
     place = Place("Sushi Station")
 
     fills: SushiUpgradeFillsRepo
 
     def build(self) -> None:
-        rows = self.section("SushiUPG")
-        order = self.section("Research")[UPGRADE_ORDER]
+        rows = values_by_position(self.sushi_upg_lists)
+        order = self.research_lists[UPGRADE_ORDER].values
 
         if len(order) != len(rows):
             self.version.problem(
@@ -51,7 +55,7 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
                     f"{which!r}, which is not an upgrade index"
                 )
 
-        for index, row in enumerate(rows):
+        for index, row in rows.items():
             try:
                 upgrade = SushiStationUpgrade.from_row(
                     row, display_order=places.get(index, -1)

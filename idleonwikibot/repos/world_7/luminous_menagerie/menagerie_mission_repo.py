@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieMission
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -28,10 +30,11 @@ class MenagerieMissionRepo(Repository[MenagerieMission]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Luminous Menagerie")
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         if len(section) <= TEXTS:
             return
         if len(section) <= max(ENTRIES):
@@ -50,8 +53,8 @@ class MenagerieMissionRepo(Repository[MenagerieMission]):
                 one = MenagerieMission(
                     position=position,
                     text=section[TEXTS][position],
-                    step=section[STEPS][position],
-                    base=section[BASES][position],
+                    step=number_of(section[STEPS][position]),
+                    base=number_of(section[BASES][position]),
                     unit=section[UNITS][position],
                 )
             except ValueError as error:

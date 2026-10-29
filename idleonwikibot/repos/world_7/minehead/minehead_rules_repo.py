@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_7.minehead.minehead_rules import MINEHEAD_RULES
+from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.minehead.minehead_rules import MineheadRules
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -28,6 +30,7 @@ class MineheadRulesRepo(Repository[MineheadRules]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     columns_from = "_customblocks"
     place = Place("Minehead")
 
@@ -35,7 +38,7 @@ class MineheadRulesRepo(Repository[MineheadRules]):
         found = self.fact(MINEHEAD_RULES)
         if found is None:
             return
-        research = self.section("Research")
+        research = values_by_position(self.research_lists)
         boards = research[BOARDS] if len(research) > BOARDS else []
         if not boards:
             self.version.problem(f"Research has no entry {BOARDS}; no board sizes")
