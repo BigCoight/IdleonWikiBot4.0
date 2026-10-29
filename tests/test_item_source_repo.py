@@ -619,12 +619,12 @@ def test_every_named_handler_still_says_what_the_game_says_it_is(
     # this is what says so before a wrong name reaches a page.
     version = cut()
     actors = {
-        int(row["id"]): str(row.get("name") or "")
-        for row in version.section("_resources")
+        int(str(row["id"])): str(row.get("name") or "")
+        for row in version.section_records("_resources")
     }
     scenes = {
-        int(row["id"]): str(row.get("name") or "")
-        for row in version.section("_scenes")
+        int(str(row["id"])): str(row.get("name") or "")
+        for row in version.section_records("_scenes")
     }
     for one in code_grant_names().values():
         table = scenes if one.handler.startswith("scripts.SceneEvents_") else actors
