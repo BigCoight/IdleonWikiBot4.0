@@ -3661,12 +3661,9 @@
 "explicit-any" = 2
 "misc" = 24
 
-["idleonwikibot/repos/items/item_coupon_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/items/item_use_outcome_repo.py"]
 "explicit-any" = 1
-"misc" = 10
+"misc" = 6
 
 ["idleonwikibot/repos/items/rewards.py"]
 "explicit-any" = 1
@@ -3677,7 +3674,7 @@
 
 ["idleonwikibot/repos/items/timely_source_repo.py"]
 "explicit-any" = 5
-"misc" = 62
+"misc" = 59
 
 ["idleonwikibot/repos/npcs/npc_head_repo.py"]
 "explicit-any" = 1

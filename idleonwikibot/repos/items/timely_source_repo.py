@@ -156,7 +156,7 @@ class TimelySourceRepo(Repository[TimelySource]):
                 break
             value = one[history.EVENT_PRIZES[1]]
             out[str(one["build"])] = (
-                [EventBoxTable.model_validate(box) for box in value.get("boxes", [])],
+                [EventBoxTable.from_entry(box) for box in value.get("boxes", [])],
                 list(value.get("minigame", [])),
             )
         out[self.version.version] = (self.tables.as_list, self._live())

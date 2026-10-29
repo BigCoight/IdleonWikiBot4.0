@@ -38,7 +38,7 @@ class ItemCouponRepo(Repository[ItemCoupon]):
             for index in range(len(values) // 2):
                 try:
                     # The list holds strings; validation reads the quantity.
-                    row = ItemCoupon.model_validate(
+                    row = ItemCoupon.from_entry(
                         {
                             "coupon": coupon,
                             "index": index,

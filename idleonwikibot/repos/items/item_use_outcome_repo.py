@@ -35,15 +35,15 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
         for use in found.items:
             for index, leaf in enumerate(use.outcomes):
                 try:
-                    outcome = ItemUseOutcome.model_validate(
+                    outcome = ItemUseOutcome.from_entry(
                         {
                             "index": index,
                             "used": use.item,
                             "account_slot": leaf.slot,
                             **_times(leaf.times),
                             **outcome_fields(leaf),
-                            "item_pool": self._pool(leaf.item),
-                        }
+                        },
+                        item_pool=self._pool(leaf.item),
                     )
                 except ValueError as error:
                     self.version.problem(f"{ITEM_USES.name} {use.item} {index}: {error}")
