@@ -29,7 +29,7 @@ class ColosseumChestRepo(Repository[ColosseumChest]):
         found = self.fact(COLOSSEUM_CHESTS)
         if found is None:
             return
-        lists = {"h": {SECTION: self.section(SECTION)}}
+        lists = {"h": {SECTION: self.version.section_read_by_rules(SECTION)}}
         for number, (name, _arena) in enumerate(self.colosseums.items(), start=1):
             for kind in found.chests:
                 for order in range(int(kind.count)):

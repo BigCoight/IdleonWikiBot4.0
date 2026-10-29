@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.dungeon_room import DungeonRoom
 from idleonwikibot.overrides.constants import pending, section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: Positions of a `DungPlatforms` row the repository reads itself; the model
@@ -34,20 +34,20 @@ class DungeonRoomRepo(Repository[DungeonRoom]):
     its neighbour's field.
     """
 
-    sections = ("DungPlatforms",)
+    rows = Section(Texts, "DungPlatforms")
     place = Place("Dungeons")
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
+        for index, row in self.rows.items():
             try:
-                entry = _room(index, row)
+                entry = _room(index, row.values)
             except ValueError as error:
                 self.version.problem(f"DungPlatforms row {index}: {error}")
                 continue
             self.add(str(index), entry)
 
 
-def _room(index: int, row: list[Any]) -> DungeonRoom:
+def _room(index: int, row: list[str]) -> DungeonRoom:
     """One room from its eight-position row.
 
     Raises:
@@ -67,14 +67,14 @@ def _room(index: int, row: list[Any]) -> DungeonRoom:
     )
 
 
-def _numbers(raw: Any, width: int, what: str) -> list[int]:
+def _numbers(raw: str, width: int, what: str) -> list[int]:
     """A comma-separated position, as exactly ``width`` integers.
 
     Raises:
         ValueError: If it holds another number of values, or a value that is
             not an integer.
     """
-    parts = str(raw).split(",")
+    parts = raw.split(",")
     if len(parts) != width:
         raise ValueError(f"{what} is {raw!r}; expected {width} values")
     return [int(part) for part in parts]

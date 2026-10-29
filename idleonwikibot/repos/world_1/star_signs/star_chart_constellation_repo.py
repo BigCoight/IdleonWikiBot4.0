@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import string
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.star_signs.star_chart_constellation import (
     StarChartConstellation,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.places import Place
 
@@ -28,13 +30,14 @@ class StarChartConstellationRepo(Repository[StarChartConstellation]):
     where position is what the star chart indexes, and out of the keyed one.
     """
 
-    sections = ("StarQuests",)
+    rows = Section(Texts, "StarQuests")
     place = Place("Star Signs")
 
     def build(self) -> None:
         per_world = maps_per_world()
         seen: dict[int, int] = {}
-        for index, row in enumerate(self.section()):
+        for index, quest in self.rows.items():
+            row = quest.values
             if all(str(value) == BLANK for value in row):
                 self.append(
                     StarChartConstellation(

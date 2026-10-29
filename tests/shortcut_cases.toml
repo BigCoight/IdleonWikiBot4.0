@@ -1398,65 +1398,8 @@
 ["raw sections"."repos/talents/talent_tree_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_1/anvil/anvil_production_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/anvil/anvil_recipe_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/anvil/anvil_recipe_source_repo.py"]
-"raw section" = 3
-
-["raw sections"."repos/world_1/colosseum/colosseum_chest_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/colosseum/colosseum_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_1/dungeons/dungeon_enemy_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/dungeon_enhancement_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/dungeon_job_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/dungeon_room_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/dungeon_trait_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/keychains/dungeon_keychain_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/dungeons/rng_items/dungeon_item_repo.py"]
-"raw section" = 2
-
 ["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
-
-["raw sections"."repos/world_1/orion/orion_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/orion/orion_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/stamps/stamp_bonus_index_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/stamps/stamp_description_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/star_signs/star_chart_constellation_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_1/star_signs/star_sign_repo.py"]
-"raw section" = 3
 
 ["raw sections"."repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
 "raw section" = 2

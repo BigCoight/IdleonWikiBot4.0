@@ -451,7 +451,6 @@
 "repos/talents/talent_book_library/talent_book_levels.py" = 1
 "repos/world_1/anvil/anvil_point_cost_facts.py" = 1
 "repos/world_1/anvil/anvil_production_repo.py" = 1
-"repos/world_1/anvil/anvil_recipe_source_repo.py" = 1
 "repos/world_1/star_signs/star_sign_repo.py" = 1
 "repos/world_2/arcade/arcade_bucket_draw_repo.py" = 2
 "repos/world_2/killroy/killroy_room_upgrade_facts.py" = 3
@@ -879,10 +878,8 @@
 "repos/talents/talent_book_library/talent_book_sources.py" = 2
 "repos/talents/talent_detail_repo.py" = 5
 "repos/talents/talent_enhancement_repo.py" = 3
-"repos/world_1/dungeons/dungeon_room_repo.py" = 3
 "repos/world_1/forge/forge_card_drop_repo.py" = 2
-"repos/world_1/stamps/stamp_bonus_index_repo.py" = 2
-"repos/world_1/star_signs/star_sign_repo.py" = 5
+"repos/world_1/star_signs/star_sign_repo.py" = 3
 "repos/world_1/statues/statue_flair_repo.py" = 3
 "repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py" = 5
 "repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py" = 2

@@ -17,8 +17,9 @@ from pydantic import BaseModel
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.errors import SectionNotFound
-from idleonwikibot.core.extract.game_values import Json, listed, mapped, records
+from idleonwikibot.core.extract.game_values import Json, listed, mapped, records, whole
 from idleonwikibot.core.logic.rule_environment import GameValue
+from idleonwikibot.repos._core.handler_sections import SCENES_SECTION
 from idleonwikibot.repos._core.reads import note_section
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
@@ -114,6 +115,12 @@ class Version:
     def section_records(self, name: str) -> list[dict[str, Json]]:
         """A section of named records (scenes, resources): :meth:`section`, refused if an entry is not a map."""
         return records(self.section(name), f"{self.version} section {name}")
+
+    def scene_names(self) -> dict[int, str]:
+        """The game's scene names by scene number (``_scenes``); empty on a build captured without them."""
+        if not self.has_section(SCENES_SECTION):
+            return {}
+        return {whole(row["id"], f"{SCENES_SECTION} id"): str(row["name"]) for row in self.section_records(SCENES_SECTION)}
 
     def has_section(self, name: str) -> bool:
         return (self.directory / f"{name}.json").is_file()

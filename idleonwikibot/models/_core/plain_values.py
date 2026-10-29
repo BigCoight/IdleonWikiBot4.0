@@ -29,6 +29,18 @@ class Texts(PlainValues):
     values: list[str]
 
 
+class Figures(PlainValues):
+    """A list of numbers the game ships as one entry, each whole or not as it ships (``DungMobs`` rows)."""
+
+    values: list[int | float]
+
+
+class TextRows(PlainValues):
+    """A list of rows of text the game ships as one entry (an anvil recipe's ingredient pairs)."""
+
+    values: list[list[str]]
+
+
 class Numbers(PlainValues):
     """A list of numbers the game ships as one entry, as numbers or their text (``HolesInfo`` building order)."""
 

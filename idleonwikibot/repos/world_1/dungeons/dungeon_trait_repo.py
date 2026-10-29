@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.dungeon_trait import DungeonTraitSet
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -21,11 +23,11 @@ class DungeonTraitRepo(Repository[DungeonTraitSet]):
     `DungeonEnhancementRepo` are.
     """
 
-    sections = ("TraitDescriptions",)
+    descriptions = Value(Texts, "TraitDescriptions")
     place = Place("Dungeons")
 
     def build(self) -> None:
-        descriptions = [str(text) for text in self.section()]
+        descriptions = self.descriptions.values
         sets = load("dungeon_traits").get("set", [])
 
         wanted = sum(int(one["traits"]) for one in sets)

@@ -3750,9 +3750,6 @@
 ["idleonwikibot/repos/account/friends/friend_bonus_history_repo.py"]
 "misc" = 7
 
-["idleonwikibot/repos/account/gem_shop/gem_shop_evolving_bundle_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/account/gem_shop/gem_shop_item_repo.py"]
 "misc" = 17
 "var-annotated" = 1
@@ -3761,17 +3758,11 @@
 "explicit-any" = 6
 "misc" = 50
 
-["idleonwikibot/repos/account/guild_bonuses/guild_bonus_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/account/guild_bonuses/guild_giftbox_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/account/guild_bonuses/guild_icon_repo.py"]
 "misc" = 12
-
-["idleonwikibot/repos/account/guild_bonuses/guild_task_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "misc" = 11
@@ -3794,7 +3785,7 @@
 "var-annotated" = 1
 
 ["idleonwikibot/repos/account/pets/companion_repo.py"]
-"misc" = 7
+"misc" = 3
 
 ["idleonwikibot/repos/account/tasks/task_repo.py"]
 "explicit-any" = 1
@@ -4167,52 +4158,30 @@
 ["idleonwikibot/repos/world_1/anvil/anvil_point_cost_facts.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_1/anvil/anvil_production_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_1/anvil/anvil_recipe_repo.py"]
-"misc" = 9
-
-["idleonwikibot/repos/world_1/anvil/anvil_recipe_source_repo.py"]
 "misc" = 3
 
-["idleonwikibot/repos/world_1/bribes/bribe_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_1/colosseum/colosseum_chest_repo.py"]
-"misc" = 5
+"misc" = 1
 
 ["idleonwikibot/repos/world_1/colosseum/colosseum_repo.py"]
-"misc" = 16
+"misc" = 2
 
 ["idleonwikibot/repos/world_1/dungeons/dungeon_enemy_repo.py"]
-"misc" = 14
-
-["idleonwikibot/repos/world_1/dungeons/dungeon_enhancement_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_1/dungeons/dungeon_job_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_1/dungeons/dungeon_room_repo.py"]
-"explicit-any" = 2
-"misc" = 13
+"misc" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/dungeon_trait_repo.py"]
-"misc" = 12
+"misc" = 11
 "var-annotated" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py"]
-"misc" = 5
+"misc" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/keychains/dungeon_keychain_bonus_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
-"misc" = 5
+"misc" = 1
 
 ["idleonwikibot/repos/world_1/dungeons/rng_items/dungeon_item_repo.py"]
-"misc" = 22
+"misc" = 1
 
 ["idleonwikibot/repos/world_1/forge/forge_card_drop_repo.py"]
 "explicit-any" = 1
@@ -4224,35 +4193,13 @@
 ["idleonwikibot/repos/world_1/forge/forge_upgrade_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_1/orion/orion_bonus_repo.py"]
-"misc" = 2
-
-["idleonwikibot/repos/world_1/orion/orion_feather_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_1/orion/orion_upgrade_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_1/stamps/stamp_bonus_index_repo.py"]
-"explicit-any" = 1
-"misc" = 10
-
-["idleonwikibot/repos/world_1/stamps/stamp_description_repo.py"]
-"misc" = 7
-
-["idleonwikibot/repos/world_1/star_signs/star_chart_constellation_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/world_1/star_signs/star_sign_repo.py"]
-"explicit-any" = 4
-"misc" = 46
+"explicit-any" = 2
+"misc" = 17
 
 ["idleonwikibot/repos/world_1/statues/statue_flair_repo.py"]
 "explicit-any" = 3
 "misc" = 14
-
-["idleonwikibot/repos/world_1/statues/statue_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fill_facts.py"]
 "misc" = 1
@@ -4273,12 +4220,6 @@
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_vial_repo.py"]
 "misc" = 22
-
-["idleonwikibot/repos/world_2/alchemy/sigils/alchemy_sigil_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_2/arcade/arcade_bonus_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
 "misc" = 3
@@ -4378,12 +4319,6 @@
 ["idleonwikibot/repos/world_2/weekly_battles/weekly_shop_pick_facts.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_2/weekly_battles/weekly_task_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_3/atom_collider/atom_collider_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_3/bubba/bubba_bonus_repo.py"]
 "misc" = 9
 
@@ -4423,23 +4358,11 @@
 "explicit-any" = 3
 "misc" = 16
 
-["idleonwikibot/repos/world_3/construction/salt_lick/salt_lick_repo.py"]
-"misc" = 6
-
-["idleonwikibot/repos/world_3/construction/shrines/construction_shrine_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_3/equinox/equinox_clouds/equinox_challenge_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_3/equinox/equinox_upgrade_repo.py"]
-"misc" = 5
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/pen_pals/pen_pals_bonus_repo.py"]
 "misc" = 1
-
-["idleonwikibot/repos/world_3/trapping/trapping_critter_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_3/trapping/trapping_trap_box_repo.py"]
 "misc" = 15
@@ -4451,18 +4374,12 @@
 "explicit-any" = 1
 "misc" = 14
 
-["idleonwikibot/repos/world_3/worship/worship_tower_trait_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_3/worship/worship_trial_repo.py"]
 "explicit-any" = 1
 "misc" = 11
 
 ["idleonwikibot/repos/world_3/worship/worship_wave_repo.py"]
 "misc" = 7
-
-["idleonwikibot/repos/world_4/breeding/breeding_gene_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_4/breeding/breeding_heart_facts.py"]
 "misc" = 2
@@ -4482,9 +4399,6 @@
 ["idleonwikibot/repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
 "misc" = 3
 
-["idleonwikibot/repos/world_4/breeding/breeding_upgrades/breeding_upgrade_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_4/breeding/pet_arena/breeding_arena_bonus_repo.py"]
 "misc" = 6
 
@@ -4498,9 +4412,6 @@
 
 ["idleonwikibot/repos/world_4/cooking/cooking_ribbon_repo.py"]
 "misc" = 1
-
-["idleonwikibot/repos/world_4/cooking/meals/cooking_meal_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_4/laboratory/lab_bonus_repo.py"]
 "explicit-any" = 1
@@ -4547,24 +4458,15 @@
 ["idleonwikibot/repos/world_5/divinity/divinity_style_repo.py"]
 "misc" = 5
 
-["idleonwikibot/repos/world_5/gaming/gaming_box_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_5/gaming/gaming_fertilizer/gaming_fertilizer_repo.py"]
 "explicit-any" = 2
 "misc" = 12
-
-["idleonwikibot/repos/world_5/gaming/gaming_fertilizer/gaming_upgrade_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_5/gaming/gaming_import_repo.py"]
 "misc" = 5
 
 ["idleonwikibot/repos/world_5/gaming/gaming_mutation_repo.py"]
 "explicit-any" = 1
-"misc" = 4
-
-["idleonwikibot/repos/world_5/gaming/gaming_palette/gaming_palette_repo.py"]
 "misc" = 4
 
 ["idleonwikibot/repos/world_5/gaming/gaming_palette/gaming_palette_rule_facts.py"]
@@ -4577,20 +4479,11 @@
 "explicit-any" = 2
 "misc" = 31
 
-["idleonwikibot/repos/world_5/gaming/gaming_superbits/gaming_superbit_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_5/gaming/msa_bonus_facts.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_5/sailing/bog_log_guess_repo.py"]
 "explicit-any" = 1
-"misc" = 4
-
-["idleonwikibot/repos/world_5/sailing/captains/sailing_captain_bonus_repo.py"]
 "misc" = 4
 
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
@@ -4655,9 +4548,6 @@
 ["idleonwikibot/repos/world_5/the_caverns/monuments/monument_unlock_repo.py"]
 "misc" = 13
 
-["idleonwikibot/repos/world_5/the_caverns/occurrence_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
 "misc" = 6
 
@@ -4675,9 +4565,6 @@
 
 ["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
 "misc" = 1
-
-["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_5/the_caverns/the_well/well_sediment_repo.py"]
 "misc" = 8
@@ -4708,17 +4595,8 @@
 ["idleonwikibot/repos/world_6/farming/crop_scientist/farming_crop_scientist_repo.py"]
 "misc" = 9
 
-["idleonwikibot/repos/world_6/farming/exotic_market/exotic_market_upgrade_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_6/farming/farming_crop_repo.py"]
 "misc" = 7
-
-["idleonwikibot/repos/world_6/farming/farming_market/farming_market_upgrade_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_6/farming/farming_seed_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
 "misc" = 13
@@ -4728,9 +4606,6 @@
 
 ["idleonwikibot/repos/world_6/orblet_market/orblet_market_price_repo.py"]
 "misc" = 7
-
-["idleonwikibot/repos/world_6/orblet_market/orblet_market_upgrade_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_6/royal_armory/armory_upgrade_repo.py"]
 "explicit-any" = 1
@@ -4765,9 +4640,6 @@
 ["idleonwikibot/repos/world_6/sneaking/jade_emporium/jade_emporium_rules_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_6/sneaking/jade_emporium/jade_emporium_upgrade_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_6/sneaking/sneaking_floor_repo.py"]
 "explicit-any" = 1
 "misc" = 19
@@ -4794,9 +4666,6 @@
 ["idleonwikibot/repos/world_6/summoning/summoning_stone_repo.py"]
 "misc" = 20
 
-["idleonwikibot/repos/world_6/summoning/summoning_unit_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_6/summoning/summoning_upgrade_repo.py"]
 "misc" = 4
 
@@ -4818,9 +4687,6 @@
 
 ["idleonwikibot/repos/world_7/coral_reef/coral_reef_fish_repo.py"]
 "misc" = 7
-
-["idleonwikibot/repos/world_7/coral_reef/coral_reef_upgrade_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/world_7/coral_reef/dancing_coral/dancing_coral_upgrade_repo.py"]
 "misc" = 12
@@ -4888,9 +4754,6 @@
 "explicit-any" = 5
 "misc" = 39
 
-["idleonwikibot/repos/world_7/minehead/minehead_upgrade_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_7/research/research_grid_bonus_repo.py"]
 "misc" = 4
 
@@ -4932,9 +4795,6 @@
 ["idleonwikibot/repos/world_7/spelunking/spelunking_rules_repo.py"]
 "misc" = 3
 
-["idleonwikibot/repos/world_7/spelunking/spelunking_shop/spelunking_upgrade_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_7/spelunking/spelunking_tool_repo.py"]
 "misc" = 12
 
@@ -4974,9 +4834,6 @@
 
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_upgrade_repo.py"]
 "misc" = 12
-
-["idleonwikibot/repos/world_7/zenith_market/zenith_market_upgrade_repo.py"]
-"misc" = 4
 
 ["idleonwikibot/subjects/_core/bonus_curves.py"]
 "explicit-any" = 6

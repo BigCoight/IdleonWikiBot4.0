@@ -10,8 +10,10 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world_1.orion.orion_fills import ORION_FILLS
 from idleonwikibot.models._core.owl_upgrade import OrionUpgrade, reworked
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: Where Orion's upgrades end and Poppy's begin.
@@ -22,14 +24,14 @@ class OrionUpgradeRepo(Repository[OrionUpgrade]):
     """`Owlz` rows 0-8, keyed by position, each with the `}` its text is filled
     with from `OrionFillsFacts`."""
 
-    sections = ("Owlz",)
+    owls = Section(Texts, "Owlz")
     columns_from = "Owlz"
     place = Place("Orion")
 
     def build(self) -> None:
         fills = self.fact(ORION_FILLS)
         per_level = list(fills.per_level) if fills else []
-        rows = self.section()[:POPPY_STARTS_AT]
+        rows = [one.values for at, one in self.owls.items() if at < POPPY_STARTS_AT]
         if per_level and len(per_level) != len(rows):
             self.version.problem(
                 f"Orion's code fills {len(per_level)} upgrades and Owlz holds "

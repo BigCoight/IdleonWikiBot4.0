@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import Component, component_for
+from idleonwikibot.models._core.plain_values import TextRows, Texts
 from idleonwikibot.models.world_1.anvil.recipe import (
     DetailedComponent,
     DetailedRecipe,
     Recipe,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
@@ -24,7 +26,9 @@ class AnvilRecipeRepo(Repository[Recipe]):
     the wrong cost, so the widths are checked rather than zipped over blindly.
     """
 
-    sections = ("ItemToCraftNAME", "ItemToCraftCostTYPE", "ItemToCraftEXP")
+    names = Section(Texts, "ItemToCraftNAME")
+    costs = GroupedSection(TextRows, "ItemToCraftCostTYPE")
+    levels = GroupedSection(Texts, "ItemToCraftEXP")
     place = Place("Anvil")
     ts_keyed = True
     names_from = NameSource.ITEM
@@ -32,14 +36,16 @@ class AnvilRecipeRepo(Repository[Recipe]):
     details: ItemDetailRepo
 
     def build(self) -> None:
-        names, costs, levels = (self.section(name) for name in self.sections)
+        names, costs, levels = self.names, self.costs, self.levels
         if not len(names) == len(costs) == len(levels):
             self.version.problem(
                 f"The recipe sections disagree on how many anvil tabs there are: "
                 f"names {len(names)}, costs {len(costs)}, levels {len(levels)}"
             )
         for tab in range(min(len(names), len(costs), len(levels))):
-            self._build_tab(tab, names[tab], costs[tab], levels[tab])
+            if tab in names:
+                self._build_tab(tab, names[tab].values, [one.values for one in costs[tab].rows.values()],
+                                [one.values for one in levels[tab].rows.values()])
 
         # Expansion is a second pass because a recipe's ingredients are very
         # often other recipes, and a recipe declared in tab 1 can be made of one

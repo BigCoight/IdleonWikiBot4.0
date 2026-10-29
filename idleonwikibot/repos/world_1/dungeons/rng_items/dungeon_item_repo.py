@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures, Texts
 from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.models.world_1.dungeons.rng_items.dungeon_item import DungeonItem
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection, Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 
@@ -31,15 +33,17 @@ class DungeonItemRepo(Repository[DungeonItem]):
     carried by name, taken from `AchievementRepo` so the two cannot disagree.
     """
 
-    sections = ("DungItems", "UnlockinRNGitems")
+    item_rows = KeyedSection(Texts, "DungItems")
+    unlocks = Value(Figures, "UnlockinRNGitems")
     columns_from = "DungItems"
     place = Place("Dungeons", "RNG Items")
 
     achievements: AchievementRepo
 
     def build(self) -> None:
-        unlocks: list[object] = list(self.section("UnlockinRNGitems"))
-        for key, row in self.section("DungItems").items():
+        unlocks = self.unlocks.values
+        for key, entry in self.item_rows.items():
+            row = entry.values
             try:
                 rarity = int(row[RARITY])
             except (ValueError, IndexError) as error:
@@ -72,10 +76,10 @@ class DungeonItemRepo(Repository[DungeonItem]):
                 continue
             self.add(item.name, item)
 
-    def _unlocker(self, key: str, unlocks: list[object]) -> Achievement | None:
+    def _unlocker(self, key: str, unlocks: list[int | float]) -> Achievement | None:
         """The achievement unlocking item ``key``, if any."""
         try:
-            which = int(str(unlocks[int(key)]))
+            which = int(unlocks[int(key)])
         except (IndexError, ValueError):
             self.version.problem(f"UnlockinRNGitems has no index for DungItems[{key}]")
             return None

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures
 from idleonwikibot.models.world_1.dungeons.dungeon_enemy import DungeonEnemy
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -27,12 +29,13 @@ class DungeonEnemyRepo(Repository[DungeonEnemy]):
     `overrides/names/port_map.toml` and evidenced by the shared `DungMobs` section.
     """
 
-    sections = ("DungMobs",)
+    mobs = KeyedSection(Figures, "DungMobs")
     place = Place("Dungeons")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
-        for name, row in self.section().items():
+        for name, mob in self.mobs.items():
+            row = mob.values
             if len(row) != CARD_CHANCE + 1:
                 self.version.problem(
                     f"DungMobs[{name}] has {len(row)} column(s), expected "
@@ -40,17 +43,17 @@ class DungeonEnemyRepo(Repository[DungeonEnemy]):
                 )
                 continue
             try:
-                enemy = DungeonEnemy(
-                    internal_name=name,
-                    health=row[HEALTH],
-                    damage=row[DAMAGE],
-                    credit1_dr=row[CREDIT1],
-                    credit2_dr=row[CREDIT2],
-                    card_value=row[CARD_VALUE],
-                    coins=row[COINS],
-                    item_drop_chance=row[ITEM_CHANCE],
-                    card_drop_chance=row[CARD_CHANCE],
-                )
+                enemy = DungeonEnemy.model_validate({
+                    "internal_name": name,
+                    "health": row[HEALTH],
+                    "damage": row[DAMAGE],
+                    "credit1_dr": row[CREDIT1],
+                    "credit2_dr": row[CREDIT2],
+                    "card_value": row[CARD_VALUE],
+                    "coins": row[COINS],
+                    "item_drop_chance": row[ITEM_CHANCE],
+                    "card_drop_chance": row[CARD_CHANCE],
+                })
             except ValueError as error:
                 self.version.problem(f"DungMobs[{name}]: {error}")
                 continue
