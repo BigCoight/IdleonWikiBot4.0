@@ -753,12 +753,10 @@
 "core/wiki/sandbox_client.py" = 7
 "core/wiki/schedule.py" = 2
 "core/wiki/shared_names.py" = 2
-"core/wiki/subject.py" = 8
 "core/wiki/subject_checks.py" = 3
-"core/wiki/subject_declare.py" = 20
+"core/wiki/subject_declare.py" = 18
 "core/wiki/subject_draft.py" = 16
 "core/wiki/subject_values.py" = 18
-"core/wiki/table.py" = 10
 "core/wiki/update_day.py" = 3
 "core/wiki/update_plan.py" = 8
 "core/wiki/wiki_calls.py" = 2
@@ -931,7 +929,7 @@
 "subjects/world_2/killroy/killroy.py" = 9
 "subjects/world_2/obols/obols.py" = 15
 "subjects/world_2/poppy/poppy.py" = 5
-"subjects/world_2/post_office/post_office.py" = 13
+"subjects/world_2/post_office/post_office.py" = 12
 "subjects/world_2/weekly_battles/weekly_battles.py" = 13
 "subjects/world_3/atom_collider/atom_collider.py" = 8
 "subjects/world_3/bubba/bubba.py" = 8
@@ -952,7 +950,7 @@
 "subjects/world_5/gaming/gaming.py" = 21
 "subjects/world_5/gaming/palette.py" = 2
 "subjects/world_5/gaming/superbits.py" = 2
-"subjects/world_5/sailing/sailing.py" = 24
+"subjects/world_5/sailing/sailing.py" = 23
 "subjects/world_5/the_caverns/buff_caverns.py" = 11
 "subjects/world_5/the_caverns/camp.py" = 5
 "subjects/world_5/the_caverns/layers.py" = 2

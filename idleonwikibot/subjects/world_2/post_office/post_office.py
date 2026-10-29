@@ -28,6 +28,7 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import Records, first_row_list, records_in
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.post_office.post_office_box import PostOfficeBox
@@ -131,9 +132,9 @@ def _streaks(source: Source) -> list[dict[str, Any]]:
     return [{"streak": one.streak, "boxes": one.bonus_boxes} for one in source.repo(PostOfficeStreakFacts).as_list]
 
 
-def _streak_heads(rows: list[dict[str, Any]]) -> list[str]:
+def _streak_heads(rows: Records) -> list[str]:
     """The streak counts the columns are headed by."""
-    return [str(one["streak"]) for one in rows[0]["streaks"]] if rows else []
+    return [str(one["streak"]) for one in records_in(first_row_list(rows, "streaks"))]
 
 
 def shipment_file(row: dict[str, Any]) -> str | None:
@@ -152,9 +153,9 @@ class PostOffice(Subject):
     # listed streak (an article splits the streaks over several calls).
     # The streaks, each with the boxes it adds; ``extra_boxes`` the formula for any streak.
     streaks = Table("streak_rows", key="key", notes=False,
-                    values={"streak_heads": lambda rows: _streak_heads(rows), "extra_boxes": STREAK_FORMULA})
+                    values={"streak_heads": _streak_heads, "extra_boxes": STREAK_FORMULA})
     laterStreaks = Table("streak_rows", key="key", notes=False,  # noqa: N815 - the wiki's name for the table
-                         values={"streak_heads": lambda rows: _streak_heads(rows)})
+                         values={"streak_heads": _streak_heads})
     # The bonus by boxes spent in a box, counted from the boxes past its threshold
     # (none below it), and its value at the box's cap. A shipment's picture is the
     # game's sprite (`shipment_file`), or the wiki's own art where it draws the box so.

@@ -1153,7 +1153,7 @@
 "misc" = 18
 
 ["idleonwikibot/core/wiki/blocks.py"]
-"misc" = 3
+"misc" = 1
 
 ["idleonwikibot/core/wiki/bonus_notes_check.py"]
 "explicit-any" = 3
@@ -1390,16 +1390,15 @@
 "misc" = 6
 
 ["idleonwikibot/core/wiki/subject.py"]
-"explicit-any" = 7
-"misc" = 78
+"misc" = 31
 
 ["idleonwikibot/core/wiki/subject_checks.py"]
 "explicit-any" = 2
-"misc" = 34
+"misc" = 25
 
 ["idleonwikibot/core/wiki/subject_declare.py"]
-"explicit-any" = 18
-"misc" = 204
+"explicit-any" = 16
+"misc" = 165
 
 ["idleonwikibot/core/wiki/subject_draft.py"]
 "explicit-any" = 17
@@ -1407,12 +1406,8 @@
 
 ["idleonwikibot/core/wiki/subject_values.py"]
 "explicit-any" = 17
-"misc" = 164
+"misc" = 163
 "var-annotated" = 1
-
-["idleonwikibot/core/wiki/table.py"]
-"explicit-any" = 12
-"misc" = 4
 
 ["idleonwikibot/core/wiki/update_checks.py"]
 "misc" = 5
@@ -4083,7 +4078,7 @@
 
 ["idleonwikibot/subjects/account/character_slots/mechanics.py"]
 "explicit-any" = 7
-"misc" = 60
+"misc" = 56
 
 ["idleonwikibot/subjects/account/friends/friend_bonuses.py"]
 "explicit-any" = 6
@@ -4309,7 +4304,7 @@
 
 ["idleonwikibot/subjects/world_1/forge/forging.py"]
 "explicit-any" = 7
-"misc" = 47
+"misc" = 43
 
 ["idleonwikibot/subjects/world_1/orion/orion.py"]
 "explicit-any" = 2
@@ -4345,19 +4340,19 @@
 
 ["idleonwikibot/subjects/world_2/obols/obols.py"]
 "explicit-any" = 14
-"misc" = 150
+"misc" = 138
 
 ["idleonwikibot/subjects/world_2/poppy/poppy.py"]
 "explicit-any" = 4
 "misc" = 12
 
 ["idleonwikibot/subjects/world_2/post_office/post_office.py"]
-"explicit-any" = 12
-"misc" = 95
+"explicit-any" = 11
+"misc" = 88
 
 ["idleonwikibot/subjects/world_2/weekly_battles/weekly_battles.py"]
 "explicit-any" = 12
-"misc" = 92
+"misc" = 88
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7
@@ -4369,7 +4364,7 @@
 
 ["idleonwikibot/subjects/world_3/construction/construction.py"]
 "explicit-any" = 31
-"misc" = 312
+"misc" = 301
 
 ["idleonwikibot/subjects/world_3/construction/salt_lick/salt_lick.py"]
 "explicit-any" = 3
@@ -4439,8 +4434,8 @@
 "misc" = 4
 
 ["idleonwikibot/subjects/world_5/sailing/sailing.py"]
-"explicit-any" = 23
-"misc" = 151
+"explicit-any" = 22
+"misc" = 139
 
 ["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
 "explicit-any" = 10
@@ -5426,7 +5421,7 @@
 
 ["tests/test_subject_modules.py"]
 "explicit-any" = 9
-"misc" = 28
+"misc" = 26
 
 ["tests/test_summoning_stones.py"]
 "explicit-any" = 1

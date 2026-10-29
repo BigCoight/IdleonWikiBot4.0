@@ -19,7 +19,9 @@ from idleonwikibot.core.wiki.part import (
 )
 from idleonwikibot.core.wiki.table import (
     Board,
+    Declared,
     Notes,
+    PageRow,
     Table,
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -29,7 +31,7 @@ if TYPE_CHECKING:
     from idleonwikibot.core.wiki.subject_declare import _Declaring
 
 
-def computed_values(subject: _Declaring, table: Table, rows: Sequence[Any]) -> dict[str, Any]:
+def computed_values(subject: _Declaring, table: Table[PageRow], rows: Sequence[Any]) -> dict[str, Any]:
     """What a drawn table's declaration works out from its rows, as the table's
     values, by the names a module's layout reads them by: a column's heading
     (``<id>_head``), a spread's headings (``<id>_heads``), the heading rows
@@ -103,7 +105,7 @@ def _fields_of(declared: dict[str, Any]) -> list[str]:
     return sorted(found)
 
 
-def _row_fields(table: Table | Board) -> list[str]:
+def _row_fields(table: Declared) -> list[str]:
     """The fields a table's own options read from each row, beside its columns'."""
     if isinstance(table, Board):
         named = [table.row, table.column, table.half, table.label, table.style, *table.filters]
@@ -165,7 +167,7 @@ def _same(one: Any, other: Any) -> bool:
     return json.dumps(one, sort_keys=True) == json.dumps(other, sort_keys=True)
 
 
-def _publish_once(table: Table, out: dict[str, Any]) -> None:
+def _publish_once(table: Table[PageRow], out: dict[str, Any]) -> None:
     """Fields published once, out of the rows: those the same on every row
     (``constant``), and those the same on every row sharing the table's filter
     values, the rows one call draws together (``shared``, keyed by `_group_key`);
@@ -209,7 +211,7 @@ def expanded(declared: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def _board(board: Board) -> dict[str, Any]:
+def _board(board: Board[PageRow]) -> dict[str, Any]:
     out: dict[str, Any] = {"board": True, "id": board.id, "row": board.row, "column": board.column}
     for name in ("half", "label", "style", "columns"):
         if getattr(board, name) is not None:
@@ -236,7 +238,7 @@ def _table_pictures() -> dict[tuple[str, str, str], dict[str, str]]:
     return found
 
 
-def _pictured(subject: str, name: str, table: Table, rows: list[dict[str, Any]]) -> None:
+def _pictured(subject: str, name: str, table: Table[PageRow], rows: list[dict[str, Any]]) -> None:
     """Sets each row's file the picture override names for it."""
     for row in rows:
         row.update(_table_pictures().get((subject, name, str(row.get(table.key))), {}))

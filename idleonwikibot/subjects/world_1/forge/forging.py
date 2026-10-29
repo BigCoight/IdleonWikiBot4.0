@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import numbered_heads
 from idleonwikibot.models.world_1.forge.forge_card_drop import ForgeCardDrop
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
@@ -61,7 +62,7 @@ class Forging(Subject):
         "chance_rows",
         key="key",
         notes=False,
-        values={"r_heads": lambda rows: [str(at) for at in range(len(rows[0]["cells"]))] if rows else [], "head_rows": "chance_heading"},
+        values={"r_heads": numbered_heads("cells", start=0), "head_rows": "chance_heading"},
     )
 
     def _rule(self) -> dict[str, Any] | None:

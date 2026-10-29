@@ -6,8 +6,13 @@ union all the way down, so a reader names the type it holds rather than leaving 
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
+
 #: A value as JSON holds it: a number, text, a flag, nothing, or a list or map of these.
 type Json = int | float | str | bool | None | list[Json] | dict[str, Json]
+#: A value JSON can hold, read only: any sequence or mapping of these (a ``list[str]`` is one, as it is
+#: not a :data:`Json`), for what a caller hands over to be written.
+type JsonLike = int | float | str | bool | None | Sequence[JsonLike] | Mapping[str, JsonLike]
 
 
 class NotThatShape(ValueError):

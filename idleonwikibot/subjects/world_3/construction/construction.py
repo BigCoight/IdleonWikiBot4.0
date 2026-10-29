@@ -41,6 +41,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.table_heads import blank_heads, widest_heads
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
@@ -237,13 +238,13 @@ class Construction(Subject):
         "flag_rows",
         key="row",
         notes=False,
-        values={"c_heads": lambda rows: [""] * len(rows[0]["slots"]) if rows else [], "head_rows": "flag_heading"},
+        values={"c_heads": blank_heads("slots"), "head_rows": "flag_heading"},
     )
     tinyFlags = Table(
         "tiny_flag_rows",
         key="row",
         notes=False,
-        values={"c_heads": lambda rows: [""] * len(rows[0]["slots"]) if rows else [], "head_rows": "tiny_flag_heading"},
+        values={"c_heads": blank_heads("slots"), "head_rows": "tiny_flag_heading"},
     )
     # Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
     # at it, as the board writes it: a multiplier, its label the board's.
@@ -271,8 +272,7 @@ class Construction(Subject):
         key="salt",
         notes=False,
         files={"unlock_salt_file": "{unlock_file}"},
-        values={"r_heads": lambda rows: [f"Resource {at}" for at in range(1, max(
-                (len(one["costs"]) for one in rows), default=0) + 1)]},
+        values={"r_heads": widest_heads("costs", named="Resource {}".format)},
     )
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")

@@ -11,13 +11,40 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, ClassVar, Protocol
 
+from pydantic import BaseModel
 from pydantic.alias_generators import to_camel
 
-from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.game_values import Json, JsonLike
 from idleonwikibot.core.wiki.part import Noted, Part
 from idleonwikibot.core.wiki.sampled import Sampled
+from idleonwikibot.models._core.base import Model
+
+if TYPE_CHECKING:
+    from idleonwikibot.core.wiki.source import Source
+
+
+class RowSource[R](Protocol):
+    """Where a table's rows come from, as it reads them: a repository or View, each row by its key."""
+
+    def items(self) -> Sequence[tuple[str, R]]: ...
+
+
+class Published(Protocol):
+    """A row model's row as a table publishes it (``core/wiki/row.py``'s ``Row``)."""
+
+    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]: ...
+
+
+class RowOf[R](Protocol):
+    """A row model a table's rows are made into (``core/wiki/row.py``): ``Row.of`` over each source row."""
+
+    def of(self, one: R, source: Source, /) -> Published: ...
+
+
+#: A row a table draws: a repository's model, or a record a subject's method makes.
+type PageRow = Model | Mapping[str, Json]
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,7 +163,7 @@ class Highlight:
     """A row's own attributes, chosen by a field's value (a Vault Mastery's colour)."""
 
     field: str
-    styles: Mapping[Any, str]
+    styles: Mapping[Json, str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,7 +177,7 @@ class PageInput:
 
 
 @dataclass
-class Table:
+class Table[R: PageRow = Mapping[str, Json]]:
     """One table a subject declares.
 
     **A table with no columns is data only**: its subject's module
@@ -240,21 +267,21 @@ class Table:
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
-    rows: type[Any] | str | Sampled
+    rows: type[RowSource[R]] | str | Sampled
     _: KW_ONLY
     key: str
-    row: type[Any] | None = None
+    row: RowOf[R] | None = None
     columns: Sequence[Part] = ()
     fields: Sequence[str] = ()
-    files: Mapping[str, str | Callable[[Any], str | None]] = dataclasses.field(default_factory=dict)
-    computed: Mapping[str, Callable[[Any], Any]] = dataclasses.field(default_factory=dict)
+    files: Mapping[str, str | Callable[[R], str | None]] = dataclasses.field(default_factory=dict)
+    computed: Mapping[str, Callable[[R], JsonLike]] = dataclasses.field(default_factory=dict)
     names: Mapping[str, str] = dataclasses.field(default_factory=dict)
     where: str | None = None
     order: str | tuple[str, ...] | None = None
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
     optional_pictures: Sequence[str] = ()
-    values: str | Mapping[str, Any] | None = None
+    values: str | Mapping[str, str | Callable[[Sequence[R]], JsonLike]] | None = None
     caption: str = ""
     caption_anchor: bool = False
     filters: Sequence[str] = ()
@@ -284,8 +311,8 @@ class Table:
     row_sep: str | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
-    intro: str | Callable[[Sequence[Any]], str] | None = None
-    footer: str | Callable[[Sequence[Any]], str] | None = None
+    intro: str | Callable[[Sequence[R]], str] | None = None
+    footer: str | Callable[[Sequence[R]], str] | None = None
     footer_form: str = "italic"
     range: str | None = None
     classes: str | None = None
@@ -319,7 +346,7 @@ class Table:
 
 
 @dataclass
-class Board:
+class Board[R: PageRow = Mapping[str, Json]]:
     """A game's board (``T.cards``): each row a card at its place.
 
     Args:
@@ -339,7 +366,7 @@ class Board:
         at_level: A box over the board computing each output at a typed N.
     """
 
-    rows: type[Any] | str
+    rows: type[RowSource[R]] | str
     _: KW_ONLY
     key: str
     row: str
@@ -361,4 +388,13 @@ class Board:
         yield from self.body
 
 
-__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "Sections", "Table", "Tabs"]
+#: A row a table draws, as a subject reads it: a source's model, a published row model, or a record.
+type Drawn = BaseModel | Mapping[str, Json] | Published
+
+
+#: A table or board of any row, as a subject's machinery reads it.
+type Declared = Table[PageRow] | Board[PageRow]
+
+
+__all__ = ["AtLevel", "Board", "Declared", "Drawn", "Group", "LevelBox", "Notes", "PageRow", "Published", "RowSource",
+           "Sections", "Table", "Tabs"]

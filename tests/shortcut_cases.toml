@@ -53,11 +53,10 @@
 
 [subjects."subjects/account/character_slots/mechanics.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 6
 "method" = 7
 "rounding" = 3
-"untyped read" = 2
+"untyped read" = 1
 
 [subjects."subjects/account/friends/friend_bonuses.py"]
 "formula" = 8
@@ -458,11 +457,10 @@
 
 [subjects."subjects/world_1/forge/forging.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 2
 "method" = 8
 "rounding" = 1
-"untyped read" = 3
+"untyped read" = 2
 
 [subjects."subjects/world_1/orion/orion.py"]
 "formula" = 1
@@ -515,13 +513,13 @@
 "untyped read" = 1
 
 [subjects."subjects/world_2/obols/obols.py"]
-"formula" = 5
+"formula" = 2
 "game table" = 1
-"lambda" = 6
+"lambda" = 3
 "lookup" = 10
 "method" = 10
 "rounding" = 6
-"untyped read" = 7
+"untyped read" = 5
 
 [subjects."subjects/world_2/poppy/poppy.py"]
 "game code" = 12
@@ -532,7 +530,7 @@
 
 [subjects."subjects/world_2/post_office/post_office.py"]
 "formula" = 13
-"lambda" = 4
+"lambda" = 2
 "lookup" = 8
 "method" = 13
 "rounding" = 13
@@ -540,7 +538,6 @@
 
 [subjects."subjects/world_2/weekly_battles/weekly_battles.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 11
 "method" = 13
 "rounding" = 7
@@ -565,9 +562,9 @@
 "untyped read" = 1
 
 [subjects."subjects/world_3/construction/construction.py"]
-"formula" = 23
+"formula" = 22
 "game code" = 2
-"lambda" = 6
+"lambda" = 3
 "lookup" = 32
 "method" = 26
 "rounding" = 20
@@ -698,9 +695,9 @@
 
 [subjects."subjects/world_5/sailing/sailing.py"]
 "formula" = 10
-"lambda" = 7
+"lambda" = 4
 "lookup" = 11
-"method" = 27
+"method" = 26
 "pending" = 7
 "rounding" = 5
 "untyped read" = 10

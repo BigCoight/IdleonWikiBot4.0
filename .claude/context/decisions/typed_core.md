@@ -91,7 +91,7 @@ The pydantic mypy plugin is on: a model class holds no `Any` and is built with i
 
 ## Tables over a subject method's rows (the maintainer, 2026-10-29)
 
-`Table[R: Model = Model]`, `R` inferred from the repository its rows come from. A table whose rows a
-subject method makes (`rows="method"`) gets typed rows too: the method returns declared row models (a
-`Model` per table, as a `Shown` row is), never dicts, so every lambda reads fields, not keys. `values` is
-`Mapping[str, str | Callable[[Sequence[R]], Json]]`. The subjects this forces are listed at READY.
+`Table[R]` infers `R` from the repository its rows come from (`rows: type[RowSource[R]]`, a covariant
+protocol over `items()`), so a lambda over a repository's rows reads that model's fields. A table whose
+rows a subject method makes (`rows="method"`; 316 tables in 144 subject files) holds `PageRow`
+(`Model | Mapping[str, Json]`) for now; typing those methods' rows is filed as a task of its own.
