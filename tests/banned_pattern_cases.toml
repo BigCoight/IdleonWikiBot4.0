@@ -535,7 +535,6 @@
 "core/wiki/override_claims.py" = 4
 "core/wiki/part.py" = 3
 "core/wiki/reads_map.py" = 3
-"core/wiki/row.py" = 4
 "core/wiki/subject.py" = 5
 "core/wiki/subject_declare.py" = 14
 "core/wiki/subject_draft.py" = 2
@@ -748,7 +747,6 @@
 "core/wiki/prose.py" = 4
 "core/wiki/prose_file.py" = 3
 "core/wiki/read_client.py" = 2
-"core/wiki/row.py" = 5
 "core/wiki/row_patterns.py" = 3
 "core/wiki/rule_formula.py" = 9
 "core/wiki/sandbox.py" = 5
@@ -995,6 +993,3 @@
 "facts/shapes/writer.py" = 1
 "repos/_core/combined.py" = 1
 "repos/world_1/forge/forge_card_drop_repo.py" = 1
-
-["model built from a dict"]
-"core/wiki/row.py" = 1

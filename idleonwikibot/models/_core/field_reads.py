@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import types
 import typing
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from typing import NamedTuple
 
 from pydantic import BaseModel
@@ -72,6 +72,45 @@ class JoinedParts:
             part, field = self._joined[name]
             return None if part is None else field_value(part, field)
         return field_value(self._primary, name)
+
+
+class RowParts:
+    """A source row read under a published row's field names, as ``model_validate(from_attributes=True)``
+    reads it: each of ``names`` the source holds, through ``made`` (a nested row made by its own ``of``).
+
+    Args:
+        source: The row a table draws.
+        names: The published row's fields; any other name is absent.
+        made: The field's name and the source's value -> the value the published row takes.
+    """
+
+    def __init__(self, source: BaseModel, names: Collection[str], made: Made) -> None:
+        self._source = source
+        self._names = names
+        self._made = made
+
+    def __getattr__(self, name: str) -> object:
+        if name not in self._names:
+            raise AttributeError(name)
+        return self._made(name, field_value(self._source, name))
+
+
+class Made(typing.Protocol):
+    """What :class:`RowParts` makes of a source's value for one field."""
+
+    def __call__(self, name: str, value: object, /) -> object: ...
+
+
+def held_types(info: FieldInfo) -> tuple[object, ...]:
+    """A field's declared type and the types it is made of (``list[Row]``: ``list[Row]`` and ``Row``)."""
+    held: object = info.annotation
+    return (held, *_args(held))
+
+
+def dumped_as_written(model: BaseModel) -> dict[str, object]:
+    """``model`` as the game's facts write it: by its keys, nothing written where it holds nothing, in JSON's own values."""
+    found: dict[str, object] = model.model_dump(by_alias=True, exclude_none=True, mode="json")
+    return found
 
 
 def dumped(model: BaseModel) -> dict[str, object]:

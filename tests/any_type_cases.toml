@@ -1343,8 +1343,7 @@
 "misc" = 19
 
 ["idleonwikibot/core/wiki/row.py"]
-"explicit-any" = 6
-"misc" = 30
+"misc" = 1
 
 ["idleonwikibot/core/wiki/row_patterns.py"]
 "explicit-any" = 2
