@@ -88,3 +88,10 @@ The pydantic mypy plugin is on: a model class holds no `Any` and is built with i
   `combined.py` builds a joined row: `model_validate(RowParts(...), from_attributes=True)`, `RowParts` in
   `models/_core/field_reads.py` beside `JoinedParts`, a nested row made by its own `of`.
 - Both are allowed homes of the "model built from a dict" pattern; no other file is.
+
+## Tables over a subject method's rows (the maintainer, 2026-10-29)
+
+`Table[R: Model = Model]`, `R` inferred from the repository its rows come from. A table whose rows a
+subject method makes (`rows="method"`) gets typed rows too: the method returns declared row models (a
+`Model` per table, as a `Shown` row is), never dicts, so every lambda reads fields, not keys. `values` is
+`Mapping[str, str | Callable[[Sequence[R]], Json]]`. The subjects this forces are listed at READY.
