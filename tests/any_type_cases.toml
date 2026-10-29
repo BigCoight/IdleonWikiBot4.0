@@ -3595,24 +3595,15 @@
 "explicit-any" = 1
 "misc" = 1
 
-["idleonwikibot/repos/events/birthday_card_repo.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/events/crossover_reward_facts.py"]
 "explicit-any" = 1
-"misc" = 5
+"misc" = 2
 
 ["idleonwikibot/repos/events/daily_dig_facts.py"]
-"misc" = 2
+"misc" = 1
 
 ["idleonwikibot/repos/events/event_box_counts.py"]
 "misc" = 2
-
-["idleonwikibot/repos/events/event_box_drop_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/events/event_box_facts.py"]
-"misc" = 4
 
 ["idleonwikibot/repos/events/event_box_fold.py"]
 "misc" = 9
@@ -3624,11 +3615,11 @@
 
 ["idleonwikibot/repos/events/event_minigame_prize_facts.py"]
 "explicit-any" = 1
-"misc" = 16
+"misc" = 12
 
 ["idleonwikibot/repos/events/event_pet_history_repo.py"]
 "explicit-any" = 1
-"misc" = 28
+"misc" = 27
 
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "explicit-any" = 4
@@ -3639,7 +3630,7 @@
 "misc" = 6
 
 ["idleonwikibot/repos/events/running_event_facts.py"]
-"misc" = 15
+"misc" = 2
 
 ["idleonwikibot/repos/general/maps/map_exit_repo.py"]
 "explicit-any" = 2

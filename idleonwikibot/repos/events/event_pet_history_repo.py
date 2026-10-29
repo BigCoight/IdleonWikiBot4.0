@@ -43,7 +43,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
             for first, last, day, screen in runs(screens):
                 if screen is None:
                     continue
-                self.add(f"{kind} {first}", EventPetEra.model_validate(
+                self.add(f"{kind} {first}", EventPetEra.from_entry(
                     {"kind": kind, "first": first, "last": last, "published": day, "event": events.get(first),
                      kind: screen}))
 

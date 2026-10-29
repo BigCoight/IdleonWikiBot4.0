@@ -21,7 +21,7 @@ class CrossoverRewardFacts(Repository[CrossoverReward]):
             return
         for tier in found.tiers:
             try:
-                row = CrossoverReward.model_validate({**as_record(tier), "drops": [_drop(one) for one in tier.drops]})
+                row = CrossoverReward.from_entry({**as_record(tier), "drops": [_drop(one) for one in tier.drops]})
             except ValueError as error:
                 self.version.problem(f"{CROSSOVER_REWARDS.name} tier {tier.tier}: {error}")
                 continue

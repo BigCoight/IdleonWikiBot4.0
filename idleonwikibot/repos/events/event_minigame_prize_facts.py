@@ -60,7 +60,7 @@ def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePr
         for tier, one in enumerate(chain.tiers):
             shown = odds[tier] if paired else None
             try:
-                prize = EventMinigamePrize.model_validate(
+                prize = EventMinigamePrize.from_entry(
                     {
                         "index": index,
                         "minigame": chain.selector,
@@ -70,16 +70,16 @@ def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePr
                         "tier": tier,
                         "test": one.test,
                         "row": one.row,
-                        "account_slots": one.slots,
-                        "items": [
-                            {"item": item, "quantity": quantity}
-                            for item, quantity in one.items
-                        ],
-                        "ribbons": one.ribbons,
-                        "computed": one.computed,
                         "chance_shown": shown,
                         "chance": spun[tier] if spun is not None else _fraction(shown),
-                    }
+                    },
+                    account_slots=one.slots,
+                    items=[
+                        {"item": item, "quantity": quantity}
+                        for item, quantity in one.items
+                    ],
+                    ribbons=one.ribbons,
+                    computed=one.computed,
                 )
             except ValueError as error:
                 problems.append(f"{EVENT_SCREEN.name} {chain.method} tier {tier}: {error}")

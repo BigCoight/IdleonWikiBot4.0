@@ -19,7 +19,7 @@ class DailyDigFacts(Repository[DailyDigKind]):
             return
         for kind in found.kinds:
             try:
-                row = DailyDigKind.model_validate({**as_record(kind), "kind_field": found.kind_field})
+                row = DailyDigKind.from_entry({**as_record(kind), "kind_field": found.kind_field})
             except ValueError as error:
                 self.version.problem(f"{DAILY_DIG.name} kind {kind.kind}: {error}")
                 continue

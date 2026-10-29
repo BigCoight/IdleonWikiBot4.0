@@ -33,23 +33,23 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
                 self.version.problem(f"{EVENT_BOX_DROP.name}: the box is {named}, which this build does not name")
         terms = found.one_in_terms
         try:
-            row = EventBoxDrop.model_validate(
+            row = EventBoxDrop.from_entry(
                 {
                     "item": item,
                     "item_from": named,
                     "place": found.place,
-                    "gates": found.gates,
                     "one_in": found.one_in,
                     "one_in_at_least": terms.at_least if terms else None,
                     "one_in_base": terms.base if terms else None,
-                    "one_in_steps": terms.steps if terms else [],
                     "one_in_level_cap": terms.level_cap if terms else None,
                     "level_above": found.level_above,
-                    "caps": found.caps,
-                    "on_drop": found.on_drop,
-                    "at_cap": found.at_cap,
-                    "tokens": found.tokens,
-                }
+                },
+                gates=found.gates,
+                one_in_steps=terms.steps if terms else [],
+                caps=found.caps,
+                on_drop=found.on_drop,
+                at_cap=found.at_cap,
+                tokens=found.tokens,
             )
         except (KeyError, ValueError) as error:
             self.version.problem(f"{EVENT_BOX_DROP.name}: {error}")

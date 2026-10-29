@@ -100,7 +100,7 @@ def _fold(box: str, rows: list[EventBoxOutcome], is_monster: IsMonster) -> Event
         milestones=[_milestone(one, slot) for one in milestones],
         rows=[row for row in table if row is not None],
         opening=sorted_out.opening,
-        rare=BoxRareRule.model_validate(sorted_out.rare) if sorted_out.rare is not None else None,
+        rare=BoxRareRule.from_entry(sorted_out.rare) if sorted_out.rare is not None else None,
         once=[BoxOnce(items=_items(one), amount=_amount(one)) for one in sorted_out.once],
         once_while_event=bool(sorted_out.once) and sorted_out.once_while_event,
         override=BoxOverride(
@@ -113,7 +113,7 @@ def _fold(box: str, rows: list[EventBoxOutcome], is_monster: IsMonster) -> Event
             for one in sorted_out.spawns
         ],
         spawned=dict(stats) if sorted_out.spawns else {},
-        spawn_counts=[BoxSpawnCount.model_validate(one) for one in sorted_out.spawn_counts],
+        spawn_counts=[BoxSpawnCount.from_entry(one) for one in sorted_out.spawn_counts],
     )
 
 

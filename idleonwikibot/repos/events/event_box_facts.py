@@ -35,17 +35,17 @@ def outcomes_of(found: EventBoxesRecord) -> tuple[list[tuple[str, EventBoxOutcom
     for box in found.boxes:
         for index, leaf in enumerate(box.outcomes):
             try:
-                outcome = EventBoxOutcome.model_validate(
+                outcome = EventBoxOutcome.from_entry(
                     {
                         "index": index,
                         "box": box.box,
                         "trigger": box.trigger,
                         "opens_with": box.opens_with,
-                        "counter": box.counter,
-                        "rare": box.rules.rare if box.rules else None,
-                        "spawned": box.rules.spawned if box.rules else {},
                         **outcome_fields(leaf),
-                    }
+                    },
+                    counter=box.counter,
+                    rare=box.rules.rare if box.rules else None,
+                    spawned=box.rules.spawned if box.rules else {},
                 )
             except ValueError as error:
                 problems.append(f"{EVENT_BOXES.name} {box.box} {index}: {error}")

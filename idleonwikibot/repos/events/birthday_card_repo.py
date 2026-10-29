@@ -43,13 +43,15 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
                 self.version.problem(f"{BIRTHDAY_CARD.name} {index}: no {item} recipe names {card} as its source")
                 continue
             try:
-                row = BirthdayCardDrop.model_validate({
-                    "index": index,
-                    "item": item,
-                    "quantity": None if recipe else leaf.quantity,
-                    "recipe": recipe,
-                    "chance": chance,
-                })
+                row = BirthdayCardDrop.from_entry(
+                    {
+                        "index": index,
+                        "item": item,
+                        "recipe": recipe,
+                        "chance": chance,
+                    },
+                    quantity=None if recipe else leaf.quantity,
+                )
             except ValueError as error:
                 self.version.problem(f"{BIRTHDAY_CARD.name} {index}: {error}")
                 continue
