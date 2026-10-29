@@ -14,7 +14,12 @@ BOSS_BARS = "monsters_boss_hp_bar"
 
 
 def boss_bars(reads: Reads) -> Membership[str]:
-    """The monsters the game draws a boss health bar over; unknown on a build without the list."""
+    """The monsters the game draws a boss health bar over; unknown on a build without the list.
+
+    The game keeps this outside the monster definitions: `RANDOlist` is a list of plain lists, and the entry
+    named `BOSS_BARS` (named in `overrides/tables/randolist.toml`) holds registration names. Read once per build
+    through `RandoListRepo`, so the entry is found by its checked name rather than its position.
+    """
     return rando_list_names(reads, BOSS_BARS)
 
 
@@ -26,6 +31,9 @@ class MonsterRepo(Repository[Monster]):
     with a registration key and nothing else.
     """
 
+    #: Each definition keyed by its registration name. ``boss_hp_bar`` is not in a definition: it is joined from
+    #: `boss_bars`, the list's answer for the row's key put into the row before it is validated: `True` where
+    #: the list names the monster, `False` where it does not, `None` on a build without the list.
     definitions = KeyedSection(
         Monster, "scripts.MonsterDefinitions", position="internal_name", joined={"boss_hp_bar": boss_bars}
     )

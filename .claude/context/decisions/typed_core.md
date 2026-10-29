@@ -102,3 +102,22 @@ rows a subject method makes (`rows="method"`; 316 tables in 144 subject files) h
 sections as `ManifestSections` (a field optional where an old capture lacks it), the rules as rule
 records, the assets manifest as asset records, the data export by repository name. `core/store/` is not a
 home of raw JSON reads.
+
+## Rows from game data and joined values (the maintainer, 2026-10-30)
+
+- **`from_entry` takes game data in its JSON form only** (`entry: Mapping[str, JsonLike]`, no keyword
+  extras). A model made from typed values is built by its constructor; a mismatch is converted by the
+  field's type (`number_of`, `whole_of`, `flag_of`, `whole_or_none`, `server_value`) or typed at the fact
+  record. `test_from_entry_is_given_game_data` holds it.
+- **A value joined onto a row is a declared section's `joined=`**: `KeyedSection(Model, "X",
+  joined={field: reader})`, the reader worked out once per read and answering per row key. A list's keys
+  are a `Membership` (`repos/_core/membership.py`): yes, no, or unknown where the build lacks the list.
+  "Membership by hand" and "model copied with an update" (`model_copy(update=)`) are banned patterns; their
+  listed cases only fall.
+- **A game model accepts the game's spellings** through `AliasChoices(game, camel, field)` (`Monster`).
+- **The default build**: a repository that declares one row section and works nothing out writes no
+  `build`; the base adds that section's rows, keyed by `row_key` (a field) or their position
+  (`repos/_core/declared_rows.py`). The registry holds a repository that builds rows: its own build, or
+  one declared row section.
+- **A helper's name says where it reads**: `rando_list_names`, `rando_list_numbers`.
+

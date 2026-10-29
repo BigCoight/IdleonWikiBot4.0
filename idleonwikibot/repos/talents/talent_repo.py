@@ -45,6 +45,8 @@ class TalentRepo(Repository[Talent]):
     enhancements: TalentEnhancementRepo
 
     def build(self) -> None:
+        # Two flags no talent table holds: the game lists the talent ids in `RANDOlist` entries instead. Each
+        # list answers per id (`Membership`): yes, no, or unknown on a build without the list.
         no_book = self._ids(NO_BOOK)
         in_dungeons = self._ids(DUNGEON_ATTACKS)
         claimed: set[str] = set()

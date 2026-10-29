@@ -2,11 +2,24 @@
 
 from __future__ import annotations
 
+from pydantic import TypeAdapter
+
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.plain_values import ByKey
 
 #: One exported row: its fields as the export wrote them.
 type ExportedRow = dict[str, Json]
+
+_ROWS: TypeAdapter[dict[str, ExportedRow]] = TypeAdapter(dict[str, ExportedRow])
+
+
+def exported_rows(text: str | bytes) -> dict[str, ExportedRow]:
+    """One repository's exported file read back: row key -> row.
+
+    Raises:
+        pydantic.ValidationError: If the file is not a map of rows.
+    """
+    return _ROWS.validate_json(text)
 
 
 class ExportedData(ByKey):

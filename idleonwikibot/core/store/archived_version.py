@@ -143,7 +143,7 @@ class ArchivedVersion:
         """
         what = f"{self.label} data"
         stored = ExportedData.of(self._content(Artefact.DATA), what)
-        return ExportedData.of(current_keyed(stored.values), what)
+        return ExportedData(values=current_keyed(stored.values))
 
     def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.

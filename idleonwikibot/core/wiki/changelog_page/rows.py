@@ -41,9 +41,9 @@ def _old_row(repo: RepoDiff, key: str) -> Any:
     """The row as the older build had it: the whole row with each changed field put back."""
     row = repo.rows.get(key)
     change = next((one for one in repo.changed if one.key == key), None)
-    if not isinstance(row, dict) or change is None:
+    if row is None or change is None:
         return row
-    old = dict(row)
+    old: dict[str, object] = dict(row)
     for one in change.fields:
         if "." not in one.field and "[" not in one.field:
             old[one.field] = one.before

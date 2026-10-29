@@ -614,7 +614,6 @@
 "core/diff/changelog/rows.py" = 2
 "core/diff/changelog/values.py" = 9
 "core/diff/changelog/within.py" = 7
-"core/diff/data.py" = 18
 "core/diff/presentation/model_style.py" = 2
 "core/diff/presentation/row_style.py" = 4
 "core/diff/stored_change.py" = 4
@@ -772,7 +771,7 @@
 "repos/_core/overrides/saves.py" = 2
 "repos/_core/places.py" = 2
 "repos/_core/published.py" = 2
-"repos/_core/renamed.py" = 10
+"repos/_core/renamed.py" = 2
 "repos/_core/repository_sections.py" = 2
 "repos/_core/rule_text.py" = 9
 "repos/_core/screen_fill.py" = 4

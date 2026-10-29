@@ -50,6 +50,7 @@ from typing import ClassVar, Literal
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.exported_data import ExportedRow
 from idleonwikibot.models._core.field_reads import (
     JoinedParts,
     defaults_to_none,
@@ -312,7 +313,9 @@ def _field_faults(row: type[Model], name: str, wanted: frozenset[object], source
     return []
 
 
-def recompose(keyed: Mapping[str, Json], combined: tuple[type[AnyCombined], ...]) -> dict[str, Json]:
+def recompose(
+    keyed: Mapping[str, Mapping[str, ExportedRow]], combined: tuple[type[AnyCombined], ...],
+) -> dict[str, dict[str, ExportedRow]]:
     """``keyed`` (``Folder/Repo -> rows``, as exported) with each combined repository it lacks joined from its sources.
 
     A capture that holds a combined repository already, or lacks its primary,
@@ -321,35 +324,31 @@ def recompose(keyed: Mapping[str, Json], combined: tuple[type[AnyCombined], ...]
     """
     from idleonwikibot.repos._core.places import key_of
 
-    out = dict(keyed)
+    out = {key: dict(rows) for key, rows in keyed.items()}
     by_name = {key.rpartition("/")[2]: key for key in keyed}
     for repo in combined:
         if repo.primary.__name__ not in by_name or repo.__name__ in by_name:
             continue
-        primary = out[by_name[repo.primary.__name__]]
-        if not isinstance(primary, dict):
-            continue
-        rows = {key: dict(row) for key, row in primary.items() if isinstance(row, dict)}
+        rows = {key: dict(row) for key, row in out[by_name[repo.primary.__name__]].items()}
+        keys: list[str | None] = list(rows)
         for one in repo.joins:
             # A source the capture predates adds no fields: the capture did not have them.
-            source = out.get(by_name.get(one.source.__name__, ""))
-            if not isinstance(source, dict):
+            stored = out.get(by_name.get(one.source.__name__, ""))
+            if stored is None:
                 continue
             model = one.source.model_class()
-            stored = {key: row for key, row in source.items() if isinstance(row, dict)}
 
-            def read(row: dict[str, Json], name: str, model: type[Model] = model) -> Json:
+            def read(row: ExportedRow, name: str, model: type[Model] = model) -> Json:
                 return row.get(exported_name(model, name)) if name in model.model_fields else None
 
-            under = one.matched(stored, read, list(rows))
+            under = one.matched(stored, read, keys)
             row_model = repo.model_class()
             for key, row in rows.items():
                 found = stored.get(under[key], {}) if key in under else {}
                 row.update({exported_name(row_model, one.named(name)): read(found, name) for name in one.fields()})
                 if one.into is not None:
                     row[exported_name(row_model, one.into)] = stored.get(under[key]) if key in under else None
-        joined: dict[str, Json] = dict(rows)
-        out[key_of(repo.__name__)] = joined
+        out[key_of(repo.__name__)] = rows
     return out
 
 
