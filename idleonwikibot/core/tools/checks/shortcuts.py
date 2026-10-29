@@ -9,7 +9,11 @@ Two scans, read from each module's syntax tree (`context/decisions/subject-pipel
 - **repositories**: a ``build`` that loops and runs a rule (a declared `Priced`, `Stepped` or
   `Combined` says it), and a repository of a declared kind that writes its own ``build``;
 - **raw sections**, anywhere but the model layer, the extractor and the rule layer: a read of a
-  section's JSON, or a narrowing into it, where a declared section gives the repository models.
+  section's JSON, or a narrowing into it, where a declared section gives the repository models;
+- **repository text**: game text spaced, cased, trimmed or rewritten in a repository, where the model's
+  ``DisplayText`` field or a ``GameTexts`` section reads it;
+- **wiki overrides**: a repository or model loading an override filed under ``overrides/wiki/``, how the
+  wiki writes something, where a repository gives the game's own.
 
 ``health`` prints both totals as ratchets; they only go down.
 """
@@ -39,6 +43,10 @@ HOMES = {
     "declared with a build": "the kind's own build: a declared repository is its declaration alone",
     "game table": "read from the build (a repository or a fact); a value the game holds is never typed into a table",
     "raw section": "a declared Section, KeyedSection or Value (repos/_core/declared_sections.py): a repository reads models",
+    "text by hand": "the model's DisplayText field, or a GameTexts / GameTextsByKey section (models/_core/plain_values.py): "
+                    "the model layer reads game text; the wiki side spells it",
+    "wiki override": "the subject or core/wiki: an override under overrides/wiki/ is how the wiki writes something, "
+                     "and a repository gives the game's own",
 }
 
 #: Game code in a string: an indexed list, a game block's call, the game's tables and scratch.
@@ -58,6 +66,11 @@ GAME_VALUES = "idleonwikibot.core.extract.game_values"
 RAW_HOMES = ("core/extract/", "core/logic/", "repos/_core/version.py", "repos/_core/declared_sections.py")
 #: The calls that run a rule.
 RUNS = frozenset({"run", "at"})
+#: Game text worked on by hand: the text functions of `models/_core/types.py`, and the string methods.
+TEXT_CALLS = frozenset({"despace", "titlecase", "spaced"})
+TEXT_METHODS = frozenset({"replace", "strip", "lstrip", "rstrip", "upper", "lower", "title", "capitalize"})
+#: The overrides that say how the wiki writes something.
+WIKI_OVERRIDES = paths.PACKAGE_ROOT / "overrides" / "wiki"
 
 
 def _name(node: ast.expr) -> str:
@@ -164,6 +177,40 @@ def raw_section_reads(source: str) -> Counter[str]:
         isinstance(node.func, ast.Attribute) and node.func.attr in RAW_READS
         or isinstance(node.func, ast.Name) and node.func.id in narrowing))
     return +Counter({"raw section": count})
+
+
+def text_by_hand(source: str) -> Counter[str]:
+    """How often a module spaces, cases, trims or rewrites text itself."""
+    count = sum(1 for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Call) and (
+        isinstance(node.func, ast.Name) and node.func.id in TEXT_CALLS
+        or isinstance(node.func, ast.Attribute) and node.func.attr in TEXT_METHODS))
+    return +Counter({"text by hand": count})
+
+
+def wiki_override_loads(source: str) -> Counter[str]:
+    """How often a module loads an override filed under ``overrides/wiki/``."""
+    count = sum(1 for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name) and node.func.id == "load"
+                and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)
+                and _wiki_override(node.args[0].value))
+    return +Counter({"wiki override": count})
+
+
+def _wiki_override(name: str) -> bool:
+    return (WIKI_OVERRIDES / f"{name}.toml").is_file() or (WIKI_OVERRIDES / name).is_dir()
+
+
+def scan_repository_text(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every repository module's text worked on by hand, by its path under the package; the library's own
+    module aside (override files, places and names, not game text)."""
+    found = _scan(package or paths.PACKAGE_ROOT, "repos", text_by_hand)
+    return {path: kinds for path, kinds in found.items() if not path.startswith("repos/_core/")}
+
+
+def scan_wiki_overrides(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every repository and model module's loads of a wiki override, by its path under the package."""
+    root = package or paths.PACKAGE_ROOT
+    return {path: kinds for folder in ("repos", "models") for path, kinds in _scan(root, folder, wiki_override_loads).items()}
 
 
 def scan_raw_sections(package: Path | None = None) -> dict[str, Counter[str]]:

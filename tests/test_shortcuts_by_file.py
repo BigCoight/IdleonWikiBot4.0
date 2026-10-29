@@ -3,7 +3,7 @@
 `core/tools/checks/shortcuts.py` names them (a lookup, a method beyond a `Shown` column,
 game code in a string, a formula built from strings, rounding or a blank fallback, a
 ``lambda``, a ``pending`` value, an untyped read, a copied row; in repositories, a rule run by
-hand; anywhere, a table of the game's values typed out by hand, an `isinstance` or a model read as a dict; outside the model layer, the extractor and the rule layer, a raw section read). A total would let a file gain shortcuts while another loses them; each file's count
+hand; anywhere, a table of the game's values typed out by hand, an `isinstance` or a model read as a dict; outside the model layer, the extractor and the rule layer, a raw section read; in repositories, game text worked on by hand; in repositories and models, a load of an override under `overrides/wiki/`). A total would let a file gain shortcuts while another loses them; each file's count
 here only falls, and a file not listed holds none. Today's counts are `shortcut_cases.toml`.
 """
 
@@ -25,7 +25,8 @@ LISTED: dict[str, dict[str, dict[str, int]]] = tomllib.loads((Path(__file__).par
 
 def found() -> dict[str, dict[str, Counter[str]]]:
     return {"subjects": shortcuts.scan_subjects(), "repositories": shortcuts.scan_repositories(), "models": shortcuts.scan_models(),
-            "raw sections": shortcuts.scan_raw_sections()}
+            "raw sections": shortcuts.scan_raw_sections(), "repository text": shortcuts.scan_repository_text(),
+            "wiki overrides": shortcuts.scan_wiki_overrides()}
 
 
 def test_no_file_gains_a_shortcut() -> None:
