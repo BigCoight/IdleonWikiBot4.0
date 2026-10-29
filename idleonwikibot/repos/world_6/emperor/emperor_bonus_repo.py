@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.emperor.emperor_bonus import EmperorBonus
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -30,18 +30,18 @@ class EmperorBonusRepo(Repository[EmperorBonus]):
     table cannot describe.
     """
 
-    sections = ("EmperorBon",)
+    bonus_lists = Section(Texts, "EmperorBon")
     place = Place("Emperor")
 
     def build(self) -> None:
-        lists: Any = self.section()
+        lists = self.bonus_lists
         if len(lists) != ORDER + 1:
             self.version.problem(
                 f"EmperorBon holds {len(lists)} list(s); it is text, value and "
                 f"order, which is {ORDER + 1}"
             )
             return
-        texts, values, order = lists[TEXT], lists[VALUE], lists[ORDER]
+        texts, values, order = lists[TEXT].values, lists[VALUE].values, lists[ORDER].values
         if len(texts) != len(values):
             self.version.problem(
                 f"EmperorBon has {len(texts)} bonus text(s) against "
@@ -61,10 +61,10 @@ class EmperorBonusRepo(Repository[EmperorBonus]):
         for identifier, text in enumerate(texts):
             self.add(
                 str(identifier),
-                EmperorBonus(
-                    id=identifier,
-                    bonus=str(text),
-                    value=values[identifier],
-                    awarded_at=awarded[identifier],
-                ),
+                EmperorBonus.model_validate({
+                    "id": identifier,
+                    "bonus": str(text),
+                    "value": values[identifier],
+                    "awarded_at": awarded[identifier],
+                }),
             )

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.farming.stickers.farming_sticker import FarmingSticker
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_6.farming.farming_seed_repo import FarmingSeedRepo
@@ -26,32 +28,30 @@ class FarmingStickerRepo(Repository[FarmingSticker]):
     no plot can grow it. That is every `Nonexistent_Sticker` row today.
     """
 
-    sections = ("Research",)
+    sticker_lists = Entries(Texts, "Research", NAMES, DESCRIPTIONS, VALUES)
     place = Place("Farming", "Stickers")
 
     seeds: FarmingSeedRepo
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= VALUES:
+        found = self.sticker_lists
+        if found is None:
             self.version.problem(
-                f"Research has {len(section)} entries; the stickers were at "
+                f"Research has no entry {VALUES}; the stickers were at "
                 f"{NAMES}-{VALUES}. The array's layout may have changed."
             )
             return
-        names, descriptions, values = (
-            section[entry] for entry in (NAMES, DESCRIPTIONS, VALUES)
-        )
+        names, descriptions, values = (one.values for one in found)
         seeds = self.seeds.as_list
         for index, name in enumerate(names):
             try:
-                sticker = FarmingSticker(
-                    index=index,
-                    name=name,
-                    description=descriptions[index],
-                    value_per_sticker=values[index],
-                    seed=seeds[index].name if index < len(seeds) else None,
-                )
+                sticker = FarmingSticker.model_validate({
+                    "index": index,
+                    "name": name,
+                    "description": descriptions[index],
+                    "value_per_sticker": values[index],
+                    "seed": seeds[index].name if index < len(seeds) else None,
+                })
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Research[{NAMES}..{VALUES}] {index}: {error}")
                 continue

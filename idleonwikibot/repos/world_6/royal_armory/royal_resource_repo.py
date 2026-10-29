@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_6.royal_armory.royal_resource import RoyalResource
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -14,12 +15,9 @@ class RoyalResourceRepo(Repository[RoyalResource]):
     every column is named from the code that draws and fills the node.
     """
 
-    sections = ("RoyalResources",)
+    resources = Section(RoyalResource, "RoyalResources", position="index")
     place = Place("Royal Armory")
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                self.add(str(index), RoyalResource.from_row(row, index=index))
-            except ValueError as error:
-                self.version.problem(f"RoyalResources row {index}: {error}")
+        self.add_rows(self.resources)
+

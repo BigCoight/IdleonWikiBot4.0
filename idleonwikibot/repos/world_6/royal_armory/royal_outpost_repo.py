@@ -50,10 +50,10 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
             return
         per_world = maps_per_world()
         bindings: dict[str, Any] = {
-            "CustomLists": {"h": {DETAILS: self.section(DETAILS)}},
+            "CustomLists": {"h": {DETAILS: self.version.section_read_by_rules(DETAILS)}},
             "CustomMaps": {"h": {
-                KILLS_SET: {"h": self.section(KILLS_SET)},
-                SCREENS: {"h": self.section(SCREENS)},
+                KILLS_SET: {"h": self.version.section_read_by_rules(KILLS_SET)},
+                SCREENS: {"h": self.version.section_read_by_rules(SCREENS)},
             }},
         }
         for one in self.maps.as_list:

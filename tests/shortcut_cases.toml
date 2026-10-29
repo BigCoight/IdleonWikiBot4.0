@@ -1140,9 +1140,6 @@
 ["raw sections"."repos/_core/drop_tables.py"]
 "raw section" = 3
 
-["raw sections"."repos/_core/entries.py"]
-"raw section" = 1
-
 ["raw sections"."repos/_core/misc/upgrades/base.py"]
 "raw section" = 1
 
@@ -1405,75 +1402,6 @@
 "raw section" = 1
 
 ["raw sections"."repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/compass/compass_titan_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/compass/compass_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/emperor/emperor_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/farming/farming_crop_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/farming/stickers/farming_sticker_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/orblet_market/orblet_market_price_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/royal_armory/armory_upgrade_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_6/royal_armory/royal_outpost_repo.py"]
-"raw section" = 3
-
-["raw sections"."repos/world_6/royal_armory/royal_resource_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/beanstalk_food_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/jade_emporium/emporium_unlock_facts.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/sneaking_floor_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/sneaking_item_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/sneaking_twin_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/sneaking/sneaking_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/summoning/summoning_battle_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/summoning/summoning_endless_round_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/summoning/summoning_stone_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_6/summoning/summoning_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_6/tesseract/tesseract_rules_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/world_7/big_fish/big_fish_bonus_repo.py"]

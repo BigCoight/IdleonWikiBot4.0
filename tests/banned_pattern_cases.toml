@@ -808,7 +808,6 @@
 "models/world_5/the_caverns/building.py" = 2
 "repos/_core/base.py" = 2
 "repos/_core/bonusmap/base.py" = 3
-"repos/_core/entries.py" = 3
 "repos/_core/history_runs.py" = 5
 "repos/_core/misc/upgrades/base.py" = 3
 "repos/_core/never_shown.py" = 2
@@ -903,15 +902,11 @@
 "repos/world_5/sailing/bog_log_guess_repo.py" = 2
 "repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py" = 4
 "repos/world_6/compass/compass_upgrade_fill_repo.py" = 5
-"repos/world_6/emperor/emperor_bonus_repo.py" = 2
 "repos/world_6/royal_armory/armory_upgrade_repo.py" = 2
 "repos/world_6/royal_armory/outpost_command_rank_facts.py" = 2
 "repos/world_6/royal_armory/royal_outpost_repo.py" = 2
 "repos/world_6/royal_statues/royal_statue_repo.py" = 2
-"repos/world_6/sneaking/beanstalk_food_repo.py" = 2
 "repos/world_6/sneaking/jade_emporium/emporium_unlock_facts.py" = 2
-"repos/world_6/sneaking/sneaking_floor_repo.py" = 2
-"repos/world_6/sneaking/sneaking_item_repo.py" = 3
 "repos/world_7/coral_reef/coral_reef_fill_facts.py" = 4
 "repos/world_7/jelly_operation/jelly_upgrade_fill_repo.py" = 4
 "repos/world_7/luminous_menagerie/menagerie_jelly_repo.py" = 4

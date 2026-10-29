@@ -5,6 +5,7 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import (
     ReadsSave,
     RuleRefused,
@@ -14,9 +15,11 @@ from idleonwikibot.core.logic.run_rule import (
 )
 from idleonwikibot.facts.world_6.compass.compass_bonus_rule import COMPASS_BONUS_RULE
 from idleonwikibot.facts.world_6.compass.compass_fills import COMPASS_FILLS
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.compass.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import fitted
 
@@ -48,7 +51,7 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     reads anything else, or writes words, is the player's state.
     """
 
-    sections = (SECTION,)
+    upgrade_rows = Section(Texts, SECTION)
     place = Place("Compass", plumbing=True)
 
     def build(self) -> None:
@@ -57,31 +60,32 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
             return
         found = self.fact(COMPASS_FILLS)
         dollars = found.dollar if found is not None else {}
-        upgrades = self.section(SECTION)
-        for index in range(len(upgrades)):
-            bonus = self._fit(f'm._customBlock_Windwalker("{RULE}",{index},0)', rules, upgrades, index)
+        upgrades = self.version.section_read_by_rules(SECTION)
+        count = len(self.upgrade_rows)
+        for index in range(count):
+            bonus = self._fit(f'm._customBlock_Windwalker("{RULE}",{index},0)', rules, upgrades, count, index)
             row = CompassUpgradeFill(index=index, bonus=bonus)
             expression = dollars.get(str(index))
             if expression is not None:
-                dollar = fitted(self, f"upgrade {index}", partial(_run, expression.removeprefix('""+'), rules, upgrades, index))
+                dollar = fitted(self, f"upgrade {index}", partial(_run, expression.removeprefix('""+'), rules, upgrades, count, index))
                 row = CompassUpgradeFill(
                     index=index, bonus=bonus, dollar=dollar.curve, dollar_reads_save=dollar.curve is None,
                     shows=dollar.shows,
                 )
             self.add(str(index), row)
 
-    def _fit(self, expression: str, rules: Any, upgrades: Any, index: int) -> Any:
+    def _fit(self, expression: str, rules: Any, upgrades: GameValue, count: int, index: int) -> Any:
         """The curve ``expression`` lies on as upgrade ``index`` levels, or None; a broken read is reported."""
-        return fitted(self, f"upgrade {index}", partial(_run, expression, rules, upgrades, index)).curve
+        return fitted(self, f"upgrade {index}", partial(_run, expression, rules, upgrades, count, index)).curve
 
 
-def _run(expression: str, rules: Any, upgrades: Any, index: int, level: int) -> float:
+def _run(expression: str, rules: Any, upgrades: GameValue, count: int, index: int, level: int) -> float:
     """``expression`` with upgrade ``index`` at ``level`` and every other upgrade at 0.
 
     Raises:
         RuleRefused: The expression reads the player, or returns no number.
     """
-    levels = [0] * len(upgrades)
+    levels = [0] * count
     levels[index] = level
     bindings: dict[str, Any] = {
         "CustomLists": {"h": {SECTION: upgrades}},

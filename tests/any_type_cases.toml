@@ -3647,10 +3647,6 @@
 ["idleonwikibot/repos/_core/earlier_values.py"]
 "misc" = 7
 
-["idleonwikibot/repos/_core/entries.py"]
-"explicit-any" = 2
-"misc" = 9
-
 ["idleonwikibot/repos/_core/history_runs.py"]
 "explicit-any" = 4
 "misc" = 36
@@ -4472,38 +4468,24 @@
 ["idleonwikibot/repos/world_6/compass/compass_rules_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_6/compass/compass_titan_repo.py"]
-"misc" = 4
-
 ["idleonwikibot/repos/world_6/compass/compass_upgrade_fill_repo.py"]
 "explicit-any" = 4
-"misc" = 30
-
-["idleonwikibot/repos/world_6/compass/compass_upgrade_repo.py"]
-"misc" = 4
+"misc" = 24
 
 ["idleonwikibot/repos/world_6/emperor/emperor_bonus_repo.py"]
-"explicit-any" = 1
-"misc" = 17
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/farming/crop_scientist/farming_crop_scientist_repo.py"]
 "misc" = 9
 
-["idleonwikibot/repos/world_6/farming/farming_crop_repo.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
-"misc" = 13
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/farming/stickers/farming_sticker_repo.py"]
-"misc" = 12
-
-["idleonwikibot/repos/world_6/orblet_market/orblet_market_price_repo.py"]
-"misc" = 7
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/royal_armory/armory_upgrade_repo.py"]
 "explicit-any" = 1
-"misc" = 16
 
 ["idleonwikibot/repos/world_6/royal_armory/outpost_command_rank_facts.py"]
 "explicit-any" = 3
@@ -4511,63 +4493,48 @@
 
 ["idleonwikibot/repos/world_6/royal_armory/royal_outpost_repo.py"]
 "explicit-any" = 1
-"misc" = 17
-
-["idleonwikibot/repos/world_6/royal_armory/royal_resource_repo.py"]
-"misc" = 4
+"misc" = 11
 
 ["idleonwikibot/repos/world_6/royal_statues/royal_statue_repo.py"]
 "explicit-any" = 1
 "misc" = 20
 
 ["idleonwikibot/repos/world_6/sneaking/beanstalk_food_repo.py"]
-"explicit-any" = 1
-"misc" = 15
+"misc" = 6
 
 ["idleonwikibot/repos/world_6/sneaking/jade_emporium/emporium_unlock_facts.py"]
 "explicit-any" = 1
-"misc" = 12
+"misc" = 10
 
 ["idleonwikibot/repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py"]
-"misc" = 8
+"misc" = 2
 
 ["idleonwikibot/repos/world_6/sneaking/jade_emporium/jade_emporium_rules_repo.py"]
 "misc" = 2
 
 ["idleonwikibot/repos/world_6/sneaking/sneaking_floor_repo.py"]
-"explicit-any" = 1
-"misc" = 19
-
-["idleonwikibot/repos/world_6/sneaking/sneaking_item_repo.py"]
-"explicit-any" = 2
-"misc" = 13
+"misc" = 2
 
 ["idleonwikibot/repos/world_6/sneaking/sneaking_mastery_loot_repo.py"]
 "misc" = 10
 
 ["idleonwikibot/repos/world_6/sneaking/sneaking_twin_repo.py"]
-"misc" = 9
-
-["idleonwikibot/repos/world_6/sneaking/sneaking_upgrade_repo.py"]
-"misc" = 10
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/summoning/summoning_battle_repo.py"]
-"misc" = 14
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/summoning/summoning_endless_round_repo.py"]
-"misc" = 12
+"misc" = 10
 
 ["idleonwikibot/repos/world_6/summoning/summoning_stone_repo.py"]
-"misc" = 20
-
-["idleonwikibot/repos/world_6/summoning/summoning_upgrade_repo.py"]
-"misc" = 4
+"misc" = 1
 
 ["idleonwikibot/repos/world_6/summoning/summoning_win_bonus_repo.py"]
 "misc" = 9
 
 ["idleonwikibot/repos/world_6/tesseract/tesseract_rules_repo.py"]
-"misc" = 3
+"misc" = 1
 
 ["idleonwikibot/repos/world_7/big_fish/big_fish_bonus_repo.py"]
 "misc" = 7

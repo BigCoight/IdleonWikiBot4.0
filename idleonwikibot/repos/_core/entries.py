@@ -14,14 +14,14 @@ table and have come apart are reported rather than zipped short.
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.repos._core.base import AnyRepository
+from idleonwikibot.repos._core.declared_sections import rows_of
 
 
 def in_step(
     repo: AnyRepository, section: str, *indexes: int
-) -> list[list[Any]] | None:
+) -> list[list[str]] | None:
     """The entries of ``section`` at ``indexes``, cut to the rows all of them hold.
 
     Returns ``None``, with a problem recorded against the version, when the
@@ -29,14 +29,14 @@ def in_step(
     entries now there are another table's. Entries of different lengths are
     reported and read as far as the shortest.
     """
-    found: list[Any] = repo.section(section)
-    if len(found) <= max(indexes):
+    found = rows_of(repo.version, Texts, section)
+    if max(indexes) not in found:
         repo.version.problem(
             f"{type(repo).__name__}: {section} has {len(found)} entries and this "
             f"reads {sorted(indexes)}. The list's layout may have changed."
         )
         return None
-    columns = [list(found[index]) for index in indexes]
+    columns = [list(found[index].values) for index in indexes]
     lengths = [len(column) for column in columns]
     if len(set(lengths)) > 1:
         repo.version.problem(

@@ -7,10 +7,12 @@ from typing import Any
 from idleonwikibot.facts.world_6.sneaking.jade_emporium.emporium_unlocks import (
     EMPORIUM_UNLOCKS,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.sneaking.jade_emporium.emporium_unlock import (
     EmporiumUnlock,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: The section a lab bonus row is read from; its first column is the bonus's index in the lab.
@@ -23,7 +25,7 @@ class EmporiumUnlockFacts(Repository[EmporiumUnlock]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = (NINJA_INFO,)
+    ninja = Section(Texts, NINJA_INFO)
     place = Place("Sneaking", "Jade Emporium")
     facts_optional = True
 
@@ -31,10 +33,10 @@ class EmporiumUnlockFacts(Repository[EmporiumUnlock]):
         found = self.fact(EMPORIUM_UNLOCKS)
         if found is None:
             return
-        rows = self.section(NINJA_INFO)
+        rows = self.ninja
         by: dict[int, dict[str, Any]] = {}
         for one in found.lab:
-            by.setdefault(one["upgrade"], {})["lab_bonus"] = int(str(rows[one["row"]][0]))
+            by.setdefault(one["upgrade"], {})["lab_bonus"] = int(rows[one["row"]].values[0])
         for cell in found.sets:
             by.setdefault(int(str(cell["upgrade"])), {}).update(
                 set_list=str(cell["list"]), set_at=[int(at) for at in cell["at"]],

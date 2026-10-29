@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.compass.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
@@ -30,7 +32,7 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
     than an admitted blank.
     """
 
-    sections = ("CompassUpg",)
+    upgrade_rows = Section(Texts, "CompassUpg")
     place = Place("Compass")
 
     fills: CompassUpgradeFillRepo
@@ -39,9 +41,9 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
 
     def build(self) -> None:
         group_of = self._groups()
-        for index, row in enumerate(self.section()):
+        for index, row in self.upgrade_rows.items():
             try:
-                upgrade = CompassUpgrade.from_row(row, group=group_of.get(index, ""))
+                upgrade = CompassUpgrade.from_row(row.values, group=group_of.get(index, ""))
             except ValueError as error:
                 self.version.problem(f"CompassUpg row {index}: {error}")
                 continue

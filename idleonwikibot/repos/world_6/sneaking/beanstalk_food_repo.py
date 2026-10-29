@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.plumbing.rules.log_rules import LOG_RULES
 from idleonwikibot.facts.world_6.sneaking.beanstalk_bonus import BEANSTALK_BONUS
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.sneaking.beanstalk_food import BeanstalkFood
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 
@@ -29,7 +29,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
     has; it is run at 1, the food's base.
     """
 
-    sections = ("NinjaInfo",)
+    ninja = Section(Texts, "NinjaInfo")
     place = Place("Sneaking")
 
     item_list: ItemRepo
@@ -38,8 +38,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
         fact, rules, logs = self.fact(BEANSTALK_BONUS), self.rules(BEANSTALK_BONUS), self.rules(LOG_RULES)
         if fact is None or rules is None or logs is None:
             return
-        entries: list[Any] = self.section("NinjaInfo")
-        found = list(entries[int(fact.list_)])[int(fact.offset)::int(fact.stride)]
+        found = list(self.ninja[int(fact.list_)].values)[int(fact.offset)::int(fact.stride)]
         for place, item in enumerate(found):
             food = self.item_list.get(str(item))
             data = getattr(getattr(food, "specific", None), "golden_food_data", None)
