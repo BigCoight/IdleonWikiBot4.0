@@ -1,0 +1,3039 @@
+# Strict pyright (Pylance) errors per file and rule (core/tools/checks/pyright_types.py). Only fall; one rule cannot pay for another; a file not listed holds none.
+
+["idleonwikibot/core/app/browse_routes.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/app/capture_routes.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/capture_view.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/app/captured.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/app/catalogue.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/app/commands.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/app/facts_view.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/find.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/app/handlers_view.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/labelling_view.py"]
+"reportArgumentType" = 5
+"reportCallIssue" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/app/preparing.py"]
+"reportDeprecated" = 1
+
+["idleonwikibot/core/app/publish.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/app/render.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/server.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/app/subject_routes.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/update_routes.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 3
+
+["idleonwikibot/core/app/update_view.py"]
+"reportPossiblyUnboundVariable" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/views/asset_previews.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/app/views/changelog.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/app/views/common.py"]
+"reportUnusedFunction" = 2
+
+["idleonwikibot/core/app/views/comparison.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/app/views/data.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/app/views/review.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/app/views/rules.py"]
+"reportPrivateUsage" = 3
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/app/views/unrenderable.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/app/work_routes.py"]
+"reportIncompatibleVariableOverride" = 1
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/bonuses/flow.py"]
+"reportPrivateUsage" = 1
+"reportUnusedFunction" = 7
+
+["idleonwikibot/core/bonuses/resolve.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/bonuses/stacking.py"]
+"reportPrivateUsage" = 12
+
+["idleonwikibot/core/bonuses/text_effect.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/bonuses/unread_rows.py"]
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 14
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/core/cli/__init__.py"]
+"reportArgumentType" = 2
+
+["idleonwikibot/core/cli/app.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/archive.py"]
+"reportPrivateUsage" = 5
+
+["idleonwikibot/core/cli/archive_event_shop.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/archive_history.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/changelog.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/check.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/commands.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/diff.py"]
+"reportPrivateUsage" = 5
+
+["idleonwikibot/core/cli/export.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/cli/extract.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/facts_history.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/core/cli/game.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/health.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/hooks.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/images.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/library.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/logic.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/move_places.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/naming.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/new_fact.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/new_repo.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/cli/new_subject.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/not_yet_read.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/output_compare.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/recover.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/release.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/review_measure.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/sections.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/server.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/sprites.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/sweep.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/cli/unread_bonuses.py"]
+"reportOptionalMemberAccess" = 1
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/update.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/update_checklist.py"]
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/cli/update_report.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_animations.py"]
+"reportOptionalMemberAccess" = 1
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_changes.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/cli/wiki_check.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_data.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/cli/wiki_diff.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_edit_once.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_files.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/cli/wiki_glyphs.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_help_index.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_history_calls.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/cli/wiki_item_migrate.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+"reportUnnecessaryComparison" = 2
+
+["idleonwikibot/core/cli/wiki_lab_board.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_module.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_pages.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_pictures.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_preview.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_prose.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_publish.py"]
+"reportPrivateUsage" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/cli/wiki_purge.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_sailing_map.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_sandbox.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_star_maps.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/cli/wiki_update.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 8
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/cli/wiki_upload.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/cli/wiki_world_maps.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/coverage/column_reads.py"]
+"reportPrivateUsage" = 6
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/coverage/fact_reads.py"]
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/coverage/not_yet_read.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/diff/assets.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/diff/canonical.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/diff/changelog/common.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+"reportUnusedFunction" = 2
+
+["idleonwikibot/core/diff/changelog/data_pages.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/diff/changelog/one_sided.py"]
+"reportPrivateUsage" = 7
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/diff/changelog/rows.py"]
+"reportPrivateUsage" = 6
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 5
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/diff/changelog/values.py"]
+"reportPrivateUsage" = 6
+"reportUnknownArgumentType" = 4
+
+["idleonwikibot/core/diff/changelog/within.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 4
+"reportUnusedFunction" = 4
+
+["idleonwikibot/core/diff/data.py"]
+"reportUnknownArgumentType" = 26
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 13
+
+["idleonwikibot/core/diff/logic.py"]
+"reportPrivateUsage" = 3
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/diff/pictures.py"]
+"reportOperatorIssue" = 1
+
+["idleonwikibot/core/diff/presentation/model_style.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/core/diff/presentation/row_style.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/diff/reading.py"]
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/diff/structure/edits.py"]
+"reportPrivateUsage" = 19
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/diff/structure/parse.py"]
+"reportPrivateUsage" = 3
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/diff/structure/term_edits.py"]
+"reportPrivateUsage" = 13
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/diff/structure/terms.py"]
+"reportPrivateUsage" = 3
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+"reportUnusedClass" = 1
+"reportUnusedFunction" = 15
+
+["idleonwikibot/core/export/find_index.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/export/images.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/export/json_export.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/export/references.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/export/ts_export.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/export/validate.py"]
+"reportUnknownArgumentType" = 19
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/core/extract/behaviours.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/extract/code_literals.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/extract/compared.py"]
+"reportUnusedVariable" = 1
+
+["idleonwikibot/core/extract/evaluate.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/extract/evaluate_body.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/evaluate_calls.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 6
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/evaluate_operators.py"]
+"reportPrivateUsage" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/evaluate_values.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/extract/fact_history.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 7
+
+["idleonwikibot/core/extract/facts.py"]
+"reportDeprecated" = 1
+
+["idleonwikibot/core/extract/facts_pass.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/extract/indexes.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/extract/manifest.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/extract/maps.py"]
+"reportUnknownArgumentType" = 34
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/core/extract/mbs_pass.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/extract/mbs_resources.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/extract/reading.py"]
+"reportDeprecated" = 1
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/extract/rolls/common.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 21
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+"reportUnusedClass" = 2
+"reportUnusedFunction" = 6
+
+["idleonwikibot/core/extract/rolls/conditions.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 2
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/rolls/reader.py"]
+"reportPrivateUsage" = 3
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/extract/rolls/statements.py"]
+"reportPrivateUsage" = 4
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/rolls/values.py"]
+"reportPrivateUsage" = 2
+"reportUnknownMemberType" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/extract/rule_reads.py"]
+"reportUnnecessaryComparison" = 1
+
+["idleonwikibot/core/extract/scene_code/animations.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/extract/scene_code/arrangement.py"]
+"reportPrivateUsage" = 6
+
+["idleonwikibot/core/extract/scene_code/backgrounds.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/extract/scene_code/common.py"]
+"reportUnnecessaryComparison" = 1
+"reportUnusedFunction" = 7
+
+["idleonwikibot/core/extract/scene_code/creations.py"]
+"reportPrivateUsage" = 4
+
+["idleonwikibot/core/extract/scene_code/events.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/extract/scene_code/growth.py"]
+"reportPrivateUsage" = 3
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/extract/scene_code/portals.py"]
+"reportPrivateUsage" = 4
+"reportUnnecessaryComparison" = 2
+
+["idleonwikibot/core/extract/scene_code/questions.py"]
+"reportPrivateUsage" = 3
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnnecessaryComparison" = 1
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/extract/sections.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/core/extract/shared_statements.py"]
+"reportPrivateUsage" = 4
+
+["idleonwikibot/core/extract/source.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/extract/spelunking_auto_elixirs.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/extract/values.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/harness/environment.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/core/logic/annotate.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/logic/annotate_saves.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/logic/blocks.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 2
+"reportUnusedFunction" = 6
+
+["idleonwikibot/core/logic/canonical.py"]
+"reportArgumentType" = 1
+
+["idleonwikibot/core/logic/guards.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/logic/handlers.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/logic/highlight.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 7
+
+["idleonwikibot/core/logic/inputs.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 9
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/logic/layout.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/logic/markdown.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/core/logic/new_account.py"]
+"reportDeprecated" = 1
+
+["idleonwikibot/core/logic/rewrite.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/logic/rewrite_base.py"]
+"reportUnusedFunction" = 4
+
+["idleonwikibot/core/logic/rewrite_effects.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/logic/rewrite_expressions.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/logic/rewrite_idioms.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/logic/rewrite_operators.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/logic/rewrite_returns.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/logic/rewrite_sequences.py"]
+"reportPrivateUsage" = 6
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/logic/rewrite_statements.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 3
+
+["idleonwikibot/core/logic/rule_environment.py"]
+"reportAssignmentType" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/logic/run_rule.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownLambdaType" = 7
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/logic/run_statements.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/logic/shorthand.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/logic/simplify.py"]
+"reportPrivateUsage" = 14
+
+["idleonwikibot/core/logic/simplify_hoists.py"]
+"reportPrivateUsage" = 5
+
+["idleonwikibot/core/logic/simplify_scaffolding.py"]
+"reportPrivateUsage" = 8
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/logic/spans.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/logic/tokens.py"]
+"reportUnusedFunction" = 3
+
+["idleonwikibot/core/logic/values.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/naming/collect.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/naming/subjects/aligned.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/naming/subjects/save_slots.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/core/naming/subjects/spans.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/save/dating.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/save/evidence.py"]
+"reportUnknownArgumentType" = 8
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/save/state.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/server/auth.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 10
+"reportUnknownVariableType" = 7
+
+["idleonwikibot/core/server/fetch.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/server/leaderboards.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/server/record.py"]
+"reportUnknownArgumentType" = 11
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/sprites/animate.py"]
+"reportOperatorIssue" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/sprites/grid.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/sprites/transparent_gif.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/store/archive.py"]
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/store/archive_edits.py"]
+"reportPrivateUsage" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/store/archive_store.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/store/archived_version.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 15
+"reportUnknownVariableType" = 11
+
+["idleonwikibot/core/store/coins.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/core/store/doubled.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/store/entry.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/store/event_prizes.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/store/event_shop.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/core/store/frame_replay.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/store/history.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/store/labels.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/store/limited_specials.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/store/npcs.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/store/recover.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/store/rederived_cache.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/store/report.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/store/sprites/export.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/store/sprites/find.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/store/stated_version.py"]
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/store/steps.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/store/sweep.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/store/versions.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/assets/asset_families.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/assets/asset_family_report.py"]
+"reportUnknownMemberType" = 4
+
+["idleonwikibot/core/tools/assets/grid_check.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/checks/constants_scan.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/checks/distortion.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/tools/checks/oracle.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/tools/checks/rules_against_the_game.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/tools/checks/scan.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/checks/statements.py"]
+"reportUnknownArgumentType" = 2
+
+["idleonwikibot/core/tools/checks/value_page.py"]
+"reportUnknownLambdaType" = 5
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/tools/labelling/builds.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/tools/labelling/check.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/labelling/check_job.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/tools/labelling/evidence.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/tools/labelling/existing.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/tools/labelling/labels.py"]
+"reportUnknownMemberType" = 26
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/tools/labelling/render.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/labelling/save.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/tools/labelling/shapes.py"]
+"reportUnknownArgumentType" = 12
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/core/tools/labelling/side_lists.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/library.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/tools/move_places/plan.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/move_places/rewrite.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/tools/new_fact.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/port/declared_differences.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/tools/port/port.py"]
+"reportConstantRedefinition" = 3
+"reportGeneralTypeIssues" = 1
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/tools/port/port_coverage.py"]
+"reportReturnType" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/core/tools/port/ts_changelog.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 11
+
+["idleonwikibot/core/tools/port/ts_declarations.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 13
+
+["idleonwikibot/core/tools/port/ts_values.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/core/tools/reports/behaviours.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/tools/reports/index_atlas.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 14
+
+["idleonwikibot/core/tools/reports/item_routes.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/tools/reports/logic_inputs.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/reports/npc_places.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/tools/reports/override_readmes.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/tools/reports/question_finders.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/tools/reports/question_renderers.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/tools/reports/repo_overlap.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 9
+
+["idleonwikibot/core/tools/reports/unnamed_columns.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/tools/reports/unread_sections.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/tools/saves/save_spans.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/tools/scenes/animated_crop.py"]
+"reportOptionalMemberAccess" = 1
+"reportPossiblyUnboundVariable" = 1
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/tools/scenes/map_diff.py"]
+"reportUnknownArgumentType" = 28
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 15
+
+["idleonwikibot/core/tools/scenes/map_picture/backdrops.py"]
+"reportPrivateUsage" = 1
+"reportUnusedFunction" = 3
+
+["idleonwikibot/core/tools/scenes/map_picture/common.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/tools/scenes/map_picture/created.py"]
+"reportPrivateUsage" = 1
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/tools/scenes/map_picture/gates.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/tools/scenes/map_picture/loading.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 2
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/tools/scenes/map_picture/paste.py"]
+"reportOperatorIssue" = 1
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 1
+"reportUnusedFunction" = 1
+
+["idleonwikibot/core/tools/scenes/map_picture/render.py"]
+"reportPrivateUsage" = 3
+
+["idleonwikibot/core/tools/scenes/map_picture/report.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/wiki/animation_files.py"]
+"reportOptionalMemberAccess" = 1
+"reportPrivateUsage" = 5
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/asset_files.py"]
+"reportOptionalMemberAccess" = 1
+"reportPrivateUsage" = 1
+
+["idleonwikibot/core/wiki/blocks.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/card_check.py"]
+"reportPrivateUsage" = 2
+"reportUnknownMemberType" = 10
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/changelog_history.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 11
+
+["idleonwikibot/core/wiki/changelog_page/cells.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 5
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 12
+
+["idleonwikibot/core/wiki/changelog_page/page.py"]
+"reportGeneralTypeIssues" = 2
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/changelog_page/rows.py"]
+"reportPrivateUsage" = 3
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 7
+
+["idleonwikibot/core/wiki/changelog_page/titles.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/changelog_store.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/wiki/columns.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/cost_checks.py"]
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/cost_formula.py"]
+"reportUnknownArgumentType" = 12
+"reportUnknownLambdaType" = 12
+
+["idleonwikibot/core/wiki/draft_guess.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/draft_source.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 13
+
+["idleonwikibot/core/wiki/fact_missing.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/files.py"]
+"reportPrivateUsage" = 3
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/help_check.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/core/wiki/help_index.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/wiki/item_page.py"]
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/core/wiki/ledger.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/maintenance.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/max_levels.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/module_layout.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 4
+"reportUnnecessaryIsInstance" = 1
+
+["idleonwikibot/core/wiki/notes.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/override_claims.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/part.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 11
+
+["idleonwikibot/core/wiki/picture_index.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/read_client.py"]
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/reads_map.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/recipes.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/row.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/row_patterns.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/core/wiki/rule_formula.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/rule_terms.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/wiki/sampled.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/sandbox.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/sandbox_client.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/core/wiki/sandbox_write.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/settle.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/shared_names.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/core/wiki/star_charts.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/subject.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/subject_checks.py"]
+"reportPrivateUsage" = 3
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/wiki/subject_declare.py"]
+"reportPrivateUsage" = 7
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 4
+"reportUnusedClass" = 1
+
+["idleonwikibot/core/wiki/subject_draft.py"]
+"reportArgumentType" = 2
+"reportUnknownArgumentType" = 16
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 13
+
+["idleonwikibot/core/wiki/subject_values.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 9
+"reportUnusedFunction" = 6
+
+["idleonwikibot/core/wiki/table.py"]
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/core/wiki/traps.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/core/wiki/update_checks.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 13
+
+["idleonwikibot/core/wiki/update_day.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 8
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 7
+
+["idleonwikibot/core/wiki/update_plan.py"]
+"reportUnknownArgumentType" = 12
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 19
+
+["idleonwikibot/core/wiki/upload.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/core/wiki/weekly_boss.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/core/wiki/written_source.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/facts/_core/registry.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/facts/_core/rules.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/account/upgrade_vault/vault_reader.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+"reportUnusedVariable" = 1
+
+["idleonwikibot/facts/enemies/bosses/boss_rules.py"]
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/facts/events/boxes_reader.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/events/event_minigames.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 7
+
+["idleonwikibot/facts/npcs/dialogue.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/plumbing/bonus_index/stat_formulas.py"]
+"reportArgumentType" = 1
+"reportGeneralTypeIssues" = 3
+"reportOptionalIterable" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+"reportUnnecessaryIsInstance" = 2
+
+["idleonwikibot/facts/shapes/anchors.py"]
+"reportAttributeAccessIssue" = 1
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/facts/shapes/atoms.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/chain.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/facts/shapes/chances.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/holes.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/facts/shapes/inside.py"]
+"reportDeprecated" = 1
+
+["idleonwikibot/facts/shapes/links.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/one/table_rules.py"]
+"reportUnhashable" = 1
+
+["idleonwikibot/facts/shapes/pattern.py"]
+"reportDeprecated" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/pieces.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/facts/shapes/run.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/scenes.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/trace.py"]
+"reportUnusedFunction" = 1
+
+["idleonwikibot/facts/shapes/values.py"]
+"reportUnknownVariableType" = 2
+"reportUnnecessaryIsInstance" = 1
+
+["idleonwikibot/facts/shapes/writer.py"]
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/shapes/written.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/talents/talent_bonus_reader.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/world_1/anvil/anvil_recipe_unlocks.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/world_1/star_signs/signs_reader.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/facts/world_2/obols/rerolls_reader.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/facts/world_5/the_caverns/monuments/justice_rules.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+"reportUnnecessaryComparison" = 1
+
+["idleonwikibot/facts/world_6/royal_screens_reader.py"]
+"reportUnknownArgumentType" = 21
+"reportUnknownMemberType" = 11
+"reportUnknownVariableType" = 6
+"reportUnnecessaryComparison" = 1
+"reportUnusedVariable" = 1
+
+["idleonwikibot/models/_core/base.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/models/_core/tiered_upgrade.py"]
+"reportIncompatibleVariableOverride" = 1
+
+["idleonwikibot/models/enemies/bosses/boss_rules.py"]
+"reportUnknownArgumentType" = 2
+
+["idleonwikibot/models/items/armour_item.py"]
+"reportArgumentType" = 9
+
+["idleonwikibot/models/items/item_detail.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/models/items/keychain_item.py"]
+"reportArgumentType" = 20
+
+["idleonwikibot/models/items/obol_item.py"]
+"reportArgumentType" = 9
+
+["idleonwikibot/models/items/stamp_item.py"]
+"reportArgumentType" = 2
+
+["idleonwikibot/models/items/stone_item.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/models/items/tool_item.py"]
+"reportArgumentType" = 9
+
+["idleonwikibot/models/talents/talent_book_library/talent_book.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/models/world_2/arcade/arcade_grant.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/_core/base.py"]
+"reportPrivateUsage" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/_core/bonusmap/base.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/_core/combined.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/repos/_core/declared.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/_core/overrides/__init__.py"]
+"reportFunctionMemberAccess" = 1
+"reportPrivateUsage" = 5
+
+["idleonwikibot/repos/_core/overrides/saves.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/_core/places.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/_core/reads.py"]
+"reportDeprecated" = 1
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/_core/registry.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/repos/_core/renamed.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/repos/_core/repository_facts.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/repos/_core/repository_rows.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/repos/_core/repository_sections.py"]
+"reportUnusedClass" = 1
+
+["idleonwikibot/repos/_core/screen_fill.py"]
+"reportUnknownLambdaType" = 6
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/account/pets/companion_pool_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/account/tasks/task_unlock_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
+"reportArgumentType" = 6
+
+["idleonwikibot/repos/enemies/deathnote/death_note_monster_repo.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/enemies/drop_table_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/enemies/map_scene_repo.py"]
+"reportUnknownArgumentType" = 4
+
+["idleonwikibot/repos/enemies/monster_drop_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/events/event_box_counts.py"]
+"reportAssignmentType" = 1
+
+["idleonwikibot/repos/events/event_box_fold.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/repos/events/event_box_rules.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/events/event_pet_history_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/events/event_shop_history_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/general/maps/map_layout_repo.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/repos/general/maps/map_portal_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/general/skills/skill_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/general/skills/skilling_node_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/items/carry_capacity_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/items/item_coupon_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/items/item_equip_note_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/items/rewards.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/npcs/dialogue_line_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+
+["idleonwikibot/repos/npcs/npc_repo.py"]
+"reportUnknownArgumentType" = 11
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/repos/npcs/quests/account_wide_quest_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/npcs/quests/main_quest_repo.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/plumbing/assets/asset_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/plumbing/game_lists/behaviour_repo.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/plumbing/game_lists/game_attribute_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/plumbing/server/tournament_level_up_history_repo.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/repos/plumbing/server/tournament_raid_repo.py"]
+"reportArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/plumbing/server/tournament_shop_item_repo.py"]
+"reportUnknownArgumentType" = 8
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/plumbing/text/font_glyph_repo.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/plumbing/text/text_mark_cells.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/talents/active_talent_repo.py"]
+"reportUnknownArgumentType" = 13
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/talents/talent_detail_repo.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/talents/talent_enhancement_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/talents/talent_tree_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_1/anvil/anvil_recipe_source_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_1/colosseum/colosseum_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_1/forge/forge_card_drop_repo.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_1/forge/forge_material_repo.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_1/star_signs/star_sign_repo.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_1/statues/statue_flair_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 4
+
+["idleonwikibot/repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_2/alchemy/alchemy_vial_repo.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
+"reportUnknownLambdaType" = 2
+
+["idleonwikibot/repos/world_2/arcade/arcade_reward_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_2/island_expeditions/island_expedition_facts.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
+"reportUnknownLambdaType" = 3
+
+["idleonwikibot/repos/world_2/obols/base.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_2/obols/obol_rule_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/repos/world_2/post_office/post_office_box_cap_repo.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownLambdaType" = 5
+
+["idleonwikibot/repos/world_2/post_office/post_office_streak_facts.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_3/bubba/bubba_fills_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_3/construction/construction_cog_boost_area_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_3/trapping/trapping_trap_box_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_3/worship/worship_totem_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_4/breeding/breeding_heart_facts.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/repos/world_4/breeding/breeding_shiny_level_facts.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/repos/world_4/cooking/cooking_meal_level_cost_repo.py"]
+"reportUnknownLambdaType" = 5
+
+["idleonwikibot/repos/world_4/laboratory/lab_chips/lab_chip_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_4/laboratory/lab_jewels/lab_jewel_repo.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_5/divinity/divinity_offering_cost_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 3
+
+["idleonwikibot/repos/world_5/gaming/gaming_fertilizer/gaming_fertilizer_repo.py"]
+"reportUnknownLambdaType" = 2
+
+["idleonwikibot/repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 11
+
+["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_5/sailing/sailing_ship_frame_facts.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_6/compass/compass_upgrade_fill_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 3
+
+["idleonwikibot/repos/world_6/royal_armory/outpost_command_rank_facts.py"]
+"reportUnknownLambdaType" = 3
+
+["idleonwikibot/repos/world_6/sneaking/beanstalk_food_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_6/sneaking/sneaking_item_repo.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_7/coral_reef/coral_reef_fill_facts.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_7/jelly_operation/jelly_upgrade_fill_repo.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_7/luminous_menagerie/menagerie_unlock_repo.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_7/minehead/minehead_rules_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_7/research/research_lens_fill_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/repos/world_7/spelunking/spelunking_page_read_facts.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownLambdaType" = 4
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/repos/world_7/sushi_station/sushi_station_upgrade_repo.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/repos/world_7/sushi_station/sushi_upgrade_fills_repo.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/repos/world_7/the_button/button_press_repo.py"]
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/repos/world_7/the_clamworks/clamworks_fill_repo.py"]
+"reportUnknownLambdaType" = 2
+
+["idleonwikibot/subjects/_core/bonus_curves.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/_core/bonus_entries.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/subjects/_core/bonus_systems.py"]
+"reportArgumentType" = 25
+
+["idleonwikibot/subjects/_core/shared.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/subjects/account/character_slots/mechanics.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["idleonwikibot/subjects/account/friends/friend_bonuses.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/account/gem_shop/limited_specials.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/account/guild_bonuses/guilds.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/account/minigames/minigames.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/account/pack_mule/pack_mule.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/account/pack_mule/pack_mule_hard.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/subjects/account/tasks/tasks.py"]
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/subjects/account/tome/tome.py"]
+"reportUnknownMemberType" = 1
+
+["idleonwikibot/subjects/account/upgrade_vault/upgrade_vault.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+"reportUnnecessaryComparison" = 1
+
+["idleonwikibot/subjects/all_systems/bonus_list.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/all_systems/bonuses.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/subjects/all_systems/royal_guardian.py"]
+"reportUnknownLambdaType" = 2
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/cards/card_packs/card_pack.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 8
+
+["idleonwikibot/subjects/enemies/enemy.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/enemies/enemy_places.py"]
+"reportUnusedVariable" = 1
+
+["idleonwikibot/subjects/events/box_text.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 9
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/events/event_shop/event_shop.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/events/page.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/subjects/general/maps/portal_requirements.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/general/skills/skilling.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/items/equipment_sets/set_bonuses.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/items/item_extras.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 23
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/subjects/items/vendors/vendors.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/npcs/npc_dialogue.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/subjects/npcs/quests/quest.py"]
+"reportPrivateUsage" = 2
+
+["idleonwikibot/subjects/talents/classes/classes.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/subjects/talents/talent.py"]
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/talents/talent_book_library/talent_book_library.py"]
+"reportPrivateUsage" = 1
+
+["idleonwikibot/subjects/world_1/anvil/anvil.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_1/anvil/item_recipe.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_1/colosseum/colosseum.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_1/dungeons/dungeon.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_1/dungeons/dungeons.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_1/forge/forging.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownLambdaType" = 1
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_1/orion/orion.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_2/alchemy/alchemy.py"]
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/subjects/world_2/island_expeditions/islands.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
+
+["idleonwikibot/subjects/world_2/obols/obols.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 4
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/subjects/world_2/post_office/post_office.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
+"reportUnknownMemberType" = 5
+"reportUnknownVariableType" = 4
+
+["idleonwikibot/subjects/world_2/weekly_battles/weekly_battles.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 3
+"reportUnnecessaryComparison" = 1
+
+["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_3/bubba/bubba.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 3
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_3/construction/construction.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 9
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_3/construction/salt_lick/salt_lick.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_3/equinox/equinox.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_3/trapping/trapping.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_3/worship/worship.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_4/breeding/breeding.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_4/breeding/breeding_tables.py"]
+"reportUnknownArgumentType" = 1
+
+["idleonwikibot/subjects/world_4/cooking/cooking.py"]
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 6
+
+["idleonwikibot/subjects/world_4/laboratory/lab_rotation.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_4/laboratory/laboratory.py"]
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_4/rift/skill_mastery/skill_mastery.py"]
+"reportUnknownLambdaType" = 2
+
+["idleonwikibot/subjects/world_5/divinity/divinity.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+"reportUnnecessaryIsInstance" = 2
+
+["idleonwikibot/subjects/world_5/gaming/fertilizer.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_5/gaming/gaming.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 8
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/subjects/world_5/gaming/palette.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_5/gaming/superbits.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_5/sailing/sailing.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 9
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_5/the_caverns/camp.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_5/the_caverns/monuments.py"]
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_6/compass/windwalker.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_6/grimoire/grimoire.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_6/royal_armory/royal_armory.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_6/sneaking/beanstalk.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_6/sneaking/sneaking.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 2
+
+["idleonwikibot/subjects/world_6/tesseract/tesseract.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_7/big_fish/big_fish.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_7/coral_reef/coral_reef.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 4
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_7/jelly_operation/jelly_operator.py"]
+"reportUnknownArgumentType" = 5
+"reportUnknownLambdaType" = 4
+"reportUnknownMemberType" = 6
+"reportUnknownVariableType" = 5
+
+["idleonwikibot/subjects/world_7/legend_talents/legend_talents.py"]
+"reportGeneralTypeIssues" = 1
+"reportOptionalIterable" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_7/luminous_menagerie/menagerie.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_7/minehead/minehead.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["idleonwikibot/subjects/world_7/research/research.py"]
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 1
+
+["idleonwikibot/subjects/world_7/the_button/button.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 10
+
+["idleonwikibot/subjects/world_7/the_clamworks/clamworks.py"]
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["tests/conftest.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownMemberType" = 2
+
+["tests/cuts.py"]
+"reportAssignmentType" = 1
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 7
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 6
+
+["tests/test_a_run_says_what_it_has.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
+
+["tests/test_animation_files.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_app_catalogue.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_app_commands.py"]
+"reportPrivateUsage" = 3
+"reportUnknownLambdaType" = 1
+
+["tests/test_app_crawl.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 4
+
+["tests/test_app_crawl_archive.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 2
+
+["tests/test_app_server.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_app_subjects.py"]
+"reportUnknownLambdaType" = 1
+"reportUnusedVariable" = 2
+
+["tests/test_app_templates.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_app_views.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
+"reportUnknownVariableType" = 1
+
+["tests/test_arcade_rotations.py"]
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 3
+
+["tests/test_archive_inputs.py"]
+"reportPrivateUsage" = 3
+"reportUnusedVariable" = 1
+
+["tests/test_asset_families.py"]
+"reportPrivateUsage" = 10
+
+["tests/test_asset_repo.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["tests/test_bonus_notes_check.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownVariableType" = 2
+
+["tests/test_bonuses.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnusedFunction" = 1
+
+["tests/test_build_1_23_rules.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 9
+"reportUnknownMemberType" = 19
+"reportUnknownVariableType" = 12
+
+["tests/test_capture_structures.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_capture_view.py"]
+"reportPrivateUsage" = 1
+"reportUnknownVariableType" = 1
+"reportUnusedVariable" = 1
+
+["tests/test_card_pack_card_repo.py"]
+"reportUnknownLambdaType" = 3
+
+["tests/test_changelog_hiding.py"]
+"reportArgumentType" = 8
+"reportGeneralTypeIssues" = 1
+"reportPrivateUsage" = 18
+"reportUnknownVariableType" = 2
+
+["tests/test_changelog_history.py"]
+"reportPrivateUsage" = 5
+
+["tests/test_changelog_marking.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_changelog_page.py"]
+"reportPrivateUsage" = 2
+"reportUnknownMemberType" = 1
+
+["tests/test_changelog_pages.py"]
+"reportPrivateUsage" = 8
+"reportUnknownVariableType" = 2
+
+["tests/test_changelog_store.py"]
+"reportUnknownLambdaType" = 2
+
+["tests/test_cli.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+
+["tests/test_code_grants.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_code_literals.py"]
+"reportUnhashable" = 1
+
+["tests/test_companions.py"]
+"reportUnusedImport" = 1
+
+["tests/test_cooking_mastery.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_coral_kid_swaps.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_coral_kid_text.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_cost_formula.py"]
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 11
+"reportUnknownVariableType" = 3
+
+["tests/test_coverage_not_yet_read.py"]
+"reportPrivateUsage" = 11
+
+["tests/test_diffs.py"]
+"reportPrivateUsage" = 4
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnusedVariable" = 1
+
+["tests/test_docs.py"]
+"reportUnknownMemberType" = 1
+
+["tests/test_emporium_unlocks.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_event_box_rules.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_event_shop_history.py"]
+"reportAssignmentType" = 1
+"reportUnknownVariableType" = 2
+
+["tests/test_export.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_export_cache.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_fact_history.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_fact_trace.py"]
+"reportArgumentType" = 2
+"reportOptionalIterable" = 1
+"reportPrivateUsage" = 2
+"reportUnknownVariableType" = 1
+
+["tests/test_farming_crops.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_farming_exotic.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_forge_card_drop.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_friend_bonuses.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_gem_shop_item_repo.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_harness.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_image_groups.py"]
+"reportAttributeAccessIssue" = 1
+"reportPrivateUsage" = 6
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+
+["tests/test_inline_map.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_input_naming.py"]
+"reportUnknownArgumentType" = 9
+"reportUnknownVariableType" = 1
+
+["tests/test_item_leaves.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_item_picture.py"]
+"reportUnknownArgumentType" = 4
+"reportUnknownLambdaType" = 2
+
+["tests/test_item_routes.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["tests/test_item_source.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_item_source_names.py"]
+"reportPrivateUsage" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_item_source_repo.py"]
+"reportPrivateUsage" = 26
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 4
+
+["tests/test_jelly_operator.py"]
+"reportUnknownVariableType" = 2
+
+["tests/test_labelling_evidence.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_layout.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_library.py"]
+"reportPrivateUsage" = 4
+
+["tests/test_limited_specials_history.py"]
+"reportUnknownVariableType" = 2
+
+["tests/test_logic.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_logic_key_parameter.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_logic_markdown.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_map_drawing_reads_the_code.py"]
+"reportPrivateUsage" = 4
+
+["tests/test_map_files.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["tests/test_map_join.py"]
+"reportUnknownArgumentType" = 2
+
+["tests/test_mbs.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_mbs_repos.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownVariableType" = 3
+
+["tests/test_model_base.py"]
+"reportUnusedClass" = 1
+
+["tests/test_monster_sheets.py"]
+"reportUnknownArgumentType" = 6
+"reportUnknownMemberType" = 9
+"reportUnknownVariableType" = 1
+
+["tests/test_named_columns.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_new_subject_and_preview.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_no_silent_refusals.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_npcs.py"]
+"reportPrivateUsage" = 5
+
+["tests/test_obol_stack_repo.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_old_archive_in_place.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 2
+
+["tests/test_oracle.py"]
+"reportPrivateUsage" = 5
+
+["tests/test_override_claims.py"]
+"reportUnknownArgumentType" = 7
+"reportUnknownLambdaType" = 4
+
+["tests/test_overrides_store.py"]
+"reportAttributeAccessIssue" = 4
+"reportUnknownMemberType" = 13
+"reportUnknownVariableType" = 3
+
+["tests/test_picture_diff.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+
+["tests/test_picture_index.py"]
+"reportPrivateUsage" = 1
+"reportUnknownMemberType" = 1
+
+["tests/test_places.py"]
+"reportUnknownMemberType" = 3
+"reportUnnecessaryIsInstance" = 1
+
+["tests/test_questions.py"]
+"reportPrivateUsage" = 5
+
+["tests/test_rederive_early.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 3
+
+["tests/test_rederive_is_asked_for.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 8
+"reportUnknownLambdaType" = 10
+"reportUnknownMemberType" = 1
+
+["tests/test_renamed.py"]
+"reportPrivateUsage" = 4
+"reportUnknownVariableType" = 5
+
+["tests/test_repo_overlap.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_repository_layer_holds_no_wiki.py"]
+"reportUnknownVariableType" = 2
+
+["tests/test_resources.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+
+["tests/test_row_declarations.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_rule_formula.py"]
+"reportPrivateUsage" = 8
+
+["tests/test_run_rule.py"]
+"reportPrivateUsage" = 1
+"reportUnknownLambdaType" = 3
+
+["tests/test_run_statements.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_save_slots.py"]
+"reportPrivateUsage" = 10
+
+["tests/test_scenes.py"]
+"reportUnknownMemberType" = 1
+
+["tests/test_screen_fills.py"]
+"reportOptionalMemberAccess" = 2
+"reportPrivateUsage" = 1
+
+["tests/test_server_record.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 3
+
+["tests/test_shared_readers.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_shorthand.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_simplify.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_slot_indexes.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 3
+"reportUnknownVariableType" = 3
+
+["tests/test_spans.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_spelunking_auto_mode.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_sprites.py"]
+"reportAttributeAccessIssue" = 6
+"reportPrivateUsage" = 8
+"reportUnknownArgumentType" = 6
+"reportUnknownLambdaType" = 3
+"reportUnknownMemberType" = 7
+"reportUnknownVariableType" = 2
+
+["tests/test_stated_version.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 2
+
+["tests/test_subject.py"]
+"reportUnknownMemberType" = 1
+
+["tests/test_subject_draft.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 1
+
+["tests/test_talent_book_repo.py"]
+"reportUnknownVariableType" = 1
+
+["tests/test_talent_enhancements.py"]
+"reportMissingTypeArgument" = 1
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 3
+"reportUnknownParameterType" = 1
+"reportUnknownVariableType" = 13
+
+["tests/test_text_effect.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_timely_sources.py"]
+"reportArgumentType" = 5
+"reportPrivateUsage" = 2
+
+["tests/test_tournament_level_up_history.py"]
+"reportArgumentType" = 2
+"reportUnknownVariableType" = 1
+
+["tests/test_tournament_raids.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_ts_export.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_typed_facts.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_unread_rows.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_update_steps.py"]
+"reportPrivateUsage" = 1
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 2
+"reportUnknownMemberType" = 2
+
+["tests/test_upgrade_vault_rules.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 3
+
+["tests/test_wiki_account_subjects.py"]
+"reportUnknownArgumentType" = 1
+
+["tests/test_wiki_account_upgrades.py"]
+"reportAttributeAccessIssue" = 2
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 14
+
+["tests/test_wiki_alchemy.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_wiki_area.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_armory_and_sushi.py"]
+"reportPrivateUsage" = 4
+"reportUnknownVariableType" = 1
+
+["tests/test_wiki_bonuses.py"]
+"reportCallIssue" = 1
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 1
+
+["tests/test_wiki_boss.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_wiki_card_pack.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_caverns.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_changed_only.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 4
+"reportUnknownVariableType" = 3
+
+["tests/test_wiki_client_console.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_client_files_and_sandbox.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_dungeon_and_gaming_tables.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_dungeon_data.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_dungeon_subjects.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_events.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_files_plan.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_glyphs.py"]
+"reportPrivateUsage" = 4
+
+["tests/test_wiki_item_page.py"]
+"reportArgumentType" = 7
+"reportOperatorIssue" = 11
+"reportOptionalMemberAccess" = 7
+
+["tests/test_wiki_limited_specials.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_npc.py"]
+"reportPrivateUsage" = 3
+
+["tests/test_wiki_npc_store.py"]
+"reportAssignmentType" = 1
+
+["tests/test_wiki_pacing.py"]
+"reportMissingParameterType" = 11
+"reportPrivateUsage" = 2
+"reportUnknownArgumentType" = 4
+"reportUnknownMemberType" = 6
+"reportUnknownParameterType" = 11
+
+["tests/test_wiki_portal_requirements.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_post_office.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_prose.py"]
+"reportDeprecated" = 1
+"reportUnknownArgumentType" = 4
+"reportUnknownLambdaType" = 3
+"reportUnknownMemberType" = 2
+"reportUnknownVariableType" = 2
+
+["tests/test_wiki_retry.py"]
+"reportArgumentType" = 1
+"reportMissingParameterType" = 3
+"reportPrivateUsage" = 5
+"reportUnknownArgumentType" = 1
+"reportUnknownMemberType" = 2
+"reportUnknownParameterType" = 3
+
+["tests/test_wiki_sailing_ships.py"]
+"reportUnknownArgumentType" = 2
+
+["tests/test_wiki_sandbox.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_scratch_commands.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_wiki_skill_mastery.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_skilling.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_star_charts.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_subjects.py"]
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
+
+["tests/test_wiki_talent_subject.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_tasks.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_wiki_third_batch_tables.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_trees.py"]
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 4
+
+["tests/test_wiki_update.py"]
+"reportPrivateUsage" = 6
+
+["tests/test_wiki_update_purge.py"]
+"reportArgumentType" = 5
+"reportMissingParameterType" = 8
+"reportUnknownArgumentType" = 3
+"reportUnknownLambdaType" = 17
+"reportUnknownMemberType" = 5
+"reportUnknownParameterType" = 7
+"reportUnknownVariableType" = 2
+
+["tests/test_wiki_upload.py"]
+"reportUnknownArgumentType" = 15
+"reportUnknownLambdaType" = 26
+
+["tests/test_wiki_world3_and_signs.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_world3_tables.py"]
+"reportPrivateUsage" = 6
+
+["tests/test_wiki_world4_subjects.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_world6_subjects.py"]
+"reportPrivateUsage" = 4
+
+["tests/test_wiki_worlds.py"]
+"reportPrivateUsage" = 2
+
+["tests/test_wiki_written_source.py"]
+"reportMissingParameterType" = 1
+"reportUnknownArgumentType" = 1
+"reportUnknownParameterType" = 1
+
+["tests/test_windwalker_rules.py"]
+"reportPrivateUsage" = 1
+
+["tests/test_world7_tables.py"]
+"reportUnknownMemberType" = 1
+
+["tests/test_world_titles.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1
+
+["tests/test_written_questions.py"]
+"reportUnknownArgumentType" = 1
+"reportUnknownLambdaType" = 1

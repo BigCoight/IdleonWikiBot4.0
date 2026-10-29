@@ -56,3 +56,13 @@ init_forbid_extra = true
 [[tool.mypy.overrides]]
 module = ["tree_sitter_javascript.*"]
 ignore_missing_imports = true
+
+# The checker Pylance runs, configured once so the IDE and the commit gate agree.
+# Strict mode reports what mypy lets through: members, variables and arguments of
+# unknown type. Its errors are held per file and per rule (core/tools/checks/pyright_types.py).
+[tool.basedpyright]
+include = ["idleonwikibot", "tests"]
+pythonVersion = "3.13"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"

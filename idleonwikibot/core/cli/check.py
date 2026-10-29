@@ -53,6 +53,7 @@ def run(args: argparse.Namespace) -> int:
         passed &= _step("ruff", ["ruff", "check", *python])
         passed &= _step("mypy", ["mypy", *python])
         passed &= _step("Any types", ["idleonwikibot.core.tools.checks.any_types", *python])
+        passed &= _step("Pylance types", ["idleonwikibot.core.tools.checks.pyright_types", *python])
     guards = precommit.guard_files()
     tests = [] if args.no_tests else [one for one in affected.tests_reaching(files) if one not in guards]
     print(f"tests: the guard suite ({len(guards)} files) and {len(tests)} files the change reaches")

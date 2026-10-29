@@ -32,6 +32,8 @@ RULES: [`standards/merge_review.md`](../standards/merge_review.md) (every list p
 5. **Subjects.** `Subject`, `Table`, `Keyed`, `Values` and `Shown` are generic over their row (`Shown[CosmoUpgrade]`: the row arrives typed); the data page payload is `Json`.
 6. **Facts and the rest of the list above:** `as_record`, `Fact[...]`, the memory keys, `part.py`, `diff/data.py`, `archived_version.py`.
 
+7. **Typed override loading** (the maintainer, 2026-10-30). `repos/_core/overrides/loader.load(name) -> dict[str, Any]` is read by 107 raw `load("…")` calls; only 4 use `override_rows` (itself `Any`). Each of the 76 override files declares its row model once beside the loader's registry (an `OverrideRow` subclass, one row shape per file); `override_rows(name, Model) -> tuple[Model, ...]` generic, with a keyed form; the raw `load` returns `Json` and is private to the loader; a guard counts a raw override `load(` outside the loader per file (today's listed, only falling). Call sites in the hubs are converted here; the rest as subjects are rebuilt.
+
 ## Proof
 
 - `output-compare --facts`: every data page and export byte-identical, and facts-only identical on 1.24.

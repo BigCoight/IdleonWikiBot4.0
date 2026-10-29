@@ -33,5 +33,7 @@ jobs:
         run: python -m idleonwikibot guards
       - name: Any types (mypy, per file)
         run: python -m idleonwikibot.core.tools.checks.any_types
+      - name: Pylance types (basedpyright strict, per file)
+        run: python -m idleonwikibot.core.tools.checks.pyright_types
       - name: Ratchets
         run: python -m idleonwikibot health
