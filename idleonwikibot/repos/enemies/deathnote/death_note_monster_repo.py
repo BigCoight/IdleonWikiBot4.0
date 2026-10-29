@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.enemies.deathnote.death_note_mob import DeathNoteMob
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -27,26 +27,13 @@ class DeathNoteMonsterRepo(Repository[DeathNoteMob]):
     ever lists one twice.
     """
 
-    sections = ("DeathNoteMobs",)
+    worlds = Section(Texts, "DeathNoteMobs")
     place = Place("Deathnote")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
-        worlds: Any = self.section()
-        if not isinstance(worlds, list):
-            self.version.problem(
-                f"DeathNoteMobs is a {type(worlds).__name__}, not the one list "
-                f"per world this repository reads"
-            )
-            return
-        for offset, monsters in enumerate(worlds):
-            if not isinstance(monsters, list):
-                self.version.problem(
-                    f"DeathNoteMobs[{offset}] is a {type(monsters).__name__}, "
-                    f"not a list of monsters"
-                )
-                continue
-            for position, monster in enumerate(monsters):
+        for offset, monsters in self.worlds.items():
+            for position, monster in enumerate(monsters.values):
                 self.add(
                     str(monster),
                     DeathNoteMob(

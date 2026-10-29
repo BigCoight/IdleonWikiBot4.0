@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import Entry
 from idleonwikibot.models.enemies.monster import Monster
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
@@ -46,13 +48,14 @@ class MonsterRepo(Repository[Monster]):
     with a registration key and nothing else.
     """
 
-    sections = ("scripts.MonsterDefinitions",)
+    definitions = KeyedSection(Entry, "scripts.MonsterDefinitions")
     place = Place("Enemies")
 
     def build(self) -> None:
         found = listed(self, BOSS_BARS)
         bars = None if found is None else set(found)
-        for key, entry in self.section().items():
+        for key, held in self.definitions.items():
+            entry = held.values
             unknown = set(entry) - set(FIELDS) - {REGISTERED_BY}
             if unknown:
                 # A new field is data going missing, which is exactly what the

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.facts.enemies.bosses.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.enemies.bosses.boss_rules import KillSplice
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.enemy_rules import NinjaHatRule
 from idleonwikibot.models.enemies.enemy_table import EnemyTable
 from idleonwikibot.models.enemies.numbers import positional
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import bosses, difficulties, drop_inserts
 from idleonwikibot.repos._core.places import Place
@@ -42,7 +44,7 @@ class MonsterDropRepo(Repository[EnemyTable]):
     merit-gated items at the end, at merit level 1.
     """
 
-    sections = ("MonsterDrops",)
+    drops_of = KeyedSection(TextRows, "MonsterDrops")
     columns_from = "MonsterDrops"
     place = Place("Enemies")
     names_from = NameSource.MONSTER
@@ -50,9 +52,9 @@ class MonsterDropRepo(Repository[EnemyTable]):
 
     def build(self) -> None:
         tables: dict[str, EnemyTable] = {}
-        for monster, rows in self.section().items():
+        for monster, rows in self.drops_of.items():
             drops = []
-            for index, row in enumerate(rows):
+            for index, row in enumerate(rows.values):
                 try:
                     drops.append(drop_from_row(row))
                 except ValueError as error:

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Plain, PlainRows, Texts, values_of
 from idleonwikibot.models.enemies.map_scene import MapScene, MapTransition
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos._core.places import Place
 
@@ -38,13 +38,17 @@ class MapSceneRepo(Repository[MapScene]):
         "SceneNPCnodes",
     )
     columns_from = "MapMainNPC"
+    main_npcs = Value(Texts, "MapMainNPC")
+    side_rows = Section(Texts, "MapAFKtargetSide")
+    transition_rows = Section(PlainRows, "SceneTransitions")
+    node_rows = Section(Texts, "SceneNPCnodes")
     place = Place("Enemies")
 
     def build(self) -> None:
-        npcs = self.section("MapMainNPC")
-        sides = self.section("MapAFKtargetSide")
-        transitions = self.section("SceneTransitions")
-        nodes = self.section("SceneNPCnodes")
+        npcs = self.main_npcs.values
+        sides = values_of(self.side_rows)
+        transitions = values_of(self.transition_rows)
+        nodes = values_of(self.node_rows)
 
         lengths = {len(npcs), len(sides), len(transitions), len(nodes)}
         if len(lengths) != 1:
@@ -65,13 +69,13 @@ class MapSceneRepo(Repository[MapScene]):
                 ),
             )
 
-    def _transitions(self, index: int, transitions: Any) -> list[MapTransition]:
+    def _transitions(self, index: int, transitions: list[list[list[Plain]]]) -> list[MapTransition]:
         """Where a map leads, with anything that is not a pair reported."""
         found: list[MapTransition] = []
         if index >= len(transitions):
             return found
         for position, entry in enumerate(transitions[index]):
-            if not isinstance(entry, list) or len(entry) != TRANSITION_WIDTH:
+            if len(entry) != TRANSITION_WIDTH:
                 self.version.problem(
                     f"SceneTransitions[{index}] entry {position} is {entry!r}, "
                     f"not a map and a scene name"
@@ -85,7 +89,7 @@ class MapSceneRepo(Repository[MapScene]):
             found.append(
                 MapTransition(
                     to_map=int(where) if where.lstrip("-").isdigit() else None,
-                    scene=entry[1],
+                    scene=scene,
                 )
             )
         return found
@@ -96,22 +100,22 @@ def _is_blank(value: str) -> bool:
     return value.strip().lower() in placeholder_names()
 
 
-def _one(entries: Any, index: int) -> str:
+def _one(entries: list[str], index: int) -> str:
     """A flat table's entry, with the game's blank read as nothing."""
-    value = str(entries[index]) if index < len(entries) else ""
+    value = entries[index] if index < len(entries) else ""
     return "" if value == BLANK else value
 
 
-def _first(entries: Any, index: int) -> str:
+def _first(entries: list[list[str]], index: int) -> str:
     """A one-wide row's only value, with the game's blank read as nothing."""
     if index >= len(entries) or not entries[index]:
         return ""
-    value = str(entries[index][0])
+    value = entries[index][0]
     return "" if value == BLANK else value
 
 
-def _nodes(entries: Any, index: int) -> list[int]:
+def _nodes(entries: list[list[str]], index: int) -> list[int]:
     """A map's interface nodes, with the game's `Na` read as none."""
     if index >= len(entries):
         return []
-    return [int(one) for one in entries[index] if str(one) != NO_NODES]
+    return [int(one) for one in entries[index] if one != NO_NODES]

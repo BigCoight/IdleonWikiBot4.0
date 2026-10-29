@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import FigureRows, values_of, whole_of
 from idleonwikibot.models.enemies.bosses.boss_details import BossAttack, BossDetails
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import boss_attacks, bosses, difficulties
 from idleonwikibot.repos._core.places import Place
@@ -34,14 +34,14 @@ class BossDetailRepo(Repository[BossDetails]):
     word `filler` makes the duplicates collide and loses 19 of the 122 values.
     """
 
-    sections = ("BossDetails",)
+    boss_rows = Section(FigureRows, "BossDetails")
     place = Place("Bosses")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
         names = bosses()
         letters = difficulties()
-        rows = self.section()
+        rows = values_of(self.boss_rows)
         if len(rows) != len(names):
             self.version.problem(
                 f"BossDetails holds {len(rows)} boss/bosses but "
@@ -52,7 +52,7 @@ class BossDetailRepo(Repository[BossDetails]):
                 continue
             self._read_boss(names[index], letters, row)
 
-    def _read_boss(self, boss: str, letters: tuple[str, ...], row: Any) -> None:
+    def _read_boss(self, boss: str, letters: tuple[str, ...], row: list[list[int | float]]) -> None:
         needed = FIRST_DAMAGE + len(letters)
         if len(row) < needed:
             self.version.problem(
@@ -80,14 +80,14 @@ class BossDetailRepo(Repository[BossDetails]):
                 f"{boss}{letter}",
                 BossDetails(
                     internal_name=f"{boss}{letter}",
-                    health=row[HEALTH][tier],
-                    defence=row[DEFENCE][tier],
-                    exp=row[EXP][tier],
-                    keys=row[KEYS][tier],
+                    health=whole_of(row[HEALTH][tier]),
+                    defence=whole_of(row[DEFENCE][tier]),
+                    exp=whole_of(row[EXP][tier]),
+                    keys=whole_of(row[KEYS][tier]),
                     attacks=[
                         BossAttack(
                             index=position,
-                            damage=damage,
+                            damage=whole_of(damage),
                             name=(
                                 attack_names[position]
                                 if position < len(attack_names)

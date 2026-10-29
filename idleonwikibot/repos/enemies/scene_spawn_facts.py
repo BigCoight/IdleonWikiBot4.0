@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.game_values import whole
 from idleonwikibot.facts.enemies.scene_spawns import SCENE_SPAWNS
 from idleonwikibot.models.enemies.scene_spawn import SceneSpawn
 from idleonwikibot.repos._core.base import Repository
@@ -30,8 +29,7 @@ class SceneSpawnFacts(Repository[SceneSpawn]):
         fact = self.fact(SCENE_SPAWNS)
         if fact is None or not self.version.has_section(SCENES_SECTION):
             return
-        scenes = {whole(row["id"], f"{SCENES_SECTION} id"): str(row.get("name") or "") for row in self.version.section_records(SCENES_SECTION)
-                  if row.get("id") is not None}
+        scenes = self.version.scene_names()
         names, per_world = worlds(), maps_per_world()
         for number, enemies in fact.scenes.items():
             found = self.maps.get(scenes.get(int(number), ""))

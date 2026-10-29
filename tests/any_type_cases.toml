@@ -3771,39 +3771,21 @@
 ["idleonwikibot/repos/cards/card_packs/card_pack_facts.py"]
 "misc" = 1
 
-["idleonwikibot/repos/enemies/bosses/boss_detail_repo.py"]
-"explicit-any" = 1
-"misc" = 23
-
-["idleonwikibot/repos/enemies/deathnote/death_note_monster_repo.py"]
-"explicit-any" = 1
-"misc" = 15
-
 ["idleonwikibot/repos/enemies/drop_count_facts.py"]
 "explicit-any" = 1
 "misc" = 5
 
 ["idleonwikibot/repos/enemies/drop_table_repo.py"]
 "explicit-any" = 1
-"misc" = 19
+"misc" = 10
 
 ["idleonwikibot/repos/enemies/giant_monster_chance_repo.py"]
 "explicit-any" = 1
 "misc" = 6
 
-["idleonwikibot/repos/enemies/map_scene_repo.py"]
-"explicit-any" = 4
-"misc" = 21
-
-["idleonwikibot/repos/enemies/monster_drop_repo.py"]
-"misc" = 21
-
-["idleonwikibot/repos/enemies/monster_map_repo.py"]
-"misc" = 8
-
 ["idleonwikibot/repos/enemies/monster_repo.py"]
 "explicit-any" = 1
-"misc" = 15
+"misc" = 2
 
 ["idleonwikibot/repos/events/birthday_card_repo.py"]
 "misc" = 1

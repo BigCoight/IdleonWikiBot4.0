@@ -422,7 +422,6 @@
 "repos/account/gem_shop/limited_specials_history_repo.py" = 1
 "repos/account/minigames/arcane_crystal_step_facts.py" = 2
 "repos/enemies/drop_count_facts.py" = 1
-"repos/enemies/scene_spawn_facts.py" = 1
 "repos/events/event_box_fold.py" = 1
 "repos/events/event_box_rules.py" = 1
 "repos/events/event_shop_history_repo.py" = 1
@@ -815,12 +814,9 @@
 "repos/account/upgrade_vault/vault_upgrade_repo.py" = 2
 "repos/cards/card_drop_chance_repo.py" = 2
 "repos/cards/card_packs/card_pack_card_repo.py" = 2
-"repos/enemies/bosses/boss_detail_repo.py" = 2
-"repos/enemies/deathnote/death_note_monster_repo.py" = 2
 "repos/enemies/drop_count_facts.py" = 2
 "repos/enemies/drop_table_repo.py" = 2
 "repos/enemies/giant_monster_chance_repo.py" = 2
-"repos/enemies/map_scene_repo.py" = 5
 "repos/enemies/monster_repo.py" = 2
 "repos/events/crossover_reward_facts.py" = 2
 "repos/events/event_box_rules.py" = 9

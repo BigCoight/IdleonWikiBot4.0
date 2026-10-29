@@ -1203,30 +1203,6 @@
 ["raw sections"."repos/account/upgrade_vault/vault_most_upgrade_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/enemies/bosses/boss_detail_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/deathnote/death_note_monster_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/drop_table_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/map_scene_repo.py"]
-"raw section" = 4
-
-["raw sections"."repos/enemies/monster_drop_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/monster_map_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/monster_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/enemies/scene_spawn_facts.py"]
-"raw section" = 2
-
 ["raw sections"."repos/events/event_pet_history_repo.py"]
 "raw section" = 1
 
