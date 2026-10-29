@@ -23,11 +23,10 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from typing import Any
 
 from idleonwikibot.core.logic.annotate import resolvers
 from idleonwikibot.core.logic.rules import RuleRecord
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: ``Section[42]``, but not ``save.Section[42]``.
@@ -45,7 +44,7 @@ def sections_of(record: RuleRecord, known_sections: frozenset[str]) -> set[str]:
 
 
 def repository_sections(
-    repo: type[Repository[Any]], all_sections: frozenset[str]
+    repo: type[AnyRepository], all_sections: frozenset[str]
 ) -> frozenset[str]:
     """The raw section names one repository is built from, for one version.
 
@@ -71,7 +70,7 @@ def section_index(
 
 
 def rules_reading(
-    repo: type[Repository[Any]],
+    repo: type[AnyRepository],
     by_section: dict[str, set[str]],
     all_sections: frozenset[str],
 ) -> set[str]:

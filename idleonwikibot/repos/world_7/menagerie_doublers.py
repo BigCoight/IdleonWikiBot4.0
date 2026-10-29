@@ -17,7 +17,7 @@ from idleonwikibot.core.logic import new_account
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
     MENAGERIE_DOUBLER_RULES,
 )
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )
@@ -35,7 +35,7 @@ def _zero(*_: Any) -> int:
     return 0
 
 
-def doubler_names(repo: Repository[Any], boosts: MenagerieBoostRepo) -> dict[str, str]:
+def doubler_names(repo: AnyRepository, boosts: MenagerieBoostRepo) -> dict[str, str]:
     """Each save list of doubled upgrades, by term name, with the doubler's name in the game.
 
     Asked only where a fill has read such a list, so a build before the doublers

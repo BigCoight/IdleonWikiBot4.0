@@ -12,10 +12,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+
+from pydantic import BaseModel
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.game_values import Json, listed, mapped, records
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.repos._core.reads import note_section
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
@@ -57,9 +60,11 @@ class Version:
                 f"(`archive list` prints them):\n"
                 f"    python -m idleonwikibot extract --version <label>"
             )
-        self._cache: dict[str, Any] = {}
+        self._cache: dict[str, Json] = {}
+        #: The same sections, as a rule reads them.
+        self._read_by_rules: dict[str, GameValue] = {}
         #: Code facts already validated against their models, by name.
-        self.facts_read: dict[str, Any] = {}
+        self.facts_read: dict[str, BaseModel] = {}
         self._warnings: list[str] = []
         self._problems: dict[str, list[str]] = {}
 
@@ -71,7 +76,7 @@ class Version:
         """Another build of the same store, opened the way this one was."""
         return type(self)(version, self.sections_root, self.strict)
 
-    def section(self, name: str) -> Any:
+    def section(self, name: str) -> Json:
         """Load one extracted section.
 
         Raises:
@@ -84,8 +89,31 @@ class Version:
             path = self.directory / f"{name}.json"
             if not path.is_file():
                 raise SectionNotFound(name, self.version)
-            self._cache[name] = json.loads(path.read_text(encoding="utf-8"))
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            self._cache[name] = loaded
+            self._read_by_rules[name] = loaded
         return self._cache[name]
+
+    def section_read_by_rules(self, name: str) -> GameValue:
+        """A section as a rule reads it (``CustomLists.h``): the object :meth:`section` holds, typed as a game value.
+
+        Raises:
+            SectionNotFound: As :meth:`section`.
+        """
+        self.section(name)
+        return self._read_by_rules[name]
+
+    def section_map(self, name: str) -> dict[str, Json]:
+        """A section that is a map (the facts section): :meth:`section`, refused if the game reshaped it."""
+        return mapped(self.section(name), f"{self.version} section {name}")
+
+    def section_list(self, name: str) -> list[Json]:
+        """A section that is a list: :meth:`section`, refused if the game reshaped it."""
+        return listed(self.section(name), f"{self.version} section {name}")
+
+    def section_records(self, name: str) -> list[dict[str, Json]]:
+        """A section of named records (scenes, resources): :meth:`section`, refused if an entry is not a map."""
+        return records(self.section(name), f"{self.version} section {name}")
 
     def has_section(self, name: str) -> bool:
         return (self.directory / f"{name}.json").is_file()
@@ -97,7 +125,7 @@ class Version:
             if not path.stem.startswith("_")
         )
 
-    def manifest(self) -> dict[str, Any]:
+    def manifest(self) -> dict[str, Json]:
         """The extraction manifest, listing every candidate and its outcome.
 
         Raises:
@@ -109,8 +137,7 @@ class Version:
         path = self.directory / "_manifest.json"
         if not path.is_file():
             raise FileNotFoundError(f"No manifest at {path}")
-        manifest: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-        return manifest
+        return mapped(json.loads(path.read_text(encoding="utf-8")), f"{self.version} manifest")
 
     # ------------------------------------------------------------------
     # Problem reporting

@@ -34,7 +34,7 @@ from typing import TYPE_CHECKING, Any
 from idleonwikibot.repos._core.overrides import load
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos._core.base import Repository
+    from idleonwikibot.repos._core.base import AnyRepository
 
 #: Where a subject reading many systems is filed.
 ALL_SYSTEMS = "All systems"
@@ -181,7 +181,7 @@ def resolve(place: Place) -> Placed:
     return Placed(found, place.system, place.subsystem, place.plumbing)
 
 
-def place_of(repository: type[Repository[Any]]) -> Placed:
+def place_of(repository: type[AnyRepository]) -> Placed:
     """A repository's resolved place.
 
     Raises:
@@ -196,7 +196,7 @@ def place_of(repository: type[Repository[Any]]) -> Placed:
         raise PlaceError(f"{repository.__name__}: {error}") from None
 
 
-def folder_of(repository: type[Repository[Any]]) -> str:
+def folder_of(repository: type[AnyRepository]) -> str:
     """A repository's export folder: ``World 6/Sneaking``."""
     return place_of(repository).folder
 
@@ -232,7 +232,7 @@ def _folders() -> dict[str, str]:
     return found
 
 
-def faults(repositories: Iterable[type[Repository[Any]]]) -> list[str]:
+def faults(repositories: Iterable[type[AnyRepository]]) -> list[str]:
     """Every repository with no place or one not in the taxonomy, and every
     system no repository sits in."""
     found: list[str] = []

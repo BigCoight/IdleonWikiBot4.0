@@ -29,7 +29,7 @@ from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos._core.base import Repository
+    from idleonwikibot.repos._core.base import AnyRepository
 
 #: The multiplier's formatting, around the value: a whole expression only.
 MULTIPLIER = re.compile(r'^\w+\.replace\(""\+\w+\._customBlock_NotateNumber\((?P<value>.*),"MultiplierInfo"\),"#",""\)$')
@@ -129,7 +129,7 @@ class Fitted:
     filled: tuple[str, ...]
 
 
-def fitted(repo: Repository[Any], what: str, value_at: Callable[[int], float]) -> Fitted:
+def fitted(repo: AnyRepository, what: str, value_at: Callable[[int], float]) -> Fitted:
     """The curve ``value_at`` lies on as the level rises; a broken read is reported as ``what``.
 
     A :class:`ReadsSave` is the row's own answer and is kept as what the screen

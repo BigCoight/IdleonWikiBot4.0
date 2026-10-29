@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.core.extract.game_values import whole
 from idleonwikibot.facts.world_1.anvil.anvil_recipe_unlocks import (
     ANVIL_RECIPE_UNLOCKS,
     AnvilRecipeUnlocksRecord,
@@ -130,8 +131,8 @@ class AnvilRecipeSourceRepo(Repository[AnvilRecipeSources]):
                 continue
             found[(int(earned.tab), int(earned.recipe))].append(
                 RecipeSource(kind=RecipeSourceKind.Achievement, reference=str(achievements[at][0])))
-        rows = self.version.section(SCENES) if self.version.has_section(SCENES) else []
-        scenes = {int(row["id"]): str(row.get("name") or "") for row in rows if row.get("id") is not None}
+        rows = self.version.section_records(SCENES) if self.version.has_section(SCENES) else []
+        scenes = {whole(row["id"], f"{SCENES} id"): str(row.get("name") or "") for row in rows if row.get("id") is not None}
         for placed in fact.scenes:
             scene = scenes.get(int(placed.scene), "")
             if not scene:

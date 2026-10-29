@@ -47,7 +47,7 @@ from typing import Any, ClassVar, Literal
 from pydantic import create_model
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.version import Version
 
 #: Reads a field off a row: an attribute of a model, or an exported name of a dict.
@@ -59,7 +59,7 @@ class Join:
     """A source with one row per thing, joined onto the primary's rows."""
 
     #: The source repository.
-    source: type[Repository[Any]]
+    source: type[AnyRepository]
     #: The primary's key for a source row's value, ``{}`` standing for the value.
     key: str = "{}"
     #: The source field holding the value; the source's own key when unset.
@@ -127,18 +127,18 @@ class Combined[M: Model](Repository[M]):
     """
 
     #: The thing's own table: it keys and orders the rows.
-    primary: ClassVar[type[Repository[Any]]]
+    primary: ClassVar[type[AnyRepository]]
     #: The sources joined onto it.
     joins: ClassVar[tuple[Join, ...]] = ()
     #: The row model, made from the primary's and the joined sources' models.
     row_model: ClassVar[type[Model]]
 
     #: The built primary, set by the loader.
-    _primary: Repository[Any]
+    _primary: AnyRepository
 
     def __init__(self, version: Version) -> None:
         super().__init__(version)
-        self._parts: dict[int, dict[type[Repository[Any]], Any]] = {}
+        self._parts: dict[int, dict[type[AnyRepository], Any]] = {}
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
@@ -158,16 +158,16 @@ class Combined[M: Model](Repository[M]):
         return cls.row_model
 
     @classmethod
-    def dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def dependencies(cls) -> dict[str, type[AnyRepository]]:
         return {**super().dependencies(), "_primary": cls.primary}
 
     @classmethod
-    def optional_dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def optional_dependencies(cls) -> dict[str, type[AnyRepository]]:
         joined = {f"_join_{at}": one.source for at, one in enumerate(cls.joins)}
         return {**super().optional_dependencies(), **joined}
 
     @classmethod
-    def sources(cls) -> tuple[type[Repository[Any]], ...]:
+    def sources(cls) -> tuple[type[AnyRepository], ...]:
         """The primary and every joined source."""
         return (cls.primary, *(one.source for one in cls.joins))
 
@@ -211,7 +211,7 @@ class Combined[M: Model](Repository[M]):
                     found.append(f"{self.primary.__name__}[{key}].{name}")
         order = self._order()
         for at, one in enumerate(self.joins):
-            source: Repository[Any] | None = getattr(self, f"_join_{at}")
+            source: AnyRepository | None = getattr(self, f"_join_{at}")
             if source is None:
                 continue
             for key, row in one.matched(source.by_key, getattr, order).items():
@@ -230,7 +230,7 @@ class Combined[M: Model](Repository[M]):
 
     def _joined(self, at: int, one: Join, order: list[str | None]) -> dict[str, Any]:
         """The source's rows under the primary's keys, its strays reported."""
-        source: Repository[Any] | None = getattr(self, f"_join_{at}")
+        source: AnyRepository | None = getattr(self, f"_join_{at}")
         name = type(self).__name__
         if source is None or not len(source):
             if len(self._primary):

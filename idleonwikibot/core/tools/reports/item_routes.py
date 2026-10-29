@@ -34,7 +34,7 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.grants import GRANTS, SEARCHED
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import ItemRoute, RouteVerdict, item_routes
 from idleonwikibot.repos._core.registry import all_repositories
@@ -105,7 +105,7 @@ def references(version: Version, items: frozenset[str]) -> list[Reference]:
     for repo_cls in all_repositories():
         if repo_cls.__name__ in ITEM_CORE or not repo_cls(version).sections_present():
             continue
-        repo: Repository[Any] = loader.get(repo_cls)
+        repo: AnyRepository = loader.get(repo_cls)
         fields: dict[str, set[str]] = {}
         for key, row in repo.items():
             if key in items:

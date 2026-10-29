@@ -49,9 +49,9 @@ def environment(repository: ReadsFacts, slots: Mapping[str, int] | None = None) 
     """
     version = repository.version
     updates = repository.fact(ONE_TIME_UPDATES)
-    scenes = [str(scene["name"]) for scene in version.section(SCENES)] if version.has_section(SCENES) else []
+    scenes = [str(scene["name"]) for scene in version.section_records(SCENES)] if version.has_section(SCENES) else []
     build = Build(
-        section=version.section,
+        section=version.section_read_by_rules,
         scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),
         profile=build_profile(None if updates is None else updates.after_load, scenes),
     )

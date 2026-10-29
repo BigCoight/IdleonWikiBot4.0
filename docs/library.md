@@ -109,7 +109,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `RowWidthError` (`models._core.base`): A game row was not the width its model expects
 - class `Model` (`models._core.base`): Base for every game data model
-- class `Repository` (`repos._core.base`): Builds models for one kind of game data
+- class `AnyRepository` (`repos._core.base`): Builds models for one kind of game data: a repository of any model, as a mixed collection holds one
+- class `Repository` (`repos._core.base`): A repository of ``T`` rows
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `scaling` (`subjects._core.shared`): One scaling as three fields, or three blanks where there is none

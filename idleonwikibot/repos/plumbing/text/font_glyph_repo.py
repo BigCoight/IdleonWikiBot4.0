@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.core.extract.game_values import Json, records, whole
 from idleonwikibot.facts.plumbing.text.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
 from idleonwikibot.repos._core.base import Repository
@@ -36,27 +35,27 @@ class FontGlyphRepo(Repository[FontGlyph]):
             return
         found = self.fact(LANGUAGE_FONTS)
         skipped = set(found.fonts) if found is not None else set()
-        for font in self.version.section(FONTS):
+        for font in self.version.section_records(FONTS):
             if font["font"] in skipped:
                 continue
-            for glyph in font["glyphs"]:
+            for glyph in records(font["glyphs"], f"{FONTS} glyphs"):
                 self._add(font, glyph)
 
-    def _add(self, font: dict[str, Any], glyph: dict[str, Any]) -> None:
+    def _add(self, font: dict[str, Json], glyph: dict[str, Json]) -> None:
         try:
-            row = FontGlyph(
-                font=font["font"],
-                code_point=glyph["id"],
-                character=chr(glyph["id"]),
-                page=font["page"],
-                x=glyph["x"],
-                y=glyph["y"],
-                width=glyph["width"],
-                height=glyph["height"],
-                x_offset=glyph["xOffset"],
-                y_offset=glyph["yOffset"],
-                advance=glyph["advance"],
-            )
+            row = FontGlyph.model_validate({
+                "font": font["font"],
+                "code_point": glyph["id"],
+                "character": chr(whole(glyph["id"], f"{FONTS} glyph id")),
+                "page": font["page"],
+                "x": glyph["x"],
+                "y": glyph["y"],
+                "width": glyph["width"],
+                "height": glyph["height"],
+                "x_offset": glyph["xOffset"],
+                "y_offset": glyph["yOffset"],
+                "advance": glyph["advance"],
+            })
         except (KeyError, ValueError) as error:
             self.version.problem(f"{FONTS} font {font.get('font')} glyph {glyph.get('id')}: {error}")
             return

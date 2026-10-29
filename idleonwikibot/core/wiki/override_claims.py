@@ -13,6 +13,7 @@ from collections import Counter
 from string import capwords
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import listed
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
@@ -43,7 +44,7 @@ def index_claims(version: Version) -> list[str]:
             continue
         if one.evidence == "rule" and one.name.encode() not in code:
             continue
-        section = version.section(one.section)
+        section = version.section_list(one.section)
         where = f"{one.section}[{one.index}] ({one.name})"
         if len(section) <= one.index:
             out.append(f"{where}: the section has {len(section)} entries")
@@ -122,13 +123,13 @@ def table_claims(version: Version) -> list[str]:
         if str(one["ours"]) not in spelled:
             out.append(f"talent_names: no talent of the build is spelled {one['ours']} by the bot")
     if version.has_section("MTXinfo"):
-        groups = version.section("MTXinfo")
+        groups = version.section_list("MTXinfo")
         shop = load("gem_shop").get("section", [])
         if len(shop) != len(groups):
             out.append(f"gem_shop: {len(shop)} groups named; MTXinfo has {len(groups)}")
         for named, held in zip(shop, groups, strict=False):
-            if len(named["names"]) != len(held):
-                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(held)}")
+            if len(named["names"]) != len(listed(held, "MTXinfo")):
+                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(listed(held, 'MTXinfo'))}")
     return out
 
 

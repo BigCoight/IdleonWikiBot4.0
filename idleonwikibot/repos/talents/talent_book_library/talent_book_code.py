@@ -124,7 +124,7 @@ class TalentBookCodeBooks:
     def _grants(self) -> list[dict[str, Any]]:
         if not self.version.has_section(GRANTS):
             return []
-        return [row for row in self.version.section(GRANTS) if row.get("item") == BOOK]
+        return [row for row in self.version.section_records(GRANTS) if row.get("item") == BOOK]
 
     def _code(self, found: dict[int, list[TalentBook]]) -> None:
         """Every book the game's own code hands over, named by what its handler is.

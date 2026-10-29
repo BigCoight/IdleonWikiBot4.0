@@ -28,7 +28,7 @@ from pydantic.fields import FieldInfo
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models._core.types import GameText, TwoForms, writes_as_integer
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 #: The class the export ships so a consumer gets both forms of the game's text
 #: and the rule that turns one into the other.
@@ -107,7 +107,7 @@ def union_name(model: type[Model]) -> str:
     return f"Any{model.__name__}Model"
 
 
-def row_models(repo: Repository[Any]) -> list[type[Model]]:
+def row_models(repo: AnyRepository) -> list[type[Model]]:
     """The distinct model classes a repository actually produced, base first.
 
     Usually one. `SpecificItemRepo` builds twenty, chosen per row by
@@ -378,7 +378,7 @@ def _literal(value: Any, indent: int, imports: set[str] | None = None) -> str:
     return f'"{escaped}"'
 
 
-def data_source(repo: Repository[Any]) -> str:
+def data_source(repo: AnyRepository) -> str:
     """The TypeScript data file for a repository.
 
     Emitted either keyed by name or by position, depending on the repository's
@@ -452,11 +452,11 @@ class TsPlan:
     data: str
 
 
-def ts_plan(repo: Repository[Any]) -> TsPlan:
+def ts_plan(repo: AnyRepository) -> TsPlan:
     return TsPlan(type(repo).__name__, tuple(row_models(repo)), data_source(repo))
 
 
-def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
+def export_typescript(repos: list[AnyRepository], root: Path) -> list[Path]:
     """Write interfaces, enums and data for a set of repositories.
 
     Returns:

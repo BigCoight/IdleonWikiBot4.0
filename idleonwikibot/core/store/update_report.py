@@ -36,6 +36,7 @@ from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
+from idleonwikibot.core.extract.game_values import records
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.repos._core.version import Version
 
@@ -172,7 +173,7 @@ def refused_facts(version: Version) -> dict[str, str]:
     prefix = f"{FACTS_SECTION}."
     return {
         str(one["name"]).removeprefix(prefix): str(one.get("error") or "")
-        for one in version.manifest().get("sections", [])
+        for one in records(version.manifest().get("sections", []), "manifest sections")
         if str(one.get("name", "")).startswith(prefix) and one.get("status") == "failed"
     }
 

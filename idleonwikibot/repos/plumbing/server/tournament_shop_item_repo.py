@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.plumbing.server.tournament_shop_item import TournamentShopItem
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -53,12 +54,12 @@ class TournamentShopItemRepo(Repository[TournamentShopItem]):
         add_offers(self, rows, fields, payload, TournamentShopItem)
 
 
-def add_offers(
-    repo: Repository[Any],
+def add_offers[M: Model](
+    repo: Repository[M],
     rows: list[list[Any]],
     fields: dict[str, Any],
     payload: dict[str, Any],
-    model: type[TournamentShopItem] | type[Any],
+    model: type[M],
 ) -> None:
     """Add one model per zipped row, with its companion's id and the reading's moment."""
     companions = repo.section("CompanionDB")

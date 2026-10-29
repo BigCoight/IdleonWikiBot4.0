@@ -15,7 +15,7 @@ from idleonwikibot.core.app.views.common import (
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import by_name
 
 # ----------------------------------------------------------------------
@@ -36,7 +36,7 @@ class DataBrowserContext:
     linked_rules: list[str]
 
 
-def _repo_class(key: str) -> type[Repository[Any]] | None:
+def _repo_class(key: str) -> type[AnyRepository] | None:
     try:
         return by_name(key.rsplit("/", 1)[-1])
     except KeyError:

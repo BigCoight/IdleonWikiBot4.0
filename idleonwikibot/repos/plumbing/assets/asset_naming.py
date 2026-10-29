@@ -8,7 +8,7 @@ from typing import Any
 
 from idleonwikibot.models.items.item_detail import ItemDetail
 from idleonwikibot.models.plumbing.assets.asset_kind import NamedBy
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import FamilyBinding, is_placeholder
 from idleonwikibot.repos._core.registry import by_name
@@ -68,7 +68,7 @@ class Naming:
     loader: Loader
     #: Repositories fetched for a family binding, kept so a binding used by 690
     #: files resolves its repository once.
-    targets: dict[str, Repository[Any]] = field(default_factory=dict)
+    targets: dict[str, AnyRepository] = field(default_factory=dict)
 
     def name_for(
         self, name: str, family: str | None, index: int | None
@@ -162,7 +162,7 @@ def _scene_id(name: str) -> int:
 
 
 def _row_name(
-    repo: Repository[Any], index: int | None, binding: FamilyBinding
+    repo: AnyRepository, index: int | None, binding: FamilyBinding
 ) -> str | None:
     """The name of the row an asset's index points at.
 

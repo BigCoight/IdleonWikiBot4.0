@@ -18,7 +18,7 @@ from idleonwikibot.core.diff.presentation.words import (
 from idleonwikibot.core.diff.subjects import SubjectKind
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import folder_of
 from idleonwikibot.repos._core.registry import all_repositories
 
@@ -129,7 +129,7 @@ def _model_in(annotation: Any) -> type[Model] | None:
     return inside[0] if len(inside) == 1 else None
 
 
-def style_of(repo: type[Repository[Any]]) -> RowStyle:
+def style_of(repo: type[AnyRepository]) -> RowStyle:
     """One repository's presentation, derived from its model and its overrides."""
     model = repo.model_class()
     return replace(

@@ -73,7 +73,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import shared_identities
 from idleonwikibot.repos._core.places import folder_of
@@ -201,7 +201,7 @@ def keys_by_repository(version: Version) -> dict[str, set[str]]:
     for repo_cls in all_repositories():
         if not repo_cls(version).sections_present():
             continue
-        repo: Repository[Any] = loader.get(repo_cls)
+        repo: AnyRepository = loader.get(repo_cls)
         found[repo_cls.__name__] = set(repo.by_key)
     return found
 
@@ -239,7 +239,7 @@ def identities_by_repository(version: Version) -> dict[str, set[str]]:
     for repo_cls in all_repositories():
         if not repo_cls(version).sections_present():
             continue
-        repo: Repository[Any] = loader.get(repo_cls)
+        repo: AnyRepository = loader.get(repo_cls)
         got = {one for one in (named(key) for key in repo.by_key) if one}
         for row in repo.as_list:
             for field in ID_FIELDS:
@@ -280,7 +280,7 @@ def embedded_repositories(version: Version) -> list[Embedded]:
     for repo_cls in all_repositories():
         if not repo_cls(version).sections_present():
             continue
-        repo: Repository[Any] = loader.get(repo_cls)
+        repo: AnyRepository = loader.get(repo_cls)
         rows[repo_cls.__name__] = [
             one.model_dump(by_alias=True, mode="json") for one in repo.as_list
         ]

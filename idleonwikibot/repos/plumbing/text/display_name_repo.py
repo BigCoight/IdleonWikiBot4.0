@@ -5,9 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.game_values import listed
 from idleonwikibot.models.cards.card import Card
 from idleonwikibot.models.plumbing.text.display_name import DecidedBy, DisplayName
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import is_placeholder
@@ -140,21 +141,21 @@ class DisplayNameRepo(Repository[DisplayName]):
         the way `CardRepo` recognises it, and not by the id.
         """
         try:
-            groups = self.version.section(CARD_SECTION)
+            groups = self.version.section_list(CARD_SECTION)
         except SectionNotFound:
             return []
         found: list[Card] = []
         for group in groups:
-            for row in group:
+            for row in listed(group, CARD_SECTION):
                 try:
-                    card = Card.from_row(row)
+                    card = Card.from_row(listed(row, CARD_SECTION))
                 except (ValueError, IndexError):
                     continue
                 if not is_placeholder(card.monster):
                     found.append(card)
         return found
 
-    def _rows(self, loader: Loader, repo_cls: type[Repository[Any]]) -> list[Any]:
+    def _rows(self, loader: Loader, repo_cls: type[AnyRepository]) -> list[Any]:
         """One source repository's rows, or nothing where this build lacks it."""
         if not repo_cls(self.version).sections_present():
             return []

@@ -10,7 +10,7 @@ from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
     upgrade_key,
@@ -25,7 +25,7 @@ class Fill:
     fill's curves stands for which mark (``curve`` for ``{``, ``dollarCurve``
     for ``$``)."""
 
-    repository: type[Repository[Any]]
+    repository: type[AnyRepository]
     fill_key: Callable[[Any], tuple[int, ...]]
     row_key: Callable[[dict[str, Any], int], tuple[int, ...]]
     marks: dict[str, str]

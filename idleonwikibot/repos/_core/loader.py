@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.repos._core.reads import Reads, note_repository, recording
 from idleonwikibot.repos._core.version import Version
 
 if TYPE_CHECKING:
-    from idleonwikibot.repos._core.base import Repository
+    from idleonwikibot.repos._core.base import AnyRepository
 
 
 class DependencyCycle(Exception):
@@ -25,7 +25,7 @@ class Loader:
 
     def __init__(self, version: Version) -> None:
         self.version = version
-        self._built: dict[type[Repository[Any]], Repository[Any]] = {}
+        self._built: dict[type[AnyRepository], AnyRepository] = {}
         self._building: list[str] = []
         #: What each built repository read: its dependencies, sections and code facts.
         self.repo_reads: dict[str, Reads] = {}
@@ -40,7 +40,7 @@ class Loader:
         version._loader = loader  # type: ignore[attr-defined]
         return loader
 
-    def get(self, repo_cls: type[Repository[Any]]) -> Any:
+    def get[R: AnyRepository](self, repo_cls: type[R]) -> R:
         """Return the built instance of ``repo_cls``, building it if needed.
 
         Raises:
@@ -49,8 +49,9 @@ class Loader:
         """
         name = repo_cls.__name__
         note_repository(name)
-        if repo_cls in self._built:
-            return self._built[repo_cls]
+        held = self._built.get(repo_cls)
+        if isinstance(held, repo_cls):
+            return held
 
         if name in self._building:
             raise DependencyCycle([*self._building, name])
@@ -74,7 +75,7 @@ class Loader:
         self._built[repo_cls] = instance
         return instance
 
-    def built(self) -> list[Repository[Any]]:
+    def built(self) -> list[AnyRepository]:
         """Everything built so far, in the order it finished building."""
         return list(self._built.values())
 

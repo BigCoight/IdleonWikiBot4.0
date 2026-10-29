@@ -1088,3 +1088,846 @@
 
 [repositories."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
 "hand rule" = 1
+
+["raw sections"."core/cli/update_checklist.py"]
+"raw section" = 4
+
+["raw sections"."core/coverage/column_reads.py"]
+"raw section" = 1
+
+["raw sections"."core/coverage/not_yet_read.py"]
+"raw section" = 4
+
+["raw sections"."core/export/cache.py"]
+"raw section" = 1
+
+["raw sections"."core/harness/environment.py"]
+"raw section" = 1
+
+["raw sections"."core/naming/subjects/save_slots.py"]
+"raw section" = 1
+
+["raw sections"."core/save/evidence.py"]
+"raw section" = 1
+
+["raw sections"."core/save/state.py"]
+"raw section" = 1
+
+["raw sections"."core/store/update_report.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/assets/unnamed_images.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/checks/oracle.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/reports/index_atlas.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/reports/unread_sections.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/saves/save_spans.py"]
+"raw section" = 1
+
+["raw sections"."core/wiki/override_claims.py"]
+"raw section" = 4
+
+["raw sections"."repos/_core/bonusmap/base.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/drop_tables.py"]
+"raw section" = 3
+
+["raw sections"."repos/_core/entries.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/misc/upgrades/base.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/repository_facts.py"]
+"raw section" = 2
+
+["raw sections"."repos/_core/repository_sections.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/rule_runs.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/rules_repository.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/achievements/achievement_repo.py"]
+"raw section" = 4
+
+["raw sections"."repos/account/achievements/steam_achievement_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/achievements/steam_achievement_reward_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/character_slots/character_slot_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/friends/friend_bonus_history_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/gem_shop/gem_shop_evolving_bundle_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/gem_shop/gem_shop_item_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/gem_shop/limited_specials_history_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/guild_bonuses/guild_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/guild_bonuses/guild_icon_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/guild_bonuses/guild_task_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/merit_shops/task_shop_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/pets/companion_bundle_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/pets/companion_pool_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/pets/companion_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/tasks/task_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/tasks/task_unlock_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/tome/tome_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/tome/tome_line_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/account/tournament/tournament_division_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/account/upgrade_vault/vault_most_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/cards/card_drop_chance_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/cards/card_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/cards/card_sets/card_set_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/bosses/boss_detail_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/deathnote/death_note_monster_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/drop_table_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/map_scene_repo.py"]
+"raw section" = 4
+
+["raw sections"."repos/enemies/monster_drop_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/monster_map_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/monster_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/enemies/scene_spawn_facts.py"]
+"raw section" = 2
+
+["raw sections"."repos/events/event_pet_history_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/events/event_shop/event_shop_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/events/event_shop_history_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/general/hints/hint_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/maps/map_character_lock_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/maps/map_layout_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/maps/map_name_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/general/maps/map_portal_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/maps/map_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/random_events/random_event_reward_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/general/skills/skill_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/general/skills/skilling_node_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/carry_capacity_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/equipment_sets/equipment_set_member_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/equipment_sets/equipment_set_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/item_code_grant_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/item_detail_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/item_equip_note_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/specific_item_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/storage_order_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/items/vendors/vendor_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/npcs/npc_appearance_facts.py"]
+"raw section" = 1
+
+["raw sections"."repos/npcs/npc_repo.py"]
+"raw section" = 5
+
+["raw sections"."repos/npcs/quests/account_wide_quest_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/npcs/quests/main_quest_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/npcs/quests/quest_name_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/plumbing/assets/asset_repo.py"]
+"raw section" = 6
+
+["raw sections"."repos/plumbing/game_lists/behaviour_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/game_lists/game_attribute_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/game_lists/rando_list_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/leaderboard_history_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/plumbing/server/server_var_history_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/server_var_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/tournament_division_points_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/tournament_level_up_history_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/plumbing/server/tournament_level_up_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/tournament_raid_history_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/tournament_raid_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/plumbing/server/tournament_season_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/plumbing/server/tournament_shop_history_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/plumbing/server/tournament_shop_item_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/plumbing/text/display_name_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/plumbing/text/font_glyph_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/plumbing/text/text_mark_readout_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/talents/active_talent_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/talents/family_bonuses/game_class_repo.py"]
+"raw section" = 5
+
+["raw sections"."repos/talents/talent_book_library/talent_book_code.py"]
+"raw section" = 1
+
+["raw sections"."repos/talents/talent_book_library/talent_book_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/talents/talent_book_library/talent_library_vip_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/talents/talent_detail_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/talents/talent_enhancement_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/talents/talent_tree_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_1/anvil/anvil_production_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/anvil/anvil_recipe_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/anvil/anvil_recipe_source_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/world_1/bribes/bribe_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/colosseum/colosseum_chest_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/colosseum/colosseum_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_1/dungeons/dungeon_enemy_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/dungeon_enhancement_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/dungeon_job_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/dungeon_room_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/dungeon_trait_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/keychains/dungeon_keychain_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/dungeons/rng_items/dungeon_item_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_1/forge/forge_material_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_1/orion/orion_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/orion/orion_feather_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/orion/orion_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/stamps/stamp_bonus_index_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/stamps/stamp_description_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/star_signs/star_chart_constellation_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_1/star_signs/star_sign_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/world_1/statues/statue_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/alchemy/alchemy_vial_level_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/alchemy/alchemy_vial_repo.py"]
+"raw section" = 4
+
+["raw sections"."repos/world_2/alchemy/sigils/alchemy_sigil_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/arcade/arcade_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/arcade/arcade_level_step_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/arcade/arcade_reward_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/bonus_ballot/ballot_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/fishing/fishing_pool_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/fishing/fishing_toolkit_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/obols/base.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/obols/obol_slot_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/poppy/poppy_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/poppy/poppy_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/post_office/post_office_box_cap_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/post_office/post_office_box_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/post_office/post_office_order_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/post_office/post_office_reward_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/weekly_battles/weekly_boss_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/weekly_battles/weekly_boss_shop_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_2/weekly_battles/weekly_task_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/atom_collider/atom_collider_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/bubba/bubba_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/bubba/bubba_fills_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/bubba/bubba_gift_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/bubba/bubba_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/boost_cog_tier_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/construction_building_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/construction_cog_boost_area_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/construction_flag_requirement_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/refinery_cost_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/refinery_salt_rank_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/salt_lick/salt_lick_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/construction/shrines/construction_shrine_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/equinox/equinox_clouds/equinox_challenge_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/equinox/equinox_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/trapping/trapping_critter_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/trapping/trapping_trap_box_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/worship/prayers/worship_prayer_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/worship/worship_totem_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_3/worship/worship_tower_trait_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/worship/worship_trial_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_3/worship/worship_wave_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/breeding_gene_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/breeding_infinite_territory_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/breeding_pet_stat_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/breeding_territory_fight_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/breeding_upgrades/breeding_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/breeding/pet_arena/breeding_arena_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/cooking/meals/cooking_meal_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/laboratory/lab_bonus_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_4/laboratory/lab_chips/lab_chip_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/laboratory/lab_jewels/lab_jewel_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/rift/rift_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/rift/rift_level_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/rift/rift_monster_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/rift/rift_task_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/divinity/divinity_god_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/divinity/divinity_style_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_box_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_fertilizer/gaming_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_import_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_palette/gaming_palette_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_palette/gaming_palette_tip_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/gaming/gaming_superbits/gaming_superbit_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/sailing/captains/sailing_captain_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/sailing/sailing_island_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/hole_building_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_5/the_caverns/hole_rules_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/holes_info.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/occurrence_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/the_bell/bell_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_caverns/the_lamp/lamp_wish_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_5/the_slab/slab_item_order_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/compass/compass_titan_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/compass/compass_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/emperor/emperor_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/exotic_market/exotic_market_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/farming_crop_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/farming_market/farming_market_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/farming_seed_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/land_ranks/farming_land_rank_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/farming/stickers/farming_sticker_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/orblet_market/orblet_market_price_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/orblet_market/orblet_market_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/royal_armory/armory_upgrade_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_6/royal_armory/royal_outpost_repo.py"]
+"raw section" = 3
+
+["raw sections"."repos/world_6/royal_armory/royal_resource_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/beanstalk_food_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/jade_emporium/emporium_unlock_facts.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/jade_emporium/jade_emporium_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/sneaking_floor_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/sneaking_item_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/sneaking_twin_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/sneaking/sneaking_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/summoning/summoning_battle_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/summoning/summoning_endless_round_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/summoning/summoning_stone_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_6/summoning/summoning_unit_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/summoning/summoning_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_6/tesseract/tesseract_rules_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/big_fish/big_fish_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/coral_reef/coral_kid/coral_kid_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/coral_reef/coral_reef_fish_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/coral_reef/coral_reef_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/coral_reef/dancing_coral/dancing_coral_upgrade_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/jelly_operation/jelly_cell_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/jelly_operation/jelly_obstruction_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/jelly_operation/jelly_upgrade_fill_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/jelly_operation/jelly_upgrade_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/legend_talents/legend_talent_fill_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/legend_talents/legend_talent_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/luminous_menagerie/menagerie_boost_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/luminous_menagerie/menagerie_mission_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/luminous_menagerie/menagerie_unlock_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/meritocracy/meritocracy_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/minehead/minehead_opponent_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/minehead/minehead_rules_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/minehead/minehead_upgrade_fill_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/minehead/minehead_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/research/research_grid_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/research/research_posty_note_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/research/research_shape_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/elixirs/spelunking_elixir_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/spelunking_discovery_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/spelunking_haul_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/spelunking_shop/spelunking_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/spelunking/spelunking_tunnel_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/sushi_station/sushi_knowledge_bonus_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/sushi_station/sushi_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/sushi_station/sushi_station_upgrade_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/sushi_station/sushi_upgrade_fills_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/the_button/button_press_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/the_button/button_task_repo.py"]
+"raw section" = 2
+
+["raw sections"."repos/world_7/the_clamworks/clamworks_fill_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/the_clamworks/clamworks_promotion_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/the_clamworks/clamworks_upgrade_repo.py"]
+"raw section" = 1
+
+["raw sections"."repos/world_7/zenith_market/zenith_market_upgrade_repo.py"]
+"raw section" = 1

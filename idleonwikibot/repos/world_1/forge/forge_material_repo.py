@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models._core.definition import ConsumableBlock, ItemDefinition
 from idleonwikibot.models._core.type_gen import TypeGen
 from idleonwikibot.models.world_1.forge.forge_material import ForgeOil, ForgeOre
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX
 
@@ -15,7 +13,7 @@ from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX
 BAR = "Bar"
 
 
-def _consumables(repo: Repository[Any], kind: TypeGen) -> dict[str, ConsumableBlock]:
+def _consumables(repo: AnyRepository, kind: TypeGen) -> dict[str, ConsumableBlock]:
     """Every item of ``kind`` with an effect block, by its id, in the game's order."""
     found: dict[str, ConsumableBlock] = {}
     for section_name in repo.resolved_sections():
@@ -47,7 +45,7 @@ class ForgeOreRepo(Repository[ForgeOre]):
             self.add(item, ForgeOre(item=item, bar=item + BAR, ores_per_bar=block.amount, seconds_per_bar=block.cooldown))
 
 
-def _bars(repo: Repository[Any]) -> list[str]:
+def _bars(repo: AnyRepository) -> list[str]:
     found = []
     for section_name in repo.resolved_sections():
         for internal_name, entry in repo.section(section_name).items():

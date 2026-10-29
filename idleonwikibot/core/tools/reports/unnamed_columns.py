@@ -47,7 +47,7 @@ from typing import Any
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import ASKED_KEY
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.registry import all_repositories
 
@@ -288,7 +288,7 @@ def row_models(declared: type[Model]) -> list[type[Model]]:
     return found
 
 
-def section_of(repo: type[Repository[Any]]) -> str:
+def section_of(repo: type[AnyRepository]) -> str:
     """The section a repository's unnamed columns belong to.
 
     Most repositories with placeholder fields read exactly one section, and then

@@ -33,6 +33,7 @@ from idleonwikibot.core.coverage.fact_reads import trace_facts
 from idleonwikibot.core.coverage.not_data import listed
 from idleonwikibot.core.coverage.structures import Structure, find_structures
 from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.extract.game_values import mapped
 from idleonwikibot.core.logic.handlers import (
     HANDLERS_FILE,
     find_handlers,
@@ -499,9 +500,9 @@ def _ruled_branches(version: Version) -> set[str]:
     if not version.has_section(FACTS_SECTION):
         return set()
     found: set[str] = set()
-    for record in version.section(FACTS_SECTION).values():
+    for record in version.section_map(FACTS_SECTION).values():
         if isinstance(record, dict) and "block" in record and "rules" in record:
-            found |= {f"{record['block']}.{key}" for key in record["rules"]}
+            found |= {f"{record['block']}.{key}" for key in mapped(record["rules"], f"{FACTS_SECTION} {record['block']}")}
     return found
 
 

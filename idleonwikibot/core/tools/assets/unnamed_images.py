@@ -145,7 +145,7 @@ def blank_resources(version: Version) -> set[str]:
     if not version.has_section(RESOURCES_SECTION):
         return set()
     blank: set[str] = set()
-    for record in version.section(RESOURCES_SECTION):
+    for record in version.section_records(RESOURCES_SECTION):
         if str(record.get("name") or ""):
             continue
         for number in (record.get("id"), record.get("spriteId")):

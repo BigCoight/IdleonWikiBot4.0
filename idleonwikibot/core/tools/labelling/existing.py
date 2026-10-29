@@ -44,7 +44,7 @@ from idleonwikibot.core.tools.labelling.render import (
 )
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 @dataclass(slots=True)
@@ -87,7 +87,7 @@ class Edit:
     text: str
 
 
-def open_repository(repo_class: type[Repository[Any]]) -> Opened:
+def open_repository(repo_class: type[AnyRepository]) -> Opened:
     """Read a repository and its model into labels.
 
     Raises:
@@ -306,7 +306,7 @@ def rename_attributes(text: str, old: str, new: str) -> str:
     return "".join(lines)
 
 
-def other_readers(model: type[Model], repo: type[Repository[Any]], old: str) -> list[str]:
+def other_readers(model: type[Model], repo: type[AnyRepository], old: str) -> list[str]:
     """Lines elsewhere in the package that may read the field, as ``path:line: text``.
 
     A module counts when it names the model or the repository and has an

@@ -10,13 +10,13 @@ from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
 from idleonwikibot.models.plumbing.server.tournament_raid_loot import (
     TournamentRaidLootHistory,
 )
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.tournament_raid_repo import add_lineup, add_loot
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 
 
-def _days(repo: Repository[Any], kind: str) -> list[dict[str, Any]]:
+def _days(repo: AnyRepository, kind: str) -> list[dict[str, Any]]:
     """Every recorded day holding ``kind``; a day recorded before the raids were kept has none."""
     return [
         {kind: line[kind], "raid_day": line.get("rd"), "shop_day": line["day"], "taken": line["at"]}

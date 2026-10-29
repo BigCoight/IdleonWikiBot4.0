@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.game_values import records, whole
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -37,7 +38,7 @@ class DropTableReads:
         if not self.version.has_section(section):
             return {}
         return {
-            int(row["id"]): str(row.get("name") or "")
-            for row in self.version.section(section)
+            whole(row["id"], f"{section} id"): str(row.get("name") or "")
+            for row in records(self.version.section(section), f"{self.version.version} section {section}")
             if row.get("id") is not None
         }

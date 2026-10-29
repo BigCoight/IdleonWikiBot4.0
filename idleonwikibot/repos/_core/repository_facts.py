@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import typing
-from typing import cast
 
 from pydantic import BaseModel, ValidationError
 
@@ -28,7 +27,7 @@ class _FactReads:
             held is None
             and fact.retired_in is not None
             and self.version.has_section(FACTS_SECTION)
-            and self.version.section(FACTS_SECTION).get(fact.name) is None
+            and self.version.section_map(FACTS_SECTION).get(fact.name) is None
         )
         note_fact(fact.name, held is not None or retired)
         return held
@@ -49,7 +48,7 @@ class _FactReads:
             return None
         held = self.version.facts_read
         if fact.name not in held:
-            record = self.version.section(FACTS_SECTION).get(fact.name)
+            record = self.version.section_map(FACTS_SECTION).get(fact.name)
             if record is None:
                 if fact.retired_in is None:
                     self._fact_missing(fact.name)
@@ -62,7 +61,8 @@ class _FactReads:
                     f"{fact.gives.__name__}: {error}"
                 )
                 return None
-        return cast(M, held[fact.name])
+        found = held[fact.name]
+        return found if isinstance(found, fact.gives) else None
 
     def _fact_missing(self, name: str) -> None:
         """Record once per repository that this build's facts lack ``name``."""

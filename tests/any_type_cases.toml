@@ -16,8 +16,7 @@
 "misc" = 15
 
 ["idleonwikibot/core/app/catalogue.py"]
-"explicit-any" = 3
-"misc" = 49
+"misc" = 29
 
 ["idleonwikibot/core/app/child.py"]
 "explicit-any" = 4
@@ -30,8 +29,7 @@
 "misc" = 4
 
 ["idleonwikibot/core/app/crossref.py"]
-"explicit-any" = 2
-"misc" = 11
+"misc" = 3
 
 ["idleonwikibot/core/app/fact_code_view.py"]
 "explicit-any" = 7
@@ -53,8 +51,8 @@
 "misc" = 21
 
 ["idleonwikibot/core/app/labelling_view.py"]
-"explicit-any" = 8
-"misc" = 106
+"explicit-any" = 7
+"misc" = 94
 
 ["idleonwikibot/core/app/page_cache.py"]
 "explicit-any" = 2
@@ -101,8 +99,8 @@
 "misc" = 11
 
 ["idleonwikibot/core/app/views/data.py"]
-"explicit-any" = 5
-"misc" = 19
+"explicit-any" = 4
+"misc" = 7
 
 ["idleonwikibot/core/app/views/review.py"]
 "explicit-any" = 4
@@ -249,7 +247,7 @@
 "misc" = 15
 
 ["idleonwikibot/core/cli/update_checklist.py"]
-"misc" = 65
+"misc" = 45
 
 ["idleonwikibot/core/cli/update_report.py"]
 "misc" = 9
@@ -349,7 +347,7 @@
 
 ["idleonwikibot/core/coverage/not_yet_read.py"]
 "explicit-any" = 5
-"misc" = 92
+"misc" = 69
 
 ["idleonwikibot/core/diff/assets.py"]
 "explicit-any" = 4
@@ -389,8 +387,8 @@
 "misc" = 2
 
 ["idleonwikibot/core/diff/presentation/model_style.py"]
-"explicit-any" = 4
-"misc" = 42
+"explicit-any" = 3
+"misc" = 37
 
 ["idleonwikibot/core/diff/presentation/row_style.py"]
 "explicit-any" = 3
@@ -425,8 +423,8 @@
 "misc" = 3
 
 ["idleonwikibot/core/export/cache.py"]
-"explicit-any" = 9
-"misc" = 82
+"explicit-any" = 8
+"misc" = 77
 
 ["idleonwikibot/core/export/find_index.py"]
 "explicit-any" = 3
@@ -440,25 +438,24 @@
 "misc" = 36
 
 ["idleonwikibot/core/export/json_export.py"]
-"explicit-any" = 4
-"misc" = 30
+"explicit-any" = 3
+"misc" = 19
 
 ["idleonwikibot/core/export/parts.py"]
-"explicit-any" = 5
-"misc" = 15
+"explicit-any" = 4
+"misc" = 6
 
 ["idleonwikibot/core/export/references.py"]
-"explicit-any" = 1
-"misc" = 17
+"misc" = 2
 
 ["idleonwikibot/core/export/run.py"]
-"explicit-any" = 6
-"misc" = 47
+"explicit-any" = 3
+"misc" = 20
 
 ["idleonwikibot/core/export/ts_export.py"]
 "comparison-overlap" = 7
-"explicit-any" = 16
-"misc" = 106
+"explicit-any" = 12
+"misc" = 75
 "unreachable" = 7
 
 ["idleonwikibot/core/export/validate.py"]
@@ -769,8 +766,8 @@
 "misc" = 46
 
 ["idleonwikibot/core/save/state.py"]
-"explicit-any" = 12
-"misc" = 56
+"explicit-any" = 11
+"misc" = 55
 
 ["idleonwikibot/core/server/auth.py"]
 "misc" = 17
@@ -921,15 +918,15 @@
 
 ["idleonwikibot/core/store/update_report.py"]
 "explicit-any" = 4
-"misc" = 23
+"misc" = 16
 
 ["idleonwikibot/core/store/versions.py"]
 "misc" = 10
 "var-annotated" = 1
 
 ["idleonwikibot/core/tools/assets/asset_families.py"]
-"explicit-any" = 2
-"misc" = 41
+"explicit-any" = 1
+"misc" = 27
 
 ["idleonwikibot/core/tools/assets/asset_family_report.py"]
 "misc" = 3
@@ -939,7 +936,7 @@
 "misc" = 7
 
 ["idleonwikibot/core/tools/assets/unnamed_images.py"]
-"misc" = 24
+"misc" = 7
 
 ["idleonwikibot/core/tools/checks/absurdity.py"]
 "explicit-any" = 3
@@ -1032,8 +1029,8 @@
 "misc" = 9
 
 ["idleonwikibot/core/tools/labelling/existing.py"]
-"explicit-any" = 3
-"misc" = 20
+"explicit-any" = 1
+"misc" = 11
 
 ["idleonwikibot/core/tools/labelling/labels.py"]
 "explicit-any" = 3
@@ -1048,8 +1045,8 @@
 "misc" = 6
 
 ["idleonwikibot/core/tools/labelling/save.py"]
-"explicit-any" = 2
-"misc" = 4
+"explicit-any" = 1
+"misc" = 1
 
 ["idleonwikibot/core/tools/labelling/shapes.py"]
 "explicit-any" = 23
@@ -1102,15 +1099,14 @@
 "misc" = 53
 
 ["idleonwikibot/core/tools/reports/item_routes.py"]
-"explicit-any" = 2
-"misc" = 51
+"explicit-any" = 1
+"misc" = 10
 
 ["idleonwikibot/core/tools/reports/logic_inputs.py"]
 "misc" = 11
 
 ["idleonwikibot/core/tools/reports/named_columns.py"]
-"explicit-any" = 1
-"misc" = 14
+"misc" = 7
 
 ["idleonwikibot/core/tools/reports/npc_places.py"]
 "misc" = 14
@@ -1131,15 +1127,15 @@
 "misc" = 21
 
 ["idleonwikibot/core/tools/reports/repo_overlap.py"]
-"explicit-any" = 5
-"misc" = 69
+"explicit-any" = 2
+"misc" = 37
 
 ["idleonwikibot/core/tools/reports/shipped_names.py"]
 "misc" = 22
 
 ["idleonwikibot/core/tools/reports/unnamed_columns.py"]
-"explicit-any" = 4
-"misc" = 38
+"explicit-any" = 3
+"misc" = 19
 
 ["idleonwikibot/core/tools/reports/unread_sections.py"]
 "explicit-any" = 2
@@ -1271,8 +1267,8 @@
 
 ["idleonwikibot/core/wiki/draft_guess.py"]
 "comparison-overlap" = 4
-"explicit-any" = 11
-"misc" = 96
+"explicit-any" = 10
+"misc" = 83
 "operator" = 1
 "unreachable" = 5
 
@@ -1281,8 +1277,8 @@
 "misc" = 20
 
 ["idleonwikibot/core/wiki/draft_source.py"]
-"explicit-any" = 3
-"misc" = 63
+"explicit-any" = 2
+"misc" = 55
 
 ["idleonwikibot/core/wiki/effect_notes.py"]
 "explicit-any" = 2
@@ -1345,7 +1341,7 @@
 
 ["idleonwikibot/core/wiki/override_claims.py"]
 "explicit-any" = 4
-"misc" = 77
+"misc" = 65
 "var-annotated" = 1
 
 ["idleonwikibot/core/wiki/pacing.py"]
@@ -1427,8 +1423,7 @@
 "misc" = 4
 
 ["idleonwikibot/core/wiki/source.py"]
-"explicit-any" = 2
-"misc" = 4
+"misc" = 2
 
 ["idleonwikibot/core/wiki/star_charts.py"]
 "misc" = 2
@@ -1449,8 +1444,8 @@
 "misc" = 204
 
 ["idleonwikibot/core/wiki/subject_draft.py"]
-"explicit-any" = 18
-"misc" = 139
+"explicit-any" = 17
+"misc" = 131
 
 ["idleonwikibot/core/wiki/subject_values.py"]
 "explicit-any" = 17
@@ -3646,8 +3641,8 @@
 "explicit-any" = 1
 
 ["idleonwikibot/repos/_core/base.py"]
-"explicit-any" = 6
-"misc" = 59
+"explicit-any" = 1
+"misc" = 49
 "unreachable" = 4
 
 ["idleonwikibot/repos/_core/bonusmap/base.py"]
@@ -3655,29 +3650,25 @@
 "misc" = 16
 
 ["idleonwikibot/repos/_core/combined.py"]
-"explicit-any" = 23
-"misc" = 185
+"explicit-any" = 15
+"misc" = 119
 
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 7
-
-["idleonwikibot/repos/_core/drop_tables.py"]
-"misc" = 5
 
 ["idleonwikibot/repos/_core/earlier_values.py"]
 "misc" = 7
 
 ["idleonwikibot/repos/_core/entries.py"]
 "explicit-any" = 2
-"misc" = 16
+"misc" = 9
 
 ["idleonwikibot/repos/_core/history_runs.py"]
-"explicit-any" = 5
-"misc" = 41
+"explicit-any" = 4
+"misc" = 36
 
 ["idleonwikibot/repos/_core/loader.py"]
-"explicit-any" = 3
-"misc" = 33
+"misc" = 2
 
 ["idleonwikibot/repos/_core/misc/upgrades/base.py"]
 "explicit-any" = 2
@@ -3723,32 +3714,22 @@
 "misc" = 58
 
 ["idleonwikibot/repos/_core/places.py"]
-"explicit-any" = 4
-"misc" = 36
+"explicit-any" = 1
+"misc" = 26
 
 ["idleonwikibot/repos/_core/published.py"]
 "explicit-any" = 1
 "misc" = 6
 
 ["idleonwikibot/repos/_core/registry.py"]
-"explicit-any" = 4
-"misc" = 20
+"misc" = 4
 
 ["idleonwikibot/repos/_core/renamed.py"]
 "explicit-any" = 9
 "misc" = 52
 
-["idleonwikibot/repos/_core/repository_facts.py"]
-"misc" = 8
-
-["idleonwikibot/repos/_core/repository_rows.py"]
-"misc" = 2
-
 ["idleonwikibot/repos/_core/repository_sections.py"]
 "explicit-any" = 1
-"misc" = 2
-
-["idleonwikibot/repos/_core/rule_runs.py"]
 "misc" = 2
 
 ["idleonwikibot/repos/_core/rule_text.py"]
@@ -3760,12 +3741,11 @@
 "misc" = 3
 
 ["idleonwikibot/repos/_core/screen_fill.py"]
-"explicit-any" = 4
-"misc" = 18
+"explicit-any" = 3
+"misc" = 17
 
 ["idleonwikibot/repos/_core/version.py"]
-"explicit-any" = 5
-"misc" = 8
+"misc" = 6
 
 ["idleonwikibot/repos/account/achievements/achievement_repo.py"]
 "misc" = 28
@@ -3903,9 +3883,6 @@
 ["idleonwikibot/repos/enemies/monster_repo.py"]
 "explicit-any" = 1
 "misc" = 15
-
-["idleonwikibot/repos/enemies/scene_spawn_facts.py"]
-"misc" = 3
 
 ["idleonwikibot/repos/events/birthday_card_repo.py"]
 "misc" = 1
@@ -4055,7 +4032,7 @@
 
 ["idleonwikibot/repos/npcs/npc_repo.py"]
 "explicit-any" = 5
-"misc" = 79
+"misc" = 65
 
 ["idleonwikibot/repos/npcs/quests/account_wide_quest_repo.py"]
 "explicit-any" = 1
@@ -4069,19 +4046,19 @@
 "misc" = 20
 
 ["idleonwikibot/repos/plumbing/assets/asset_naming.py"]
-"explicit-any" = 4
-"misc" = 34
+"explicit-any" = 2
+"misc" = 16
 
 ["idleonwikibot/repos/plumbing/assets/asset_repo.py"]
-"explicit-any" = 2
-"misc" = 49
+"explicit-any" = 1
+"misc" = 34
 
 ["idleonwikibot/repos/plumbing/bonus_index/named_bonus_repo.py"]
 "misc" = 8
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"explicit-any" = 3
-"misc" = 64
+"explicit-any" = 2
+"misc" = 38
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_lists.py"]
 "misc" = 21
@@ -4095,8 +4072,8 @@
 "misc" = 31
 
 ["idleonwikibot/repos/plumbing/game_lists/rando_list_repo.py"]
-"explicit-any" = 3
-"misc" = 36
+"explicit-any" = 2
+"misc" = 28
 "var-annotated" = 1
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
@@ -4124,11 +4101,11 @@
 
 ["idleonwikibot/repos/plumbing/server/tournament_raid_history_repo.py"]
 "explicit-any" = 1
-"misc" = 16
+"misc" = 15
 
 ["idleonwikibot/repos/plumbing/server/tournament_raid_repo.py"]
 "explicit-any" = 4
-"misc" = 47
+"misc" = 34
 
 ["idleonwikibot/repos/plumbing/server/tournament_season_repo.py"]
 "explicit-any" = 1
@@ -4139,15 +4116,14 @@
 
 ["idleonwikibot/repos/plumbing/server/tournament_shop_item_repo.py"]
 "explicit-any" = 2
-"misc" = 41
+"misc" = 34
 
 ["idleonwikibot/repos/plumbing/text/display_name_repo.py"]
 "explicit-any" = 1
-"misc" = 22
+"misc" = 14
 
 ["idleonwikibot/repos/plumbing/text/font_glyph_repo.py"]
-"explicit-any" = 1
-"misc" = 28
+"misc" = 1
 
 ["idleonwikibot/repos/plumbing/text/text_mark_cells.py"]
 "explicit-any" = 2
@@ -4167,7 +4143,7 @@
 
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_code.py"]
 "explicit-any" = 4
-"misc" = 44
+"misc" = 43
 
 ["idleonwikibot/repos/talents/talent_book_library/talent_book_levels.py"]
 "explicit-any" = 1
@@ -4210,7 +4186,7 @@
 "misc" = 9
 
 ["idleonwikibot/repos/world_1/anvil/anvil_recipe_source_repo.py"]
-"misc" = 9
+"misc" = 3
 
 ["idleonwikibot/repos/world_1/bribes/bribe_repo.py"]
 "misc" = 4
@@ -4255,8 +4231,7 @@
 "misc" = 10
 
 ["idleonwikibot/repos/world_1/forge/forge_material_repo.py"]
-"explicit-any" = 2
-"misc" = 12
+"misc" = 8
 
 ["idleonwikibot/repos/world_1/forge/forge_upgrade_repo.py"]
 "misc" = 1
@@ -4663,7 +4638,7 @@
 
 ["idleonwikibot/repos/world_5/the_caverns/holes_info.py"]
 "explicit-any" = 3
-"misc" = 11
+"misc" = 7
 
 ["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
 "misc" = 8
@@ -4902,8 +4877,8 @@
 "misc" = 22
 
 ["idleonwikibot/repos/world_7/menagerie_doublers.py"]
-"explicit-any" = 4
-"misc" = 13
+"explicit-any" = 3
+"misc" = 12
 
 ["idleonwikibot/repos/world_7/meritocracy/meritocracy_bonus_repo.py"]
 "misc" = 8
@@ -5022,12 +4997,12 @@
 "misc" = 4
 
 ["idleonwikibot/subjects/_core/bonus_curves.py"]
-"explicit-any" = 7
-"misc" = 36
+"explicit-any" = 6
+"misc" = 32
 
 ["idleonwikibot/subjects/_core/bonus_entries.py"]
-"explicit-any" = 12
-"misc" = 115
+"explicit-any" = 11
+"misc" = 106
 
 ["idleonwikibot/subjects/_core/bonus_systems.py"]
 "explicit-any" = 1

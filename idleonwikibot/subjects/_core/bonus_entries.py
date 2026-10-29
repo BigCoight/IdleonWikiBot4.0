@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import place_of
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -61,7 +61,7 @@ def _rows(source: Source, names: set[str]) -> dict[str, dict[str, dict[str, Any]
     found: dict[str, dict[str, dict[str, Any]]] = {}
     for repo_cls in all_repositories():
         if repo_cls.__name__ in names:
-            repo: Repository[Any] = source.repo(repo_cls)
+            repo: AnyRepository = source.repo(repo_cls)
             found[repo_cls.__name__] = {
                 key: row.model_dump(by_alias=True, mode="json") for key, row in repo.items()
             }

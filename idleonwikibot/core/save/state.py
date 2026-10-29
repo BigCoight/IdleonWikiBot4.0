@@ -307,5 +307,5 @@ def load_save(path: Path, version: Version) -> SaveState:
             Pairing a save to a build is :mod:`save.dating`'s job, not this one's.
     """
     raw = json.loads(path.read_text(encoding="utf-8"))
-    entries: list[dict[str, Any]] = version.section("_savekeys")
+    entries = version.section_records("_savekeys")
     return SaveState(raw, entries)

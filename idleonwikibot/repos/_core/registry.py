@@ -16,10 +16,9 @@ import inspect
 import pkgutil
 from functools import cache
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot import repos
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.places import PlaceError, folder_of
 from idleonwikibot.repos._core.view import View
 
@@ -27,7 +26,7 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 
 
 @cache
-def all_repositories() -> tuple[type[Repository[Any]], ...]:
+def all_repositories() -> tuple[type[AnyRepository], ...]:
     """Every concrete repository, sorted by its export folder then name.
 
     Raises:
@@ -35,7 +34,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
             that does not load is a repository whose data silently goes missing, so
             this is not swallowed.
     """
-    found: dict[str, type[Repository[Any]]] = {}
+    found: dict[str, type[AnyRepository]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
         if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared")):
@@ -56,7 +55,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
     )
 
 
-def _folder(repository: type[Repository[Any]]) -> str:
+def _folder(repository: type[AnyRepository]) -> str:
     """Its export folder, or ``""`` for one with no place (the places test names it)."""
     try:
         return folder_of(repository)
@@ -64,7 +63,7 @@ def _folder(repository: type[Repository[Any]]) -> str:
         return ""
 
 
-def by_name(name: str) -> type[Repository[Any]]:
+def by_name(name: str) -> type[AnyRepository]:
     """Find a repository by class name.
 
     Raises:

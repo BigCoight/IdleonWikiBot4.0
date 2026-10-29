@@ -27,6 +27,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.extract.errors import StaleSection
+from idleonwikibot.core.extract.game_values import records, whole
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.plumbing.assets.asset import Asset, split_family
 from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
@@ -220,8 +221,8 @@ class AssetRepo(Repository[Asset]):
         if not self.version.has_section(SCENES_SECTION):
             return {}
         return {
-            int(record["id"]): str(record["name"])
-            for record in self.version.section(SCENES_SECTION)
+            whole(record["id"], f"{SCENES_SECTION} id"): str(record["name"])
+            for record in self.version.section_records(SCENES_SECTION)
             if record.get("name")
         }
 
@@ -280,7 +281,7 @@ def resource_records(version: Version) -> list[dict[str, Any]]:
             A capture is brought current by re-extracting that one, which is
             what the message says.
     """
-    section: list[dict[str, Any]] = version.section(RESOURCES_SECTION)
+    section = version.section_records(RESOURCES_SECTION)
     if any(not record.get("type") for record in section):
         raise StaleSection(
             RESOURCES_SECTION,
@@ -291,7 +292,7 @@ def resource_records(version: Version) -> list[dict[str, Any]]:
     if any(
         animation.get("id") is None
         for record in section
-        for animation in record.get("animations") or ()
+        for animation in records(record.get("animations") or [], f"{RESOURCES_SECTION} animations")
     ):
         raise StaleSection(
             RESOURCES_SECTION,

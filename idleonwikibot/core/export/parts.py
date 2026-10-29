@@ -17,7 +17,7 @@ from idleonwikibot.core.export.json_export import export_repository
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import TsPlan, ts_plan
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.reads import Reads, recording
 from idleonwikibot.repos._core.registry import by_name
@@ -71,7 +71,7 @@ UNBUILT = "could not be built"
 
 
 def build_one(
-    version: Version, repo_class: type[Repository[Any]], root: Path, typescript: bool, tolerant: bool
+    version: Version, repo_class: type[AnyRepository], root: Path, typescript: bool, tolerant: bool
 ) -> RepoResult:
     """Build one repository for ``version``, write its JSON under ``root``, and describe it."""
     name = repo_class.__name__

@@ -8,7 +8,7 @@ from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
     TournamentRaidLineup,
 )
 from idleonwikibot.models.plumbing.server.tournament_raid_loot import TournamentRaidLoot
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import (
     COMPANION_ID,
@@ -50,7 +50,7 @@ def runs(entries: list[tuple[int, int]]) -> list[tuple[int, int, int]]:
 class Raids:
     """One day's raid strings, read for a repository: each difficulty's entries, its companions named."""
 
-    def __init__(self, repo: Repository[Any], day: dict[str, Any], kind: str) -> None:
+    def __init__(self, repo: AnyRepository, day: dict[str, Any], kind: str) -> None:
         self.repo = repo
         self.day = day
         self.kind = kind
@@ -79,8 +79,8 @@ class Raids:
         return found
 
 
-def add_loot(
-    repo: Repository[Any], day: dict[str, Any], model: type[TournamentRaidLoot], prefix: str = ""
+def add_loot[L: TournamentRaidLoot](
+    repo: Repository[L], day: dict[str, Any], model: type[L], prefix: str = ""
 ) -> None:
     """Add one day's raid rewards (``rr``): one model per difficulty and companion."""
     raids = Raids(repo, day, "rr")
@@ -94,8 +94,8 @@ def add_loot(
             )
 
 
-def add_lineup(
-    repo: Repository[Any], day: dict[str, Any], model: type[TournamentRaidLineup], prefix: str = ""
+def add_lineup[L: TournamentRaidLineup](
+    repo: Repository[L], day: dict[str, Any], model: type[L], prefix: str = ""
 ) -> None:
     """Add one day's raid rosters (``rl``): one model per difficulty and run."""
     raids = Raids(repo, day, "rl")
@@ -108,7 +108,7 @@ def add_lineup(
             )
 
 
-def _reading(repo: Repository[Any]) -> dict[str, Any]:
+def _reading(repo: AnyRepository) -> dict[str, Any]:
     payload = repo.section(TOURNAMENT)
     fields = payload["fields"]
     return {"rr": fields.get("RR"), "rl": fields.get("RL"), "raid_day": fields.get("RD"),

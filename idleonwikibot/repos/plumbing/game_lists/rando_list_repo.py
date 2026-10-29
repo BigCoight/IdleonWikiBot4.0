@@ -23,7 +23,7 @@ from typing import Any
 
 from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -137,7 +137,7 @@ def _find(sample: list[str], rows: list[list[str]]) -> int | None:
     return best_index
 
 
-def listed(repo: Repository[Any], name: str) -> list[str] | None:
+def listed(repo: AnyRepository, name: str) -> list[str] | None:
     """The elements of the `RANDOlist` entry called ``name``, for another repository.
 
     For a repository that joins one entry onto rows of its own. Read through

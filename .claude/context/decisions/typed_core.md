@@ -1,0 +1,41 @@
+# The typed core
+
+Rulings for typing the hubs every repository, model and subject inherits (the maintainer, 2026-10-29).
+
+## A repository of any model
+
+`Repository[T]` is invariant in `T`: it takes rows in (`add`, `append`) as well as giving them out, so
+`Repository[Sub]` is not a `Repository[Model]` and cannot stand for "any repository". The non-generic
+base `AnyRepository` holds everything that does not depend on the row type and reads rows back as
+`Model` (`ReadRows`: `Sequence`/`Mapping`, which are covariant). A mixed collection (dependencies, the
+loader, the export) holds `AnyRepository`; a function over one repository takes
+`[M: Model] type[Repository[M]]`. `Repository.load` returns `Self`; `Loader.get` returns the class it is
+given.
+
+## Json only at the edge
+
+`Version.section` and `manifest` return `Json`; only the model layer and the extractor read it.
+A repository declares each section it reads with the model its rows become
+(`upgrades: Section[FountainUpgrade] = Section("HoleFountUPG")`); the base validates the rows before
+`build` and a repository works only on typed models. Indexing into a `Json` value elsewhere is a
+shortcut, held per file and per kind.
+
+- **Plain-value entries** (`ClassNames`, a list of names; `HolesInfo[BUILDING_ORDER]`, a list of
+  numbers) are read into two value models in `models/_core/`, `Texts` and `Numbers`, so every `Section`
+  holds a model and the guard has no exception.
+- **Sections a rule reads as `CustomLists.h`** are read through the rule environment's `Build.section`
+  (`Version.section_read_by_rules`, the same object typed as a `GameValue`), not declared on the
+  repository; the rule layer is exempt from the guard, as the extractor is.
+- **A row that does not fit** is reported in one wording, `<Section> row <i>: <error>`, and skipped;
+  data pages and exports are unchanged, only the wording of problem reports.
+- **Order:** the `Section` base and the guard first, with today's cases listed; then one commit per
+  world folder, the guard's count falling at each.
+
+## Combined rows: hide and show
+
+Each Combined repository's row is a declared model whose `Meta.hide`/`show` lists its joined fields as
+any model does (`LaboratoryRulesRow.Meta.hide` names `slot_seeds` and `slot_step` with the primary's).
+`Combined[Row]` refuses, at class creation, a row whose `hide`/`show` for a joined field differs from its
+source's. Nothing is put together at runtime; the check catches drift. Six Combined repositories have
+joined fields a source hides: LaboratoryRules, GamingPalette, GamingSuperbit, OrbletMarketUpgrade,
+RoyalArmoryRules, JadeEmporiumUpgrade.

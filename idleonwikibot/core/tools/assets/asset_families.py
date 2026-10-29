@@ -39,7 +39,7 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.models.plumbing.assets.asset import split_family
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import bound_asset_families
 from idleonwikibot.repos._core.registry import all_repositories
@@ -309,7 +309,7 @@ def match_repositories(found: dict[str, Family], version: Version) -> dict[str, 
     for cls in all_repositories():
         name = cls.__name__.removesuffix("Repo")
         try:
-            repo: Repository[Any] = loader.get(cls)
+            repo: AnyRepository = loader.get(cls)
             if not repo.as_list:
                 continue
         except SectionNotFound as error:

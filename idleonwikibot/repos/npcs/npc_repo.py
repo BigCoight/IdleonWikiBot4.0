@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import listed, records
 from idleonwikibot.models._core.common.component import Component, reward_kind
 from idleonwikibot.models.npcs.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npcs.npc import Npc
@@ -138,12 +139,12 @@ class NpcRepo(Repository[Npc]):
             )
             return {}
         found: dict[str, list[str]] = {}
-        for row in payload.get("maps") or []:
+        for row in records(payload.get("maps") or [], f"{MAPS_SECTION} maps"):
             where = str(row["name"])
-            for actor in row.get("actors") or []:
+            for actor in records(row.get("actors") or [], f"{MAPS_SECTION} {where} actors"):
                 if actor.get("typeName") != NPC_ACTOR:
                     continue
-                for who in actor.get("animationFromCode") or []:
+                for who in listed(actor.get("animationFromCode") or [], f"{MAPS_SECTION} {where} actor"):
                     standing = found.setdefault(str(who), [])
                     if where not in standing:
                         standing.append(where)

@@ -127,8 +127,8 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     found.widths = update_day.width_changes(_widths(then), _widths(now), readers)
 
     map_ = recorded_reads(args, found.label)
-    after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
-    before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
+    after_facts = set(now.section_map(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
+    before_facts = set(then.section_map(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
     found.facts = update_day.fact_breaks(
         report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {},
         report.retired_facts,

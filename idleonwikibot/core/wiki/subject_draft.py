@@ -40,7 +40,7 @@ from idleonwikibot.core.wiki.draft_schema import KINDS, TABLE, Option, options_o
 from idleonwikibot.core.wiki.part import Field, Noted, Part
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core import registry
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 @dataclass
@@ -123,7 +123,7 @@ class SubjectDraft:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(self.as_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    def repositories(self) -> list[type[Repository[Any]]]:
+    def repositories(self) -> list[type[AnyRepository]]:
         """Each table's repository, by name.
 
         Raises:

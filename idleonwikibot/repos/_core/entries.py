@@ -16,11 +16,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 def in_step(
-    repo: Repository[Any], section: str, *indexes: int
+    repo: AnyRepository, section: str, *indexes: int
 ) -> list[list[Any]] | None:
     """The entries of ``section`` at ``indexes``, cut to the rows all of them hold.
 

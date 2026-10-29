@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.overrides import section_index
 
 #: The section every Caverns list lives in.
@@ -20,7 +20,7 @@ SECTION = "HolesInfo"
 MONUMENT_NAMES = section_index("HolesInfo", "MonumentNames")
 
 
-def entries(repo: Repository[Any], *indexes: int) -> list[list[Any]] | None:
+def entries(repo: AnyRepository, *indexes: int) -> list[list[Any]] | None:
     """The `HolesInfo` entries at ``indexes``, in that order.
 
     Returns ``None``, with a problem recorded against the version, when the

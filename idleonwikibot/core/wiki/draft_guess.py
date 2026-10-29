@@ -29,7 +29,7 @@ from pydantic import BaseModel
 from idleonwikibot.core.text import snake
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_draft import ColumnDraft, TableDraft
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 def spaced(name: str) -> str:
@@ -167,7 +167,7 @@ def _each(element: Any, first: Any, depth: int) -> dict[str, Any] | None:
     return parts[0]
 
 
-def draft_table(subject: str, repo: type[Repository[Any]], source: Source) -> TableDraft:
+def draft_table(subject: str, repo: type[AnyRepository], source: Source) -> TableDraft:
     """One table over one repository: a column per model field, row 0 beside each.
 
     Raises:
