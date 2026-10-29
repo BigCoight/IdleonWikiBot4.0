@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import FigureRows
 from idleonwikibot.models.world_3.worship.worship_trial import WorshipTrial
 from idleonwikibot.models.world_3.worship.worship_wave import WorshipWave
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 from idleonwikibot.repos.world_3.worship.worship_totem_repo import WorshipTotemRepo
@@ -31,14 +31,14 @@ class WorshipTrialRepo(Repository[WorshipTrial]):
     path is missing is reported and left out rather than published half-built.
     """
 
-    sections = ("WorshipNODESnETC",)
+    trial_paths = Section(FigureRows, "WorshipNODESnETC")
     place = Place("Worship")
 
     totems: WorshipTotemRepo
     waves: WorshipWaveRepo
 
     def build(self) -> None:
-        paths: list[Any] = self.section()
+        paths = [one.values for one in self.trial_paths.values()]
         totems = self.totems.as_list
         if len(paths) != len(totems):
             self.version.problem(

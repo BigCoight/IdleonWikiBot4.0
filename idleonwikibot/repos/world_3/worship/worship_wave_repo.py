@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_3.worship.worship_wave import WorshipWave
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 
@@ -14,15 +15,11 @@ class WorshipWaveRepo(Repository[WorshipWave]):
     indices because a wave number alone repeats in every trial.
     """
 
-    sections = ("WorshipInfo",)
+    trials = GroupedSection(WorshipWave, "WorshipInfo", position="wave", group="trial")
     place = Place("Worship")
 
     def build(self) -> None:
-        for trial, waves in enumerate(self.section()):
-            for wave, row in enumerate(waves):
-                try:
-                    entry = WorshipWave.from_row(row, trial=trial, wave=wave)
-                except ValueError as error:
-                    self.version.problem(f"WorshipInfo[{trial}][{wave}]: {error}")
-                    continue
-                self.add(f"{trial}:{wave}", entry)
+        for trial in self.trials:
+            for wave, entry in trial.rows.items():
+                self.add(f"{trial.position}:{wave}", entry)
+

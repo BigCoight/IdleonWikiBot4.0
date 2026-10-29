@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import FiguresByKey, Texts
 from idleonwikibot.models.world_3.worship.worship import WorshipTotem
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
@@ -29,7 +29,8 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
     game indexes.
     """
 
-    sections = ("WorshipBASEinfos", "WorshipMapType")
+    bases = Section(Texts, "WorshipBASEinfos")
+    map_types = Value(FiguresByKey, "WorshipMapType")
     columns_from = "WorshipBASEinfos"
     place = Place("Worship")
 
@@ -37,9 +38,10 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
     achievements: AchievementRepo
 
     def build(self) -> None:
-        maps = self._maps(self.section("WorshipMapType"))
+        maps = self._maps(self.map_types.values)
         names = self._names()
-        for index, row in enumerate(self.section("WorshipBASEinfos")):
+        for index, entry in self.bases.items():
+            row = entry.values
             if index not in maps:
                 self.version.problem(
                     f"WorshipMapType names no map for totem {index}"
@@ -70,7 +72,7 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
             found.setdefault(index, name)
         return {at: name.replace("_", " ") for at, name in found.items()}
 
-    def _maps(self, entries: Any) -> dict[int, int]:
+    def _maps(self, entries: dict[str, int | float]) -> dict[int, int]:
         """Totem number to the map it is on, from a table written the other way.
 
         The section is a mapping of *map* to *totem* -- `{"26": 0, "63": 1}` --
@@ -79,12 +81,6 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
         seeing rather than a value to overwrite silently.
         """
         found: dict[int, int] = {}
-        if not isinstance(entries, dict):
-            self.version.problem(
-                f"WorshipMapType is a {type(entries).__name__}, not the "
-                f"map-to-totem mapping this repository reads"
-            )
-            return found
         for where, totem in entries.items():
             try:
                 found.setdefault(int(str(totem)), int(str(where)))

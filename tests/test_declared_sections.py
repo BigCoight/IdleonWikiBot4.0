@@ -13,11 +13,13 @@ from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.plain_values import Numbers, Texts
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import (
+    Entries,
     GroupedSection,
     KeyedSection,
     OptionalValue,
     Section,
     Value,
+    rows_of,
 )
 from idleonwikibot.repos._core.version import Version
 
@@ -61,6 +63,9 @@ class _Upgrades(Repository[_Upgrade]):
     classes = Value(Texts, "ClassNames")
     named = KeyedSection(_Named, "Named", optional=True)
     later = OptionalValue(Texts, "Later")
+    unshipped = OptionalValue(Texts, "Ragged", entry=5)
+    pair = Entries(Numbers, "Ragged", 1, 0)
+    short = Entries(Numbers, "Ragged", 0, 5)
 
     def build(self) -> None:
         for index, row in self.upgrades.items():
@@ -79,12 +84,16 @@ def test_an_entry_and_plain_values_read_as_one_model(tmp_path: Path) -> None:
     repo = _Upgrades.load(_build(tmp_path, Upgrades=[], Ragged=[[], ["2", 7]], ClassNames=["Beginner", "Warrior"]))
     assert repo.order.values == [2.0, 7.0]
     assert repo.classes.values == ["Beginner", "Warrior"]
+    assert [one.values for one in repo.pair or []] == [[2.0, 7.0], []]
+    assert repo.short is None
+    assert [row.name for row in rows_of(repo.version, _Upgrade, "Upgrades").values()] == []
 
 
 def test_an_optional_section_a_build_lacks_reads_empty(tmp_path: Path) -> None:
     repo = _Upgrades.load(_build(tmp_path, Upgrades=[], Ragged=[], ClassNames=[]))
     assert repo.named == {}
     assert repo.later is None
+    assert repo.unshipped is None
 
 
 def test_a_required_section_is_one_the_repository_reads() -> None:

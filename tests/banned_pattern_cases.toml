@@ -892,11 +892,7 @@
 "repos/world_2/obols/obol_rule_repo.py" = 4
 "repos/world_2/post_office/post_office_box_cap_repo.py" = 2
 "repos/world_2/post_office/post_office_reward_repo.py" = 4
-"repos/world_3/construction/boost_cog_tier_repo.py" = 2
-"repos/world_3/construction/construction_cog_boost_area_repo.py" = 2
 "repos/world_3/construction/refinery_salt_rank_repo.py" = 4
-"repos/world_3/worship/worship_totem_repo.py" = 2
-"repos/world_3/worship/worship_trial_repo.py" = 2
 "repos/world_4/cooking/cooking_meal_level_cost_repo.py" = 5
 "repos/world_4/cooking/cooking_recipe_repo.py" = 2
 "repos/world_4/laboratory/lab_bonus_repo.py" = 2

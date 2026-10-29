@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.facts.world_3.construction.cog_areas import COG_BOOST_AREAS
+from idleonwikibot.models._core.plain_values import FigureRows
 from idleonwikibot.models.world_3.construction.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: An offset is `[dx, dy]`.
@@ -26,7 +26,7 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
     board's own choice of entry by word.
     """
 
-    sections = ("CogMatrices",)
+    matrices = Section(FigureRows, "CogMatrices")
     place = Place("Construction")
     facts_optional = True
 
@@ -37,7 +37,8 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
             for area in (found.areas if found is not None else [])
             if area.entry is not None
         }
-        for index, offsets in enumerate(self.section("CogMatrices")):
+        for index, matrix in self.matrices.items():
+            offsets = matrix.values
             if not _pairs(offsets):
                 self.version.problem(
                     f"CogMatrices[{index}] is {offsets!r}; expected a list of "
@@ -45,17 +46,15 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
                 )
                 continue
             try:
-                entry = ConstructionCogBoostArea(
-                    index=index, offsets=offsets, area_word=words.get(index)
-                )
+                entry = ConstructionCogBoostArea.model_validate({
+                    "index": index, "offsets": offsets, "area_word": words.get(index)
+                })
             except ValueError as error:
                 self.version.problem(f"CogMatrices[{index}]: {error}")
                 continue
             self.add(str(index), entry)
 
 
-def _pairs(offsets: Any) -> bool:
-    """Whether an entry is a list of two-number lists."""
-    return isinstance(offsets, list) and all(
-        isinstance(one, list) and len(one) == PAIR for one in offsets
-    )
+def _pairs(offsets: list[list[int | float]]) -> bool:
+    """Whether every offset is a two-number list."""
+    return all(len(one) == PAIR for one in offsets)

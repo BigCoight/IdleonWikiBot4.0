@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import component_for
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.construction.construction_building import (
     ConstructionBuilding,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
@@ -29,34 +31,35 @@ BONUS_MARKER = "@_Current_Bonuses:_@"
 
 
 class ConstructionBuildingRepo(Repository[ConstructionBuilding]):
-    sections = ("TowerInfo",)
+    towers = Section(Texts, "TowerInfo")
     place = Place("Construction")
 
     def build(self) -> None:
         bases = self._listing(REQUIREMENT_BASES)
         unbuilt = self._listing(UNBUILT)
-        for index, row in enumerate(self.section()):
+        for index, tower in self.towers.items():
+            row = tower.values
             if len(row) < 11:
                 self.version.problem(f"TowerInfo row {index}: only {len(row)} columns")
                 continue
             parts = row[1].split(BONUS_MARKER)
             try:
-                building = ConstructionBuilding(
-                    name=row[0],
-                    description=parts[0],
-                    bonus=parts[1] if len(parts) > 1 else "",
-                    level_up_req=[
+                building = ConstructionBuilding.model_validate({
+                    "name": row[0],
+                    "description": parts[0],
+                    "bonus": parts[1] if len(parts) > 1 else "",
+                    "level_up_req": [
                         component_for(row[at], row[at + QUANTITY_OFFSET])
                         for at in COST_COLUMNS
                         if row[at] != EMPTY
                     ],
-                    max_level=row[8],
-                    cost_increment=row[9],
-                    bonus_increment=row[2:4],
-                    misc=row[10],
-                    build_requirement_base=_number(_nth(bases, index)),
-                    unbuilt_description=_nth(unbuilt, index),
-                )
+                    "max_level": row[8],
+                    "cost_increment": row[9],
+                    "bonus_increment": row[2:4],
+                    "misc": row[10],
+                    "build_requirement_base": _number(_nth(bases, index)),
+                    "unbuilt_description": _nth(unbuilt, index),
+                })
             except ValueError as error:
                 self.version.problem(f"TowerInfo row {index}: {error}")
                 continue

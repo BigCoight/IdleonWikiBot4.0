@@ -21,6 +21,9 @@ not the shape declared (a map where rows are declared) refuses loudly.
 
 ``position="index"`` puts each row's position (its key, in a :class:`KeyedSection`) into that field,
 counted from ``start``; ``group="tier"`` puts a grouped row's group position into that field.
+- :class:`Entries`: several entries of a ragged section, in the order named, or ``None`` where the
+  section stops short of one.
+- :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`Section` reads them.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
   entry, as one model; a list of plain values is a
   :class:`~idleonwikibot.models._core.plain_values.PlainValues` (``Texts``, ``Numbers``).
@@ -231,7 +234,7 @@ class Value[M: Model](_Declared[M]):
 
 
 class OptionalValue[M: Model](_Declared[M]):
-    """As :class:`Value`, for a section a later patch added: ``None`` on a build without it."""
+    """As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None) -> None:
         super().__init__(model, name, entry, optional=True)
@@ -246,8 +249,50 @@ class OptionalValue[M: Model](_Declared[M]):
             return self
         if instance not in self._read:
             version = instance.version
-            self._read[instance] = None if self.absent(version) else _one(self.model, self.value(version), self.where)
+            raw = None if self.absent(version) else self.value(version)
+            self._read[instance] = None if raw is None else _one(self.model, raw, self.where)
         return self._read[instance]
+
+
+class Entries[M: Model](_Declared[M]):
+    """Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose
+    section stops short of one (the repository reports it in its own words).
+
+    Raises:
+        ValueError: On reading, if an entry does not fit.
+    """
+
+    def __init__(self, model: type[M], name: str, *entries: int) -> None:
+        super().__init__(model, name)
+        self.entries = entries
+        self._read: weakref.WeakKeyDictionary[_Reads, list[M] | None] = weakref.WeakKeyDictionary()
+
+    @overload
+    def __get__(self, instance: None, owner: type) -> Self: ...
+    @overload
+    def __get__(self, instance: _Reads, owner: type) -> list[M] | None: ...
+    def __get__(self, instance: _Reads | None, owner: type) -> Self | list[M] | None:
+        if instance is None:
+            return self
+        if instance not in self._read:
+            version = instance.version
+            rows = listed(version.section(self.name), f"{version.version} section {self.name}")
+            self._read[instance] = None if max(self.entries) >= len(rows) else [
+                _one(self.model, rows[at], f"{self.name}[{at}]") for at in self.entries]
+        return self._read[instance]
+
+
+class _Build:
+    """A build read by a shared helper rather than by one repository."""
+
+    def __init__(self, version: Version) -> None:
+        self.version = version
+
+
+def rows_of[M: Model](version: Version, model: type[M], name: str) -> dict[int, M]:
+    """``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several
+    repositories share (each still lists the section it reads)."""
+    return Section(model, name).__get__(_Build(version), _Build)
 
 
 def declared_sections(owner: type) -> list[tuple[str, bool]]:

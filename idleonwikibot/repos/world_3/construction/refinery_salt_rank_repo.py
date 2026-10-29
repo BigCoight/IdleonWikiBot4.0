@@ -6,8 +6,10 @@ from typing import Any
 
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_3.construction.refinery_rules import REFINERY_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.construction.refinery_salt_rank import RefinerySaltRank
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.places import Place
 
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
@@ -29,20 +31,21 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
     """
 
     sections = (LISTS,)
+    caps = OptionalValue(Texts, LISTS, entry=CAPS)
     place = Place("Construction")
 
     def build(self) -> None:
         rules = self.rules(REFINERY_RULES)
         if rules is None:
             return
-        lists = self.section(LISTS)
-        if len(lists) <= CAPS:
+        caps = self.caps
+        if caps is None:
             self.version.problem(f"{LISTS} has no entry {CAPS}, which the power cap reads")
             return
-        custom = {"h": {LISTS: lists}}
+        custom = {"h": {LISTS: self.version.section_read_by_rules(LISTS)}}
         plain: dict[str, Any] = {"CustomLists": custom, "DummyText2": "", "Tasks": _merits(0)}
         merit: dict[str, Any] = {**plain, "DummyText2": MERIT_SALT, "Tasks": _merits(1)}
-        for rank in range(1, len(lists[CAPS]) - 1):
+        for rank in range(1, len(caps.values) - 1):
             try:
                 row = RefinerySaltRank(
                     rank=rank,

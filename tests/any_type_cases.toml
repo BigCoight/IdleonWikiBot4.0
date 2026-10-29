@@ -4289,43 +4289,32 @@
 "misc" = 2
 
 ["idleonwikibot/repos/world_3/bubba/bubba_bonus_repo.py"]
-"misc" = 9
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/bubba/bubba_charisma_repo.py"]
 "misc" = 11
 
 ["idleonwikibot/repos/world_3/bubba/bubba_fills_repo.py"]
-"misc" = 8
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/bubba/bubba_gift_repo.py"]
-"misc" = 10
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/bubba/bubba_megaflesh_repo.py"]
 "misc" = 10
 
-["idleonwikibot/repos/world_3/bubba/bubba_upgrade_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_3/construction/boost_cog_tier_repo.py"]
-"explicit-any" = 1
-"misc" = 2
-
 ["idleonwikibot/repos/world_3/construction/construction_building_repo.py"]
-"misc" = 16
+"misc" = 3
 
 ["idleonwikibot/repos/world_3/construction/construction_cog_boost_area_repo.py"]
-"explicit-any" = 1
-"misc" = 7
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/construction/construction_flag_requirement_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/world_3/construction/refinery_cost_repo.py"]
-"misc" = 8
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/construction/refinery_salt_rank_repo.py"]
 "explicit-any" = 3
-"misc" = 16
+"misc" = 8
 
 ["idleonwikibot/repos/world_3/equinox/equinox_upgrade_repo.py"]
 "misc" = 1
@@ -4334,21 +4323,10 @@
 "misc" = 1
 
 ["idleonwikibot/repos/world_3/trapping/trapping_trap_box_repo.py"]
-"misc" = 15
-
-["idleonwikibot/repos/world_3/worship/prayers/worship_prayer_repo.py"]
-"misc" = 7
+"misc" = 1
 
 ["idleonwikibot/repos/world_3/worship/worship_totem_repo.py"]
-"explicit-any" = 1
-"misc" = 14
-
-["idleonwikibot/repos/world_3/worship/worship_trial_repo.py"]
-"explicit-any" = 1
-"misc" = 11
-
-["idleonwikibot/repos/world_3/worship/worship_wave_repo.py"]
-"misc" = 7
+"misc" = 6
 
 ["idleonwikibot/repos/world_4/breeding/breeding_heart_facts.py"]
 "misc" = 2

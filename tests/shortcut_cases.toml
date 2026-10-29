@@ -1401,51 +1401,6 @@
 ["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_3/bubba/bubba_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/bubba/bubba_fills_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/bubba/bubba_gift_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/bubba/bubba_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/boost_cog_tier_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/construction_building_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/construction_cog_boost_area_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/construction_flag_requirement_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/refinery_cost_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/construction/refinery_salt_rank_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/trapping/trapping_trap_box_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/worship/prayers/worship_prayer_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/worship/worship_totem_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_3/worship/worship_trial_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_3/worship/worship_wave_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_4/breeding/breeding_infinite_territory_repo.py"]
 "raw section" = 1
 

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.bubba.bubba_bonus import BubbaBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -27,18 +29,20 @@ class BubbaBonusRepo(Repository[BubbaBonus]):
     """
 
     sections = ("Spelunky",)
+    texts = OptionalValue(Texts, "Spelunky", entry=TEXTS)
+    per_level_texts = OptionalValue(Texts, "Spelunky", entry=PER_LEVEL)
     place = Place("Bubba")
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= PER_LEVEL:
+        held_texts, held_per_level = self.texts, self.per_level_texts
+        if held_texts is None or held_per_level is None:
             self.version.problem(
-                f"Spelunky has {len(section)} entries; Bubba's bonuses were at "
+                f"Spelunky has no entry {PER_LEVEL}; Bubba's bonuses were at "
                 f"{TEXTS} and {PER_LEVEL}. The list's layout may have changed."
             )
             return
 
-        texts, per_level = section[TEXTS], section[PER_LEVEL]
+        texts, per_level = held_texts.values, held_per_level.values
         if len(texts) != len(per_level):
             self.version.problem(
                 f"Spelunky[{TEXTS}] holds {len(texts)} bonuses and [{PER_LEVEL}] "
@@ -48,9 +52,9 @@ class BubbaBonusRepo(Repository[BubbaBonus]):
 
         for index in range(FIRST_BONUS, min(len(texts), len(per_level))):
             try:
-                bonus = BubbaBonus(
-                    index=index, bonus=texts[index], bonus_per_level=per_level[index]
-                )
+                bonus = BubbaBonus.model_validate({
+                    "index": index, "bonus": texts[index], "bonus_per_level": per_level[index]
+                })
             except ValueError as error:
                 self.version.problem(f"Spelunky[{TEXTS}][{index}]: {error}")
                 continue

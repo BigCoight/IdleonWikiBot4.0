@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import component_for
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.construction.refinery_cost import RefineryCost
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -17,12 +19,13 @@ EMPTY = "Blank"
 
 
 class RefineryCostRepo(Repository[RefineryCost]):
-    sections = ("RefineryInfo",)
+    refineries = Section(Texts, "RefineryInfo")
     place = Place("Construction")
     names_from = NameSource.ITEM
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
+        for index, refinery in self.refineries.items():
+            row = refinery.values
             if len(row) <= NAME_COLUMN:
                 self.version.problem(
                     f"RefineryInfo row {index}: {len(row)} columns, expected at "
