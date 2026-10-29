@@ -4000,9 +4000,6 @@
 "explicit-any" = 2
 "misc" = 12
 
-["idleonwikibot/repos/world_5/gaming/gaming_import_repo.py"]
-"misc" = 5
-
 ["idleonwikibot/repos/world_5/gaming/gaming_mutation_repo.py"]
 "explicit-any" = 1
 "misc" = 4
@@ -4050,7 +4047,7 @@
 "misc" = 11
 
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"misc" = 5
+"misc" = 3
 
 ["idleonwikibot/repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
 "misc" = 1
