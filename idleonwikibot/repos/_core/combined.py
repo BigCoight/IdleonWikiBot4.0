@@ -49,7 +49,7 @@ from typing import ClassVar, Literal
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.joined_parts import (
+from idleonwikibot.models._core.field_reads import (
     JoinedParts,
     defaults_to_none,
     field_types,

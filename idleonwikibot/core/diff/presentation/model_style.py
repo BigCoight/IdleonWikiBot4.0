@@ -35,11 +35,6 @@ def _exported_key(model: type[Model], name: str) -> str:
     return info.alias or info.serialization_alias or to_camel(name)
 
 
-def _declared(model: type[Model], key: str) -> dict[str, Any]:
-    value = model.meta(key, None)
-    return dict(value) if isinstance(value, dict) else {}
-
-
 def style_of_model(model: type[Model], title: str, category: str = "") -> RowStyle:
     """One model's presentation: what its fields are called, and in what order.
 
@@ -51,20 +46,19 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     labels: dict[str, str] = {}
     hidden: set[str] = set()
     shown: set[str] = set()
-    deferred: dict[str, Any] = {}
+    deferred: dict[str, str] = {}
     keys: dict[str, str] = {}
     for one in kin:
-        labels.update(_declared(one, "labels"))
+        labels.update(one.meta_options.labels)
         hidden |= one.declared("hide")
         shown |= one.declared("show")
-        deferred.update(one.meta("reported_by", {}) or {})
+        deferred.update(one.meta_options.reported_by)
         keys.update(
             {name: _exported_key(one, name) for name in one.model_fields}
         )
     hidden |= {name for name in keys if internal(name) and name not in shown}
-    declared = model.meta("title", None)
-    sort = model.meta("kind", None)
-    shape = model.meta("drawn", None)
+    options = model.meta_options
+    declared, sort, shape = options.title, options.kind, options.drawn
     return RowStyle(
         title=title,
         category=category,
@@ -85,17 +79,17 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         reported_by={
             keys[name]: where for name, where in deferred.items() if name in keys
         },
-        title_field=keys.get(str(declared), DISPLAY_NAME),
+        title_field=keys.get(declared, DISPLAY_NAME),
         kind_field=keys.get(str(sort), "") if sort else "",
         key_field=keys.get(str(model.match_on()), ""),
         model=model,
         first_only=frozenset(
-            keys[name] for name in (model.meta("first_only", ()) or ()) if name in keys
+            keys[name] for name in options.first_only if name in keys
         ),
         lifted=frozenset(
-            keys[name] for name in (model.meta("lift", ()) or ()) if name in keys
+            keys[name] for name in options.lift if name in keys
         ),
-        qualify_field=keys.get(str(model.meta("qualify", "") or ""), ""),
+        qualify_field=keys.get(options.qualify, ""),
         drawn=SubjectKind(shape) if shape else None,
     )
 

@@ -31,12 +31,12 @@ def _models() -> list[type[Model]]:
 
 
 def test_a_model_is_whole_exactly_where_it_has_a_sentence() -> None:
-    declared = {one for one in _models() if one.meta("whole", False)}
+    declared = {one for one in _models() if one.meta_options.whole}
     assert declared == set(SAID)
 
 
 def test_a_curve_range_or_growth_shaped_model_is_compared_whole() -> None:
-    shaped = [one.__name__ for one in _models() if SHAPED.search(one.__name__) and not one.meta("whole", False)]
+    shaped = [one.__name__ for one in _models() if SHAPED.search(one.__name__) and not one.meta_options.whole]
     assert shaped == []
 
 

@@ -34,6 +34,7 @@ from pydantic import ValidationError
 from idleonwikibot.core.wiki.curves import CURVES, curve_text, fitted_curve
 from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.values import reading
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
@@ -348,8 +349,7 @@ def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None
     """
     if model is None or not isinstance(value, dict):
         return None
-    meta = getattr(model, "meta", None)
-    if meta is None or not meta("whole", False):
+    if not (isinstance(model, type) and issubclass(model, Model) and model.meta_options.whole):
         return None
     make = SAID.get(model)
     if make is None:

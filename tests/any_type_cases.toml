@@ -387,8 +387,8 @@
 "misc" = 2
 
 ["idleonwikibot/core/diff/presentation/model_style.py"]
-"explicit-any" = 3
-"misc" = 37
+"explicit-any" = 1
+"misc" = 10
 
 ["idleonwikibot/core/diff/presentation/row_style.py"]
 "explicit-any" = 3
@@ -417,7 +417,7 @@
 
 ["idleonwikibot/core/diff/subjects.py"]
 "explicit-any" = 2
-"misc" = 13
+"misc" = 8
 
 ["idleonwikibot/core/diff/whole.py"]
 "misc" = 3
@@ -1139,7 +1139,7 @@
 
 ["idleonwikibot/core/tools/reports/unread_sections.py"]
 "explicit-any" = 2
-"misc" = 32
+"misc" = 23
 
 ["idleonwikibot/core/tools/saves/save_slot_report.py"]
 "misc" = 7
@@ -2109,10 +2109,6 @@
 ["idleonwikibot/facts/world_7/the_clamworks/clamworks_names.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/_core/base.py"]
-"explicit-any" = 7
-"misc" = 36
-
 ["idleonwikibot/models/_core/bonus_map.py"]
 "explicit-any" = 1
 
@@ -2141,11 +2137,11 @@
 "explicit-any" = 7
 "misc" = 17
 
+["idleonwikibot/models/_core/field_reads.py"]
+"misc" = 23
+
 ["idleonwikibot/models/_core/formula.py"]
 "misc" = 3
-
-["idleonwikibot/models/_core/joined_parts.py"]
-"misc" = 14
 
 ["idleonwikibot/models/_core/max_level_rules.py"]
 "explicit-any" = 8
@@ -2166,8 +2162,7 @@
 "explicit-any" = 5
 
 ["idleonwikibot/models/_core/types.py"]
-"explicit-any" = 5
-"misc" = 11
+"misc" = 2
 
 ["idleonwikibot/models/account/achievements/achievement.py"]
 "explicit-any" = 1

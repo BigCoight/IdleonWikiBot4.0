@@ -370,7 +370,6 @@
 "core/cli/wiki_prose.py" = 4
 "core/cli/wiki_star_maps.py" = 1
 "core/diff/changelog/pages.py" = 1
-"core/diff/presentation/model_style.py" = 1
 "core/diff/structure/term_edits.py" = 1
 "core/export/images.py" = 1
 "core/extract/fact_history.py" = 1
@@ -518,7 +517,7 @@
 "core/cli/wiki_data.py" = 1
 "core/coverage/column_reads.py" = 2
 "core/coverage/not_yet_read.py" = 1
-"core/diff/subjects.py" = 2
+"core/diff/subjects.py" = 1
 "core/export/cache.py" = 1
 "core/export/parts.py" = 1
 "core/export/references.py" = 1
@@ -562,7 +561,6 @@
 "core/wiki/subject_draft.py" = 2
 "core/wiki/subject_values.py" = 12
 "core/wiki/upload.py" = 1
-"models/_core/base.py" = 3
 "models/_core/common/level_curve.py" = 3
 "repos/_core/base.py" = 3
 "repos/_core/loader.py" = 1
@@ -644,7 +642,7 @@
 "core/diff/changelog/values.py" = 9
 "core/diff/changelog/within.py" = 7
 "core/diff/data.py" = 18
-"core/diff/presentation/model_style.py" = 4
+"core/diff/presentation/model_style.py" = 2
 "core/diff/presentation/row_style.py" = 4
 "core/diff/sections.py" = 6
 "core/diff/stored_change.py" = 4
@@ -799,12 +797,10 @@
 "core/wiki/update_day.py" = 3
 "core/wiki/update_plan.py" = 8
 "core/wiki/wiki_calls.py" = 2
-"models/_core/base.py" = 7
 "models/_core/columns.py" = 4
 "models/_core/common/component.py" = 2
 "models/_core/common/level_curve.py" = 2
 "models/_core/definition.py" = 4
-"models/_core/types.py" = 6
 "models/enemies/drop.py" = 3
 "models/items/item_detail.py" = 2
 "models/items/stat_item.py" = 2

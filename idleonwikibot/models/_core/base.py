@@ -41,16 +41,21 @@ is named for what it is not: a flag called ``shouldCompare`` whose ``False`` mea
 
 from __future__ import annotations
 
-from typing import Any, ClassVar, Self
+from collections.abc import Mapping, Sequence
+from typing import ClassVar, Literal, Self
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.columns import (
     COLUMN_KEY,
     CURVE_KEY,
     LATE_KEY,
 )
+from idleonwikibot.models._core.field_reads import dumped, field_value
+from idleonwikibot.models._core.model_options import META_KEYS as OPTION_KEYS
+from idleonwikibot.models._core.model_options import Options, options_of
 
 #: Everything a model's optional ``Meta`` block may declare.
 #:
@@ -80,23 +85,7 @@ from idleonwikibot.models._core.columns import (
 #:               has no way to and writes the name. The value is a
 #:               :class:`SubjectKind`, which is the same vocabulary a sentence
 #:               uses to say what it is about.
-META_KEYS = frozenset(
-    {
-        "match_on",
-        "width",
-        "labels",
-        "hide",
-        "show",
-        "title",
-        "kind",
-        "reported_by",
-        "first_only",
-        "lift",
-        "qualify",
-        "drawn",
-        "whole",
-    }
-)
+META_KEYS = OPTION_KEYS
 
 
 class RowWidthError(ValueError):
@@ -106,7 +95,7 @@ class RowWidthError(ValueError):
     data layout moved, which is a code problem rather than a messy value.
     """
 
-    def __init__(self, model: str, expected: int, actual: int, row: list[Any]) -> None:
+    def __init__(self, model: str, expected: int, actual: int, row: Sequence[Json]) -> None:
         self.model = model
         self.expected = expected
         self.actual = actual
@@ -134,8 +123,8 @@ class Model(BaseModel):
     # `Meta` is deliberately NOT declared here. If the base declared it, every
     # subclass's `class Meta` would be an incompatible override and type checkers
     # would flag each one (Pylance reportIncompatibleVariableOverride). Instead it
-    # is read with getattr, and its keys are validated at class creation so a typo
-    # such as `mach_on` fails loudly rather than being silently ignored.
+    # is read into `meta_options` when the class is made, its keys and types
+    # checked, so a typo such as `mach_on` fails loudly rather than being ignored.
 
     #: field name -> row index, harvested from ``column()`` at class creation.
     columns: ClassVar[dict[str, int]] = {}
@@ -145,17 +134,19 @@ class Model(BaseModel):
     #: Field name -> the held model's own field names and their positions, for
     #: a field :func:`held` binds across several columns.
     held_columns: ClassVar[dict[str, dict[str, int]]] = {}
+    #: What the model's ``Meta`` declares, read when the class is made (:func:`options_of`).
+    meta_options: ClassVar[Options] = Options()
 
     @classmethod
-    def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
+    def __pydantic_init_subclass__(cls, **kwargs: object) -> None:
         """Harvest column indices once the model is fully built.
 
         Pydantic carries them on ``json_schema_extra``; they are moved onto the
         class and the entry cleared, so they do not leak into the JSON Schema
         which the TypeScript emitter reads.
         """
-        super().__pydantic_init_subclass__(**kwargs)
-        cls._check_meta()
+        super().__pydantic_init_subclass__()
+        cls.meta_options = options_of(cls)
         # Start from whatever the parent already harvested. The scan below pops
         # `column` out of each field's schema extra, and `model_fields` are
         # shared with the parent -- so by the time a subclass is built the
@@ -185,32 +176,7 @@ class Model(BaseModel):
     # ------------------------------------------------------------------
 
     @classmethod
-    def _check_meta(cls) -> None:
-        """Reject unknown ``Meta`` keys.
-
-        Without this, ``mach_on = "item"`` would be silently ignored and the model
-        would quietly diff by position instead of by key.
-        """
-        meta = cls.__dict__.get("Meta")
-        if meta is None:
-            return
-        unknown = {
-            name
-            for name in vars(meta)
-            if not name.startswith("_") and name not in META_KEYS
-        }
-        if unknown:
-            raise TypeError(
-                f"{cls.__name__}.Meta has unknown key(s) {sorted(unknown)}. "
-                f"Valid keys are {sorted(META_KEYS)}."
-            )
-
-    @classmethod
-    def meta(cls, name: str, default: Any = None) -> Any:
-        return getattr(getattr(cls, "Meta", None), name, default)
-
-    @classmethod
-    def declared(cls, name: str) -> set[str]:
+    def declared(cls, name: Literal["hide", "show"]) -> set[str]:
         """A ``Meta`` list (``hide``, ``show``) joined over the model and its ancestors.
 
         A subclass declaring a ``Meta`` of its own replaces its parent's, so the
@@ -220,13 +186,14 @@ class Model(BaseModel):
         """
         found: set[str] = set()
         for one in cls.__mro__:
-            found |= set(getattr(one.__dict__.get("Meta"), name, ()) or ())
+            if issubclass(one, Model):
+                options = one.meta_options
+                found |= set(options.hide if name == "hide" else options.show)
         return found
 
     @classmethod
     def match_on(cls) -> str | None:
-        matched: str | None = cls.meta("match_on", None)
-        return matched
+        return cls.meta_options.match_on
 
     # ------------------------------------------------------------------
     # Construction from game data
@@ -241,9 +208,9 @@ class Model(BaseModel):
         patch -- and refusing them all is indistinguishable, on a comparison,
         from the game having invented the whole table.
         """
-        declared = cls.meta("width", None)
+        declared = cls.meta_options.width
         if declared is not None:
-            return int(declared)
+            return declared
         required = [
             index
             for name, index in cls.columns.items()
@@ -257,7 +224,7 @@ class Model(BaseModel):
         return max(required) + 1 if required else 0
 
     @classmethod
-    def from_row(cls, row: list[Any], **extra: Any) -> Self:
+    def from_row(cls, row: Sequence[Json], **extra: object) -> Self:
         """Build from a positional game row.
 
         **The mapping is explicit and a short row is an error.** Mapping rows
@@ -286,7 +253,7 @@ class Model(BaseModel):
         # None, so a field whose default is something else keeps it. Only a late
         # column can be past the end: `expected_width` has already refused a row
         # that does not reach every required one.
-        values: dict[str, Any] = {
+        values: dict[str, object] = {
             name: row[index]
             for name, index in cls.columns.items()
             if index < len(row)
@@ -304,10 +271,11 @@ class Model(BaseModel):
         return cls.model_validate(values)
 
     @classmethod
-    def from_entry(cls, entry: dict[str, Any], **extra: Any) -> Self:
+    def from_entry(cls, entry: Mapping[str, Json], **extra: object) -> Self:
         """Build from a keyed game entry, as produced by the item and monster
         definitions."""
-        return cls.model_validate({**entry, **extra})
+        values: dict[str, object] = {**entry, **extra}
+        return cls.model_validate(values)
 
     # ------------------------------------------------------------------
     # Rendering
@@ -319,11 +287,11 @@ class Model(BaseModel):
         Subclasses that set ``Meta.leaf`` should override this; it is what a diff
         shows instead of decomposing the model.
         """
-        return "; ".join(f"{key}={value}" for key, value in self.model_dump().items())
+        return "; ".join(f"{key}={value}" for key, value in dumped(self).items())
 
     def identity(self) -> str | None:
         """This model's value for ``Meta.match_on``, if it declares one."""
         field = self.match_on()
         if field is None:
             return None
-        return str(getattr(self, field))
+        return str(field_value(self, field))

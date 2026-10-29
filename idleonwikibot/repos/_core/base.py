@@ -35,6 +35,7 @@ from typing import Any, Literal, Self, get_type_hints
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.declared_sections import declared_sections
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.never_shown import NeverShown
@@ -153,6 +154,9 @@ class AnyRepository(ReadRows, _SectionReads, _FactReads, ABC):
         repository whose sections come from a prefix.
         """
         super().__init_subclass__(**kwargs)
+        declared = [name for name, optional in declared_sections(cls) if not optional and name not in cls.sections]
+        if declared:
+            cls.sections = (*cls.sections, *(name for at, name in enumerate(declared) if name not in declared[:at]))
         if cls.facts_optional or cls.section_prefix is not None or FACTS_SECTION in cls.sections:
             return
         if _reads_a_fact(cls):

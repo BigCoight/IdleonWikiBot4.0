@@ -1,4 +1,4 @@
-"""A row read by a field name held in data: the one place a model's field, or its declared type, is read untyped.
+"""Reads by a name held in data: the one place a field, a declared type or a class attribute is read untyped.
 
 A combined repository's row is a declared model (its primary's fields and its joined fields written
 out). It is built by pydantic from :class:`JoinedParts`, a view of the primary row and the joined
@@ -71,3 +71,26 @@ class JoinedParts:
             part, field = self._joined[name]
             return None if part is None else field_value(part, field)
         return field_value(self._primary, name)
+
+
+def dumped(model: BaseModel) -> dict[str, object]:
+    """``model``'s fields as pydantic dumps them (a held model as its own fields), for a one-line rendering."""
+    found: dict[str, object] = model.model_dump()
+    return found
+
+
+def class_attributes(klass: type) -> dict[str, object]:
+    """The attributes a plain class declares (a model's ``Meta``), its bases' first; dunder names aside."""
+    found: dict[str, object] = {}
+    for one in reversed(klass.__mro__):
+        found.update({name: value for name, value in vars(one).items() if not name.startswith("__")})
+    return found
+
+
+def nearest_meta(model: type) -> type | None:
+    """The ``Meta`` block a model class declares or inherits, as attribute lookup finds it."""
+    for one in model.__mro__:
+        found = vars(one).get("Meta")
+        if isinstance(found, type):
+            return found
+    return None

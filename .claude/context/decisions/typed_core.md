@@ -48,7 +48,7 @@ declares its row beside it: `class GuildBonusRow(GuildBonusModel)` with the join
 runtime keeps the class name the export already used). The row is built by
 `row.model_validate(JoinedParts(...), from_attributes=True)`: pydantic reads the primary and joined
 rows through the view and checks each value against the row's declared type. The one read of a field
-by a name held in data, and of a field's declared type, is `models/_core/joined_parts.py`, listed;
+by a name held in data, of a field's declared type and of a class's attributes (a model's `Meta`) is `models/_core/field_reads.py`, listed;
 `combined.py` holds no `Any`. Rejected: a typed copy written per row (29 hand constructors, each field
 written twice) and joins held whole (exported rows nest; output changes). `Join` stays non-generic:
 `Repository` is invariant, so `Join[S]` could not be collected into one `joins` tuple. A mixed

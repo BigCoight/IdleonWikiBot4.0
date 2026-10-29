@@ -12,9 +12,15 @@ its text is underscore-separated.
 from __future__ import annotations
 
 import string
-from typing import Annotated, Any
+from typing import Annotated
 
-from pydantic import AfterValidator, BeforeValidator, Field, PlainSerializer
+from pydantic import (
+    AfterValidator,
+    BeforeValidator,
+    Field,
+    GetCoreSchemaHandler,
+    PlainSerializer,
+)
 from pydantic_core import core_schema
 
 
@@ -39,7 +45,7 @@ def despace(text: str) -> str:
 
 
 
-def _numeric(value: Any) -> Any:
+def _numeric(value: object) -> object:
     """Accept the numbers the game writes as strings, e.g. ``"0.008"`` or ``"1e3"``.
 
     Values that are not numeric are passed through untouched so that pydantic
@@ -55,7 +61,7 @@ def _numeric(value: Any) -> Any:
     return value
 
 
-def _flag(value: Any) -> Any:
+def _flag(value: object) -> object:
     """The game writes booleans as ``"0"``/``"1"``.
 
     Anything unrecognised falls through to pydantic and fails. Treating
@@ -99,7 +105,7 @@ BLANK_WORDS = frozenset(
 )
 
 
-def _maybe_numeric(value: Any) -> Any:
+def _maybe_numeric(value: object) -> object:
     """Like :func:`_numeric`, but known blanks become ``None``.
 
     Some columns are numeric for real rows and a word like ``filler`` for the
@@ -160,7 +166,7 @@ def titlecase(text: str) -> str:
     return string.capwords(despace(text))
 
 
-def _titlecase(value: Any) -> Any:
+def _titlecase(value: object) -> object:
     """Validator form of :func:`titlecase`, tolerant of non-strings."""
     if not isinstance(value, str):
         return value
@@ -306,7 +312,7 @@ class ItemId(str):
     its place, read through the item data, so no layer below the page spells an item's name."""
 
     @classmethod
-    def __get_pydantic_core_schema__(cls, source: Any, handler: Any) -> core_schema.CoreSchema:
+    def __get_pydantic_core_schema__(cls, source: type[object], handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema())
 
 
