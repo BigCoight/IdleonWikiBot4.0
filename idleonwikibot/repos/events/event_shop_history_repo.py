@@ -14,12 +14,14 @@ from idleonwikibot.core.store.event_shop import (
     WIDTH,
     edition,
 )
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.events.event_shop_history import (
     EventShopEdition,
     EventShopHistory,
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -41,6 +43,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
     """
 
     sections = (FACTS_SECTION, UPGRADES_SECTION)
+    ninja = Section(Texts, UPGRADES_SECTION)
     place = Place("Events")
 
     #: Where the history files are. The project's; a test points it elsewhere.
@@ -86,7 +89,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
             record = one[history.EVENT_SHOP[1]]
             if record is not None:
                 stored.append((str(one["build"]), record))
-        own = edition(self.section(FACTS_SECTION), self.section(UPGRADES_SECTION))
+        own = edition(self.version.fact_records(), values_of(self.ninja))
         if own is not None:
             stored.append((self.version.version, own))
         editions: list[tuple[str, dict[str, Any]]] = []
@@ -100,10 +103,10 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
         return editions
 
     def _names(self) -> dict[int, str]:
-        entries = self.section(UPGRADES_SECTION)
-        flat = entries[UPGRADES] if len(entries) > UPGRADES else []
+        held = self.ninja.get(UPGRADES)
+        flat = held.values if held is not None else []
         return {
-            index: str(flat[WIDTH * index]).partition(SEPARATOR)[0]
+            index: flat[WIDTH * index].partition(SEPARATOR)[0]
             for index in range(len(flat) // WIDTH)
         }
 

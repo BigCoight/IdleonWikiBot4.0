@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.events.event_shop.event_shop_upgrade import EventShopUpgrade
 from idleonwikibot.overrides.constants.events.event_shop import WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -24,14 +26,15 @@ class EventShopUpgradeRepo(Repository[EventShopUpgrade]):
     """
 
     sections = ("NinjaInfo",)
+    upgrade_values = OptionalValue(Texts, "NinjaInfo", entry=UPGRADES)
     place = Place("Event Shop")
 
     def build(self) -> None:
-        entries = self.section()
-        if len(entries) <= UPGRADES:
+        held = self.upgrade_values
+        if held is None:
             self.version.problem(f"NinjaInfo has no entry {UPGRADES}")
             return
-        flat = entries[UPGRADES]
+        flat = held.values
         if len(flat) % WIDTH:
             self.version.problem(
                 f"NinjaInfo[{UPGRADES}] holds {len(flat)} values, not a whole "
@@ -48,7 +51,7 @@ class EventShopUpgradeRepo(Repository[EventShopUpgrade]):
                 continue
             try:
                 entry = EventShopUpgrade(
-                    index=index, name=name, description=description, price=price
+                    index=index, name=name, description=description, price=whole_of(price)
                 )
             except ValueError as error:
                 self.version.problem(f"NinjaInfo[{UPGRADES}] upgrade {index}: {error}")

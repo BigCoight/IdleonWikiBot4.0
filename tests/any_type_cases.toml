@@ -3820,14 +3820,11 @@
 
 ["idleonwikibot/repos/events/event_pet_history_repo.py"]
 "explicit-any" = 1
-"misc" = 32
-
-["idleonwikibot/repos/events/event_shop/event_shop_upgrade_repo.py"]
-"misc" = 10
+"misc" = 28
 
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "explicit-any" = 4
-"misc" = 84
+"misc" = 74
 "operator" = 1
 
 ["idleonwikibot/repos/events/event_shop_lineup_repo.py"]

@@ -1203,15 +1203,6 @@
 ["raw sections"."repos/account/upgrade_vault/vault_most_upgrade_repo.py"]
 "raw section" = 1
 
-["raw sections"."repos/events/event_pet_history_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/events/event_shop/event_shop_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/events/event_shop_history_repo.py"]
-"raw section" = 3
-
 ["raw sections"."repos/general/maps/map_layout_repo.py"]
 "raw section" = 1
 

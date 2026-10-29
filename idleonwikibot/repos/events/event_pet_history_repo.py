@@ -34,7 +34,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
     history_root: ClassVar[Path | None] = None
 
     def build(self) -> None:
-        own = self.section(FACTS_SECTION).get(EVENT_PET_GAMBLES.name) or {}
+        own = self.version.fact_records().get(EVENT_PET_GAMBLES.name) or {}
         root = self.history_root or history.folder(EXPORTED_ROOT)
         builds = stored(self, history.EVENT_PETS, root, own)
         events = _events(root)
