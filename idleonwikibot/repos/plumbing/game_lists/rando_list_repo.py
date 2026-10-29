@@ -19,15 +19,14 @@ on every patch.
 from __future__ import annotations
 
 import typing
-from typing import Any
 
 from idleonwikibot.models._core.plain_values import Texts, values_of
-from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
+from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList, RandoListName
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Reads, rows_of
 from idleonwikibot.repos._core.membership import Membership
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.places import Place
 
 #: Fraction of an entry's recorded sample that must still be present for the name
@@ -56,7 +55,8 @@ class RandoListRepo(Repository[RandoList]):
         names = self._names()
 
         for index, elements in enumerate(rows):
-            name = names.get(index, {}).get("name", "")
+            named = names.get(index)
+            name = named.name if named is not None else ""
             entry = RandoList(
                 index=index, name=name, elements=list(elements)
             )
@@ -74,18 +74,17 @@ class RandoListRepo(Repository[RandoList]):
         """The section this repository names, for the messages a person reads."""
         return next(iter(self.sections))
 
-    def _names(self) -> dict[int, dict[str, Any]]:
-        entries = load(self.names_override).get("entry", [])
-        return {int(entry["index"]): entry for entry in entries}
+    def _names(self) -> dict[int, RandoListName]:
+        entries: tuple[RandoListName, ...] = override_rows(self.names_override, "entry", RandoListName)
+        return {entry.index: entry for entry in entries}
 
-    def _verify(self, rows: list[list[str]], names: dict[int, dict[str, Any]]) -> None:
+    def _verify(self, rows: list[list[str]], names: dict[int, RandoListName]) -> None:
         """Check every named entry still holds the contents it was named for."""
         for index, entry in sorted(names.items()):
-            sample = [str(x) for x in entry.get("sample", [])]
-            name = entry["name"]
+            sample, name = entry.sample, entry.name
             # Some entries -- the patch notes, for one -- are rewritten in full
             # every release, so there is nothing stable to check against.
-            if not sample or entry.get("volatile"):
+            if not sample or entry.volatile:
                 continue
             if index < len(rows) and _overlap(sample, rows[index]) >= MATCH_THRESHOLD:
                 continue

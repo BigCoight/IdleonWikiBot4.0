@@ -6,6 +6,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import fields
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.part import (
     Reader,
@@ -56,7 +57,7 @@ class _Declaring:
         def rows_of(self, table: Declared) -> list[Drawn]: ...
 
 
-    def declare(self, name: str, table: Declared) -> dict[str, Any]:
+    def declare(self, name: str, table: Declared) -> dict[str, Json]:
         """One table's declaration and its published rows, with ``fields``: every
         field a row holds, for Module:GameTable to check a layout against."""
         rows = self.rows_of(table)

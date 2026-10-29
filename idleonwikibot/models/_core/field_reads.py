@@ -8,10 +8,11 @@ Nothing here is read by a repository or a subject: they read the typed row.
 
 from __future__ import annotations
 
+import inspect
 import types
 import typing
 from collections.abc import Collection, Mapping
-from typing import NamedTuple
+from typing import NamedTuple, TypeIs
 
 from pydantic import BaseModel
 from pydantic.fields import FieldInfo
@@ -23,10 +24,27 @@ def field_value(model: BaseModel, name: str) -> object:
     Raises:
         AttributeError: If the model has no such field.
     """
-    held = vars(model)
+    held = own_attributes(model)
     if name not in held:
         raise AttributeError(f"{type(model).__name__} has no field {name!r}")
-    found: object = held[name]
+    return held[name]
+
+
+def is_class(value: object) -> TypeIs[type[object]]:
+    """Whether ``value`` is a class."""
+    found: bool = inspect.isclass(value)
+    return found
+
+
+def is_model(value: object) -> TypeIs[BaseModel]:
+    """Whether ``value`` is a pydantic model; the class read bare carries its constructor's ``**data: Any``."""
+    model: type[BaseModel] = BaseModel
+    return isinstance(value, model)
+
+
+def own_attributes(holder: object) -> dict[str, object]:
+    """The attributes ``holder`` (an instance, a class or a module) holds itself, by name: inherited ones aside."""
+    found: dict[str, object] = vars(holder)
     return found
 
 
@@ -38,15 +56,15 @@ ANNOTATED: frozenset[object] = frozenset({typing.Annotated})
 
 def defaults_to_none(info: FieldInfo) -> bool:
     """Whether a field's default is ``None``, as a joined field's is."""
-    return info.default is None
+    default: object = info.default
+    return default is None
 
 
 def field_types(info: FieldInfo) -> frozenset[object]:
     """A field's declared types, ``None`` and wrapping metadata aside: what a joined field is checked against."""
-    held = info.annotation
-    found = typing.get_args(held) if typing.get_origin(held) in UNIONS else (held,)
-    return frozenset(typing.get_args(one)[0] if typing.get_origin(one) in ANNOTATED else one
-                     for one in found if one is not type(None))
+    held: object = info.annotation
+    found = _args(held) if _origin(held) in UNIONS else (held,)
+    return frozenset(_args(one)[0] if _origin(one) in ANNOTATED else one for one in found if one is not type(None))
 
 
 class JoinedParts:
@@ -161,18 +179,18 @@ def marks_of(alias: object) -> tuple[object, ...]:
     return _args(alias)[1:] if _origin(alias) in ANNOTATED else ()
 
 
-def class_attributes(klass: type) -> dict[str, object]:
+def class_attributes(klass: type[object]) -> dict[str, object]:
     """The attributes a plain class declares (a model's ``Meta``), its bases' first; dunder names aside."""
     found: dict[str, object] = {}
     for one in reversed(klass.__mro__):
-        found.update({name: value for name, value in vars(one).items() if not name.startswith("__")})
+        found.update({name: value for name, value in own_attributes(one).items() if not name.startswith("__")})
     return found
 
 
-def nearest_meta(model: type) -> type | None:
+def nearest_meta(model: type[object]) -> type[object] | None:
     """The ``Meta`` block a model class declares or inherits, as attribute lookup finds it."""
     for one in model.__mro__:
-        found = vars(one).get("Meta")
-        if isinstance(found, type):
+        found = own_attributes(one).get("Meta")
+        if is_class(found):
             return found
     return None

@@ -63,7 +63,6 @@ PRIVATE_IMPORTS: dict[str, int] = {
     "core/logic/rewrite_returns.py": 3,
     "core/logic/rewrite_sequences.py": 6,
     "core/logic/rewrite_statements.py": 4,
-    "core/logic/run_statements.py": 1,
     "core/logic/shorthand.py": 2,
     "core/logic/simplify.py": 14,
     "core/logic/simplify_hoists.py": 5,

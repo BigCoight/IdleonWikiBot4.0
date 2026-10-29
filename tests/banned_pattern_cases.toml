@@ -496,7 +496,6 @@
 "core/cli/logic.py" = 4
 "core/cli/not_yet_read.py" = 1
 "core/cli/wiki_data.py" = 1
-"core/coverage/column_reads.py" = 2
 "core/coverage/not_yet_read.py" = 1
 "core/diff/subjects.py" = 1
 "core/export/cache.py" = 1
@@ -542,11 +541,9 @@
 "core/wiki/upload.py" = 1
 "models/_core/common/level_curve.py" = 3
 "repos/_core/base.py" = 3
-"repos/_core/loader.py" = 1
 "repos/_core/never_shown.py" = 1
 "repos/_core/overrides/__init__.py" = 1
 "repos/_core/places.py" = 1
-"repos/_core/version.py" = 2
 "repos/account/merit_shops/task_shop_upgrade_repo.py" = 1
 "repos/events/event_box_rules.py" = 1
 "repos/events/event_shop_lineup_repo.py" = 1
@@ -628,9 +625,8 @@
 "core/export/validate.py" = 3
 "core/extract/account_tests.py" = 3
 "core/extract/behaviours.py" = 6
-"core/extract/code_literals.py" = 12
+"core/extract/code_literals.py" = 11
 "core/extract/fact_history.py" = 14
-"core/extract/facts.py" = 2
 "core/extract/facts_pass.py" = 4
 "core/extract/font_pass.py" = 3
 "core/extract/maps.py" = 9
@@ -745,7 +741,7 @@
 "core/wiki/schedule.py" = 2
 "core/wiki/shared_names.py" = 2
 "core/wiki/subject_checks.py" = 3
-"core/wiki/subject_declare.py" = 18
+"core/wiki/subject_declare.py" = 17
 "core/wiki/subject_draft.py" = 15
 "core/wiki/subject_values.py" = 18
 "core/wiki/update_day.py" = 3
@@ -797,7 +793,6 @@
 "repos/npcs/npc_head_repo.py" = 2
 "repos/plumbing/assets/asset_naming.py" = 2
 "repos/plumbing/bonus_index/stat_bonus_repo.py" = 3
-"repos/plumbing/game_lists/rando_list_repo.py" = 3
 "repos/plumbing/rules/cost_rule_repo.py" = 2
 "repos/plumbing/text/display_name_repo.py" = 2
 "repos/plumbing/text/text_mark_readout_repo.py" = 6
@@ -981,7 +976,6 @@
 "repos/world_1/forge/forge_card_drop_repo.py" = 1
 
 ["membership by hand"]
-"core/extract/facts.py" = 1
 "subjects/account/tasks/tasks.py" = 1
 
 ["model copied with an update"]

@@ -43,9 +43,7 @@ import pkgutil
 import re
 from collections.abc import Callable, Iterable, Mapping
 from types import ModuleType
-from typing import ClassVar
-
-from pydantic import BaseModel
+from typing import ClassVar, Protocol, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_table
@@ -78,6 +76,7 @@ from idleonwikibot.core.wiki.table import (
     Table,
     Tabs,
 )
+from idleonwikibot.models._core.field_reads import is_class, is_model, own_attributes
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import Place
 
@@ -144,7 +143,7 @@ class Subject(_Checks):
         """Every table and board the subject declares, in the order written."""
         found: dict[str, Declared] = {}
         for klass in reversed(cls.__mro__):
-            for name, value in vars(klass).items():
+            for name, value in own_attributes(klass).items():
                 if isinstance(value, (Table, Board)):
                     found[name] = value
         return found
@@ -152,13 +151,13 @@ class Subject(_Checks):
     @classmethod
     def keyed(cls) -> dict[str, Keyed]:
         """Every keyed map the subject declares, in the order written."""
-        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+        return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
                 if isinstance(value, Keyed)}
 
     @classmethod
     def page_values(cls) -> dict[str, Values]:
         """Every block of page values the subject declares, in the order written."""
-        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+        return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
                 if isinstance(value, Values)}
 
     def module_keys(self) -> dict[str, Json]:
@@ -192,9 +191,11 @@ class Subject(_Checks):
             UnknownField: Naming the field, when neither has it. A column that
                 reads nothing is a mistake in the declaration, never a blank cell.
         """
-        method = getattr(type(self), name, None)
-        if callable(method) and name not in vars(Subject):
-            return getattr(self, name)(row)
+        declared: object = getattr(type(self), name, None)
+        if callable(declared) and name not in own_attributes(Subject):
+            method: object = getattr(self, name)
+            if isinstance(method, RowMethod):
+                return method(row)
         if isinstance(row, Mapping):
             if name in row:
                 return row[name]
@@ -249,13 +250,28 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     the modules': moving a subject to another folder leaves the manifest as it was.
     """
     found: list[type[Subject]] = []
-    for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=lambda i: i.name):
+    for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=_module_name):
         module = importlib.import_module(info.name)
-        for value in vars(module).values():
-            if (isinstance(value, type) and issubclass(value, Subject) and value is not Subject
+        for value in own_attributes(module).values():
+            if (is_class(value) and issubclass(value, Subject) and value is not Subject
                     and value.__module__ == module.__name__):
                 found.append(value)
-    return sorted(found, key=lambda one: one.title())
+    return sorted(found, key=_title)
+
+
+def _module_name(info: pkgutil.ModuleInfo) -> str:
+    return info.name
+
+
+def _title(subject: type[Subject]) -> str:
+    return subject.title()
+
+
+@runtime_checkable
+class RowMethod(Protocol):
+    """A subject's method that reads one field of a row."""
+
+    def __call__(self, row: Drawn, /) -> object: ...
 
 
 __all__ = ["AtLevel", "Board", "FactMissing", "Group", "Highlight", "Keyed", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
@@ -291,7 +307,9 @@ def _drawn(one: object, method: str) -> Drawn:
     Raises:
         TypeError: For a row that is neither a model nor a record.
     """
-    if isinstance(one, (BaseModel, Mapping)):
+    if is_model(one):
+        return one
+    if isinstance(one, Mapping):
         return one
     raise TypeError(f"{method} makes a {type(one).__name__}, not a row")
 

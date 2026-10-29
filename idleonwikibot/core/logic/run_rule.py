@@ -37,7 +37,6 @@ account's value, and the term is recorded for the repository to report.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from functools import cache
 
 from tree_sitter import Node, Tree
 
@@ -380,7 +379,8 @@ class RuleRunner(Evaluator):
         target = self.evaluate(self._field(callee, "object"))
         if isinstance(target, list) and method == "indexOf" and len(arguments) == 1:
             # `Array.indexOf`: the first entry equal to it, or -1.
-            return next((at for at, one in enumerate(target) if one == arguments[0]), -1)
+            entries: Sequence[Evaluated] = target
+            return next((at for at, one in enumerate(entries) if one == arguments[0]), -1)
         if isinstance(target, list) and method == "push":
             # A rule that builds a list pushes onto a temporary it emptied first.
             target.extend(arguments)
@@ -417,29 +417,26 @@ def _save_root(node: Node) -> str | None:
     return None
 
 
-@cache
-def _parsed(expression: str) -> tuple[Tree, Node]:
-    """The expression's syntax node, kept with the tree that owns it."""
-    tree = parse(f"({expression});".encode())
-    statement = tree.root_node.named_children[0]
-    return tree, statement.named_children[0]
-
-
-@cache
-def _parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
-    """The statements as one block, kept with the tree that owns it."""
-    tree = parse(("{" + "\n".join(statements) + "}").encode())
-    return tree, tree.root_node.named_children[0]
+#: Each expression's syntax node and the tree that owns it, parsed once.
+_EXPRESSIONS: dict[str, tuple[Tree, Node]] = {}
+#: Each block of statements' node and the tree that owns it, parsed once.
+_BLOCKS: dict[tuple[str, ...], tuple[Tree, Node]] = {}
 
 
 def parsed_expression(expression: str) -> tuple[Tree, Node]:
-    """A rule's return expression as a syntax node, with the tree that owns it."""
-    return _parsed(expression)
+    """A rule's return expression as a syntax node, with the tree that owns it; parsed once."""
+    if expression not in _EXPRESSIONS:
+        tree = parse(f"({expression});".encode())
+        _EXPRESSIONS[expression] = tree, tree.root_node.named_children[0].named_children[0]
+    return _EXPRESSIONS[expression]
 
 
 def parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
-    """A rule's statements as one block node, with the tree that owns it."""
-    return _parsed_statements(statements)
+    """A rule's statements as one block node, with the tree that owns it; parsed once."""
+    if statements not in _BLOCKS:
+        tree = parse(("{" + "\n".join(statements) + "}").encode())
+        _BLOCKS[statements] = tree, tree.root_node.named_children[0]
+    return _BLOCKS[statements]
 
 
 def exact_levels(expression: str, level: str) -> set[int]:
@@ -449,7 +446,7 @@ def exact_levels(expression: str, level: str) -> set[int]:
     ``ArcadeUpg[t]`` against 100 and 101: the levels a rule prices or treats on
     their own. Only ``==`` and ``!=`` against a number literal count.
     """
-    _tree, node = _parsed(expression)
+    _tree, node = parsed_expression(expression)
     found: set[int] = set()
     stack = [node]
     while stack:
@@ -493,11 +490,11 @@ def run_rule(
     """
     scope: dict[str, Evaluated] = dict(bindings or {})
     scope.update(zip(inputs, arguments, strict=False))
-    _tree, node = _parsed(expression)
+    _tree, node = parsed_expression(expression)
     try:
         runner = RuleRunner(scope)
         if statements:
-            _block_tree, block = _parsed_statements(tuple(statements))
+            _block_tree, block = parsed_statements(tuple(statements))
             runner.run_body(block)
         return runner.evaluate(node)
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:

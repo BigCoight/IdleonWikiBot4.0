@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Protocol
 
 from pydantic import BaseModel
 
@@ -24,6 +25,13 @@ from idleonwikibot.repos._core.handler_sections import SCENES_SECTION
 from idleonwikibot.repos._core.reads import note_section
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
+
+
+class Building(Protocol):
+    """What a version asks of the loader building its repositories."""
+
+    @property
+    def building(self) -> list[str]: ...
 
 
 class Version:
@@ -39,6 +47,10 @@ class Version:
     Raises:
         FileNotFoundError: If nothing has been extracted for this version.
     """
+
+    #: The loader building this version's repositories, once one is made: problems are filed under the
+    #: repository it is building.
+    loader: Building | None = None
 
     def __init__(
         self,
@@ -91,7 +103,7 @@ class Version:
             path = self.directory / f"{name}.json"
             if not path.is_file():
                 raise SectionNotFound(name, self.version)
-            loaded = json.loads(path.read_text(encoding="utf-8"))
+            loaded: Json = json.loads(path.read_text(encoding="utf-8"))
             self._cache[name] = loaded
             self._read_by_rules[name] = loaded
         return self._cache[name]
@@ -152,7 +164,8 @@ class Version:
         path = self.directory / "_manifest.json"
         if not path.is_file():
             raise FileNotFoundError(f"No manifest at {path}")
-        return mapped(json.loads(path.read_text(encoding="utf-8")), f"{self.version} manifest")
+        found: Json = json.loads(path.read_text(encoding="utf-8"))
+        return mapped(found, f"{self.version} manifest")
 
     # ------------------------------------------------------------------
     # Problem reporting
@@ -173,8 +186,7 @@ class Version:
         if self.strict:
             raise ValueError(f"[{self.version}] {message}")
         self._warnings.append(message)
-        loader = getattr(self, "_loader", None)
-        building: list[str] = getattr(loader, "building", [])
+        building = self.loader.building if self.loader is not None else []
         self._problems.setdefault(building[-1] if building else "", []).append(message)
 
     def adopt(self, repository: str, problems: list[str], outside: list[str]) -> None:

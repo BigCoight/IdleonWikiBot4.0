@@ -38,11 +38,12 @@ from idleonwikibot.core.extract.arithmetic import added
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.evaluate_values import parse_number, unescape
-from idleonwikibot.core.extract.facts import FactNotFound, is_remembered, remembered
+from idleonwikibot.core.extract.facts import FactNotFound, MemoryKey
 from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
 from idleonwikibot.core.extract.nodes import field as field
 from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.extract.nodes import unwrapped as unwrapped
+from idleonwikibot.core.extract.pass_memos import MATCHES, NAMES, QUERIES, STRINGS, Names
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.dispatch import scan
 from idleonwikibot.paths import GENERATED_ROOT
@@ -218,7 +219,7 @@ def query(root: Node, pattern: str) -> dict[str, list[Node]]:
     one query over the whole bundle takes seconds, and the whole-file readers
     ask many of the same ones.
     """
-    found: dict[str, list[Node]] = remembered(
+    found = QUERIES.remembered(
         ("query", pattern, root.type, root.start_byte, root.end_byte),
         lambda: QueryCursor(_compiled(pattern)).captures(root),
     )
@@ -245,9 +246,9 @@ def matched_quietly(root: Node, pattern: str) -> list[dict[str, Node]]:
     matches are not values a fact reads (a table of definitions, of aliases).
     The list is shared: copy it before changing it."""
     key = _matches_key(root, pattern)
-    if is_remembered(key) is False and _is_bundle(root):
+    if MATCHES.holds(key) is False and _is_bundle(root):
         _match_together(root, pattern)
-    return remembered(key, lambda: _matched(root, [pattern])[pattern])
+    return MATCHES.remembered(key, lambda: _matched(root, [pattern])[pattern])
 
 
 #: The patterns facts passes have asked of a whole bundle, kept between runs:
@@ -266,7 +267,7 @@ def _is_bundle(root: Node) -> bool:
     return root.parent is None and root.end_byte - root.start_byte > _BUNDLE
 
 
-def _matches_key(root: Node, pattern: str) -> tuple[Any, ...]:
+def _matches_key(root: Node, pattern: str) -> MemoryKey:
     return ("matches", pattern, root.type, root.start_byte, root.end_byte)
 
 
@@ -293,14 +294,14 @@ def _match_together(root: Node, pattern: str) -> None:
         known = set()
     if pattern not in known:
         _keep_asked(known | {pattern})
-    wanted = [one for one in sorted(known | {pattern, FRAGMENTS}) if not is_remembered(_matches_key(root, one))]
+    wanted = [one for one in sorted(known | {pattern, FRAGMENTS}) if not MATCHES.holds(_matches_key(root, one))]
     try:
         found = _matched(root, wanted)
     except QueryError:
         # A pattern kept from an older checkout that this grammar refuses.
         found = {pattern: _matched(root, [pattern])[pattern]}
     for one, matched in found.items():
-        remembered(_matches_key(root, one), _constant(matched))
+        MATCHES.remembered(_matches_key(root, one), _constant(matched))
 
 
 def _constant[T](value: T) -> Callable[[], T]:
@@ -326,7 +327,7 @@ def _strings(root: Node) -> dict[str, list[Node]]:
                 by_text.setdefault((fragment.text or b"").decode("utf-8", "replace"), []).append(fragment.parent)
         return by_text
 
-    return remembered(("strings", root.start_byte, root.end_byte), build)
+    return STRINGS.remembered(("strings", root.start_byte, root.end_byte), build)
 
 
 def strings_equal_to(root: Node, value: str) -> list[Node]:
@@ -335,7 +336,7 @@ def strings_equal_to(root: Node, value: str) -> list[Node]:
     Under a bundle's root in a pass, read from the index of its strings, in the
     code's order.
     """
-    if _is_bundle(root) and is_remembered(("strings", root.start_byte, root.end_byte)) is not None:
+    if _is_bundle(root) and STRINGS.holds(("strings", root.start_byte, root.end_byte)) is not None:
         return list(_strings(root).get(value, []))
     escaped = value.replace("\\", "\\\\").replace('"', '\\"')
     captures = query(root, f'((string (string_fragment) @s) (#eq? @s "{escaped}"))')
@@ -573,11 +574,10 @@ def place_of(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
 
 #: One sequence's ``__name__`` assignments, by variable: the start byte of each
 #: and the behaviour it names, in document order.
-_Names = dict[str, tuple[list[int], list[str]]]
 
-def _names_in(sequence: Node, source: bytes) -> _Names:
+def _names_in(sequence: Node, source: bytes) -> Names:
     """The ``__name__`` assignments in a sequence, by variable."""
-    names: _Names = {}
+    names: Names = {}
     found = sorted(
         matches(
             sequence,
@@ -601,7 +601,7 @@ def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
         current = current.parent
     if current.type != "sequence_expression":
         return None
-    names: _Names = remembered(("names", current.start_byte, current.end_byte), lambda: _names_in(current, source))
+    names = NAMES.remembered(("names", current.start_byte, current.end_byte), lambda: _names_in(current, source))
     starts, behaviours = names.get(variable, ([], []))
     before = bisect_right(starts, assignment.start_byte)
     return behaviours[before - 1] if before else None

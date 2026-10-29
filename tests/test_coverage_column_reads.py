@@ -53,7 +53,7 @@ def test_a_mapping_section_records_the_lists_inside_it(tmp_path: Path) -> None:
 
 def test_a_read_is_credited_to_the_repository_building(tmp_path: Path) -> None:
     version = _version(tmp_path, Rows=[[1, 2]])
-    version._loader = SimpleNamespace(building=["OuterRepo", "InnerRepo"])  # type: ignore[attr-defined]
+    version.loader = SimpleNamespace(building=["OuterRepo", "InnerRepo"])
     version.section("Rows")[0][1]
     assert version.reads.readers("Rows") == ["InnerRepo"]
 
@@ -62,7 +62,7 @@ def test_a_problem_is_filed_under_the_repository_building(tmp_path: Path) -> Non
     # A dependency's problem is its own, not its dependent's.
     (tmp_path / "1.22").mkdir()
     version = Version("1.22", tmp_path)
-    version._loader = SimpleNamespace(building=["OuterRepo", "InnerRepo"])  # type: ignore[attr-defined]
+    version.loader = SimpleNamespace(building=["OuterRepo", "InnerRepo"])
     version.problem("row 3 has no name")
     assert version.problems_by_repository() == {"InnerRepo": ["row 3 has no name"]}
     assert version.warnings == ["row 3 has no name"]

@@ -29,7 +29,7 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.facts import FactNotFound, Memo, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.scene_code.common import _scene_bodies
 from idleonwikibot.core.logic.canonical import and_parts
@@ -59,10 +59,14 @@ def scene_nodes(root: Node) -> list[tuple[int, Node]]:
 ACTS = "[(call_expression) (assignment_expression)] @act"
 
 
+#: Each node's calls and assignments in order, by its span.
+_ACTS: Memo[list[Node]] = Memo()
+
+
 def acts_in_order(node: Node) -> list[Node]:
     """Every call and assignment under ``node``, in the order :func:`~idleonwikibot.core.extract.nodes.walk`
     meets them (an enclosing one first), found by a query and kept for the pass."""
-    return remembered(
+    return _ACTS.remembered(
         ("acts", node.start_byte, node.end_byte),
         lambda: sorted(
             (one["act"] for one in matched_quietly(node, ACTS)),

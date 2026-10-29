@@ -133,8 +133,7 @@ class RecordingVersion(Version):
 
     def reader(self) -> str:
         """The repository being built now, or empty outside a build."""
-        loader = getattr(self, "_loader", None)
-        building: list[str] = getattr(loader, "building", [])
+        building = self.loader.building if self.loader is not None else []
         return building[-1] if building else ""
 
     def wrap(self, value: object, section: str, depth: int) -> Any:

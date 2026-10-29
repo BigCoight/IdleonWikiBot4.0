@@ -39,7 +39,7 @@ from idleonwikibot.core.logic.run_rule import (
     RANDOM_CALLS,
     RuleRefused,
     RuleRunner,
-    _parsed,
+    parsed_expression,
     parsed_statements,
     term_name,
 )
@@ -172,7 +172,7 @@ def run_statements(
     scope: dict[str, Evaluated] = dict(bindings or {})
     scope.update(zip(inputs, arguments, strict=False))
     _tree, block = parsed_statements(tuple(statements))
-    _expression_tree, node = _parsed(expression)
+    _expression_tree, node = parsed_expression(expression)
     names = _NAMES.setdefault((tuple(statements), expression), {})
     try:
         runner = StatementRunner(scope, names)

@@ -326,7 +326,7 @@
 
 ["idleonwikibot/core/coverage/column_reads.py"]
 "explicit-any" = 10
-"misc" = 25
+"misc" = 23
 
 ["idleonwikibot/core/coverage/fact_reads.py"]
 "explicit-any" = 5
@@ -451,8 +451,8 @@
 "misc" = 70
 
 ["idleonwikibot/core/extract/code_literals.py"]
-"explicit-any" = 11
-"misc" = 45
+"explicit-any" = 10
+"misc" = 40
 
 ["idleonwikibot/core/extract/compared.py"]
 "misc" = 5
@@ -466,10 +466,6 @@
 ["idleonwikibot/core/extract/fact_history.py"]
 "explicit-any" = 13
 "misc" = 96
-
-["idleonwikibot/core/extract/facts.py"]
-"explicit-any" = 1
-"misc" = 10
 
 ["idleonwikibot/core/extract/facts_pass.py"]
 "explicit-any" = 3
@@ -650,9 +646,6 @@
 ["idleonwikibot/core/logic/rules.py"]
 "explicit-any" = 2
 "misc" = 6
-
-["idleonwikibot/core/logic/run_rule.py"]
-"misc" = 5
 
 ["idleonwikibot/core/logic/shorthand.py"]
 "misc" = 1
@@ -1353,15 +1346,12 @@
 ["idleonwikibot/core/wiki/style_check.py"]
 "misc" = 6
 
-["idleonwikibot/core/wiki/subject.py"]
-"misc" = 31
-
 ["idleonwikibot/core/wiki/subject_checks.py"]
 "explicit-any" = 2
 "misc" = 25
 
 ["idleonwikibot/core/wiki/subject_declare.py"]
-"explicit-any" = 16
+"explicit-any" = 15
 "misc" = 164
 
 ["idleonwikibot/core/wiki/subject_draft.py"]
@@ -1688,9 +1678,6 @@
 ["idleonwikibot/facts/world_1/dungeons/dungeon_kills.py"]
 "explicit-any" = 2
 "misc" = 2
-
-["idleonwikibot/facts/world_1/dungeons/dungeon_ranks.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/facts/world_1/dungeons/flurbo_shop/flurbo_shop_locks.py"]
 "explicit-any" = 1
@@ -2040,9 +2027,6 @@
 ["idleonwikibot/models/_core/definition.py"]
 "explicit-any" = 3
 "misc" = 14
-
-["idleonwikibot/models/_core/field_reads.py"]
-"misc" = 23
 
 ["idleonwikibot/models/_core/formula.py"]
 "misc" = 3
@@ -3406,9 +3390,6 @@
 "explicit-any" = 4
 "misc" = 36
 
-["idleonwikibot/repos/_core/loader.py"]
-"misc" = 2
-
 ["idleonwikibot/repos/_core/misc/upgrades/base.py"]
 "explicit-any" = 2
 "misc" = 2
@@ -3478,9 +3459,6 @@
 ["idleonwikibot/repos/_core/screen_fill.py"]
 "explicit-any" = 3
 "misc" = 17
-
-["idleonwikibot/repos/_core/version.py"]
-"misc" = 6
 
 ["idleonwikibot/repos/account/friends/friend_bonus_history_repo.py"]
 "misc" = 6
@@ -3627,11 +3605,6 @@
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_lists.py"]
 "misc" = 21
-
-["idleonwikibot/repos/plumbing/game_lists/rando_list_repo.py"]
-"explicit-any" = 2
-"misc" = 28
-"var-annotated" = 1
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
 "explicit-any" = 1

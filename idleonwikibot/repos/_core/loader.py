@@ -33,11 +33,11 @@ class Loader:
     @classmethod
     def for_version(cls, version: Version) -> Loader:
         """Reuse one loader per version, so repositories are shared not rebuilt."""
-        existing = getattr(version, "_loader", None)
+        existing = version.loader
         if isinstance(existing, cls):
             return existing
         loader = cls(version)
-        version._loader = loader  # type: ignore[attr-defined]
+        version.loader = loader
         return loader
 
     def get[R: AnyRepository](self, repo_cls: type[R]) -> R:

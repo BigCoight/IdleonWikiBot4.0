@@ -187,6 +187,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
+- class `RowMethod` (`core.wiki.subject`): A subject's method that reads one field of a row
 - class `DataPage` (`core.wiki.data_page`): One page this project owns, and where it goes
 - `layouts` (`core.wiki.module_layout`): Each table's layout: its declaration without the data, in the module's names
 - `headings_from_data` (`core.wiki.module_layout`): The ids of a table's columns whose heading the subject computes from its rows: written into a first version as the build had it, to be read from the table's values instead

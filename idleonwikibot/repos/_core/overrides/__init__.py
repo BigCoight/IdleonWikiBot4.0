@@ -72,6 +72,7 @@ from idleonwikibot.repos._core.overrides.names import (
     item_routes,
     logic_inputs,
 )
+from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.overrides.saves import (
     SaveIndex,
     SaveVerdict,
@@ -119,6 +120,7 @@ from idleonwikibot.repos._core.overrides.tables import (
 )
 
 __all__ = [
+    "override_rows",
     "OVERRIDES_DIR",
     "FOLDER_OF",
     "SPLIT_STEMS",

@@ -6,7 +6,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matched_quietly
-from idleonwikibot.core.extract.facts import remembered
+from idleonwikibot.core.extract.facts import Memo
 from idleonwikibot.core.extract.locate import find_module_aliases
 
 #: How the bundle names a map's own behaviour.
@@ -155,6 +155,10 @@ def _actor_bodies(tree: Tree) -> list[tuple[int, int, int]]:
     return _bodies(tree, ACTOR_PREFIX)
 
 
+#: Each kind's behaviours, by the kind and the tree's span.
+_BODIES: Memo[list[tuple[int, int, int]]] = Memo()
+
+
 def _bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
     """``(id, first byte, last byte)`` for every behaviour of one kind.
 
@@ -162,7 +166,7 @@ def _bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
     whole bundle, and three facts ask for the scenes'.
     """
     root = tree.root_node
-    return remembered(("bodies", prefix, root.start_byte, root.end_byte), lambda: _walk_bodies(tree, prefix))
+    return _BODIES.remembered(("bodies", prefix, root.start_byte, root.end_byte), lambda: _walk_bodies(tree, prefix))
 
 
 def _walk_bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
