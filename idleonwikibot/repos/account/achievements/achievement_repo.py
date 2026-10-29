@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures, Texts, Wholes, number_of
 from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.overrides.constants.account.achievements import PER_WORLD
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place, world_names
 
 #: Achievements come in fixed blocks, one per world, in world order.
@@ -21,13 +23,16 @@ class AchievementRepo(Repository[Achievement]):
     `SteamAchievementRepo` keeps its own rows from `AchSteam2Reg`.
     """
 
-    sections = ("RegAchieves", "AchSteam2Reg", "AchBallzBonuses", "AchieveOrderingz")
+    achievements = Section(Texts, "RegAchieves")
+    steam_numbers = Value(Wholes, "AchSteam2Reg")
+    ball_bonuses = Section(Figures, "AchBallzBonuses")
+    orderings = Section(Wholes, "AchieveOrderingz")
     columns_from = "RegAchieves"
     place = Place("Achievements")
 
     def build(self) -> None:
         worlds = list(world_names())
-        rows = self.section("RegAchieves")
+        rows = self.achievements
         steam = self._steam()
         balls = self._balls()
         order = self._order()
@@ -40,7 +45,8 @@ class AchievementRepo(Repository[Achievement]):
                 f"may need adding to overrides/layout/places.toml."
             )
 
-        for index, row in enumerate(rows):
+        for index, entry in rows.items():
+            row = entry.values
             block = index // PER_WORLD
             if block >= len(worlds):
                 continue
@@ -48,7 +54,7 @@ class AchievementRepo(Repository[Achievement]):
                 achievement = Achievement(
                     index=index,
                     name=row[0],
-                    quantity=row[1],
+                    quantity=number_of(row[1]),
                     description=row[2],
                     rewards=row[3],
                     world=worlds[block],
@@ -69,34 +75,25 @@ class AchievementRepo(Repository[Achievement]):
         value the padding shares cannot be told from it.
         """
         found: dict[int, list[int]] = {}
-        for number, raw in enumerate(self.section("AchSteam2Reg")):
-            try:
-                found.setdefault(int(str(raw)), []).append(number)
-            except ValueError:
-                self.version.problem(f"AchSteam2Reg[{number}] is {raw!r}, not an index")
+        for number, index in enumerate(self.steam_numbers.values):
+            found.setdefault(index, []).append(number)
         return {index: numbers[0] for index, numbers in found.items() if len(numbers) == 1}
 
     def _balls(self) -> dict[int, float]:
         """Achievement index to the arcade balls it adds."""
         found: dict[int, float] = {}
-        for spot, pair in enumerate(self.section("AchBallzBonuses")):
-            try:
-                found[int(str(pair[0]))] = float(str(pair[1]))
-            except (IndexError, TypeError, ValueError):
+        for spot, held in self.ball_bonuses.items():
+            pair = held.values
+            if len(pair) < 2:
                 self.version.problem(f"AchBallzBonuses[{spot}] is {pair!r}, not a pair")
+                continue
+            found[int(pair[0])] = float(pair[1])
         return found
 
     def _order(self) -> dict[int, int]:
         """Achievement index to its place on its world's tab."""
         found: dict[int, int] = {}
-        for world, listed in enumerate(self.section("AchieveOrderingz")):
-            for place, raw in enumerate(listed):
-                try:
-                    index = world * PER_WORLD + int(str(raw))
-                except ValueError:
-                    self.version.problem(
-                        f"AchieveOrderingz[{world}][{place}] is {raw!r}, not a position"
-                    )
-                    continue
-                found.setdefault(index, place)
+        for world, listed in self.orderings.items():
+            for place, position in enumerate(listed.values):
+                found.setdefault(world * PER_WORLD + position, place)
         return found

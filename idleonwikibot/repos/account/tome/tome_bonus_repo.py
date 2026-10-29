@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.tome.tome_bonus import TomeBonus
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -18,15 +20,15 @@ class TomeBonusRepo(Repository[TomeBonus]):
     reading its own entry; this one reads only its own.
     """
 
-    sections = ("NinjaInfo",)
+    labels = OptionalValue(Texts, "NinjaInfo", entry=LABELS)
     place = Place("Tome")
 
     def build(self) -> None:
-        entries = self.section()
-        if len(entries) <= LABELS:
+        labels = self.labels
+        if labels is None:
             self.version.problem(f"NinjaInfo has no entry {LABELS}")
             return
-        for index, label in enumerate(entries[LABELS]):
+        for index, label in enumerate(labels.values):
             try:
                 entry = TomeBonus(index=index, bonus=label)
             except ValueError as error:

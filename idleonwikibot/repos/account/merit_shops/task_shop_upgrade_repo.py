@@ -7,6 +7,7 @@ from idleonwikibot.facts.account.merit_shops.merit_recipe_unlocks import (
 )
 from idleonwikibot.models.account.merit_shops.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
@@ -34,21 +35,15 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
     six.
     """
 
-    sections = ("TaskShopDesc",)
+    shops = GroupedSection(TaskShopEntry, "TaskShopDesc", group="shop")
     place = Place("Merit Shops")
     facts_optional = True
     anvil: AnvilRecipeRepo | None
 
     def build(self) -> None:
-        for shop, rows in enumerate(self.section()):
-            for position, row in enumerate(rows):
-                try:
-                    entry = TaskShopEntry.from_row(row, shop=shop)
-                except ValueError as error:
-                    self.version.problem(
-                        f"TaskShopDesc[{shop}] row {position}: {error}"
-                    )
-                    continue
+        for held in self.shops:
+            shop = held.position
+            for position, entry in held.rows.items():
                 listing = RESPAWN_MONSTERS.get((shop, position))
                 if listing is not None:
                     entry = entry.model_copy(update={"monsters": listed(self, listing)})

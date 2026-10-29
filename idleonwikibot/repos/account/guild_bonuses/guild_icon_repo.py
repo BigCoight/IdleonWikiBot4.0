@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.guild_bonuses.guild_icon import GuildIcon
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: ``["Time_Candy", "0", "5", "Blue", "Red", ...]`` -- shape, then the first and
@@ -18,11 +20,12 @@ COLOURS = section_column(3)
 class GuildIconRepo(Repository[GuildIcon]):
     """Guild emblems, one row per picture rather than one per shape."""
 
-    sections = ("GuildIcons",)
+    rows = Section(Texts, "GuildIcons")
     place = Place("Guild Bonuses", plumbing=True)
 
     def build(self) -> None:
-        for group, row in enumerate(self.section()):
+        for group, entry in self.rows.items():
+            row = entry.values
             try:
                 first, last = int(row[FIRST]), int(row[LAST])
             except (ValueError, IndexError) as error:

@@ -3683,23 +3683,11 @@
 ["idleonwikibot/repos/_core/version.py"]
 "misc" = 6
 
-["idleonwikibot/repos/account/achievements/achievement_repo.py"]
-"misc" = 28
-
-["idleonwikibot/repos/account/achievements/steam_achievement_repo.py"]
-"misc" = 6
-
-["idleonwikibot/repos/account/achievements/steam_achievement_reward_repo.py"]
-"misc" = 4
-
-["idleonwikibot/repos/account/character_slots/character_slot_repo.py"]
-"misc" = 6
-
 ["idleonwikibot/repos/account/friends/friend_bonus_history_repo.py"]
-"misc" = 7
+"misc" = 6
 
 ["idleonwikibot/repos/account/gem_shop/gem_shop_item_repo.py"]
-"misc" = 17
+"misc" = 7
 "var-annotated" = 1
 
 ["idleonwikibot/repos/account/gem_shop/limited_specials_history_repo.py"]
@@ -3709,11 +3697,8 @@
 ["idleonwikibot/repos/account/guild_bonuses/guild_giftbox_facts.py"]
 "misc" = 1
 
-["idleonwikibot/repos/account/guild_bonuses/guild_icon_repo.py"]
-"misc" = 12
-
 ["idleonwikibot/repos/account/merit_shops/task_shop_upgrade_repo.py"]
-"misc" = 11
+"misc" = 4
 
 ["idleonwikibot/repos/account/minigames/darts_ring_facts.py"]
 "misc" = 3
@@ -3721,41 +3706,22 @@
 ["idleonwikibot/repos/account/minigames/darts_wind_facts.py"]
 "misc" = 12
 
-["idleonwikibot/repos/account/pets/companion_bundle_repo.py"]
-"misc" = 3
-
 ["idleonwikibot/repos/account/pets/companion_food_facts.py"]
 "explicit-any" = 1
 "misc" = 11
 
 ["idleonwikibot/repos/account/pets/companion_pool_repo.py"]
-"misc" = 12
+"misc" = 6
 "var-annotated" = 1
 
 ["idleonwikibot/repos/account/pets/companion_repo.py"]
 "misc" = 3
 
 ["idleonwikibot/repos/account/tasks/task_repo.py"]
-"explicit-any" = 1
-"misc" = 24
-
-["idleonwikibot/repos/account/tasks/task_unlock_repo.py"]
-"misc" = 10
-
-["idleonwikibot/repos/account/tome/tome_bonus_repo.py"]
-"misc" = 6
-
-["idleonwikibot/repos/account/tome/tome_line_repo.py"]
-"misc" = 17
+"misc" = 1
 
 ["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
 "misc" = 2
-
-["idleonwikibot/repos/account/tournament/tournament_division_repo.py"]
-"misc" = 5
-
-["idleonwikibot/repos/account/upgrade_vault/vault_most_upgrade_repo.py"]
-"misc" = 5
 
 ["idleonwikibot/repos/account/upgrade_vault/vault_upgrade_repo.py"]
 "explicit-any" = 1

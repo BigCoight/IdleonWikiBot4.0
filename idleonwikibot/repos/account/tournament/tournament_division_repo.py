@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.tournament.tournament_division import TournamentDivision
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 #: The ``TournyStuff`` row naming the divisions, lowest first.
@@ -23,11 +25,11 @@ class TournamentDivisionRepo(Repository[TournamentDivision]):
     (``getTournamentDivReqs``).
     """
 
-    sections = ("TournyStuff",)
+    names = Value(Texts, "TournyStuff", entry=NAMES)
     place = Place("Tournament")
 
     def build(self) -> None:
-        for index, name in enumerate(self.section()[NAMES]):
+        for index, name in enumerate(self.names.values):
             if name == PADDING:
                 continue
-            self.add(str(name), TournamentDivision(index=index, name=str(name)))
+            self.add(name, TournamentDivision(index=index, name=name))

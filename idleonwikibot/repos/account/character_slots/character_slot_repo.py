@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Wholes
 from idleonwikibot.models.account.character_slots.character_slot import CharacterSlot
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 #: The game's "this slot never opens by level". Not a level.
@@ -18,15 +20,10 @@ class CharacterSlotRepo(Repository[CharacterSlot]):
     into the list and the gem-shop slots shift where it starts reading.
     """
 
-    sections = ("NewCharLvReq",)
+    levels = Value(Wholes, "NewCharLvReq")
     place = Place("Character Slots")
 
     def build(self) -> None:
-        for index, value in enumerate(self.section()):
-            try:
-                required = None if int(value) == NEVER else value
-                entry = CharacterSlot(index=index, family_level_required=required)
-            except (TypeError, ValueError) as error:
-                self.version.problem(f"NewCharLvReq[{index}]: {error}")
-                continue
-            self.add(str(index), entry)
+        for index, value in enumerate(self.levels.values):
+            required = None if value == NEVER else value
+            self.add(str(index), CharacterSlot(index=index, family_level_required=required))

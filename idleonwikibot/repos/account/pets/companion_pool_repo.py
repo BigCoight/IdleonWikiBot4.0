@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.pets.companion_pool import BANDS, CompanionPool
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -34,7 +36,7 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     group that gains entries should appear rather than be skipped.
     """
 
-    sections = ("CompanionSetsInfo",)
+    groups = Section(Texts, "CompanionSetsInfo", optional=True)
     place = Place("Pets")
 
     def build(self) -> None:
@@ -45,11 +47,10 @@ class CompanionPoolRepo(Repository[CompanionPool]):
         weighted = {int(one["order"]) for one in declared if one.get("weighted", False)}
         # A build from before this screen existed ships neither section, and a
         # companion with no way to be come by is the truthful answer for it.
-        if not self.sections_present():
-            return
-        groups = self.section()
+        groups = {at: one.values for at, one in self.groups.items()}
         order = 0
-        for run in str(groups[0][0]).split(POOL) if groups and groups[0] else []:
+        pulled = groups.get(0, [])
+        for run in pulled[0].split(POOL) if pulled else []:
             numbers = [int(one) for one in run.split(",")]
             if len(numbers) != WIDTH:
                 self.version.problem(
@@ -76,8 +77,8 @@ class CompanionPoolRepo(Repository[CompanionPool]):
             )
             order += 1
 
-        for run in groups[1] if len(groups) > 1 else []:
-            members = [int(one) for one in str(run).split(",") if one != ""]
+        for run in groups.get(1, []):
+            members = [int(one) for one in run.split(",") if one != ""]
             self.add(
                 str(order),
                 CompanionPool(order=order, name=named.get(order, ""), members=members),

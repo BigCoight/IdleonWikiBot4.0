@@ -1152,55 +1152,7 @@
 ["raw sections"."repos/_core/rules_repository.py"]
 "raw section" = 1
 
-["raw sections"."repos/account/achievements/achievement_repo.py"]
-"raw section" = 4
-
-["raw sections"."repos/account/achievements/steam_achievement_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/achievements/steam_achievement_reward_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/character_slots/character_slot_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/friends/friend_bonus_history_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/gem_shop/gem_shop_item_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/account/gem_shop/limited_specials_history_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/guild_bonuses/guild_icon_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/merit_shops/task_shop_upgrade_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/pets/companion_bundle_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/pets/companion_pool_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/tasks/task_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/tasks/task_unlock_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/tome/tome_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/tome/tome_line_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/account/tournament/tournament_division_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/account/upgrade_vault/vault_most_upgrade_repo.py"]
 "raw section" = 1
 
 ["raw sections"."repos/npcs/npc_repo.py"]

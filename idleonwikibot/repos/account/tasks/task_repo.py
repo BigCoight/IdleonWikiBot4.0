@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import re
-from typing import Any
 
+from idleonwikibot.models._core.plain_values import Texts, maybe_number_of, number_of
 from idleonwikibot.models.account.tasks.task import Task
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
@@ -40,14 +41,15 @@ class TaskRepo(Repository[Task]):
     grouping is the only thing that says which set of tasks a row belongs to.
     """
 
-    sections = ("TaskDescriptions",)
+    task_groups = GroupedSection(Texts, "TaskDescriptions")
     place = Place("Tasks")
 
     def build(self) -> None:
-        for group, rows in enumerate(self.section()):
-            for position, row in enumerate(rows):
+        for held in self.task_groups:
+            group = held.position
+            for position, texts in held.rows.items():
                 try:
-                    entry = self._read(group, position, row)
+                    entry = self._read(group, position, texts.values)
                 except ValueError as error:
                     self.version.problem(
                         f"TaskDescriptions[{group}] row {position}: {error}"
@@ -64,7 +66,7 @@ class TaskRepo(Repository[Task]):
         """A task's targets per level, or ``None`` with a problem recorded."""
         return listed(self, listing)
 
-    def _read(self, group: int, position: int, row: Any) -> Task | None:
+    def _read(self, group: int, position: int, row: list[str]) -> Task | None:
         """One row, with the short row reported rather than silently shifted."""
         if len(row) == FULL_WIDTH:
             return Task(
@@ -72,9 +74,9 @@ class TaskRepo(Repository[Task]):
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 level_text=row[LEVEL_TEXT],
-                points_base=row[POINTS_BASE],
+                points_base=number_of(row[POINTS_BASE]),
                 second_line=row[SECOND_LINE],
-                thresholds=list(row[SECOND_LINE + 1 :]),
+                thresholds=_thresholds(row[SECOND_LINE + 1 :]),
             )
         if len(row) == FULL_WIDTH - 1:
             # `Achievement_Hunter` has no third column, and the task board reads
@@ -88,7 +90,7 @@ class TaskRepo(Repository[Task]):
                 f"{len(row)} wide where every other row is {FULL_WIDTH}; it has "
                 f"no third column, and is read by the positions the game reads"
             )
-            leading = LEADING_NUMBER.match(str(row[POINTS_BASE]))
+            leading = LEADING_NUMBER.match(row[POINTS_BASE])
             return Task(
                 group=group,
                 name=row[NAME],
@@ -96,10 +98,15 @@ class TaskRepo(Repository[Task]):
                 level_text="",
                 points_base=float(leading.group(0)) if leading else 0,
                 second_line=row[POINTS_BASE],
-                thresholds=list(row[SECOND_LINE + 1 :]),
+                thresholds=_thresholds(row[SECOND_LINE + 1 :]),
             )
         self.version.problem(
             f"TaskDescriptions[{group}] row {position} is {len(row)} wide; "
             f"expected {FULL_WIDTH} or {FULL_WIDTH - 1}"
         )
         return None
+
+
+def _thresholds(texts: list[str]) -> list[float | None]:
+    """A task's level thresholds, each as a ``MaybeNumeric`` field reads it."""
+    return [maybe_number_of(one) for one in texts]

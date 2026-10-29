@@ -553,7 +553,6 @@
 "repos/_core/overrides/__init__.py" = 1
 "repos/_core/places.py" = 1
 "repos/_core/version.py" = 2
-"repos/account/achievements/steam_achievement_repo.py" = 1
 "repos/account/merit_shops/task_shop_upgrade_repo.py" = 1
 "repos/events/event_box_rules.py" = 1
 "repos/events/event_shop_lineup_repo.py" = 1
@@ -810,7 +809,6 @@
 "repos/_core/screen_fill.py" = 4
 "repos/account/gem_shop/limited_specials_history_repo.py" = 7
 "repos/account/pets/companion_food_facts.py" = 2
-"repos/account/tasks/task_repo.py" = 2
 "repos/account/upgrade_vault/vault_upgrade_repo.py" = 2
 "repos/cards/card_drop_chance_repo.py" = 2
 "repos/cards/card_packs/card_pack_card_repo.py" = 2

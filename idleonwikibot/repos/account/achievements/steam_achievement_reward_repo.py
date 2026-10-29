@@ -6,6 +6,7 @@ from idleonwikibot.models.account.achievements.steam_achievement import (
     SteamAchievementReward,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -18,12 +19,8 @@ class SteamAchievementRewardRepo(Repository[SteamAchievementReward]):
     All four columns are on the developer question list.
     """
 
-    sections = ("SteamAchieves",)
+    rows = Section(SteamAchievementReward, "SteamAchieves", position="index")
     place = Place("Achievements")
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                self.add(str(index), SteamAchievementReward.from_row(row, index=index))
-            except ValueError as error:
-                self.version.problem(f"SteamAchieves row {index}: {error}")
+        self.add_rows(self.rows)

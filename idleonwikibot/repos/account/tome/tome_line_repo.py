@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, maybe_number_of, whole_of
 from idleonwikibot.models.account.tome.tome_line import TomeLine
 from idleonwikibot.models.account.tome.tome_scaling import BY_INDEX
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -53,24 +55,25 @@ class TomeLineRepo(Repository[TomeLine]):
     unlisted line ahead of every listed one.
     """
 
-    sections = ("Tome", "NinjaInfo")
+    lines = Section(Texts, "Tome")
+    ui_order = Value(Texts, "NinjaInfo", entry=UI_ORDER)
     place = Place("Tome")
 
     def build(self) -> None:
         order = self._ui_order()
-        rows = self.section("Tome")
-        for index, row in enumerate(rows):
+        for index, line in self.lines.items():
+            row = line.values
             scaling, which = self._scaling(index, row[SCALING])
             name = _said(row[NAME])
             self.add(
                 name,
                 TomeLine(
                     name=name,
-                    key_quantity=row[KEY_QUANTITY],
+                    key_quantity=whole_of(row[KEY_QUANTITY]),
                     scaling=scaling,
                     scaling_id=which,
-                    total_value=row[TOTAL_VALUE],
-                    decimal_display=row[DECIMAL_DISPLAY],
+                    total_value=whole_of(row[TOTAL_VALUE]),
+                    decimal_display=maybe_number_of(row[DECIMAL_DISPLAY]),
                     description=row[DESCRIPTION],
                     explanation=self._explanation(index, row[DESCRIPTION]),
                     ui_position=order.get(index, len(order) + index),
@@ -86,9 +89,8 @@ class TomeLineRepo(Repository[TomeLine]):
 
     def _ui_order(self) -> dict[int, int]:
         """Tome line index to its place in the interface's order."""
-        entry = self.section("NinjaInfo")[UI_ORDER]
         order: dict[int, int] = {}
-        for position, line in enumerate(entry):
+        for position, line in enumerate(self.ui_order.values):
             try:
                 order[int(line)] = position
             except (TypeError, ValueError):
