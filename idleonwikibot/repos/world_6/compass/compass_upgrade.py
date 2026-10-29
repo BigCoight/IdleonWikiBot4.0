@@ -14,7 +14,7 @@ from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import CompassUpgr
 
 
 class CompassUpgradeRow(CompassUpgradeModel):
-    """A CompassUpgrade row joined with CompassUpgradeFillRepo."""
+    """A compass upgrade with what its screen fills in."""
 
     bonus: LevelCurve | None = None
     dollar: LevelCurve | None = None
@@ -24,8 +24,6 @@ class CompassUpgradeRow(CompassUpgradeModel):
 
 class CompassUpgrade(Combined[CompassUpgradeRow]):
     """Each compass upgrade with what its screen fills in."""
-
-    row = CompassUpgradeRow
 
     primary = CompassUpgradeRepo
     joins = (Join(CompassUpgradeFillRepo, to="position", drop=("index",)),)

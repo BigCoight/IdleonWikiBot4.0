@@ -14,7 +14,7 @@ KEY = "enemies"
 
 
 class EnemyRulesRow(EnemyRulesModel):
-    """A EnemyRules row joined with TempestDropsFacts."""
+    """Enemies' constants in one row: damage and drop rules, and the tempest drops."""
 
     dust_types: DustTypes | None = None
     dust_quantities: list[dict[str, float]] | None = None
@@ -35,8 +35,6 @@ class EnemyRulesRow(EnemyRulesModel):
 
 class EnemyRules(Combined[EnemyRulesRow]):
     """Enemies' constants: damage and drop rules, and the tempest drops. One row, under the primary's key."""
-
-    row = EnemyRulesRow
 
     primary = EnemyRulesFacts
     joins = (

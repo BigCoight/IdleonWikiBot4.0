@@ -17,7 +17,7 @@ KEY = "trophies"
 
 
 class WeeklyBattleRulesRow(WeeklyTrophies):
-    """A WeeklyTrophies row joined with WeeklyDigitTasksFacts."""
+    """Weekly Battles' constants in one row: the trophies and the digit tasks."""
 
     tasks: list[Count] | None = None
     log_divisor: Numeric | None = None
@@ -25,8 +25,6 @@ class WeeklyBattleRulesRow(WeeklyTrophies):
 
 class WeeklyBattleRules(Combined[WeeklyBattleRulesRow]):
     """Weekly Battles' constants: the trophies and the digit tasks. One row, under the primary's key."""
-
-    row = WeeklyBattleRulesRow
 
     primary = WeeklyTrophiesFacts
     joins = (

@@ -16,15 +16,13 @@ KEY = "construction"
 
 
 class ConstructionRulesRow(ConstructionRulesModel):
-    """A ConstructionRules row joined with RefineryRulesRepo."""
+    """Construction's constants in one row: cog shelves and builds, and the refinery's power caps."""
 
     power_caps: list[float] | None = None
 
 
 class ConstructionRules(Combined[ConstructionRulesRow]):
     """Construction's constants: cog shelves and builds, and the refinery's power caps. One row, under the primary's key."""
-
-    row = ConstructionRulesRow
 
     primary = ConstructionRulesRepo
     joins = (Join(RefineryRulesRepo, key=KEY),)

@@ -16,20 +16,17 @@ from idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade_repo import
 
 
 class OrbletMarketUpgradeRow(OrbletMarketUpgradeModel):
-    """A OrbletMarketUpgrade row joined with OrbletMarketPriceRepo."""
+    """An Orblet Market upgrade with its prices."""
 
     position: int | None = None
     prices: list[Numeric] | None = None
 
     class Meta(OrbletMarketUpgradeModel.Meta):
         hide = ("position",)
-        show = ()
 
 
 class OrbletMarketUpgrade(Combined[OrbletMarketUpgradeRow]):
     """Each Orblet Market upgrade with its prices."""
-
-    row = OrbletMarketUpgradeRow
 
     primary = OrbletMarketUpgradeRepo
     joins = (Join(OrbletMarketPriceRepo, drop=("name",)),)

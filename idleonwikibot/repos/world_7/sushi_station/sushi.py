@@ -12,7 +12,7 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_repo import SushiRepo
 
 
 class SushiRow(SushiModel):
-    """A Sushi row joined with SushiKnowledgeBonusRepo."""
+    """A sushi with its knowledge bonus."""
 
     per_level: Numeric | None = None
     perfected_per_level: Numeric | None = None
@@ -20,8 +20,6 @@ class SushiRow(SushiModel):
 
 class Sushi(Combined[SushiRow]):
     """Each sushi with its knowledge bonus."""
-
-    row = SushiRow
 
     primary = SushiRepo
     joins = (Join(SushiKnowledgeBonusRepo, to="position", drop=("index",)),)

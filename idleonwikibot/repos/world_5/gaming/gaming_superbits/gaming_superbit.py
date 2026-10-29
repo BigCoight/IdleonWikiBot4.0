@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_repo im
 
 
 class GamingSuperbitRow(GamingSuperbitModel):
-    """A GamingSuperbit row joined with GamingSuperbitPlaceRepo."""
+    """A superbit with its place on the board."""
 
     page: Count | None = None
     row: Count | None = None
@@ -25,13 +25,10 @@ class GamingSuperbitRow(GamingSuperbitModel):
 
     class Meta(GamingSuperbitModel.Meta):
         hide = ("row",)
-        show = ()
 
 
 class GamingSuperbit(Combined[GamingSuperbitRow]):
     """Each superbit with its place on the board."""
-
-    row = GamingSuperbitRow
 
     primary = GamingSuperbitRepo
     joins = (Join(GamingSuperbitPlaceRepo, to="position", drop=("index",)),)

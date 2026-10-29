@@ -16,15 +16,13 @@ from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_re
 
 
 class JarCollectibleRow(JarCollectibleModel):
-    """A JarCollectible row joined with JarCollectiblePageRepo."""
+    """A jar collectible with its page."""
 
     page: Count | None = None
 
 
 class JarCollectible(Combined[JarCollectibleRow]):
     """Each jar collectible with its page."""
-
-    row = JarCollectibleRow
 
     primary = JarCollectibleRepo
     joins = (Join(JarCollectiblePageRepo, drop=("collectible",)),)

@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo import
 
 
 class PostOfficeBoxRow(PostOfficeBoxModel):
-    """A PostOfficeBox row joined with PostOfficeBoxCapRepo."""
+    """A Post Office box with its bonuses at the most boxes."""
 
     most_boxes: Count | None = None
     at_most: list[Numeric] | None = None
@@ -24,8 +24,6 @@ class PostOfficeBoxRow(PostOfficeBoxModel):
 
 class PostOfficeBox(Combined[PostOfficeBoxRow]):
     """Each Post Office box with its bonuses at the most boxes."""
-
-    row = PostOfficeBoxRow
 
     primary = PostOfficeBoxUpgradeRepo
     joins = (Join(PostOfficeBoxCapRepo, drop=("box",)),)

@@ -23,7 +23,7 @@ KEY = "menagerie_max_levels"
 
 
 class MenagerieRulesRow(MenagerieMaxLevels):
-    """A MenagerieMaxLevels row joined with MenagerieCostGrowthFacts, MenagerieLadlesFacts."""
+    """The Menagerie's constants in one row: max levels, cost growth and ladles."""
 
     groups: list[MenagerieCostGrowthGroup] | None = None
     otherwise: Numeric | None = None
@@ -32,8 +32,6 @@ class MenagerieRulesRow(MenagerieMaxLevels):
 
 class MenagerieRules(Combined[MenagerieRulesRow]):
     """The Menagerie's constants: max levels, cost growth and ladles. One row, under the primary's key."""
-
-    row = MenagerieRulesRow
 
     primary = MenagerieMaxLevelsFacts
     joins = (

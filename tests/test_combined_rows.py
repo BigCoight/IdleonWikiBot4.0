@@ -27,7 +27,6 @@ class _WrongRow(GuildBonusModel):
 def test_a_row_lacking_a_joined_field_is_refused() -> None:
     with pytest.raises(TypeError, match="lacks GuildBonusScreenRepo's field inverse_of"):
         class _Short(Combined[_ShortRow]):
-            row = _ShortRow
             primary = GuildBonusRepo
             joins = (Join(GuildBonusScreenRepo, to="position", drop=("index",)),)
 
@@ -35,7 +34,6 @@ def test_a_row_lacking_a_joined_field_is_refused() -> None:
 def test_a_joined_field_typed_otherwise_than_its_source_is_refused() -> None:
     with pytest.raises(TypeError, match=r"_WrongRow.continued is not GuildBonusScreenRepo's type"):
         class _Wrong(Combined[_WrongRow]):
-            row = _WrongRow
             primary = GuildBonusRepo
             joins = (Join(GuildBonusScreenRepo, to="position", drop=("index",)),)
 

@@ -18,7 +18,7 @@ KEY = "compass"
 
 
 class CompassRulesRow(CompassRulesModel):
-    """A CompassRules row joined with WindwalkerRulesFacts."""
+    """The Compass's constants in one row: coin monsters and the Wind Walker's rules."""
 
     hp_base: Numeric | None = None
     hp_constant: Numeric | None = None
@@ -43,8 +43,6 @@ class CompassRulesRow(CompassRulesModel):
 
 class CompassRules(Combined[CompassRulesRow]):
     """The Compass's constants: coin monsters and the Wind Walker's rules. One row, under the primary's key."""
-
-    row = CompassRulesRow
 
     primary = CompassRulesRepo
     joins = (

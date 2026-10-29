@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_repo impor
 
 
 class GamingPaletteRow(GamingPaletteModel):
-    """A GamingPalette row joined with GamingPalettePlaceRepo."""
+    """A palette colour with its place on the board."""
 
     page: Count | None = None
     row: Count | None = None
@@ -25,13 +25,10 @@ class GamingPaletteRow(GamingPaletteModel):
 
     class Meta(GamingPaletteModel.Meta):
         hide = ("row",)
-        show = ()
 
 
 class GamingPalette(Combined[GamingPaletteRow]):
     """Each palette colour with its place on the board."""
-
-    row = GamingPaletteRow
 
     primary = GamingPaletteRepo
     joins = (Join(GamingPalettePlaceRepo, to="position", drop=("index",)),)

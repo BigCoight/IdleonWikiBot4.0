@@ -17,7 +17,7 @@ KEY = "alchemy"
 
 
 class AlchemyRulesRow(AlchemyRulesModel):
-    """A AlchemyRules row joined with AlchemyLevelUpGiftFacts."""
+    """Alchemy's constants in one row: unlock and vial rules, and the level-up gift."""
 
     bands: list[AlchemyGiftBand] | None = None
     while_quest: str | None = None
@@ -26,8 +26,6 @@ class AlchemyRulesRow(AlchemyRulesModel):
 
 class AlchemyRules(Combined[AlchemyRulesRow]):
     """Alchemy's constants: unlock and vial rules, and the level-up gift. One row, under the primary's key."""
-
-    row = AlchemyRulesRow
 
     primary = AlchemyRulesFacts
     joins = (

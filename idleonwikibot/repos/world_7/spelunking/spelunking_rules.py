@@ -20,7 +20,7 @@ KEY = "spelunking"
 
 
 class SpelunkingRulesRow(SpelunkingRulesModel):
-    """A SpelunkingRules row joined with SpelunkingAutoModeRepo."""
+    """Spelunking's constants in one row: character slots, run bonus texts and auto mode."""
 
     shop_upgrade: str | None = None
     gem_purchase: str | None = None
@@ -42,8 +42,6 @@ class SpelunkingRulesRow(SpelunkingRulesModel):
 
 class SpelunkingRules(Combined[SpelunkingRulesRow]):
     """Spelunking's constants: character slots, run bonus texts and auto mode. One row, under the primary's key."""
-
-    row = SpelunkingRulesRow
 
     primary = SpelunkingRulesRepo
     joins = (Join(SpelunkingAutoModeRepo, key=KEY),)

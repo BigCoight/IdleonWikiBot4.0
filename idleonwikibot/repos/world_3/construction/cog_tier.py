@@ -10,7 +10,7 @@ from idleonwikibot.repos.world_3.construction.boost_cog_tier_repo import BoostCo
 
 
 class CogTierRow(BoostCogTier):
-    """A BoostCogTier row joined with BasicCogTierRepo."""
+    """A cog tier: the boost roll's chance and stats, the basic roll's levels."""
 
     from_level: Count | None = None
     most: Count | None = None
@@ -18,8 +18,6 @@ class CogTierRow(BoostCogTier):
 
 class CogTier(Combined[CogTierRow]):
     """Each cog tier, keyed from 0: the boost roll's chance and stats, the basic roll's levels."""
-
-    row = CogTierRow
 
     primary = BoostCogTierRepo
     joins = (Join(BasicCogTierRepo, drop=("tier", "name")),)

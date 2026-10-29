@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_7.minehead.minehead_opponent_repo import (
 
 
 class MineheadOpponentRow(MineheadOpponentModel):
-    """A MineheadOpponent row joined with MineheadOpponentFightRepo."""
+    """A Minehead opponent with its fight."""
 
     hit_points: Numeric | None = None
     depth_charges: Count | None = None
@@ -24,8 +24,6 @@ class MineheadOpponentRow(MineheadOpponentModel):
 
 class MineheadOpponent(Combined[MineheadOpponentRow]):
     """Each Minehead opponent with its fight."""
-
-    row = MineheadOpponentRow
 
     primary = MineheadOpponentRepo
     joins = (Join(MineheadOpponentFightRepo, drop=("position",)),)

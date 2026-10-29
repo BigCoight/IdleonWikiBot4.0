@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_7.the_clamworks.clamworks_scurge_upgrade_repo imp
 
 
 class ClamworksScurgeUpgradeRow(ClamworksScurgeUpgradeModel):
-    """A ClamworksScurgeUpgrade row joined with ClamworksFillRepo."""
+    """A Scurge upgrade with what its screen fills in (the fills' page 1)."""
 
     curve: LevelCurve | None = None
     shows: str | None = None
@@ -25,8 +25,6 @@ class ClamworksScurgeUpgradeRow(ClamworksScurgeUpgradeModel):
 
 class ClamworksScurgeUpgrade(Combined[ClamworksScurgeUpgradeRow]):
     """Each Scurge upgrade with what its screen fills in (the fills' page 1)."""
-
-    row = ClamworksScurgeUpgradeRow
 
     primary = ClamworksScurgeUpgradeRepo
     joins = (Join(ClamworksFillRepo, by="place", to="position", where={"page": 1}, drop=("key", "place", "page")),)

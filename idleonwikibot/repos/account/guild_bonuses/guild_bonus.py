@@ -14,7 +14,7 @@ from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
 
 
 class GuildBonusRow(GuildBonusModel):
-    """A GuildBonus row joined with GuildBonusScreenRepo."""
+    """A guild bonus with how its screen draws it."""
 
     continued: str | None = None
     inverse_of: Numeric | None = None
@@ -23,8 +23,6 @@ class GuildBonusRow(GuildBonusModel):
 
 class GuildBonus(Combined[GuildBonusRow]):
     """Each guild bonus with how its screen draws it."""
-
-    row = GuildBonusRow
 
     primary = GuildBonusRepo
     joins = (Join(GuildBonusScreenRepo, to="position", drop=("index",)),)

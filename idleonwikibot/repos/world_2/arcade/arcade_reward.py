@@ -12,15 +12,13 @@ from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRe
 
 
 class ArcadeRewardRow(ArcadeBucketDraw):
-    """A ArcadeBucketDraw row joined with ArcadeRewardRepo."""
+    """A reward of a bucket, in the bucket's draw order, with the reward table's listing."""
 
     reward_chance: Numeric | None = None
 
 
 class ArcadeReward(Combined[ArcadeRewardRow]):
     """Each reward of each bucket, in the bucket's draw order, with the reward table's listing."""
-
-    row = ArcadeRewardRow
 
     primary = ArcadeBucketDrawRepo
     joins = (Join(ArcadeRewardRepo, drop=("tier", "id", "amount"), rename={"chance": "reward_chance"}),)

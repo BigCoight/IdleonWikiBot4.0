@@ -10,7 +10,7 @@ from idleonwikibot.repos.world_1.statues.statue_repo import StatueRepo
 
 
 class StatueRow(StatueData):
-    """A StatueData row joined with StatueFlairRepo."""
+    """A statue with its flair marble."""
 
     marble: str | None = None
     unlocked_by: str | None = None
@@ -20,8 +20,6 @@ class StatueRow(StatueData):
 
 class Statue(Combined[StatueRow]):
     """Each statue with its flair marble."""
-
-    row = StatueRow
 
     primary = StatueRepo
     joins = (Join(StatueFlairRepo, drop=("statue",)),)

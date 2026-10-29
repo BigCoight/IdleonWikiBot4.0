@@ -10,7 +10,7 @@ from idleonwikibot.repos.world_4.rift.rift_level_repo import RiftBonusDetailRepo
 
 
 class RiftBonusRow(RiftBonusModel):
-    """A RiftBonus row joined with RiftBonusDetailRepo."""
+    """A Rift bonus with the level it opens at and its description."""
 
     opens_at: Count | None = None
     description: str | None = None
@@ -18,8 +18,6 @@ class RiftBonusRow(RiftBonusModel):
 
 class RiftBonus(Combined[RiftBonusRow]):
     """Each Rift bonus with the level it opens at and its description."""
-
-    row = RiftBonusRow
 
     primary = RiftBonusRepo
     joins = (Join(RiftBonusDetailRepo, drop=("index", "name")),)

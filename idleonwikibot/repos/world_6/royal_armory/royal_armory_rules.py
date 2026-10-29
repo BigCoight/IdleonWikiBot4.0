@@ -16,7 +16,7 @@ KEY = "armory"
 
 
 class RoyalArmoryRulesRow(ArmoryFills):
-    """A ArmoryFills row joined with MarbleDropsFacts, RoyalParchmentDropsFacts."""
+    """The Royal Armory's constants in one row: its screen fills, marble drops and parchment drops."""
 
     map_span: int | None = None
     early: Numeric | None = None
@@ -32,13 +32,10 @@ class RoyalArmoryRulesRow(ArmoryFills):
 
     class Meta(ArmoryFills.Meta):
         hide = ("double_row", "militia_row", "parchment_row", "savage_row", "support_row", "surplus_row")
-        show = ()
 
 
 class RoyalArmoryRules(Combined[RoyalArmoryRulesRow]):
     """The Royal Armory's constants: its screen fills, marble drops and parchment drops. One row, under the primary's key."""
-
-    row = RoyalArmoryRulesRow
 
     primary = ArmoryFillsFacts
     joins = (

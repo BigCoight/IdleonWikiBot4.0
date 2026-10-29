@@ -19,9 +19,9 @@ The join is declared, never written by hand:
   ``drop`` leaves out fields that only repeat the key; ``rename`` names a
   field another source also holds; ``into`` holds the source's row whole under
   one field (a priced rule as one column: ``Join(FountainPriceRepo, into="cost")``).
-- ``row`` is the row's model, declared beside the repository: the primary's model
-  with each joined field written out as its source types it, ``| None``
-  (``class GuildBonusRow(GuildBonus)``, ``class GuildBonus(Combined[GuildBonusRow])``).
+- the row's model, named by ``Combined[...]`` and declared beside the repository:
+  the primary's model with each joined field written out as its source types it,
+  ``| None`` (``class GuildBonusRow(GuildBonus)``, ``class GuildBonus(Combined[GuildBonusRow])``).
   The class refuses, when it is made, a row that lacks a joined field, types one
   otherwise than its source, or hides or shows one otherwise than its source.
 
@@ -43,6 +43,7 @@ build of every extracted build.
 
 from __future__ import annotations
 
+import typing
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import ClassVar, Literal
@@ -199,10 +200,7 @@ class AnyCombined(AnyRepository):
 
 
 class Combined[R: Model](Repository[R], AnyCombined):
-    """One row per thing, joined from :attr:`primary` and :attr:`joins`, each row a declared :attr:`row`."""
-
-    #: The row's model: the primary's, with the joined fields written out (``Combined[R]`` names it too).
-    row: type[R]
+    """One row per thing, joined from :attr:`primary` and :attr:`joins`, each row the ``R`` it names."""
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__()
@@ -216,8 +214,6 @@ class Combined[R: Model](Repository[R], AnyCombined):
         cls.keys_are = cls.keys_are or primary.keys_are
         cls.ts_keyed = cls.ts_keyed or primary.ts_keyed
         faults = row_faults(cls)
-        if cls.row is not cls.model_class():
-            faults.append(f"row is {cls.row.__name__} but Combined[...] names {cls.model_class().__name__}")
         if faults:
             raise TypeError(f"{cls.__name__}: " + "; ".join(faults))
 
@@ -234,7 +230,7 @@ class Combined[R: Model](Repository[R], AnyCombined):
                 {one.named(name): (part, name) for one, part in found for name in one.fields()},
                 {one.into: part for one, part in found if one.into is not None},
             )
-            combined = self.row.model_validate(parts, from_attributes=True)
+            combined = self.row().model_validate(parts, from_attributes=True)
             if key is not None:
                 self._by_key[key] = combined
             self._items.append(combined)
@@ -242,6 +238,15 @@ class Combined[R: Model](Repository[R], AnyCombined):
                 **({self.primary: key} if key is not None else {}),
                 **{one.source: rows[key] for one, rows in zip(self.joins, joined, strict=True) if key is not None and key in rows},
             }
+
+    @classmethod
+    def row(cls) -> type[R]:
+        """The row model ``Combined[R]`` names, typed as the rows are.
+
+        The class read it from its base and checked it when it was made (:func:`row_faults`); the
+        type checker cannot follow a class read from a base, so this states what the check found.
+        """
+        return typing.cast("type[R]", cls.model_class())
 
     def part[S: Model](self, row: R, source: type[Repository[S]]) -> S | None:
         """``row``'s row in ``source`` (the primary or a joined one), typed as that source's model; ``None`` where it has none."""

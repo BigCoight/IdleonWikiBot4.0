@@ -12,7 +12,7 @@ from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 
 
 class ArcadeBonusRow(ArcadeBonusModel):
-    """A ArcadeBonus row joined with ArcadeBonusCostRepo."""
+    """An arcade bonus with the gold balls it takes to max."""
 
     cost_to_max: Numeric | None = None
     cost_to_max_reduced: Numeric | None = None
@@ -24,8 +24,6 @@ class ArcadeBonus(Combined[ArcadeBonusRow]):
     The shop's level steps price and multiply every bonus alike, so they stay
     `ArcadeLevelStepRepo`, one row per level.
     """
-
-    row = ArcadeBonusRow
 
     primary = ArcadeBonusRepo
     joins = (Join(ArcadeBonusCostRepo, key="Bonus {}", drop=("index",)),)

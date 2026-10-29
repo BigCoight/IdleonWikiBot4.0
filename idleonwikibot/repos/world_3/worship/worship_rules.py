@@ -15,7 +15,7 @@ KEY = "worship"
 
 
 class WorshipRulesRow(WorshipRulesModel):
-    """A WorshipRules row joined with WorshipScreenFacts."""
+    """Worship's constants in one row: prayer slot levels and the tower defence screen."""
 
     sizes: list[str] | None = None
     skull_cap: Count | None = None
@@ -26,8 +26,6 @@ class WorshipRulesRow(WorshipRulesModel):
 
 class WorshipRules(Combined[WorshipRulesRow]):
     """Worship's constants: prayer slot levels and the tower defence screen. One row, under the primary's key."""
-
-    row = WorshipRulesRow
 
     primary = WorshipRulesRepo
     joins = (

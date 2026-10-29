@@ -58,7 +58,6 @@ def test_a_field_two_sources_hold_is_refused() -> None:
 
     with pytest.raises(TypeError, match="which ArcadeBonusCostRepo also holds"):
         class _Clash(Combined[ArcadeBonusCost]):
-            row = ArcadeBonusCost
             primary = ArcadeBonusCostRepo
             joins = (Join(ArcadeBonusCostRepo),)
 

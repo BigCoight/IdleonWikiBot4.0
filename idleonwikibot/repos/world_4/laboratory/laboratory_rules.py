@@ -18,7 +18,7 @@ KEY = "jewels"
 
 
 class LaboratoryRulesRow(JewelRules):
-    """A JewelRules row joined with LabBoardFacts, LabBubbleLevelsRecordFacts, LabRotationFacts."""
+    """The Laboratory's constants in one row: jewels, the board, bubble picks and the rotation."""
 
     node_ranges: dict[str, Count] | None = None
     jewel_ranges: dict[str, Count] | None = None
@@ -54,13 +54,10 @@ class LaboratoryRulesRow(JewelRules):
 
     class Meta:
         hide = ("slot_seeds", "slot_step")
-        show = ()
 
 
 class LaboratoryRules(Combined[LaboratoryRulesRow]):
     """The Laboratory's constants: jewels, the board, bubble picks and the rotation. One row, under the primary's key."""
-
-    row = LaboratoryRulesRow
 
     primary = JewelRulesFacts
     joins = (

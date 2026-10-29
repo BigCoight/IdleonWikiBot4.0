@@ -204,7 +204,6 @@ class ShopRowRow(CampEntry):
 class ShopRow(Combined[ShopRowRow]):
     """Each row with its price, the priced rule held whole as one column."""
 
-    row = ShopRowRow
     primary = ShopRowRepo
     joins = (Join(ShopPriceRepo, into="cost"),)
 

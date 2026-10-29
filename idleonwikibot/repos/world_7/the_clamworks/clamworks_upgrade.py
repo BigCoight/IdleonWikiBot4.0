@@ -16,7 +16,7 @@ from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
 
 
 class ClamworksUpgradeRow(ClamworksUpgradeModel):
-    """A ClamworksUpgrade row joined with ClamworksFillRepo."""
+    """A Clamworks upgrade with what its screen fills in (the fills' page 0)."""
 
     curve: LevelCurve | None = None
     shows: str | None = None
@@ -25,8 +25,6 @@ class ClamworksUpgradeRow(ClamworksUpgradeModel):
 
 class ClamworksUpgrade(Combined[ClamworksUpgradeRow]):
     """Each Clamworks upgrade with what its screen fills in (the fills' page 0)."""
-
-    row = ClamworksUpgradeRow
 
     primary = ClamworksUpgradeRepo
     joins = (Join(ClamworksFillRepo, by="place", to="position", where={"page": 0}, drop=("key", "place", "page")),)

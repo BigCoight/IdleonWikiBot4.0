@@ -17,7 +17,7 @@ KEY = "rules"
 
 
 class MonumentRulesRow(JusticeRule):
-    """A JusticeRule row joined with BraveryOverflowNameFacts."""
+    """The Monuments' constants in one row: Justice's rules and Bravery's overflow names."""
 
     prefix: str | None = None
     names_list: Count | None = None
@@ -25,8 +25,6 @@ class MonumentRulesRow(JusticeRule):
 
 class MonumentRules(Combined[MonumentRulesRow]):
     """The Monuments' constants: Justice's rules and Bravery's overflow names. One row, under the primary's key."""
-
-    row = MonumentRulesRow
 
     primary = JusticeRuleFacts
     joins = (
