@@ -30,11 +30,12 @@ import sys
 import typing
 from abc import ABC, abstractmethod
 from types import CodeType
-from typing import Any, Literal, Self, get_type_hints
+from typing import Any, Literal, Self, TypeIs, get_type_hints
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.declared_rows import add_declared_rows
 from idleonwikibot.repos._core.declared_sections import declared_sections
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
@@ -380,6 +381,14 @@ _NOT_DEPENDENCIES = {
 
 class Repository[T: Model](_Rows[T], AnyRepository):
     """A repository of ``T`` rows."""
+
+    def build(self) -> None:
+        """Without a build of its own: its one declared row section's rows (:func:`add_declared_rows`)."""
+        add_declared_rows(self)
+
+    def is_row(self, row: Model) -> TypeIs[T]:
+        """Whether ``row`` is this repository's model."""
+        return isinstance(row, self.model_class())
 
     def __init__(self, version: Version) -> None:
         super().__init__(version)

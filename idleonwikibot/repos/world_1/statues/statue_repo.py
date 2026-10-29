@@ -11,6 +11,3 @@ from idleonwikibot.repos._core.places import Place
 class StatueRepo(Repository[StatueData]):
     rows = Section(StatueData, "StatueInfo")
     place = Place("Statues")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

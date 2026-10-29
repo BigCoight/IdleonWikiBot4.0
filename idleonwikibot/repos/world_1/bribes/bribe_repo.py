@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class BribeRepo(Repository[Bribe]):
     rows = Section(Bribe, "BribeDescriptions")
     place = Place("Bribes")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

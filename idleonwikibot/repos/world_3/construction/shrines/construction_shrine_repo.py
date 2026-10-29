@@ -13,6 +13,4 @@ from idleonwikibot.repos._core.places import Place
 class ConstructionShrineRepo(Repository[ConstructionShrine]):
     rows = Section(ConstructionShrine, "ShrineInfo")
     place = Place("Construction", "Shrines")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

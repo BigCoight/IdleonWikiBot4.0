@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class AlchemySigilRepo(Repository[AlchemySigil]):
     rows = Section(AlchemySigil, "SigilDesc")
     place = Place("Alchemy", "Sigils")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

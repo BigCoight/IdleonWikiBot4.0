@@ -67,6 +67,17 @@ class Joined(Protocol):
 
 #: Each class's declared sections, by name, and whether each is optional.
 _DECLARED: dict[type, list[tuple[str, bool]]] = {}
+#: Each class's declared sections of rows (a `Section` or a `KeyedSection`), in the order declared.
+_ROW_SECTIONS: dict[type, list[RowSection]] = {}
+
+
+class RowSection(Protocol):
+    """A declared section of rows, as the default build reads it: its rows by position or key."""
+
+    @property
+    def where(self) -> str: ...
+
+    def rows_for(self, reads: Reads) -> Mapping[int, Model] | Mapping[str, Model]: ...
 
 
 class _Declared[M: Model]:
@@ -85,6 +96,8 @@ class _Declared[M: Model]:
     def __set_name__(self, owner: type, attribute: str) -> None:
         self.attribute = attribute
         _DECLARED.setdefault(owner, []).append((self.name, self.optional))
+        if isinstance(self, (Section, KeyedSection)):
+            _ROW_SECTIONS.setdefault(owner, []).append(self)
 
     @property
     def where(self) -> str:
@@ -156,6 +169,10 @@ class Section[M: Model](_Declared[M]):
         self._read[instance] = found
         return found
 
+    def rows_for(self, reads: Reads) -> Mapping[int, M]:
+        """This section's rows as ``reads`` reads them."""
+        return self.__get__(reads, type(reads))
+
 
 class KeyedSection[M: Model](_Declared[M]):
     """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out.
@@ -194,6 +211,10 @@ class KeyedSection[M: Model](_Declared[M]):
                     version.problem(f"{self.where} row {key}: {error}")
         self._read[instance] = found
         return found
+
+    def rows_for(self, reads: Reads) -> Mapping[str, M]:
+        """This section's rows as ``reads`` reads them."""
+        return self.__get__(reads, type(reads))
 
 
 class GroupedSection[M: Model](_Declared[M]):
@@ -358,3 +379,8 @@ def entry_of[M: Model](version: Version, model: type[M], name: str, entry: int) 
 def declared_sections(owner: type) -> list[tuple[str, bool]]:
     """Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional."""
     return [one for klass in reversed(owner.__mro__) for one in _DECLARED.get(klass, [])]
+
+
+def row_sections(owner: type) -> list[RowSection]:
+    """``owner``'s declared sections of rows, its bases' first."""
+    return [one for klass in reversed(owner.__mro__) for one in _ROW_SECTIONS.get(klass, [])]

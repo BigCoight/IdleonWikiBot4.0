@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class GuildBonusRepo(Repository[GuildBonus]):
     rows = Section(GuildBonus, "GuildBonuses")
     place = Place("Guild Bonuses")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

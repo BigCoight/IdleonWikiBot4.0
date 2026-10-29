@@ -6,7 +6,7 @@ from idleonwikibot.models.talents.talent import Talent
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import numbered_membership
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import rando_list_numbers
 from idleonwikibot.repos.talents.active_talent_repo import ActiveTalentRepo, move_key
 from idleonwikibot.repos.talents.talent_detail_repo import TalentDetailRepo
 from idleonwikibot.repos.talents.talent_enhancement_repo import TalentEnhancementRepo
@@ -71,7 +71,7 @@ class TalentRepo(Repository[Talent]):
 
     def _ids(self, listing: str) -> Membership[int]:
         """The talent ids a `RANDOlist` entry lists; unknown without it."""
-        return numbered_membership(self, listing)
+        return rando_list_numbers(self, listing)
 
     def _report_unclaimed(self, claimed: set[str]) -> None:
         """Attack moves no talent is named after.

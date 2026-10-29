@@ -21,6 +21,3 @@ class AccountWideQuestRepo(Repository[AccountWideQuest]):
     # one for two flags on a quest, so refusing would cost every NPC of every capture older than the table.
     quests = KeyedSection(AccountWideQuest, "AccountWideQuests", optional=True, position="quest")
     place = Place("Quests")
-
-    def build(self) -> None:
-        self.add_rows(self.quests)

@@ -13,6 +13,3 @@ from idleonwikibot.repos._core.places import Place
 class SailingCaptainBonusRepo(Repository[SailingCaptainBonus]):
     rows = Section(SailingCaptainBonus, "CaptainBonuses")
     place = Place("Sailing", "Captains")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class AtomColliderRepo(Repository[AtomCollider]):
     rows = Section(AtomCollider, "AtomInfo")
     place = Place("Atom Collider")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

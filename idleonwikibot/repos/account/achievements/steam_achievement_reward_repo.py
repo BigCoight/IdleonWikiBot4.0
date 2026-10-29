@@ -21,6 +21,3 @@ class SteamAchievementRewardRepo(Repository[SteamAchievementReward]):
 
     rows = Section(SteamAchievementReward, "SteamAchieves", position="index")
     place = Place("Achievements")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

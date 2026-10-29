@@ -18,6 +18,4 @@ class GuildTaskRepo(Repository[GuildTask]):
 
     rows = Section(GuildTask, "GuildGPtasks")
     place = Place("Guild Bonuses")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

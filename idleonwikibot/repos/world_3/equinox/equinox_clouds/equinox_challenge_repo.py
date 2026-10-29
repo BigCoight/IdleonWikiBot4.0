@@ -13,6 +13,3 @@ from idleonwikibot.repos._core.places import Place
 class EquinoxChallengeRepo(Repository[EquinoxChallenge]):
     rows = Section(EquinoxChallenge, "DreamChallenge")
     place = Place("Equinox", "Equinox Clouds")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

@@ -161,13 +161,13 @@ def listed(repo: Reads, name: str) -> list[str] | None:
     return list(entry.elements)
 
 
-def membership(repo: Reads, name: str) -> Membership[str]:
+def rando_list_names(repo: Reads, name: str) -> Membership[str]:
     """The names the `RANDOlist` entry called ``name`` lists (:func:`listed`); unknown without it."""
     return Membership.of(listed(repo, name))
 
 
-def numbered_membership(repo: Reads, name: str) -> Membership[int]:
-    """:func:`membership`, for an entry that lists numbers (talent ids)."""
+def rando_list_numbers(repo: Reads, name: str) -> Membership[int]:
+    """:func:`rando_list_names`, for an entry that lists numbers (talent ids)."""
     found = listed(repo, name)
     if found is None:
         return Membership[int].of(None)

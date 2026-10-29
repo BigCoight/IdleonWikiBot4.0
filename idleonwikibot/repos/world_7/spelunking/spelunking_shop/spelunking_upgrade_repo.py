@@ -13,6 +13,4 @@ from idleonwikibot.repos._core.places import Place
 class SpelunkingUpgradeRepo(Repository[SpelunkingUpgrade]):
     rows = Section(SpelunkingUpgrade, "SpelunkUpg")
     place = Place("Spelunking", "Spelunking Shop")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

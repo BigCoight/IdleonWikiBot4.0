@@ -13,6 +13,4 @@ from idleonwikibot.repos._core.places import Place
 class ZenithMarketUpgradeRepo(Repository[ZenithMarketUpgrade]):
     rows = Section(ZenithMarketUpgrade, "ZenithMarket")
     place = Place("Zenith Market")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

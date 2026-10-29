@@ -51,6 +51,8 @@ class _Rows[T: Model]:
     version: Version
     names_from: typing.ClassVar[NameSource | None]
     never_shown: typing.ClassVar[tuple[NeverShown, ...]]
+    #: The field the default build keys the declared section's rows by; their position or key where none.
+    row_key: str | None = None
     _items: list[T]
     _by_key: dict[str, T]
 

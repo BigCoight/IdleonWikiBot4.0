@@ -11,6 +11,3 @@ from idleonwikibot.repos._core.places import Place
 class SummoningUnitRepo(Repository[SummoningUnit]):
     rows = Section(SummoningUnit, "SummonUnits")
     place = Place("Summoning")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

@@ -13,6 +13,4 @@ from idleonwikibot.repos._core.places import Place
 class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
     rows = Section(JadeEmporiumUpgrade, "JadeUpg")
     place = Place("Sneaking", "Jade Emporium")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

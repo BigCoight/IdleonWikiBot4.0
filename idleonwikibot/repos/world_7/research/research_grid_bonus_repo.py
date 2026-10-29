@@ -11,7 +11,3 @@ from idleonwikibot.repos._core.places import Place
 class ResearchGridBonusRepo(Repository[ResearchGridBonus]):
     squares = Section(ResearchGridBonus, "ResGridSquares", position="square")
     place = Place("Research")
-
-    def build(self) -> None:
-        self.add_rows(self.squares)
-

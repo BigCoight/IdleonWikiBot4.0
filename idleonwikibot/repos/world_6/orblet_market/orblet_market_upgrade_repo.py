@@ -13,6 +13,4 @@ class OrbletMarketUpgradeRepo(Repository[OrbletMarketUpgrade]):
 
     rows = Section(OrbletMarketUpgrade, "OrbletMarket")
     place = Place("Orblet Market")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

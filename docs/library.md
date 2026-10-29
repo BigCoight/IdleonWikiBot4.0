@@ -109,6 +109,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Reads` (`repos._core.declared_sections`): What reads a declared section: a repository, with the build it reads
 - class `PerKey` (`repos._core.declared_sections`): A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)
 - class `Joined` (`repos._core.declared_sections`): What a declared section joins onto each row: worked out once per read, from the repository reading it
+- class `RowSection` (`repos._core.declared_sections`): A declared section of rows, as the default build reads it: its rows by position or key
 - class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
 - class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
 - class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays
@@ -121,6 +122,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `value_of` (`repos._core.declared_sections`): ``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads sections named in data rather than declared (each still lists the sections it reads)
 - `entry_of` (`repos._core.declared_sections`): Entry ``entry`` of ``name`` as ``model``, as a declared :class:`OptionalValue` reads it: ``None`` where the section stops short of it
 - `declared_sections` (`repos._core.declared_sections`): Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional
+- `row_sections` (`repos._core.declared_sections`): ``owner``'s declared sections of rows, its bases' first
 - class `PlainValues` (`models._core.plain_values`): A list of plain values the game ships as one entry; built with :meth:`of`
 - class `Recorded` (`models._core.plain_values`): A list a coverage run records the reads of (`core/coverage/column_reads.py`): a plain-value model built from it is read through it, so a read of ``values[2]`` is a read of the game's column 2
 - class `Texts` (`models._core.plain_values`): A list of text the game ships as one entry (``ClassNames``)

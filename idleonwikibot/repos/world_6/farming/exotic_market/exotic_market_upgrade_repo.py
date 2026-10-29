@@ -17,6 +17,4 @@ class ExoticMarketUpgradeRepo(Repository[ExoticMarketUpgrade]):
 
     rows = Section(ExoticMarketUpgrade, "MarketExoticInfo")
     place = Place("Farming", "Exotic Market")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

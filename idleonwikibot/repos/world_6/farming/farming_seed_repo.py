@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class FarmingSeedRepo(Repository[FarmingSeed]):
     rows = Section(FarmingSeed, "SeedInfo")
     place = Place("Farming")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

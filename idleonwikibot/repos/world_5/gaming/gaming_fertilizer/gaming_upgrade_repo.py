@@ -13,6 +13,4 @@ from idleonwikibot.repos._core.places import Place
 class GamingUpgradeRepo(Repository[GamingUpgrade]):
     rows = Section(GamingUpgrade, "GamingUpgrades")
     place = Place("Gaming", "Gaming Fertilizer")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

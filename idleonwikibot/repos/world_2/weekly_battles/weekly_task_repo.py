@@ -11,6 +11,3 @@ from idleonwikibot.repos._core.places import Place
 class WeeklyTaskRepo(Repository[WeeklyTask]):
     rows = Section(WeeklyTask, "WeeklyTASK")
     place = Place("Weekly Battles")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

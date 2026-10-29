@@ -16,6 +16,3 @@ class DungeonJobRepo(Repository[DungeonJob]):
 
     rows = Section(DungeonJob, "Dungeon3Jobs", position="index")
     place = Place("Dungeons")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

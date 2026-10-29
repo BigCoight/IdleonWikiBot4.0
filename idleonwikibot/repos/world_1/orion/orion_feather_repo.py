@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class OrionFeatherRepo(Repository[OrionFeather]):
     rows = Section(OrionFeather, "Owlz")
     place = Place("Orion")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

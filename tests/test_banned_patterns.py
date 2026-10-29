@@ -123,7 +123,7 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "membership by hand",
         r"None if (\w+) is None else [^#]*\bin \1\b",
         ("repos/_core/membership.py",),
-        "`Membership` (repos/_core/membership.py): `Membership.of(keys)`, `membership`/`numbered_membership` for a "
+        "`Membership` (repos/_core/membership.py): `Membership.of(keys)`, `rando_list_names`/`rando_list_numbers` for a "
         "`RANDOlist` entry, then `holds(key)`/`lacks(key)`, unknown where the build has no such list",
     ),
     (
@@ -178,3 +178,18 @@ def test_from_entry_is_given_game_data() -> None:
         and node.args and isinstance(node.args[0], ast.Dict)
     ]
     assert not wrong, "a model built from a dict written in the call; use its constructor:\n" + "\n".join(wrong)
+
+
+def test_a_build_that_only_adds_its_rows_is_the_default() -> None:
+    """A repository whose build only adds its one declared section's rows writes no build: the base class adds
+    them (``row_key`` names the field they are keyed by)."""
+    wrong = [
+        f"{one.rel}:{node.lineno}"
+        for one in scan.scan(PACKAGE_ROOT)
+        if one.rel.startswith("repos/") and not one.rel.startswith("repos/_core/")
+        for node in ast.walk(ast.parse(one.path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.FunctionDef) and node.name == "build" and len(node.body) == 1
+        and isinstance(call := node.body[0], ast.Expr) and isinstance(call.value, ast.Call)
+        and isinstance(call.value.func, ast.Attribute) and call.value.func.attr == "add_rows"
+    ]
+    assert not wrong, "a build that only adds its rows; delete it (and set `row_key`):\n" + "\n".join(wrong)

@@ -18,6 +18,4 @@ class OccurrenceRepo(Repository[Occurrence]):
 
     rows = Section(Occurrence, "Occurrences")
     place = Place("The Caverns")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"

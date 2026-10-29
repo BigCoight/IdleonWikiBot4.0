@@ -11,6 +11,3 @@ from idleonwikibot.repos._core.places import Place
 class CoralReefUpgradeRepo(Repository[CoralReefUpgrade]):
     rows = Section(CoralReefUpgrade, "CoralReef")
     place = Place("Coral Reef")
-
-    def build(self) -> None:
-        self.add_rows(self.rows)

@@ -11,6 +11,4 @@ from idleonwikibot.repos._core.places import Place
 class CookingMealRepo(Repository[CookingMeal]):
     rows = Section(CookingMeal, "MealINFO")
     place = Place("Cooking", "Meals")
-
-    def build(self) -> None:
-        self.add_rows(self.rows, key="name")
+    row_key = "name"
