@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
     LORE_PAGE_READ,
@@ -125,7 +126,7 @@ def _with_reads(chapter: SpelunkingChapter, read: LorePageReadRecord) -> Spelunk
     tries: list[tuple[int, float]] = []
     for attempt in range(count):
         bonus = count - (attempt + int(read.tried_from_end))
-        chance = float(run_rule(str(rule.expression), (str(rule.input_),), (attempt,), {}))
+        chance = real(run_rule(str(rule.expression), (str(rule.input_),), (attempt,), {}))
         tries.append((bonus, chance))
     if fallback not in {bonus for bonus, _ in tries}:
         raise RuleRefused(f"the tries never reach bonus {fallback}")

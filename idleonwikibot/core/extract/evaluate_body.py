@@ -2,30 +2,32 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.errors import UnsupportedConstruct
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.values import HaxeMap
 
 
 class _Body:
     """Runs statement bodies against the scope."""
 
-    scope: dict[str, Any]
+    scope: dict[str, Evaluated]
 
     if TYPE_CHECKING:
 
-        def evaluate(self, node: Node) -> Any: ...
+        def evaluate(self, node: Node) -> Evaluated: ...
 
         def _unsupported(self, node: Node) -> UnsupportedConstruct: ...
 
         def _field(self, node: Node, name: str) -> Node: ...
 
 
-    def run_body(self, block: Node) -> Any:
+    def run_body(self, block: Node) -> Evaluated:
         """Execute a function body and return whatever it returns.
 
         Handles the declaration/assignment/return subset used by the ``new l()``
@@ -35,11 +37,11 @@ class _Body:
         """
         for statement in block.named_children:
             outcome = self._exec(statement)
-            if outcome is not _NO_RETURN:
+            if not isinstance(outcome, _NoReturn):
                 return outcome
         return None
 
-    def _exec(self, node: Node) -> Any:
+    def _exec(self, node: Node) -> Evaluated | _NoReturn:
         if node.type in {"variable_declaration", "lexical_declaration"}:
             for declarator in node.named_children:
                 if declarator.type != "variable_declarator":
@@ -80,7 +82,7 @@ class _Body:
         # A bare call, e.g. `G.addNewMonster("ForgeA", {...})`.
         self.evaluate(node)
 
-    def _assign(self, target: Node, value: Any) -> None:
+    def _assign(self, target: Node, value: Evaluated) -> None:
         if target.type == "identifier":
             self.scope[nodes.own_text(target)] = value
             return
@@ -97,7 +99,7 @@ class _Body:
                 container[str(key)] = value
                 return
             if isinstance(container, list):
-                index = int(key)
+                index = whole(key)
                 while len(container) <= index:
                     container.append(None)
                 container[index] = value

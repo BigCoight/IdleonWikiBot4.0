@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import whole
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
     MENAGERIE_DOUBLER_RULES,
@@ -53,14 +55,14 @@ def doubler_names(repo: AnyRepository, boosts: MenagerieBoostRepo) -> dict[str, 
             continue
         with new_account.recording(boundary=True) as lists:
             left.run(0, 0, bindings={"MenagerieStuff(...)": _zero})
-        asked: list[tuple[Any, Any]] = []
+        asked: list[tuple[Evaluated, Evaluated]] = []
 
-        def menagerie(name: Any, t: Any = 0, *_: Any, asked: list[tuple[Any, Any]] = asked) -> int:
-            asked.append((name, t))
+        def menagerie(*arguments: Evaluated, asked: list[tuple[Evaluated, Evaluated]] = asked) -> Evaluated:
+            asked.append((arguments[0], arguments[1] if len(arguments) > 1 else 0))
             return 0
 
         owned.run(0, 0, bindings={"MenagerieStuff(...)": menagerie, "Thingies(...)": _zero})
-        boost = next((int(t) for name, t in asked if name == BOOST), None)
+        boost = next((whole(t) for name, t in asked if name == BOOST), None)
         if boost in texts:
             name = spaced(_LEAD.sub("", texts[boost])).strip()
             found.update(dict.fromkeys(lists, name))

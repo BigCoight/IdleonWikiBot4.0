@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_5.sailing.sailing_rules import SAILING_RULES
 from idleonwikibot.models.world_5.sailing.sailing_ship_frame import SailingShipFrame
@@ -55,7 +56,7 @@ class SailingShipFrameFacts(Repository[SailingShipFrame]):
         """The least level drawing each frame, with the grid square and the unlock owned (1) or not (0)."""
         firsts: dict[int, int] = {}
         for level in LEVELS:
-            bindings = {"Boats": [[0, 0, 0, level, 0, 0]], "DNSM": {"h": {}}, GRID_SQUARE: square, UNLOCK: unlock}
+            bindings: dict[str, Evaluated] = {"Boats": [[0, 0, 0, level, 0, 0]], "DNSM": {"h": {}}, GRID_SQUARE: square, UNLOCK: unlock}
             frame = int(rule.run(0, 0, bindings=bindings, with_statements=True))
             firsts.setdefault(frame, level)
         return firsts

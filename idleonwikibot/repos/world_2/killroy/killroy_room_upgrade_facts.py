@@ -21,6 +21,7 @@ import math
 from collections.abc import Callable, Mapping
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.world_2.killroy.killroy_room_rules import (
     KILLROY_ROOM,
@@ -160,7 +161,7 @@ def _runs(unlock: Unlock, position: int) -> int:
     if unlock.always == position:
         return 0
     needed = run_rule(str(unlock.expression), (str(unlock.input_),), (position,), {})
-    return math.ceil(float(needed))
+    return math.ceil(real(needed))
 
 
 def _step(value: Callable[[float], float]) -> float | None:

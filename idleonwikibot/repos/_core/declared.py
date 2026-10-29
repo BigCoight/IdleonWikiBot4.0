@@ -25,7 +25,8 @@ from typing import ClassVar, Literal, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import Environment
-from idleonwikibot.core.logic.run_rule import MATH, RuleRefused
+from idleonwikibot.core.logic.rule_math import MATH
+from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts._core.rules import GameRule, RuleBranch, Rules
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.models._core.base import Model

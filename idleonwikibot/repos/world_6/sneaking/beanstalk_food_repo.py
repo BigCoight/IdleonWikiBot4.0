@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.plumbing.rules.log_rules import LOG_RULES
 from idleonwikibot.facts.world_6.sneaking.beanstalk_bonus import BEANSTALK_BONUS
@@ -45,12 +46,13 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
             if data is None:
                 self.version.problem(f"{BEANSTALK_BONUS.name}: the Beanstalk's food {item} is not a golden food")
                 continue
+            amount: float = data.amount
             bonuses = []
             for tier in TIERS:
                 stalk = [0] * len(found)
                 stalk[place] = tier
-                bindings = {
-                    "DNSM": {"h": {"GfoodBonus": 0, "GfoodBonusMULTI": 1, "GfoodMap": {"h": {"Amount": data.amount}}}},
+                bindings: dict[str, Evaluated] = {
+                    "DNSM": {"h": {"GfoodBonus": 0, "GfoodBonusMULTI": 1, "GfoodMap": {"h": {"Amount": amount}}}},
                     "Ninja": {104: stalk},
                     f"{LOG10}(...)": logs[LOG10].run,
                 }

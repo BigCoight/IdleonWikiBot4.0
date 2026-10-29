@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_5.gaming.msa_bonuses import MSA_BONUSES
@@ -34,7 +35,7 @@ class MsaBonusFacts(Repository[MsaBonus]):
             rule = bonus.expression
 
             def at(waves: int, rule: str = rule) -> float:
-                return float(run_rule(rule, bindings={WAVES: waves}))
+                return real(run_rule(rule, bindings={WAVES: waves}))
 
             try:
                 first = least_whole(lambda waves: at(waves) > 0, 0, FAR)

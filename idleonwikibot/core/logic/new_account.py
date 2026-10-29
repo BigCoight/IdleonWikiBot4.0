@@ -22,13 +22,14 @@ import copy
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import Any
+
+from idleonwikibot.core.extract.evaluated import Evaluated
 
 #: The side of a save grid a fresh account holds zeros in.
 GRID = 64
 
 
-def _zero(*_: Any) -> int:
+def _zero(*_: Evaluated) -> int:
     return 0
 
 
@@ -37,7 +38,7 @@ def _grid() -> list[list[int]]:
 
 
 #: A fresh account's value for each save read, by term name.
-NEW_ACCOUNT: dict[str, Any] = {
+NEW_ACCOUNT: dict[str, Evaluated] = {
     "Spelunk": _grid(),
     "Sushi": _grid(),
     # The upgrades a player has put a Menagerie doubler on: none yet.
@@ -55,7 +56,7 @@ NEW_ACCOUNT: dict[str, Any] = {
 }
 
 
-def value(term: str) -> tuple[bool, Any]:
+def value(term: str) -> tuple[bool, Evaluated]:
     """Whether the table holds ``term``, and a fresh copy of its value."""
     if term not in NEW_ACCOUNT:
         return False, None
@@ -63,7 +64,7 @@ def value(term: str) -> tuple[bool, Any]:
     return True, held if callable(held) else copy.deepcopy(held)
 
 
-def bindings(*terms: str) -> dict[str, Any]:
+def bindings(*terms: str) -> dict[str, Evaluated]:
     """``terms`` bound at a new account's value, for a caller that means one.
 
     Raises:

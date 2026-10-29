@@ -18,10 +18,13 @@ rebind the variable::
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping, Sequence
+
+from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
+from idleonwikibot.core.extract.game_values import Json
 
 
-class MapReserved:
+class MapReserved(HostValue):
     """Haxe's `__map_reserved`: an empty object every key of which is absent.
 
     Bound only for a bundle from the older exporter -- see
@@ -31,13 +34,13 @@ class MapReserved:
     __slots__ = ()
 
 
-class HaxeMap:
+class HaxeMap(HostValue):
     """A Haxe ``StringMap``: an object whose entries live on a ``.h`` dict."""
 
     __slots__ = ("h",)
 
     def __init__(self) -> None:
-        self.h: dict[str, Any] = {}
+        self.h: dict[str, Evaluated] = {}
 
     def __repr__(self) -> str:
         return f"HaxeMap({self.h!r})"
@@ -49,7 +52,7 @@ class HaxeMap:
         raise TypeError("HaxeMap is unhashable")
 
 
-def to_json(value: Any) -> Any:
+def to_json(value: Evaluated) -> Json:
     """Convert an evaluated value into something ``json.dump`` accepts.
 
     Haxe maps collapse to their backing dict, so a section that was built with
@@ -66,4 +69,24 @@ def to_json(value: Any) -> Any:
         # they appear. Emitting 1000 rather than 1000.0 keeps the JSON readable
         # and stops spurious diffs between versions.
         return int(value)
-    return value
+    if value is None or isinstance(value, int | float | str):
+        return value
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
+def json_of(value: Evaluated) -> Json:
+    """An evaluated value as JSON, each number as it was worked out (:func:`to_json` writes a whole float as
+    a whole number); a Haxe map is its backing dict.
+
+    Raises:
+        TypeError: For a stand-in or a call, which JSON cannot hold.
+    """
+    if value is None or isinstance(value, bool | int | float | str):
+        return value
+    if isinstance(value, HaxeMap):
+        return json_of(value.h)
+    if isinstance(value, Mapping):
+        return {str(key): json_of(item) for key, item in value.items()}
+    if isinstance(value, Sequence):
+        return [json_of(item) for item in value]
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

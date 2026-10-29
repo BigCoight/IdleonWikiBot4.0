@@ -19,8 +19,9 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
 from idleonwikibot.facts._core.rules import GameRule, RuleBranch
 from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
@@ -73,6 +74,11 @@ TIER_SEARCHED_TO = bot_parameter(10_000, why="a bound, step or probe of the bot'
 #: How a bonus is written in a reader's term, ``v``.
 BONUS_SYMBOL = "v"
 
+
+
+def _one(*_arguments: Evaluated) -> Evaluated:
+    """``RiftStuff(...)``: the rift's gate answered as open."""
+    return 1
 
 class _Counted(dict[int, float]):
     """``OptionsListAccount`` holding ``count`` in every slot, noting the slots read."""
@@ -170,8 +176,7 @@ def _tiers(fact: KillroyShopRecord, count: int) -> dict[int, tuple[int, str | No
         rule = _rule(f"RiftStuff.{key}", fact.tiers[key])
 
         def opens(value: int, rule: GameRule = rule, attribute: str = attribute, index: int = index) -> bool:
-            bindings: dict[str, Any] = {attribute: {index: value}}
-            bindings["RiftStuff(...)"] = lambda *_arguments: 1
+            bindings: dict[str, Evaluated] = {attribute: {index: value}, "RiftStuff(...)": _one}
             return rule.run(0, bindings=bindings) >= 1
 
         at = least_whole(opens, 0, TIER_SEARCHED_TO)
@@ -227,7 +232,7 @@ def _bonus(rule: GameRule, shown: Shown, fact: KillroyShopRecord, description: s
     slot = slots.pop()
     example = value(EXAMPLE_PURCHASES)
     term = str(shown.term)
-    printed = run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: example})
+    printed = real(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: example}))
     if abs(printed - example) <= 0.01:
         divisor = 1.0
     elif abs(printed - example / 100) <= 0.01:
@@ -316,7 +321,7 @@ def _reader(
     summed = str(record.sum_)
 
     def applied(bonus: float) -> float:
-        return float(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
+        return real(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
 
     is_bonus = all(math.isclose(applied(one), one) for one in (1.5, example))
     # A percent sum takes the bonus as a hundredth of itself; anything else takes

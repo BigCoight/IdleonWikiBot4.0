@@ -23,9 +23,9 @@ call's shape is a loud failure rather than silently missing items.
 from __future__ import annotations
 
 from functools import partial
-from typing import Any
 
 from idleonwikibot.core.extract.evaluate_values import Collector
+from idleonwikibot.core.extract.evaluated import Chained, Evaluated
 from idleonwikibot.core.extract.values import to_json
 
 # Engine methods that register one named definition each. Counts are from 2.35.
@@ -47,7 +47,7 @@ DIALOGUE_OPENER = "addDialogueFor"
 CHAIN_TERMINATORS = frozenset({"finishDialogue"})
 
 
-class Chain:
+class Chain(Chained):
     """One fluent chain, e.g. every dialogue line belonging to one NPC.
 
     Any method called on this object is recorded and returns the chain itself, so
@@ -55,19 +55,19 @@ class Chain:
     -- the line's kind is kept alongside its payload.
     """
 
-    def __init__(self, key: str, opener_args: list[Any]) -> None:
+    def __init__(self, key: str, opener_args: list[Evaluated]) -> None:
         self.key = key
         self.opener_args = [to_json(argument) for argument in opener_args]
-        self.links: list[dict[str, Any]] = []
+        self.links: list[dict[str, Evaluated]] = []
 
-    def js_call(self, method: str, args: list[Any]) -> Chain:
+    def js_call(self, method: str, args: list[Evaluated]) -> Chain:
         if method not in CHAIN_TERMINATORS:
             self.links.append(
                 {"kind": method, "args": [to_json(argument) for argument in args]}
             )
         return self
 
-    def as_json(self) -> list[dict[str, Any]]:
+    def as_json(self) -> list[dict[str, Evaluated]]:
         return self.links
 
 
@@ -94,10 +94,10 @@ class Registry:
     """Collects the definitions a section registers as it is evaluated."""
 
     def __init__(self) -> None:
-        self.entries: dict[str, Any] = {}
+        self.entries: dict[str, Evaluated] = {}
         self.chains: dict[str, Chain] = {}
 
-    def add(self, method: str, key: Any = None, value: Any = None, *rest: Any) -> None:
+    def add(self, method: str, key: Evaluated = None, value: Evaluated = None, *rest: Evaluated) -> None:
         """Record an ``addX(name, definition)`` call, tagged with what added it.
 
         Raises:
@@ -115,14 +115,14 @@ class Registry:
             entry[REGISTERED_BY] = registration_kind(method)
         self.entries[str(key)] = entry
 
-    def open_chain(self, key: Any = None, *rest: Any) -> Chain:
+    def open_chain(self, key: Evaluated = None, *rest: Evaluated) -> Chain:
         """Record a ``addDialogueFor(name, ...)`` call and return its chain."""
         chain = Chain(str(key), list(rest))
         self.chains[str(key)] = chain
         return chain
 
-    def as_json(self) -> dict[str, Any]:
-        result: dict[str, Any] = dict(self.entries)
+    def as_json(self) -> dict[str, Evaluated]:
+        result: dict[str, Evaluated] = dict(self.entries)
         for key, chain in self.chains.items():
             result[key] = chain.as_json()
         return result
@@ -148,7 +148,7 @@ def registry_collectors() -> tuple[Registry, dict[str, Collector]]:
     return registry, collectors
 
 
-def _ignore(*args: Any, **kwargs: Any) -> None:
+def _ignore(*args: Evaluated, **kwargs: Evaluated) -> None:
     """Collector for calls that hand data back to the engine and yield nothing."""
     return
 

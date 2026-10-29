@@ -93,7 +93,10 @@ def _run(expression: str, rules: Any, upgrades: GameValue, row: int, level: int)
         RuleRefused: The expression reads the station's state, or returns no number.
     """
     save = new_account.bindings("Sushi")["Sushi"]
-    save[LEVEL][row] = level
+    levels = save[LEVEL] if isinstance(save, list) else None
+    if not isinstance(levels, list):
+        raise RuleRefused("the new account's Sushi is not a grid of levels")
+    levels[row] = level
     bindings: dict[str, Any] = {
         "CustomLists": {"h": {SECTION: upgrades}},
         "Sushi": save,

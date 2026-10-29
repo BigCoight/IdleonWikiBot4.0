@@ -34,6 +34,7 @@ from typing import Any
 
 from tree_sitter import Node, Query, QueryCursor, QueryError
 
+from idleonwikibot.core.extract.arithmetic import added
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.evaluate_values import parse_number, unescape
@@ -707,7 +708,7 @@ class DrawEvaluator(Evaluator):
             raise self._unsupported(node)
         value = self.evaluate(target)
         addition = self.evaluate(self._field(node, "right"))
-        result = _js_string(value) + _js_string(addition) if isinstance(value, str) or isinstance(addition, str) else value + addition
+        result = _js_string(value) + _js_string(addition) if isinstance(value, str) or isinstance(addition, str) else added(value, addition)
         self._assign(target, result)
         return result
 

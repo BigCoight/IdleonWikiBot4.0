@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleBranch, RuleRefused
 from idleonwikibot.facts.world_4.breeding.pet_arena_rules import PET_ARENA_RULES
@@ -98,10 +100,10 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
 
 def _health(rule: RuleBranch, wave: int, cycle: int, rows: int, slots: list[int]) -> float:
     """The wave's enemies' health summed, at ``cycle``."""
-    bindings = {
+    bindings: dict[str, Evaluated] = {
         "this": {"_DN1": wave, "_DN2": cycle, "_GenINFO": {66: wave + cycle * rows}},
         "CustomLists": {"h": {"TerritoryINF": [None] * rows}},
     }
     return sum(
-        float(run_rule(rule.expression, rule.inputs, (slot,), bindings)) for slot in slots
+        real(run_rule(rule.expression, rule.inputs, (slot,), bindings)) for slot in slots
     )

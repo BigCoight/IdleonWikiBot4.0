@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.world_2.weekly_battles.weekly_shop_picks import WEEKLY_SHOP_PICKS
 from idleonwikibot.models.world_2.weekly_battles.weekly_shop_pick import WeeklyShopPick
@@ -32,7 +33,7 @@ class WeeklyShopPickFacts(Repository[WeeklyShopPick]):
                 counts: dict[int, int] = {}
                 try:
                     for seed in range(seeds):
-                        pick = int(run_rule(expression, bindings={SEED: seed, LEVEL: level}))
+                        pick = whole(run_rule(expression, bindings={SEED: seed, LEVEL: level}))
                         counts[pick] = counts.get(pick, 0) + 1
                 except (RuleRefused, ValueError) as error:
                     self.refused(f"{WEEKLY_SHOP_PICKS.name} {prefix}", error)

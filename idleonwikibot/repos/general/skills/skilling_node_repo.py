@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.general.skills.harvest_rules import HARVEST_RULES
 from idleonwikibot.models._core.plain_values import Figures
@@ -45,7 +46,7 @@ def _chance(rule: GameRule, defence: float) -> Callable[[int], float]:
 def _items(rule: GameRule, node: str, defence: float) -> Callable[[int], float]:
     found = DEFENCE.search(rule.expression)
     monsters, key = (found.group(1), found.group(2)) if found else ("s", "r")
-    bound = {**NO_BONUS, monsters: {"h": {node: {"h": {"Defence": defence}}}}, key: node}
+    bound: dict[str, Evaluated] = {**NO_BONUS, monsters: {"h": {node: {"h": {"Defence": defence}}}}, key: node}
     return lambda efficiency: rule.run(efficiency, bindings=bound)
 
 

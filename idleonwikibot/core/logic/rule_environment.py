@@ -29,6 +29,7 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import js_truthy
+from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
@@ -49,10 +50,9 @@ LISTS = "CustomLists"
 Path = tuple[int | str, ...]
 
 #: A value a rule reads or works out: what JSON holds, a save slot not yet read, or a block's answer.
-type GameValue = int | float | str | bool | None | list[GameValue] | dict[str, GameValue] | Fresh | Answer
+type GameValue = Evaluated
 
 #: A logic block answering every call of it (``MenagerieStuff(...)``), as the new-account table holds one.
-type Answer = Callable[..., GameValue]
 
 #: The attribute the one-time save updates count in; a load runs every update.
 AFTER_LOAD = "DoOnceREAL"
@@ -107,7 +107,7 @@ class Build:
 
 
 @dataclass(frozen=True, slots=True)
-class Fresh:
+class Fresh(HostValue):
     """A save attribute, or a slot path into one, not yet read: the profile answers it where it ends."""
 
     attribute: str

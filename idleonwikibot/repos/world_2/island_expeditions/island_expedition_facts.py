@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import string
-from typing import Any
+from collections.abc import Sequence
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.island_expeditions.island_expeditions import (
@@ -46,7 +48,7 @@ class IslandExpeditionFacts(Repository[IslandExpedition]):
                     index=index,
                     name=name,
                     description=descriptions[index],
-                    costs=[costs[index] for costs in by_unlocked],
+                    costs=[real(costs[index]) for costs in by_unlocked],
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"{ISLAND_EXPEDITIONS.name} island {index}: {error}")
@@ -54,15 +56,16 @@ class IslandExpeditionFacts(Repository[IslandExpedition]):
             self.add(str(index), row)
 
     @staticmethod
-    def _costs(rule: str, unlocked: int) -> list[Any]:
-        actor: dict[str, Any] = {"_DN2": 0, "_DN3": 0, "_DL1": [], "_GenINFO": {}}
-        bindings = {
+    def _costs(rule: str, unlocked: int) -> Sequence[Evaluated]:
+        info: dict[str, Evaluated] = {}
+        actor: dict[str, Evaluated] = {"_DN2": 0, "_DN3": 0, "_DL1": [], "_GenINFO": info}
+        bindings: dict[str, Evaluated] = {
             "this": actor,
             "OptionsListAccount": {169: "".join(LETTERS[:unlocked])},
             "Number2Letter": LETTERS,
         }
         run_rule(rule, bindings=bindings)
-        costs = actor["_GenINFO"].get("6")
+        costs = info.get("6")
         if not isinstance(costs, list):
             raise RuleRefused(f"the cost rule left _GenINFO[6] as {costs!r}")
         return costs

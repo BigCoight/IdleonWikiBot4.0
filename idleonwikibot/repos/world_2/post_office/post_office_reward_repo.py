@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real, whole
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.logic.run_statements import every_draw, run_statements
@@ -72,7 +73,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
 
         def offered(shipped: int) -> float:
             bindings = _bindings(lists, len(self.box_rows), box, shipped)
-            return float(run_rule(pick.offered, pick.inputs, (COMPLETE, box), bindings))
+            return real(run_rule(pick.offered, pick.inputs, (COMPLETE, box), bindings))
 
         def reaches(at: int) -> Callable[[int], bool]:
             return lambda shipped: offered(shipped) >= at
@@ -86,7 +87,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
 
         def picked(draw: Any) -> int:
             bindings = _bindings(lists, len(self.box_rows), box, everything, draw)
-            return int(run_statements(
+            return whole(run_statements(
                 pick.statements, pick.picked, pick.inputs, (COMPLETE, box), bindings))
 
         chances: dict[int, float] = {}

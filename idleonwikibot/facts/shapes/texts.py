@@ -13,6 +13,7 @@ from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.core.logic.run_rule import term_name
 from idleonwikibot.facts.shapes.holes import HoleRefused
@@ -27,8 +28,7 @@ class Folded(Around):
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> Json:
         try:
-            folded: Json = Evaluator().evaluate(syntax_of(node, root))
-            return folded
+            return json_of(Evaluator().evaluate(syntax_of(node, root)))
         except (UnsupportedConstruct, UnknownIdentifier, KeyError, IndexError, TypeError):
             return None
 

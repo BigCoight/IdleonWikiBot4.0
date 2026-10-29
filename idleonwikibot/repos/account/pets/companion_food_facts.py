@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.account.pets.companion_food import COMPANION_FOOD
@@ -44,8 +46,8 @@ class CompanionFoodFacts(Repository[CompanionFood]):
                 self.add(f"{banner}:{tier}", row)
 
     def _row(self, rules: dict[str, str], banner: str, option: int, slot: int, tier: int) -> CompanionFood:
-        screen = {"OptionsListAccount": {351: option}, f"{SCREEN}[{slot}]": tier}
-        cost = float(run_rule(rules["cost"], bindings=screen))
+        screen: dict[str, Evaluated] = {"OptionsListAccount": {351: option}, f"{SCREEN}[{slot}]": tier}
+        cost = real(run_rule(rules["cost"], bindings=screen))
         odds = str(run_rule(rules["odds"], bindings=screen))
         legacy = option == 1
         boxes = None

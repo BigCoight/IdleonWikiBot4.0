@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.world_1.colosseum.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.models.world_1.colosseum.colosseum_chest import ColosseumChest
@@ -33,9 +35,9 @@ class ColosseumChestRepo(Repository[ColosseumChest]):
         for number, (name, _arena) in enumerate(self.colosseums.items(), start=1):
             for kind in found.chests:
                 for order in range(int(kind.count)):
-                    bindings = {"CustomLists": lists, kind.colosseum: number, kind.counter: order}
+                    bindings: dict[str, Evaluated] = {"CustomLists": lists, kind.colosseum: number, kind.counter: order}
                     try:
-                        score = float(run_rule(kind.expression, bindings=bindings))
+                        score = real(run_rule(kind.expression, bindings=bindings))
                     except RuleRefused as error:
                         self.refused(f"{COLOSSEUM_CHESTS.name} {name} {kind.chest}", error)
                         break

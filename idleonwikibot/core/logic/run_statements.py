@@ -26,13 +26,14 @@ finished after :data:`MOST_STEPS` passes is refused rather than run on.
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.arithmetic import added
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_values import js_truthy
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import (
     FAMILY,
     RANDOM_CALLS,
@@ -62,11 +63,11 @@ class StatementRunner(RuleRunner):
             same terms thousands of times, and naming one walks its text.
     """
 
-    def __init__(self, bindings: Mapping[str, Any], names: dict[int, str | None]) -> None:
+    def __init__(self, bindings: Mapping[str, Evaluated], names: dict[int, str | None]) -> None:
         super().__init__(bindings)
         self._names = names
 
-    def _bound(self, node: Node) -> tuple[bool, Any]:
+    def _bound(self, node: Node) -> tuple[bool, Evaluated]:
         if node.id in self._names:
             name = self._names[node.id]
         else:
@@ -127,18 +128,18 @@ class StatementRunner(RuleRunner):
                 self.evaluate(step)
         raise RuleRefused(f"a loop ran {MOST_STEPS} passes without ending")
 
-    def _eval_update_expression(self, node: Node) -> Any:
+    def _eval_update_expression(self, node: Node) -> Evaluated:
         """``e++`` and ``--e``: the variable changed by one, the old or new value returned."""
         target = self._field(node, "argument")
         if target.type != "identifier":
             raise self._unsupported(node)
         name = nodes.own_text(target)
         old = self.evaluate(target)
-        new = old + (1 if "++" in nodes.own_text(node) else -1)
+        new = added(old, 1 if "++" in nodes.own_text(node) else -1)
         self.scope[name] = new
         return old if nodes.own_text(node).startswith(name) else new
 
-    def _eval_call_expression(self, node: Node) -> Any:
+    def _eval_call_expression(self, node: Node) -> Evaluated:
         callee = node.child_by_field_name("function")
         prop = callee.child_by_field_name("property") if callee is not None else None
         if prop is not None and nodes.own_text(prop) in RANDOM_CALLS:
@@ -159,16 +160,16 @@ def run_statements(
     statements: Sequence[str],
     expression: str,
     inputs: Sequence[str] = (),
-    arguments: Sequence[Any] = (),
-    bindings: Mapping[str, Any] | None = None,
-) -> Any:
+    arguments: Sequence[Evaluated] = (),
+    bindings: Mapping[str, Evaluated] | None = None,
+) -> Evaluated:
     """Run ``statements``, then return what ``expression`` reads.
 
     Raises:
         RuleRefused: If a term is unbound, a construct is not run, or a loop
             does not end.
     """
-    scope: dict[str, Any] = dict(bindings or {})
+    scope: dict[str, Evaluated] = dict(bindings or {})
     scope.update(zip(inputs, arguments, strict=False))
     _tree, block = parsed_statements(tuple(statements))
     _expression_tree, node = _parsed(expression)

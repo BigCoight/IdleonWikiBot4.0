@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.items.stack_cap import STACK_CAP
 from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
@@ -51,7 +52,7 @@ class SpelunkingPageReadFacts(Repository[PageReadLevels]):
 
         def levels(stack: int, draw: float) -> float:
             bindings = {**LOGS, "Spelunk(...)": lambda *_: 0, "random.randomFloat()": draw}
-            return float(run_rule(rule.expression, tuple(rule.inputs), (stack, 0), bindings, ()))
+            return real(run_rule(rule.expression, tuple(rule.inputs), (stack, 0), bindings, ()))
 
         try:
             cap = int(caps[CAP].run())

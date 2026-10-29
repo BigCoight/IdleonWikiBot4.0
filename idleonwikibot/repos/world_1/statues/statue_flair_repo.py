@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_6.royal_guardian_rules import ROYAL_GUARDIAN_RULES
@@ -61,7 +62,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
         bonus = rules["SF_bonus"]
         try:
             dropped = {
-                int(run_rule(str(screen.marble_drop), bindings={"CurrentMap": one.map_id}))
+                whole(run_rule(str(screen.marble_drop), bindings={"CurrentMap": one.map_id}))
                 for one in self.outposts.as_list
                 if one.world_reached
             }

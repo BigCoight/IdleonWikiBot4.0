@@ -31,6 +31,7 @@ import re
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.wiki.source import Source
@@ -147,7 +148,7 @@ def _given(cards: CardRepo, item: str, rules: dict[str, float], total: float) ->
     for rule, chance in rules.items():
         names = set(NAME.findall(rule))
         try:
-            amount = (float(run_rule(rule, bindings={names.pop(): float(card.tier_requirement)}))
+            amount = (real(run_rule(rule, bindings={names.pop(): float(card.tier_requirement)}))
                       if names and card is not None and len(names) == 1 else float(rule))
         except ValueError:
             amount = None

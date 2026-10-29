@@ -20,7 +20,7 @@ failure rather than silently missing data.
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Callable
 
 from tree_sitter import Node
 
@@ -34,6 +34,7 @@ from idleonwikibot.core.extract.evaluate_values import (
     parse_number,
     unescape,
 )
+from idleonwikibot.core.extract.evaluated import Evaluated
 
 
 def _snippet(node: Node, limit: int = 160) -> str:
@@ -53,11 +54,11 @@ class Evaluator(_Operators, _Calls, _Body):
 
     def __init__(
         self,
-        scope: dict[str, Any] | None = None,
+        scope: dict[str, Evaluated] | None = None,
         collectors: dict[str, Collector] | None = None,
         section: str | None = None,
     ) -> None:
-        self.scope: dict[str, Any] = scope if scope is not None else {}
+        self.scope: dict[str, Evaluated] = scope if scope is not None else {}
         self.collectors: dict[str, Collector] = collectors or {}
         self.section = section
 
@@ -65,7 +66,7 @@ class Evaluator(_Operators, _Calls, _Body):
     # Expressions
     # ------------------------------------------------------------------
 
-    def evaluate(self, node: Node) -> Any:
+    def evaluate(self, node: Node) -> Evaluated:
         """One parse node, evaluated by the handler named after its type.
 
         Dispatch is by attribute lookup rather than a table, so adding support
@@ -76,7 +77,7 @@ class Evaluator(_Operators, _Calls, _Body):
                 a snippet and the offset. Never returns a partial value: a
                 section that half-evaluated would be recorded as data.
         """
-        handler = getattr(self, f"_eval_{node.type}", None)
+        handler: Callable[[Node], Evaluated] | None = getattr(self, f"_eval_{node.type}", None)
         if handler is None:
             raise UnsupportedConstruct(
                 node.type, _snippet(node), node.start_byte, self.section
@@ -105,11 +106,11 @@ class Evaluator(_Operators, _Calls, _Body):
             raise self._unsupported(node)
         return child
 
-    def _eval_array(self, node: Node) -> list[Any]:
+    def _eval_array(self, node: Node) -> list[Evaluated]:
         return [self.evaluate(child) for child in node.named_children]
 
-    def _eval_object(self, node: Node) -> dict[str, Any]:
-        result: dict[str, Any] = {}
+    def _eval_object(self, node: Node) -> dict[str, Evaluated]:
+        result: dict[str, Evaluated] = {}
         for pair in node.named_children:
             if pair.type != "pair":
                 raise self._unsupported(pair)
@@ -153,11 +154,11 @@ class Evaluator(_Operators, _Calls, _Body):
     def _eval_undefined(self, node: Node) -> None:
         return None
 
-    def _eval_parenthesized_expression(self, node: Node) -> Any:
+    def _eval_parenthesized_expression(self, node: Node) -> Evaluated:
         return self.evaluate(node.named_children[0])
 
 
-    def _eval_identifier(self, node: Node) -> Any:
+    def _eval_identifier(self, node: Node) -> Evaluated:
         name = nodes.own_text(node)
         if name in self.scope:
             return self.scope[name]
