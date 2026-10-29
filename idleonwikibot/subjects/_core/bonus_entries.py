@@ -154,12 +154,12 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         held = _field(row, system.marks, bonus.slot) if system.marks else None
         if isinstance(held, dict):
             drawn_marks = {mark: one_mark for mark, one in held.items()
-                           if isinstance(one, dict) and (one_mark := _published(LevelCurve.model_validate(one)))}
+                           if isinstance(one, dict) and (one_mark := _published(LevelCurve.from_entry(one)))}
             if drawn_marks:
                 entry["marks"] = drawn_marks
         dollar = _field(row, system.dollar, bonus.slot) if system.dollar else None
         if isinstance(dollar, dict) and "kind" in dollar:
-            drawn_dollar = _published(LevelCurve.model_validate(dollar))
+            drawn_dollar = _published(LevelCurve.from_entry(dollar))
             if drawn_dollar is not None:
                 entry["dollarCurve"] = drawn_dollar
         entry.update({mark: one.published() for mark, one in fill_curves(source, bonus.repository, row,

@@ -1001,5 +1001,3 @@
 "core/store/npcs.py" = 1
 "core/wiki/changelog_page/cells.py" = 1
 "core/wiki/row.py" = 1
-"subjects/_core/bonus_curves.py" = 1
-"subjects/_core/bonus_entries.py" = 2

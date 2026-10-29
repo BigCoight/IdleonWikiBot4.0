@@ -88,7 +88,7 @@ def row_curve(system: System, row: dict[str, Any], slot: int | None,
     found = _field(row, path, slot)
     # The repository's own curve for the row (``BonusCurved.bonus_curve``).
     if isinstance(found, dict) and "kind" in found:
-        held = fitted_curve(LevelCurve.model_validate(found))
+        held = fitted_curve(LevelCurve.from_entry(found))
         if held is not None and _counter(system, row, slot) != "level":
             held = held.model_copy(update={"counter": _counter(system, row, slot)})
         if held is not None and system.offset:
