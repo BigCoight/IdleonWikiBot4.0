@@ -67,7 +67,7 @@ class MonsterRepo(Repository[Monster]):
                 field: entry[game] for game, field in FIELDS.items() if game in entry
             }
             try:
-                monster = Monster.model_validate(
+                monster = Monster.from_entry(
                     {
                         "internal_name": key,
                         **values,

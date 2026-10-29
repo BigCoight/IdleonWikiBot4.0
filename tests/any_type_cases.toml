@@ -3593,7 +3593,7 @@
 
 ["idleonwikibot/repos/enemies/monster_repo.py"]
 "explicit-any" = 1
-"misc" = 2
+"misc" = 1
 
 ["idleonwikibot/repos/events/birthday_card_repo.py"]
 "misc" = 1
