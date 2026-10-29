@@ -95,3 +95,10 @@ The pydantic mypy plugin is on: a model class holds no `Any` and is built with i
 protocol over `items()`), so a lambda over a repository's rows reads that model's fields. A table whose
 rows a subject method makes (`rows="method"`; 316 tables in 144 subject files) holds `PageRow`
 (`Model | Mapping[str, Json]`) for now; typing those methods' rows is filed as a task of its own.
+
+## Archived artefacts (the maintainer, 2026-10-30)
+
+`ArchivedVersion` reads each artefact as a typed model, not `Json` narrowed by its callers: the manifest's
+sections as `ManifestSections` (a field optional where an old capture lacks it), the rules as rule
+records, the assets manifest as asset records, the data export by repository name. `core/store/` is not a
+home of raw JSON reads.
