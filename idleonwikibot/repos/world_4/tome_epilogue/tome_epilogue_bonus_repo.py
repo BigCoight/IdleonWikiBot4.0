@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.tome_epilogue.tome_epilogue_bonus import (
     TomeEpilogueBonus,
 )
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import is_placeholder, section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -29,18 +31,20 @@ class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):
     """
 
     sections = ("Spelunky",)
+    bonus_texts = OptionalValue(Texts, "Spelunky", entry=TEXTS)
+    bonus_numbers = OptionalValue(Texts, "Spelunky", entry=NUMBERS)
     place = Place("Tome Epilogue")
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= NUMBERS:
+        held_texts, held_numbers = self.bonus_texts, self.bonus_numbers
+        if held_texts is None or held_numbers is None:
             self.version.problem(
-                f"Spelunky has {len(section)} entries; the Tome epilogue bonuses "
+                f"Spelunky has no entry {NUMBERS}; the Tome epilogue bonuses "
                 f"were at {TEXTS} and {NUMBERS}. The list's layout may have changed."
             )
             return
 
-        texts, numbers = section[TEXTS], section[NUMBERS]
+        texts, numbers = held_texts.values, held_numbers.values
         if len(texts) != len(numbers):
             self.version.problem(
                 f"Spelunky[{TEXTS}] holds {len(texts)} bonuses and [{NUMBERS}] "

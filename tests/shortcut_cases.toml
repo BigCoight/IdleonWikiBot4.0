@@ -1401,42 +1401,6 @@
 ["raw sections"."repos/world_1/forge/forge_material_repo.py"]
 "raw section" = 2
 
-["raw sections"."repos/world_4/breeding/breeding_infinite_territory_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/breeding/breeding_pet_stat_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/breeding/breeding_territory_fight_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/breeding/pet_arena/breeding_arena_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/laboratory/lab_bonus_repo.py"]
-"raw section" = 2
-
-["raw sections"."repos/world_4/laboratory/lab_chips/lab_chip_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/laboratory/lab_jewels/lab_jewel_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/rift/rift_bonus_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/rift/rift_level_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/rift/rift_monster_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/rift/rift_task_repo.py"]
-"raw section" = 1
-
-["raw sections"."repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py"]
-"raw section" = 1
-
 ["raw sections"."repos/world_5/divinity/divinity_god_repo.py"]
 "raw section" = 1
 

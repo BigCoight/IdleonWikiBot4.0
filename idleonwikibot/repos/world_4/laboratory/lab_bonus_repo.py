@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.laboratory.lab_bonus import LabBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: A lab bonus row is this wide. `NinjaInfo` holds rows of many widths, and this
@@ -25,16 +25,17 @@ class LabBonusRepo(Repository[LabBonus]):
     moves the day the game adds a row.
     """
 
-    sections = ("LabMainBonus", "NinjaInfo")
+    bonuses = Section(Texts, "LabMainBonus")
+    ninja = Section(Texts, "NinjaInfo")
     columns_from = "LabMainBonus"
     place = Place("Laboratory")
 
     def build(self) -> None:
-        rows = list(self.section("LabMainBonus"))
+        rows = [one.values for one in self.bonuses.values()]
         highest = max((_number(row) for row in rows), default=-1)
         extra = [
             row
-            for row in self.section("NinjaInfo")
+            for row in (one.values for one in self.ninja.values())
             if len(row) == LAB_WIDTH and _number(row) > highest
         ]
         if not extra:
@@ -51,9 +52,9 @@ class LabBonusRepo(Repository[LabBonus]):
             self.add(str(bonus.name), bonus)
 
 
-def _number(row: Any) -> int:
+def _number(row: list[str]) -> int:
     """A row's first column as a number, or -1 where it is not one."""
     try:
-        return int(str(row[0]))
+        return int(row[0])
     except (IndexError, ValueError):
         return -1

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.rift.rift_monster import RiftMonster
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -30,18 +30,17 @@ class RiftMonsterRepo(Repository[RiftMonster]):
     """
 
     sections = ("RiftStuff",)
+    monster_names = OptionalValue(Texts, "RiftStuff", entry=MONSTERS)
+    hue_values = OptionalValue(Texts, "RiftStuff", entry=HUES)
     place = Place("Rift")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
-        lists: Any = self.section()
-        if len(lists) <= HUES:
-            self.version.problem(
-                f"RiftStuff holds {len(lists)} list(s); the ladder is lists "
-                f"{MONSTERS} and {HUES}"
-            )
+        held_monsters, held_hues = self.monster_names, self.hue_values
+        if held_monsters is None or held_hues is None:
+            self.version.problem(f"RiftStuff has no list {HUES}; the ladder is lists {MONSTERS} and {HUES}")
             return
-        monsters, hues = lists[MONSTERS], lists[HUES]
+        monsters, hues = held_monsters.values, held_hues.values
         if len(monsters) != len(hues):
             self.version.problem(
                 f"RiftStuff has {len(monsters)} rift monster(s) against "
@@ -51,7 +50,7 @@ class RiftMonsterRepo(Repository[RiftMonster]):
         seen: set[str] = set()
         for index, monster in enumerate(monsters):
             key = str(monster)
-            rung = RiftMonster(index=index, monster=key, hue=hues[index])
+            rung = RiftMonster.model_validate({"index": index, "monster": key, "hue": hues[index]})
             if key in seen:
                 self.append_named(key, rung)
                 continue

@@ -4332,22 +4332,16 @@
 "misc" = 2
 
 ["idleonwikibot/repos/world_4/breeding/breeding_infinite_territory_repo.py"]
-"misc" = 11
-
-["idleonwikibot/repos/world_4/breeding/breeding_pet_stat_repo.py"]
-"misc" = 11
+"misc" = 5
 
 ["idleonwikibot/repos/world_4/breeding/breeding_shiny_level_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_4/breeding/breeding_territory_fight_repo.py"]
-"misc" = 10
+"misc" = 1
 
 ["idleonwikibot/repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
 "misc" = 3
-
-["idleonwikibot/repos/world_4/breeding/pet_arena/breeding_arena_bonus_repo.py"]
-"misc" = 6
 
 ["idleonwikibot/repos/world_4/cooking/cooking_meal_level_cost_repo.py"]
 "explicit-any" = 4
@@ -4360,40 +4354,27 @@
 ["idleonwikibot/repos/world_4/cooking/cooking_ribbon_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/world_4/laboratory/lab_bonus_repo.py"]
-"explicit-any" = 1
-"misc" = 16
-
 ["idleonwikibot/repos/world_4/laboratory/lab_chips/lab_chip_repo.py"]
-"misc" = 13
-
-["idleonwikibot/repos/world_4/laboratory/lab_jewels/lab_jewel_repo.py"]
-"misc" = 6
-
-["idleonwikibot/repos/world_4/rift/rift_bonus_repo.py"]
-"explicit-any" = 1
-"misc" = 8
+"misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/rift_construct_mastery_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/rift_level_repo.py"]
-"explicit-any" = 2
-"misc" = 21
+"explicit-any" = 1
+"misc" = 4
 
 ["idleonwikibot/repos/world_4/rift/rift_monster_repo.py"]
-"explicit-any" = 1
-"misc" = 12
+"misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/rift_task_repo.py"]
-"explicit-any" = 1
-"misc" = 18
+"misc" = 1
 
 ["idleonwikibot/repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/world_4/tome_epilogue/tome_epilogue_bonus_repo.py"]
-"misc" = 12
+"misc" = 1
 
 ["idleonwikibot/repos/world_5/divinity/divinity_god_repo.py"]
 "misc" = 6

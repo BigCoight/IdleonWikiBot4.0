@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleBranch, RuleRefused
 from idleonwikibot.facts.world_4.breeding.pet_arena_rules import PET_ARENA_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.breeding.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )
@@ -14,6 +15,7 @@ from idleonwikibot.models.world_4.breeding.breeding_territory_enemy import (
 )
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: The column after the five enemy groups.
@@ -48,12 +50,12 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
     arena's, which the Menagerie unlocks.
     """
 
-    sections = ("TerritoryINF",)
+    waves = Section(Texts, "TerritoryINF")
     columns_from = "TerritoryINF"
     place = Place("Breeding")
 
     def build(self) -> None:
-        rows = self.section("TerritoryINF")
+        rows = [one.values for one in self.waves.values()]
         found = self.fact(PET_ARENA_RULES)
         rule = found.rules.health if found is not None else None
         hard = found.rules.hard_health if found is not None else None
@@ -75,12 +77,12 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     if hard is not None
                     else []
                 )
-                wave = BreedingInfiniteTerritory(
-                    enemies=[enemy for _, enemy in slots],
-                    unread_column_20=row[X1],
-                    hp_by_cycle=health,
-                    hp_hard_by_cycle=hard_health,
-                )
+                wave = BreedingInfiniteTerritory.model_validate({
+                    "enemies": [enemy for _, enemy in slots],
+                    "unread_column_20": row[X1],
+                    "hp_by_cycle": health,
+                    "hp_hard_by_cycle": hard_health,
+                })
             except RuleRefused as error:
                 self.refused(f"{PET_ARENA_RULES.name}", error)
                 return

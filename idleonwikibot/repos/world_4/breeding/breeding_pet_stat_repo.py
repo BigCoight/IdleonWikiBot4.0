@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.breeding.breeding_pet_stat import BreedingPetStat
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
@@ -26,17 +28,18 @@ class BreedingPetStatRepo(Repository[BreedingPetStat]):
     it is left unread and asked about rather than forced into this model.
     """
 
-    sections = ("PetStats",)
+    worlds = GroupedSection(Texts, "PetStats")
     place = Place("Breeding")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
         divisors = listed(self, DIVISORS) or []
-        groups = self.section()
-        for world, rows in enumerate(groups[:WORLD_GROUPS]):
-            for position, row in enumerate(rows):
+        groups = self.worlds
+        for group in groups[:WORLD_GROUPS]:
+            world = group.position
+            for position, row in group.rows.items():
                 try:
-                    pet = BreedingPetStat.from_row(row, world=world)
+                    pet = BreedingPetStat.from_row(row.values, world=world)
                     order = int(pet.unlock_order)
                     if 0 <= order < len(divisors):
                         pet.breed_chance_divisor = float(divisors[order])
@@ -51,7 +54,7 @@ class BreedingPetStatRepo(Repository[BreedingPetStat]):
         if extra > 0:
             self.version.problem(
                 f"PetStats holds {extra} group(s) past the {WORLD_GROUPS} worlds "
-                f"-- {sum(len(g) for g in groups[WORLD_GROUPS:])} row(s) of a "
+                f"-- {sum(len(g.rows) for g in groups[WORLD_GROUPS:])} row(s) of a "
                 f"different width, left unread. See "
                 f"reports/questions-for-the-developer.md."
             )

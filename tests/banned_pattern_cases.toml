@@ -895,11 +895,7 @@
 "repos/world_3/construction/refinery_salt_rank_repo.py" = 4
 "repos/world_4/cooking/cooking_meal_level_cost_repo.py" = 5
 "repos/world_4/cooking/cooking_recipe_repo.py" = 2
-"repos/world_4/laboratory/lab_bonus_repo.py" = 2
-"repos/world_4/rift/rift_bonus_repo.py" = 2
-"repos/world_4/rift/rift_level_repo.py" = 3
-"repos/world_4/rift/rift_monster_repo.py" = 2
-"repos/world_4/rift/rift_task_repo.py" = 2
+"repos/world_4/rift/rift_level_repo.py" = 2
 "repos/world_5/divinity/divinity_offering_cost_repo.py" = 3
 "repos/world_5/gaming/gaming_fertilizer/gaming_fertilizer_repo.py" = 3
 "repos/world_5/gaming/gaming_mutation_repo.py" = 2
