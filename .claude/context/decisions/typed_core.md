@@ -44,8 +44,11 @@ RoyalArmoryRules, JadeEmporiumUpgrade.
 
 A model built at runtime (`create_model`) is invisible to the type checker, so each Combined
 declares its row beside it: `class GuildBonusRow(GuildBonusModel)` with the joined fields written out,
-`class GuildBonus(Combined[GuildBonusRow])` with `row = GuildBonusRow` (mypy checks the two agree; the
-runtime keeps the class name the export already used). The row is built by
+`class GuildBonus(Combined[GuildBonusRow])`, the row named once, under the class name the export
+already used. `Combined.row()` reads it from the base, checked when the class is made, through one
+listed `cast`: the type checker cannot follow a class read from a base. Rejected: a second
+`row = GuildBonusRow` (the name written twice) and a row nested in its Combined (named in quotes in
+the base list). The row is built by
 `row.model_validate(JoinedParts(...), from_attributes=True)`: pydantic reads the primary and joined
 rows through the view and checks each value against the row's declared type. The one read of a field
 by a name held in data, of a field's declared type and of a class's attributes (a model's `Meta`) is `models/_core/field_reads.py`, listed;
