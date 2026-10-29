@@ -36,7 +36,7 @@ class PenPalsBonusRepo(Repository[PenPalsBonus]):
             return
         for index, amount in enumerate(amounts):
             try:
-                bonus = PenPalsBonus.model_validate(
+                bonus = PenPalsBonus.from_entry(
                     {"index": index, "score": SCORE_STEP * (index + 1), "amount": amount}
                 )
             except ValueError as error:
