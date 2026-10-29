@@ -15,8 +15,16 @@ from idleonwikibot.repos.world_3.construction.refinery_rules_repo import Refiner
 KEY = "construction"
 
 
-class ConstructionRules(Combined[ConstructionRulesModel]):
+class ConstructionRulesRow(ConstructionRulesModel):
+    """A ConstructionRules row joined with RefineryRulesRepo."""
+
+    power_caps: list[float] | None = None
+
+
+class ConstructionRules(Combined[ConstructionRulesRow]):
     """Construction's constants: cog shelves and builds, and the refinery's power caps. One row, under the primary's key."""
+
+    row = ConstructionRulesRow
 
     primary = ConstructionRulesRepo
     joins = (Join(RefineryRulesRepo, key=KEY),)

@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.repos._core.combined import (
     Combined,
     Join,
@@ -38,7 +39,7 @@ def test_the_sources_are_registered_and_get_no_changelog_page() -> None:
 
 
 def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources() -> None:
-    capture = {
+    capture: dict[str, Json] = {
         key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}, "Bonus 1": {"effect": "+{% Size"}},
         key_of("ArcadeBonusCostRepo"): {"0": {"index": 0, "costToMax": 10, "costToMaxReduced": 6}},
     }
@@ -50,16 +51,18 @@ def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources
 
 
 def test_a_field_two_sources_hold_is_refused() -> None:
+    from idleonwikibot.models.world_2.arcade.arcade_bonus_cost import ArcadeBonusCost
     from idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo import (
         ArcadeBonusCostRepo,
     )
-    from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 
-    with pytest.raises(TypeError, match="index is also held"):
-        type("Clash", (Combined,), {"primary": ArcadeBonusCostRepo, "joins": (Join(ArcadeBonusCostRepo),),
-                                    "__module__": ArcadeBonusRepo.__module__})
+    with pytest.raises(TypeError, match="which ArcadeBonusCostRepo also holds"):
+        class _Clash(Combined[ArcadeBonusCost]):
+            row = ArcadeBonusCost
+            primary = ArcadeBonusCostRepo
+            joins = (Join(ArcadeBonusCostRepo),)
 
 
 def test_a_source_the_capture_predates_adds_no_fields() -> None:
-    capture = {key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}}}
+    capture: dict[str, Json] = {key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}}}
     assert recompose(capture, (ArcadeBonus,))[key_of("ArcadeBonus")] == {"Bonus 0": {"effect": "+{ Base Damage"}}

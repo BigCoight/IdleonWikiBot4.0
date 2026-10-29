@@ -45,6 +45,12 @@ python_version = "3.13"
 strict = true
 warn_unreachable = true
 files = ["idleonwikibot", "tests"]
+# Models typed from their fields: a model class holds no Any, and a model is built with its fields' types.
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_typed = true
+init_forbid_extra = true
 
 # tree-sitter's generated language bindings ship no stubs.
 [[tool.mypy.overrides]]

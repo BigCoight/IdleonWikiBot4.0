@@ -2144,6 +2144,9 @@
 ["idleonwikibot/models/_core/formula.py"]
 "misc" = 3
 
+["idleonwikibot/models/_core/joined_parts.py"]
+"misc" = 14
+
 ["idleonwikibot/models/_core/max_level_rules.py"]
 "explicit-any" = 8
 
@@ -3384,9 +3387,6 @@
 ["idleonwikibot/models/world_6/orblet_market/orblet_market_price.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_6/royal_armory/armory_fills.py"]
-"explicit-any" = 6
-
 ["idleonwikibot/models/world_6/royal_armory/outpost_command_rank.py"]
 "explicit-any" = 1
 
@@ -3412,9 +3412,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_6/sneaking/jade_emporium/jade_emporium_slot.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_6/sneaking/jade_emporium/jade_emporium_upgrade.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_6/sneaking/sneaking_floor.py"]
@@ -3648,10 +3645,6 @@
 ["idleonwikibot/repos/_core/bonusmap/base.py"]
 "explicit-any" = 2
 "misc" = 16
-
-["idleonwikibot/repos/_core/combined.py"]
-"explicit-any" = 15
-"misc" = 119
 
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 7
@@ -4981,14 +4974,8 @@
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_promotion_repo.py"]
 "misc" = 7
 
-["idleonwikibot/repos/world_7/the_clamworks/clamworks_scurge_upgrade.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
 "misc" = 10
-
-["idleonwikibot/repos/world_7/the_clamworks/clamworks_upgrade.py"]
-"misc" = 1
 
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_upgrade_repo.py"]
 "misc" = 12

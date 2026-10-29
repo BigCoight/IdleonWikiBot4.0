@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
     JadeEmporiumUpgrade as JadeEmporiumUpgradeModel,
 )
@@ -14,8 +15,21 @@ from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_re
 )
 
 
-class JadeEmporiumUpgrade(Combined[JadeEmporiumUpgradeModel]):
+class JadeEmporiumUpgradeRow(JadeEmporiumUpgradeModel):
+    """A JadeEmporiumUpgrade row joined with JadeEmporiumOrderRepo."""
+
+    position: Count | None = None
+    price: Numeric | None = None
+
+    class Meta(JadeEmporiumUpgradeModel.Meta):
+        hide = ("image_id", "position")
+        show = ()
+
+
+class JadeEmporiumUpgrade(Combined[JadeEmporiumUpgradeRow]):
     """Each Jade Emporium upgrade with its place in the shop and that place's price."""
+
+    row = JadeEmporiumUpgradeRow
 
     primary = JadeEmporiumUpgradeRepo
     joins = (Join(JadeEmporiumOrderRepo, by="upgrade", drop=("upgrade_index", "upgrade")),)

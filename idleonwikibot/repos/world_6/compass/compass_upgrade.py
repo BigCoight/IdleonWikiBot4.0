@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_6.compass.compass_upgrade import (
     CompassUpgrade as CompassUpgradeModel,
 )
@@ -12,8 +13,19 @@ from idleonwikibot.repos.world_6.compass.compass_upgrade_fill_repo import (
 from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import CompassUpgradeRepo
 
 
-class CompassUpgrade(Combined[CompassUpgradeModel]):
+class CompassUpgradeRow(CompassUpgradeModel):
+    """A CompassUpgrade row joined with CompassUpgradeFillRepo."""
+
+    bonus: LevelCurve | None = None
+    dollar: LevelCurve | None = None
+    dollar_reads_save: bool | None = None
+    shows: str | None = None
+
+
+class CompassUpgrade(Combined[CompassUpgradeRow]):
     """Each compass upgrade with what its screen fills in."""
+
+    row = CompassUpgradeRow
 
     primary = CompassUpgradeRepo
     joins = (Join(CompassUpgradeFillRepo, to="position", drop=("index",)),)
