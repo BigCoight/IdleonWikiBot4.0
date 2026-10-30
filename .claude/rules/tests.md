@@ -9,7 +9,7 @@ paths:
 
 **Before writing a helper:** search `docs/library.md` (every shared function by need). A copy of one fails `tests/test_banned_patterns.py`, `tests/test_identical_functions.py` or `tests/test_package_habits.py`, each naming the helper to use.
 
-**Check:** run the touched test files only, in the background while the next piece is worked on, never after each small edit (`-n auto` only for many files); a fresh worktree has no `generated/`, so about nine failures there are missing data, not the change.
+**Check:** `python -m idleonwikibot check` runs the test files that import a changed module (the import graph), never a grep across the repository for tests; in the background while the next piece is worked on, never after each small edit (`-n auto` only for many files); a fresh worktree has no `generated/`, so about nine failures there are missing data, not the change.
 
 - No test names a build number; no expected value follows a patch.
 - A fixture is written once in `conftest.py`, not per file.

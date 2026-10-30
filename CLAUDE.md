@@ -37,6 +37,10 @@ Before writing a helper, search `docs/library.md` (every shared function by need
 - Nothing is written to the wiki, run on a schedule, or started automatically without the maintainer's go, each time.
 - Nothing shipped (code, comments, docs, wiki text, edit summaries) names a task, a decision number or an assistant.
 
+## A task
+
+A session told `Do task W<n>, go.` reads `.claude/WORKER.md` (the standing rules for every task) and then its brief, `.claude/tasks/W<n>-*.md`, before anything else.
+
 ## Where the rest is
 
 - Area rules: `.claude/rules/` (`facts`, `subjects`, `repositories`, `wiki`, `tests`), each opening with its seam.
