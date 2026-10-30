@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.core.logic.rule_environment import (
@@ -99,8 +100,8 @@ class TestReads:
 
     def test_a_page_input_the_rule_does_not_read_refuses_the_fact(self) -> None:
         wrong = rules_fact("test_wrong", "Shop", ("Scene",), "x", page_inputs={"Scene": {"L": "Shop[9]"}}, place=Place("Rules"))
-        got, failed = read_facts(parse(BUNDLE), BUNDLE, (wrong,))
-        assert not got and "no longer reads its page input Shop[9]" in failed[wrong.name]
+        with pytest.raises(AssertionError, match=r"no longer reads its page input Shop\[9\]"):
+            _read(wrong)
 
     def test_the_value_after_a_load_is_the_last_update(self) -> None:
         assert _read(ONE_TIME_UPDATES)[ONE_TIME_UPDATES.name] == {"after_load": 395.1}
@@ -220,14 +221,24 @@ def test_a_combined_row_holds_a_priced_rule_as_one_column(tmp_build: Callable[..
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     row = Loader(version).get(ShopRow).get("1")
     assert row is not None
-    assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L"}
+    assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L",
+                                         "named": None}
+
+
+def _at(value: Json, *path: str) -> Json:
+    """The value at ``path`` down a page's nested objects."""
+    for key in path:
+        assert isinstance(value, dict), key
+        value = value[key]
+    return value
 
 
 def test_a_page_writes_a_priced_column_as_its_formula_and_a_range_as_values(
         tmp_build: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(rule_pricing, "every_rules_fact", lambda: [SHOP])
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
-    tables = ShopPage(Source.for_version(version), "1.00").payload()["_tables"]
-    assert [(one["index"], one["cost"]) for one in tables["costs"]["rows"]] == [(0, "pow(2, L)"), (1, "pow(3, L)"), (2, "pow(4, L)")]
-    discounts = tables["values"]["values"]["grids"]["discounts"]
-    assert discounts["0"] == {"steps": [{"at": 1, "values": [0]}, {"at": 2, "values": [1]}]}
+    tables: Json = ShopPage(Source.for_version(version), "1.00").payload()["_tables"]
+    rows = _at(tables, "costs", "rows")
+    assert isinstance(rows, list)
+    assert [(_at(one, "index"), _at(one, "cost")) for one in rows] == [(0, "pow(2, L)"), (1, "pow(3, L)"), (2, "pow(4, L)")]
+    assert _at(tables, "values", "values", "grids", "discounts", "0") == {"steps": [{"at": 1, "values": [0]}, {"at": 2, "values": [1]}]}

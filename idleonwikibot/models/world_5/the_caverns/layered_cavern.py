@@ -20,6 +20,7 @@ class LayeredCavern(Model):
     shown_efficiency: float
 
     class Meta:
+        hide = ("index",)
         match_on = "index"
 
     def render(self) -> str:

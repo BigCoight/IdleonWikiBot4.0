@@ -69,6 +69,7 @@ class SchematicSlot(Model):
     building: Count = Field(exclude=True)
 
     class Meta:
+        hide = ("position",)
         match_on = "position"
 
     def render(self) -> str:

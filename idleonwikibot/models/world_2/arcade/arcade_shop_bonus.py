@@ -53,6 +53,7 @@ class ArcadeShopBonus(Model):
     history: list[ArcadeRewording] = []
 
     class Meta:
+        hide = ("index", "order")
         match_on = "order"
 
     def render(self) -> str:

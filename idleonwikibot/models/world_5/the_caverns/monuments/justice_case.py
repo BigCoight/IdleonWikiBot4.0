@@ -69,6 +69,9 @@ class JusticeSpeaker(Model):
     index: Count
     name: DisplayText
 
+    class Meta:
+        hide = ("index",)
+
 
 class JusticeCaseRow(JusticeCase):
     """A case with its speaker's name and how the picker treats it."""

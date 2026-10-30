@@ -27,7 +27,8 @@ from pydantic.fields import FieldInfo
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
-from idleonwikibot.models._core.types import GameText, TwoForms, writes_as_integer
+from idleonwikibot.models._core.types import GameText, ItemId, TwoForms, writes_as_integer
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.repos._core.base import AnyRepository
 
 #: The class the export ships so a consumer gets both forms of the game's text
@@ -35,10 +36,7 @@ from idleonwikibot.repos._core.base import AnyRepository
 TEXT_CLASS = "GameText"
 
 SCALARS: dict[Any, str] = {
-    str: "string",
-    int: "number",
-    float: "number",
-    bool: "boolean",
+    str: "string", ItemId: "string", Percent: "number", int: "number", float: "number", bool: "boolean",
 }
 
 

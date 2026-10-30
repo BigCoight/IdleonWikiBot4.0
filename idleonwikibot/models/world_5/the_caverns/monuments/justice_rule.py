@@ -121,6 +121,7 @@ class JusticeVerdict(Model):
     changes: list[JusticeChange] = []
 
     class Meta:
+        hide = ("index",)
         match_on = "index"
 
     def render(self) -> str:

@@ -24,6 +24,7 @@ class LampWish(Model):
     desc: DisplayText = column(4)
 
     class Meta:
+        hide = ("index",)
         width = 5
         match_on = "name"
 

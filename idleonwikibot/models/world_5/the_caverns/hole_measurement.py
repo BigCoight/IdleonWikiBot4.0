@@ -72,6 +72,9 @@ class MeasurementStat(Model):
     index: Count
     name: DisplayText
 
+    class Meta:
+        hide = ("index",)
+
 
 class MeasurementRow(HoleMeasurement):
     """A measurement with its stat's name and its price by level (``MeasurementCost``)."""
