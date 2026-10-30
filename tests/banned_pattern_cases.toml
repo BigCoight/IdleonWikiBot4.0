@@ -197,10 +197,6 @@
 "repos/world_5/gaming/msa_bonus_facts.py" = 2
 "repos/world_5/sailing/bog_log_guess_repo.py" = 3
 "repos/world_5/sailing/sailing_ship_frame_facts.py" = 1
-"repos/world_5/the_caverns/measurements/hole_measurement_repo.py" = 1
-"repos/world_5/the_caverns/monuments/bravery_enemy_repo.py" = 1
-"repos/world_5/the_caverns/monuments/bravery_line_repo.py" = 1
-"repos/world_5/the_caverns/monuments/justice_case_repo.py" = 2
 "repos/world_5/the_caverns/monuments/monument_reward_repo.py" = 1
 "repos/world_5/the_caverns/monuments/monument_unlock_repo.py" = 1
 "repos/world_5/the_slab/slab_rules_repo.py" = 2

@@ -65,7 +65,7 @@ class Declared(PricedRepo):
 
 
 def test_the_proofs_repositories_run_no_rule_by_hand() -> None:
-    proof = ("fountain_price_repo", "cove_upgrade_repo", "measurement_price_repo", "gambit",
+    proof = ("fountain_price_repo", "cove_upgrade_repo", "measurements", "gambit",
              "well_opal_cost_repo", "villager_exp_repo")
     found = shortcuts.scan_repositories()
     assert not [path for path in found if any(path.endswith(f"{one}.py") for one in proof)]

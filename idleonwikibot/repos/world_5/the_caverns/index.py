@@ -40,6 +40,12 @@ from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitRow as G
 from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
     HoleMeasurement as HoleMeasurement,
 )
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
+    MeasurementRow as MeasurementRow,
+)
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
+    MeasurementStat as MeasurementStat,
+)
 from idleonwikibot.models.world_5.the_caverns.hole_rules import HoleRules as HoleRules
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible_page import (
     JarCollectiblePage as JarCollectiblePage,
@@ -57,8 +63,8 @@ from idleonwikibot.models.world_5.the_caverns.majik import MajikRow as MajikRow
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
     BraveryEnemy as BraveryEnemy,
 )
-from idleonwikibot.models.world_5.the_caverns.monuments.bravery_line import (
-    BraveryLine as BraveryLine,
+from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
+    BraveryScript as BraveryScript,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name import (
     BraveryOverflowName as BraveryOverflowName,
@@ -66,11 +72,23 @@ from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name im
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
     JusticeCase as JusticeCase,
 )
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
+    JusticeCaseRow as JusticeCaseRow,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
+    JusticeSpeaker as JusticeSpeaker,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_ending import (
     JusticeEnding as JusticeEnding,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
+    JusticeLooseChange as JusticeLooseChange,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
     JusticeRule as JusticeRule,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
+    JusticeVerdict as JusticeVerdict,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.monument import (
     Monument as Monument,
@@ -202,23 +220,38 @@ from idleonwikibot.repos.world_5.the_caverns.majiks import Majik as Majik
 from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
     HoleMeasurementRepo as HoleMeasurementRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.measurements.measurement_price_repo import (
-    MeasurementPriceRepo as MeasurementPriceRepo,
+from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
+    MeasurementStatRepo as MeasurementStatRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.measurements.measurement_rules_facts import (
     MeasurementRulesFacts as MeasurementRulesFacts,
 )
-from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_enemy_repo import (
-    BraveryEnemyRepo as BraveryEnemyRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_line_repo import (
-    BraveryLineRepo as BraveryLineRepo,
+from idleonwikibot.repos.world_5.the_caverns.measurements.measurements import (
+    Measurement as Measurement,
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_overflow_name_facts import (
     BraveryOverflowNameFacts as BraveryOverflowNameFacts,
 )
-from idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo import (
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_script import (
+    BraveryEnemyRepo as BraveryEnemyRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_script import (
+    BraveryScriptRepo as BraveryScriptRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
     JusticeCaseRepo as JusticeCaseRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
+    JusticeCases as JusticeCases,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
+    JusticeLooseChangeRepo as JusticeLooseChangeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
+    JusticeSpeakerRepo as JusticeSpeakerRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
+    JusticeVerdictRepo as JusticeVerdictRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.justice_ending_facts import (
     JusticeEndingFacts as JusticeEndingFacts,

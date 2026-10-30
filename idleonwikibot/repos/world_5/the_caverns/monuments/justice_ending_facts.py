@@ -11,17 +11,18 @@ from idleonwikibot.models.world_5.the_caverns.monuments.justice_ending import (
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
-#: The record's keys, in the order a table lists them: no chest, then some.
-KINDS = ("none", "chests")
-
 
 class JusticeEndingFacts(Repository[JusticeEnding]):
-    """``_customblocks.justice_endings``, a row per ending keyed by its kind."""
+    """A row per ending in the code's order, keyed by its kind: ``none`` (no chest collected), then ``chests``."""
+
     place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = self.fact(JUSTICE_ENDINGS)
-        if found is None:
-            return
-        for kind in KINDS:
-            self.add(kind, JusticeEnding(kind=kind, text=found.root[kind]))
+        if found is not None:
+            for kind, text in found.root.items():
+                self.add(kind, JusticeEnding(kind=kind, text=text))
+
+    def is_placeholder(self, key: str, value: JusticeEnding) -> bool:
+        """None: ``none`` is the game's own word for the ending without a chest, not padding."""
+        return False

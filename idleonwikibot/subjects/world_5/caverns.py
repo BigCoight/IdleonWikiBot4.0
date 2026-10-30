@@ -34,7 +34,10 @@ class Caverns(d.Subject):
     bellMethods = d.Table(the_caverns.BellMethodRepo, key="index")  # noqa: N815 - the module's name for the table
     bellBonuses = d.Table(the_caverns.BellBonusRepo, key="index")  # noqa: N815 - the module's name for the table
     amplifiers = d.Table(the_caverns.Amplifier, key="index")
+    measurements = d.Table(the_caverns.Measurement, key="index")
     lamp = d.Table(the_caverns.Lamp, key="name")
+    justiceCases = d.Table(the_caverns.JusticeCases, key="index")  # noqa: N815 - the module's name for the table
+    justiceChanges = d.Table(the_caverns.JusticeLooseChangeRepo, key="at")  # noqa: N815 - the module's name for the table
 
     well_opals = d.Values(d.Sampled((the_caverns.WellOpalCostRepo,), WELL_OPALS, offset=1), under="grids.wellOpals")
     hound_opals = d.Values(d.Sampled((the_caverns.HoundOpalScoreRepo,), HOUND_OPALS, offset=1), under="grids.houndOpals")
@@ -54,4 +57,6 @@ class Caverns(d.Subject):
     jar_collectibles = d.Values(the_caverns.JarCollectible, under="jars.collectibles")
     jar_rupies = d.Values(the_caverns.JarRupieRepo, under="jars.rupies")
     bell_odds = d.Values(the_caverns.BellMethodOddsRecordFacts, one=True)
+    bravery_lines = d.Values(the_caverns.BraveryScriptRepo, one=True)
+    justice_endings = d.Values(the_caverns.JusticeEndingFacts, key="kind")
     majiks = d.Values(the_caverns.Majik, group="group")

@@ -2949,26 +2949,11 @@
 ["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_type.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/hole_measurement.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_enemy.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_line.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_5/the_caverns/monuments/bravery_overflow_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_case.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/monuments/justice_ending.py"]
 "explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_rule.py"]
-"explicit-any" = 5
 
 ["idleonwikibot/models/world_5/the_caverns/monuments/monument.py"]
 "explicit-any" = 1
@@ -3704,9 +3689,6 @@
 "misc" = 2
 
 
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
-"misc" = 11
 
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
 "misc" = 3

@@ -2,19 +2,36 @@
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import Annotated, ClassVar
 
+from pydantic import BeforeValidator
+
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+
+#: The suffix that makes a base bonus approach its value instead of growing by it (``MeasurementBaseBonus``).
+APPROACHES = "TOT"
+
+
+def _without_suffix(written: object) -> object:
+    """The base bonus as it ships (``45TOT``) without its suffix."""
+    return written.removesuffix(APPROACHES) if isinstance(written, str) else written
+
+
+def _has_suffix(written: object) -> object:
+    """Whether the base bonus as it ships (``45TOT``) carries the suffix; a value already read passes as it is."""
+    return written.endswith(APPROACHES) if isinstance(written, str) else written
 
 
 class HoleMeasurement(BonusCurved):
     """A measurement: its bonus, the stat that multiplies it, and its price.
 
-    Five `HolesInfo` entries line up by position: the bonus text (`[54]`), the
-    stat that multiplies it (`[52]`, an index into the stat names of `[53]`),
-    the resource it is paid in (`[50]`, a slot of the Hole's resources
-    `Holes[9]`) and its base bonus (`[55]`). ``MeasurementBaseBonus`` reads the
+    Five ``HolesInfo`` entries line up by position: the bonus text (``MeasurementBonuses``), the stat that
+    multiplies it (``MeasurementBonusTOTAL``, an index into ``MeasurementStatNames``), the resource it is paid in
+    (``CanWeAffordMeasurement``, a slot of the Hole's resources ``Holes[9]``) and its base bonus
+    (``MeasurementBaseBonus``). ``MeasurementBaseBonus`` reads the
     base bonus two ways: written with a ``TOT`` suffix it is
     ``value * level / (100 + level)``, approaching the value, and otherwise it
     is ``value * level``. `[49]` and `[51]` are glyphs of an icon font and are
@@ -24,17 +41,15 @@ class HoleMeasurement(BonusCurved):
     #: The position, from 0.
     index: Count
     description: DisplayText
-    #: `HolesInfo[52]`: which of `HolesInfo[53]` multiplies the bonus.
+    #: Which of ``MeasurementStatNames`` multiplies the bonus.
     stat_index: Count
-    #: `HolesInfo[53][stat_index]`, or `None` past the end of that list.
-    stat: DisplayText | None
-    #: `HolesInfo[50]`: the slot of `Holes[9]` the measurement is paid from.
+    #: The slot of ``Holes[9]`` the measurement is paid from.
     cost_resource: Count
-    #: `HolesInfo[55]` without its suffix.
-    base_bonus: Numeric
-    #: Whether `HolesInfo[55]` carries ``TOT``: the bonus approaches
+    #: ``MeasurementBaseBonus`` without its suffix.
+    base_bonus: Annotated[Numeric, BeforeValidator(_without_suffix)]
+    #: Whether ``MeasurementBaseBonus`` carries ``TOT``: the bonus approaches
     #: :attr:`base_bonus` rather than growing by it per level.
-    approaches_cap: bool
+    approaches_cap: Annotated[bool, BeforeValidator(_has_suffix)]
 
     class Meta:
         match_on = "index"
@@ -49,3 +64,17 @@ class HoleMeasurement(BonusCurved):
     def own_curve(self) -> LevelCurve | None:
         """``base × level ÷ (100 + level)`` where it approaches its cap, else ``base`` a level (``Holes("MeasurementBaseBonus")``)."""
         return LevelCurve.decayed(self.base_bonus, self.CAP_HALF) if self.approaches_cap else LevelCurve.per_level(self.base_bonus)
+
+
+class MeasurementStat(Model):
+    """One of ``MeasurementStatNames``: what a measurement's stat index names."""
+
+    index: Count
+    name: DisplayText
+
+
+class MeasurementRow(HoleMeasurement):
+    """A measurement with its stat's name and its price by level (``MeasurementCost``)."""
+
+    stat: DisplayText | None = None
+    cost: RulePrice | None = None

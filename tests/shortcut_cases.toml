@@ -1608,9 +1608,6 @@
 ["hand rebuilds"."repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
 "fact lookup" = 1
 
-["hand rebuilds"."repos/world_5/the_caverns/monuments/justice_ending_facts.py"]
-"fact lookup" = 1
-
 ["hand rebuilds"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
 "fact lookup" = 1
 

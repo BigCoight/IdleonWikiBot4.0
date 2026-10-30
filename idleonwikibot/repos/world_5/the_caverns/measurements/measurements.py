@@ -1,0 +1,24 @@
+"""Measurements: each of Minau's measurements with its stat's name and its price by level (``MeasurementCost``)."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_cost_rule import (
+    MEASUREMENT_COST,
+)
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import MeasurementRow
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
+    HoleMeasurementRepo,
+    MeasurementStatRepo,
+)
+
+
+class Measurement(Combined[MeasurementRow]):
+    """`HoleMeasurementRepo`'s measurements with their stat's name and ``MeasurementCost`` as ``cost``."""
+
+    primary = HoleMeasurementRepo
+    joins = (
+        Join(MeasurementStatRepo, on="stat_index", to="position", rename={"name": "stat"}, drop=("index",)),
+        Join(Priced(MEASUREMENT_COST, "MeasurementCost", over=HoleMeasurementRepo, args=("index",)), into="cost"),
+    )
