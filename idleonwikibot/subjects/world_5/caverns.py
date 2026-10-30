@@ -1,0 +1,50 @@
+"""``Module:Caverns/data.json``: every Caverns table, each over its repository."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.repos.world_5.the_caverns import index as the_caverns
+
+#: How far each sampled table runs, as the article numbers its rows, where the game sets no end.
+VILLAGER_LEVELS = d.page_rows(1, 200, why="Module:Caverns lists villager levels 1 to 199; VillagerExpREQ grows without a top level")
+LAYERS = d.page_rows(1, 41, why="Module:Caverns lists layers 1 to 40; MotherlodeEffBase and TotalOreREQ go on past any layer")
+WELL_OPALS = d.page_rows(1, 19, why="Module:Caverns lists the first 18 opals; WellOpal_cost has no last opal")
+HOUND_OPALS = d.page_rows(1, 51, why="Module:Caverns lists the first 50 hound opals; HoundNextOpalScoreReq has no last opal")
+BRAVERY_WAVES = d.page_rows(1, 101, why="Module:Caverns lists waves 1 to 100; Bravery_MonsterHP has no last wave")
+BELL_PINGS = d.page_rows(0, 30, why="Module:Caverns lists the first 30 pings; BellEXPreq has no last ping")
+GLOOMIE_OPALS = d.page_rows(0, 21, why="Module:Caverns lists Gloomie opals 0 to 20; MushKillsLeft and MonarchHP have no last opal")
+
+
+class Caverns(d.Subject):
+    """``Module:Caverns/data.json``'s tables, data only: ``Module:Caverns`` draws them itself."""
+
+    place = d.Place("The Caverns")
+    table_notes = False
+
+    villagers = d.Table(d.Sampled((the_caverns.VillagerExpRepo,), VILLAGER_LEVELS), key="key")
+    layers = d.Table(d.Sampled((the_caverns.LayerEfficiencyRepo, the_caverns.LayerResourceRepo), LAYERS, offset=1), key="key")
+    caverns = d.Table(the_caverns.LayeredCavernRepo, key="index")
+    schematics = d.Table(the_caverns.SchematicRepo, key="position")
+    cove = d.Table(the_caverns.Cove, key="index")
+    studies = d.Table(the_caverns.Study, key="index")
+    gambit = d.Table(the_caverns.Gambit, key="index")
+    sediments = d.Table(the_caverns.WellSedimentRepo, key="index")
+    bellActions = d.Table(the_caverns.BellActionRepo, key="index", order="index")  # noqa: N815 - the module's name for the table
+    bellMethods = d.Table(the_caverns.BellMethodRepo, key="index")  # noqa: N815 - the module's name for the table
+    bellBonuses = d.Table(the_caverns.BellBonusRepo, key="index")  # noqa: N815 - the module's name for the table
+
+    well_opals = d.Values(d.Sampled((the_caverns.WellOpalCostRepo,), WELL_OPALS, offset=1), under="grids.wellOpals")
+    hound_opals = d.Values(d.Sampled((the_caverns.HoundOpalScoreRepo,), HOUND_OPALS, offset=1), under="grids.houndOpals")
+    bravery_waves = d.Values(d.Sampled((the_caverns.BraveryWaveHpRepo,), BRAVERY_WAVES, offset=1), under="grids.braveryWaves")
+    bell_pings = d.Values(d.Sampled((the_caverns.BellPingCostRepo,), BELL_PINGS), under="grids.bellPings")
+    gloomie_opals = d.Values(d.Sampled((the_caverns.GloomieKillsRepo, the_caverns.MonarchHpRepo), GLOOMIE_OPALS), under="grids.gloomieOpals")
+    schematics_offered = d.Values(d.Sampled((the_caverns.SchematicsOfferedRepo,)), under="grids.schematicsOffered")
+    harp_notes = d.Values(d.Sampled((the_caverns.HarpNoteCostRepo,)), under="grids.harpNotes")
+    jar_costs = d.Values(d.Sampled((the_caverns.JarCostRepo,)), under="grids.jarCosts")
+    fountain = d.Values(the_caverns.Fountain, group="group", order=("group", "unlocked_by", "index"))
+    harp_strings = d.Values(the_caverns.HarpStringRepo, under="harp.strings")
+    harp_rules = d.Values(the_caverns.HarpRulesRecordFacts, under="harp.rules", one=True)
+    jars = d.Values(the_caverns.JarTypeRepo, under="jars.jars")
+    jar_collectibles = d.Values(the_caverns.JarCollectible, under="jars.collectibles")
+    jar_rupies = d.Values(the_caverns.JarRupieRepo, under="jars.rupies")
+    bell_odds = d.Values(the_caverns.BellMethodOddsRecordFacts, one=True)
