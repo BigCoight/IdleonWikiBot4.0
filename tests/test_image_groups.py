@@ -16,6 +16,7 @@ from captures import asset_record
 from idleonwikibot.core.export import image_groups
 from idleonwikibot.core.export.image_groups import group_families, head_word
 from idleonwikibot.core.export.images import Category
+from idleonwikibot.models.overrides.layout.asset_groups import AssetGroupsFile
 from idleonwikibot.repos._core import overrides
 
 #: A one-pixel PNG. The exporter decodes what it writes rather than checking
@@ -132,16 +133,12 @@ class TestTheShippedFile:
     ) -> None:
         # Two rules for one family means the folder a picture lands in depends on
         # file order -- an answer that is right until somebody re-saves the file.
-        monkeypatch.setattr(
-            overrides.layout,
-            "load",
-            lambda _name: {
-                "group": [
-                    {"name": "Cards", "families": ["Ccards"]},
-                    {"name": "UI", "families": ["Ccards"]},
-                ]
-            },
-        )
+        claimed = AssetGroupsFile.of({"group": [{"name": "Cards", "families": ["Ccards"]}, {"name": "UI", "families": ["Ccards"]}]})
+
+        def read(_model: type[AssetGroupsFile]) -> AssetGroupsFile:
+            return claimed
+
+        monkeypatch.setattr(overrides.layout, "override_file", read)
         overrides.asset_groups.cache_clear()
         with pytest.raises(ValueError, match="Two asset groups claim"):
             overrides.asset_groups()

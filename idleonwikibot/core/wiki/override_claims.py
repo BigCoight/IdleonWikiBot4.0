@@ -16,13 +16,23 @@ from typing import Any
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models._core.currency import CountedCurrency
+from idleonwikibot.models._core.currency import CountedName
+from idleonwikibot.models._core.override_row import Evidence
 from idleonwikibot.models._core.plain_values import Shipped, TextRows
+from idleonwikibot.models.overrides.names.arcade_currencies import ArcadeCurrenciesFile
+from idleonwikibot.models.overrides.sprites.sprite_groups import SpriteGroupsFile
+from idleonwikibot.models.overrides.tables.drop_inserts import DropInsertsFile
+from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
+from idleonwikibot.models.overrides.tables.enemy_tables import EnemyTablesFile
+from idleonwikibot.models.overrides.tables.flurbo_keychains import FlurboKeychainsFile
+from idleonwikibot.models.overrides.tables.gem_shop import GemShopFile
+from idleonwikibot.models.overrides.tables.skill_drops import SkillDropsFile
+from idleonwikibot.models.overrides.wiki.talent_names import TalentNamesFile
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.declared_sections import groups_of, rows_of
-from idleonwikibot.repos._core.overrides import load, section_index_names, wiki_names
-from idleonwikibot.repos._core.overrides.rows import override_rows
+from idleonwikibot.repos._core.overrides import section_index_names, wiki_names
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -103,50 +113,49 @@ def table_claims(version: Version) -> list[str]:
     source = Source.for_version(version)
     out: list[str] = []
     items, monsters = source.repo(ItemRepo), source.repo(MonsterRepo)
-    for one in load("drop_inserts").get("insert", []):
-        if items.get(str(one["item"])) is None:
-            out.append(f"drop_inserts: {one['item']} (into {one['table']}) is not an item of the build")
-    for one in load("flurbo_keychains").get("dice", []):
-        if items.get(str(one["item"])) is None:
-            out.append(f"flurbo_keychains: {one['item']} is not an item of the build")
-    for world, crystal in load("enemy_tables").get("crystals", {}).items():
-        if monsters.get(str(crystal)) is None:
+    for insert in override_file(DropInsertsFile).insert:
+        if items.get(insert.item) is None:
+            out.append(f"drop_inserts: {insert.item} (into {insert.table or insert.monster}) is not an item of the build")
+    for dice in override_file(FlurboKeychainsFile).dice:
+        if items.get(dice.item) is None:
+            out.append(f"flurbo_keychains: {dice.item} is not an item of the build")
+    for world, crystal in override_file(EnemyTablesFile).crystals.items():
+        if monsters.get(crystal) is None:
             out.append(f"enemy_tables: {world}'s crystal {crystal} is not a monster of the build")
-    named = [("enemy_pages", str(one["monster"])) for part in ("page", "place") for one in load("enemy_pages").get(part, [])]
-    named += [("sprite_groups", str(key)) for one in load("sprite_groups").get("group", []) for key in one["monsters"]]
+    pages = override_file(EnemyPagesFile)
+    named = [("enemy_pages", one.monster) for one in pages.page] + [("enemy_pages", one.monster) for one in pages.place]
+    named += [("sprite_groups", key) for one in override_file(SpriteGroupsFile).group for key in one.monsters]
     out += [f"{stem}: {key} is not a monster of the build" for stem, key in named if monsters.get(key) is None]
     kinds = {str(one.afk_type) for one in monsters.as_list}
-    for one in load("skill_drops").get("skill", []):
-        if str(one["afk_type"]) not in kinds:
-            out.append(f"skill_drops: no monster of the build has afk type {one['afk_type']}")
+    for skill in override_file(SkillDropsFile).skill:
+        if skill.afk_type not in kinds:
+            out.append(f"skill_drops: no monster of the build has afk type {skill.afk_type}")
     spelled = {capwords(str(one.name).replace("_", " ")) for one in source.repo(TalentRepo).as_list}
-    for one in load("talent_names").get("talent", []):
-        if str(one["ours"]) not in spelled:
-            out.append(f"talent_names: no talent of the build is spelled {one['ours']} by the bot")
+    for talent in override_file(TalentNamesFile).talent:
+        if talent.ours not in spelled:
+            out.append(f"talent_names: no talent of the build is spelled {talent.ours} by the bot")
     if version.has_section("MTXinfo"):
         groups = groups_of(version, TextRows, "MTXinfo")
-        shop = load("gem_shop").get("section", [])
+        shop = override_file(GemShopFile).section
         if len(shop) != len(groups):
             out.append(f"gem_shop: {len(shop)} groups named; MTXinfo has {len(groups)}")
-        for named, held in zip(shop, groups, strict=False):
-            if len(named["names"]) != len(held.rows):
-                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(held.rows)}")
+        for section, held in zip(shop, groups, strict=False):
+            if len(section.names) != len(held.rows):
+                out.append(f"gem_shop: group {section.group} names {len(section.names)} lists; MTXinfo has {len(held.rows)}")
     return out
 
 
-#: Override files whose rows carry :class:`Evidence`: the file, its table and its rows' shape.
-EVIDENCED: tuple[tuple[str, str, Any], ...] = (("arcade_currencies", "currency", CountedCurrency),)
+def _evidenced() -> list[tuple[str, Evidence]]:
+    """Each override row that carries :class:`Evidence`, with its file's stem."""
+    file = override_file(ArcadeCurrenciesFile)
+    return [(file.stem, one.evidence) for one in file.currency if isinstance(one, CountedName)]
 
 
 def evidence_claims(version: Version) -> list[str]:
     """Each override row whose evidence item no longer says its text in the field it names."""
     items = Source.for_version(version).repo(ItemRepo)
     out: list[str] = []
-    for name, table, shape in EVIDENCED:
-        for row in override_rows(name, table, shape):
-            evidence = getattr(row, "evidence", None)
-            if evidence is None:
-                continue
+    for name, evidence in _evidenced():
             said: Any = items.get(evidence.item)
             for part in evidence.field.split("."):
                 said = getattr(said, part, None)

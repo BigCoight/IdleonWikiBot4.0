@@ -15,21 +15,17 @@ that renames. A name not in it is taken to be current.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.exported_data import ExportedRow
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.models.overrides.names.renamed import RenamedFile
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import folder_by_name
-
-
-def _record() -> dict[str, Any]:
-    return load("renamed")
 
 
 def renamed_repositories() -> dict[str, str]:
     """Old repository class name -> current one."""
-    return dict(_record().get("repositories", {}))
+    return dict(override_file(RenamedFile).repositories)
 
 
 def renamed_fields() -> dict[str, dict[str, str | dict[str, str]]]:
@@ -38,7 +34,7 @@ def renamed_fields() -> dict[str, dict[str, str | dict[str, str]]]:
     A value that is itself a table holds the renames for one kind of row, keyed
     ``field=value``: ``{"kind=charm": {"x1": "charmNumber"}}``.
     """
-    return {repo: dict(fields) for repo, fields in _record().get("fields", {}).items()}
+    return {repo: dict(fields) for repo, fields in override_file(RenamedFile).fields.items()}
 
 
 def current_repository(name: str) -> str:

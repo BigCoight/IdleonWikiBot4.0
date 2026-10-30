@@ -1272,9 +1272,6 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/core/wiki/override_claims.py"]
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/core/wiki/part.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownVariableType" = 11
@@ -1282,7 +1279,7 @@
 ["idleonwikibot/core/wiki/picture_index.py"]
 "reportPrivateUsage" = 1
 "reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 2
+"reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/wiki/read_client.py"]
 "reportUnknownVariableType" = 4
@@ -1595,7 +1592,6 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/overrides/__init__.py"]
-"reportFunctionMemberAccess" = 1
 "reportPrivateUsage" = 5
 
 ["idleonwikibot/repos/_core/overrides/saves.py"]
@@ -1603,9 +1599,7 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/places.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 2
+"reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/reads.py"]
 "reportDeprecated" = 1
@@ -1614,11 +1608,6 @@
 
 ["idleonwikibot/repos/_core/registry.py"]
 "reportUnknownArgumentType" = 1
-
-["idleonwikibot/repos/_core/renamed.py"]
-"reportUnknownArgumentType" = 4
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 10
 
 ["idleonwikibot/repos/_core/repository_facts.py"]
 "reportUnusedClass" = 1
@@ -2567,8 +2556,7 @@
 ["tests/test_image_groups.py"]
 "reportAttributeAccessIssue" = 1
 "reportPrivateUsage" = 6
-"reportUnknownArgumentType" = 2
-"reportUnknownLambdaType" = 1
+"reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 1
 
 ["tests/test_inline_map.py"]
@@ -2679,8 +2667,8 @@
 "reportPrivateUsage" = 5
 
 ["tests/test_override_claims.py"]
-"reportUnknownArgumentType" = 7
-"reportUnknownLambdaType" = 4
+"reportUnknownArgumentType" = 2
+"reportUnknownLambdaType" = 2
 
 ["tests/test_overrides_store.py"]
 "reportAttributeAccessIssue" = 4
@@ -2734,10 +2722,6 @@
 
 ["tests/test_rule_formula.py"]
 "reportPrivateUsage" = 8
-
-["tests/test_run_rule.py"]
-"reportPrivateUsage" = 1
-"reportUnknownLambdaType" = 3
 
 ["tests/test_run_statements.py"]
 "reportUnknownArgumentType" = 1

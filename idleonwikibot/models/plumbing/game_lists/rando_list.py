@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.override_row import OverrideRow
+from idleonwikibot.models._core.override_row import OverrideFile, OverrideRow
 
 
 class RandoList(Model):
@@ -46,4 +46,10 @@ class RandoListName(OverrideRow):
     interface: bool = False
     #: The entry is engine plumbing (a save migration, test data), accounted for and joined onto nothing.
     engine: bool = False
+
+
+class RandoListNames(OverrideFile):
+    """A list-of-lists section's names file (``overrides/tables/<section>.toml``): one row per named entry."""
+
+    entry: list[RandoListName] = []
 

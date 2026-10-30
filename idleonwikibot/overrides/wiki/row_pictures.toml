@@ -1,6 +1,6 @@
 # NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game.
 #
-# How each repository's rows are pictured on the wiki, by repository class name.
+# How each repository's rows are pictured on the wiki, under `[repository.<class name>]`.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 #
@@ -23,8 +23,8 @@
 #                                        #   name an upload of the sprite takes
 #   case    = "title"                    # the game's capitals and underscores as the
 #                                        #   wiki writes names (HEARTY_DIGGY -> Hearty Diggy)
-#   [<repository>.words.<field>]         # a field's value as the file name writes it
-#   [<repository>.rows]                  # a row the game draws with a sprite no field
+#   [repository.<name>.words.<field>]         # a field's value as the file name writes it
+#   [repository.<name>.rows]             # a row the game draws with a sprite no field
 #   "<key>" = "TaskAchA61"               #   of its own names, or the row whose picture
 #   "<key>" = "<Repository>|<key>"       #   it shares; each checked on every build
 #
@@ -34,81 +34,81 @@
 # checked on every build: a row whose sprite the game lacks is a problem the index
 # reports.
 
-[ItemRepo]
+[repository.ItemRepo]
 item = "{displayName}"
 renamed = "item"
 
-[DungeonKeychainBonusRepo]
+[repository.DungeonKeychainBonusRepo]
 item = "{displayName}"
 
-[CardRepo]
+[repository.CardRepo]
 item = "{displayName}"
 
-[TalentRepo]
+[repository.TalentRepo]
 picture = "{name}.png"
 case = "title"
 
-[AlchemyBubbleRepo]
+[repository.AlchemyBubbleRepo]
 picture = "{cauldron}Bubble{index+1}.png|{name}.png"
 case = "title"
-[AlchemyBubbleRepo.words.cauldron]
+[repository.AlchemyBubbleRepo.words.cauldron]
 "Power Cauldron" = "Orange"
 "Quicc Cauldron" = "Green"
 "High-IQ Cauldron" = "Purple"
 "Kazam Cauldron" = "Yellow"
 
-[CompassUpgrade]
+[repository.CompassUpgrade]
 picture = "Compass {name}.png"
 
-[AchievementRepo]
+[repository.AchievementRepo]
 picture = "{name} Achievement.png"
 
-[StarSignRepo]
+[repository.StarSignRepo]
 picture = "{name}.png"
 
-[HoleBuildingRepo]
+[repository.HoleBuildingRepo]
 picture = "Schematic{position}.png"
 
-[CompanionRepo]
+[repository.CompanionRepo]
 picture = "{displayName} Idle.gif"
 
-[VaultUpgradeRepo]
+[repository.VaultUpgradeRepo]
 picture = "Upgrade Vault {name}.png"
 
-[ArcadeBonus]
+[repository.ArcadeBonus]
 asset = "PachiShopICON{#i}"
 picture = "Gold Ball Shop {#n}.png"
 
-[CookingMealRepo]
+[repository.CookingMealRepo]
 asset = "CookingM{#i}"
 picture = "{name}.png"
 
-[ResearchGridBonusRepo]
+[repository.ResearchGridBonusRepo]
 picture = "{name}.png"
 
-[Sushi]
+[repository.Sushi]
 picture = "Sushi Station Sushi {index+1}.png"
 
-[GrimoireUpgradeRepo]
+[repository.GrimoireUpgradeRepo]
 picture = "GrimoireUpg{#i}.png"
 
-[ArmoryUpgradeRepo]
+[repository.ArmoryUpgradeRepo]
 picture = "Royal Armory Upgrade {#n}.png"
 
-[EventShopUpgradeRepo]
+[repository.EventShopUpgradeRepo]
 picture = "{name}.png"
 
-[JarCollectible]
+[repository.JarCollectible]
 asset = "HoleJarC{index}"
 picture = "{name}.png"
 case = "title"
 
-[WorshipPrayerRepo]
+[repository.WorshipPrayerRepo]
 picture = "{name}.png"
 
-[SneakingItemRepo]
+[repository.SneakingItemRepo]
 picture = "{kind}{name}.png"
-[SneakingItemRepo.words.kind]
+[repository.SneakingItemRepo.words.kind]
 "charm" = "Charm "
 "pristineCharm" = "Charm "
 "gemstone" = "Gem "
@@ -116,65 +116,65 @@ picture = "{kind}{name}.png"
 "hand" = ""
 "symbol" = ""
 
-[Statue]
+[repository.Statue]
 asset = "EquipmentStatues{#n}"
 picture = "{name} Statue.png"
 
-[LegendTalentRepo]
+[repository.LegendTalentRepo]
 picture = "Legend Talent {#n}.png"
 
-[SailingArtifactRepo]
+[repository.SailingArtifactRepo]
 picture = "{name} (Sailing).png|{name}.png"
 
-[MonumentRewardRepo]
+[repository.MonumentRewardRepo]
 picture = "{monumentName} Monument Icon.png"
 
-[SneakingUpgradeRepo]
+[repository.SneakingUpgradeRepo]
 picture = "{name}.png"
 
-[MineheadOpponent]
+[repository.MineheadOpponent]
 picture = "Minehead {name}.png"
 
-[BribeRepo]
+[repository.BribeRepo]
 picture = "{name}.png"
 
-[LabChipRepo]
+[repository.LabChipRepo]
 picture = "Lab - {name}.png"
 
-[GuildBonus]
+[repository.GuildBonus]
 picture = "{name}.png"
 
-[AtomColliderRepo]
+[repository.AtomColliderRepo]
 asset = "Atom{#i}"
 picture = "{name}.png"
 
-[GamingUpgradeRepo]
+[repository.GamingUpgradeRepo]
 picture = "Gaming Fertilizer {#n}.png"
 
-[GamingShopUpgradeRepo]
+[repository.GamingShopUpgradeRepo]
 picture = "Gaming Imports {name}.png"
 
-[DivinityGodRepo]
+[repository.DivinityGodRepo]
 picture = "{name}.png"
 
-[ConstructionShrineRepo]
+[repository.ConstructionShrineRepo]
 picture = "{name}.png"
 
-[MenagerieBoostRepo]
+[repository.MenagerieBoostRepo]
 asset = "MenaIconP{position}"
 picture = "Menagerie Boost {position+1}.png"
 
-[DungeonItemRepo]
+[repository.DungeonItemRepo]
 picture = "{name}.png"
 case = "title"
 
-[LabBonusRepo]
+[repository.LabBonusRepo]
 picture = "{name} Lab Bonus.png"
 
-[LabJewelRepo]
+[repository.LabJewelRepo]
 picture = "Console Jewel {name}.png"
 
-[AlchemySigilRepo]
+[repository.AlchemySigilRepo]
 picture = "{name} Alchemy Sigil.png"
 case = "title"
 
@@ -182,84 +182,84 @@ case = "title"
 
 # The wiki names these by colour letter and a number within it (Summoning Upgrade B 1),
 # which no field of the row gives: the sprite is known, the name is not.
-[SummoningUpgradeRepo]
+[repository.SummoningUpgradeRepo]
 asset = "SumUpgIc{#i}"
 
-[SpelunkingUpgradeRepo]
+[repository.SpelunkingUpgradeRepo]
 asset = "CaveShopUpg{#i}"
 picture = "SpelunkingShop{#n}.png"
 
-[FountainUpgradeRepo]
+[repository.FountainUpgradeRepo]
 asset = "HoleFountainUpg{group}_{index}"
 picture = "HoleFountainUpg{group} {index}.png"
 
-[JellyUpgradeRepo]
+[repository.JellyUpgradeRepo]
 asset = "JellyUpg{#i}"
 picture = "JellyUpg{#i}.png"
 
-[JellyObstructionRepo]
+[repository.JellyObstructionRepo]
 asset = "JellyOp{position}"
 picture = "JellyOp{position}.png"
 
-[TesseractUpgradeRepo]
+[repository.TesseractUpgradeRepo]
 asset = "ArcaneUpg{#i}"
 picture = "ArcaneUpg{#i}.png"
 
-[MineheadUpgradeRepo]
+[repository.MineheadUpgradeRepo]
 asset = "MineUpg{#i}"
 picture = "Minehead Upgrade {#n}.png"
 
-[SushiStationUpgradeRepo]
+[repository.SushiStationUpgradeRepo]
 asset = "SushiUpg{#i}"
 picture = "SushiUpg{#i}.png"
 
-[JadeEmporiumUpgrade]
+[repository.JadeEmporiumUpgrade]
 asset = "NjJupg{imageId}"
 picture = "Emporium {name}.png|{name}.png"
 
-[MenagerieMissionRepo]
+[repository.MenagerieMissionRepo]
 asset = "MenaIconY{#i}"
 picture = "Menagerie Mission {#n}.png"
 
-[MenagerieUnlockRepo]
+[repository.MenagerieUnlockRepo]
 asset = "MenaIconO{#i}"
 picture = "Menagerie Unlock {#n}.png"
 
-[FarmingLandRankUpgradeRepo]
+[repository.FarmingLandRankUpgradeRepo]
 asset = "RankUpg{index}"
 picture = "Land Rank Upgrade {index+1}.png"
 
-[BubbaMegafleshRepo]
+[repository.BubbaMegafleshRepo]
 asset = "BubbaMF{index}"
 picture = "Bubba Megaflesh {index+1}.png"
 
 # A step of another row: drawn with that row's picture.
 
-[JadeEmporiumOrderRepo]
+[repository.JadeEmporiumOrderRepo]
 owner = "JadeEmporiumUpgrade|{upgrade}"
 
 # A purchase of a liquid shop item: drawn with the item's picture.
 
-[AlchemyLiquidShopCostRepo]
+[repository.AlchemyLiquidShopCostRepo]
 picture = "{name}.png"
 case = "title"
 
 # Steps of a cost table: the game draws no picture for them.
 
-[CookingMealLevelCostRepo]
+[repository.CookingMealLevelCostRepo]
 none = "a step of the meal level cost table; the game draws no picture"
 
-[MenagerieRankRepo]
+[repository.MenagerieRankRepo]
 none = "a step of the Menagerie rank table; the game draws no picture"
 
 # Achievements the game draws with another achievement's sprite.
-[AchievementRepo.rows]
+[repository.AchievementRepo.rows]
 "Big Frog Big Sad" = "TaskAchA61"
 "I Like This Mob" = "TaskAchC37"
 "I LOVE These Mobs" = "TaskAchC38"
 
 # An import's acorn upgrades are drawn with the import's picture.
-[GamingShopUpgradeRepo.rows]
+[repository.GamingShopUpgradeRepo.rows]
 "Autumn Squirrel (Upgrade 1)" = "GamingShopUpgradeRepo|Autumn Squirrel"
 "Autumn Squirrel (Upgrade 2)" = "GamingShopUpgradeRepo|Autumn Squirrel"
 "Autumn Squirrel (Upgrade 3)" = "GamingShopUpgradeRepo|Autumn Squirrel"

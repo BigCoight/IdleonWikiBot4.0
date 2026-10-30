@@ -1256,9 +1256,8 @@
 "misc" = 8
 
 ["idleonwikibot/core/wiki/override_claims.py"]
-"explicit-any" = 4
-"misc" = 65
-"var-annotated" = 1
+"explicit-any" = 3
+"misc" = 12
 
 ["idleonwikibot/core/wiki/pacing.py"]
 "misc" = 1
@@ -1269,7 +1268,7 @@
 
 ["idleonwikibot/core/wiki/picture_index.py"]
 "explicit-any" = 6
-"misc" = 61
+"misc" = 46
 
 ["idleonwikibot/core/wiki/ported_rules.py"]
 "misc" = 3
@@ -2033,9 +2032,6 @@
 
 ["idleonwikibot/models/_core/max_level_rules.py"]
 "explicit-any" = 8
-
-["idleonwikibot/models/_core/override_row.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/models/_core/owl_upgrade.py"]
 "explicit-any" = 2
@@ -3399,15 +3395,14 @@
 "misc" = 1
 
 ["idleonwikibot/repos/_core/overrides/__init__.py"]
-"misc" = 6
+"misc" = 5
 
 ["idleonwikibot/repos/_core/overrides/bonuses.py"]
 "explicit-any" = 1
 "misc" = 25
 
 ["idleonwikibot/repos/_core/overrides/layout.py"]
-"misc" = 27
-"var-annotated" = 2
+"misc" = 4
 
 ["idleonwikibot/repos/_core/overrides/loader.py"]
 "explicit-any" = 4
@@ -3431,11 +3426,10 @@
 "misc" = 26
 
 ["idleonwikibot/repos/_core/overrides/tables.py"]
-"misc" = 58
+"misc" = 16
 
 ["idleonwikibot/repos/_core/places.py"]
-"explicit-any" = 1
-"misc" = 26
+"misc" = 5
 
 ["idleonwikibot/repos/_core/published.py"]
 "explicit-any" = 1
@@ -3443,10 +3437,6 @@
 
 ["idleonwikibot/repos/_core/registry.py"]
 "misc" = 4
-
-["idleonwikibot/repos/_core/renamed.py"]
-"explicit-any" = 1
-"misc" = 8
 
 ["idleonwikibot/repos/_core/repository_sections.py"]
 "explicit-any" = 1
@@ -3692,9 +3682,6 @@
 ["idleonwikibot/repos/world_2/arcade/arcade_odds_repo.py"]
 "explicit-any" = 1
 "misc" = 19
-
-["idleonwikibot/repos/world_2/arcade/arcade_overrides.py"]
-"misc" = 3
 
 ["idleonwikibot/repos/world_2/arcade/arcade_page_views.py"]
 "explicit-any" = 8
@@ -4862,7 +4849,7 @@
 "misc" = 2
 
 ["tests/test_image_groups.py"]
-"misc" = 3
+"misc" = 2
 
 ["tests/test_input_naming.py"]
 "misc" = 8
@@ -5080,7 +5067,7 @@
 
 ["tests/test_override_claims.py"]
 "explicit-any" = 7
-"misc" = 19
+"misc" = 10
 
 ["tests/test_overrides_store.py"]
 "misc" = 13
@@ -5186,9 +5173,6 @@
 ["tests/test_rule_formula.py"]
 "explicit-any" = 3
 "misc" = 87
-
-["tests/test_run_rule.py"]
-"misc" = 32
 
 ["tests/test_run_statements.py"]
 "explicit-any" = 2

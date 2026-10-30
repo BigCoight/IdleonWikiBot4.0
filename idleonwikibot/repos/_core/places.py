@@ -29,9 +29,10 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.models.overrides.layout.places import PlacesFile
+from idleonwikibot.repos._core.overrides.files import override_file
 
 if TYPE_CHECKING:
     from idleonwikibot.repos._core.base import AnyRepository
@@ -126,20 +127,16 @@ def folder_path(folder: str) -> str:
 
 def areas() -> tuple[Area, ...]:
     """``places.toml``'s areas, in order."""
-    raw: list[dict[str, Any]] = load("places").get("area", [])
-    found = []
-    for one in raw:
-        subsystems = {str(k): tuple(map(str, v)) for k, v in one.get("subsystems", {}).items()}
-        found.append(
-            Area(
-                name=str(one["name"]),
-                title=str(one.get("title") or one["name"]),
-                systems={str(system): subsystems.get(str(system), ()) for system in one["systems"]},
-                shared=bool(one.get("shared", False)),
-                family=str(one.get("family") or one["name"]),
-            )
+    return tuple(
+        Area(
+            name=one.name,
+            title=one.title or one.name,
+            systems={system: tuple(one.subsystems.get(system, ())) for system in one.systems},
+            shared=one.shared,
+            family=one.family or one.name,
         )
-    return tuple(found)
+        for one in override_file(PlacesFile).area
+    )
 
 
 @cache

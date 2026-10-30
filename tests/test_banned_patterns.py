@@ -133,6 +133,13 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "a declared section's `joined=` (a value per row, validated with it) or the model's constructor; "
         "`model_copy(update=...)` skips validation",
     ),
+    (
+        "override read raw",
+        r'(?<![.\w])load\(\s*(?:["\'][a-z_0-9]+["\']|[A-Z][A-Z_0-9]*\s*\))',
+        ("repos/_core/overrides/loader.py",),
+        "`override_file(<File>)` (repos/_core/overrides/files.py) with the file's model from `models/overrides/`: "
+        "its tables typed and checked against the file",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.

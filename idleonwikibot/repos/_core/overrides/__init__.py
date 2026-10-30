@@ -32,6 +32,10 @@ holding ``RANDOlist``.
 
 from __future__ import annotations
 
+from typing import Protocol, runtime_checkable
+
+from idleonwikibot.models._core.field_reads import is_class
+from idleonwikibot.models.overrides.tables.drop_inserts import DropInsert
 from idleonwikibot.repos._core.overrides.bonuses import (
     BonusField,
     BonusShape,
@@ -39,6 +43,7 @@ from idleonwikibot.repos._core.overrides.bonuses import (
     _bonus_field,
     bonus_fields,
 )
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.overrides.layout import (
     asset_groups,
     is_placeholder,
@@ -72,7 +77,6 @@ from idleonwikibot.repos._core.overrides.names import (
     item_routes,
     logic_inputs,
 )
-from idleonwikibot.repos._core.overrides.rows import override_rows
 from idleonwikibot.repos._core.overrides.saves import (
     SaveIndex,
     SaveVerdict,
@@ -99,7 +103,6 @@ from idleonwikibot.repos._core.overrides.sprites import (
     unfilled_grids,
 )
 from idleonwikibot.repos._core.overrides.tables import (
-    DropInsert,
     boss_attacks,
     bosses,
     card_sets,
@@ -120,7 +123,7 @@ from idleonwikibot.repos._core.overrides.tables import (
 )
 
 __all__ = [
-    "override_rows",
+    "override_file",
     "OVERRIDES_DIR",
     "FOLDER_OF",
     "SPLIT_STEMS",
@@ -193,6 +196,13 @@ __all__ = [
 ]
 
 
+@runtime_checkable
+class Cached(Protocol):
+    """A cached reader: a ``functools.cache`` function, or the typed file reader."""
+
+    def cache_clear(self) -> None: ...
+
+
 def forget_everything_read() -> None:
     """Drop every cached read of the override files.
 
@@ -210,5 +220,5 @@ def forget_everything_read() -> None:
     rather than naming any of them.
     """
     for value in list(globals().values()):
-        if callable(value) and hasattr(value, "cache_clear"):
+        if isinstance(value, Cached) and not is_class(value):
             value.cache_clear()

@@ -18,6 +18,7 @@ from functools import cache
 from pathlib import Path
 
 from idleonwikibot.paths import OVERRIDES_DIR, PACKAGE_ROOT
+from idleonwikibot.repos._core.overrides.files import file_models
 from idleonwikibot.repos._core.overrides.loader import FOLDER_OF, SPLIT_STEMS
 
 #: What a file in each folder claims, the rule that sorts a file into it.
@@ -146,16 +147,20 @@ def _cell(text: str) -> str:
 @cache
 def _sources() -> dict[str, str]:
     return {path.relative_to(PACKAGE_ROOT.parent).as_posix(): path.read_text(encoding="utf-8")
-            for path in PACKAGE_ROOT.rglob("*.py") if "repos/_core/overrides/loader.py" not in path.as_posix()}
+            for path in PACKAGE_ROOT.rglob("*.py")
+            if "repos/_core/overrides/loader.py" not in path.as_posix() and "/models/overrides/" not in path.as_posix()}
 
 
 def _readers(stem: str, sources: dict[str, str]) -> tuple[str, ...]:
-    """The modules that read ``stem``: through ``load`` or ``path_of``, by its file name, or by a constant naming it."""
+    """The modules that read ``stem``: through ``load`` or ``path_of``, by its file name, by a constant naming it, or
+    by its model (``models/overrides/``)."""
     quoted = rf"""["']{re.escape(stem)}["']"""
+    typed = file_models().get(stem)
+    model = re.compile(rf"\b{typed.__name__}\b") if typed is not None else None
     asked = re.compile(rf"""(?:load|path_of)\(\s*{quoted}|["']{re.escape(stem)}\.toml["']"""
                        rf"""|^\s*\w+(?:\s*:\s*[^=\n]+)?\s*=\s*{quoted}\s*$""", re.MULTILINE)
     return tuple(sorted(path.removeprefix("idleonwikibot/") for path, text in sources.items()
-                        if stem in text and asked.search(text)))
+                        if (stem in text and asked.search(text)) or (model is not None and model.search(text))))
 
 
 if __name__ == "__main__":

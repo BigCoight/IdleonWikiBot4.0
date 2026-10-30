@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from typing import ClassVar, Self
+
 from pydantic import BaseModel, ConfigDict
+
+from idleonwikibot.core.extract.game_values import Json
 
 
 class OverrideRow(BaseModel):
@@ -20,3 +25,21 @@ class Evidence(OverrideRow):
     item: str
     field: str
     text: str
+
+
+class OverrideFile(OverrideRow):
+    """A whole override file: its tables as fields, each row an :class:`OverrideRow`. Each file under
+    ``overrides/`` has one, in ``models/overrides/<folder>/<stem>.py``; read by ``override_file``."""
+
+    #: The file's stem, as ``FOLDER_OF`` names it.
+    stem: ClassVar[str]
+
+    @classmethod
+    def of(cls, document: Mapping[str, Json]) -> Self:
+        """``document`` (the file as TOML reads it) as this file's model.
+
+        Raises:
+            pydantic.ValidationError: If a table or row does not fit.
+        """
+        return cls.model_validate(document)
+

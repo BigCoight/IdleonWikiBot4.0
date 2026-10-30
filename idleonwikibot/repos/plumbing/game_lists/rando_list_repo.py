@@ -21,12 +21,17 @@ from __future__ import annotations
 import typing
 
 from idleonwikibot.models._core.plain_values import Texts, values_of
-from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList, RandoListName
+from idleonwikibot.models.overrides.tables.randolist import RandolistFile
+from idleonwikibot.models.plumbing.game_lists.rando_list import (
+    RandoList,
+    RandoListName,
+    RandoListNames,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Reads, rows_of
 from idleonwikibot.repos._core.membership import Membership
-from idleonwikibot.repos._core.overrides.rows import override_rows
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
 
 #: Fraction of an entry's recorded sample that must still be present for the name
@@ -46,9 +51,9 @@ class RandoListRepo(Repository[RandoList]):
     sections = ("RANDOlist",)
     place = Place("Game Lists")
 
-    #: Override stem holding this section's names. One file per section, because
+    #: The override file holding this section's names. One file per section, because
     #: the names are unrelated and a single file would make an index ambiguous.
-    names_override: typing.ClassVar[str] = "randolist"
+    names_file: typing.ClassVar[type[RandoListNames]] = RandolistFile
 
     def build(self) -> None:
         rows = values_of(rows_of(self.version, Texts, self.section_name))
@@ -75,8 +80,7 @@ class RandoListRepo(Repository[RandoList]):
         return next(iter(self.sections))
 
     def _names(self) -> dict[int, RandoListName]:
-        entries: tuple[RandoListName, ...] = override_rows(self.names_override, "entry", RandoListName)
-        return {entry.index: entry for entry in entries}
+        return {entry.index: entry for entry in override_file(self.names_file).entry}
 
     def _verify(self, rows: list[list[str]], names: dict[int, RandoListName]) -> None:
         """Check every named entry still holds the contents it was named for."""
@@ -95,13 +99,13 @@ class RandoListRepo(Repository[RandoList]):
                     f"{self.section_name} entry {name!r} (index {index}) no longer "
                     f"matches its recorded sample {sample} and was not found "
                     f"elsewhere. It may have been removed; check "
-                    f"overrides/tables/{self.names_override}.toml."
+                    f"overrides/tables/{self.names_file.stem}.toml."
                 )
             else:
                 self.version.problem(
                     f"{self.section_name} entry {name!r} moved from index {index} to "
                     f"{moved_to}. Every name at or after {index} is now wrong. "
-                    f"Update overrides/tables/{self.names_override}.toml."
+                    f"Update overrides/tables/{self.names_file.stem}.toml."
                 )
 
     # ------------------------------------------------------------------
@@ -154,7 +158,7 @@ def listed(repo: Reads, name: str) -> list[str] | None:
     if entry is None:
         repo.version.problem(
             f"{type(repo).__name__}: RANDOlist has no entry named {name!r}; see "
-            f"overrides/tables/{RandoListRepo.names_override}.toml"
+            f"overrides/tables/{RandoListRepo.names_file.stem}.toml"
         )
         return None
     return list(entry.elements)
@@ -162,7 +166,7 @@ def listed(repo: Reads, name: str) -> list[str] | None:
 
 def rando_list_names(repo: Reads, name: str) -> Membership[str]:
     """The names the `RANDOlist` entry called ``name`` lists (:func:`listed`); unknown without it."""
-    return Membership.of(listed(repo, name))
+    return Membership[str].of(listed(repo, name))
 
 
 def rando_list_numbers(repo: Reads, name: str) -> Membership[int]:
@@ -170,4 +174,4 @@ def rando_list_numbers(repo: Reads, name: str) -> Membership[int]:
     found = listed(repo, name)
     if found is None:
         return Membership[int].of(None)
-    return Membership.of(int(one) for one in found)
+    return Membership[int].of(int(one) for one in found)
