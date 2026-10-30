@@ -1,26 +1,5 @@
 # Per layer, per file, per shortcut: today's counts (tests/test_shortcuts_by_file.py). Only shrink.
 
-["subjects"."subjects/_core/bonus_curves.py"]
-"lambda" = 1
-"lookup" = 9
-"method" = 3
-"rounding" = 3
-"untyped read" = 9
-
-["subjects"."subjects/_core/bonus_entries.py"]
-"formula" = 7
-"lambda" = 1
-"lookup" = 14
-"method" = 10
-"rounding" = 8
-"untyped read" = 13
-
-["subjects"."subjects/_core/bonus_systems.py"]
-"formula" = 2
-"lookup" = 5
-"method" = 3
-"untyped read" = 6
-
 ["subjects"."subjects/_core/boxes.py"]
 "formula" = 4
 "lookup" = 7
@@ -167,7 +146,7 @@
 "rounding" = 12
 "untyped read" = 10
 
-["subjects"."subjects/account/upgrade_vault/upgrade_vault.py"]
+["subjects"."subjects/account/upgrade_vault.py"]
 "formula" = 5
 "game code" = 3
 "lookup" = 15
@@ -175,18 +154,8 @@
 "rounding" = 8
 "untyped read" = 2
 
-["subjects"."subjects/all_systems/bonus_list.py"]
-"formula" = 9
-"game code" = 1
-"lookup" = 8
-"method" = 8
-"rounding" = 3
-"untyped read" = 2
-
 ["subjects"."subjects/all_systems/bonuses.py"]
-"lookup" = 4
-"method" = 2
-"rounding" = 2
+"lookup" = 2
 
 ["subjects"."subjects/all_systems/royal_guardian.py"]
 "formula" = 11

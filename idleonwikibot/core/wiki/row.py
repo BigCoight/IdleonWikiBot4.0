@@ -5,7 +5,8 @@ written from it: a misspelt field is a type error, not a key no module reads. A 
 the Python spelling of its key (``max_bonus`` publishes ``maxBonus``). **A field at its declared
 default is left out** of the row (no items, no history, no note); a field with no default is always
 written, None as null. An
-:class:`ItemId` is published as the item's name, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape.
+:class:`ItemId` is published as the item's name, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape (a counted one with its counter and offset inside it), a map
+of values each through the writer.
 """
 
 from __future__ import annotations
@@ -19,10 +20,11 @@ from pydantic.alias_generators import to_camel
 from pydantic.fields import FieldInfo
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve
+from idleonwikibot.core.wiki.curves import Figure, PerLevel, fitted_curve
 from idleonwikibot.core.wiki.rule_pricing import written
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.common.counted_curve import CountedCurve
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.field_reads import (
@@ -30,6 +32,7 @@ from idleonwikibot.models._core.field_reads import (
     dumped_as_written,
     field_value,
     held_types,
+    is_map,
 )
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
@@ -73,17 +76,33 @@ class Row[S: BaseModel = BaseModel](BaseModel):
 
 class Shown(Row[BaseModel]):
     """Columns derived for display over a repository's row: the row is published as it stands, then
-    these fields after it. Its ``of`` derives them from the row (narrowed to its model inside); it
+    these fields after it. Its ``of`` derives them from the row (narrowed by :func:`row_as`); it
     repeats none of the row's."""
 
     shown: ClassVar[bool] = True
 
 
+def row_as[M: BaseModel](one: BaseModel, model: type[M]) -> M:
+    """A `Shown` row's source row as the model its repository holds.
+
+    Raises:
+        TypeError: The row is another model's: the `Shown` row is declared over the wrong repository.
+    """
+    if not isinstance(one, model):
+        raise TypeError(f"{model.__name__} expected, {type(one).__name__} given")
+    return one
+
+
 def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:
-    """A source row as the page carries it: as it stands, then a `Shown` row's display columns."""
+    """A source row as the page carries it: as it stands, then a `Shown` row's display columns. A
+    column the `Shown` row declares is its own: the source row's of that name is not carried, even
+    where the `Shown` row leaves it out at its default."""
     _writing.set(source)
     row = published_model(one, source.item_name)
-    return row if shown is None else row | shown.of(one, source).published(source.item_name)
+    if shown is None:
+        return row
+    owned = {info.alias or to_camel(name) for name, info in shown.model_fields.items()}
+    return {name: value for name, value in row.items() if name not in owned} | shown.of(one, source).published(source.item_name)
 
 
 def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[str, Json]:
@@ -134,6 +153,12 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
     if isinstance(value, LevelCurve):
         drawn = fitted_curve(value)
         return None if drawn is None else _plain(drawn.published())
+    if isinstance(value, CountedCurve):
+        counted = fitted_curve(value.curve)
+        if counted is None:
+            return None
+        grows: dict[str, str | Figure] = {"counter": value.counter} if value.counter != "level" else {}
+        return _plain(counted.published() | grows | ({"offset": value.offset} if value.offset else {}))
     if isinstance(value, PerLevel):
         return _plain(value.published())
     if isinstance(value, Model) and type(value).__module__.startswith(ROW_MODELS):
@@ -148,6 +173,8 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return value.published_as(item_name)
     if isinstance(value, (list, tuple)):
         return [_published(one, item_name) for one in value]
+    if is_map(value):
+        return {str(key): _published(one, item_name) for key, one in value.items()}
     return _plain(value)
 
 

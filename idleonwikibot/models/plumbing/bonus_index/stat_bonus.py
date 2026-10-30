@@ -2,8 +2,25 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count
+
+
+@dataclass(frozen=True, slots=True)
+class BonusKey:
+    """One bonus: a row, the effect of it a formula reads (``slot``), and the game's words for that effect."""
+
+    repository: str
+    key: str
+    slot: int | None
+    text: str
+
+    @property
+    def listed(self) -> str:
+        """The bonus's key in the bonus index: its row, the slot the grant reads and the game's words."""
+        return " | ".join((self.repository, self.key, "" if self.slot is None else str(self.slot), self.text))
 
 
 class StatBonusGrant(Model):
@@ -58,6 +75,11 @@ class StatBonusGrant(Model):
     group: str = ""
     #: Its factor divides the stat rather than multiplying it.
     divides: bool = False
+
+    @property
+    def bonus(self) -> BonusKey:
+        """The bonus the grant reads."""
+        return BonusKey(self.repository, self.key, self.slot, self.text)
     #: The stat this row's amount is part of the equipment total of (``STR``):
     #: the row carries the stat as a field, and the game sums that field over
     #: what the character wears; "" for any other grant.

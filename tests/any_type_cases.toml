@@ -3898,7 +3898,7 @@
 "explicit-any" = 14
 "misc" = 58
 
-["idleonwikibot/subjects/account/upgrade_vault/upgrade_vault.py"]
+["idleonwikibot/subjects/account/upgrade_vault.py"]
 "explicit-any" = 9
 "misc" = 70
 

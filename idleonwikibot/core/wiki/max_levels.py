@@ -3,7 +3,7 @@
 The rule's base and its sources, each with the number it is multiplied by, are
 the ``max_level_rules`` code fact. Each source's name, system, page and the
 game's text are the bonus flow's (`StatBonusRepo` through
-:func:`subjects.bonuses.grant_entries`, named by ``bonus_systems.toml``); what
+:func:`core.wiki.bonus_grants.grant_entries`, named by `BonusRows`); what
 it adds is its own row's: a flat amount, or an amount a level up to the row's
 most levels; an artifact's at its last tier. A source whose row has no most (Coral Kid's upgrades) raises the
 max without a top, and then so does the rule: ``most`` is None and a
@@ -21,6 +21,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.bonus_grants import grant_entries
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.repos._core.registry import all_repositories
@@ -131,9 +132,6 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
     the game names it nowhere; and the calls whose row the build's data does not hold."""
     # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
     stat = source.repo(StatBonusRepo).get(rule)
-    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects._core.bonus_entries import grant_entries
-
     by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
     for term, entry in (grant_entries(source, stat) if stat is not None else {}).items():
         found = TERM.match(term)

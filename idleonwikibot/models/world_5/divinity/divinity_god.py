@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
@@ -85,3 +86,8 @@ class DivinityGod(BonusCurved):
         return {
             "blessing_curve": LevelCurve.per_level(self.blessing_per_level),
         }
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A god's passive or blessing, by the words the term reads."""
+        held = {str(self.granted_passive): self.passive_curve, str(self.blessing_bonus): self.blessing_curve}
+        return BonusFace(name=str(self.name), text=text, curve=counted(held.get(text)))

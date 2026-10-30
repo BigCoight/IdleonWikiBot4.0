@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_7.sushi import Sushi as SushiModel
 from idleonwikibot.repos._core.combined import Combined, Join
@@ -16,6 +17,10 @@ class SushiRow(SushiModel):
 
     per_level: Numeric | None = None
     perfected_per_level: Numeric | None = None
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """The sushi's unlock bonus, fixed."""
+        return BonusFace(text=text, fixed=self.unlock_bonus)
 
 
 class Sushi(Combined[SushiRow]):

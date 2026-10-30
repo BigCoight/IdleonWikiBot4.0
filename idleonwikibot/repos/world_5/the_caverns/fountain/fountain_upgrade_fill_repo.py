@@ -33,11 +33,6 @@ STATE: dict[str | tuple[str, Path], PlayerState] = {
 LEVELS, MARBLES = named_slot("Fountain upgrade levels"), named_slot("Fountain upgrade marbles")
 
 
-def upgrade_key(fill: FountainUpgradeFill) -> tuple[int, int]:
-    """The upgrade ``fill`` fills, as `FountainUpgradeRepo` keys it: its water (the row's ``group``) and index."""
-    return int(fill.water), int(fill.index)
-
-
 class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     """One row per Fountain upgrade the screen fills ``$`` for, keyed ``water:index``.
 

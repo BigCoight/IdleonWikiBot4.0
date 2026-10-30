@@ -25,6 +25,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.bonus_grants import grant_entries
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
@@ -46,7 +47,6 @@ from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
     MineheadGlimboTradeRepo,
 )
-from idleonwikibot.subjects._core.bonus_entries import grant_entries
 
 
 def cost_formula(one: VaultUpgrade) -> str | None:

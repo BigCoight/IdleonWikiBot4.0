@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, GivesItsValue, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
@@ -118,7 +119,7 @@ class SneakingCharm(SneakingItem, BonusCurved):
         return LevelCurve(kind="charm", x1=float(self.base_value), x2=float(self.growth))
 
 
-class SneakingPristineCharm(SneakingItem):
+class SneakingPristineCharm(GivesItsValue, SneakingItem):
     """A pristine charm, whose bonus is granted whole once it is collected.
 
     Its rule has no level term at all -- ``if save.Ninja[107][t] == 1 then
@@ -148,6 +149,10 @@ class SneakingGemstone(SneakingItem, BonusCurved):
     #: `Ninja("GemstoneBonus", n)` for gemstone `NjGem<n>` (`RANDOlist[102]`).
     #: `description` is the item's own text, which says how to collect it.
     bonus: DisplayText | None = None
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A gemstone's `}` grows with the gemstones held; its `{` reads `+`."""
+        return BonusFace(name=str(self.name), text=text, second_curve=counted(self.bonus_curve, "gem"), brace="+")
 
 
 class SneakingSymbol(SneakingItem):

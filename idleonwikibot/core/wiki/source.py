@@ -15,19 +15,18 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from idleonwikibot.core.wiki import name_rules
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos._core.overrides import load, placeholder_names
+from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
 
 #: A colosseum chest, by the game's own id: the tier is a letter and the trailing
 #: digit is which colosseum drops it.
@@ -93,11 +92,9 @@ class Source:
         return built
 
     def titles(self) -> dict[str, str]:
-        """``namespace:id`` to the wiki's title where it is not the game's name (``core.wiki.name_rules``)."""
+        """``namespace:id`` to the wiki's title where it is not the game's name (`ItemTitleRepo`)."""
         if self._titles is None:
-            names = self.repo(DisplayNameRepo)
-            monsters = (str(row.display_name) for key, row in names.items() if key.startswith(f"{NameSource.MONSTER.value}:"))
-            self._titles = name_rules.titles(self.repo(ItemDetailRepo).as_list, monsters)
+            self._titles = {key: one.title for key, one in self.repo(ItemTitleRepo).items()}
         return self._titles
 
     def named(self, source: NameSource, internal: str) -> str:
@@ -115,13 +112,7 @@ class Source:
             person can look up, and it is visible as wrong on the page, which an
             invented name would not be.
         """
-        instead = self.titles().get(f"{source.value}:{internal}")
-        if instead:
-            return instead
-        found = self.repo(DisplayNameRepo).resolved(source, internal)
-        if not found or found.strip().lower() in placeholder_names():
-            return internal
-        return found
+        return title_of(self.repo(ItemTitleRepo), self.repo(DisplayNameRepo), source, internal)
 
     def npc_name(self, name: str) -> str:
         """What the wiki calls an NPC, from the spaced name `NpcRepo` keys it by.

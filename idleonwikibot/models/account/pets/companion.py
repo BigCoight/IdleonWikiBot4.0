@@ -7,6 +7,7 @@ from typing import Self
 from pydantic import model_validator
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
 
@@ -154,3 +155,7 @@ class Companion(Model):
 
     def render(self) -> str:
         return str(self.id)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A companion's bonus, its display mark dropped."""
+        return BonusFace(name=self.display_name, text=without_marks(text, "{"))

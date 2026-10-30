@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from typing import Any
+from typing import TypedDict
 
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
@@ -33,11 +33,12 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     StatBonusTerm,
 )
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+from idleonwikibot.repos.plumbing.bonus_index.exported_rows import exported_rows
 from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
     StatStore,
     stat_names,
@@ -336,22 +337,10 @@ class StatBonusRepo(Repository[StatBonus]):
                               slot=row.slot, term=str(term), text=row.text, percent=percent)
 
     def _repositories(self, names: set[str]) -> dict[str, Rows]:
-        """The rows of each named repository this build can build, as exported."""
-        loader = Loader.for_version(self.version)
-        found: dict[str, Rows] = {}
-        for repo_cls in all_repositories():
-            name = repo_cls.__name__
-            if name not in names or not repo_cls(self.version).sections_present():
-                continue
-            repo: AnyRepository = loader.get(repo_cls)
-            # A row's place is its index in the ordered view, placeholders counted,
-            # as the game indexes the table.
-            places = {id(row): at for at, row in enumerate(repo.as_list)}
-            rows: dict[str, Mapping[str, Any]] = {
-                key: {**row.model_dump(by_alias=True, mode="json"), POSITION: places[id(row)]}
-                for key, row in repo.items()
-            }
-            found[name] = rows
+        """The rows of each named repository this build can build, as exported, each with its place."""
+        rows, places, _ = exported_rows(self.version, names)
+        found: dict[str, Rows] = {name: {key: {**row, POSITION: places[name][key]}
+                                         for key, row in held.items()} for name, held in rows.items()}
         missing = sorted(names - set(found) - {""})
         if missing:
             self.version.problem(
@@ -374,9 +363,15 @@ def _block_argument(term: Term, target: str) -> str:
                      for one in term.args)
 
 
-def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:
+class _Stacks(TypedDict):
+    stacks: list[str]
+    group: str
+    divides: bool
+
+
+def _stacks(ways: set[Stacking], rule: str) -> _Stacks:
     """A grant's stacking fields from the places its term is read in ``rule``."""
     kinds = sorted({one.kind for one in ways}) or ["unclassified"]
     groups = sorted({one.group for one in ways if one.group})
-    return {"stacks": kinds, "group": f"{rule}@{groups[0]}" if groups else "",
-            "divides": any(one.divides for one in ways)}
+    return _Stacks(stacks=kinds, group=f"{rule}@{groups[0]}" if groups else "",
+                   divides=any(one.divides for one in ways))

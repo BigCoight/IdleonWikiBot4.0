@@ -60,19 +60,30 @@ class Keyed:
 
     Args:
         rows: The repository (or `Sampled`) whose rows it holds.
-        key: The row field each is keyed by; the row holds it no more.
+        key: The row field each is keyed by; the row holds it no more. None for a repository of
+            one row, published as that row's fields (the two pictures a vial is drawn between).
         row: A row model adding a display column (`Shown`).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
+        hidden: The row's fields the page does not carry: what tells a row apart in its repository
+            and no module reads (the row a bonus is read from).
     """
 
     rows: Rows
     _: KW_ONLY
-    key: str
+    key: str | None
     row: type[Shown] | None = None
     order: str | tuple[str, ...] | None = None
+    hidden: tuple[str, ...] = ()
 
     def published(self, source: Source) -> dict[str, Json]:
-        return _keyed([_page_row(one, self.row, source) for one in rows_from(source, self.rows, order=self.order)], self.key)
+        dropped = {to_camel(one) for one in self.hidden}
+        rows = [{name: value for name, value in _page_row(one, self.row, source).items() if name not in dropped}
+                for one in rows_from(source, self.rows, order=self.order)]
+        if self.key is not None:
+            return _keyed(rows, self.key)
+        if len(rows) != 1:
+            raise ValueError(f"{self.rows}: a keyless block publishes one row, not {len(rows)}")
+        return rows[0]
 
 
 @dataclass(frozen=True)

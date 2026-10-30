@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -39,3 +40,7 @@ class FarmingSticker(BonusCurved):
 
     #: This much a sticker.
     level_times: ClassVar[str] = "value_per_sticker"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A sticker grows with each sticker held."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.bonus_curve, "sticker"))

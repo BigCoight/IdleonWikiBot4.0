@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
@@ -60,3 +61,7 @@ class WorshipPrayer(BonusCurved):
         return {
             "curse_curve": LevelCurve.per_level(self.curse_quantity_per_level / 10, self.curse_quantity_per_level * 0.9),
         }
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A prayer's bonus (slot 0) or its curse (slot 1)."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.curse_curve if slot == 1 else self.bonus_curve))

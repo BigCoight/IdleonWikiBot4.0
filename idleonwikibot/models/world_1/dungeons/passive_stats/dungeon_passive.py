@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import ClassVar
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.columns import held
 from idleonwikibot.models._core.common.level_curve import BonusCurved
@@ -68,3 +69,8 @@ class DungeonPassiveSet(Model):
 
     def render(self) -> str:
         return f"{self.source}: {len(self.passives)} passives"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """The passive the slot reads, its words from its effect and unit."""
+        one = self.passives[slot or 0]
+        return BonusFace(name=str(one.effect), text=f"+{{{one.unit} {one.effect}", curve=counted(one.bonus_curve))

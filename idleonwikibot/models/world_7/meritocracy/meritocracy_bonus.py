@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import GivesItsBonus
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class MeritocracyBonus(Model):
+class MeritocracyBonus(GivesItsBonus, Model):
     """One triple of `NinjaInfo[41]`: what the elected bonus gives.
 
     The `MeritocBonusz` rule returns `bonus` times the meritocracy multiplier
@@ -29,3 +30,4 @@ class MeritocracyBonus(Model):
 
     def render(self) -> str:
         return str(self.description)
+

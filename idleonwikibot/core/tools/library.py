@@ -27,7 +27,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
                                     "core/wiki/schedule.py"),
     "Places, worlds and names": (
         "repos/_core/places.py",
-        "core/wiki/name_rules.py",
+        "views/item_titles.py",
         "core/wiki/shared_names.py",
     ),
     "Pictures and files": (

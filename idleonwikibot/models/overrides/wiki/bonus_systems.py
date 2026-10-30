@@ -1,4 +1,4 @@
-"""The rows of ``overrides/wiki/bonus_systems``, typed."""
+"""The rows of ``overrides/wiki/bonus_systems``, typed: how the Bonuses page writes each system."""
 
 from __future__ import annotations
 
@@ -10,41 +10,38 @@ from idleonwikibot.models._core.override_row import OverrideFile, OverrideRow
 
 
 class BonusSystemsList(OverrideRow):
-    """``list``."""
+    """``[list]``: a list's words for a target, and the file a single world's places are pictured by."""
 
     targets: dict[str, str]
     world_icon: str
-    vial_bottle: str
-    vial_overlay: str
 
 
-class BonusSystemsSystem(OverrideRow):
-    """A row of ``[[system]]``."""
+class BonusSystemsVial(OverrideRow):
+    """``[vial]``: the two sprites a vial's item is drawn between."""
+
+    bottle: str
+    overlay: str
+
+
+class BonusItemType(OverrideRow):
+    """An item type's system words and page."""
+
+    system: str = ""
+    page: str = ""
+
+
+class BonusSystem(OverrideRow):
+    """A row of ``[[system]]``: one repository's page, words, name pattern, case, family and pages."""
 
     repository: str
-    page: str
-    name: str | None = None
-    curve: str | None = None
-    amount: str | None = None
-    text: str | None = None
-    tiers: str | None = None
-    counter: str | None = None
-    case: str | None = None
-    second: str | None = None
-    dollar: str | None = None
-    strip: str | None = None
-    fixed: str | None = None
+    page: str = ""
+    system: str = ""
+    #: The name a row is listed by: ``{}`` the row's own; without ``{}``, every row's.
+    name: str = "{}"
+    case: str = ""
+    family: str = ""
     pages: list[str] = []
-    pages_from: str | None = None
-    brace: str | None = None
-    mark: str | None = None
-    mark_where: str | None = None
-    fixed_raw: bool | None = None
-    marks: str | None = None
-    cut_from: str | None = None
-    system: str | None = None
-    family: str | None = None
-    offset: int | None = None
+    pages_from: str = ""
 
 
 class BonusSystemsFile(OverrideFile):
@@ -52,7 +49,11 @@ class BonusSystemsFile(OverrideFile):
 
     stem: ClassVar[str] = "bonus_systems"
 
-    item_types: dict[str, list[str]] = {}
-    #: The bonus list page's own settings (`[list]`).
     bonus_list: BonusSystemsList = Field(alias="list")
-    system: list[BonusSystemsSystem] = []
+    vial: BonusSystemsVial
+    item_types: dict[str, BonusItemType] = {}
+    system: list[BonusSystem] = []
+
+    def entry_for(self, repository: str) -> BonusSystem:
+        """``repository``'s entry; one with every default where the file has none."""
+        return next((one for one in self.system if one.repository == repository), BonusSystem(repository=repository))

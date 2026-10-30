@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -35,3 +37,8 @@ class ConstructionBuilding(Model):
 
     def render(self) -> str:
         return self.name
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A building's bonus a level."""
+        per = LevelCurve.per_level(self.bonus_increment[0]) if self.bonus_increment else None
+        return BonusFace(name=str(self.name), text=text, curve=counted(per))

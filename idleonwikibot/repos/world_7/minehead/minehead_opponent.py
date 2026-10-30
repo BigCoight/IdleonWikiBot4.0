@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.bonus_face import GivesItsAmount
 from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_7.minehead.minehead_opponent import (
     MineheadOpponent as MineheadOpponentModel,
@@ -15,7 +16,7 @@ from idleonwikibot.repos.world_7.minehead.minehead_opponent_repo import (
 )
 
 
-class MineheadOpponentRow(MineheadOpponentModel):
+class MineheadOpponentRow(GivesItsAmount, MineheadOpponentModel):
     """A Minehead opponent with its fight."""
 
     hit_points: Numeric | None = None

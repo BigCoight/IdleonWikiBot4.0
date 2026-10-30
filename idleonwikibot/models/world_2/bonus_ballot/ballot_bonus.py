@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import GivesItsBonus
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class BallotBonus(Model):
+class BallotBonus(GivesItsBonus, Model):
     """One triple of `NinjaInfo[38]`: what a winning vote gives.
 
     The `VotingBonusz` rule returns `bonus` times the ballot multiplier; the
@@ -31,3 +32,4 @@ class BallotBonus(Model):
 
     def render(self) -> str:
         return str(self.description)
+

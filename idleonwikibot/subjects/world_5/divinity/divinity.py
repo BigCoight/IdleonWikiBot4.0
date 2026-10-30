@@ -34,6 +34,7 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import scaled
 from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.wiki.bonus_grants import grant_entries
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, geometric
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
@@ -58,7 +59,6 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
     flow_term,
     stat_of,
 )
-from idleonwikibot.subjects._core.bonus_entries import grant_entries
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"

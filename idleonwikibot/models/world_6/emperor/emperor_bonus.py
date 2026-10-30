@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -44,3 +45,7 @@ class EmperorBonus(BonusCurved):
 
     #: This much each time the bonus is awarded (``Thingies("EmperorBon")``).
     level_times: ClassVar[str] = "value"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An emperor bonus grows with each award."""
+        return BonusFace(text=text, curve=counted(self.bonus_curve, "award"))

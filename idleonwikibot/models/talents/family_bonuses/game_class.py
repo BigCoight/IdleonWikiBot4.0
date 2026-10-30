@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column, held
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
@@ -68,3 +69,8 @@ class GameClass(BonusCurved):
         return {
             "second_curve": LevelCurve.of(self.second_family_scaling),
         }
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A family bonus's curve, and the second its `}` reads."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.bonus_curve),
+                         second_curve=counted(self.second_curve))

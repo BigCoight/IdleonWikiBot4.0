@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -39,3 +40,7 @@ class Achievement(Model):
 
     def render(self) -> str:
         return self.name
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An achievement's reward, its display marks dropped."""
+        return BonusFace(name=str(self.name), text=without_marks(text, "*{&"))

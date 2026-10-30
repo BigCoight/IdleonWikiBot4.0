@@ -34,11 +34,11 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.wiki.client import Wiki
-from idleonwikibot.core.wiki.row_patterns import cased, filled
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import wiki_names
 from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.row_paths import cased, filled
 from idleonwikibot.repos._core.version import Version
 
 #: The index's file, beside the build's export.

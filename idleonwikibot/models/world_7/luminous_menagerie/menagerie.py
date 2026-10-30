@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -80,6 +82,10 @@ class MenagerieBoost(Model):
 
     def render(self) -> str:
         return str(self.text)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A boost by its place, from 1, and its bonus a level."""
+        return BonusFace(name=str(self.position + 1), text=text, curve=counted(LevelCurve.per_level(self.per_level)))
 
 
 class MenagerieRank(Model):

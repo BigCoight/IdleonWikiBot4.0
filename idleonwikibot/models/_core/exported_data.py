@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pydantic import TypeAdapter
+from pydantic import BaseModel, TypeAdapter
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.plain_values import ByKey
@@ -20,6 +20,12 @@ def exported_rows(text: str | bytes) -> dict[str, ExportedRow]:
         pydantic.ValidationError: If the file is not a map of rows.
     """
     return _ROWS.validate_json(text)
+
+
+def exported_dump(model: BaseModel) -> dict[str, Json]:
+    """``model`` as its repository's export writes it: by its keys, in JSON's own values."""
+    found: dict[str, Json] = model.model_dump(by_alias=True, mode="json")
+    return found
 
 
 class ExportedData(ByKey):

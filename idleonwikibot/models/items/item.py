@@ -5,10 +5,13 @@ from __future__ import annotations
 from pydantic import SerializeAsAny
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.types import Count, ShippedName
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
+from idleonwikibot.models.items.golden_food_item import GoldenFoodItem
 from idleonwikibot.models.items.item_source import ItemSource
+from idleonwikibot.models.items.stamp_item import StampItem
 from idleonwikibot.models.world_1.anvil.recipe import Recipe
 
 
@@ -76,3 +79,10 @@ class Item(Model):
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An item by its name; a stamp's curve, a golden food's amount."""
+        specific = self.specific
+        curve = specific.stamp_data.bonus_curve if isinstance(specific, StampItem) else None
+        amount = specific.golden_food_data.amount if isinstance(specific, GoldenFoodItem) else None
+        return BonusFace(name=self.display_name, text=text, curve=counted(curve), amount=amount)

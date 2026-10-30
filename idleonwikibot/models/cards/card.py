@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
@@ -78,3 +79,7 @@ class Card(BonusCurved):
 
     #: The bonus is the tier times this.
     level_times: ClassVar[str] = "bonus"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A card grows with its tier."""
+        return BonusFace(name=str(self.display_name), text=text, curve=counted(self.bonus_curve, "tier"))

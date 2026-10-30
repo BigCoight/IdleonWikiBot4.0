@@ -23,7 +23,6 @@
 "core/wiki/override_claims.py" = 1
 "core/wiki/part.py" = 2
 "core/wiki/picture_index.py" = 1
-"core/wiki/row_patterns.py" = 1
 "core/wiki/sandbox_write.py" = 1
 "facts/account/friends/friend_bonuses.py" = 1
 "facts/account/guild_bonuses/guild_bonus_screen.py" = 1
@@ -51,7 +50,6 @@
 "subjects/account/minigames/minigames.py" = 1
 "subjects/account/pets/companion.py" = 1
 "subjects/account/tasks/tasks.py" = 2
-"subjects/all_systems/bonus_list.py" = 1
 "subjects/enemies/boss.py" = 1
 "subjects/enemies/enemy_drops.py" = 1
 "subjects/general/random_events/random_events.py" = 1
@@ -215,7 +213,7 @@
 "repos/world_7/the_button/button_press_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "subjects/account/minigames/minigames.py" = 2
-"subjects/account/upgrade_vault/upgrade_vault.py" = 1
+"subjects/account/upgrade_vault.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/world_1/orion/orion.py" = 6
 "subjects/world_2/poppy/poppy.py" = 8
@@ -373,7 +371,6 @@
 "core/wiki/files.py" = 1
 "core/wiki/help_check.py" = 1
 "core/wiki/help_index.py" = 2
-"core/wiki/name_rules.py" = 2
 "core/wiki/npc.py" = 1
 "core/wiki/prose.py" = 1
 "core/wiki/prose_drift.py" = 1
@@ -423,10 +420,8 @@
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
-"subjects/_core/bonus_entries.py" = 1
 "subjects/account/pet_mart.py" = 2
 "subjects/account/pets/event_pets.py" = 1
-"subjects/all_systems/bonuses.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/enemies/enemy.py" = 2
@@ -522,8 +517,6 @@
 "repos/world_6/sneaking/beanstalk_food_repo.py" = 1
 "repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py" = 1
 "repos/world_6/sneaking/sneaking_mastery_loot_repo.py" = 2
-"subjects/_core/bonus_curves.py" = 1
-"subjects/_core/bonus_systems.py" = 1
 "subjects/account/guild_bonuses/guilds.py" = 1
 "subjects/account/tasks/tasks.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
@@ -700,7 +693,6 @@
 "core/wiki/prose.py" = 4
 "core/wiki/prose_file.py" = 3
 "core/wiki/read_client.py" = 2
-"core/wiki/row_patterns.py" = 3
 "core/wiki/rule_formula.py" = 9
 "core/wiki/sandbox.py" = 5
 "core/wiki/sandbox_client.py" = 7
@@ -753,7 +745,6 @@
 "repos/items/timely_source_repo.py" = 6
 "repos/npcs/npc_head_repo.py" = 2
 "repos/plumbing/assets/asset_naming.py" = 2
-"repos/plumbing/bonus_index/stat_bonus_repo.py" = 3
 "repos/plumbing/rules/cost_rule_repo.py" = 2
 "repos/plumbing/text/display_name_repo.py" = 2
 "repos/plumbing/text/text_mark_readout_repo.py" = 6
@@ -799,9 +790,6 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 4
 "repos/world_7/the_button/button_press_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 8
-"subjects/_core/bonus_curves.py" = 7
-"subjects/_core/bonus_entries.py" = 12
-"subjects/_core/bonus_systems.py" = 2
 "subjects/_core/boxes.py" = 8
 "subjects/_core/editions.py" = 15
 "subjects/_core/uses.py" = 5
@@ -819,9 +807,7 @@
 "subjects/account/tome.py" = 9
 "subjects/account/tournament/leaderboards.py" = 14
 "subjects/account/tournament/tournament.py" = 15
-"subjects/account/upgrade_vault/upgrade_vault.py" = 10
-"subjects/all_systems/bonus_list.py" = 11
-"subjects/all_systems/bonuses.py" = 4
+"subjects/account/upgrade_vault.py" = 10
 "subjects/all_systems/royal_guardian.py" = 10
 "subjects/card_pack.py" = 11
 "subjects/enemies/boss.py" = 12
@@ -941,7 +927,6 @@
 "repos/world_3/equinox/equinox_upgrade_repo.py" = 1
 "repos/world_5/divinity/divinity_style_repo.py" = 1
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
-"subjects/_core/bonus_curves.py" = 3
 "subjects/enemies/boss.py" = 1
 "subjects/world_2/post_office/post_office.py" = 1
 "subjects/world_5/divinity/divinity.py" = 1
@@ -998,11 +983,9 @@
 "repos/world_5/the_caverns/the_harp/harp_note_repo.py" = 1
 "repos/world_6/royal_statues/royal_statue_repo.py" = 1
 "repos/world_7/spelunking/spelunking_amber_repo.py" = 1
-"subjects/_core/bonus_systems.py" = 1
 "subjects/_core/boxes.py" = 1
 "subjects/_core/editions.py" = 2
 "subjects/account/pets/event_pets.py" = 1
-"subjects/all_systems/bonus_list.py" = 1
 "subjects/enemies/enemy_places.py" = 4
 "subjects/general/maps/worlds.py" = 1
 "subjects/items/item_source.py" = 2

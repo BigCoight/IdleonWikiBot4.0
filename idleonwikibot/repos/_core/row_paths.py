@@ -1,19 +1,22 @@
-"""A row's field by path, and a pattern filled from a row: how a wiki rule names a row.
+"""A row's field by path, and a pattern filled from a row: how an override names a row's field.
 
-A rule in ``overrides/wiki/`` says which field holds a row's name or picture, never the
-value: ``{displayName}``, ``{cauldron}Bubble{index+1}.png``. The bonus lists and the
-picture index fill their patterns here.
+An override says which field holds a row's name, curve or picture, never the value:
+``{displayName}``, ``bonuses[].lvl1``, ``{cauldron}Bubble{index+1}.png``. The bonus
+repositories and the picture index read their rows here, as the export writes them.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
+
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.types import spaced
 
 #: The game's blank in a text column: nothing is written there.
 BLANK = "_"
 
 
-def field_at(row: Any, path: str, slot: int | None = None) -> Any:
+def field_at(row: Json, path: str, slot: int | None = None) -> Json:
     """The value at ``path`` in an exported row; ``[]`` takes the slot's entry,
     ``[n]`` entry ``n`` (a building's ``bonusIncrement[0]``)."""
     value = row
@@ -32,16 +35,17 @@ def field_at(row: Any, path: str, slot: int | None = None) -> Any:
 
 def cased(text: str) -> str:
     """The game's capitals and underscores as the wiki writes a name."""
-    words = text.replace("_", " ").split()
     return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word
-                     for word in words)
+                    for word in spaced(text).split())
 
 
-def filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
-           words: dict[str, dict[str, str]] | None = None) -> str:
+def filled(pattern: str, row: Mapping[str, Json], place: int, slot: int | None = None,
+           words: Mapping[str, Mapping[str, str]] | None = None) -> str:
     """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry; a
     ``words`` mapping applied; ``+1`` its number plus one), ``{#i}``/``{#n}``
     its place, and ``{#a}`` the amount's mark."""
+    held: Json = dict(row)
+
     def fill(part: str) -> str:
         field, _, rest = part.partition("}")
         if field == "#i":
@@ -50,12 +54,12 @@ def filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = Non
             return str(place + 1) + rest
         if field == "#a":
             return "{" + rest
-        plus = field.endswith("+1")
-        name = field[:-2] if plus else field
-        value = field_at(row, name, slot)
+        name = field.removesuffix("+1")
+        plus = name != field
+        value = field_at(held, name, slot)
         if value is None or value == BLANK:
             return rest
-        if plus:
+        if plus and isinstance(value, (int, float, str)):
             return str(int(float(value)) + 1) + rest
         return (words or {}).get(name, {}).get(str(value), str(value)) + rest
 

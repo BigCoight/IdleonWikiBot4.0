@@ -77,9 +77,8 @@ from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
 )
-from idleonwikibot.subjects.account import tome
+from idleonwikibot.subjects.account import tome, upgrade_vault
 from idleonwikibot.subjects.account.gem_shop import gemshop
-from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.enemies import boss
 from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.killroy import killroy

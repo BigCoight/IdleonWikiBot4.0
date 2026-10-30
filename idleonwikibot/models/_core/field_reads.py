@@ -36,6 +36,11 @@ def is_class(value: object) -> TypeIs[type[object]]:
     return found
 
 
+def is_map(value: object) -> TypeIs[Mapping[object, object]]:
+    """Whether ``value`` is a mapping, its keys and values read as objects: a bare ``isinstance`` leaves them unknown."""
+    return isinstance(value, Mapping)
+
+
 def is_list(value: object) -> TypeIs[list[object]]:
     """Whether ``value`` is a list, its entries read as objects: a bare ``isinstance`` leaves them unknown."""
     return isinstance(value, list)

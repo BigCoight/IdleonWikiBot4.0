@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -23,3 +24,7 @@ class SummoningWinBonus(Model):
 
     def render(self) -> str:
         return str(self.description)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A winner bonus, its display mark dropped."""
+        return BonusFace(text=without_marks(text, "<"))

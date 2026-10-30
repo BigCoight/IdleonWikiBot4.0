@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
@@ -74,3 +75,7 @@ class GemShopItem(Model):
 
     def render(self) -> str:
         return f"{self.shop_name} ({self.cost})"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """The row by its name as the game shows it."""
+        return BonusFace(name=self.shop_name, text=text)

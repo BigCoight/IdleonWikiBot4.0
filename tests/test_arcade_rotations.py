@@ -101,7 +101,8 @@ def _continues_the_history_the_build_before_exported(
     monkeypatch.setattr(paths, "EXPORTED_ROOT", tmp_path)
     monkeypatch.setattr(field_history, "stored_before", _before_earlier)
     monkeypatch.setattr(field_history, "load", stored)
-    history = ArcadeEffectHistory.load(version)
+    history = ArcadeEffectHistory(version)
+    history.build()
     assert read == [("earlier", version.version)]
     assert [(one.key, one.build) for one in history.as_list] == [("Bonus 30", "old"), ("Bonus 23", version.version)]
 

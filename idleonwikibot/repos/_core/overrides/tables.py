@@ -71,10 +71,10 @@ def obol_families() -> dict[str, str]:
 def wiki_names() -> dict[str, str]:
     """`namespace:id` -> what the wiki calls it, where that differs.
 
-    **Read by the renderer, never by a repository.** `DisplayNameRepo` holds
-    what the game calls a thing and the exported data keeps saying that; a wiki
-    has one page per title and the game ships the same name twice, so the
-    disambiguation happens on the way out.
+    **Read by `ItemTitleRepo` only.** `DisplayNameRepo` holds what the game calls
+    a thing and the exported data keeps saying that; a wiki has one page per title
+    and the game ships the same name twice, so the titles are a repository of their
+    own, applied on the way out (`Source.named`).
 
     Keyed by namespace and id together, the way the resolver keys a row: 52 ids
     are in both the item and monster tables, and keying by the name instead

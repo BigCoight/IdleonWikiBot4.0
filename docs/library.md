@@ -74,10 +74,13 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `folder_by_name` (`repos._core.places`): The folder today's repository of that class name is filed under, if it exists
 - `key_of` (`repos._core.places`): Today's export key of a repository, ``Folder/Name``: how a keyed export read through ``renamed.current_keyed`` holds it
 - `faults` (`repos._core.places`): Every repository with no place or one not in the taxonomy, and every system no repository sits in
-- `is_dungeon_copy` (`core.wiki.name_rules`): Whether the game marks ``detail`` as an item of the dungeons
-- `dungeon_copies` (`core.wiki.name_rules`): ``item:<id>`` to ``<name> (Dungeon)``, for each dungeon copy one ordinary item shares its name with
-- `typed_items` (`core.wiki.name_rules`): ``item:<id>`` to ``<name> (<type>)``, for each item of a type in :data:`TYPED` a monster's name matches
-- `titles` (`core.wiki.name_rules`): ``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``
+- class `TitledBy` (`views.item_titles`): Which rule gave a title: a dungeon copy's suffix, a hat's type, or the wiki's own choice
+- class `ItemTitle` (`views.item_titles`): One id and its title, keyed by namespace and id together (``item:Fish1D``): 52 ids are in two namespaces
+- `is_dungeon_copy` (`views.item_titles`): Whether the game marks ``detail`` as an item of the dungeons
+- `dungeon_copies` (`views.item_titles`): ``item:<id>`` to ``<name> (Dungeon)``, for each dungeon copy one ordinary item shares its name with
+- `typed_items` (`views.item_titles`): ``item:<id>`` to ``<name> (<type>)``, for each item of a type in :data:`TYPED` a monster's name matches
+- class `ItemTitleRepo` (`views.item_titles`): ``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``
+- `title_of` (`views.item_titles`): What the wiki calls one id: its title, else the game's name, else the id itself (a real reference a person can look up, visibly wrong on a page where an invented name would not be)
 - `slab_names` (`core.wiki.shared_names`): Each wiki name held by more than one item in the Slab, with those items' ids in Slab order
 - `problems` (`core.wiki.shared_names`): One line per name two Slab items still share, naming the item that should take another
 - `renamed` (`core.wiki.shared_names`): Each item the wiki titles otherwise (``Source.titles``), by its id, with the name the game gives it

@@ -11,32 +11,41 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
-from idleonwikibot.core.wiki.row_patterns import cased as _cased
-from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
+from idleonwikibot.models._core.bonus_face import counted, cut_from, without_marks
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models.overrides.wiki.bonus_systems import (
+    BonusSystem,
+    BonusSystemsFile,
+)
+from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.row_paths import cased as titled
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects._core.bonus_curves import row_curve
-from idleonwikibot.subjects._core.bonus_entries import BonusKey, _distinct
-from idleonwikibot.subjects._core.bonus_systems import System, bonus_systems, named
-from idleonwikibot.subjects.all_systems.bonus_list import place_label
-from idleonwikibot.subjects.all_systems.bonuses import _payload
+from idleonwikibot.repos.plumbing.bonus_index.bonus_names import Feeds
+from idleonwikibot.subjects.all_systems.bonuses import Bonuses
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import place_label
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import bonus_names, listed_name
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
 
 
 def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
-    assert _cased("HEARTY_DIGGY") == "Hearty Diggy"
-    assert _cased("COPPER_SET") == "Copper Set"
-    assert _cased("Skill Mastery: MINING 200") == "Skill Mastery: Mining 200"
+    assert titled("HEARTY_DIGGY") == "Hearty Diggy"
+    assert titled("COPPER_SET") == "Copper Set"
+    assert titled("Skill Mastery: MINING 200") == "Skill Mastery: Mining 200"
 
 
-def test_a_name_is_written_from_the_rows_fields() -> None:
-    system = System("RiftSkillMasteryFacts", "Skill Mastery",
-                    name="Skill Mastery: {skillWord} {levelRequired}", case="title")
-    assert named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
-        "Skill Mastery: Mining 200")
+def test_a_name_is_the_systems_pattern_over_the_rows_own() -> None:
+    mastery = BonusSystem(repository="RiftSkillMasteryFacts", name="Skill Mastery: {}", case="title")
+    entry = BonusEntry(repository="RiftSkillMasteryFacts", key="0:1", name="MINING 200")
+    assert listed_name(mastery, entry) == "Skill Mastery: Mining 200"
+    # A pattern without {} names every row of the system; a row with no name is named by its key.
+    assert listed_name(BonusSystem(repository="BallotBonusRepo", name="Bonus Ballot"), entry) == "Bonus Ballot"
+    assert listed_name(BonusSystem(repository="X"), BonusEntry(repository="X", key="7")) == "7"
 
 
 def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
@@ -44,26 +53,30 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     # apart by the stat each feeds, which is how a list names the one it means.
     box = [BonusKey("PostOfficeBoxUpgradeRepo", "Dwarven Supplies", slot, "") for slot in (0, 2)]
     ballots = [BonusKey("BallotBonusRepo", "7", None, "a"), BonusKey("BallotBonusRepo", "8", None, "b")]
-    drawn = {one: {"base": "Dwarven Supplies"} for one in box}
-    drawn.update({one: {"base": "Bonus Ballot"} for one in ballots})
-    feeds = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
-    names = _distinct(drawn, feeds, set(), set())
+    bases = dict.fromkeys(box, "Dwarven Supplies") | dict.fromkeys(ballots, "Bonus Ballot")
+    fed: dict[BonusKey, list[str]] = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
+    names = bonus_names(bases, Feeds(fed, set(), set()))
     assert [names[one] for one in box] == ["Dwarven Supplies (Bonus 1)", "Dwarven Supplies (Bonus 3)"]
     assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
 
 
-def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
-    bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
-    card = System("CardRepo", "Cards", curve="bonus", counter="tier")
-    bubbled, carded = row_curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None), row_curve(card, {"bonus": 5}, None)
-    assert bubbled is not None and bubbled.published() == {"kind": "decay", "x1": 50, "x2": 100}
-    assert carded is not None and carded.published() == {"kind": "add", "per": 5, "counter": "tier"}
+def test_a_curve_grows_with_its_counter_and_a_constant_is_no_curve() -> None:
+    tiered = counted(LevelCurve.per_level(5), "tier")
+    assert tiered is not None and tiered.counter == "tier" and tiered.curve.per == 5
+    assert counted(LevelCurve(kind="constant", base=3)) is None
+    assert counted(None) is None
+
+
+def test_display_marks_are_dropped_and_a_save_readout_cut() -> None:
+    assert without_marks("Gain *{&more* drops", "*{&") == "Gain more drops"
+    assert cut_from("+{% AFK Gains @ AFK Time to next Lv: 3h", "AFK Time to next Lv") == "+{% AFK Gains"
+    assert cut_from("+{% AFK Gains", "AFK Time to next Lv") == "+{% AFK Gains"
 
 
 def test_every_system_names_a_repository_once() -> None:
-    systems, types = bonus_systems()
-    assert systems and types
-    assert all(one.system for one in systems.values())
+    systems = [one.repository for one in override_file(BonusSystemsFile).system]
+    assert systems and len(systems) == len(set(systems))
+    assert set(systems) <= {one.__name__ for one in all_repositories()}
 
 
 def test_every_family_is_one_the_module_groups_by() -> None:
@@ -71,9 +84,8 @@ def test_every_family_is_one_the_module_groups_by() -> None:
     listed = re.search(r"local FAMILIES = \{([^}]*)\}", lua)
     assert listed
     families = set(re.findall(r"'([^']+)'", listed.group(1)))
-    systems, _ = bonus_systems()
     # A system whose rows carry their own family (`{family}`) is checked by its rows'.
-    fixed = {one.family for one in systems.values() if one.family and "{" not in one.family}
+    fixed = {one.family for one in override_file(BonusSystemsFile).system if one.family and "{" not in one.family}
     per_row = {one["family"] for one in load("named_bonuses")["bonus"]}
     assert fixed | per_row <= families
 
@@ -83,13 +95,13 @@ def page(cut: Callable[..., Version]) -> dict[str, Any]:
     version = cut()
     try:
         PictureIndex.for_version(version)
-        loaded: dict[str, Any] = _payload(Source.for_version(version), version.version)
+        loaded: dict[str, Any] = Bonuses(Source.for_version(version), version.version).payload()
     except MissingIndex:
         # The picture index is built from the wiki (`wiki-pictures`); without one the
         # lists are drawn bare, and every other test here still reads them.
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr(PictureIndex, "for_version", classmethod(lambda cls, version: cls({})))
-            loaded = _payload(Source.for_version(version), version.version)
+            loaded = Bonuses(Source.for_version(version), version.version).payload()
     return loaded
 
 
@@ -176,13 +188,6 @@ def test_a_dungeon_table_holds_the_dungeons_own_passives_and_rng_items(page: dic
     assert paw["curve"] == {"kind": "add", "per": 0.2, "base": 5, "offset": -1}
 
 
-def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_nothing() -> None:
-    row = {"passives": [{"effect": "Max HP", "unit": "_"}, {"effect": "Crit Chance", "unit": "%"}]}
-    pattern = "+{#a}{passives[].unit} {passives[].effect}"
-    assert _filled(pattern, row, 0, 0) == "+{ Max HP"
-    assert _filled(pattern, row, 0, 1) == "+{% Crit Chance"
-
-
 def test_a_place_carries_its_kind_and_a_single_worlds_icon(page: dict[str, Any]) -> None:
     worlds = {one["label"]: one for one in page["stats"]["Kill Per Kill"]["places"]}
     assert worlds["Frostbite Tundra"]["kind"] == "maps" and worlds["Frostbite Tundra"]["icon"] == "Quest Icon World3"
@@ -210,9 +215,9 @@ def test_a_row_is_found_at_its_place_in_the_game_s_table(page: dict[str, Any]) -
     assert {"Silk Veil", "Rosaries", "Gold Beads", "Starite", "The Charms got Rizz"} <= set(stealth)
     # A charm counts its own level, not gems as a gemstone does.
     assert page["bonuses"]["Silk Veil"]["curve"] == {"kind": "charm", "x1": 20, "x2": 1000}
-    # LampBonuses(2, 1) is wish 4 + 2 * 2, World 6 Majigers, its `}` 35 per level.
+    # LampBonuses(2, 1) is wish 4 + 2 * 2, World 6 Majigers, its `}` the game's formula, 35 per level.
     assert "World 6 Majigers (Bonus 2)" in stealth
-    assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == {"kind": "add", "per": 35}
+    assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == "35 * L"
 
 
 def test_a_skill_s_afk_gains_read_the_total_every_skill_shares(page: dict[str, Any]) -> None:
@@ -296,10 +301,9 @@ def test_a_name_an_article_uses_stays_with_the_bonus_the_formula_reads() -> None
     read = BonusKey("ItemRepo", "EquipmentHats61", None, "15% XP From Monsters")
     worn = BonusKey("ItemRepo", "EquipmentHats61", None, "")
     alone = BonusKey("ItemRepo", "EquipmentHats1", None, "")
-    drawn = {one: {"base": "Hat"} for one in (read, worn)}
-    drawn[alone] = {"base": "Cap"}
-    feeds = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}
-    names = _distinct(drawn, feeds, {worn, alone}, {worn, alone})
+    bases = {read: "Hat", worn: "Hat", alone: "Cap"}
+    fed = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}
+    names = bonus_names(bases, Feeds(fed, {worn, alone}, {worn, alone}))
     assert (names[read], names[worn], names[alone]) == ("Hat", "Hat (Stats)", "Cap")
 
 

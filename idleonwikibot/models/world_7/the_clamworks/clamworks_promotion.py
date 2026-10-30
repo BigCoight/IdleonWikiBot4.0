@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -24,3 +25,7 @@ class ClamworksPromotion(Model):
 
     def render(self) -> str:
         return str(self.bonus)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A promotion by its number."""
+        return BonusFace(name=str(self.index), text=text)

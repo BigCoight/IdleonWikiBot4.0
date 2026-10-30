@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
@@ -131,3 +132,7 @@ class KillroySkullShopOffer(Model):
 
     def render(self) -> str:
         return f"{self.offer}: {self.description} ({self.price} skulls)"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An offer grows with each purchase."""
+        return BonusFace(text=text, curve=counted(self.bonus.bonus_curve if self.bonus else None, "purchase"))
