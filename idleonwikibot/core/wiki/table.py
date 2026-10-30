@@ -336,8 +336,10 @@ class Table[R: PageRow = Mapping[str, Json]]:
         yield from self.columns
 
     def declared_rows(self) -> bool:
-        """Whether its rows are a declared source's (a `Sampled`, ``where``, ``order``, ``names``), published as they stand."""
-        return isinstance(self.rows, Sampled) or bool(self.where or self.order or self.names)
+        """Whether its rows are a declared source's, published as they stand: a `Sampled`, ``where``,
+        ``order`` or ``names``, or a repository with no row model, columns or fields of the table's own."""
+        plain = not isinstance(self.rows, Sampled) and not (self.row or self.columns or self.fields or self.computed or self.files)
+        return isinstance(self.rows, Sampled) or plain or bool(self.where or self.order or self.names)
 
     def renamed(self, row: dict[str, Json]) -> dict[str, Json]:
         """A published row with each field in ``names`` under the page's key for it."""

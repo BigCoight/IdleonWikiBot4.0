@@ -39,9 +39,10 @@ def test_the_sources_are_registered_and_get_no_changelog_page() -> None:
 
 
 def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources() -> None:
-    capture: dict[str, Json] = {
+    capture: dict[str, dict[str, dict[str, Json]]] = {
         key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}, "Bonus 1": {"effect": "+{% Size"}},
-        key_of("ArcadeBonusCostRepo"): {"0": {"index": 0, "costToMax": 10, "costToMaxReduced": 6}},
+        key_of("ArcadeCostToMaxRepo"): {"0": {"total": 10}},
+        key_of("ArcadeCostToMaxReducedRepo"): {"0": {"total": 6}},
     }
     rows = recompose(capture, (ArcadeBonus,))[key_of("ArcadeBonus")]
     assert rows == {
@@ -51,17 +52,19 @@ def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources
 
 
 def test_a_field_two_sources_hold_is_refused() -> None:
-    from idleonwikibot.models.world_2.arcade.arcade_bonus_cost import ArcadeBonusCost
-    from idleonwikibot.repos.world_2.arcade.arcade_bonus_cost_repo import (
-        ArcadeBonusCostRepo,
+    from idleonwikibot.models._core.rule_price import RuleTotal
+    from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
+        ArcadeCostToMaxReducedRepo,
+        ArcadeCostToMaxRepo,
     )
 
-    with pytest.raises(TypeError, match="which ArcadeBonusCostRepo also holds"):
-        class _Clash(Combined[ArcadeBonusCost]):
-            primary = ArcadeBonusCostRepo
-            joins = (Join(ArcadeBonusCostRepo),)
+    with pytest.raises(TypeError, match="which ArcadeCostToMaxRepo also holds"):
+        class _Clash(Combined[RuleTotal]):
+            primary = ArcadeCostToMaxRepo
+            joins = (Join(ArcadeCostToMaxReducedRepo),)
+        assert _Clash.primary is ArcadeCostToMaxRepo
 
 
 def test_a_source_the_capture_predates_adds_no_fields() -> None:
-    capture: dict[str, Json] = {key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}}}
+    capture: dict[str, dict[str, dict[str, Json]]] = {key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}}}
     assert recompose(capture, (ArcadeBonus,))[key_of("ArcadeBonus")] == {"Bonus 0": {"effect": "+{ Base Damage"}}

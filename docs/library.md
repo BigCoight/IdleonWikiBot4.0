@@ -97,9 +97,16 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
 - class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
+- class `Declared` (`repos._core.declared`): A repository built from one declaration over the rows of another
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
+- class `Summed` (`repos._core.levelled`): A rule summed over its page input ``input`` from 0 up to each row's ``upto`` field, on each row of ``over``; ``page`` sets the rule's other page inputs (a stamp past its floor)
+- class `At` (`repos._core.levelled`): A rule on each row of ``over``, with its page input ``input`` at the row's ``at`` field where one is named; ``page`` sets the rule's other page inputs
+- class `Tested` (`repos._core.levelled`): A rule at each value its code tests the page input ``input`` equal to, run with ``arguments``; each row keyed by the value plus ``offset``
+- class `SummedRepo` (`repos._core.levelled`): A rule summed over its page input on each row of another repository (:class:`Summed`)
+- class `TestedRepo` (`repos._core.levelled`): A rule at each value its code tests its page input equal to (:class:`Tested`)
+- class `AtRepo` (`repos._core.levelled`): A rule on each row of another repository at a level the row holds (:class:`At`)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 

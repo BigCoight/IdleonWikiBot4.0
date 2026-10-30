@@ -24,15 +24,12 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, reads, r
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts._core.rules import GameRule
-from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
 from idleonwikibot.subjects.account.minigames import minigames
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
 from idleonwikibot.subjects.world_1.orion import orion
-from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
@@ -109,8 +106,9 @@ def test_locals_computed_from_the_level_are_written_in() -> None:
 
 
 def test_an_unbound_term_is_refused() -> None:
+    unheard = rule('k._customBlock_Unheard("X")+c.asNumber(a.engine.getGameAttribute("ArcadeUpg")[0|t])')
     with pytest.raises(RuleRefused):
-        rule_cost(STEPPED, [0], LEVEL, {})
+        rule_cost(unheard, [0], LEVEL, {})
 
 
 def test_exact_levels_names_the_levels_a_rule_treats_on_its_own() -> None:
@@ -118,7 +116,7 @@ def test_exact_levels_names_the_levels_a_rule_treats_on_its_own() -> None:
 
 
 def test_a_read_refuses_its_page_when_the_rule_is_missing() -> None:
-    read = CostRead(ARCADE_COST, "ArcadeCost", LEVEL)
+    read = CostRead(sushi_station.COST.fact, sushi_station.COST.key, sushi_station.COST.level)
     with pytest.raises(FactMissing):
         read.cost(None, [0])
     assert read in reads()
@@ -149,10 +147,6 @@ def _levels(row: dict[str, Any], levels: str | int) -> int:
 
 
 PAGES = (
-    CostPage(arcade.ARCADE_COST_READ, lambda source: [
-        {"costFormula": arcade.ArcadeBonusRow.of(one, source).cost_formula, "costToMax": one.cost_to_max,
-         "maxLevel": one.max_level} for one in source.repo(ArcadeShopBonusView).as_list],
-             "costFormula", "costToMax", "maxLevel"),
     CostPage(dungeon_items.COST, dungeon_items._items, "costFormula", None, "maxLevel"),
     CostPage(bubba.COST, lambda source: bubba.Bubba(source, "").upgrade_rows(), "cost_formula", None, "max_level"),
     CostPage(minehead.COST, lambda source: minehead.Minehead(source, "").upgrade_rows(), "cost_formula", None,

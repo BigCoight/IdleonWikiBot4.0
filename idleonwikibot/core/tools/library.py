@@ -33,7 +33,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/picture_index.py",
         "core/wiki/asset_files.py",
     ),
-    "Declared repositories": ("repos/_core/declared.py",),
+    "Declared repositories": ("repos/_core/declared.py", "repos/_core/levelled.py"),
     "Reading a section (which declaration fits: `docs/sections.md`)": (
         "repos/_core/section_kinds.py",
         "repos/_core/declared_sections.py",

@@ -3672,9 +3672,6 @@
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
-"misc" = 3
-
 ["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
 "explicit-any" = 1
 "misc" = 13
@@ -4238,7 +4235,7 @@
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7
-"misc" = 38
+"misc" = 41
 
 ["idleonwikibot/subjects/world_3/bubba/bubba.py"]
 "explicit-any" = 7
@@ -4353,7 +4350,7 @@
 
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "explicit-any" = 20
-"misc" = 125
+"misc" = 126
 
 ["idleonwikibot/subjects/world_6/farming/farming.py"]
 "explicit-any" = 15
@@ -5446,10 +5443,8 @@
 "var-annotated" = 1
 
 ["tests/test_wiki_account_upgrades.py"]
-"attr-defined" = 2
-"comparison-overlap" = 1
-"explicit-any" = 12
-"misc" = 127
+"explicit-any" = 1
+"misc" = 97
 
 ["tests/test_wiki_alchemy.py"]
 "explicit-any" = 3

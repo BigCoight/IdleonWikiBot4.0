@@ -44,3 +44,27 @@ class RuleStep(Model):
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"
+
+
+class RuleTotal(Model):
+    """A row's rule summed over its page input, from 0 up to a bound the row holds (a cost to max)."""
+
+    total: float
+
+    def render(self) -> str:
+        return f"{self.total:g}"
+
+
+class RuleTested(Model):
+    """A rule at one value its code tests its page input equal to (``101 == ArcadeUpg[t]``), or at a
+    level a row holds."""
+
+    #: The value tested, moved by the declaration's offset (the level a price buys is one past it).
+    level: int
+    value: float
+
+    class Meta:
+        match_on = "level"
+
+    def render(self) -> str:
+        return f"{self.level}: {self.value:g}"

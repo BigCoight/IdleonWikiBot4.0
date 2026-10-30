@@ -8,5 +8,6 @@ from idleonwikibot.repos._core.places import Place
 ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
+    page_inputs={"ArcadeCost": {"L": "ArcadeUpg[t]", "stamp": 'StampBonusOfTypeX("GoldBallz")'}},
     place=Place("Arcade"),
 )

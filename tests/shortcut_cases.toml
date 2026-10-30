@@ -489,10 +489,6 @@
 "rounding" = 17
 "untyped read" = 5
 
-[subjects."subjects/world_2/arcade/arcade.py"]
-"copied row" = 8
-"method" = 2
-
 [subjects."subjects/world_2/bonus_ballot/bonus_ballot.py"]
 "lookup" = 1
 "method" = 1
@@ -991,9 +987,6 @@
 "hand rule" = 1
 
 [repositories."repos/world_2/arcade/arcade_level_step_repo.py"]
-"hand rule" = 1
-
-[repositories."repos/world_2/arcade/arcade_page_views.py"]
 "hand rule" = 1
 
 [repositories."repos/world_2/killroy/killroy_prime_facts.py"]

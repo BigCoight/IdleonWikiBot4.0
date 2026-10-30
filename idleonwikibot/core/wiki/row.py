@@ -34,6 +34,9 @@ from idleonwikibot.models._core.field_reads import (
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
 
+#: The package holding the repositories' row models (``models/``), as against the facts' records.
+ROW_MODELS = "idleonwikibot.models."
+
 #: The build a row is being written from, for a column the writer reads the build for (a priced rule).
 _writing: ContextVar[Source] = ContextVar("writing")
 
@@ -115,8 +118,11 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return None if drawn is None else _plain(drawn.published())
     if isinstance(value, PerLevel):
         return _plain(value.published())
+    if isinstance(value, Model) and type(value).__module__.startswith(ROW_MODELS):
+        # A repository's row nested in another is written as a row: through the writer, defaults left out.
+        return published_model(value, item_name)
     if isinstance(value, Model):
-        # A game model a row carries whole (a rule's tests) is written as the game's facts write it.
+        # A fact's record a row carries whole (a rule's tests) is written as the game's facts write it.
         return _plain(dumped_as_written(value))
     if isinstance(value, ItemId):
         return item_name(value)

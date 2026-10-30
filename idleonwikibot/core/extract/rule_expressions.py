@@ -34,7 +34,12 @@ from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
-from idleonwikibot.core.logic.dispatch import Branch, scan
+from idleonwikibot.core.logic.dispatch import (
+    Branch,
+    returns_a_value,
+    scan,
+    whole_function,
+)
 from idleonwikibot.facts._core.rules import Rules
 
 if TYPE_CHECKING:
@@ -89,8 +94,9 @@ def branch_node(body: Node, source: bytes, key: str) -> Node:
     return find_branch(body, source, key).body
 
 
-def find_branch(body: Node, source: bytes, key: str) -> Branch:
-    """The branch ``key`` of the dispatch function ``body`` belongs to.
+def find_branch(body: Node, source: bytes, key: str, block: str = "") -> Branch:
+    """The branch ``key`` of the dispatch function ``body`` belongs to; a function that is no dispatch is
+    one branch, keyed by its ``block``.
 
     Raises:
         FactNotFound: If no branch has that key.
@@ -100,13 +106,16 @@ def find_branch(body: Node, source: bytes, key: str) -> Branch:
     if parameters is None:
         raise FactNotFound("the block's body is not a function's")
     definition = Definition(
-        name="",
+        name=block,
         owner="",
         body=body,
         parameters=tuple(text_of(one, source) for one in parameters.named_children),
         offset=body.start_byte,
     )
-    for branch in scan(definition, source).taken:
+    taken = scan(definition, source).taken
+    if not taken and block and returns_a_value(body):
+        taken = [whole_function(definition)]
+    for branch in taken:
         if branch.key == key:
             return branch
     raise FactNotFound(f"no branch {key!r}")
@@ -182,4 +191,4 @@ class RulesRead:
         Raises:
             FactNotFound: If a key has no branch.
         """
-        return [find_branch(body, source, key) for key in self.keys]
+        return [find_branch(body, source, key, self.block) for key in self.keys]

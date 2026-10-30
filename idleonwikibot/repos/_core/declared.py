@@ -81,28 +81,6 @@ class Stepped:
     shown: Shown | None = None
 
 
-def _wire(kind: type, over: type | None) -> None:
-    """Annotate ``kind``'s source as its declaration names it, so the loader builds it first."""
-    if over is not None:
-        kind.__annotations__ = {**kind.__annotations__, OVER: over}
-
-
-def _fields(row: Model, args: tuple[str, ...]) -> list[float | str]:
-    """A row's ``args`` fields, in order, as a rule takes them.
-
-    Raises:
-        RuleRefused: If a field holds anything but a number or text.
-    """
-    held = row.model_dump()
-    found: list[float | str] = []
-    for name in args:
-        value = held[name]
-        if isinstance(value, bool) or not isinstance(value, int | float | str):
-            raise RuleRefused(f"the row's {name} is {value!r}, not a number or text a rule takes")
-        found.append(value)
-    return found
-
-
 def _picked(rule: GameRule) -> tuple[str, list[str]]:
     """The section the rule's arguments pick a row of, and those arguments, outermost first.
 
@@ -150,8 +128,30 @@ def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch
     return found.pop()
 
 
-class _Declared[T: Model](Repository[T]):
+class Declared[T: Model](Repository[T]):
     """A repository built from one declaration over the rows of another."""
+
+    @staticmethod
+    def wire(kind: type, over: type | None) -> None:
+        """Annotate ``kind``'s source as its declaration names it, so the loader builds it first."""
+        if over is not None:
+            kind.__annotations__ = {**kind.__annotations__, OVER: over}
+
+    @staticmethod
+    def fields(row: Model, args: tuple[str, ...]) -> list[float | str]:
+        """A row's ``args`` fields, in order, as a rule takes them.
+
+        Raises:
+            RuleRefused: If a field holds anything but a number or text.
+        """
+        held = row.model_dump()
+        found: list[float | str] = []
+        for name in args:
+            value = held[name]
+            if isinstance(value, bool) or not isinstance(value, int | float | str):
+                raise RuleRefused(f"the row's {name} is {value!r}, not a number or text a rule takes")
+            found.append(value)
+        return found
 
     over: Rows
 
@@ -160,7 +160,7 @@ class _Declared[T: Model](Repository[T]):
         if not sourced:
             return [("", [])]
         if args is not None:
-            return [(key, _fields(row, args)) for key, row in self.over.items()]
+            return [(key, Declared.fields(row, args)) for key, row in self.over.items()]
         section, order = _picked(rule)
         if section not in self.over.resolved_sections():
             raise RuleRefused(f"{rule.name} picks rows of {section}, which {type(self.over).__name__} does not read")
@@ -188,14 +188,14 @@ class RuleReader(Repository[RulePrice]):
         """No rows: the reader only reads facts."""
 
 
-class PricedRepo(_Declared[RulePrice]):
+class PricedRepo(Declared[RulePrice]):
     """A rule priced on each row of another repository (:class:`Priced`)."""
 
     priced: ClassVar[Priced]
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        _wire(cls, cls.priced.over)
+        Declared.wire(cls, cls.priced.over)
 
     def build(self) -> None:
         declared = self.priced
@@ -209,7 +209,7 @@ class PricedRepo(_Declared[RulePrice]):
         self.each(rule, declared.args, True, add)
 
 
-class SteppedRepo(_Declared[RuleStep]):
+class SteppedRepo(Declared[RuleStep]):
     """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)."""
 
     stepped: ClassVar[Stepped]
@@ -218,7 +218,7 @@ class SteppedRepo(_Declared[RuleStep]):
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        _wire(cls, cls.stepped.over)
+        Declared.wire(cls, cls.stepped.over)
 
     def build(self) -> None:
         declared = self.stepped

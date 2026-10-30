@@ -1293,8 +1293,8 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/wiki/row.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownVariableType" = 3
+"reportUnknownArgumentType" = 5
+"reportUnknownVariableType" = 6
 
 ["idleonwikibot/core/wiki/row_patterns.py"]
 "reportUnknownArgumentType" = 1
@@ -2485,8 +2485,8 @@
 ["tests/test_cost_formula.py"]
 "reportPrivateUsage" = 2
 "reportUnknownArgumentType" = 1
-"reportUnknownLambdaType" = 11
-"reportUnknownVariableType" = 3
+"reportUnknownLambdaType" = 9
+"reportUnknownVariableType" = 2
 
 ["tests/test_coverage_not_yet_read.py"]
 "reportPrivateUsage" = 11

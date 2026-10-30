@@ -49,6 +49,8 @@ NEW_ACCOUNT: dict[str, Evaluated] = {
     "MenagerieStuff(...)": _zero,
     # A fresh account owns no companion.
     "Companions(...)": _zero,
+    # A fresh account holds no stamp, so no stamp bonus of any type.
+    "StampBonusOfTypeX(...)": _zero,
     "GamingStatType(...)": _zero,
     "Dreamstuff(...)": _zero,
     "Ninja(...)": _zero,

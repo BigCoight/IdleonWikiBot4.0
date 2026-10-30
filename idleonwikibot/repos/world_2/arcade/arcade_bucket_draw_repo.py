@@ -2,23 +2,27 @@
 
 from __future__ import annotations
 
+from decimal import ROUND_HALF_EVEN, Decimal
+
 from idleonwikibot.facts.world_2.arcade.arcade_grants import ARCADE_GRANTS
+from idleonwikibot.models.overrides.names.arcade_buckets import ArcadeBucketsFile
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
-from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRepo
-
-#: The figures a chance is kept to: a draw's thresholds are short decimals, and
-#: their difference in doubles is not (``.65 - .64``).
-FIGURES = bot_parameter(12, why="the decimals a draw's chance is rounded to, so a difference of two short thresholds reads as written")
 
 
 def panel_rounds_to(code: float, listed: float, said: str) -> bool:
     """Whether the panel's percentage ``said`` is the code's chance written to its own decimals."""
-    decimals = len(said.partition(".")[2])
-    return round(code * 100, decimals) == round(listed * 100, decimals)
+    step = Decimal(1).scaleb(-len(said.partition(".")[2]))
+    return Decimal(code * 100).quantize(step, ROUND_HALF_EVEN) == Decimal(listed * 100).quantize(step, ROUND_HALF_EVEN)
+
+
+def _between(lower: float, upper: float) -> float:
+    """A draw's chance: the span between its thresholds, as the short decimals they are written as
+    (``.65 - .64`` is ``.01``, where the doubles' difference is not)."""
+    return float(Decimal(repr(upper)) - Decimal(repr(lower)))
 
 
 def panel_agrees(code: float, listed: float | None) -> bool:
@@ -45,7 +49,7 @@ class ArcadeBucketDrawRepo(Repository[ArcadeBucketDraw]):
         for one in self.rewards.as_list:
             panel.setdefault(int(one.tier), []).append(
                 (str(one.id), str(one.amount), float(one.chance) / 100, str(one.chance)))
-        names = {int(one["tier"]): str(one["name"]) for one in load("arcade_buckets").get("bucket", [])}
+        names = {one.tier: one.name for one in override_file(ArcadeBucketsFile).bucket}
         for tier in sorted(set(panel) ^ set(names)):
             self.version.problem(f"arcade_buckets.toml {'names no' if tier in panel else 'names a missing'} bucket {tier}")
         fact = self.fact(ARCADE_GRANTS)
@@ -60,7 +64,7 @@ class ArcadeBucketDrawRepo(Repository[ArcadeBucketDraw]):
                     amount, chance = said.get(draw.reward, (None, None))
                     self.add(f"{tier}:{draw.reward}", ArcadeBucketDraw(
                         tier=tier, bucket=names.get(tier), reward=draw.reward,
-                        chance=round(draw.upper - draw.lower, FIGURES),
+                        chance=_between(draw.lower, draw.upper),
                         listed=chance, amount=amount))
                 continue
             if drawn is None and draws is not None:
