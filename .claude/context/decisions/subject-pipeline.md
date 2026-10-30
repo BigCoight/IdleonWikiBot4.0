@@ -11,6 +11,8 @@ The maintainer's rulings, current only. How they were reached: [subject-pipeline
 
 There is no third layer. `views/` is gone.
 
+**No folder for one module** (the maintainer, 2026-10-31): a place's folder holding a single module (beside `__init__.py`, with no sub-folders) is folded into its parent, in every layer (`models/`, `repos/`, `subjects/`, `facts/`). `move-places` and the module-at-its-place check apply the rule, so a place's folder exists only when it holds two modules or more.
+
 ## A subject
 
 A subject file holds only:
