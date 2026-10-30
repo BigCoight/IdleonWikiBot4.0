@@ -7,7 +7,6 @@ from pydantic import Field
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Amount, ItemId
 from idleonwikibot.models.world_2.arcade.arcade_odds import ArcadeOdds
-from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
 
 
 class ArcadeOddsItem(Model):
@@ -45,7 +44,7 @@ class ArcadeOddsTotal(Model):
     def derived(self) -> dict[str, object]:
         """The values the row works out from its rows, published beside them."""
         items: dict[str, object] = {"items": self.items} if self.items else {}
-        return {"picture": picture_number(self.reward), "per_launch": self.per_launch, **items}
+        return {"per_launch": self.per_launch, **items}
 
     def render(self) -> str:
         return f"{self.reward}: {self.per_launch:g} per launch"

@@ -38,7 +38,7 @@ class ArcadeShopBonus(Model):
 
     #: The bonus's row in ``ArcadeShopInfo``: the argument ``ArcadeCost`` takes.
     index: Count
-    #: The bonus's place in the shop, from 1: what the wiki numbers its pictures by.
+    #: The bonus's place in the shop, from 1.
     order: Count
     #: The game's whole sentence, its mark left for the page to fill.
     effect: str

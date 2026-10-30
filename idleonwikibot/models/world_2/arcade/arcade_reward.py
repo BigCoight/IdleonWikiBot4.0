@@ -39,7 +39,3 @@ class ArcadeReward(Model):
     def render(self) -> str:
         return f"{self.tier}: {self.id} x{self.amount} ({self.chance}%)"
 
-
-def picture_number(reward: str) -> int:
-    """The number of a reward's picture on the wiki: its id's stem, counted from 1 (``a7`` is 8)."""
-    return int(reward[1:]) + 1

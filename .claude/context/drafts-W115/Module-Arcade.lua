@@ -59,6 +59,11 @@ local commas = T.commas
 -- A bonus as the given rotation showed it: the earliest `history` entry that ends
 -- at or after the rotation replaces the fields it names, and a bonus no entry
 -- covers (or a call with no rotation) is as it is now.
+-- A reward's picture: the wiki numbers them from the id's stem, counted from 1 (`a7` is Arcade Reward 8).
+local function rewardPicture(id)
+    return '[[File:Arcade Reward ' .. (tonumber(tostring(id):sub(2)) + 1) .. '.png]]'
+end
+
 local function atRotation(row, rotation)
     if not rotation then return row end
     local best
@@ -289,7 +294,7 @@ function p.buckets(frame)
         local named = notes.get('buckets', bucket.tier) or {}
         local rows = {}
         for _, reward in ipairs(bucket.rewards) do
-            local picture = '[[File:Arcade Reward ' .. reward.picture .. '.png]]'
+            local picture = rewardPicture(reward.reward)
             -- Where the bucket's panel says another chance than its code draws, or omits the reward.
             local said = reward.panelAgrees and '' or ('<br><small>' .. panelNote(reward) .. '</small>')
             if reward.items then
@@ -332,7 +337,7 @@ function p.odds(frame)
     local notes = T.notes('Data:Arcade Notes')
     local rows = {}
     for _, one in ipairs(T.rows('Arcade', 'odds')) do
-        local picture = '[[File:Arcade Reward ' .. one.picture .. '.png]]'
+        local picture = rewardPicture(one.id)
         local name
         if one.items then
             local items = {}

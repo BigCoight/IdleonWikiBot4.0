@@ -21,7 +21,6 @@ from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeDraw,
 )
 from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant
-from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.fact_groups import FactGroups
@@ -48,14 +47,9 @@ class ArcadeGrantShare(Model):
 class ArcadeBucketRewardRepoRow(ArcadeBucketDraw):
     """A reward a bucket draws, with what its grant hands out (``grant``: items, account slots,
     currencies, gems, money, a placed picture or a portal; None where the code grants nothing of its
-    own). The row works out the rest from these: its picture, whether the panel agrees with the code, and each item's share of the reward."""
+    own). The row works out the rest from these: whether the panel agrees with the code, and each item's share of the reward."""
 
     grant: ArcadeGrant | None = None
-
-    @property
-    def picture(self) -> int:
-        """The number of the reward's picture on the wiki."""
-        return picture_number(self.reward)
 
     @property
     def panel_agrees(self) -> bool:
@@ -86,7 +80,7 @@ class ArcadeBucketRewardRepoRow(ArcadeBucketDraw):
     def derived(self) -> dict[str, object]:
         """The values the row works out from its fields, published beside them."""
         items: dict[str, object] = {"items": self.items} if self.items else {}
-        return {"picture": self.picture, "panel_agrees": self.panel_agrees, **items}
+        return {"panel_agrees": self.panel_agrees, **items}
 
 
 class ArcadeBucket(Model):
