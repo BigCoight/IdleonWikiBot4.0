@@ -24,6 +24,8 @@ from idleonwikibot.repos._core.places import PlaceError, folder_of
 from idleonwikibot.repos._core.view import View
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
+#: The base every repository of rows derives from, as the walk tests it.
+REPOSITORY: type[AnyRepository] = Repository
 
 
 @cache
@@ -38,13 +40,14 @@ def all_repositories() -> tuple[type[AnyRepository], ...]:
     found: dict[str, type[AnyRepository]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared")):
+        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared", ".index")):
             continue
         module = importlib.import_module(info.name)
-        for _, obj in inspect.getmembers(module, inspect.isclass):
+        classes: list[tuple[str, type[object]]] = inspect.getmembers(module, inspect.isclass)
+        for _, obj in classes:
             if (
-                issubclass(obj, Repository)
-                and obj is not Repository
+                issubclass(obj, REPOSITORY)
+                and obj is not REPOSITORY
                 and not inspect.isabstract(obj)
                 and builds_rows(obj)
                 and not issubclass(obj, View)
@@ -83,4 +86,4 @@ def by_name(name: str) -> type[AnyRepository]:
 def builds_rows(repository: type[AnyRepository]) -> bool:
     """Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row
     section. A base that declares none and leaves the build to its subclasses (`RulesRepository`) does not."""
-    return repository.build is not Repository.build or len(row_sections(repository)) == 1
+    return repository.build is not REPOSITORY.build or len(row_sections(repository)) == 1

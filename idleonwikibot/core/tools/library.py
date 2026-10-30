@@ -47,7 +47,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "repos/_core/registry.py",
         "subjects/_core/shared.py",
     ),
-    "Wiki tables": ("core/wiki/subject.py", "core/wiki/data_page.py", "core/wiki/module_layout.py"),
+    "Wiki tables": ("core/wiki/subject.py", "core/wiki/sampled.py", "core/wiki/data_page.py", "core/wiki/module_layout.py"),
     "Wiki reads and writes": (
         "core/wiki/client.py",
         "core/wiki/sandbox_write.py",

@@ -32,6 +32,13 @@ class Series(Model):
     steps: list[Sample]
 
 
+def page_rows(start: int, stop: int, *, why: str) -> range:
+    """The steps a page lists of a quantity the game sets no end to (``range(start, stop)``), with the
+    page's reason: what it lists and why there. A count the game holds is read, and a cap it sets is a
+    fact, instead."""
+    return range(start, stop)
+
+
 @dataclass(frozen=True)
 class Sampled:
     """Stepped rules run at every step of a range the page chose.

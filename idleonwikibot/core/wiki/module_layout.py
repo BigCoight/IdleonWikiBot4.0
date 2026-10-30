@@ -16,6 +16,7 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
@@ -36,23 +37,27 @@ RESERVED = frozenset({
 })
 
 
-def layouts(built: Subject) -> dict[str, dict[str, Any]]:
+def layouts(built: Subject) -> dict[str, dict[str, Json]]:
     """Each table's layout: its declaration without the data, in the module's names.
 
     A box's formulas are data: each output reads its formula from the table's
     values (``{ value = 'exp_to_next_lv' }``), which the data page publishes.
     """
-    out = {}
+    out: dict[str, dict[str, Json]] = {}
     for name, table in built.tables().items():
         declared = built.declare(name, table)
-        layout = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
+        layout: dict[str, Json] = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
         box = layout.get("at_level")
-        if box:
-            layout["at_level"] = box | {"outputs": [[one[0], {"value": value_name(one[0])}, *one[2:]]
-                                                    for one in box["outputs"]]}
+        if isinstance(box, dict) and box:
+            outputs: list[Json] = [_reading_its_formula(one) for one in _items(box.get("outputs"))]
+            merged: dict[str, Json] = {**box, "outputs": outputs}
+            layout["at_level"] = merged
         # What the declaration works out from the rows is read from the values.
-        computed = declared.get("values", {})
-        for column in layout.get("columns", []):
+        values = declared.get("values")
+        computed = values if isinstance(values, dict) else {}
+        for column in _items(layout.get("columns")):
+            if not isinstance(column, dict):
+                continue
             if f"{column.get('id')}_head" in computed:
                 column["head"] = {"value": f"{column['id']}_head"}
             if column.get("kind") == "spread" and f"{column.get('id')}_heads" in computed:
@@ -62,6 +67,18 @@ def layouts(built: Subject) -> dict[str, dict[str, Any]]:
                 layout[option] = {"value": option}
         out[name] = layout
     return out
+
+
+def _items(value: Json) -> list[Json]:
+    """A declaration's list, or none where it holds none."""
+    return value if isinstance(value, list) else []
+
+
+def _reading_its_formula(output: Json) -> Json:
+    """A box's output with its formula read from the table's values, by the output's name."""
+    if not isinstance(output, list) or not output or not isinstance(output[0], str):
+        return output
+    return [output[0], {"value": value_name(output[0])}, *output[2:]]
 
 
 def headings_from_data(table: Any) -> list[str]:

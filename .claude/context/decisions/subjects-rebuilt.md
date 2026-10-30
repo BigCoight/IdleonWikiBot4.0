@@ -1,0 +1,68 @@
+# Subjects rebuilt on the machinery: rulings
+
+Rulings for rebuilding every subject as declarations over repositories (the rules: `subject-pipeline.md`).
+
+## The Bonuses pilot covers all of `subjects/_core` (the maintainer, 2026-10-28)
+
+The Bonuses page reads `subjects/_core/bonus_entries.py`, which `divinity`, `upgrade_vault` and `core/wiki/max_levels.py` import too; `shared.py` is imported by 39 files across other subjects. The pilot rebuilds every module under `subjects/_core` (`bonus_curves`, `bonus_entries`, `bonus_systems`, `boxes`, `editions`, `shared`, `uses`), not only the bonus files, and moves each importer onto the repositories that replace them.
+
+Why: the helpers are the shortcuts the other subjects share; rebuilt once in the pilot, the rollout's subjects declare over repositories instead of carrying them.
+
+## A stop after Arcade (the maintainer, 2026-10-28)
+
+The pilots run Arcade, then the Caverns, then Bonuses. Arcade's before and after (line counts, list counts, `output-compare`) are shown first, and the Caverns start only after that review.
+
+## The runner's gaps are closed in the library here (the maintainer, 2026-10-28)
+
+On 1.24, `ArcadeCost` stops at `StampBonusOfTypeX("GoldBallz")` (a cache over `DNSM`, no branch keyed by the stamp) and `ArcadeBonus` at `ArbitraryCode5Inputs` called with a curve name worked out at run time (only `decay`, called with a literal key, was stored). Both are closed on this branch, each with a test: the called branches store every branch of a keyed block reached with a run-time key; a fresh account answers `StampBonusOfTypeX(...)` with 0; the Arcade rules declare their page inputs in their fact. The newest facts are regenerated; `facts-history` is the maintainer's to start before `test_fact_invariants`.
+
+## Arcade's bonuses read from `ArcadeBonus`, not the bot's curve (the maintainer, 2026-10-28)
+
+`max_bonus` and `top_bonus` are `ArcadeBonus` on each row at its last gold ball level and at the shop's top with the companion owned (`At`). On 1.24 `max_bonus` is unchanged on all 74 rows; `top_bonus` becomes the game's value at the top level on 73 (Base Damage 1,200 → 1,224: the curve at 102, not at 100, times 12). A step's multiplier (×2, ×6) is a literal inside `ArcadeBonus`: a code fact for the facts task; until it is read, `arcade_level_step_repo.py` divides the rule's value by the first bonus's curve and stays on `hand_rules`.
+
+## Two more helpers nothing outside their module calls are made private (2026-10-28)
+
+The same rule as above for the catalogue's 400 lines: `headings_from_data` (`core/wiki/module_layout.py`) and `wiki_hashes` (`core/wiki/asset_files.py`) for the `At` kind's two lines.
+
+## `facts/world7/table_rules.py` is split by W111 (the maintainer, 2026-10-28)
+
+The file holds 57 rules facts across nearly every system, imported by 68 files; it reached `world7` whole when fact readers moved into `facts/<system>/`. W111's "facts in their places" step owns the move: it splits the file per fact into each system's place instead of moving it whole. This task edits only the two Arcade declarations in it and moves nothing.
+
+## The Caverns: what the rules give and where (2026-10-28)
+
+- The opal, wave, ping, Gloomie, Monarch, layer and villager tables are `Stepped` rules sampled over the bot's ranges. On 1.24 they equal the page but for the last digit of figures near 10^15 (the game's order of operations against the old port's), and the villagers are eight, not five (the game's three newer villagers).
+- Bravery's wave is kept by the monument's screen, not the save: a page input of `cavern_rules` (`wave`), stepped through `Stepped(input=)`.
+- `TotalOreREQ` reads the slot its argument picks (`Holes[11][2t+1]`): of several slots, the one read at a worked-out index is the step's.
+- The study bonus is `StudyBolaiaBonuses` priced in the study's level (`study_rules`, read from `Holes2`): Bravery's `min(32, 12 + 3L)` and Justice's `50 + 50L` come from the rule.
+- The measurement multiplier stays written from the `measurement_rules` record, a display-only column, until a facts task reads `MeasurementMulti` with the per-type quantity term (as ruled for the earlier rebuild).
+- `FilePlan` (`core/wiki/files.py`) is made private for the catalogue line `Declared` takes, by the rule above.
+
+## The rest of the Caverns (the maintainer, 2026-10-28)
+
+- A rule that reads each row's level at its own save slot (`AmpMulti`) steps the slot the row's index picks: `Stepped` takes it from the row.
+- The Bonuses pilot runs before the monuments, whose stacking column reads the bonus index it rebuilds.
+- The Justice cases' condition and redraw logic moves from the subject into repositories.
+- The Fountain's fill runs `Fountain_BonTOT` through the rule environment, its level a page input.
+- The place check's wish to move six general `_core` helpers into Arcade's folder is left: Arcade is their only placed reader, which does not make them Arcade's.
+
+## The Bonuses pilot's shape (the maintainer, 2026-10-28)
+
+- **A bonus entry is a repository row, its wiki words a `Shown` row.** `BonusEntryRepo` and `StatListRepo` (`repos/plumbing/bonus_index/`) hold the game data: the told-apart name, base name, text, typed curves, tiers, fixed amount, marks, the vial's `ItemId`, the system from `places.toml`. The half of `bonus_systems.toml` that says how a row is read moves to `overrides/names/`; page, pages, family and icon stay in `overrides/wiki/`. Page, family, picture and icon are a `Shown` row through `core/wiki/bonus_display.py`, which `max_levels`, Divinity and Upgrade Vault read too.
+- **The Bonuses data page keeps its keys.** Module:Bonuses is read by Template:BonusModifiers, Module:SetBonuses and Module:FriendBonuses; the repository's fields are named for today's keys, a counted curve is a typed model the writer publishes in today's shape, and no module edit is needed.
+- **Events is rebuilt in this pilot.** `boxes`, `uses` and `editions` leave `_core`: a library declaration picks each edition's build from `event_editions.toml`, the tables are declared over the repositories that exist, and refusals become declared requirements.
+- **`shared.py`'s helpers go to the library**: `price`, `multiplier`, `chance_text` to `core/wiki/numbers.py`; `says`, `without_phrases` to `core/wiki/readouts.py`; `name_key` to `core/wiki/words.py`; `item_field` to `core/wiki/cargo_fields.py`; `scaling` to `core/wiki/curves.py`; `index_number` to `core/wiki/files.py`; `tournament_shop_update` to `core/wiki/schedule.py`; `geometric` to `core/logic/series.py`; `monster_name` and `cost_item` to `MonsterRepo` and `ItemRepo`. Each is typed, tested, and every importer moves to it.
+- **The wiki's item titles are a repository** (the maintainer, 2026-10-28). The told-apart bonus names are the page's keys, and 11 of 1,089 item bonuses on 1.24 are named by a title the wiki gives where the game ships one name twice. `core/wiki/name_rules.py` becomes `ItemTitleRepo` (`repos/items/`), worked out from `ItemDetail` and the `wiki_names` override; `Source.item_name` reads it, and the bonus repositories name bonuses themselves with the keys unchanged.
+- **Events follows the Caverns** (the maintainer, 2026-10-28). Events is about the size of the whole Caverns subject (8 column tables from 20 editions, each read from its own build). The monuments and buff caverns come first, then the stop for sign-off. Events is the first rollout subject, and `boxes`, `uses` and `editions` leave `_core` with it.
+- **The jars' rupies are pending** (the maintainer, 2026-10-29). `JarRupieTypeGiven` (Holes2) draws a rupie at random past save thresholds, so reading it is a facts shape. Until a facts task reads it, the table is `pending(..., why="fact: ...")` in `JarRupieRepo`, and the pending-constants limit rises from 54 to 55.
+- **The Lamp's curved wishes keep their cost formula** (the maintainer, 2026-10-29). The page publishes `LampWishCostFacts`' base, per wish, power and bound for More Wishes and 1000000 Opals beside the sampled costs, so their "Cost per Wish" cell draws as it did.
+- **`row_paths` and `CountedCurve` stay in `_core`** (the maintainer, 2026-10-29), as the six general helpers do: the picture index and the writer read them too, which makes them no single system's.
+- **The Caverns' sampled ranges say what each is** (the maintainer, 2026-10-29). Read against each rule's code on 1.24:
+  - **No end in the game** (villager levels, layers, well and hound opals, Bravery waves, bell pings, Gloomie opals, lamp wish counts): the page's own rows, `page_rows(start, stop, why=...)` (`core/wiki/sampled.py`), each with its reason; the reasons guard counts `page_rows` with `bot_parameter` and `pending`. **Preferred later: a calculator on these tables** in place of a fixed list of rows.
+  - **A cap the game sets** (an amplifier's top level, `AmpStoneMAX`; the Kaipu level where `SchematicsAvailable` reaches `min(105, HolesBuildings.length)`): `pending(..., why="fact: ...")` in the repository that runs the rule (`den_rules_repo.py`, `schematic_rules_repo.py`) until a facts task reads it; the pending-constants limit rises from 55 to 57.
+  - **Harp notes and jars** are caps too: `CanWeAfford_Harp` and `CanWeAfford_Jar` buy only while the count is below 9 (`Holes[11][20]`, `Holes[11][37]`), and the harp screen draws `min(10, 1 + count)` notes, so the first is had free and all ten are shown. Pending in `harp_note_cost_repo.py` and `jar_cost_repo.py` until a facts task reads the cap; the limit rises to 59.
+
+## The fresh start on the typed core (the maintainer, 2026-10-30)
+
+- **Two stops.** Arcade's before and after (line counts, list counts, `output-compare`) are shown first; the Caverns and Bonuses then run together and are shown at one second stop. Why: a shape fault found in Arcade is not repeated across the larger pilots.
+- **The Caverns are compared against the live page.** `Module:Caverns/data.json` (1.24) and `Module:Caverns` were published from the earlier branch on 2026-10-28; the rebuild is done when its data page equals the live one, and its differences from `main`'s build are listed as already published. Arcade's live page is still `main`'s 1.23 keys, so its key change needs a sandboxed `Module:Arcade` edit with a go, module before data.
+- **Caps the game sets and no fact reads are pending, and the limit rises by exactly those.** The harp's and jars' purchase cap (`CanWeAfford_Harp`, `CanWeAfford_Jar`: `9 > count`), an amplifier's top level (`AmpStoneMAX`) and the Kaipu cap (`min(105, HolesBuildings.length)`) are `pending(..., why="fact: ...")` in the repository that runs each rule, listed in the Hardcoded log; `pending_constants` rises from 57 by that count and no more. Why: reading them is a facts task (fact readers are not this task's), and a page option would label a game cap as the bot's own.

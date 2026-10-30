@@ -1606,9 +1606,6 @@
 "reportUnknownArgumentType" = 4
 "reportUnknownVariableType" = 2
 
-["idleonwikibot/repos/_core/registry.py"]
-"reportUnknownArgumentType" = 1
-
 ["idleonwikibot/repos/_core/repository_facts.py"]
 "reportUnusedClass" = 1
 

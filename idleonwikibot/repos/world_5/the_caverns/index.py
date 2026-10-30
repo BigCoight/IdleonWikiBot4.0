@@ -1,0 +1,228 @@
+"""Every repository at The Caverns and its row model, for a subject's one import. Written by ``library``; a test fails when it is out of date."""
+
+from __future__ import annotations
+
+from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
+from idleonwikibot.models._core.rule_price import RuleStep as RuleStep
+from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
+    BolaiaStudy as BolaiaStudy,
+)
+from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding as HoleBuilding
+from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry as CampEntry
+from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (
+    CosmoUpgrade as CosmoUpgrade,
+)
+from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import (
+    CoveUpgrade as CoveUpgrade,
+)
+from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
+    FountainUpgrade as FountainUpgrade,
+)
+from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill import (
+    FountainUpgradeFill as FountainUpgradeFill,
+)
+from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import (
+    GambitBonus as GambitBonus,
+)
+from idleonwikibot.models.world_5.the_caverns.hole_rules import HoleRules as HoleRules
+from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible_page import (
+    JarCollectiblePage as JarCollectiblePage,
+)
+from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_type import (
+    JarType as JarType,
+)
+from idleonwikibot.models.world_5.the_caverns.measurements.hole_measurement import (
+    HoleMeasurement as HoleMeasurement,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
+    BraveryEnemy as BraveryEnemy,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.bravery_line import (
+    BraveryLine as BraveryLine,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name import (
+    BraveryOverflowName as BraveryOverflowName,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
+    JusticeCase as JusticeCase,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_ending import (
+    JusticeEnding as JusticeEnding,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
+    JusticeRule as JusticeRule,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.monument import (
+    Monument as Monument,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward import (
+    MonumentReward as MonumentReward,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward_wave import (
+    MonumentRewardWave as MonumentRewardWave,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.monument_unlock import (
+    MonumentUnlock as MonumentUnlock,
+)
+from idleonwikibot.models.world_5.the_caverns.occurrence import Occurrence as Occurrence
+from idleonwikibot.models.world_5.the_caverns.the_bell.bell import (
+    BellAction as BellAction,
+)
+from idleonwikibot.models.world_5.the_caverns.the_bell.bell import BellBonus as BellBonus
+from idleonwikibot.models.world_5.the_caverns.the_bell.bell_method import (
+    BellMethod as BellMethod,
+)
+from idleonwikibot.models.world_5.the_caverns.the_den.amp_debuff import (
+    AmpDebuff as AmpDebuff,
+)
+from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import (
+    DenAmplifier as DenAmplifier,
+)
+from idleonwikibot.models.world_5.the_caverns.the_harp.harp import HarpNote as HarpNote
+from idleonwikibot.models.world_5.the_caverns.the_harp.harp_string import (
+    HarpString as HarpString,
+)
+from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
+    LampWish as LampWish,
+)
+from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import (
+    LampWishCost as LampWishCost,
+)
+from idleonwikibot.models.world_5.the_caverns.the_well.well_sediment import (
+    WellSediment as WellSediment,
+)
+from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
+    BolaiaStudyRepo as BolaiaStudyRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
+    CosmoUpgradeRepo as CosmoUpgradeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.cove.cove_price_repo import (
+    CovePriceRepo as CovePriceRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import (
+    CoveUpgradeRepo as CoveUpgradeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_price_repo import (
+    FountainPriceRepo as FountainPriceRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
+    FountainUpgradeFillRepo as FountainUpgradeFillRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
+    FountainUpgradeRepo as FountainUpgradeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
+    GambitBonusRepo as GambitBonusRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_points_repo import (
+    GambitPointsRepo as GambitPointsRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import (
+    HoleBuildingRepo as HoleBuildingRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.hole_rules_repo import (
+    HoleRulesRepo as HoleRulesRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible import (
+    JarCollectible as JarCollectible,
+)
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_page_repo import (
+    JarCollectiblePageRepo as JarCollectiblePageRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_repo import (
+    JarCollectibleRepo as JarCollectibleRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_type_repo import (
+    JarTypeRepo as JarTypeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
+    HoleMeasurementRepo as HoleMeasurementRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.measurements.measurement_price_repo import (
+    MeasurementPriceRepo as MeasurementPriceRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.measurements.measurement_rules_facts import (
+    MeasurementRulesFacts as MeasurementRulesFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_enemy_repo import (
+    BraveryEnemyRepo as BraveryEnemyRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_line_repo import (
+    BraveryLineRepo as BraveryLineRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_overflow_name_facts import (
+    BraveryOverflowNameFacts as BraveryOverflowNameFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo import (
+    JusticeCaseRepo as JusticeCaseRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_ending_facts import (
+    JusticeEndingFacts as JusticeEndingFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_rule_facts import (
+    JusticeRuleFacts as JusticeRuleFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_repo import (
+    MonumentRepo as MonumentRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_repo import (
+    MonumentRewardRepo as MonumentRewardRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_wave_facts import (
+    MonumentRewardWaveFacts as MonumentRewardWaveFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_rules import (
+    MonumentRules as MonumentRules,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo import (
+    MonumentUnlockRepo as MonumentUnlockRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.occurrence_repo import (
+    OccurrenceRepo as OccurrenceRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_action_repo import (
+    BellActionRepo as BellActionRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_bonus_repo import (
+    BellBonusRepo as BellBonusRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_odds_record_facts import (
+    BellMethodOddsRecordFacts as BellMethodOddsRecordFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
+    BellMethodRepo as BellMethodRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_den.amp_debuff_facts import (
+    AmpDebuffFacts as AmpDebuffFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo import (
+    DenAmplifierRepo as DenAmplifierRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import (
+    HarpNoteRepo as HarpNoteRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_rules_record_facts import (
+    HarpRulesRecordFacts as HarpRulesRecordFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_string_repo import (
+    HarpStringRepo as HarpStringRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_cost_facts import (
+    LampWishCostFacts as LampWishCostFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_repo import (
+    LampWishRepo as LampWishRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_well.well_opal_cost_repo import (
+    WellOpalCostRepo as WellOpalCostRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_well.well_sediment_repo import (
+    WellSedimentRepo as WellSedimentRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.villager_exp_repo import (
+    VillagerExpRepo as VillagerExpRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.villager_repo import (
+    VillagerRepo as VillagerRepo,
+)
