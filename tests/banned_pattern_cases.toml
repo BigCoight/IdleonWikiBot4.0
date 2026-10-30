@@ -1101,3 +1101,23 @@
 "repos/world_7/luminous_menagerie/menagerie_boost_repo.py" = 1
 "repos/world_7/luminous_menagerie/menagerie_jelly_repo.py" = 1
 "repos/world_7/the_button/button_press_repo.py" = 1
+
+["game repository in core/wiki"]
+"core/wiki/cost_checks.py" = 1
+"core/wiki/drop_tables.py" = 1
+"core/wiki/enemy.py" = 1
+"core/wiki/glyphs.py" = 1
+"core/wiki/item.py" = 5
+"core/wiki/max_levels.py" = 7
+"core/wiki/npc.py" = 1
+"core/wiki/omit.py" = 3
+"core/wiki/override_claims.py" = 6
+"core/wiki/recipes.py" = 1
+"core/wiki/rule_formula.py" = 1
+"core/wiki/scrape.py" = 3
+"core/wiki/shared_names.py" = 2
+"core/wiki/shops.py" = 2
+"core/wiki/source.py" = 7
+"core/wiki/traps.py" = 1
+"core/wiki/weekly_boss.py" = 2
+"core/wiki/world_maps.py" = 1

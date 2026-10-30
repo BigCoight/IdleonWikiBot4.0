@@ -148,6 +148,17 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "or a wiki override's that a subject reads (the maintainer, 2026-10-31), never a model's, a repository's or a fact's, "
         "in code or in docstrings",
     ),
+    (
+        "game repository in core/wiki",
+        r"^\s*(from|import) idleonwikibot\.repos\.(?!_core\b)",
+        tuple(
+            f"{one.relative_to(PACKAGE_ROOT).as_posix()}/" if one.is_dir() else one.relative_to(PACKAGE_ROOT).as_posix()
+            for one in [*PACKAGE_ROOT.iterdir(), *(PACKAGE_ROOT / "core").iterdir()]
+            if one.name not in ("core", "wiki", "__pycache__")
+        ),
+        "core/wiki is the machinery: data read from game repositories for the wiki is a view (views/, shared) or "
+        "its subject's (one page's) (context/decisions/subject-pipeline.md, the wiki-side layer)",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.
