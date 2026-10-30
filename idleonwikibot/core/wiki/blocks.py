@@ -81,6 +81,7 @@ class Values:
         row: A row model adding a display column (`Shown`).
         where: Only the rows whose field of this name holds (``made``).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
+        one: The repository holds one row, published as that row's fields (the Harp's rules).
     """
 
     rows: Rows
@@ -91,9 +92,12 @@ class Values:
     row: type[Shown] | None = None
     where: str | None = None
     order: str | tuple[str, ...] | None = None
+    one: bool = False
 
     def published(self, source: Source) -> Json:
         rows = [_page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)]
+        if self.one:
+            return _only(rows, self.rows)
         if self.key is not None:
             return _keyed(rows, self.key)
         if self.group is not None:
@@ -136,3 +140,14 @@ def _page_value(value: Json) -> Json:
 def _keyed(rows: list[dict[str, Json]], key: str) -> dict[str, Json]:
     field = to_camel(key)
     return {str(one.pop(field)): one for one in rows}
+
+
+def _only(rows: list[dict[str, Json]], source: Rows) -> dict[str, Json]:
+    """The one row of a block, published as its fields.
+
+    Raises:
+        ValueError: If the source holds another number of rows.
+    """
+    if len(rows) != 1:
+        raise ValueError(f"{source}: a one-row block publishes one row, not {len(rows)}")
+    return rows[0]

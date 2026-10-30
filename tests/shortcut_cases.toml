@@ -715,11 +715,6 @@
 "rounding" = 1
 "untyped read" = 1
 
-["subjects"."subjects/world_5/the_caverns/layers.py"]
-"game code" = 1
-"method" = 4
-"pending" = 1
-"rounding" = 2
 
 ["subjects"."subjects/world_5/the_caverns/monuments.py"]
 "formula" = 5
@@ -732,16 +727,7 @@
 "untyped read" = 3
 
 
-["subjects"."subjects/world_5/the_caverns/scaling.py"]
-"lambda" = 6
-"method" = 7
-"rounding" = 2
 
-["subjects"."subjects/world_5/the_caverns/villagers.py"]
-"game code" = 1
-"lambda" = 4
-"method" = 2
-"rounding" = 1
 
 ["subjects"."subjects/world_5/the_caverns/workshop.py"]
 "formula" = 1

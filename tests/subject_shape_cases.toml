@@ -374,11 +374,7 @@
 "regex" = 3
 
 
-["subjects/world_5/the_caverns/scaling.py"]
-"cast" = 6
 
-["subjects/world_5/the_caverns/villagers.py"]
-"cast" = 1
 
 ["subjects/world_5/the_caverns/workshop.py"]
 "cast" = 12

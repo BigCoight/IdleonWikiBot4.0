@@ -3011,8 +3011,6 @@
 ["idleonwikibot/models/world_5/the_caverns/the_harp/harp.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/the_harp/harp_string.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish.py"]
 "explicit-any" = 1

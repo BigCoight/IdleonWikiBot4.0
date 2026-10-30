@@ -1166,9 +1166,6 @@
 "reportOptionalMemberAccess" = 1
 "reportPrivateUsage" = 1
 
-["idleonwikibot/core/wiki/blocks.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 3
 
 ["idleonwikibot/core/wiki/card_check.py"]
 "reportPrivateUsage" = 2

@@ -16,6 +16,8 @@ time (a text, then its value).
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.plain_values import Texts
@@ -42,11 +44,14 @@ class _Positional[M: Model](PositionalSection[M]):
 
 class Across[M: Model](_Positional[M]):
     """Rows by position across entries of a ragged section, each field from its own entry (``fields``: a field
-    to its entry's name); the first entry fixes the rows."""
+    to its entry's name); the first entry fixes the rows. ``fixed`` gives every row the same value of a field
+    the section does not hold (a share of a rule the screen draws, until a fact reads it)."""
 
-    def __init__(self, model: type[M], name: str, position: str | None = None, start: int = 0, **fields: str) -> None:
+    def __init__(self, model: type[M], name: str, position: str | None = None, start: int = 0,
+                 fixed: Mapping[str, Json] | None = None, **fields: str) -> None:
         super().__init__(model, name, position, start)
         self.fields = fields
+        self.fixed = dict(fixed or {})
 
     def _rows(self, version: Version) -> dict[int, M]:
         held = {field: self._entry(version, entry) for field, entry in self.fields.items()}
@@ -57,7 +62,7 @@ class Across[M: Model](_Positional[M]):
         for index in range(len(first)):
             values: dict[str, Json] = {field: one[index] if one is not None and index < len(one) else None
                                        for field, one in held.items()}
-            values.update(self.placed(index))
+            values.update(self.placed(index) | self.fixed)
             try:
                 found[index] = self.model.from_entry(values)
             except ValueError as error:
