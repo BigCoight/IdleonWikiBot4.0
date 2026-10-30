@@ -15,6 +15,14 @@ There is no third layer. `views/` is gone.
 
 **No wiki below subjects** (the maintainer, 2026-10-31): models, repositories and facts hold the game only. A wiki name, picture number, template, page or the wiki's reading of a value belongs to the subject (or a wiki override a subject reads), never to a model, repository or fact, in code or in docstrings. The banned pattern "wiki below subjects" holds today's cases per file, only falling.
 
+## The wiki-side layer
+
+`views/` (the maintainer, 2026-10-31) holds the wiki-side data several pages or the machinery use: joins of repositories with wiki overrides for wiki names, item titles, pictures and display text (`item_titles`, `bonus_names`, `bonus_display`). Layers: models, repos, **views**, core/wiki, subjects. `core/wiki` may read a view; a view never imports `core/wiki` or `subjects`, and models, repositories and facts never import a view.
+
+- **Never** game data or a game join (a repository's: `Combined`, sections, rules), page rows, or one page's assembly (its subject's: the Bonuses page's `BonusRows`/`BonusVials` stay with it unless a second page reads them).
+- **Several readers**: a view read by one page only moves into that subject; one reader is enough where it is the machinery under `core/` (`tests/test_views.py`).
+- Wiki words are allowed in `views/` and `subjects/` only; the shortcut scan holds views to a repository's rules, per file and per kind; the layer order is `test_package_habits`'.
+
 ## A subject
 
 A subject file holds only:
