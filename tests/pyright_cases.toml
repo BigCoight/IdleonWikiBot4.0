@@ -1577,9 +1577,7 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/combined.py"]
-"reportUnknownArgumentType" = 6
-"reportUnknownMemberType" = 3
-"reportUnknownVariableType" = 10
+"reportUnknownVariableType" = 3
 
 ["idleonwikibot/repos/_core/declared.py"]
 "reportUnknownMemberType" = 1
@@ -2815,11 +2813,6 @@
 ["tests/test_wiki_account_subjects.py"]
 "reportUnknownArgumentType" = 1
 
-["tests/test_wiki_account_upgrades.py"]
-"reportAttributeAccessIssue" = 2
-"reportUnknownArgumentType" = 4
-"reportUnknownMemberType" = 2
-"reportUnknownVariableType" = 14
 
 ["tests/test_wiki_alchemy.py"]
 "reportPrivateUsage" = 3

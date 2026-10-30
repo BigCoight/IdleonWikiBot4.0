@@ -83,9 +83,12 @@ def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict
 
 def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[str, Json]:
     """A model as the data page carries it: its fields by their keys, in field order, each through
-    the writer, those at their declared default left out."""
+    the writer, those at their declared default or excluded (``Field(exclude=True)``) left out, then its
+    derived values."""
     out: dict[str, Json] = {}
     for name, info in type(model).model_fields.items():
+        if info.exclude:
+            continue  # held for the row's derived values (Field(exclude=True)), not a value the page carries
         value = field_value(model, name)
         default: object = info.get_default(call_default_factory=True)
         if info.is_required() or value != default:

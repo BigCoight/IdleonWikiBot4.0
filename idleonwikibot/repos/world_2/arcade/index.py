@@ -2,21 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
 from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
-from idleonwikibot.models._core.rule_price import RuleTotal as RuleTotal
-from idleonwikibot.models.world_2.arcade.arcade_bucket import ArcadeBucket as ArcadeBucket
 from idleonwikibot.models.world_2.arcade.arcade_bucket import (
     ArcadeBucketReward as ArcadeBucketReward,
 )
 from idleonwikibot.models.world_2.arcade.arcade_bucket import (
     ArcadeBucketRow as ArcadeBucketRow,
-)
-from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
-    ArcadeBucketDraw as ArcadeBucketDraw,
-)
-from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
-    ArcadeCodeDraw as ArcadeCodeDraw,
 )
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeDraw as ArcadeDraw,
@@ -43,71 +34,41 @@ from idleonwikibot.models.world_2.arcade.omega_ball_drop import (
     OmegaBallDrop as OmegaBallDrop,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_bonus import ArcadeBonus as ArcadeBonus
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeBonusPriceRepo as ArcadeBonusPriceRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeCostToMaxReducedRepo as ArcadeCostToMaxReducedRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeCostToMaxRepo as ArcadeCostToMaxRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeMaxBonusRepo as ArcadeMaxBonusRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeTopBonusRepo as ArcadeTopBonusRepo,
-)
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import (
     ArcadeBonusRepo as ArcadeBonusRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-    ArcadeBucketDrawRepo as ArcadeBucketDrawRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-    ArcadeCodeDrawRepo as ArcadeCodeDrawRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-    ArcadeDrawRepo as ArcadeDrawRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_repo import (
-    ArcadeBucketGroupRepo as ArcadeBucketGroupRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import (
     ArcadeBucketRepo as ArcadeBucketRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import (
     ArcadeBucketRewardRepo as ArcadeBucketRewardRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import (
+    ArcadeDrawRepo as ArcadeDrawRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import (
     ArcadeGrantFacts as ArcadeGrantFacts,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_level_rules_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_levels import (
     ArcadeLevelBonusRepo as ArcadeLevelBonusRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_level_rules_repo import (
-    ArcadeLevelCompanionRepo as ArcadeLevelCompanionRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_level_rules_repo import (
-    ArcadeLevelPriceRepo as ArcadeLevelPriceRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_levels import (
     ArcadeLevelCounterRepo as ArcadeLevelCounterRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_levels import (
     ArcadeLevelStepRepo as ArcadeLevelStepRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import (
     ArcadeOddsRepo as ArcadeOddsRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_odds_total_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import (
     ArcadeOddsTotalRepo as ArcadeOddsTotalRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import (
     ArcadeRewardRepo as ArcadeRewardRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop as ArcadeShop
-from idleonwikibot.repos.world_2.arcade.arcade_shop_bonus_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
     ArcadeShopBonusRepo as ArcadeShopBonusRepo,
 )
 from idleonwikibot.repos.world_2.arcade.omega_ball_drop_facts import (

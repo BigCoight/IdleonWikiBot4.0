@@ -34,7 +34,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
         AlchemyBubbleRepo,
     )
-    from idleonwikibot.repos.world_2.arcade.arcade_bucket_repo import ArcadeBucketRepo
+    from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
     from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (

@@ -17,6 +17,7 @@ from idleonwikibot.paths import REPO_ROOT
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import PlaceError, folder_path, place_of
 from idleonwikibot.repos._core.registry import PACKAGE_ROOT, all_repositories
+from idleonwikibot.repos._core.rule_joins import made_by_a_join
 
 #: Where the repositories' packages start.
 REPOS_ROOT = PACKAGE_ROOT.parent
@@ -59,8 +60,9 @@ def _named(one: type[object]) -> str:
 
 
 def _where(one: type[object]) -> tuple[str, str]:
-    """Where a listed class is defined, for the index's order."""
-    return one.__module__, one.__name__
+    """Where a listed class is defined, for the index's order: names compared as ruff sorts imports, case
+    aside."""
+    return one.__module__, one.__name__.lower()
 
 
 def index_text(system: str, repositories: list[RepositoryClass]) -> str:
@@ -77,6 +79,8 @@ def index_texts() -> dict[Path, str]:
     """Each system's index file and its text, for every system some repository is placed at."""
     systems: dict[tuple[str, str], list[RepositoryClass]] = {}
     for repository in all_repositories():
+        if made_by_a_join(repository):
+            continue  # its module holds no name for it to import
         try:
             placed = place_of(repository)
         except PlaceError:

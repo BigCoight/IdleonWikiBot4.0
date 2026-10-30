@@ -30,7 +30,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
-- class `Percent` (`models._core.units`): A chance the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
+- class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 
 ## Places, worlds and names
 

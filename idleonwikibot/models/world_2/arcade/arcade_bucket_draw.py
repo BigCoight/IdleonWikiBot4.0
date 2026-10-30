@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.units import PercentFigure
 
 
 class ArcadeCodeDraw(Model):
@@ -14,6 +17,17 @@ class ArcadeCodeDraw(Model):
     reward: str
     lower: Numeric
     upper: Numeric
+
+    @property
+    def whole(self) -> bool:
+        """Whether the draw spans every roll: the jackpot's, which grants every reward its panel lists."""
+        return (self.lower, self.upper) == (0, 1)
+
+    @property
+    def chance(self) -> float:
+        """The span between the thresholds, as the short decimals they are written as (``.65 - .64`` is
+        ``.01``, where the doubles' difference is not)."""
+        return float(Decimal(repr(self.upper)) - Decimal(repr(self.lower)))
 
     def render(self) -> str:
         return f"{self.tier}: {self.reward} {self.lower}-{self.upper}"
@@ -39,4 +53,4 @@ class ArcadeBucketDraw(ArcadeDraw):
     chance as the panel writes it, a percent (``Percent``), None where the panel does not list the reward."""
 
     amount: str | None = None
-    panel_chance: Numeric | None = None
+    panel_chance: PercentFigure | None = None

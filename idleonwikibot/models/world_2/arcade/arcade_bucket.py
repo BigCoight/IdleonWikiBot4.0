@@ -49,6 +49,15 @@ class ArcadeBucketReward(ArcadeBucketDraw):
         return [ArcadeGrantShare(item=ItemId(one.item), count=one.qty, share=share)
                 for one, share in zip(self.grant.items, self.grant.shares(self.chance), strict=True)]
 
+    def given(self) -> list[tuple[str | None, float]]:
+        """What the reward gives when drawn: each item and its share of the reward, or the reward alone at 1;
+        nothing for a portal, which drops another ball instead."""
+        if self.grant is not None and self.grant.portal:
+            return []
+        if not self.items:
+            return [(None, 1.0)]
+        return [(str(one.item), float(one.share)) for one in self.items]
+
     def derived(self) -> dict[str, object]:
         """The values the row works out from its fields, published beside them."""
         items: dict[str, object] = {"items": self.items} if self.items else {}

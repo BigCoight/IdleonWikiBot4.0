@@ -15,5 +15,5 @@ class Arcade(d.Subject):
 
     bonuses = d.Table(arcade.ArcadeShop, key="order")
     buckets = d.Table(arcade.ArcadeBucketRepo, key="tier")
-    odds = d.Table(arcade.ArcadeOddsTotalRepo, key="id")
+    odds = d.Table(arcade.ArcadeOddsTotalRepo, key="id", order="-per_launch", names={"reward": "id"})
     beyond = d.Table(arcade.ArcadeLevelStepRepo, key="level")

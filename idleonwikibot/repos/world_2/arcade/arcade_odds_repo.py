@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_2.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
-from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
 from idleonwikibot.models.world_2.arcade.arcade_odds import ArcadeOdds
+from idleonwikibot.models.world_2.arcade.arcade_odds_total import ArcadeOddsTotal
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-    ArcadeBucketDrawRepo,
-)
-from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
 
 
 def frames(timer: float, tick: float) -> int:
@@ -103,51 +101,46 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     """
     place = Place("Arcade")
 
-    draws: ArcadeBucketDrawRepo
-    grants: ArcadeGrantFacts
+    buckets: ArcadeBucketRepo
 
     def build(self) -> None:
         ball = self.fact(ARCADE_BALL)
         if ball is None:
             return
-        tiers: dict[int, list[ArcadeBucketDraw]] = {}
-        for one in self.draws.as_list:
-            tiers.setdefault(int(one.tier), []).append(one)
-        size = max(tiers) + 1
-        grant = self.grants.by_key
+        buckets = self.buckets.as_list
+        size = max(int(bucket.tier) for bucket in buckets) + 1
         gates = [dropped(ball, gate) for gate in range(size)]
         spawn = [[0.0] * size for _ in range(size)]
-        for tier, rewards in tiers.items():
-            for one in rewards:
-                given = grant.get(str(one.reward))
-                portal = given.portal if given is not None else None
+        for bucket in buckets:
+            for one in bucket.rewards:
+                portal = one.grant.portal if one.grant is not None else None
                 if portal:
-                    for bucket, chance in gates[int(portal[1:])].items():
-                        if bucket is not None:
-                            spawn[tier][bucket] += float(one.chance) * chance
+                    for landed, chance in gates[int(portal[1:])].items():
+                        if landed is not None:
+                            spawn[int(bucket.tier)][landed] += float(one.chance) * chance
         jackpot = ball.jackpot
         # The jackpot is the last bucket: the highest the ball can land in.
         last = max(int(edge.bucket[1:]) for edge in ball.edges)
         for gate, share in ((jackpot.gate, 1 - jackpot.other_gate_chance),
                             (jackpot.other_gate, jackpot.other_gate_chance)):
-            for bucket, chance in gates[gate].items():
-                if bucket is not None:
-                    spawn[last][bucket] += jackpot.balls * share * chance
+            for landed, chance in gates[gate].items():
+                if landed is not None:
+                    spawn[last][landed] += jackpot.balls * share * chance
         first = launched(ball)
-        balls = solve(spawn, [first.get(bucket, 0.0) for bucket in range(size)])
+        balls = solve(spawn, [first.get(landed, 0.0) for landed in range(size)])
         totals: dict[tuple[str, str | None], float] = {}
-        for tier, rewards in tiers.items():
-            for one in rewards:
-                given = grant.get(str(one.reward))
-                if given is not None and given.portal:
-                    continue
-                chance = float(one.chance)
-                if given is not None and given.items:
-                    for grant_item, share in zip(given.items, given.shares(chance), strict=True):
-                        named: tuple[str, str | None] = (str(one.reward), grant_item.item)
-                        totals[named] = totals.get(named, 0.0) + balls[tier] * chance * share
-                else:
-                    plain: tuple[str, str | None] = (str(one.reward), None)
-                    totals[plain] = totals.get(plain, 0.0) + balls[tier] * chance
+        for bucket in buckets:
+            for one in bucket.rewards:
+                for item, share in one.given():
+                    named = (str(one.reward), item)
+                    totals[named] = totals.get(named, 0.0) + balls[int(bucket.tier)] * float(one.chance) * share
         for (reward, item), per_launch in totals.items():
             self.add(f"{reward}:{item}" if item else reward, ArcadeOdds(reward=reward, item=item, per_launch=per_launch))
+
+
+class ArcadeOddsTotalRepo(GroupedRepo[ArcadeOddsTotal]):
+    """Each reward's expected count per ball launched (`ArcadeOddsRepo`), totalled over its items; a reward that
+    hands out one of several keeps each item's own."""
+
+    place = Place("Arcade")
+    grouped = Grouped(ArcadeOddsRepo, by="reward", into="odds")

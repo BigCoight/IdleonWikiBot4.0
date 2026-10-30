@@ -11,7 +11,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.world_2.arcade.arcade_shop_bonus_repo import ArcadeShopBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShopBonusRepo
 
 
 def _value(drawn: PerLevel, level: int) -> float:

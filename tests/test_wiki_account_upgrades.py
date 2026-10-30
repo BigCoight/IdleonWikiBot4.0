@@ -16,7 +16,7 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.guild_bonuses.guild_giftbox_facts import (
     GuildGiftboxFacts,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_repo import ArcadeBucketRepo
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop

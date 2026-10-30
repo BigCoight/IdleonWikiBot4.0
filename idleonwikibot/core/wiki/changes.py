@@ -39,7 +39,7 @@ from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template
 from idleonwikibot.repos._core import overrides
-from idleonwikibot.repos._core.combined import source_names
+from idleonwikibot.repos._core.combined_captures import source_names
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.registry import all_repositories
 

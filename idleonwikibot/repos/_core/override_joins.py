@@ -59,3 +59,4 @@ class JoinOverride:
         breaks = [f"{self.file.stem}: {self.table} row {one} names no row of this build" for one in strays]
         breaks += [f"{self.file.stem}: no {self.table} row for {key}" for key in missing]
         return found, breaks
+

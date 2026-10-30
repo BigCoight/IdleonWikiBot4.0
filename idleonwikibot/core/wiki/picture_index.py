@@ -417,6 +417,6 @@ def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path
 @cache
 def _primaries() -> dict[str, str]:
     """Each combined repository's primary, by class name."""
-    from idleonwikibot.repos._core.combined import combined_repositories
+    from idleonwikibot.repos._core.combined_captures import combined_repositories
 
     return {repo.__name__: repo.primary.__name__ for repo in combined_repositories()}

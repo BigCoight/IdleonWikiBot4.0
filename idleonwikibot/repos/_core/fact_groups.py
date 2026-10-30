@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Mapping, Sequence
-from typing import Protocol, runtime_checkable
+from typing import Protocol, Self, overload, runtime_checkable
 
 from pydantic import BaseModel, ValidationError
 
@@ -59,6 +59,14 @@ class FactGroups[R: BaseModel, E: Model, M: Model](_FactRows):
         self.model = model
         self.group = group
 
+
+    @overload
+    def __get__(self, instance: None, owner: type) -> Self: ...
+    @overload
+    def __get__(self, instance: Reads, owner: type) -> Mapping[str, M]: ...
+    def __get__(self, instance: Reads | None, owner: type) -> Self | Mapping[str, M]:
+        """The rows, read by the repository that declares them, for a build of its own."""
+        return self if instance is None else self.rows_for(instance)
 
     def rows_for(self, reads: Reads) -> Mapping[str, M]:
         """Every group's rows in order, each under ``<group>:<position in it>``."""

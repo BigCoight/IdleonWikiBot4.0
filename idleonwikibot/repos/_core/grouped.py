@@ -2,7 +2,8 @@
 
 A table that shows a thing's rows together (a bucket and the rewards it draws) groups them by the
 field they share, in the source's order, never by hand: the group row holds the value under ``by`` and
-the rows under ``into``, keyed by the value.
+the rows under ``into``, keyed by the value; ``overrides`` join a hand-kept file's rows onto the groups (a
+bucket's name), with the file's claim checked on every build.
 """
 
 from __future__ import annotations
@@ -14,7 +15,9 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models._core.group import group_row
 from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.combined import with_overrides
 from idleonwikibot.repos._core.declared import Declared
+from idleonwikibot.repos._core.override_joins import JoinOverride
 
 
 @dataclass(frozen=True)
@@ -30,6 +33,8 @@ class GroupedRepo[G: Model](Repository[G]):
     """A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order."""
 
     grouped: ClassVar[Grouped]
+    #: Override tables joined onto each group (:class:`~idleonwikibot.repos._core.override_joins.JoinOverride`).
+    overrides: ClassVar[tuple[JoinOverride, ...]] = ()
     over: AnyRepository
 
     def __init_subclass__(cls) -> None:
@@ -43,7 +48,11 @@ class GroupedRepo[G: Model](Repository[G]):
             value = field_value(row, declared.by)
             groups.setdefault(str(value), (value, []))[1].append(row)
         model = self.model_class()
-        for key, (value, rows) in groups.items():
-            made = group_row(model, declared.by, value, declared.into, rows)
-            if self.is_row(made):
-                self.add(key, made)
+        made = [(key, group_row(model, declared.by, value, declared.into, rows)) for key, (value, rows) in groups.items()]
+        if self.overrides:
+            name = type(self).__name__
+            made = [(key, row) for key, _, row in with_overrides(made, self.overrides, model,
+                                                                 lambda broken: self.version.problem(f"{name}: {broken}"))]
+        for key, row in made:
+            if self.is_row(row):
+                self.add(key, row)

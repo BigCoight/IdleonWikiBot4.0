@@ -39,7 +39,7 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import (
+from idleonwikibot.repos.world_2.arcade.arcade_levels import (
     ArcadeLevelCounterRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations

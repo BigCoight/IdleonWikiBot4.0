@@ -1,28 +1,80 @@
-"""ArcadeShop: each bonus of the gold ball shop with its price by level and its cost to max."""
+"""The gold ball shop: each bonus as the shop shows it, with ``ArcadeCost`` by level, the gold balls it costs
+to max (without the Gold Ball Stamp, and with it past the floor the rule holds it at), and ``ArcadeBonus`` at
+its last gold ball level and at the shop's top."""
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import ArcadeShopRow
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeBonusPriceRepo,
-    ArcadeCostToMaxReducedRepo,
-    ArcadeCostToMaxRepo,
-    ArcadeMaxBonusRepo,
-    ArcadeTopBonusRepo,
+from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import ARCADE_BONUS
+from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.text_marks import leading_mark
+from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
+    ArcadeRewording,
+    ArcadeShopBonus,
+    ArcadeShopRow,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_shop_bonus_repo import ArcadeShopBonusRepo
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos._core.earlier_values import earlier_values
+from idleonwikibot.repos._core.levelled import At, Summed
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_levels import OWNED, ArcadeLevelStepRepo
+from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
+
+#: The Gold Ball Stamp's bonus past the floor ``ArcadeCost`` holds its discount at.
+FULL_STAMP = bot_parameter(100, why="a page input the bot sets: the stamp's bonus past the rule's floor")
+
+
+class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):
+    """Each bonus of the gold ball shop, keyed by its row in ``ArcadeShopInfo``.
+
+    The last gold ball level is the level under the first one past the gold balls
+    (`ArcadeLevelStepRepo`): the first level ``ArcadeCost`` prices on its own. **A build whose
+    steps are missing is a problem**, which holds the page.
+    """
+
+    place = Place("Arcade")
+
+    bonuses: ArcadeBonusRepo
+    steps: ArcadeLevelStepRepo
+
+    def build(self) -> None:
+        steps = self.steps.as_list
+        if not steps:
+            self.version.problem("ArcadeLevelStepRepo holds no level past the gold balls")
+            return
+        gold, top = steps[0].level - 1, steps[-1]
+        earlier = earlier_values(self.version, ArcadeBonusRepo, "effect", arcade_rotations())
+        for index, (key, one) in enumerate(self.bonuses.items()):
+            effect = str(one.effect)
+            said, unit = leading_mark(effect)
+            self.add(str(index), ArcadeShopBonus(
+                index=index, order=index + 1, effect=effect, bonus=said, unit=unit, curve=LevelCurve.of(one.scaling),
+                max_level=gold, top_level=top.level,
+                history=[ArcadeRewording.of(held) for held in earlier.get(key, [])],
+            ))
+
+
+#: The gold balls a bonus costs from level 0 to its last gold ball level, without the stamp and with it.
+COST_TO_MAX = Summed(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, upto="max_level", args=("index",))
+COST_TO_MAX_REDUCED = Summed(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, upto="max_level", args=("index",),
+                             page={"stamp": FULL_STAMP})
 
 
 class ArcadeShop(Combined[ArcadeShopRow]):
-    """`ArcadeShopBonusRepo`'s bonuses with ``ArcadeCost`` as one column, the gold balls to max, and the
-    bonus at its last gold ball level and at the shop's top."""
+    """`ArcadeShopBonusRepo`'s bonuses with ``ArcadeCost`` by level, the gold balls to max, and the bonus at its
+    last gold ball level and at the shop's top with the companion owned."""
 
     primary = ArcadeShopBonusRepo
     joins = (
-        Join(ArcadeBonusPriceRepo, into="cost"),
-        Join(ArcadeCostToMaxRepo, rename={"total": "cost_to_max"}),
-        Join(ArcadeCostToMaxReducedRepo, rename={"total": "cost_to_max_reduced"}),
-        Join(ArcadeMaxBonusRepo, drop=("level",), rename={"value": "max_bonus"}),
-        Join(ArcadeTopBonusRepo, drop=("level",), rename={"value": "top_bonus"}),
+        Join(Priced(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",)), into="cost"),
+        Join(COST_TO_MAX, rename={"total": "cost_to_max"}),
+        Join(COST_TO_MAX_REDUCED, rename={"total": "cost_to_max_reduced"}),
+        Join(At(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, at="max_level", args=("index",)), drop=("level",),
+             rename={"value": "max_bonus"}),
+        Join(At(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, at="top_level", args=("index",),
+                page={"companion": OWNED}), drop=("level",), rename={"value": "top_bonus"}),
     )

@@ -10,7 +10,6 @@ from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.overrides.names.arcade_buckets import ArcadeBucketsFile
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
 from idleonwikibot.repos._core.loader import Loader
@@ -34,12 +33,9 @@ class Prize(Model):
         width = 1
 
 
-class Bucket(Model):
+class NamedBucket(Model):
     tier: Count
     prizes: list[Prize]
-
-
-class NamedBucket(Bucket):
     name: str | None = None
 
 
@@ -49,13 +45,9 @@ class PrizeRepo(Repository[Prize]):
     row_key = "{tier}:{id}"
 
 
-class BucketGroups(GroupedRepo[Bucket]):
+class Buckets(GroupedRepo[NamedBucket]):
     place = Place("Arcade")
     grouped = Grouped(PrizeRepo, by="tier", into="prizes")
-
-
-class Buckets(Combined[NamedBucket]):
-    primary = BucketGroups
     overrides = (JoinOverride(ArcadeBucketsFile, "bucket", by="tier", fields=("name",)),)
 
 
@@ -81,6 +73,34 @@ def test_a_percent_becomes_a_fraction_only_through_its_conversion() -> None:
     from idleonwikibot.models._core.units import Percent
 
     assert (Percent.to_fraction(25), Percent.of_fraction(0.25)) == (0.25, 25)
+    assert Percent(25).fraction == 0.25
+
+
+def test_a_percent_field_reads_the_games_text_and_publishes_the_number() -> None:
+    from idleonwikibot.models._core.units import Percent, PercentFigure
+
+    class Panel(Model):
+        chance: PercentFigure
+
+    given: dict[str, str] = {"chance": "25"}
+    panel = Panel.model_validate(given)
+    assert isinstance(panel.chance, Percent) and panel.chance.fraction == 0.25
+    assert panel.model_dump_json() == '{"chance":25.0}'
+
+
+def test_a_field_held_for_derived_values_is_not_published() -> None:
+    from pydantic import Field
+
+    from idleonwikibot.core.wiki.row import published_model
+
+    class Total(Model):
+        reward: str
+        parts: list[float] = Field(exclude=True)
+
+        def derived(self) -> dict[str, object]:
+            return {"total": sum(self.parts)}
+
+    assert published_model(Total(reward="a1", parts=[1.0, 2.0]), str) == {"reward": "a1", "total": 3.0}
 
 
 def test_the_guards_count_a_unit_scaled_a_row_copied_and_a_fact_picked_apart() -> None:

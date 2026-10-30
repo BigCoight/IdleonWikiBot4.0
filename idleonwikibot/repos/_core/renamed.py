@@ -81,7 +81,10 @@ def current_keyed(keyed: Mapping[str, Mapping[str, ExportedRow]]) -> dict[str, d
             row_key: {field: _current_values(value, renames) for field, value in row.items()}
             for row_key, row in _current_rows(rows, fields.get(name, {})).items()
         }
-    from idleonwikibot.repos._core.combined import combined_repositories, recompose
+    from idleonwikibot.repos._core.combined_captures import (
+        combined_repositories,
+        recompose,
+    )
 
     return recompose(out, combined_repositories())
 

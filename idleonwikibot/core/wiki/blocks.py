@@ -36,7 +36,8 @@ type Rows = type[AnyRepository] | Sampled
 def rows_from(source: Source, rows: Rows, where: str | None = None,
               order: str | tuple[str, ...] | None = None) -> Sequence[Model]:
     """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order; only
-    those whose field ``where`` holds, sorted by ``order`` where one is declared."""
+    those whose field ``where`` holds, sorted by ``order`` where one is declared (``"-<field>"``: largest
+    first, rows that tie keeping their order)."""
     found: list[Model]
     if isinstance(rows, Sampled):
         sampled: list[Sample] | list[Series] = rows.rows(source)
@@ -45,7 +46,11 @@ def rows_from(source: Source, rows: Rows, where: str | None = None,
         found = [one for _key, one in source.repo(rows).items()]
     if where is not None:
         found = [one for one in found if field_value(one, where)]
-    return found if order is None else sorted(found, key=attrgetter(*((order,) if isinstance(order, str) else order)))
+    if order is None:
+        return found
+    descending = isinstance(order, str) and order.startswith("-")
+    fields = (order.removeprefix("-"),) if isinstance(order, str) else order
+    return sorted(found, key=attrgetter(*fields), reverse=descending)
 
 
 @dataclass(frozen=True)

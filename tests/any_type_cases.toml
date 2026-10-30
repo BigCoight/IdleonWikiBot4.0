@@ -1131,7 +1131,7 @@
 "misc" = 43
 
 ["idleonwikibot/core/wiki/changelog_page/held.py"]
-"misc" = 7
+"misc" = 3
 
 ["idleonwikibot/core/wiki/changelog_page/marking.py"]
 "call-overload" = 4
@@ -1155,7 +1155,7 @@
 "misc" = 29
 
 ["idleonwikibot/core/wiki/changes.py"]
-"misc" = 13
+"misc" = 11
 
 ["idleonwikibot/core/wiki/client.py"]
 "explicit-any" = 4
@@ -4595,7 +4595,7 @@
 
 ["tests/test_combined.py"]
 "explicit-any" = 1
-"misc" = 18
+"misc" = 9
 
 ["tests/test_companions.py"]
 "explicit-any" = 2

@@ -14,7 +14,7 @@
 #   name   what the wiki calls it.
 #
 # A tier the build has with no entry, or an entry for a tier the build lacks,
-# is a problem on `ArcadeBucketDrawRepo`.
+# is a problem on `ArcadeBucketRewardRepo`.
 
 [[bucket]]
 tier = 0

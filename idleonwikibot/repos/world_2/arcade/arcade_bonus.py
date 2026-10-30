@@ -7,11 +7,11 @@ from idleonwikibot.models.world_2.arcade.arcade_bonus import (
     ArcadeBonus as ArcadeBonusModel,
 )
 from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-    ArcadeCostToMaxReducedRepo,
-    ArcadeCostToMaxRepo,
-)
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
+    COST_TO_MAX,
+    COST_TO_MAX_REDUCED,
+)
 
 
 class ArcadeBonusRow(ArcadeBonusModel):
@@ -31,6 +31,6 @@ class ArcadeBonus(Combined[ArcadeBonusRow]):
 
     primary = ArcadeBonusRepo
     joins = (
-        Join(ArcadeCostToMaxRepo, key="Bonus {}", rename={"total": "cost_to_max"}),
-        Join(ArcadeCostToMaxReducedRepo, key="Bonus {}", rename={"total": "cost_to_max_reduced"}),
+        Join(COST_TO_MAX, key="Bonus {}", rename={"total": "cost_to_max"}),
+        Join(COST_TO_MAX_REDUCED, key="Bonus {}", rename={"total": "cost_to_max_reduced"}),
     )

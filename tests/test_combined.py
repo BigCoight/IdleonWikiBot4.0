@@ -8,9 +8,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.repos._core.combined import (
-    Combined,
-    Join,
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined_captures import (
     combined_repositories,
     recompose,
     source_names,
@@ -43,8 +42,8 @@ def test_the_sources_are_registered_and_get_no_changelog_page() -> None:
 def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources() -> None:
     capture: dict[str, dict[str, dict[str, Json]]] = {
         key_of("ArcadeBonusRepo"): {"Bonus 0": {"effect": "+{ Base Damage"}, "Bonus 1": {"effect": "+{% Size"}},
-        key_of("ArcadeCostToMaxRepo"): {"0": {"total": 10}},
-        key_of("ArcadeCostToMaxReducedRepo"): {"0": {"total": 6}},
+        key_of("ArcadeBonusCostToMax"): {"0": {"total": 10}},
+        key_of("ArcadeBonusCostToMaxReduced"): {"0": {"total": 6}},
     }
     rows = recompose(capture, (ArcadeBonus,))[key_of("ArcadeBonus")]
     assert rows == {
@@ -55,16 +54,20 @@ def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources
 
 def test_a_field_two_sources_hold_is_refused() -> None:
     from idleonwikibot.models._core.rule_price import RuleTotal
-    from idleonwikibot.repos.world_2.arcade.arcade_bonus_price_repo import (
-        ArcadeCostToMaxReducedRepo,
-        ArcadeCostToMaxRepo,
-    )
 
-    with pytest.raises(TypeError, match="which ArcadeCostToMaxRepo also holds"):
+    to_max, reduced = (one.repo for one in ArcadeBonus.joins)
+    with pytest.raises(TypeError, match="which ArcadeBonusCostToMax also holds"):
         class _Clash(Combined[RuleTotal]):
-            primary = ArcadeCostToMaxRepo
-            joins = (Join(ArcadeCostToMaxReducedRepo),)
-        assert _Clash.primary is ArcadeCostToMaxRepo
+            primary = to_max
+            joins = (Join(reduced),)
+        assert _Clash.primary is to_max
+
+
+def test_a_rule_joined_by_its_declaration_gets_a_repository_named_for_its_field() -> None:
+    to_max, reduced = (one.repo for one in ArcadeBonus.joins)
+    assert (to_max.__name__, reduced.__name__) == ("ArcadeBonusCostToMax", "ArcadeBonusCostToMaxReduced")
+    assert to_max.__module__ == ArcadeBonus.__module__
+    assert to_max in all_repositories()
 
 
 def test_a_source_the_capture_predates_adds_no_fields() -> None:
