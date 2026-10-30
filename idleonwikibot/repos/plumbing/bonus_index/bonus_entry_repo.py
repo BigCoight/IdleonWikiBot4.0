@@ -6,9 +6,9 @@ from idleonwikibot.models._core.bonus_face import BonusFace, face_of
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
+from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import feeds_of
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.bonus_index.bonus_names import feeds_of
 from idleonwikibot.repos.plumbing.bonus_index.exported_rows import exported_rows
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (

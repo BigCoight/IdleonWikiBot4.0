@@ -11,8 +11,10 @@ from idleonwikibot.core.wiki.blocks import Keyed
 from idleonwikibot.core.wiki.bonus_grants import (
     bonus_icon,
     bonus_picture,
+    group_rows,
     named,
     shown_places,
+    shown_text,
     vial_sprites,
 )
 from idleonwikibot.core.wiki.row import Shown, row_as
@@ -21,11 +23,10 @@ from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.models.plumbing.bonus_index.stat_list import StatList
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
+from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_list_repo import StatListRepo
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import (
     HIDDEN,
-    bonus_text,
-    group_rows,
     listed,
     listed_stacks,
     stat_aim,
@@ -52,7 +53,7 @@ class BonusShown(Shown):
         entry = row_as(one, BonusEntry)
         held = named(source, entry)
         picture = bonus_picture(source, entry)
-        return super().of(held, source, text=bonus_text(source.repo(BonusRows), entry),
+        return super().of(held, source, text=shown_text(source.repo(BonusRows), entry),
                           item=held.base if held.base != held.name else "", icon=bonus_icon(picture, entry),
                           picture=picture.file)
 
@@ -96,6 +97,6 @@ class Bonuses(Subject):
 
     place = Place(ALL_SYSTEMS)
 
-    bonuses = Keyed(BonusRows, key="name", row=BonusShown, hidden=HIDDEN)
+    bonuses = Keyed(BonusEntryRepo, key="name", row=BonusShown, hidden=HIDDEN)
     stats = Keyed(StatListRepo, key="name", row=StatShown, hidden=("place_rows", "target_codes", "raises", "only_target"))
     vial = Keyed(BonusVials, key=None, row=VialShown, hidden=("bottle_sprite", "overlay_sprite"))

@@ -321,6 +321,11 @@ def scan_repositories(package: Path | None = None) -> dict[str, Counter[str]]:
     return {path: kinds for path, kinds in found.items() if not path.startswith("repos/_core/")}
 
 
+def scan_views(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every wiki-side view module's shortcuts, held to a repository's: joins, re-keying, untyped reads, formatting, tables."""
+    return _scan(package or paths.PACKAGE_ROOT, "views", lambda source: repository_shortcuts(source) + table_shortcuts(source))
+
+
 def scan_models(package: Path | None = None) -> dict[str, Counter[str]]:
     """Every model module's hand-typed game tables, by its path under the package."""
     return _scan(package or paths.PACKAGE_ROOT, "models", table_shortcuts)

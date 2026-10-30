@@ -52,9 +52,9 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     ),
     (
         "subject helpers",
-        r"def _?(index_number|monster_name|cost_item|tournament_shop_update)\(",
+        r"def _?(index_number|monster_name|cost_item|tournament_shop_update|readings_of)\(",
         ("core/wiki/files.py", "core/wiki/schedule.py", "repos/enemies/monster_repo.py", "repos/items/item_repo.py"),
-        "the library's readers: `files.index_number`, `schedule.tournament_shop_update`, `MonsterRepo.name_of`, "
+        "the library's readers: `files.index_number`, `schedule.readings_of`, `MonsterRepo.name_of`, "
         "`ItemRepo.cost_item`",
     ),
     (
@@ -148,6 +148,17 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "models, repositories and facts hold the game only: a wiki name, picture, template or page is the subject's "
         "or a wiki override's that a subject reads (the maintainer, 2026-10-31), never a model's, a repository's or a fact's, "
         "in code or in docstrings",
+    ),
+    (
+        "game repository in core/wiki",
+        r"^\s*(from|import) idleonwikibot\.repos\.(?!_core\b)",
+        tuple(
+            f"{one.relative_to(PACKAGE_ROOT).as_posix()}/" if one.is_dir() else one.relative_to(PACKAGE_ROOT).as_posix()
+            for one in [*PACKAGE_ROOT.iterdir(), *(PACKAGE_ROOT / "core").iterdir()]
+            if one.name not in ("core", "wiki", "__pycache__")
+        ),
+        "core/wiki is the machinery: data read from game repositories for the wiki is a view (views/, shared) or "
+        "its subject's (one page's) (context/decisions/subject-pipeline.md, the wiki-side layer)",
     ),
 )
 

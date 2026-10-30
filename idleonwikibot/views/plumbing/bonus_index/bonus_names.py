@@ -11,19 +11,17 @@ told apart to one name, the later is listed.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Protocol, runtime_checkable
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models.items.item import Item
 from idleonwikibot.models.overrides.wiki.bonus_systems import (
     BonusSystem,
     BonusSystemsFile,
 )
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
+from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import Feeds, feeds_of
 from idleonwikibot.models.plumbing.bonus_index.bonus_vial import BonusVial
-from idleonwikibot.models.plumbing.bonus_index.named_bonus import NamedBonus
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
@@ -34,10 +32,12 @@ from idleonwikibot.repos._core.row_paths import cased
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
-from idleonwikibot.repos.plumbing.bonus_index.bonus_names import Feeds, feeds_of
 from idleonwikibot.repos.plumbing.bonus_index.named_bonus_repo import NamedBonusRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_place_repo import (
+    GamingSuperbitPlaceRepo,
+)
 from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
 
 
@@ -51,8 +51,9 @@ class BonusName(Model):
     page: str
 
 
-class BonusRows(View[BonusEntry]):
-    """Each bonus `BonusEntryRepo` holds, under the name the page lists it by (:attr:`named` by its key)."""
+class BonusRows(View[BonusName]):
+    """How the page lists each bonus `BonusEntryRepo` holds (`BonusName`), by the bonus's key there;
+    :attr:`under` is the bonus each listed name stands for."""
 
     sections = ()
     place = Place("Bonus Index")
@@ -64,19 +65,33 @@ class BonusRows(View[BonusEntry]):
     names: DisplayNameRepo
     item_rows: ItemRepo
     named_bonuses: NamedBonusRepo
+    superbit_places: GamingSuperbitPlaceRepo
 
     def build(self) -> None:
         wiki = override_file(BonusSystemsFile)
-        told = bonus_names({one.bonus: self._base(wiki, one) for one in self.entries.as_list}, feeds_of(self.stats.as_list))
+        told = self._told(wiki)
         drawn = _Drawn(wiki, Loader.for_version(self.version), _families(wiki))
-        self.named: dict[str, BonusName] = {}
-        kept: dict[str, BonusEntry] = {}
-        for one in sorted(self.entries.as_list, key=_told_by(told)):
-            name = told[one.bonus]
-            self.named[one.bonus.listed] = self._named(drawn, one, name)
-            kept[name] = one
-        for name, one in kept.items():
-            self.add(name, one)
+        #: The bonus each listed name stands for: of two told apart to one name, the later.
+        self.under: dict[str, BonusEntry] = {}
+        for one in self.entries.as_list:
+            self.under[told[one.bonus]] = one
+            self.add(one.bonus.listed, self._named(drawn, one, told[one.bonus]))
+
+    def named(self, key: str) -> BonusName:
+        """How the page lists the bonus ``key`` names in `BonusEntryRepo`.
+
+        Raises:
+            KeyError: The index holds no such bonus.
+        """
+        found = self.get(key)
+        if found is None:
+            raise KeyError(key)
+        return found
+
+    def _told(self, wiki: BonusSystemsFile) -> dict[BonusKey, str]:
+        """Each bonus's name on the page: its base name, told apart where several share it."""
+        bases = {one.bonus: self._base(wiki, one) for one in self.entries.as_list}
+        return bonus_names(bases, feeds_of(self.stats.as_list))
 
     def _base(self, wiki: BonusSystemsFile, entry: BonusEntry) -> str:
         """The name the page lists the bonus by before it is told apart: an item's title, else the file's pattern."""
@@ -88,18 +103,34 @@ class BonusRows(View[BonusEntry]):
         """The bonus under ``name``, with its name before that, its system's words, its family and its page."""
         system = drawn.wiki.entry_for(entry.repository)
         placed = place_of(by_name(entry.repository))
-        held = self.named_bonuses.get(entry.key) if entry.repository == NamedBonusRepo.__name__ else None
-        own = held if isinstance(held, NamedBonus) else None
+        own = self.named_bonuses.get(entry.key) if entry.repository == NamedBonusRepo.__name__ else None
         label = _own(system.system, own.system if own else "") or placed.name
         page = _own(system.page, own.page if own else "")
         family = _own(system.family, own.family if own else "") or placed.area.family
         base = self._base(drawn.wiki, entry)
-        words = _paged(system, drawn.loader, entry, label)
+        words = self._paged(system, drawn.loader, entry, label)
         if entry.repository == ItemRepo.__name__:
             item = self.item_rows.get(entry.key)
-            kind = drawn.wiki.item_types.get(str(item.specific.type)) if isinstance(item, Item) and item.specific else None
+            kind = drawn.wiki.item_types.get(str(item.specific.type)) if item is not None and item.specific else None
             words, page = (kind.system or label, kind.page) if kind else (label, page)
         return BonusName(name=name, base=base, system=words, family=drawn.families.get(words, family), page=page)
+
+    def _paged(self, system: BonusSystem, loader: Loader, entry: BonusEntry, label: str) -> str:
+        """The system's words with the page the row sits on, where the game shows the system over several.
+
+        Raises:
+            ValueError: The file names pages from a repository other than the Superbits' places.
+        """
+        if not system.pages_from:
+            return label
+        if system.pages_from != GamingSuperbitPlaceRepo.__name__:
+            raise ValueError(f"bonus_systems: pages_from {system.pages_from!r}: only GamingSuperbitPlaceRepo holds pages")
+        rows = loader.get(by_name(entry.repository))
+        place = next((at for at, (key, _) in enumerate(rows.items()) if key == entry.key), None)
+        held = self.superbit_places.get(str(place)) if place is not None else None
+        if held is None or not 0 <= held.page < len(system.pages):
+            return label
+        return f"{label} ({system.pages[held.page]})"
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,40 +159,12 @@ def _own(value: str, held: str) -> str:
     return held if value.startswith("{") and value.endswith("}") else value
 
 
-def _told_by(told: Mapping[BonusKey, str]) -> Callable[[BonusEntry], str]:
-    """Bonuses in the order of the names they are told apart to, case aside."""
-
-    def name(entry: BonusEntry) -> str:
-        return told[entry.bonus].lower()
-
-    return name
-
 
 def listed_name(system: BonusSystem, entry: BonusEntry) -> str:
     """The name a row is listed by: the file's pattern over the row's own name, in the file's case."""
     own = entry.name or entry.key
     name = (system.name.replace("{}", own) if "{}" in system.name else system.name).strip() or entry.key
     return cased(name) if system.case == "title" else name
-
-
-def _paged(system: BonusSystem, loader: Loader, entry: BonusEntry, label: str) -> str:
-    """The system's words with the page the row sits on, where the game shows the system over several."""
-    if not system.pages_from:
-        return label
-    rows = loader.get(by_name(entry.repository))
-    place = next((at for at, (key, _) in enumerate(rows.items()) if key == entry.key), None)
-    held: object = loader.get(by_name(system.pages_from)).get(str(place)) if place is not None else None
-    if not isinstance(held, Paged) or not 0 <= held.page < len(system.pages):
-        return label
-    return f"{label} ({system.pages[held.page]})"
-
-
-@runtime_checkable
-class Paged(Protocol):
-    """A row naming the page of a system its place sits on, from 0."""
-
-    @property
-    def page(self) -> int: ...
 
 
 def bonus_names(bases: Mapping[BonusKey, str], feeds: Feeds) -> dict[BonusKey, str]:

@@ -108,11 +108,12 @@ class ItemTitleRepo(View[ItemTitle]):
                     if key.startswith(f"{NameSource.MONSTER.value}:"))
         titled = [(dungeon_copies(details), TitledBy.DUNGEON), (typed_items(details, monsters), TitledBy.TYPED),
                   (wiki_names(), TitledBy.WIKI)]
-        held: dict[str, ItemTitle] = {}
+        held: dict[str, tuple[str, TitledBy]] = {}
         for titles, by in titled:
-            held |= {key: ItemTitle(key=key, title=title, titled_by=by) for key, title in titles.items()}
-        for key, one in held.items():
-            self.add(key, one)
+            for key, title in titles.items():
+                held[key] = (title, by)
+        for key, (title, by) in held.items():
+            self.add(key, ItemTitle(key=key, title=title, titled_by=by))
 
 
 def title_of(titles: ItemTitleRepo, names: DisplayNameRepo, namespace: NameSource, internal: str) -> str:

@@ -65,9 +65,10 @@ BRIEF: .claude/tasks/04-port-gap.md
          .venv/Scripts/python.exe -m pytest -q -n0 -m "not slow" <the test files your change touches>
          .venv/Scripts/python.exe -m ruff check <the files you changed>
          .venv/Scripts/python.exe -m mypy <the files you changed>
-   - **Never run the whole suite** (`pytest -q` with no files): the
-     maintainer's rule. Run the test files for the modules you changed, and
-     any test that imports them (`grep -rl <module> tests`).
+   - **Tests are chosen by what imports the changed files, only**: run
+     `python -m idleonwikibot check [the files you changed]`, which runs the test
+     files that import a changed module (the import graph). Never find tests with a
+     grep across the repository, never pick test files by hand, never run the whole suite.
    - **A test or declaration your change breaks is yours to update.** Finishing
      with `main` red is not finishing.
    - **A worktree checks out almost no `generated/`**, so archive-dependent

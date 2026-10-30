@@ -33,6 +33,7 @@ Tests are run for what a change touches, not to be safe, and **never waited on**
 - **Batch changes before testing.** Make the whole piece (a subject, a rule, a split), then test it once. ruff and mypy on the touched files are the per-edit check; they take seconds.
 - **Run in this process for a few files** (the default; `-n auto` only for many files): worker start-up costs more than a small file takes.
 - **Once per piece of work** (a subject, an area, a restructure), before its commit: the touched test files and `output-compare`, once, in the background.
+- **Tests by import only** (the maintainer, 2026-10-31): the tests a change runs are the test files that import a changed module, chosen by `check` from the import graph. Never a grep across the repository to find tests or callers, never test files picked by hand, never the whole suite.
 - **Waiting is only for the last thing**: the run before the ready message, or a result the next step truly depends on.
 - **Never the full suite**, and no slow, unrelated test re-run after every edit.
 

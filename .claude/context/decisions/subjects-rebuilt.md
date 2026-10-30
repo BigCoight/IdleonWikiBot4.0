@@ -103,3 +103,8 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 
 - **`views/` holds the wiki-side data several pages or the machinery read** (`subject-pipeline.md`, "The wiki-side layer"): `views/item_titles.py`; `views/plumbing/bonus_index/bonus_names.py` (`BonusRows`: each bonus under the name the page lists it by, its system's words, family and page, told apart; read by Bonuses, Upgrade Vault, Divinity and max levels) and `bonus_display.py` (a bonus's page words, a stat's list by name). A view imports no `core/wiki` or `subjects`; what needs `Source`, pictures or the writer is `core/wiki/bonus_grants.py`. The one-page `BonusVials` stays beside the Bonuses subject.
 - **Twins and groups are the page's**: the repository lists every bonus by key, the first grant of each; the page drops two that show the same name and words (a trophy and its replica), and a group left with one member.
+
+## The bonus names under the views guard (the maintainer, 2026-10-31)
+
+- **A view's rows are its own data, never another repository's rows re-keyed.** `BonusRows` holds one `BonusName` per bonus (its told name, base, system, family, page), keyed by the bonus's key in `BonusEntryRepo`; the Bonuses page publishes `BonusEntryRepo` through `Keyed(key="name")`, so the told name keys the page. `BonusRows.under` is the bonus each listed name stands for (of two told apart to one name, the later). Why: main's views guard counts a view that lists a repository's rows again under new keys as a hand join and re-keyed rows; the names are what the view adds.
+- A worn item's words (its stats, numbers written) are `core/wiki/bonus_grants.py`'s, with a group's label; a view compares worn twins by the raw amounts. Why: a view writes no number.

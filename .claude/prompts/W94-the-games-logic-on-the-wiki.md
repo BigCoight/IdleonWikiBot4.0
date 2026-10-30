@@ -92,12 +92,13 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      and the architect adds it to the guide on `main`.
 
 7. VERIFY. All pass and you paste the output:
-         python -m pytest -q <the test files your change touches>
-         python -m ruff check <the files you changed>
-         python -m mypy <the files you changed>
-   - **Never run the whole suite** (`pytest -q` with no files): the
-     maintainer's rule. Run the test files for the modules and subjects you
-     changed, and any test that imports them (`grep -rl <module> tests`).
+         python -m idleonwikibot check [the files you changed]
+   - **Tests are chosen by what imports the changed files, only.** `check`
+     runs ruff, mypy and the type checks on the changed files, the guard
+     suite, and exactly the test files that import a changed module (the
+     import graph, `core/tools/checks/affected.py`). **Never find tests with
+     a grep** (`grep -rl <module> tests` or any search across the
+     repository), never add test files by hand, never run the whole suite.
    - **A test or declaration your change breaks is yours to update.**
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 

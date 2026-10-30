@@ -55,7 +55,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line
 - `hours_and_minute` (`core.wiki.schedule`): The UTC hours and the minute a daily cron runs at
 - `update_values` (`core.wiki.schedule`): What a page says about its readings: the UTC hours and minute they run at, the hours between them where they are evenly spaced, and the newest reading (``taken``: ISO 8601 UTC moments) in Pacific time and as a moment
-- `tournament_shop_update` (`core.wiki.schedule`): How often the Tournament shop's readings are taken and the newest one
+- class `Taken` (`core.wiki.schedule`): A reading, by the moment it was taken (ISO 8601 UTC)
+- `readings_of` (`core.wiki.schedule`): A subject's ``update_values`` for the readings ``history`` holds: how often they are taken and the newest
 
 ## Places, worlds and names
 

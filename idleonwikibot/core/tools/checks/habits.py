@@ -20,9 +20,10 @@ COMMAND_FOLDERS = ("core/cli", "core/tools")
 CLIENT_MODULES = ("core/wiki/client.py",)
 #: Each layer and the layers it may not import, lowest first.
 FORBIDDEN_IMPORTS: dict[str, tuple[str, ...]] = {
-    "models": ("repos", "facts", "subjects", "core.wiki", "core.cli", "core.tools"),
-    "repos": ("subjects", "core.wiki", "core.cli", "core.tools"),
-    "facts": ("subjects", "core.wiki", "core.cli", "core.tools"),
+    "models": ("repos", "facts", "views", "subjects", "core.wiki", "core.cli", "core.tools"),
+    "repos": ("views", "subjects", "core.wiki", "core.cli", "core.tools"),
+    "facts": ("views", "subjects", "core.wiki", "core.cli", "core.tools"),
+    "views": ("subjects", "core.wiki", "core.cli", "core.tools"),
     "subjects": ("core.cli", "core.tools"),
 }
 #: Methods reached without their name in a call: a library class's hook

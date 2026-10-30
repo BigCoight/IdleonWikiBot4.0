@@ -10,7 +10,6 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
-from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.exported_data import exported_dump
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.overrides.wiki.bonus_systems import BonusSystemsFile
@@ -37,45 +36,39 @@ GROUPED = bot_parameter(2, why="a term of the formula reading one bonus is no gr
 BIT_MARK = re.compile(r"\s*₣")
 BITS = " Bits"
 
-#: A bonus's text's leading amount, cut from a group's label: "Items: % Drop Rate".
-LEADING_AMOUNT = re.compile(r"^\s*[-+]?[\d.,\[\]/ ]+")
 
 
 def _wiki() -> BonusSystemsFile:
     return override_file(BonusSystemsFile)
 
 
-def bonus_text(rows: BonusRows, entry: BonusEntry) -> str:
-    """The game's words for the bonus, a bit's picture written as the word; a worn item's, what it adds
-    to the stats the game totals over what is worn."""
-    if not entry.text and entry.worn:
-        found = rows.item_rows.get(entry.key)
-        return worn_text(exported_dump(found)) if found is not None else ""
+def bonus_text(entry: BonusEntry) -> str:
+    """The game's words for the bonus, a bit's picture written as the word; "" for a worn item's, which
+    a page writes from the stats it adds (`core/wiki/bonus_grants.py`)."""
     return BIT_MARK.sub(BITS, entry.text).strip()
 
 
-def worn_text(row: dict[str, Json]) -> str:
-    """What a worn item adds to the stats the game totals over what is worn: each field that has an
-    amount, in the order ``bonus_terms.toml`` lists the totals."""
-    said: dict[str, str] = {}
-    for total in equipment_totals():
-        found = field_at(row, total.field)
-        if isinstance(found, int | float) and not isinstance(found, bool) and found:
-            said.setdefault(total.label, f"{'+' if found > 0 else ''}{found:g} {total.label}")
-    return ", ".join(said.values())
+def worn_stats(rows: BonusRows, entry: BonusEntry) -> tuple[str, ...]:
+    """A worn item's amounts of the stats the game totals over what is worn, as the export writes
+    them (its words are these); none for any other bonus."""
+    found = rows.item_rows.get(entry.key) if entry.worn and not entry.text else None
+    if found is None:
+        return ()
+    row = exported_dump(found)
+    return tuple(str(field_at(row, total.field)) for total in equipment_totals())
 
 
-def _shown(rows: BonusRows, keys: list[str]) -> list[int]:
+def shown_at(rows: BonusRows, keys: list[str]) -> list[int]:
     """The places in ``keys`` of the bonuses a list shows, by name, each once: of two that show the same
     name and words (a trophy and its gallery replica, both read), the first. The words are those of the
     bonus the page lists under the name."""
-    seen: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str, tuple[str, ...]]] = set()
     names: set[str] = set()
     out: list[int] = []
     for at, key in enumerate(keys):
-        held = rows.named[key]
-        entry = rows.get(held.name)
-        shown = (held.base, bonus_text(rows, entry) if entry is not None else "")
+        held = rows.named(key)
+        entry = rows.under.get(held.name)
+        shown = (held.base, bonus_text(entry), worn_stats(rows, entry)) if entry is not None else (held.base, "", ())
         if held.name in names or shown in seen:
             continue
         seen.add(shown)
@@ -85,36 +78,19 @@ def _shown(rows: BonusRows, keys: list[str]) -> list[int]:
 
 
 def listed(rows: BonusRows, keys: list[str], among: list[str] | None = None) -> list[str]:
-    """Bonuses by key as the page lists them, by name (:func:`_shown`); only those ``among`` shows,
+    """Bonuses by key as the page lists them, by name (:func:`shown_at`); only those ``among`` shows,
     where the list is part of a longer one (a list's percent bonuses, its groups)."""
     if among is None:
-        return [rows.named[keys[at]].name for at in _shown(rows, keys)]
-    kept = {among[at] for at in _shown(rows, among)}
-    return list({rows.named[key].name: None for key in keys if key in kept})
+        return [rows.named(keys[at]).name for at in shown_at(rows, keys)]
+    kept = {among[at] for at in shown_at(rows, among)}
+    return list({rows.named(key).name: None for key in keys if key in kept})
 
 
 def listed_stacks(rows: BonusRows, stat: StatList) -> list[str] | None:
     """How each listed bonus stacks, in the order :func:`listed` gives them."""
     if stat.stacks is None:
         return None
-    return [stat.stacks[at] for at in _shown(rows, stat.bonuses)]
-
-
-def group_rows(rows: BonusRows, stat: StatList) -> list[dict[str, Json]]:
-    """The stat's terms that read more than one bonus, each labelled by its system and the first bonus's
-    words without their amount: "Items: % Drop Rate"."""
-    shown = {stat.bonuses[at] for at in _shown(rows, stat.bonuses)}
-    out: list[dict[str, Json]] = []
-    for group in stat.groups:
-        members = [key for key in group.bonuses if key in shown]
-        if len(members) < GROUPED:
-            continue
-        systems = {rows.named[key].system for key in members}
-        system = rows.named[members[0]].system if len(systems) == 1 else "Items"
-        first = rows.entries.get(members[0])
-        text = LEADING_AMOUNT.sub("", bonus_text(rows, first)).strip() if first is not None else ""
-        out.append({"label": f"{system}: {text}" if text else system, "bonuses": [*listed(rows, group.bonuses, stat.bonuses)]})
-    return out
+    return [stat.stacks[at] for at in shown_at(rows, stat.bonuses)]
 
 
 def target_words(rows: BonusRows, stat: StatList) -> dict[str, str]:
@@ -123,9 +99,9 @@ def target_words(rows: BonusRows, stat: StatList) -> dict[str, str]:
     targets = _wiki().bonus_list.targets
     raises: dict[str, list[str]] = {}
     for key, raised in stat.raises.items():
-        held = raises.setdefault(rows.named[key].name, [])
+        held = raises.setdefault(rows.named(key).name, [])
         held += [one for one in raised.split(", ") if one not in held]
-    return ({rows.named[key].name: targets.get(code, code) for key, code in stat.target_codes.items()}
+    return ({rows.named(key).name: targets.get(code, code) for key, code in stat.target_codes.items()}
             | {name: ", ".join(held) for name, held in raises.items()})
 
 

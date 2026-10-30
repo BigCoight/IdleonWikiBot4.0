@@ -12,16 +12,15 @@ list or step (``17 */6 * * *``, ``17 0,6,12,18 * * *``), every day.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import timedelta
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict
+from typing import TYPE_CHECKING, Protocol, TypedDict, runtime_checkable
 
 from idleonwikibot.core.wiki.pacific import pacific_minute
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import (
-    TournamentShopHistoryRepo,
-)
+from idleonwikibot.repos._core.base import Repository
 
 if TYPE_CHECKING:
     from idleonwikibot.core.wiki.subject import Subject
@@ -83,6 +82,26 @@ def update_values(taken: Iterable[str], workflow: Path = WORKFLOW) -> ReadingSch
     }
 
 
-def tournament_shop_update(subject: Subject) -> ReadingSchedule:
-    """How often the Tournament shop's readings are taken and the newest one. A subject's ``update_values``."""
-    return update_values(one.taken for one in subject.source.repo(TournamentShopHistoryRepo).as_list)
+@runtime_checkable
+class Taken(Protocol):
+    """A reading, by the moment it was taken (ISO 8601 UTC)."""
+
+    @property
+    def taken(self) -> str: ...
+
+
+def readings_of[M: Model](history: type[Repository[M]]) -> Callable[[Subject], ReadingSchedule]:
+    """A subject's ``update_values`` for the readings ``history`` holds: how often they are taken and the newest.
+
+    Raises:
+        TypeError: A row of ``history`` names no moment it was taken.
+    """
+
+    def update(subject: Subject) -> ReadingSchedule:
+        rows: list[object] = list(subject.source.repo(history).as_list)
+        taken = [one.taken for one in rows if isinstance(one, Taken)]
+        if len(taken) != len(rows):
+            raise TypeError(f"{history.__name__}: a row names no moment it was taken")
+        return update_values(taken)
+
+    return update

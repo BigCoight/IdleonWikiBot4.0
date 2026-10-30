@@ -19,13 +19,13 @@ from idleonwikibot.models.overrides.wiki.bonus_systems import (
     BonusSystemsFile,
 )
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
+from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import Feeds
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.row_paths import cased as titled
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.plumbing.bonus_index.bonus_names import Feeds
 from idleonwikibot.subjects.all_systems.bonuses import Bonuses
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import place_label
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import bonus_names, listed_name

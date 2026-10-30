@@ -21,7 +21,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import pacific_date
-from idleonwikibot.core.wiki.schedule import tournament_shop_update
+from idleonwikibot.core.wiki.schedule import readings_of
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
@@ -135,7 +135,7 @@ class PetMart(Subject):
     def _no_rows(self) -> list[dict[str, Any]]:
         return []
 
-    update_values = tournament_shop_update
+    update_values = readings_of(TournamentShopHistoryRepo)
 
     @functools.cached_property
     def _days(self) -> dict[str, list[Offered]]:

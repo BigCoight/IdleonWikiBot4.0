@@ -19,7 +19,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
-from idleonwikibot.core.wiki.schedule import tournament_shop_update
+from idleonwikibot.core.wiki.schedule import readings_of
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
     TournamentRaidLineup,
@@ -50,6 +50,9 @@ from idleonwikibot.repos.plumbing.server.tournament_raid_repo import (
 from idleonwikibot.repos.plumbing.server.tournament_season_repo import (
     TournamentSeasonRepo,
     utc,
+)
+from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import (
+    TournamentShopHistoryRepo,
 )
 from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
 
@@ -133,7 +136,7 @@ class Tournament(Subject):
     def _no_rows(self) -> list[dict[str, Any]]:
         return []
 
-    update_values = tournament_shop_update
+    update_values = readings_of(TournamentShopHistoryRepo)
 
     def _name(self, companion_id: str | None, index: int) -> str:
         known = self.source.repo(CompanionRepo).get(companion_id) if companion_id else None
