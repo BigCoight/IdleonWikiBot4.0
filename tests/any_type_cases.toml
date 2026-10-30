@@ -1856,7 +1856,7 @@
 ["idleonwikibot/facts/world_5/the_caverns/fountain/fountain_fills.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_5/the_caverns/jar_collectibles/jar_collectible_pages.py"]
+["idleonwikibot/facts/world_5/the_caverns/jar_collectible_pages.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/facts/world_5/the_caverns/measurements/measurement_rules.py"]
@@ -1882,13 +1882,13 @@
 ["idleonwikibot/facts/world_5/the_caverns/the_bell/bell_method_odds.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_5/the_caverns/the_den/amp_debuffs.py"]
+["idleonwikibot/facts/world_5/the_caverns/amp_debuffs.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_5/the_caverns/the_harp/harp_rules.py"]
+["idleonwikibot/facts/world_5/the_caverns/harp_rules.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_5/the_caverns/the_lamp/lamp_wish_costs.py"]
+["idleonwikibot/facts/world_5/the_caverns/lamp_wish_costs.py"]
 "explicit-any" = 2
 
 ["idleonwikibot/facts/world_6/compass/compass_fills.py"]
@@ -2936,7 +2936,7 @@
 ["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade.py"]
+["idleonwikibot/models/world_5/the_caverns/cosmo_upgrade.py"]
 "explicit-any" = 1
 
 
@@ -2955,7 +2955,7 @@
 ["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_type.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/measurements/hole_measurement.py"]
+["idleonwikibot/models/world_5/the_caverns/hole_measurement.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/monuments/bravery_enemy.py"]
@@ -3011,7 +3011,7 @@
 ["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish_cost.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/the_well/well_sediment.py"]
+["idleonwikibot/models/world_5/the_caverns/well_sediment.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_slab/slab_item.py"]

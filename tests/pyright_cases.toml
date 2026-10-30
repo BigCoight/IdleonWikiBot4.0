@@ -1878,7 +1878,7 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/repos/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade_repo.py"]
+["idleonwikibot/repos/world_5/the_caverns/cosmo_upgrade_repo.py"]
 "reportUnknownArgumentType" = 4
 "reportUnknownVariableType" = 3
 
