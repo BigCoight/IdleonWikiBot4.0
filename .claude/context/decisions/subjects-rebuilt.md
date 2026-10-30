@@ -108,3 +108,9 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 
 - **A view's rows are its own data, never another repository's rows re-keyed.** `BonusRows` holds one `BonusName` per bonus (its told name, base, system, family, page), keyed by the bonus's key in `BonusEntryRepo`; the Bonuses page publishes `BonusEntryRepo` through `Keyed(key="name")`, so the told name keys the page. `BonusRows.under` is the bonus each listed name stands for (of two told apart to one name, the later). Why: main's views guard counts a view that lists a repository's rows again under new keys as a hand join and re-keyed rows; the names are what the view adds.
 - A worn item's words (its stats, numbers written) are `core/wiki/bonus_grants.py`'s, with a group's label; a view compares worn twins by the raw amounts. Why: a view writes no number.
+
+## The Bonuses' joins and pictures (the maintainer, 2026-10-31, from the review of a8aa82ccd)
+
+- **A Shown row only adds display columns; its joins are declared.** The bonus's told name, system, family and page come from a view that joins: `BonusEntryRepo`'s row with `BonusRows`' `BonusName` by the bonus key (a `Combined` with `Join`, the view as a source), published by `Keyed(key="name")`. `Shown` is typed (`Shown[BonusEntry]`, `Shown[StatList]`): no `row_as` casts. A stat's `groups` and `places` are row models, not `dict[str, Json]`; `vial_sprites()` leaves the row.
+- **The picture index is a view, not machinery.** `core/wiki/picture_index.py` moves to `views/`; a row's picture is joined from it as any other view's row. Why: it is wiki-side data several pages read, and core/wiki is machinery only.
+- **A page's own logic sits beside its subject.** `core/wiki/bonus_grants.py` leaves core/wiki: what one page reads goes beside `subjects/all_systems/bonuses.py`, what several read to `views/`. The subject imports through the place index and `declare as d`.
