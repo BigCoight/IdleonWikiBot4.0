@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import STUDY_RULES
-from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import StudyRow
+from idleonwikibot.models.world_5.the_caverns.bolaia_study import StudyRow
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced, PricedRepo

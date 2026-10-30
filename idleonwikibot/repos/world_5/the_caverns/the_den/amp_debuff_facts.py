@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_5.the_caverns.the_den.amp_debuffs import AMP_DEBUFFS
+from idleonwikibot.facts.world_5.the_caverns.amp_debuffs import AMP_DEBUFFS
 from idleonwikibot.models.world_5.the_caverns.the_den.amp_debuff import AmpDebuff
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

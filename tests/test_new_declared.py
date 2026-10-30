@@ -26,7 +26,7 @@ def test_a_price_is_written_as_its_declaration_alone() -> None:
 
 
 def test_a_price_in_another_page_input_names_it() -> None:
-    declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.gambit.gambit_rules:GAMBIT_RULES.GambitBonuses", GAMBIT))
+    declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.gambit_rules:GAMBIT_RULES.GambitBonuses", GAMBIT))
     assert 'over=GambitBonusRepo, input="gambitPoints")' in new_declared.repository_source(declared)
 
 

@@ -5,25 +5,23 @@ from __future__ import annotations
 from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
 from idleonwikibot.models._core.rule_price import RuleStep as RuleStep
 from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
-from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
+from idleonwikibot.models.world_5.the_caverns.bolaia_study import (
     BolaiaStudy as BolaiaStudy,
 )
-from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
-    StudyRow as StudyRow,
-)
+from idleonwikibot.models.world_5.the_caverns.bolaia_study import StudyRow as StudyRow
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding as HoleBuilding
 from idleonwikibot.models.world_5.the_caverns.building import Schematic as Schematic
 from idleonwikibot.models.world_5.the_caverns.building import (
     SchematicSlot as SchematicSlot,
 )
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry as CampEntry
-from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (
+from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import (
     CosmoUpgrade as CosmoUpgrade,
 )
-from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import (
+from idleonwikibot.models.world_5.the_caverns.cove_upgrade import (
     CoveUpgrade as CoveUpgrade,
 )
-from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import (
+from idleonwikibot.models.world_5.the_caverns.cove_upgrade import (
     CoveUpgradeRow as CoveUpgradeRow,
 )
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
@@ -35,11 +33,12 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill import (
     FountainUpgradeFill as FountainUpgradeFill,
 )
-from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import (
+from idleonwikibot.models.world_5.the_caverns.gambit_bonus import (
     GambitBonus as GambitBonus,
 )
-from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import (
-    GambitRow as GambitRow,
+from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitRow as GambitRow
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
+    HoleMeasurement as HoleMeasurement,
 )
 from idleonwikibot.models.world_5.the_caverns.hole_rules import HoleRules as HoleRules
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible_page import (
@@ -53,9 +52,6 @@ from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_type import (
 )
 from idleonwikibot.models.world_5.the_caverns.layered_cavern import (
     LayeredCavern as LayeredCavern,
-)
-from idleonwikibot.models.world_5.the_caverns.measurements.hole_measurement import (
-    HoleMeasurement as HoleMeasurement,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
     BraveryEnemy as BraveryEnemy,
@@ -111,7 +107,7 @@ from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import (
     LampWishCost as LampWishCost,
 )
-from idleonwikibot.models.world_5.the_caverns.the_well.well_sediment import (
+from idleonwikibot.models.world_5.the_caverns.well_sediment import (
     WellSediment as WellSediment,
 )
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
@@ -136,11 +132,11 @@ from idleonwikibot.repos.world_5.the_caverns.cavern_step_rules_repo import (
 from idleonwikibot.repos.world_5.the_caverns.cavern_step_rules_repo import (
     MonarchHpRepo as MonarchHpRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
+from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import (
     CosmoUpgradeRepo as CosmoUpgradeRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import Cove as Cove
-from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import (
+from idleonwikibot.repos.world_5.the_caverns.cove_upgrade_repo import Cove as Cove
+from idleonwikibot.repos.world_5.the_caverns.cove_upgrade_repo import (
     CoveUpgradeRepo as CoveUpgradeRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (

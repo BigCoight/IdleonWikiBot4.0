@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_5.the_caverns.the_well.well_sediment import WellSediment
+from idleonwikibot.models.world_5.the_caverns.well_sediment import WellSediment
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import GambitBonus
+from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitBonus
 from idleonwikibot.repos._core.across import Split
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place

@@ -16,6 +16,10 @@ A place's folder is ``places.folder`` in snake case (``World 5/The Caverns/The B
   importing it (models count repositories as importers); with none, in ``_core``
   under its path in the layer (``repos/<package>/base.py`` -> ``repos/_core/<package>/base.py``).
   A package none of whose modules is placed moves whole to ``_core``.
+- **No folder for one module**: a folder that would hold a single module (beside its ``__init__.py``, with no
+  sub-folder) is folded into its parent, the module keeping its name, in every layer; a fold that would meet a
+  module of the same name there is not made. :func:`plan` folds unless told not to; :func:`folds` lists the folds
+  still to make.
 """
 
 from __future__ import annotations
@@ -41,6 +45,8 @@ IMPORTERS = {"repos": ("repos",), "models": ("models", "repos"), "subjects": ("s
 #: The fact shapes library: it stays, but for the one-fact readers in ``SINGLE_USE``.
 SHAPES = "shapes"
 SINGLE_USE = "one"
+#: A place's generated index of its repositories (``library``): it stays in its system's folder.
+INDEX = "index.py"
 #: What a one-fact reader is named beside its fact: ``boss_rules`` -> ``boss_rules_reader``.
 READER = "_reader"
 
@@ -263,16 +269,43 @@ def _targets(root: Path, folder: dict[str, str]) -> dict[Path, Path]:
     return targets
 
 
-def plan(root: Path = PACKAGE_ROOT, area: str | None = None, layer: str | None = None) -> list[Move]:
+def folded(targets: dict[Path, Path], root: Path) -> dict[Path, Path]:
+    """``targets`` with each folder that would hold one module folded into its parent, deepest first, until
+    none is left; a layer's own folder is never folded away."""
+    found = dict(targets)
+    layers = {root / layer for layer in LAYERS}
+    while True:
+        held: dict[Path, list[Path]] = defaultdict(list)
+        for path, target in found.items():
+            held[target.parent].append(path)
+        nested = {folder.parent for folder in held}
+        lonely = [folder for folder, paths in held.items()
+                  if len(paths) == 1 and paths[0].name != INDEX and folder not in layers and folder not in nested]
+        taken = set(found.values())
+        moved = False
+        for folder in sorted(lonely, key=lambda one: -len(one.parts)):
+            path = held[folder][0]
+            target = folder.parent / found[path].name
+            if target not in taken:
+                found[path] = target
+                taken.add(target)
+                moved = True
+        if not moved:
+            return found
+
+
+def plan(root: Path = PACKAGE_ROOT, area: str | None = None, layer: str | None = None, fold: bool = True) -> list[Move]:
     """Every module or package not yet in its place, and where it goes; ``area`` keeps only
-    those bound for that area's folder (or ``_core``), ``layer`` those of one layer (``facts``).
+    those bound for that area's folder (or ``_core``), ``layer`` those of one layer (``facts``); without
+    ``fold``, the places as they are, no folder folded.
 
     Raises:
         PlanError: If two are bound for one path.
     """
     folder, _files_by_name, titles = _placed(root)
+    targets = _targets(root, folder)
     moves: list[Move] = []
-    for path, target in _targets(root, folder).items():
+    for path, target in (folded(targets, root) if fold else targets).items():
         old, new = path.relative_to(root.parent).as_posix(), target.relative_to(root.parent).as_posix()
         if old != new:
             place = target.parent.relative_to(root / target.relative_to(root).parts[0]).as_posix()
@@ -289,3 +322,22 @@ def plan(root: Path = PACKAGE_ROOT, area: str | None = None, layer: str | None =
     if layer is not None:
         moves = [one for one in moves if one.old.split("/")[1] == layer]
     return moves
+
+
+def folds(root: Path = PACKAGE_ROOT) -> list[Move]:
+    """The folds still to make: the moves folding adds to the places as they are."""
+    placed = {one.old for one in plan(root, fold=False)}
+    return [one for one in plan(root) if one.old not in placed]
+
+
+def one_module_folders(root: Path = PACKAGE_ROOT) -> list[Path]:
+    """Every folder of the layers holding a single module beside its ``__init__.py`` and no sub-folder (a
+    generated index aside): what :func:`folds` would fold, read from the tree at once."""
+    found: list[Path] = []
+    for layer in LAYERS:
+        for folder in sorted(one for one in (root / layer).rglob("*") if one.is_dir() and one.name != "__pycache__"):
+            modules = [one for one in folder.glob("*.py") if one.name not in {"__init__.py", INDEX}]
+            inner = [one for one in folder.iterdir() if one.is_dir() and one.name != "__pycache__"]
+            if len(modules) == 1 and not inner and not (folder / INDEX).exists():
+                found.append(folder)
+    return found

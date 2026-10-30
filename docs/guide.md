@@ -257,7 +257,11 @@ Puts every repository, model and subject module under its place in `places.toml`
 `repos/world_5/the_caverns/the_bell/`, the place's folder in snake case. A repository
 sits at its place, a model at the place of the repositories that make it, a subject
 at the place it declares; a module none of these place sits with the modules
-importing it, or in `_core`. Without `--apply` it lists the moves.
+importing it, or in `_core`. **A folder that would hold one module is folded into its
+parent** (beside its `__init__.py`, with no sub-folder; a place's generated `index.py`
+aside), so a place's folder exists only when it holds two modules or more; `health`
+counts the folders still to fold, and the count only falls. Without `--apply` it lists
+the moves.
 
 - `--area` -- only the moves into one area (`World 5`, `Items`, `_core`).
 - `--apply` -- move the files and rewrite every name of their paths: imports,

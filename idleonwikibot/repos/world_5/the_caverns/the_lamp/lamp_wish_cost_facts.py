@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_5.the_caverns.the_lamp.lamp_wish_costs import (
+from idleonwikibot.facts.world_5.the_caverns.lamp_wish_costs import (
     LAMP_WISH_COSTS,
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import LampWishCost

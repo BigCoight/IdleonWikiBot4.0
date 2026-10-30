@@ -84,4 +84,25 @@ def test_a_move_carries_the_file_its_package_and_its_importers(tmp_path: Path) -
 
 
 def test_every_module_sits_in_its_place() -> None:
-    assert [f"{one.old} -> {one.new}" for one in planning.plan()] == []
+    assert [f"{one.old} -> {one.new}" for one in planning.plan(fold=False)] == []
+
+
+def test_a_folder_of_one_module_is_folded_into_its_parent(tmp_path: Path) -> None:
+    layer = tmp_path / "repos"
+    lone, pair, index = layer / "w5/caverns/bell/bell.py", layer / "w5/caverns/cove/a.py", layer / "w5/caverns/index.py"
+    targets = {lone: lone, pair: pair, pair.with_name("b.py"): pair.with_name("b.py"), index: index,
+               layer / "w5/caverns/well/caverns.py": layer / "w5/caverns/well/caverns.py",
+               layer / "w5/caverns/caverns.py": layer / "w5/caverns/caverns.py"}
+    folded = planning.folded(targets, tmp_path)
+    assert folded[lone] == layer / "w5/caverns/bell.py"
+    assert folded[pair] == pair and folded[index] == index
+    # A fold that would meet a module of its name is not made.
+    assert folded[layer / "w5/caverns/well/caverns.py"] == layer / "w5/caverns/well/caverns.py"
+
+
+def test_the_count_of_one_module_folders_reads_the_tree(tmp_path: Path) -> None:
+    for name in ("repos/w5/caverns/bell/bell.py", "repos/w5/caverns/cove/a.py", "repos/w5/caverns/cove/b.py",
+                 "repos/w5/caverns/index.py", "repos/w5/caverns/x.py"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("", encoding="utf-8")
+    assert [one.relative_to(tmp_path).as_posix() for one in planning.one_module_folders(tmp_path)] == ["repos/w5/caverns/bell"]

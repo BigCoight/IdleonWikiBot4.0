@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_5.the_caverns.the_harp.harp_rules import (
+from idleonwikibot.facts.world_5.the_caverns.harp_rules import (
     HARP_RULES,
     HarpRulesRecord,
 )

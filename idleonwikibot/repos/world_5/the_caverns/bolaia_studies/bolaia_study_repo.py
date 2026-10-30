@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
+from idleonwikibot.models.world_5.the_caverns.bolaia_study import (
     BolaiaStudy,
 )
 from idleonwikibot.repos._core.across import Across

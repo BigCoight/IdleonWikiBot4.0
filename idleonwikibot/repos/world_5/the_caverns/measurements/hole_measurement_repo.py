@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.text import nth
 from idleonwikibot.models._core.plain_values import number_of, whole_of
-from idleonwikibot.models.world_5.the_caverns.measurements.hole_measurement import (
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
     HoleMeasurement,
 )
 from idleonwikibot.repos._core.base import Repository

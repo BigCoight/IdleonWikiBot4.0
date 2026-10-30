@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_5.the_caverns.gambit.gambit_rules import GAMBIT_RULES
-from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import GambitRow
+from idleonwikibot.facts.world_5.the_caverns.gambit_rules import GAMBIT_RULES
+from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitRow
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
