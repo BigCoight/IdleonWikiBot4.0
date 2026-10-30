@@ -6,13 +6,14 @@ GOAL: every subject is declarations over repositories, built on W114's machinery
 
 RULES: [`context/decisions/subject-pipeline.md`](../context/decisions/subject-pipeline.md) (the rules as they stand; frozen for this task); [`context/decisions/rule-environment-proof.md`](../context/decisions/rule-environment-proof.md) (the signed-off form: `Priced(FACT, "Rule", over=Repo)`, `Stepped(FACT, "Rule", shown=...)`, a rule run against its build through `GameRule.at`); [`standards/merge_review.md`](../standards/merge_review.md).
 
-**Branch from `main`.** Read `task-W113` (`.claude/handoff/W113.md` there) for what each table needs; never merge it, never copy its repositories. They are the "before".
+**A fresh start from `main`** (the maintainer, 2026-10-30), on W116's typed core: game sections only through declared sections (`Section`, `KeyedSection`, `GroupedSection`, `Entries`, `Single`; `docs/sections.md`, `new-repo --section`), overrides only through `override_file(Model)`, typed `Combined` rows, generic `Table`/`Values`/`Shown`, typed rule values (`GameRule.at`). Create a new branch from `main` (`task-W115b`, worktree `../wt-W115b`). `task-W115` and `.claude/handoff/W115-wip.patch` (in `../wt-W115`) are **reference only**: what each Caverns, Arcade and Bonuses table needs (rule, range, pending fact, page rows). Carry from them, one piece at a time with its test: the place indexes (`repos/<area>/<system>/index.py`), `from idleonwikibot.core.wiki import declare as d`, and the page-rows option. **Do not carry** any `Shown` row that computes (`MeasurementShown`, `AmplifierShown`, `MajikShown`), any hand formula, `isinstance`, dict read of a model, or hand-typed table: those were the reason for the restart. The twelve page ranges are classified as the rules page says (a game count read, a game cap a fact, only an endless progression a page option with its own reason).
 
 ## What may not happen (each is a failing check or a refused merge)
 
 - **No hand plumbing anywhere**: game code in a string, a rule fed by hand (`bindings=`, `extra=`, `answered(`), `round(`/`or ""`, `getattr`/`hasattr`, `Any`, `cast(`. Allowed only in `facts/`, the extractor, `core/logic/run_rule.py` and the number writer (`tests/test_banned_patterns.py`).
 - **No moving.** Counts are per file: a case that leaves one file and appears in another fails the guard. When the guard refuses something, the missing piece goes into the library with a test, and the case is deleted, never relocated.
 - **No list grows.** `tests/banned_pattern_cases.toml`, `tests/test_subject_shape.py`'s list, `ratchets.toml` (`subject_shortcuts`, `hand_rules`, `Any`) and the size list only fall. A new file is on none of them.
+- **The type checks**: mypy with `Any` refused and strict basedpyright (what Pylance sees) run on the staged files at every commit; a new file holds none of either.
 - **Never `--no-verify`.** The commit hook runs the guards on every commit.
 
 ## The work

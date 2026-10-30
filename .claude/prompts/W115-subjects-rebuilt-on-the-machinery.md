@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready**, a fresh session from `main`. Takes over W113 (paused, read-only "before"). |
+| **Status** | **Ready**, a **fresh session** from `main` after W116, on a new branch `task-W115b`; `task-W115` and its WIP patch are reference only. |
 
 **Why this model.** Opus: each pilot table needs a judgement on which declared kind it is (`Priced`, `Stepped`, `Join`, Combined, a plain repository), and a missing library piece has to be designed once for every later subject. The rollout repeats the pattern.
 
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W115 — Subjects rebuilt on the machinery
+TASK: W115 (fresh start, branch task-W115b) — Subjects rebuilt on the machinery
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W115-subjects-rebuilt-on-the-machinery.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -51,9 +51,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W115 main
+         git switch -c task-W115b main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W115 ../wt-W115 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W115b ../wt-W115b main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
