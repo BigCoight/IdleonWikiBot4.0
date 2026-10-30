@@ -1,4 +1,11 @@
-"""How often one launched Arcade ball wins each reward, from the ball's motion."""
+"""How often one launched Arcade ball wins each reward, from the ball's motion.
+
+**A port of the screen's code, not a rule run.** The ball is a frame-by-frame simulation (each frame's
+timer, the kick at each row, the walk down the rows to an edge), which the rule environment cannot run:
+its numbers (tick, turn chance, row timings, edges, the jackpot's gates) come from the ``arcade_ball`` fact,
+and the steps here retype the algorithm. ``tests/test_wiki_account_upgrades.py`` checks it against what
+the game shows: the panel's own chances, which the odds of rewards drawn in one bucket keep between them.
+"""
 
 from __future__ import annotations
 

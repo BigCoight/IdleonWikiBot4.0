@@ -18,7 +18,10 @@ from idleonwikibot.repos.account.guild_bonuses.guild_giftbox_facts import (
 )
 from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
-from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import (
+    ArcadeOddsRepo,
+    ArcadeOddsTotalRepo,
+)
 from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop
 from idleonwikibot.repos.world_2.weekly_battles.weekly_shop_pick_facts import (
     WeeklyShopPickFacts,
@@ -128,6 +131,23 @@ def test_arcade_odds_from_the_balls_motion(cut: Cut) -> None:
     assert 1 / odds["a4"] == pytest.approx(106, abs=1)
     # A portal is a ball, not a reward.
     assert not {"a0", "a1", "a2", "a3"} & set(odds)
+
+
+def test_arcade_odds_keep_the_panels_chances_within_a_bucket(cut: Cut) -> None:
+    """The ball's motion sets how often a bucket is reached; within one bucket, the rewards drawn there alone
+    come out per launch in the ratio of their chances, and each chance is the one the panel shows."""
+    build = cut()
+    totals = {one.reward: one.per_launch for one in ArcadeOddsTotalRepo.load(build).as_list}
+    rewards = [(bucket.tier, one) for bucket in ArcadeBucketRepo.load(build).as_list for one in bucket.rewards]
+    once = {one.reward for _, one in rewards if sum(other.reward == one.reward for _, other in rewards) == 1}
+    checked = 0
+    for tier in {tier for tier, _ in rewards}:
+        own = [one for at, one in rewards if at == tier and one.reward in once and one.reward in totals and one.panel_agrees]
+        for first, other in zip(own, own[1:], strict=False):
+            assert totals[first.reward] / totals[other.reward] == pytest.approx(first.chance / other.chance, rel=1e-9), (
+                tier, first.reward, other.reward)
+            checked += 1
+    assert checked > 5, "too few buckets draw two rewards of their own that the panel shows"
 
 
 def test_the_guild_giftbox_rolls(cut: Cut) -> None:
