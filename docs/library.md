@@ -161,6 +161,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `numbers_of` (`models._core.plain_values`): Each of ``values`` as :func:`number_of` reads it
 - `wholes_of` (`models._core.plain_values`): Each of ``values`` as :func:`whole_of` reads it
 - class `Group` (`models._core.group`): A group of rows, as :class:`~idleonwikibot.repos._core.declared_sections.GroupedSection` reads it
+- `group_row` (`models._core.group`): One ``model`` row of a grouping: ``value`` under ``by`` and its ``rows`` under ``into``, as the model types them
 
 ## Overrides
 

@@ -59,6 +59,7 @@ from idleonwikibot.models._core.field_reads import (
 )
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.override_joins import JoinOverride, named_in
 from idleonwikibot.repos._core.version import Version
 
 
@@ -82,6 +83,8 @@ class Join:
     rename: Mapping[str, str] = field(default_factory=dict)
     #: The field the source's row is held under whole, in place of its fields one by one.
     into: str | None = None
+    #: Whether every primary row has a source row: one without is a problem.
+    required: bool = False
 
     def fields(self) -> tuple[str, ...]:
         """The source model's fields the combined row takes, under their source names; none where it is held whole."""
@@ -92,7 +95,7 @@ class Join:
 
     def named(self, name: str) -> str:
         """``name``'s field in the combined row."""
-        return self.rename.get(name, name)
+        return named_in(self.rename, name)
 
     def matched[T](self, rows: Mapping[str, T], read: Callable[[T, str], object], primary: list[str | None]) -> dict[str, str]:
         """The source key of each of ``rows``, under the primary's key it joins.
@@ -140,6 +143,8 @@ class AnyCombined(AnyRepository):
     primary: ClassVar[type[AnyRepository]]
     #: The sources joined onto it.
     joins: ClassVar[tuple[Join, ...]] = ()
+    #: The override tables joined onto it, each with its claim.
+    overrides: ClassVar[tuple[JoinOverride, ...]] = ()
 
     def __init__(self, version: Version) -> None:
         super().__init__(version)
@@ -239,14 +244,27 @@ class Combined[R: Model](Repository[R], AnyCombined):
                 **({self.primary: key} if key is not None else {}),
                 **{one.source: rows[key] for one, rows in zip(self.joins, joined, strict=True) if key is not None and key in rows},
             }
+        if self.overrides:
+            self._override()
+
+    def _override(self) -> None:
+        """Each joined row with its override rows' fields, the override files' claims reported."""
+        keyed = list(self._by_key.items())
+        overridden = [one.matched(keyed) for one in self.overrides]
+        for one in (one for _, breaks in overridden for one in breaks):
+            self.version.problem(f"{type(self).__name__}: {one}")
+        for key, row in keyed:
+            joined = {named_in(one.rename, name): (rows.get(key), name)
+                      for one, (rows, _) in zip(self.overrides, overridden, strict=True) for name in one.fields}
+            made = self.row().model_validate(JoinedParts(row, joined, {}), from_attributes=True)
+            self._parts[id(made)] = self._parts.pop(id(row))
+            self._items[self._items.index(row)] = made
+            self._by_key[key] = made
 
     @classmethod
     def row(cls) -> type[R]:
-        """The row model ``Combined[R]`` names, typed as the rows are.
-
-        The class read it from its base and checked it when it was made (:func:`row_faults`); the
-        type checker cannot follow a class read from a base, so this states what the check found.
-        """
+        """The row model ``Combined[R]`` names, typed as the rows are: the class checked it when made
+        (:func:`row_faults`), which the type checker cannot follow through a base."""
         return typing.cast("type[R]", cls.model_class())
 
     def part[S: Model](self, row: R, source: type[Repository[S]]) -> S | None:
@@ -271,6 +289,8 @@ class Combined[R: Model](Repository[R], AnyCombined):
         for key in rows:
             if key.startswith("?"):
                 self.version.problem(f"{name}: {one.source.__name__} row {key[1:]!r} matches no {self.primary.__name__} row")
+        for key in (key for key in order if one.required and key is not None and key not in rows):
+            self.version.problem(f"{name}: {self.primary.__name__} row {key!r} has no {one.source.__name__} row")
         return rows
 
 
@@ -300,6 +320,14 @@ def row_faults(combined: type[AnyCombined]) -> list[str]:
             given = row.declared(key) & set(wanted)
             if said != given:
                 faults.append(f"{row.__name__} {key}s {sorted(given)} of {one.source.__name__}'s fields, which {key}s {sorted(said)}")
+    for joined in combined.overrides:
+        for name in joined.fields:
+            target = named_in(joined.rename, name)
+            if target in held:
+                faults.append(f"{joined.file.stem} holds {target}, which {held[target]} also holds")
+            held[target] = joined.file.stem
+            if target not in row.model_fields or not defaults_to_none(row.model_fields[target]):
+                faults.append(f"{row.__name__} lacks {joined.file.stem}'s field {target} (| None = None)")
     return faults
 
 

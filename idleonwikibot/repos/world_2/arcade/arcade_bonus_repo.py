@@ -15,7 +15,4 @@ class ArcadeBonusRepo(Repository[ArcadeBonus]):
     never_shown = (
         NeverShown("effect", "+{% who knows", "the game's placeholder for a bonus it has not given a name or a picture yet"),
     )
-
-    def build(self) -> None:
-        for index, row in self.rows.items():
-            self.add(f"Bonus {index}", row)
+    row_key = "Bonus {position}"

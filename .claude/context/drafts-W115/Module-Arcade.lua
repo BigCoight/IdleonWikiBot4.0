@@ -232,15 +232,29 @@ end
 -- The levels past the gold balls: the price of reaching each, in its own
 -- currency, and what a bonus is multiplied by there. The cards' Cost to Max
 -- is the gold balls alone.
+-- A curve's value at a level, for each kind the bonuses publish (Module:PerLevel's kinds).
+local function curveAt(curve, level)
+    if curve == nil then return nil end
+    if curve.kind == 'add' then return (curve.per or 0) * level end
+    if curve.kind == 'decay' then return (curve.x1 or 0) * level / ((curve.x2 or 0) + level) end
+    if curve.kind == 'intervalAdd' then return (curve.x1 or 0) + math.floor(level / curve.x2) end
+    return nil
+end
+
 function p.beyond(frame)
     local rows = {}
     local first
+    -- The data gives the first bonus's value at each level: over its curve there, the step's multiplier.
+    local bonus
+    for _, one in ipairs(T.rows('Arcade', 'bonuses') or {}) do
+        if one.order == 1 then bonus = one end
+    end
     for _, one in ipairs(T.rows('Arcade', 'beyond')) do
         first = first or one.level
         rows[#rows + 1] = { key = tostring(one.level), cells = {
             level = T.amount(one.level),
             price = T.amount(one.price) .. 'x ' .. tostring(one.currency),
-            bonus = T.amount(one.multiplier) .. 'x',
+            bonus = T.amount(one.value / (curveAt(bonus and bonus.curve, one.level) or one.value)) .. 'x',
         } }
     end
     if first == nil then return '' end

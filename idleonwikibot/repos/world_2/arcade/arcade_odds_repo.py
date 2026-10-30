@@ -115,7 +115,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
             tiers.setdefault(int(one.tier), []).append(one)
         size = max(tiers) + 1
         grant = self.grants.by_key
-        gates = {gate: dropped(ball, gate) for gate in range(size)}
+        gates = [dropped(ball, gate) for gate in range(size)]
         spawn = [[0.0] * size for _ in range(size)]
         for tier, rewards in tiers.items():
             for one in rewards:

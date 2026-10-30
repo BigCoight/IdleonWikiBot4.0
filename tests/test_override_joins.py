@@ -1,0 +1,77 @@
+"""Declared rows keyed by a pattern, grouped by a field, and joined to an override table with its claim."""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.types import Count
+from idleonwikibot.models.overrides.names.arcade_buckets import ArcadeBucketsFile
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.declared_sections import GroupedSection
+from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.override_joins import JoinOverride
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.repository_rows import row_key
+from idleonwikibot.repos._core.version import Version
+
+
+class MakesBuild(Protocol):
+    """``tmp_build``: a throwaway build of the sections named."""
+
+    def __call__(self, **sections: Json) -> Version: ...
+
+
+class Prize(Model):
+    tier: Count
+    id: str = column(0)
+
+    class Meta:
+        width = 1
+
+
+class Bucket(Model):
+    tier: Count
+    prizes: list[Prize]
+
+
+class NamedBucket(Bucket):
+    name: str | None = None
+
+
+class PrizeRepo(Repository[Prize]):
+    tiers = GroupedSection(Prize, "ArcadeRewardPossibilities", group="tier")
+    place = Place("Arcade")
+    row_key = "{tier}:{id}"
+
+
+class BucketGroups(GroupedRepo[Bucket]):
+    place = Place("Arcade")
+    grouped = Grouped(PrizeRepo, by="tier", into="prizes")
+
+
+class Buckets(Combined[NamedBucket]):
+    primary = BucketGroups
+    overrides = (JoinOverride(ArcadeBucketsFile, "bucket", by="tier", fields=("name",)),)
+
+
+def test_a_row_key_pattern_reads_the_rows_fields_and_its_position() -> None:
+    prize = Prize(tier=3, id="a19")
+    assert (row_key("{tier}:{id}", 0, prize), row_key("Prize {position}", 7, prize), row_key("id", 0, prize)) == (
+        "3:a19", "Prize 7", "a19")
+
+
+def test_grouped_rows_hold_their_field_and_the_override_names_each_group(tmp_build: MakesBuild) -> None:
+    version = tmp_build(ArcadeRewardPossibilities=[[["a0"], ["a7"]], [["a1"]]])
+    loader = Loader(version)
+    assert [key for key, _ in loader.get(PrizeRepo).items()] == ["0:a0", "0:a7", "1:a1"]
+    buckets = loader.get(Buckets).as_list
+    assert [(one.tier, [prize.id for prize in one.prizes]) for one in buckets] == [(0, ["a0", "a7"]), (1, ["a1"])]
+    assert all(one.name for one in buckets)
+    # The names file names seven buckets; this build holds two: the claim reports each it lacks.
+    problems = [one for held in version.problems_by_repository().values() for one in held]
+    assert any("names no row of this build" in one for one in problems), problems

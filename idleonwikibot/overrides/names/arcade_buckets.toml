@@ -1,4 +1,4 @@
-# CHECKED BY: `ArcadeBucketDrawRepo` on every run: each name is a bucket tier the build's panel draws, and each tier is named.
+# CHECKED BY: `ArcadeBucketRepo` on every run (its `JoinOverride`): each name is a bucket tier the build's code draws, and each tier is named.
 #
 # The Arcade's buckets, by tier, as the wiki names them.
 #

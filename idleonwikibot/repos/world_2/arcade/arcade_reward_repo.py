@@ -19,9 +19,5 @@ class ArcadeRewardRepo(Repository[ArcadeReward]):
 
     tiers = GroupedSection(ArcadeReward, "ArcadeRewardPossibilities", group="tier")
     place = Place("Arcade")
-
-    def build(self) -> None:
-        for tier in self.tiers:
-            for reward in tier.rows.values():
-                self.add(f"{tier.position}:{reward.id}", reward)
+    row_key = "{tier}:{id}"
 

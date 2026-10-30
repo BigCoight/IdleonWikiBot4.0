@@ -8,6 +8,7 @@ from typing import ClassVar, Self
 from pydantic import BaseModel, ConfigDict
 
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.field_reads import own_attributes
 
 
 class OverrideRow(BaseModel):
@@ -42,4 +43,15 @@ class OverrideFile(OverrideRow):
             pydantic.ValidationError: If a table or row does not fit.
         """
         return cls.model_validate(document)
+
+    def table(self, name: str) -> list[OverrideRow]:
+        """The file's table ``name``, its rows in the file's order.
+
+        Raises:
+            KeyError: If the file holds no table of rows by that name.
+        """
+        held = own_attributes(self).get(name)
+        if not isinstance(held, list) or not all(isinstance(one, OverrideRow) for one in held):
+            raise KeyError(f"{self.stem} holds no table of rows named {name!r}")
+        return [one for one in held if isinstance(one, OverrideRow)]
 

@@ -19,6 +19,8 @@ class ArcadeBucketReward(Model):
     and what it hands out (items, account slots, currencies, gems, money, a placed picture or a
     portal)."""
 
+    #: The bucket that draws it: what the bucket's rows are grouped by.
+    tier: Count
     id: str
     #: The number of the reward's picture on the wiki.
     picture: Count
@@ -42,11 +44,16 @@ class ArcadeBucket(Model):
     """One bucket's rewards."""
 
     tier: Count
-    name: str | None
     rewards: list[ArcadeBucketReward]
 
     class Meta:
         match_on = "tier"
 
     def render(self) -> str:
-        return f"{self.tier} {self.name}: {len(self.rewards)} rewards"
+        return f"{self.tier}: {len(self.rewards)} rewards"
+
+
+class ArcadeBucketRow(ArcadeBucket):
+    """A bucket with its name (``overrides/names/arcade_buckets.toml``): the game names none."""
+
+    name: str | None = None

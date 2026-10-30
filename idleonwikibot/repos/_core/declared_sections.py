@@ -96,7 +96,7 @@ class _Declared[M: Model]:
     def __set_name__(self, owner: type, attribute: str) -> None:
         self.attribute = attribute
         _DECLARED.setdefault(owner, []).append((self.name, self.optional))
-        if isinstance(self, (Section, KeyedSection)):
+        if isinstance(self, (Section, KeyedSection, GroupedSection)):
             _ROW_SECTIONS.setdefault(owner, []).append(self)
 
     @property
@@ -248,6 +248,11 @@ class GroupedSection[M: Model](_Declared[M]):
                 found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"))))
         self._read[instance] = found
         return found
+
+    def rows_for(self, reads: Reads) -> Mapping[str, M]:
+        """Every group's rows in order, each under ``<group>:<position in it>``: a row key's pattern names the
+        group by its declared field."""
+        return {f"{group.position}:{index}": row for group in self.__get__(reads, type(reads)) for index, row in group.rows.items()}
 
     def _rows(self, version: Version, at: int, raws: list[Json]) -> dict[int, M]:
         """Group ``at``'s rows, each with its position and the group's where declared."""

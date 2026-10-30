@@ -264,8 +264,8 @@ def _repo() -> ItemSourceRepo:
     repo.arcade_grants = _Rows(  # type: ignore[assignment]
         {"a10": SimpleNamespace(items=[SimpleNamespace(item="Timecandy1", qty=1)])}
     )
-    repo.arcade_draws = _Rows(  # type: ignore[assignment]
-        {"1:a10": SimpleNamespace(reward="a10", bucket="Copper")}
+    repo.arcade_buckets = _Rows(  # type: ignore[assignment]
+        {"1": SimpleNamespace(tier=1, name="Copper", rewards=[SimpleNamespace(id="a10")])}
     )
     repo.crossover = _Rows(  # type: ignore[assignment]
         {

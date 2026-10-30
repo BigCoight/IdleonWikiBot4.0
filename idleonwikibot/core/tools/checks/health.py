@@ -145,7 +145,7 @@ def known_failures() -> int:
 
 
 #: The shortcut ratchets' names, in the order :func:`shortcuts.totals` gives them.
-SHORTCUT_ROWS = ("subject shortcuts", "repositories running a rule by hand")
+SHORTCUT_ROWS = ("subject shortcuts", "repository shortcuts")
 
 
 def held_rows() -> list[Row]:

@@ -39,6 +39,9 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
+from idleonwikibot.repos.world_2.arcade.arcade_level_step_repo import (
+    ArcadeLevelCounterRepo,
+)
 from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
 
 
@@ -116,6 +119,10 @@ def table_claims(version: Version) -> list[str]:
     for insert in override_file(DropInsertsFile).insert:
         if items.get(insert.item) is None:
             out.append(f"drop_inserts: {insert.item} (into {insert.table or insert.monster}) is not an item of the build")
+    counters = {one.counter for one in source.repo(ArcadeLevelCounterRepo).as_list}
+    for counted in override_file(ArcadeCurrenciesFile).currency:
+        if counted.counter in counters and counted.currency.item is not None and items.get(counted.currency.item) is None:
+            out.append(f"arcade_currencies: counter {counted.counter} names {counted.currency.item}, not an item of the build")
     for dice in override_file(FlurboKeychainsFile).dice:
         if items.get(dice.item) is None:
             out.append(f"flurbo_keychains: {dice.item} is not an item of the build")
