@@ -13,6 +13,8 @@ There is no third layer. `views/` is gone.
 
 **No folder for one module** (the maintainer, 2026-10-31): a place's folder holding a single module (beside `__init__.py`, with no sub-folders) is folded into its parent, in every layer (`models/`, `repos/`, `subjects/`, `facts/`). `move-places` and the module-at-its-place check apply the rule, so a place's folder exists only when it holds two modules or more.
 
+**No wiki below subjects** (the maintainer, 2026-10-31): models, repositories and facts hold the game only. A wiki name, picture number, template, page or the wiki's reading of a value belongs to the subject (or a wiki override a subject reads), never to a model, repository or fact, in code or in docstrings. The banned pattern "wiki below subjects" holds today's cases per file, only falling.
+
 ## A subject
 
 A subject file holds only:

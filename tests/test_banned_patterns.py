@@ -141,6 +141,14 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "`override_file(<File>)` (repos/_core/overrides/files.py) with the file's model from `models/overrides/`: "
         "its tables typed and checked against the file",
     ),
+    (
+        "wiki below subjects",
+        r"(?i)(?<![a-z_])wiki(?!bot)",
+        ("core/", "subjects/", "overrides/", "reports/", "__init__.py", "__main__.py", "paths.py"),
+        "models, repositories and facts hold the game only: a wiki name, picture, template or page is the subject's "
+        "or a wiki override's that a subject reads (the maintainer, 2026-10-31), never a model's, a repository's or a fact's, "
+        "in code or in docstrings",
+    ),
 )
 
 #: The files that still hold a banned pattern, with how many times (`banned_pattern_cases.toml`). Only shrinks.
