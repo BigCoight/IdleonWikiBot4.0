@@ -42,6 +42,7 @@ A subject never holds, and the shape check fails on:
 - **Keys.** The pilots (Arcade, Bonuses, the Caverns) publish their repositories' keys; each module follows in one sandboxed edit with a go, module before data. Every other subject keeps its data page byte-identical through `names={...}` on its `Table`; its module moves to the repository's keys later.
 - **Optional means the game has no value.** A value the page needs is a declared requirement (`page`, `row`, `warn`), never a `None` or `""` carried to the page. A failed requirement does what it declares, listed at the top of a dry run and of `update`'s summary.
 - **Typed.** No `Any` in a row; a curve is a typed curve model, never `dict[str, Any]`.
+- **Units are explicit.** A value's unit is its type (a percent, a fraction, seconds, a multiplier); a conversion happens only through a named, documented conversion on the unit type (`Chance.from_percent`), never a raw `/ 100`, `* 100`, `/ 60` in a repository, model or subject (the maintainer, 2026-10-31).
 - **Numbers.** The writer normalises (whole or float, never an exponent); the module chooses `{{Numdisplay}}` and the rest. The screen's own rounding is `shown=` on the rule.
 - **No wiki words below subjects.** A repository yields `ItemId`; the subject's writer turns it into a page and name.
 

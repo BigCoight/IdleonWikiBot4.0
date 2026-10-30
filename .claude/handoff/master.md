@@ -60,3 +60,5 @@ Paste into a fresh session (Opus, `/effort high`):
 ```
 You are the master (wiki agent) for IdleonWikiBot 4.0, taking over. Main checkout C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch main). Read .claude/handoff/master.md first, then CLAUDE.md, .claude/standards/merge_review.md and the two decision files it names. Check git status, the worktrees and branches, and the board; ask the running workers (W102, W107, W108) for their state only if their branches don't say. Reply with a short status and wait for the maintainer.
 ```
+
+- **The `guards` GitHub workflow runs by hand only** (2026-10-31: it failed on every push and mailed the maintainer). Turn `push:`/`pull_request:` back on in `.github/workflows/guards.yml` once a manual run on main is green; the commit hook runs the same checks meanwhile.
