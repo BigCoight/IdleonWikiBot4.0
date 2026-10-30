@@ -1,0 +1,16 @@
+"""Majiks: each Cosmo upgrade with what its level gives (``CosmoBonusQTY``)."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world_5.the_caverns.cavern_rules import MAJIK_RULES
+from idleonwikibot.models.world_5.the_caverns.majik import MajikRow
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import CosmoUpgradeRepo
+
+
+class Majik(Combined[MajikRow]):
+    """`CosmoUpgradeRepo`'s upgrades with ``CosmoBonusQTY`` by level as ``bonus``."""
+
+    primary = CosmoUpgradeRepo
+    joins = (Join(Priced(MAJIK_RULES, "CosmoBonusQTY", over=CosmoUpgradeRepo, args=("group", "index")), into="bonus"),)

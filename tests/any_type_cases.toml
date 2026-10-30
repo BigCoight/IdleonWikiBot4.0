@@ -1310,10 +1310,7 @@
 "misc" = 32
 
 ["idleonwikibot/core/wiki/rule_pricing.py"]
-"misc" = 4
-
-["idleonwikibot/core/wiki/rule_terms.py"]
-"misc" = 9
+"misc" = 1
 
 
 ["idleonwikibot/core/wiki/sandbox.py"]
@@ -2936,9 +2933,6 @@
 ["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/cosmo_upgrade.py"]
-"explicit-any" = 1
-
 
 
 ["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
@@ -2998,18 +2992,9 @@
 ["idleonwikibot/models/world_5/the_caverns/the_den/amp_debuff.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/the_den/den_amplifier.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_5/the_caverns/the_harp/harp.py"]
 "explicit-any" = 1
 
-
-["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish_cost.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/well_sediment.py"]
 "explicit-any" = 1
@@ -3721,9 +3706,6 @@
 
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
-"misc" = 11
-
-["idleonwikibot/repos/world_5/the_caverns/the_den/den_amplifier_repo.py"]
 "misc" = 11
 
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]

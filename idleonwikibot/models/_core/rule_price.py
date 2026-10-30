@@ -18,6 +18,9 @@ class RulePrice(Model):
     arguments: list[float | str]
     #: The page's input the formula is written in (``L``, ``gambitPoints``).
     input: str
+    #: The name the formula writes that input as, where it is not its own: a row's own count the rule reads at
+    #: a second slot (Infinite Resources' ``Holes[21][7]``) is still the row's ``L``.
+    named: str | None = None
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"
@@ -70,3 +73,13 @@ class RuleTested(Model):
 
     def render(self) -> str:
         return f"{self.level}: {self.value:g}"
+
+
+class RuleAnswers(Model):
+    """A rule's answers that move with one row's save slot (``Answered``), each written in the page input that
+    moves it: a Lamp wish's bonuses."""
+
+    answers: list[RulePrice]
+
+    def render(self) -> str:
+        return ", ".join(one.render() for one in self.answers)

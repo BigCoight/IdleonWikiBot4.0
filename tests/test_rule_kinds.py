@@ -1,5 +1,6 @@
-"""The declared kinds that run a rule over levels: summed up to a row's bound, and at each level the
-code tests on its own. The bundle is a few lines written for the test, in the minifier's spelling."""
+"""The declared kinds that run a rule over levels: summed up to a row's bound, at each level the code tests on
+its own, and every pair of arguments a rule answers on the row whose slot it reads. The bundle is a few lines
+written for the test, in the minifier's spelling."""
 
 from __future__ import annotations
 
@@ -11,11 +12,13 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.facts._core.rules import RuleCalls
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRules
 from idleonwikibot.models._core.rule_price import RuleTested
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared import Answered, AnsweredRepo
 from idleonwikibot.repos._core.levelled import (
     At,
     AtRepo,
@@ -26,17 +29,21 @@ from idleonwikibot.repos._core.levelled import (
 )
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_runs import environment
 from idleonwikibot.repos._core.version import Version
 
 BUNDLE = b"""
 var Q={};
 Q._customBlock_Shop=function(e,t,i){return "Cost"==e?100==a.engine.getGameAttribute("Up")[0|t]?7:Math.round(Math.max(.6,1-k._customBlock_StampBonusOfTypeX("Ballz")/100)*(t+1)*(c.asNumber(a.engine.getGameAttribute("Up")[0|t])+1)):0};
+Q._customBlock_Lamp=function(e,t,i){return "Bonus"==e?99==t?25*c.asNumber(a.engine.getGameAttribute("Up")[1][7]):(a.engine.getGameAttribute("DNSM").h.T="25,10;15,40",c.asNumber((""+(""+h.string(a.engine.getGameAttribute("DNSM").h.T)).split(";")[0|t]).split(",")[0|i])*c.asNumber(a.engine.getGameAttribute("Up")[1][0|Math.min(11,Math.round(4+2*t))])):0};
 Q.load=function(){395>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAttributes.h.DoOnceREAL=395.1)};
 """
 
 SHOP = rules_fact("test_level_shop", "Shop", ("Cost",), "the test's shop",
                   page_inputs={"Cost": {"L": "Up[t]", "stamp": 'StampBonusOfTypeX("Ballz")'}}, place=Place("Rules"))
-CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP,)), gives=RuleCalls, place=Place("Rules"))
+LAMP = rules_fact("test_lamp", "Lamp", ("Bonus",), "the test's wishes",
+                  page_inputs={"Bonus": {"L": "Up[1][Math.min(11,Math.round(4+2*t))]", "infinite": "Up[1][7]"}}, place=Place("Rules"))
+CALLS = Fact(name=RULE_CALLS.name, at=WHOLE_FILE, about="the test's calls", read=CalledRules(lambda: (SHOP, LAMP)), gives=RuleCalls, place=Place("Rules"))
 
 
 class MakesBuild(Protocol):
@@ -46,7 +53,7 @@ class MakesBuild(Protocol):
 
 
 def _facts() -> dict[str, Json]:
-    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, ONE_TIME_UPDATES, CALLS)))
+    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, LAMP, ONE_TIME_UPDATES, CALLS)))
     assert not failed, failed
     return got
 
@@ -76,6 +83,21 @@ class ShopAtRepo(AtRepo):
     at_level = At(SHOP, "Cost", over=ShopRows, at="value", args=("level",), page={"stamp": 50})
 
 
+class Wishes(Repository[RuleTested]):
+    """Eight wishes, each made count at ``Up[1][<its level>]``."""
+
+    place = Place("Arcade")
+
+    def build(self) -> None:
+        for index in range(8):
+            self.add(str(index), RuleTested(level=index, value=0))
+
+
+class WishBonusRepo(AnsweredRepo):
+    place = Place("Arcade")
+    answered = Answered(LAMP, "Bonus", over=Wishes, slot_by="level")
+
+
 class ShopStepRepo(TestedRepo):
     place = Place("Arcade")
     tested = Tested(SHOP, "Cost", arguments=(0,), offset=1)
@@ -98,3 +120,17 @@ def test_a_rule_runs_on_each_row_at_the_level_the_row_holds(tmp_build: MakesBuil
     version = tmp_build(_customblocks=_facts())
     # Level 3 with the stamp past its floor: 0.6 of (t + 1) * 4, rounded.
     assert [(one.level, one.value) for one in Loader(version).get(ShopAtRepo).as_list] == [(3, 2), (3, 5)]
+
+
+def test_a_rule_answers_each_pair_until_it_refuses_on_the_row_whose_slot_it_reads(tmp_build: MakesBuild) -> None:
+    version = tmp_build(_customblocks=_facts())
+    repo = Loader(version).get(WishBonusRepo)
+    found = {key: [(one.arguments, one.input, one.named) for one in row.answers] for key, row in repo.items()}
+    # Group t is wish 4 + 2t, each bonus in its count; the branch the code tests (99) reads wish 7 by its own slot.
+    assert found == {"4": [([0, 0], "L", None), ([0, 1], "L", None)], "6": [([1, 0], "L", None), ([1, 1], "L", None)],
+                     "7": [([99, 0], "infinite", "L")]}
+    rule, built = repo.rule(LAMP, "Bonus"), environment(repo)
+    assert rule is not None
+    # The table's text the rule parks on a scratch map is held as text; the second input is written as the row's L.
+    assert [priced(rule, [1, 1], built).formula, priced(rule, [99, 0], built, "infinite", "L").formula] == ["40 * L", "25 * L"]
+    assert not version.problems_by_repository()

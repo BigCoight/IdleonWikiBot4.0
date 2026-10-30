@@ -53,7 +53,12 @@ DEN_RULES = rules_fact(
 )
 
 BUFF_CAVERN_RULES = rules_fact(
-    "buff_cavern_rules", "Holes", ("HarpNewNote_Cost", "JarNewJar_Cost", "LampWishCost"),
+    "buff_cavern_rules", "Holes", ("HarpNewNote_Cost", "JarNewJar_Cost", "LampWishCost", "LampBonuses"),
     "the buff caverns' growing costs: the harp's next note, the next jar, and each wish's next wish",
+    page_inputs={"LampBonuses": {"L": "Holes[21][Math.min(11,Math.round(4+2*t))]", "infinite": "Holes[21][7]"}},
     place=Place("The Caverns"),
 )
+
+MAJIK_RULES = rules_fact("majik_rules", "Holes", ("CosmoBonusQTY",), "what each majik's level gives",
+                         page_inputs={"CosmoBonusQTY": {"L": "Holes[Math.round(4+t)][i]"}},
+                         place=Place("The Caverns"))

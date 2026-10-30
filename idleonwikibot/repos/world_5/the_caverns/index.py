@@ -53,6 +53,7 @@ from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_type import (
 from idleonwikibot.models.world_5.the_caverns.layered_cavern import (
     LayeredCavern as LayeredCavern,
 )
+from idleonwikibot.models.world_5.the_caverns.majik import MajikRow as MajikRow
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
     BraveryEnemy as BraveryEnemy,
 )
@@ -95,6 +96,9 @@ from idleonwikibot.models.world_5.the_caverns.the_den.amp_debuff import (
     AmpDebuff as AmpDebuff,
 )
 from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import (
+    AmplifierRow as AmplifierRow,
+)
+from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import (
     DenAmplifier as DenAmplifier,
 )
 from idleonwikibot.models.world_5.the_caverns.the_harp.harp import HarpNote as HarpNote
@@ -103,6 +107,9 @@ from idleonwikibot.models.world_5.the_caverns.the_harp.harp_string import (
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
     LampWish as LampWish,
+)
+from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
+    LampWishRow as LampWishRow,
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import (
     LampWishCost as LampWishCost,
@@ -191,6 +198,7 @@ from idleonwikibot.repos.world_5.the_caverns.layered_cavern_repo import (
 from idleonwikibot.repos.world_5.the_caverns.layered_cavern_repo import (
     LayerResourceRepo as LayerResourceRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.majiks import Majik as Majik
 from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
     HoleMeasurementRepo as HoleMeasurementRepo,
 )
@@ -260,6 +268,12 @@ from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
 from idleonwikibot.repos.world_5.the_caverns.the_den.amp_debuff_facts import (
     AmpDebuffFacts as AmpDebuffFacts,
 )
+from idleonwikibot.repos.world_5.the_caverns.the_den.amplifiers import (
+    Amplifier as Amplifier,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_den.amplifiers import (
+    AmpMultiRepo as AmpMultiRepo,
+)
 from idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo import (
     DenAmplifierRepo as DenAmplifierRepo,
 )
@@ -275,10 +289,14 @@ from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_rules_record_facts im
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_string_repo import (
     HarpStringRepo as HarpStringRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_cost_facts import (
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_costs import (
     LampWishCostFacts as LampWishCostFacts,
 )
-from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_repo import (
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_costs import (
+    LampWishCostStepRepo as LampWishCostStepRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wishes import Lamp as Lamp
+from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wishes import (
     LampWishRepo as LampWishRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.the_well.well_opal_cost_repo import (

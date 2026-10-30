@@ -21,16 +21,18 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 from typing import ClassVar, Literal, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import Environment
 from idleonwikibot.core.logic.rule_math import MATH
-from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.logic.run_rule import RuleRefused, exact_levels
 from idleonwikibot.facts._core.rules import GameRule, RuleBranch, Rules
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.rule_price import RulePrice, RuleStep
+from idleonwikibot.models._core.rule_price import RuleAnswers, RulePrice, RuleStep
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides.saves import named_slot
 from idleonwikibot.repos._core.rule_runs import environment
@@ -65,6 +67,23 @@ class Priced:
     #: The page input the formula is written in, as the fact declares it.
     input: str = "L"
     arguments: tuple[float | str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Answered:
+    """Every pair of arguments a rule answers, each on the row of ``over`` whose own save slot its run reads.
+
+    ``LampBonuses(t, i)`` is group ``t``'s ``i``-th bonus, so much per wish of the wish its code works out: how
+    many groups and bonuses there are is where the rule refuses (each argument is counted from 0, the first
+    also at each value its code tests it equal to), and whose they are is the slot (the row's ``slot_by``, under
+    the one the rule reads at a worked-out index) a run's value moves with. Each answer is the rule written in
+    the page input that moves it, named ``L``: whichever slot it reads, it is the row's own count.
+    """
+
+    fact: Fact[Rules]
+    rule: str
+    over: type
+    slot_by: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,7 +143,7 @@ def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch
     if named is not None:
         return named_slot(named)
     found = {(one.attribute, tuple(one.path)) for one in rule.reads.slots}
-    todo, seen = list(rule.reads.calls), set()
+    todo, seen = list(rule.reads.calls), set[str]()
     while todo:
         call = todo.pop()
         if call in seen or call not in calls:
@@ -167,6 +186,11 @@ class Declared[T: Model](Repository[T]):
         return found
 
     over: Rows
+
+    def called(self) -> Mapping[str, RuleBranch]:
+        """The branches the build's rules call (``facts/plumbing/rules/rule_calls.py``)."""
+        found = self.fact(RULE_CALLS)
+        return {} if found is None else found.calls
 
     def rows(self, rule: GameRule, args: tuple[str, ...] | None, sourced: bool) -> list[tuple[str, list[float | str]]]:
         """Each row's key and the rule's arguments for it; one empty row with no source."""
@@ -262,11 +286,6 @@ class SteppedRepo(Declared[RuleStep]):
 
         self.each(rule, declared.args, declared.over is not None, add)
 
-    def called(self) -> Mapping[str, RuleBranch]:
-        """The branches the build's rules call (``facts/plumbing/rules/rule_calls.py``)."""
-        found = self.fact(RULE_CALLS)
-        return {} if found is None else found.calls
-
     def value_at(self, row: RuleStep, step: int) -> float:
         """``row``'s rule with its slot at ``step``, as the screen draws it.
 
@@ -283,3 +302,68 @@ class SteppedRepo(Declared[RuleStep]):
         else:
             value = rule.at(self._built.with_slots({(row.slot_attribute, tuple(row.slot_path)): step}), *row.arguments)
         return MATH[self.stepped.shown](value) if self.stepped.shown is not None else value
+
+
+#: The page input a row's own level or count is written as.
+LEVEL = "L"
+#: How many values an argument is counted to before a rule that never refuses is refused.
+MOST_ANSWERS = bot_parameter(100, why="a bound on counting a rule's arguments: one that answers past it never ends")
+
+
+class AnsweredRepo(Declared[RuleAnswers]):
+    """A rule's answers, each on the row of another repository whose save slot its run reads (:class:`Answered`)."""
+
+    answered: ClassVar[Answered]
+
+    def __init_subclass__(cls) -> None:
+        super().__init_subclass__()
+        Declared.wire(cls, cls.answered.over)
+
+    def build(self) -> None:
+        declared = self.answered
+        rule = self.rule(declared.fact, declared.rule)
+        if rule is None:
+            return
+        built = environment(self)
+        found: dict[str, list[RulePrice]] = {}
+        try:
+            attribute, path = _step_slot(rule, None, self.called())
+            slots = {key: int(Declared.fields(row, (declared.slot_by,))[0]) for key, row in self.over.items()}
+            for arguments in _answered(rule, built):
+                base = rule.at(built, *arguments)
+                owner = next((key for key, slot in slots.items()
+                              if rule.at(built.with_slots({(attribute, (*path, slot)): 1}), *arguments) != base), None)
+                moved = next((name for name in rule.page_inputs if rule.at(built, *arguments, **{name: 1}) != base), None)
+                if owner is None or moved is None:
+                    raise RuleRefused(f"{rule.name}{arguments} moves with no row's slot or page input")
+                found.setdefault(owner, []).append(
+                    RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=list(arguments), input=moved,
+                              named=None if moved == LEVEL else LEVEL))
+        except RuleRefused as error:
+            self.refused(rule.name, error)
+            return
+        for key, answers in found.items():
+            self.add(key, RuleAnswers(answers=answers))
+
+
+def _answered(rule: GameRule, built: Environment) -> list[tuple[int, int]]:
+    """Each ``(first, second)`` ``rule`` answers: both counted from 0 until it refuses; a value its code tests the
+    first equal to is a branch of its own, which reads no second (run with it at 0)."""
+    firsts = _counted(lambda first: rule.at(built, first, 0))
+    tested = sorted(exact_levels(rule.expression, rule.inputs[0]) - set(firsts))
+    return [(first, second) for first in firsts for second in _counted(partial(rule.at, built, first))] + [
+        (first, 0) for first in tested]
+
+
+def _counted(run: Callable[[int], float]) -> list[int]:
+    """0, 1, 2, ... up to the first value ``run`` refuses.
+
+    Raises:
+        RuleRefused: If it answers past :data:`MOST_ANSWERS`.
+    """
+    for count in range(MOST_ANSWERS):
+        try:
+            run(count)
+        except RuleRefused:
+            return list(range(count))
+    raise RuleRefused(f"the rule answers past {MOST_ANSWERS} values")

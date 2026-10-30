@@ -13,6 +13,7 @@ HOUND_OPALS = d.page_rows(1, 51, why="Module:Caverns lists the first 50 hound op
 BRAVERY_WAVES = d.page_rows(1, 101, why="Module:Caverns lists waves 1 to 100; Bravery_MonsterHP has no last wave")
 BELL_PINGS = d.page_rows(0, 30, why="Module:Caverns lists the first 30 pings; BellEXPreq has no last ping")
 GLOOMIE_OPALS = d.page_rows(0, 21, why="Module:Caverns lists Gloomie opals 0 to 20; MushKillsLeft and MonarchHP have no last opal")
+LAMP_WISHES = d.page_rows(0, 21, why="Module:Caverns lists wish counts 0 to 20; LampWishCost has no last count, wish 0's cost staying 999999 from 11")
 
 
 class Caverns(d.Subject):
@@ -32,19 +33,25 @@ class Caverns(d.Subject):
     bellActions = d.Table(the_caverns.BellActionRepo, key="index", order="index")  # noqa: N815 - the module's name for the table
     bellMethods = d.Table(the_caverns.BellMethodRepo, key="index")  # noqa: N815 - the module's name for the table
     bellBonuses = d.Table(the_caverns.BellBonusRepo, key="index")  # noqa: N815 - the module's name for the table
+    amplifiers = d.Table(the_caverns.Amplifier, key="index")
+    lamp = d.Table(the_caverns.Lamp, key="name")
 
     well_opals = d.Values(d.Sampled((the_caverns.WellOpalCostRepo,), WELL_OPALS, offset=1), under="grids.wellOpals")
     hound_opals = d.Values(d.Sampled((the_caverns.HoundOpalScoreRepo,), HOUND_OPALS, offset=1), under="grids.houndOpals")
     bravery_waves = d.Values(d.Sampled((the_caverns.BraveryWaveHpRepo,), BRAVERY_WAVES, offset=1), under="grids.braveryWaves")
     bell_pings = d.Values(d.Sampled((the_caverns.BellPingCostRepo,), BELL_PINGS), under="grids.bellPings")
     gloomie_opals = d.Values(d.Sampled((the_caverns.GloomieKillsRepo, the_caverns.MonarchHpRepo), GLOOMIE_OPALS), under="grids.gloomieOpals")
+    amp_multi = d.Values(d.Sampled((the_caverns.AmpMultiRepo,)), under="grids.ampMulti")
     schematics_offered = d.Values(d.Sampled((the_caverns.SchematicsOfferedRepo,)), under="grids.schematicsOffered")
     harp_notes = d.Values(d.Sampled((the_caverns.HarpNoteCostRepo,)), under="grids.harpNotes")
     jar_costs = d.Values(d.Sampled((the_caverns.JarCostRepo,)), under="grids.jarCosts")
     fountain = d.Values(the_caverns.Fountain, group="group", order=("group", "unlocked_by", "index"))
+    lamp_costs = d.Values(d.Sampled((the_caverns.LampWishCostStepRepo,), LAMP_WISHES), under="grids.lampCosts")
+    lamp_cost_curves = d.Values(the_caverns.LampWishCostFacts)
     harp_strings = d.Values(the_caverns.HarpStringRepo, under="harp.strings")
     harp_rules = d.Values(the_caverns.HarpRulesRecordFacts, under="harp.rules", one=True)
     jars = d.Values(the_caverns.JarTypeRepo, under="jars.jars")
     jar_collectibles = d.Values(the_caverns.JarCollectible, under="jars.collectibles")
     jar_rupies = d.Values(the_caverns.JarRupieRepo, under="jars.rupies")
     bell_odds = d.Values(the_caverns.BellMethodOddsRecordFacts, one=True)
+    majiks = d.Values(the_caverns.Majik, group="group")

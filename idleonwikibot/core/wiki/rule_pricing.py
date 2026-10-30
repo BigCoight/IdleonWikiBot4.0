@@ -51,7 +51,8 @@ SAME = bot_parameter(1e-9, why="the formula's and the rule's rounding may differ
 class PricedWriter(RuleWriter):
     """One row's rule, written with the page's input as ``variable``."""
 
-    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> None:
+    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L",
+                 named: str | None = None) -> None:
         if variable not in rule.page_inputs:
             raise RuleRefused(f"{rule.name} declares no page input {variable!r}")
         super().__init__(rule, arguments, as_code(rule.page_inputs[variable]), {})
@@ -59,7 +60,7 @@ class PricedWriter(RuleWriter):
         self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment)
         #: The game's scratch maps, shared with the rules this one calls.
         self.scratch: dict[str, GameValue] = self.runner.scratch
-        self.variable = variable
+        self.variable = named or variable
 
     def call(self, node: Node) -> str:
         callee = self._field(node, "function")
@@ -112,9 +113,10 @@ def written(price: RulePrice, source: Source) -> str:
     rule = needs(reader.rule(fact, price.rule), f"the {price.fact} {price.rule} rule")
     built = environment(reader)
     try:
-        cost = priced(rule, price.arguments, built, price.input)
-        wrong = [level for level in CHECKED_LEVELS if price.input == LEVEL and level not in cost.steps
-                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, L=level), rel_tol=SAME)]
+        cost = priced(rule, price.arguments, built, price.input, price.named)
+        wrong = [level for level in CHECKED_LEVELS if (price.named or price.input) == LEVEL and level not in cost.steps
+                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, **{price.input: level}),
+                                      rel_tol=SAME)]
     except RuleRefused as error:
         raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: {error}") from error
     if wrong:
@@ -129,14 +131,16 @@ def as_code(term: str) -> str:
     return f"m.{BLOCK}{term}" if "(" in term and head.isidentifier() else term
 
 
-def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> RuleCost:
-    """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name.
+def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L",
+           named: str | None = None) -> RuleCost:
+    """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name (``named``
+    where it differs).
 
     Raises:
         RuleRefused: A term no kind answers, or a part the gadget cannot write.
     """
     try:
-        return PricedWriter(rule, arguments, environment, variable).cost()
+        return PricedWriter(rule, arguments, environment, variable, named).cost()
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError, ValueError) as error:
         if isinstance(error, RuleRefused):
             raise

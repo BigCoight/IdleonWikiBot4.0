@@ -1190,9 +1190,6 @@
 ["repositories"."repos/world_5/the_caverns/holes_info.py"]
 "untyped read" = 1
 
-["repositories"."repos/world_5/the_caverns/the_lamp/lamp_wish_repo.py"]
-"hand join" = 1
-
 ["repositories"."repos/world_6/compass/compass_titan_repo.py"]
 "re-keyed rows" = 1
 
@@ -1613,9 +1610,6 @@
 
 ["hand rebuilds"."repos/world_5/the_caverns/monuments/justice_ending_facts.py"]
 "fact lookup" = 1
-
-["hand rebuilds"."repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
-"copied fields" = 1
 
 ["hand rebuilds"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
 "fact lookup" = 1

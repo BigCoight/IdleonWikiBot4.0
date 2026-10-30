@@ -1578,10 +1578,6 @@
 ["idleonwikibot/repos/_core/combined.py"]
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/repos/_core/declared.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/repos/_core/overrides/__init__.py"]
 "reportPrivateUsage" = 5
 
@@ -1877,10 +1873,6 @@
 ["idleonwikibot/repos/world_5/sailing/sailing_ship_frame_facts.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownVariableType" = 1
-
-["idleonwikibot/repos/world_5/the_caverns/cosmo_upgrade_repo.py"]
-"reportUnknownArgumentType" = 4
-"reportUnknownVariableType" = 3
 
 
 

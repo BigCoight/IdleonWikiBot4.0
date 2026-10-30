@@ -19,7 +19,7 @@ def test_no_index_is_left_without_a_place() -> None:
 
 def test_an_index_holds_each_repository_at_its_place() -> None:
     from idleonwikibot.repos.world_5.the_caverns import index as caverns
-    from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wish_repo import (
+    from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wishes import (
         LampWishRepo,
     )
 

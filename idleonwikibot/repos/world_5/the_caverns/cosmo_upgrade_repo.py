@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.types import shipped
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import (
     CosmoUpgrade,
 )
@@ -14,6 +15,8 @@ from idleonwikibot.repos._core.places import Place
 #: The first of the `HolesInfo` entries holding each group's enhance caps
 #: (``EnhanceMaxLV``: ``HolesInfo[56 + group][index]``).
 ENHANCE_MAX = section_index("HolesInfo", "EnhanceMaxLV")
+#: The name the game gives a majik it has not made yet.
+UNMADE = "Confused_Bonus"
 
 
 class CosmoUpgradeRepo(Repository[CosmoUpgrade]):
@@ -53,3 +56,7 @@ class CosmoUpgradeRepo(Repository[CosmoUpgrade]):
                     self.version.problem(f"CosmoUpgrades[{group}][{index}]: {error}")
                     continue
                 self.add(f"{group}:{index}", upgrade)
+
+    def is_placeholder(self, key: str, value: CosmoUpgrade) -> bool:
+        """A majik the game has not made: its slot keeps its place, as a group's levels are read by it."""
+        return shipped(value.name) == UNMADE

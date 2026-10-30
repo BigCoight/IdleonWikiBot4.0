@@ -179,7 +179,8 @@ class _Terms:
                 self.symbols[key] = self.write(value)
             else:
                 self.symbols.pop(key, None)
-                held = self.value(value)
+                # Held as the game holds it (a number, or a table's text the rule splits), read back by name.
+                held = self.runner.evaluate(value)
                 self.runner.bindings[key] = held
                 plain = term_name(target)
                 if plain is not None:
