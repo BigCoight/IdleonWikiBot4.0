@@ -52,7 +52,7 @@
 "subjects/account/pets/companion.py" = 1
 "subjects/account/tasks/tasks.py" = 2
 "subjects/all_systems/bonus_list.py" = 1
-"subjects/enemies/bosses/boss.py" = 1
+"subjects/enemies/boss.py" = 1
 "subjects/enemies/enemy_drops.py" = 1
 "subjects/general/random_events/random_events.py" = 1
 "subjects/general/skills/skilling.py" = 1
@@ -216,7 +216,7 @@
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "subjects/account/minigames/minigames.py" = 2
 "subjects/account/upgrade_vault/upgrade_vault.py" = 1
-"subjects/cards/card_packs/card_pack.py" = 1
+"subjects/card_pack.py" = 1
 "subjects/world_1/orion/orion.py" = 6
 "subjects/world_2/poppy/poppy.py" = 8
 "subjects/world_3/atom_collider/atom_collider.py" = 2
@@ -225,14 +225,14 @@
 "subjects/world_5/divinity/divinity.py" = 6
 "subjects/world_6/compass/windwalker.py" = 2
 "subjects/world_6/farming/farming.py" = 1
-"subjects/world_6/grimoire/grimoire.py" = 1
+"subjects/world_6/grimoire.py" = 1
 "subjects/world_6/royal_armory/royal_armory.py" = 2
 "subjects/world_6/sneaking/sneaking.py" = 2
-"subjects/world_6/tesseract/tesseract.py" = 2
+"subjects/world_6/tesseract.py" = 2
 "subjects/world_7/coral_reef/coral_reef.py" = 2
 "subjects/world_7/minehead/minehead.py" = 1
 "subjects/world_7/spelunking/shop.py" = 3
-"subjects/world_7/sushi_station/sushi_station.py" = 2
+"subjects/world_7/sushi_station.py" = 2
 "subjects/world_7/the_clamworks/clamworks.py" = 5
 
 ["rule fed by hand"]
@@ -303,7 +303,7 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 2
 "repos/world_7/the_button/button_press_repo.py" = 4
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 4
-"subjects/cards/card_packs/card_pack.py" = 3
+"subjects/card_pack.py" = 3
 "subjects/world_3/bubba/bubba.py" = 1
 "subjects/world_5/divinity/divinity.py" = 1
 "subjects/world_6/royal_armory/royal_armory.py" = 1
@@ -424,11 +424,11 @@
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
 "subjects/_core/bonus_entries.py" = 1
-"subjects/account/pet_mart/pet_mart.py" = 2
+"subjects/account/pet_mart.py" = 2
 "subjects/account/pets/event_pets.py" = 1
 "subjects/all_systems/bonuses.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
-"subjects/cards/card_packs/card_pack.py" = 1
+"subjects/card_pack.py" = 1
 "subjects/enemies/enemy.py" = 2
 "subjects/general/maps/worlds.py" = 1
 "subjects/items/item_extras.py" = 1
@@ -450,10 +450,10 @@
 "subjects/world_5/gaming/upgrades.py" = 1
 "subjects/world_5/sailing/sailing.py" = 1
 "subjects/world_7/coral_reef/coral_reef.py" = 1
-"subjects/world_7/jelly_operation/jelly_operator.py" = 6
+"subjects/world_7/jelly_operator.py" = 6
 "subjects/world_7/minehead/minehead.py" = 1
 "subjects/world_7/spelunking/auto.py" = 2
-"subjects/world_7/sushi_station/sushi_station.py" = 3
+"subjects/world_7/sushi_station.py" = 3
 
 ["untyped field read"]
 "core/app/catalogue.py" = 2
@@ -524,7 +524,6 @@
 "repos/world_6/sneaking/sneaking_mastery_loot_repo.py" = 2
 "subjects/_core/bonus_curves.py" = 1
 "subjects/_core/bonus_systems.py" = 1
-"subjects/_core/shared.py" = 3
 "subjects/account/guild_bonuses/guilds.py" = 1
 "subjects/account/tasks/tasks.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
@@ -676,7 +675,7 @@
 "core/tools/scenes/map_picture/loading.py" = 2
 "core/wiki/bonus_notes_check.py" = 4
 "core/wiki/changelog_history.py" = 17
-"core/wiki/changelog_page/cells.py" = 11
+"core/wiki/changelog_page/cells.py" = 10
 "core/wiki/changelog_page/marking.py" = 2
 "core/wiki/changelog_page/page.py" = 9
 "core/wiki/changelog_page/rows.py" = 14
@@ -705,7 +704,6 @@
 "core/wiki/rule_formula.py" = 9
 "core/wiki/sandbox.py" = 5
 "core/wiki/sandbox_client.py" = 7
-"core/wiki/schedule.py" = 2
 "core/wiki/shared_names.py" = 2
 "core/wiki/subject_checks.py" = 3
 "core/wiki/subject_declare.py" = 17
@@ -806,7 +804,6 @@
 "subjects/_core/bonus_systems.py" = 2
 "subjects/_core/boxes.py" = 8
 "subjects/_core/editions.py" = 15
-"subjects/_core/shared.py" = 5
 "subjects/_core/uses.py" = 5
 "subjects/account/character_slots/mechanics.py" = 8
 "subjects/account/friends/friend_bonuses.py" = 7
@@ -815,19 +812,19 @@
 "subjects/account/guild_bonuses/guilds.py" = 11
 "subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7
-"subjects/account/pet_mart/pet_mart.py" = 14
+"subjects/account/pet_mart.py" = 14
 "subjects/account/pets/companion.py" = 6
 "subjects/account/pets/event_pets.py" = 4
 "subjects/account/tasks/tasks.py" = 16
-"subjects/account/tome/tome.py" = 9
+"subjects/account/tome.py" = 9
 "subjects/account/tournament/leaderboards.py" = 14
 "subjects/account/tournament/tournament.py" = 15
 "subjects/account/upgrade_vault/upgrade_vault.py" = 10
 "subjects/all_systems/bonus_list.py" = 11
 "subjects/all_systems/bonuses.py" = 4
 "subjects/all_systems/royal_guardian.py" = 10
-"subjects/cards/card_packs/card_pack.py" = 11
-"subjects/enemies/bosses/boss.py" = 12
+"subjects/card_pack.py" = 11
+"subjects/enemies/boss.py" = 12
 "subjects/enemies/enemy.py" = 4
 "subjects/enemies/enemy_drops.py" = 11
 "subjects/enemies/enemy_stats.py" = 3
@@ -850,7 +847,7 @@
 "subjects/items/vendors/vendors.py" = 2
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
-"subjects/npcs/quests/quest.py" = 3
+"subjects/npcs/quest.py" = 3
 "subjects/plumbing/text/glyphs.py" = 5
 "subjects/talents/classes/classes.py" = 9
 "subjects/talents/talent.py" = 20
@@ -867,7 +864,7 @@
 "subjects/world_1/stamps/stamps.py" = 5
 "subjects/world_1/star_signs/star_signs.py" = 8
 "subjects/world_2/alchemy/alchemy.py" = 20
-"subjects/world_2/bonus_ballot/bonus_ballot.py" = 2
+"subjects/world_2/bonus_ballot.py" = 2
 "subjects/world_2/island_expeditions/islands.py" = 5
 "subjects/world_2/killroy/killroy.py" = 9
 "subjects/world_2/obols/obols.py" = 15
@@ -896,28 +893,28 @@
 "subjects/world_5/sailing/sailing.py" = 23
 "subjects/world_6/compass/windwalker.py" = 22
 "subjects/world_6/farming/farming.py" = 16
-"subjects/world_6/grimoire/grimoire.py" = 3
+"subjects/world_6/grimoire.py" = 3
 "subjects/world_6/royal_armory/fills.py" = 2
 "subjects/world_6/royal_armory/royal_armory.py" = 10
 "subjects/world_6/sneaking/beanstalk.py" = 7
 "subjects/world_6/sneaking/sneaking.py" = 25
 "subjects/world_6/summoning/summoning.py" = 10
-"subjects/world_6/tesseract/tesseract.py" = 4
+"subjects/world_6/tesseract.py" = 4
 "subjects/world_7/big_fish/big_fish.py" = 3
 "subjects/world_7/coral_reef/coral_reef.py" = 21
 "subjects/world_7/gallery/gallery.py" = 3
-"subjects/world_7/jelly_operation/jelly_operator.py" = 20
+"subjects/world_7/jelly_operator.py" = 19
 "subjects/world_7/legend_talents/legend_talents.py" = 6
 "subjects/world_7/luminous_menagerie/menagerie.py" = 3
-"subjects/world_7/meritocracy/multi_meritocracy.py" = 2
+"subjects/world_7/multi_meritocracy.py" = 2
 "subjects/world_7/minehead/minehead.py" = 6
-"subjects/world_7/research/research.py" = 8
+"subjects/world_7/research.py" = 8
 "subjects/world_7/spelunking/auto.py" = 5
 "subjects/world_7/spelunking/page.py" = 12
 "subjects/world_7/spelunking/rocks.py" = 4
 "subjects/world_7/spelunking/shop.py" = 4
 "subjects/world_7/spelunking/tables.py" = 7
-"subjects/world_7/sushi_station/sushi_station.py" = 10
+"subjects/world_7/sushi_station.py" = 10
 "subjects/world_7/the_button/button.py" = 5
 "subjects/world_7/the_clamworks/clamworks.py" = 7
 
@@ -945,7 +942,7 @@
 "repos/world_5/divinity/divinity_style_repo.py" = 1
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
 "subjects/_core/bonus_curves.py" = 3
-"subjects/enemies/bosses/boss.py" = 1
+"subjects/enemies/boss.py" = 1
 "subjects/world_2/post_office/post_office.py" = 1
 "subjects/world_5/divinity/divinity.py" = 1
 "subjects/world_6/sneaking/sneaking.py" = 1

@@ -6,6 +6,7 @@ import json
 import string
 from typing import Any
 
+from idleonwikibot.core.wiki.cargo_fields import item_field
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
@@ -16,7 +17,6 @@ from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
-from idleonwikibot.subjects._core.shared import item_field
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")

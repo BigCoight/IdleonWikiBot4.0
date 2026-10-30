@@ -38,3 +38,8 @@ class MonsterRepo(Repository[Monster]):
         Monster, "scripts.MonsterDefinitions", position="internal_name", joined={"boss_hp_bar": boss_bars}
     )
     place = Place("Enemies")
+
+    def name_of(self, key: str) -> str:
+        """A monster's name as it reads, or its key where none is defined."""
+        one = self.get(key)
+        return str(one.name) if one is not None else key

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cargo_fields import item_field, nested, nested_entries
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
@@ -14,7 +15,6 @@ from idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo import (
 )
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
-from idleonwikibot.subjects._core.shared import item_field
 from idleonwikibot.subjects.items.item_source import published_name
 
 #: The place this page is filed under: ``places.toml``'s system.
@@ -64,7 +64,7 @@ def item_extras_data(source: Source, version: str) -> DataPage:
 
     for item, one in source.repo(ItemRepo).items():
         said = one.model_dump(by_alias=True)
-        held = said.get("specific") or {}
+        held = nested(said, "specific")
 
         # Every membership, not the item's first: `EquipmentSetMemberRepo` is keyed by set
         # and item together because two items are in more than one set, and the
@@ -77,8 +77,8 @@ def item_extras_data(source: Source, version: str) -> DataPage:
                 row.update(item_field(field, membership.get(field)))
             sets.append(row)
 
-        card = held.get("cardData")
-        if isinstance(card, dict):
+        card = nested(held, "cardData")
+        if card:
             row = {"item": item}
             row.update(item_field("cardId", card.get("id")))
             for field in ("monster", "tierRequirement", "effect", "bonus",
@@ -88,8 +88,8 @@ def item_extras_data(source: Source, version: str) -> DataPage:
             row.update(item_field("dropSource", _drop_source(source, item, held)))
             cards.append(row)
 
-        stamp = held.get("stampData")
-        if isinstance(stamp, dict):
+        stamp = nested(held, "stampData")
+        if stamp:
             row = {"item": item}
             row.update(item_field("itemId", held.get("itemId")))
             # The item's own `bonus` is the sentence a reader sees -- "+{ Base
@@ -97,11 +97,11 @@ def item_extras_data(source: Source, version: str) -> DataPage:
             # "BaseDmg". Two different things, so two columns.
             row.update(item_field("effectText", held.get("bonus")))
             row.update(item_field("effectCode", stamp.get("effect")))
-            scaling = stamp.get("scaling") or {}
+            scaling = nested(stamp, "scaling")
             for field, column in (("func", "scalingFunc"), ("x1", "scalingX1"),
                                   ("x2", "scalingX2")):
                 row.update(item_field(column, scaling.get(field)))
-            material = stamp.get("material") or {}
+            material = nested(stamp, "material")
             row.update(item_field("materialItem", material.get("item")))
             for field in ("materialCostBase", "materialCostGrowth",
                           "coinCostBase", "coinCostGrowth", "upgradeInterval",
@@ -109,8 +109,8 @@ def item_extras_data(source: Source, version: str) -> DataPage:
                 row.update(item_field(field, stamp.get(field)))
             stamps.append(row)
 
-        statue = held.get("statueData")
-        if isinstance(statue, dict):
+        statue = nested(held, "statueData")
+        if statue:
             row = {"item": item}
             row.update(item_field("statueName", statue.get("name")))
             for field, column in (("effect", "effect"),
@@ -118,28 +118,26 @@ def item_extras_data(source: Source, version: str) -> DataPage:
                 row.update(item_field(column, statue.get(field)))
             statues.append(row)
 
-        toolkit = held.get("fishingToolkit")
-        if isinstance(toolkit, dict):
+        toolkit = nested(held, "fishingToolkit")
+        if toolkit:
             row = {"item": item}
             for field in ("fishingExp", "fishingPower", "fishingSpeed",
                           "depth1", "depth2", "depth3", "depth4"):
                 row.update(item_field(field, toolkit.get(field)))
             toolkits.append(row)
 
-        food = held.get("goldenFoodData")
-        if isinstance(food, dict):
+        food = nested(held, "goldenFoodData")
+        if food:
             row = {"item": item}
             for field in ("effect", "amount"):
                 row.update(item_field(field, food.get(field)))
             foods.append(row)
 
-        box = held.get("trapBox")
-        if isinstance(box, dict):
-            for at, tier in enumerate(box.get("times") or [], start=1):
-                row = {"item": item, "ordering": at}
-                for field in ("time", "qtyX", "expX", "shinyX"):
-                    row.update(item_field(field, tier.get(field)))
-                tiers.append(row)
+        for at, tier in enumerate(nested_entries(nested(held, "trapBox"), "times"), start=1):
+            row = {"item": item, "ordering": at}
+            for field in ("time", "qtyX", "expX", "shinyX"):
+                row.update(item_field(field, tier.get(field)))
+            tiers.append(row)
 
     payload = {
         "_generated": {

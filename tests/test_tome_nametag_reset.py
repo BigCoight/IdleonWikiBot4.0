@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.account.tome.tome_nametag_reset import TOME_NAMETAG_RESET
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.account.tome.tome import Tome
+from idleonwikibot.subjects.account.tome import Tome
 
 ACCOUNT = 'a.engine.getGameAttribute("OptionsListAccount")[448]'
 NOW = 'c.asNumber(a.engine.getGameAttribute("TimeAway").h.GlobalTime)'

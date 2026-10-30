@@ -37,13 +37,6 @@
 "rounding" = 1
 "untyped read" = 4
 
-["subjects"."subjects/_core/shared.py"]
-"formula" = 14
-"lookup" = 3
-"method" = 14
-"rounding" = 6
-"untyped read" = 11
-
 ["subjects"."subjects/_core/uses.py"]
 "formula" = 4
 "lookup" = 1
@@ -116,7 +109,7 @@
 "method" = 10
 "rounding" = 1
 
-["subjects"."subjects/account/pet_mart/pet_mart.py"]
+["subjects"."subjects/account/pet_mart.py"]
 "formula" = 1
 "lambda" = 5
 "lookup" = 14
@@ -147,7 +140,7 @@
 "rounding" = 20
 "untyped read" = 8
 
-["subjects"."subjects/account/tome/tome.py"]
+["subjects"."subjects/account/tome.py"]
 "formula" = 6
 "game code" = 1
 "game table" = 1
@@ -203,7 +196,7 @@
 "rounding" = 9
 "untyped read" = 4
 
-["subjects"."subjects/cards/card_packs/card_pack.py"]
+["subjects"."subjects/card_pack.py"]
 "formula" = 25
 "game code" = 3
 "game table" = 1
@@ -213,7 +206,7 @@
 "rounding" = 10
 "untyped read" = 1
 
-["subjects"."subjects/enemies/bosses/boss.py"]
+["subjects"."subjects/enemies/boss.py"]
 "formula" = 8
 "lookup" = 15
 "method" = 15
@@ -327,10 +320,10 @@
 
 ["subjects"."subjects/items/item_extras.py"]
 "formula" = 1
-"lookup" = 31
+"lookup" = 21
 "method" = 2
 "rounding" = 2
-"untyped read" = 8
+"untyped read" = 2
 
 ["subjects"."subjects/items/item_source.py"]
 "formula" = 6
@@ -374,7 +367,7 @@
 "method" = 3
 "untyped read" = 4
 
-["subjects"."subjects/npcs/quests/quest.py"]
+["subjects"."subjects/npcs/quest.py"]
 "formula" = 1
 "lookup" = 3
 "method" = 3
@@ -489,7 +482,7 @@
 "rounding" = 17
 "untyped read" = 5
 
-["subjects"."subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["subjects"."subjects/world_2/bonus_ballot.py"]
 "lookup" = 1
 "method" = 1
 "pending" = 1
@@ -698,14 +691,6 @@
 "rounding" = 5
 "untyped read" = 10
 
-
-
-
-
-
-
-
-
 ["subjects"."subjects/world_6/compass/windwalker.py"]
 "formula" = 8
 "game code" = 4
@@ -725,7 +710,7 @@
 "rounding" = 3
 "untyped read" = 4
 
-["subjects"."subjects/world_6/grimoire/grimoire.py"]
+["subjects"."subjects/world_6/grimoire.py"]
 "formula" = 1
 "game code" = 3
 "game table" = 1
@@ -775,7 +760,7 @@
 "method" = 7
 "rounding" = 1
 
-["subjects"."subjects/world_6/tesseract/tesseract.py"]
+["subjects"."subjects/world_6/tesseract.py"]
 "formula" = 8
 "game code" = 5
 "game table" = 1
@@ -807,7 +792,7 @@
 "lookup" = 2
 "method" = 2
 
-["subjects"."subjects/world_7/jelly_operation/jelly_operator.py"]
+["subjects"."subjects/world_7/jelly_operator.py"]
 "formula" = 7
 "lambda" = 7
 "lookup" = 21
@@ -831,7 +816,7 @@
 "method" = 9
 "rounding" = 6
 
-["subjects"."subjects/world_7/meritocracy/multi_meritocracy.py"]
+["subjects"."subjects/world_7/multi_meritocracy.py"]
 "lookup" = 1
 "method" = 1
 "pending" = 1
@@ -845,7 +830,7 @@
 "rounding" = 11
 "untyped read" = 3
 
-["subjects"."subjects/world_7/research/research.py"]
+["subjects"."subjects/world_7/research.py"]
 "formula" = 5
 "lambda" = 1
 "lookup" = 10
@@ -883,7 +868,7 @@
 "rounding" = 1
 "untyped read" = 14
 
-["subjects"."subjects/world_7/sushi_station/sushi_station.py"]
+["subjects"."subjects/world_7/sushi_station.py"]
 "formula" = 4
 "game code" = 8
 "game table" = 1
@@ -1186,7 +1171,6 @@
 ["repositories"."repos/world_5/sailing/sailing_slot_cost_facts.py"]
 "hand rule" = 1
 
-
 ["repositories"."repos/world_5/the_caverns/holes_info.py"]
 "untyped read" = 1
 
@@ -1415,7 +1399,6 @@
 ["repository text"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
 "text by hand" = 2
 
-
 ["repository text"."repos/world_6/royal_armory/outpost_command_rank_facts.py"]
 "text by hand" = 3
 
@@ -1448,7 +1431,6 @@
 
 ["hand rebuilds"."models/_core/common/level_curve.py"]
 "unit scaling" = 4
-
 
 ["hand rebuilds"."models/world_3/construction/tiny_cog_roll.py"]
 "unit scaling" = 1
@@ -1660,22 +1642,19 @@
 ["hand rebuilds"."subjects/_core/editions.py"]
 "unit scaling" = 2
 
-["hand rebuilds"."subjects/_core/shared.py"]
-"unit scaling" = 5
-
 ["hand rebuilds"."subjects/account/minigames/minigames.py"]
 "unit scaling" = 1
 
-["hand rebuilds"."subjects/account/pet_mart/pet_mart.py"]
+["hand rebuilds"."subjects/account/pet_mart.py"]
 "unit scaling" = 1
 
 ["hand rebuilds"."subjects/all_systems/royal_guardian.py"]
 "unit scaling" = 2
 
-["hand rebuilds"."subjects/cards/card_packs/card_pack.py"]
+["hand rebuilds"."subjects/card_pack.py"]
 "unit scaling" = 3
 
-["hand rebuilds"."subjects/enemies/bosses/boss.py"]
+["hand rebuilds"."subjects/enemies/boss.py"]
 "unit scaling" = 2
 
 ["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
@@ -1708,7 +1687,6 @@
 ["hand rebuilds"."subjects/world_5/gaming/palette.py"]
 "unit scaling" = 2
 
-
 ["hand rebuilds"."subjects/world_6/royal_armory/fills.py"]
 "unit scaling" = 8
 
@@ -1721,10 +1699,10 @@
 ["hand rebuilds"."subjects/world_7/coral_reef/coral_reef.py"]
 "unit scaling" = 1
 
-["hand rebuilds"."subjects/world_7/jelly_operation/jelly_operator.py"]
+["hand rebuilds"."subjects/world_7/jelly_operator.py"]
 "unit scaling" = 7
 
-["hand rebuilds"."subjects/world_7/research/research.py"]
+["hand rebuilds"."subjects/world_7/research.py"]
 "unit scaling" = 1
 
 ["hand rebuilds"."subjects/world_7/spelunking/auto.py"]
@@ -1733,7 +1711,7 @@
 ["hand rebuilds"."subjects/world_7/spelunking/rocks.py"]
 "unit scaling" = 1
 
-["hand rebuilds"."subjects/world_7/sushi_station/sushi_station.py"]
+["hand rebuilds"."subjects/world_7/sushi_station.py"]
 "unit scaling" = 5
 
 ["hand rebuilds"."subjects/world_7/the_button/button.py"]

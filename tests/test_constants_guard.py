@@ -24,7 +24,7 @@ UNDECLARED = {
 INLINE_VALUES = {
     "": 1, "core/app": 53, "core/bonuses": 4, "core/cli": 32, "core/coverage": 6, "core/diff": 16,
     "core/export": 22, "core/extract": 79, "core/harness": 3, "core/logic": 51, "core/naming": 17,
-    "core/server": 9, "core/sprites": 31, "core/store": 64, "core/tools": 152, "core/wiki": 156,
+    "core/server": 9, "core/sprites": 31, "core/store": 64, "core/tools": 152, "core/wiki": 155,
     "facts": 174, "models": 145, "repos": 196, "subjects": 351,
 }
 

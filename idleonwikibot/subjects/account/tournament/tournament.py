@@ -19,6 +19,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
+from idleonwikibot.core.wiki.schedule import tournament_shop_update
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
     TournamentRaidLineup,
@@ -50,7 +51,6 @@ from idleonwikibot.repos.plumbing.server.tournament_season_repo import (
     TournamentSeasonRepo,
     utc,
 )
-from idleonwikibot.subjects._core.shared import tournament_shop_update
 from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
 
 PICTURE = "{name} Idle.gif"

@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cargo_fields import item_field
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
-from idleonwikibot.subjects._core.shared import item_field
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Anvil")

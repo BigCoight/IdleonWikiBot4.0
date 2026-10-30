@@ -23,6 +23,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
@@ -49,7 +50,6 @@ from idleonwikibot.repos.world_7.research.research_posty_note_repo import (
     ResearchPostyNoteRepo,
 )
 from idleonwikibot.repos.world_7.research.research_shape_repo import ResearchShapeRepo
-from idleonwikibot.subjects._core.shared import without_phrases
 
 #: What the grid screen fills from a save: cut to the end of the line.
 GRID_SAVED = ("Total Bonus", "Total Boost", "Total Reduction")

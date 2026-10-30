@@ -34,6 +34,7 @@ from typing import Any
 from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.core.wiki.numbers import chance_text
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.core.wiki.words import listed
@@ -44,7 +45,6 @@ from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import pack_cards
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
-from idleonwikibot.subjects._core.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.

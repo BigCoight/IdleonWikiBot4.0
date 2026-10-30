@@ -12,14 +12,15 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.readouts import says
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.overrides.constants.account.gem_shop import UNLIMITED
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.subjects._core.shared import name_key, says
-from idleonwikibot.subjects.cards.card_packs.card_pack import pack_summary
+from idleonwikibot.subjects.card_pack import pack_summary
 
 #: Item id prefixes the gem shop uses for its own services rather than for
 #: things the game holds elsewhere. They resolve in the item data and the name

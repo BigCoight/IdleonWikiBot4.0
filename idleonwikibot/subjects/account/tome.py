@@ -27,6 +27,7 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.tome.tome_bonus_repo import TomeBonusRepo
@@ -41,7 +42,6 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo imp
 from idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo import (
     TomeEpilogueBonusRepo,
 )
-from idleonwikibot.subjects._core.shared import name_key
 
 #: What a bubble's text says when it grows with the Tome.
 TOME_POINTS = "Tome Completion Points"

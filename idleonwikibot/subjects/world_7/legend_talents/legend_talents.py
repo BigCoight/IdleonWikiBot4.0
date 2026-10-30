@@ -48,7 +48,7 @@ from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
 from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
     ResearchGridFillsFacts,
 )
-from idleonwikibot.subjects.world_7.research.research import UNUSED_SQUARE
+from idleonwikibot.subjects.world_7.research import UNUSED_SQUARE
 
 
 def _dollar(fill: LegendTalentFill | None) -> dict[str, Any]:

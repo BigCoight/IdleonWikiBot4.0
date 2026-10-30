@@ -76,3 +76,9 @@ class ItemRepo(Repository[Item]):
                     slab_order=place.order + 1 if place else None,
                 ),
             )
+
+    def cost_item(self, prefix: str, cost_type: float) -> dict[str, str]:
+        """The item an upgrade costs, named ``<prefix><cost type>``: its id and the game's name for it."""
+        item_id = f"{prefix}{int(cost_type)}"
+        item = self.get(item_id)
+        return {"id": item_id, "name": str(item.display_name) if item is not None and item.display_name else item_id}

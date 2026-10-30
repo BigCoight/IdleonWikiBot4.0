@@ -8,6 +8,7 @@ from typing import Any
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_appearance import NpcAppearance
 from idleonwikibot.models.npcs.npc_place import PlacementEvidence
@@ -17,7 +18,6 @@ from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.npcs.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("NPCs")

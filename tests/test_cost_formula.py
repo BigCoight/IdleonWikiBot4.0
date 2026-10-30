@@ -77,18 +77,18 @@ from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
 )
+from idleonwikibot.subjects.account import tome
 from idleonwikibot.subjects.account.gem_shop import gemshop
-from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
-from idleonwikibot.subjects.enemies.bosses import boss
+from idleonwikibot.subjects.enemies import boss
 from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
 from idleonwikibot.subjects.world_4.cooking import cooking
 from idleonwikibot.subjects.world_5.gaming import palette
+from idleonwikibot.subjects.world_7 import jelly_operator
 from idleonwikibot.subjects.world_7.coral_reef import coral_reef
-from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
 from idleonwikibot.subjects.world_7.the_clamworks import clamworks
 from idleonwikibot.subjects.world_7.zenith_market import zenith_market
 

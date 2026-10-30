@@ -1165,7 +1165,6 @@
 "reportOptionalMemberAccess" = 1
 "reportPrivateUsage" = 1
 
-
 ["idleonwikibot/core/wiki/card_check.py"]
 "reportPrivateUsage" = 2
 "reportUnknownMemberType" = 10
@@ -1874,8 +1873,6 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownVariableType" = 1
 
-
-
 ["idleonwikibot/repos/world_6/compass/compass_upgrade_fill_repo.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownLambdaType" = 3
@@ -1952,10 +1949,6 @@
 ["idleonwikibot/subjects/_core/bonus_systems.py"]
 "reportArgumentType" = 25
 
-["idleonwikibot/subjects/_core/shared.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 1
-
 ["idleonwikibot/subjects/account/character_slots/mechanics.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownLambdaType" = 1
@@ -1995,7 +1988,7 @@
 "reportUnknownMemberType" = 8
 "reportUnknownVariableType" = 5
 
-["idleonwikibot/subjects/account/tome/tome.py"]
+["idleonwikibot/subjects/account/tome.py"]
 "reportUnknownMemberType" = 1
 
 ["idleonwikibot/subjects/account/upgrade_vault/upgrade_vault.py"]
@@ -2015,7 +2008,7 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/subjects/cards/card_packs/card_pack.py"]
+["idleonwikibot/subjects/card_pack.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownMemberType" = 7
 "reportUnknownVariableType" = 8
@@ -2066,7 +2059,7 @@
 ["idleonwikibot/subjects/npcs/npc_dialogue.py"]
 "reportPrivateUsage" = 2
 
-["idleonwikibot/subjects/npcs/quests/quest.py"]
+["idleonwikibot/subjects/npcs/quest.py"]
 "reportPrivateUsage" = 2
 
 ["idleonwikibot/subjects/talents/classes/classes.py"]
@@ -2225,14 +2218,13 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownLambdaType" = 1
 "reportUnknownMemberType" = 2
 "reportUnknownVariableType" = 2
 
-["idleonwikibot/subjects/world_6/grimoire/grimoire.py"]
+["idleonwikibot/subjects/world_6/grimoire.py"]
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
@@ -2252,7 +2244,7 @@
 "reportUnknownMemberType" = 4
 "reportUnknownVariableType" = 2
 
-["idleonwikibot/subjects/world_6/tesseract/tesseract.py"]
+["idleonwikibot/subjects/world_6/tesseract.py"]
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
@@ -2265,7 +2257,7 @@
 "reportUnknownMemberType" = 4
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/subjects/world_7/jelly_operation/jelly_operator.py"]
+["idleonwikibot/subjects/world_7/jelly_operator.py"]
 "reportUnknownArgumentType" = 5
 "reportUnknownLambdaType" = 4
 "reportUnknownMemberType" = 6
@@ -2285,7 +2277,7 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/subjects/world_7/research/research.py"]
+["idleonwikibot/subjects/world_7/research.py"]
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 1
 
@@ -2786,7 +2778,6 @@
 
 ["tests/test_wiki_account_subjects.py"]
 "reportUnknownArgumentType" = 1
-
 
 ["tests/test_wiki_alchemy.py"]
 "reportPrivateUsage" = 3

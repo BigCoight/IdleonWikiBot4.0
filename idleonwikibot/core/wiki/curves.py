@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.scaling import Scaling
 
 #: The shapes a per-level fill takes (:data:`CURVES` names the fields each needs).
 CurveKind = Literal["add", "addDecay", "decay", "decayMulti", "double", "ceil", "cheaper", "power",
@@ -306,3 +307,10 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     if one.round == "down":
         return "{⌊" + _expression(one) + "⌋}"
     return "{" + _expression(one) + "}"
+
+
+def scaling(one: Scaling | None) -> dict[str, str | float | None]:
+    """One scaling as its three fields, ``form``, ``x1`` and ``x2``, or three blanks where there is none."""
+    if one is None:
+        return {"form": "", "x1": None, "x2": None}
+    return {"form": one.func, "x1": one.x1, "x2": one.x2}

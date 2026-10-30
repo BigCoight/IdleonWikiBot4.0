@@ -307,3 +307,4 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it; parsed once
 - `exact_levels` (`core.logic.run_rule`): Every whole number ``expression`` tests the term ``level`` equal to
 - `run_rule` (`core.logic.run_rule`): What ``expression`` returns, with its inputs and terms bound
+- `geometric` (`core.logic.series`): ``first * ratio**level`` summed over levels 0 to ``count - 1``

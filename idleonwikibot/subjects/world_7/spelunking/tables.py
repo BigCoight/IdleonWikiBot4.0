@@ -5,8 +5,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.curves import scaling, whole
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.items.stack_cap import STACK_CAP
 from idleonwikibot.facts.world_7.spelunking.spelunking_lore.lore_page_read import (
     LORE_PAGE_READ,
@@ -26,7 +27,6 @@ from idleonwikibot.repos.world_7.spelunking.spelunking_page_read_facts import (
     CAP,
     SpelunkingPageReadFacts,
 )
-from idleonwikibot.subjects._core.shared import name_key, scaling
 
 
 def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:

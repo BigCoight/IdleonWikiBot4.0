@@ -36,6 +36,11 @@ def is_class(value: object) -> TypeIs[type[object]]:
     return found
 
 
+def is_list(value: object) -> TypeIs[list[object]]:
+    """Whether ``value`` is a list, its entries read as objects: a bare ``isinstance`` leaves them unknown."""
+    return isinstance(value, list)
+
+
 def is_model(value: object) -> TypeIs[BaseModel]:
     """Whether ``value`` is a pydantic model; the class read bare carries its constructor's ``**data: Any``."""
     model: type[BaseModel] = BaseModel

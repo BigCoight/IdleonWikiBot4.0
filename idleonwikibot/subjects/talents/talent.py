@@ -8,10 +8,12 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import ALL_CHARACTERS, mismatches
 from idleonwikibot.core.wiki.asset_files import asset_file
+from idleonwikibot.core.wiki.curves import scaling
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.effect_notes import kill_time_notes, mismatch_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.talents.talent_enhancement_thresholds import BLOCK
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
@@ -35,7 +37,6 @@ from idleonwikibot.repos.talents.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.talents.talent_total_bonus_facts import TalentTotalBonusFacts
 from idleonwikibot.repos.world_4.breeding.kill_time_facts import KillTimeFacts
-from idleonwikibot.subjects._core.shared import name_key, scaling
 from idleonwikibot.subjects.world_2.island_expeditions.islands import island_title
 
 

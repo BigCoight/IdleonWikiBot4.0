@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.files import index_number
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.bonus_ballot.ballot_bonus_repo import BallotBonusRepo
-from idleonwikibot.subjects._core.shared import index_number
 
 #: The first entry the ballot offers.
 FIRST_OFFERED = pending(1)

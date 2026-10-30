@@ -21,7 +21,7 @@ from idleonwikibot.repos.world_7.research.research_shape_repo import (
     ResearchShapeRepo,
     multiplier_info,
 )
-from idleonwikibot.subjects.world_7.research.research import Research
+from idleonwikibot.subjects.world_7.research import Research
 
 BONUS = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.Research[5][0|c.asNumber(this._GenINFO[6])])'
 

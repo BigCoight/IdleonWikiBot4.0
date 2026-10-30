@@ -26,8 +26,8 @@ from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop
 from idleonwikibot.repos.world_2.weekly_battles.weekly_shop_pick_facts import (
     WeeklyShopPickFacts,
 )
+from idleonwikibot.subjects.account import tome
 from idleonwikibot.subjects.account.guild_bonuses.guilds import Guilds
-from idleonwikibot.subjects.account.tome import tome
 from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import UpgradeVault
 from idleonwikibot.subjects.world_2.weekly_battles.weekly_battles import WeeklyBattles
 

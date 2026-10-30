@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import re
-from functools import partial
 from typing import Any
 
 from idleonwikibot.core.wiki.part import shown_name
@@ -25,13 +24,12 @@ from idleonwikibot.repos.world_4.rift.rift_level_repo import (
     RiftBonusDetailRepo,
     RiftLevelRepo,
 )
-from idleonwikibot.subjects._core.shared import monster_name
 
 
 def _challenges(source: Source) -> list[dict[str, Any]]:
     monsters = source.repo(MonsterRepo)
 
-    monster = partial(monster_name, monsters)
+    monster = monsters.name_of
 
     return [
         {"level": one.level, "monster": monster(one.monster), "health": one.health, "task": spaced(one.task)}

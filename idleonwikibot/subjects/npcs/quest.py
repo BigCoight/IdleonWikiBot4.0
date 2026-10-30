@@ -8,11 +8,11 @@ from typing import Any
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.npcs.quests.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npcs.quests.quest_name_repo import QuestNameRepo
-from idleonwikibot.subjects._core.shared import name_key
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Quests")

@@ -6,14 +6,15 @@ import json
 from collections import Counter
 from typing import Any
 
+from idleonwikibot.core.wiki.cargo_fields import item_field
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.item import misc_2_shown
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
-from idleonwikibot.subjects._core.shared import item_field, name_key
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")

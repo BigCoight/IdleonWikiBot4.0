@@ -1312,7 +1312,6 @@
 ["idleonwikibot/core/wiki/rule_pricing.py"]
 "misc" = 1
 
-
 ["idleonwikibot/core/wiki/sandbox.py"]
 "explicit-any" = 5
 "misc" = 58
@@ -2928,20 +2927,14 @@
 ["idleonwikibot/models/world_5/sailing/sailing_slot_cost.py"]
 "explicit-any" = 1
 
-
-
 ["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
 "explicit-any" = 1
-
-
 
 ["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
 "explicit-any" = 1
 
-
 ["idleonwikibot/models/world_5/the_caverns/hole_rules.py"]
 "explicit-any" = 1
-
 
 ["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible_page.py"]
 "explicit-any" = 1
@@ -2970,7 +2963,6 @@
 ["idleonwikibot/models/world_5/the_caverns/occurrence.py"]
 "explicit-any" = 1
 
-
 ["idleonwikibot/models/world_5/the_caverns/the_bell/bell_method.py"]
 "explicit-any" = 1
 
@@ -2979,7 +2971,6 @@
 
 ["idleonwikibot/models/world_5/the_caverns/the_harp/harp.py"]
 "explicit-any" = 1
-
 
 ["idleonwikibot/models/world_5/the_caverns/well_sediment.py"]
 "explicit-any" = 1
@@ -3688,8 +3679,6 @@
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
 
-
-
 ["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
 "misc" = 3
 
@@ -3845,10 +3834,6 @@
 "explicit-any" = 11
 "misc" = 90
 
-["idleonwikibot/subjects/_core/shared.py"]
-"explicit-any" = 4
-"misc" = 22
-
 ["idleonwikibot/subjects/_core/uses.py"]
 "explicit-any" = 3
 "misc" = 14
@@ -3888,7 +3873,7 @@
 ["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
 "misc" = 3
 
-["idleonwikibot/subjects/account/pet_mart/pet_mart.py"]
+["idleonwikibot/subjects/account/pet_mart.py"]
 "explicit-any" = 13
 "misc" = 30
 
@@ -3904,7 +3889,7 @@
 "explicit-any" = 15
 "misc" = 195
 
-["idleonwikibot/subjects/account/tome/tome.py"]
+["idleonwikibot/subjects/account/tome.py"]
 "explicit-any" = 8
 "misc" = 21
 
@@ -3932,11 +3917,11 @@
 "explicit-any" = 9
 "misc" = 86
 
-["idleonwikibot/subjects/cards/card_packs/card_pack.py"]
+["idleonwikibot/subjects/card_pack.py"]
 "explicit-any" = 10
 "misc" = 193
 
-["idleonwikibot/subjects/enemies/bosses/boss.py"]
+["idleonwikibot/subjects/enemies/boss.py"]
 "explicit-any" = 11
 "misc" = 52
 
@@ -4031,7 +4016,7 @@
 "explicit-any" = 4
 "misc" = 18
 
-["idleonwikibot/subjects/npcs/quests/quest.py"]
+["idleonwikibot/subjects/npcs/quest.py"]
 "explicit-any" = 2
 "misc" = 10
 
@@ -4099,7 +4084,7 @@
 "explicit-any" = 19
 "misc" = 111
 
-["idleonwikibot/subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["idleonwikibot/subjects/world_2/bonus_ballot.py"]
 "explicit-any" = 1
 "misc" = 3
 
@@ -4234,7 +4219,7 @@
 "explicit-any" = 15
 "misc" = 74
 
-["idleonwikibot/subjects/world_6/grimoire/grimoire.py"]
+["idleonwikibot/subjects/world_6/grimoire.py"]
 "explicit-any" = 2
 "misc" = 30
 
@@ -4258,7 +4243,7 @@
 "explicit-any" = 9
 "misc" = 26
 
-["idleonwikibot/subjects/world_6/tesseract/tesseract.py"]
+["idleonwikibot/subjects/world_6/tesseract.py"]
 "explicit-any" = 3
 "misc" = 42
 
@@ -4273,7 +4258,7 @@
 ["idleonwikibot/subjects/world_7/gallery/gallery.py"]
 "explicit-any" = 2
 
-["idleonwikibot/subjects/world_7/jelly_operation/jelly_operator.py"]
+["idleonwikibot/subjects/world_7/jelly_operator.py"]
 "explicit-any" = 17
 "misc" = 138
 
@@ -4285,7 +4270,7 @@
 "explicit-any" = 2
 "misc" = 4
 
-["idleonwikibot/subjects/world_7/meritocracy/multi_meritocracy.py"]
+["idleonwikibot/subjects/world_7/multi_meritocracy.py"]
 "explicit-any" = 1
 "misc" = 3
 
@@ -4293,7 +4278,7 @@
 "explicit-any" = 5
 "misc" = 55
 
-["idleonwikibot/subjects/world_7/research/research.py"]
+["idleonwikibot/subjects/world_7/research.py"]
 "explicit-any" = 7
 "misc" = 41
 "var-annotated" = 1
@@ -4318,7 +4303,7 @@
 "explicit-any" = 6
 "misc" = 14
 
-["idleonwikibot/subjects/world_7/sushi_station/sushi_station.py"]
+["idleonwikibot/subjects/world_7/sushi_station.py"]
 "explicit-any" = 9
 "misc" = 46
 

@@ -202,6 +202,19 @@ class AnyCombined(AnyRepository):
         keyed = {id(row): key for key, row in primary.items()}
         return [keyed.get(id(row)) for row in primary.as_list]
 
+    def _named_on(self, one: Join, on: str, source: AnyRepository) -> dict[str, str]:
+        """The source key each primary row's field ``on`` names, under the primary's key: the key itself, or with
+        ``to="position"`` the source row at that position."""
+        keys = list(source.by_key)
+        found: dict[str, str] = {}
+        for key, row in self.built_sources()[self.primary].items():
+            value = field_value(row, on)
+            at = _position(value) if one.to == "position" else None
+            named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
+            if named is not None and named in source.by_key:
+                found[key] = named
+        return found
+
     def losses(self) -> list[str]:
         """Every source field whose value the combined row does not hold as the source published it."""
         found: list[str] = []
@@ -216,7 +229,8 @@ class AnyCombined(AnyRepository):
             source = sources.get(one.repo)
             if source is None:
                 continue
-            for key, at in one.matched(source.by_key, _model_field, order).items():
+            matched = self._named_on(one, one.on, source) if one.on is not None else one.matched(source.by_key, _model_field, order)
+            for key, at in matched.items():
                 if key.startswith("?"):
                     continue  # matches no primary row: reported as a problem by build
                 combined = self.get(key)
@@ -315,16 +329,9 @@ class Combined[R: Model](Repository[R], AnyCombined):
 
 
     def _joined_on(self, one: Join, on: str, source: AnyRepository) -> dict[str, str]:
-        """The source key each primary row's field ``on`` names: the key itself, or with ``to="position"`` the
-        source row at that position, a source row no primary row names then reported."""
+        """:meth:`_named_on`, a source row no primary row names reported where the join is by position."""
         keys = list(source.by_key)
-        found: dict[str, str] = {}
-        for key, row in self.built_sources()[self.primary].items():
-            value = field_value(row, on)
-            at = _position(value) if one.to == "position" else None
-            named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
-            if named is not None and named in source.by_key:
-                found[key] = named
+        found = self._named_on(one, on, source)
         if one.to == "position":
             for stray in (key for key in keys if key not in set(found.values())):
                 self.version.problem(f"{type(self).__name__}: {one.repo.__name__} row {stray!r} is named by no {self.primary.__name__} row")

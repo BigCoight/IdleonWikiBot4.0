@@ -5,12 +5,12 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cargo_fields import item_field
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.items.use_kind import UseKind
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_usage_repo import ItemUsageRepo
-from idleonwikibot.subjects._core.shared import item_field
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")

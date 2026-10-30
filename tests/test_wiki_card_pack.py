@@ -9,8 +9,8 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects import card_pack
 from idleonwikibot.subjects.account.gem_shop import gemshop
-from idleonwikibot.subjects.cards.card_packs import card_pack
 
 
 def test_the_page_is_listed_once() -> None:
@@ -69,12 +69,6 @@ def test_an_articles_pass_is_the_roll_covering_it(cut: Callable[..., Version]) -
     assert packs.call_for("odds", "|pack=CardPack3|pass=3") == ("odds", "|pack=CardPack3|roll=3|columns=card,rate,given")
     assert packs.call_for("bosses", "|packs=CardPack2,CardPack1|caption=Boss") == (
         "bosses", "|columns=card,pack2,pack1|caption=Boss")
-
-
-def test_a_chance_is_written_as_the_table_writes_it() -> None:
-    assert card_pack.chance_text(0.25) == "{{Chancedisplay|0.25}}"
-    assert card_pack.chance_text(1.5e-05) == "{{Chancedisplay|0.000015}}"
-    assert card_pack.chance_text(0) == "&mdash;"
 
 
 def test_a_card_s_chance_under_the_player_states_its_outcomes_test(cut: Callable[..., Version]) -> None:

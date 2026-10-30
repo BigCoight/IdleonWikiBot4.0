@@ -18,10 +18,6 @@
 "cast" = 3
 "validation" = 8
 
-["subjects/_core/shared.py"]
-"cast" = 3
-"regex" = 3
-
 ["subjects/_core/uses.py"]
 "cast" = 1
 "validation" = 4
@@ -59,7 +55,7 @@
 ["subjects/account/pack_mule/pack_mule_hard.py"]
 "regex" = 1
 
-["subjects/account/pet_mart/pet_mart.py"]
+["subjects/account/pet_mart.py"]
 "cast" = 1
 "string rows" = 6
 
@@ -74,7 +70,7 @@
 "cast" = 8
 "string rows" = 6
 
-["subjects/account/tome/tome.py"]
+["subjects/account/tome.py"]
 "cast" = 4
 "string rows" = 5
 
@@ -100,12 +96,12 @@
 "string rows" = 4
 "validation" = 1
 
-["subjects/cards/card_packs/card_pack.py"]
+["subjects/card_pack.py"]
 "cast" = 10
 "regex" = 6
 "string rows" = 3
 
-["subjects/enemies/bosses/boss.py"]
+["subjects/enemies/boss.py"]
 "cast" = 21
 "string rows" = 3
 
@@ -239,7 +235,7 @@
 "cast" = 5
 "string rows" = 5
 
-["subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["subjects/world_2/bonus_ballot.py"]
 "string rows" = 1
 
 ["subjects/world_2/island_expeditions/islands.py"]
@@ -362,13 +358,6 @@
 "regex" = 8
 "string rows" = 8
 
-
-
-
-
-
-
-
 ["subjects/world_6/compass/windwalker.py"]
 "cast" = 9
 "regex" = 3
@@ -378,7 +367,7 @@
 "cast" = 2
 "string rows" = 9
 
-["subjects/world_6/grimoire/grimoire.py"]
+["subjects/world_6/grimoire.py"]
 "cast" = 2
 "regex" = 2
 "string rows" = 1
@@ -399,7 +388,7 @@
 "cast" = 2
 "string rows" = 4
 
-["subjects/world_6/tesseract/tesseract.py"]
+["subjects/world_6/tesseract.py"]
 "cast" = 2
 "string rows" = 1
 
@@ -416,7 +405,7 @@
 ["subjects/world_7/gallery/gallery.py"]
 "string rows" = 2
 
-["subjects/world_7/jelly_operation/jelly_operator.py"]
+["subjects/world_7/jelly_operator.py"]
 "cast" = 19
 "string rows" = 5
 
@@ -429,7 +418,7 @@
 "cast" = 9
 "string rows" = 1
 
-["subjects/world_7/meritocracy/multi_meritocracy.py"]
+["subjects/world_7/multi_meritocracy.py"]
 "string rows" = 1
 
 ["subjects/world_7/minehead/minehead.py"]
@@ -437,7 +426,7 @@
 "regex" = 2
 "string rows" = 2
 
-["subjects/world_7/research/research.py"]
+["subjects/world_7/research.py"]
 "cast" = 8
 "string rows" = 1
 "validation" = 1
@@ -459,7 +448,7 @@
 "cast" = 6
 "regex" = 1
 
-["subjects/world_7/sushi_station/sushi_station.py"]
+["subjects/world_7/sushi_station.py"]
 "cast" = 11
 "string rows" = 2
 

@@ -29,8 +29,33 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
+- `price` (`core.wiki.numbers`): A price as a string a page formats exactly
+- `multiplier` (`core.wiki.numbers`): A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it
+- `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
+- `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
+- `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
+- `without_phrases` (`core.wiki.readouts`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
+- `item_field` (`core.wiki.cargo_fields`): One field of an item's row, or nothing where it holds nothing
+- `nested` (`core.wiki.cargo_fields`): An item block's nested object ``name`` (a card's ``cardData``, a stamp's ``scaling``), or nothing where it holds none: each nested object is a Cargo table of its own
+- `nested_entries` (`core.wiki.cargo_fields`): An item block's list of objects ``name`` (a trap box's ``times``), each a row of its own table
+- class `PerLevel` (`core.wiki.curves`): A per-level curve as ``Module:PerLevel`` and the Calculator gadget read it: what :func:`curve` and :func:`fitted_curve` make and a row carries
+- `whole` (`core.wiki.curves`)
+- `whole` (`core.wiki.curves`)
+- `whole` (`core.wiki.curves`): A price as a number rather than as a float
+- `per_level` (`core.wiki.curves`): A game mark filled per level: ``{10 per level}``, or ``{50 + 10 per level}`` over a base
+- `curve` (`core.wiki.curves`): A per-level fill as data: the curve a table publishes in place of its text
+- `notation_figure` (`core.wiki.curves`): A number as a per-level fill writes it
+- `fitted_curve` (`core.wiki.curves`): A curve from a fit of the game's own expression (``models.common.level_curve``)
+- `curve_text` (`core.wiki.curves`): The notation of a curve from :func:`curve`, as ``Module:PerLevel`` writes it
+- `scaling` (`core.wiki.curves`): One scaling as its three fields, ``form``, ``x1`` and ``x2``, or three blanks where there is none
+- class `ReadingSchedule` (`core.wiki.schedule`): What a page says about its readings (``Module:Update Schedule``'s values)
+- class `UnreadSchedule` (`core.wiki.schedule`): The workflow's cron is not one this reader understands
+- `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line
+- `hours_and_minute` (`core.wiki.schedule`): The UTC hours and the minute a daily cron runs at
+- `update_values` (`core.wiki.schedule`): What a page says about its readings: the UTC hours and minute they run at, the hours between them where they are evenly spaced, and the newest reading (``taken``: ISO 8601 UTC moments) in Pacific time and as a moment
+- `tournament_shop_update` (`core.wiki.schedule`): How often the Tournament shop's readings are taken and the newest one
 
 ## Places, worlds and names
 
@@ -75,6 +100,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `open_picture` (`core.wiki.files`): An exported picture by its asset path, as RGBA
 - `picture_bytes` (`core.wiki.files`): An exported picture's file, by its asset path, as it is on disk
 - `png_bytes` (`core.wiki.files`): A picture as PNG bytes
+- class `Indexed` (`core.wiki.files`): A row that holds its index
+- `index_number` (`core.wiki.files`): A row's number, as its picture is named: its index
 - class `MissingIndex` (`core.wiki.picture_index`): A build has no picture index yet
 - class `Rule` (`core.wiki.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
 - `rules` (`core.wiki.picture_index`): Each repository's rule, by class name
@@ -191,19 +218,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
-- `scaling` (`subjects._core.shared`): One scaling as three fields, or three blanks where there is none
-- `name_key` (`subjects._core.shared`): A talent's name in a form a Cargo query can carry
-- `says` (`subjects._core.shared`): One description split into what it does and what the game reads out
-- `price` (`subjects._core.shared`): A price as a string a page formats exactly
-- `multiplier` (`subjects._core.shared`): A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it
-- `geometric` (`subjects._core.shared`): ``first * ratio**level`` summed over levels 0 to ``count - 1``
-- `item_field` (`subjects._core.shared`): One field of an item's row, or nothing where it holds nothing
-- `without_phrases` (`subjects._core.shared`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
-- `chance_text` (`subjects._core.shared`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
-- `index_number` (`subjects._core.shared`): A row's number, as its picture is named: its index
-- `monster_name` (`subjects._core.shared`): A monster's name with its words spaced, or its key where the repository has none
-- `cost_item` (`subjects._core.shared`): The item an upgrade costs, named ``<prefix><cost type>``: its id and the game's name for it
-- `tournament_shop_update` (`subjects._core.shared`): How often the Tournament shop's readings are taken and the newest one (:mod:`core.wiki.schedule`)
 
 ## Wiki tables
 

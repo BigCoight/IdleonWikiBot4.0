@@ -34,7 +34,6 @@ from idleonwikibot.repos.world_6.tesseract.tesseract_rules_repo import Tesseract
 from idleonwikibot.repos.world_6.tesseract.tesseract_upgrade_repo import (
     TesseractUpgradeRepo,
 )
-from idleonwikibot.subjects._core.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
 
@@ -91,7 +90,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
             "index": index,
             "name": spaced(one.name),
             "text": spaced(one.description),
-            "cost": cost_item(items, COST_ITEM, one.cost_type),
+            "cost": items.cost_item(COST_ITEM, one.cost_type),
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,

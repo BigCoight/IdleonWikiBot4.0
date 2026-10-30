@@ -9,9 +9,11 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.effect_notes import noted
+from idleonwikibot.core.wiki.numbers import price
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.world_7.sushi_station.sushi_cost_rule import SUSHI_COST
 from idleonwikibot.models.world_7.sushi_station.sushi_upgrade_fills import (
     SushiUpgradeFill,
@@ -28,7 +30,6 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import
 from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
     SushiUpgradeFillsRepo,
 )
-from idleonwikibot.subjects._core.shared import name_key, price
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.

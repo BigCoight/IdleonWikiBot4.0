@@ -19,7 +19,7 @@ from idleonwikibot.subjects.world_3.bubba.bubba import Bubba
 from idleonwikibot.subjects.world_7.coral_reef.coral_reef import CoralReef
 from idleonwikibot.subjects.world_7.legend_talents.legend_talents import LegendTalents
 from idleonwikibot.subjects.world_7.minehead.minehead import Minehead
-from idleonwikibot.subjects.world_7.research.research import Research
+from idleonwikibot.subjects.world_7.research import Research
 from idleonwikibot.subjects.world_7.the_button.button import Button
 from idleonwikibot.subjects.world_7.the_clamworks.clamworks import Clamworks
 from idleonwikibot.subjects.world_7.zenith_market.zenith_market import ZenithMarket

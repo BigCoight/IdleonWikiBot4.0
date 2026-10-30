@@ -31,6 +31,7 @@ from typing import Any
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.numbers import multiplier
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.enemies.bosses.boss_rules import BossFight, BossRules
@@ -53,7 +54,6 @@ from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_6.emperor.emperor_bonus_repo import EmperorBonusRepo
-from idleonwikibot.subjects._core.shared import multiplier
 
 #: The wiki's name for the first difficulty; the game names only the others.
 FIRST = "Normal"

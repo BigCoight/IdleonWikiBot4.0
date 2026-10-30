@@ -34,15 +34,14 @@ from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
+from idleonwikibot.subjects.world_6 import grimoire, tesseract
 from idleonwikibot.subjects.world_6.compass import windwalker
 from idleonwikibot.subjects.world_6.farming import farming
-from idleonwikibot.subjects.world_6.grimoire import grimoire
 from idleonwikibot.subjects.world_6.royal_armory import royal_armory
 from idleonwikibot.subjects.world_6.sneaking import sneaking
-from idleonwikibot.subjects.world_6.tesseract import tesseract
+from idleonwikibot.subjects.world_7 import sushi_station
 from idleonwikibot.subjects.world_7.minehead import minehead
 from idleonwikibot.subjects.world_7.spelunking import shop
-from idleonwikibot.subjects.world_7.sushi_station import sushi_station
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:

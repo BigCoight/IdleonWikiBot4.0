@@ -13,13 +13,34 @@ list or step (``17 */6 * * *``, ``17 0,6,12,18 * * *``), every day.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from datetime import timedelta
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, TypedDict
 
 from idleonwikibot.core.wiki.pacific import pacific_minute
 from idleonwikibot.paths import PACKAGE_ROOT
+from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import (
+    TournamentShopHistoryRepo,
+)
+
+if TYPE_CHECKING:
+    from idleonwikibot.core.wiki.subject import Subject
 
 WORKFLOW = PACKAGE_ROOT.parent / ".github" / "workflows" / "tournament-record.yml"
+
+
+#: The hours from one day's reading to the same hour the next day.
+_DAY = timedelta(days=1) // timedelta(hours=1)
+
+
+class ReadingSchedule(TypedDict):
+    """What a page says about its readings (``Module:Update Schedule``'s values)."""
+
+    readHours: list[int]
+    readMinute: int
+    readEvery: int | None
+    lastReading: str | None
+    lastReadingAt: str | None
 
 
 class UnreadSchedule(ValueError):
@@ -36,12 +57,12 @@ def cron(text: str) -> str:
 
 def hours_and_minute(expression: str) -> tuple[list[int], int]:
     """The UTC hours and the minute a daily cron runs at."""
-    fields = expression.split()
-    if len(fields) != 5 or fields[2:] != ["*", "*", "*"] or not fields[0].isdigit():
+    at, hour, *daily = expression.split()
+    if daily != ["*", "*", "*"] or not at.isdigit():
         raise UnreadSchedule(f"cron {expression!r}")
-    minute, hour = int(fields[0]), fields[1]
+    minute = int(at)
     if hour.startswith("*/") and hour[2:].isdigit():
-        hours = list(range(0, 24, int(hour[2:])))
+        hours = list(range(0, _DAY, int(hour[2:])))
     elif all(part.isdigit() for part in hour.split(",")):
         hours = sorted(int(part) for part in hour.split(","))
     else:
@@ -49,14 +70,19 @@ def hours_and_minute(expression: str) -> tuple[list[int], int]:
     return hours, minute
 
 
-def update_values(taken: Iterable[str], workflow: Path = WORKFLOW) -> dict[str, Any]:
+def update_values(taken: Iterable[str], workflow: Path = WORKFLOW) -> ReadingSchedule:
     """What a page says about its readings: the UTC hours and minute they run at,
     the hours between them where they are evenly spaced, and the newest reading
     (``taken``: ISO 8601 UTC moments) in Pacific time and as a moment."""
     hours, minute = hours_and_minute(cron(workflow.read_text(encoding="utf-8")))
-    gaps = {later - earlier for earlier, later in zip(hours, [*hours[1:], hours[0] + 24], strict=True)}
+    gaps = {later - earlier for earlier, later in zip(hours, [*hours[1:], hours[0] + _DAY], strict=True)}
     newest = max(taken, default=None)
     return {
         "readHours": hours, "readMinute": minute, "readEvery": gaps.pop() if len(gaps) == 1 else None,
         "lastReading": pacific_minute(newest) if newest else None, "lastReadingAt": newest,
     }
+
+
+def tournament_shop_update(subject: Subject) -> ReadingSchedule:
+    """How often the Tournament shop's readings are taken and the newest one. A subject's ``update_values``."""
+    return update_values(one.taken for one in subject.source.repo(TournamentShopHistoryRepo).as_list)

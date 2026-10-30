@@ -53,8 +53,9 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "subject helpers",
         r"def _?(index_number|monster_name|cost_item|tournament_shop_update)\(",
-        ("subjects/_core/shared.py",),
-        "the subjects' shared readers: subjects/_core/shared.py",
+        ("core/wiki/files.py", "core/wiki/schedule.py", "repos/enemies/monster_repo.py", "repos/items/item_repo.py"),
+        "the library's readers: `files.index_number`, `schedule.tournament_shop_update`, `MonsterRepo.name_of`, "
+        "`ItemRepo.cost_item`",
     ),
     (
         "node walk",

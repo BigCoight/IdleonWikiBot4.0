@@ -21,6 +21,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import pacific_date
+from idleonwikibot.core.wiki.schedule import tournament_shop_update
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
@@ -44,7 +45,6 @@ from idleonwikibot.repos.plumbing.server.tournament_level_up_history_repo import
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
-from idleonwikibot.subjects._core.shared import tournament_shop_update
 
 #: The two counters, as the game's own screens name them.
 SHOP = "Pet Mart"

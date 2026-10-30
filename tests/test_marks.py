@@ -18,10 +18,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.bonuses import marks
+from idleonwikibot.core.wiki.readouts import says
 from idleonwikibot.repos._core import overrides
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkReadoutRepo
-from idleonwikibot.subjects._core.shared import says
 
 #: Which column of the stand-in shop holds a row's sentence.
 TEXT = 12

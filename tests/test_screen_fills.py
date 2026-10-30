@@ -32,7 +32,7 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import
 from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
     SushiUpgradeFillsRepo,
 )
-from idleonwikibot.subjects.world_7.sushi_station import sushi_station
+from idleonwikibot.subjects.world_7 import sushi_station
 
 ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
 

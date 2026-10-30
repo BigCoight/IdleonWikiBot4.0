@@ -28,7 +28,6 @@ from idleonwikibot.overrides.constants.world_6.grimoire import NO_HIGHEST_LEVEL
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.world_6.grimoire.grimoire_upgrade_repo import GrimoireUpgradeRepo
-from idleonwikibot.subjects._core.shared import cost_item
 
 #: The game's highest level for an upgrade that has none.
 
@@ -60,7 +59,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
         {
             "name": spaced(one.name),
             "text": spaced(one.description),
-            "cost": cost_item(items, COST_ITEM, one.cost_type),
+            "cost": items.cost_item(COST_ITEM, one.cost_type),
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,

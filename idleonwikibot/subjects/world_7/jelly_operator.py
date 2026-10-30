@@ -35,15 +35,18 @@ its Fever column only for the Feverizer.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.logic.series import geometric
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.effect_notes import noted
-from idleonwikibot.core.wiki.numbers import figure
+from idleonwikibot.core.wiki.numbers import figure, multiplier, price, whole_or_float
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
@@ -68,7 +71,6 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_fill_repo import 
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
-from idleonwikibot.subjects._core.shared import geometric, multiplier, price
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
 
@@ -85,7 +87,7 @@ FRAMES = pending(60)
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
 
 
-def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
+def dollars(rules: JellyRules) -> dict[int, tuple[str, Callable[[float], str]]]:
     """The upgrades whose ``$`` the screen fills from their own level, for the levels table.
 
     Each is the ``JellyUPG`` row and a function of the upgrade's total bonus
@@ -314,10 +316,10 @@ class JellyOperator(Subject):
     upgrades = Table("upgrade_table_rows", key="name", files={"image_file": "JellyUpg{row}.png"})
     # A table of each level for the upgrades with a few, each under a heading.
     tiers = Table("tier_rows", key="key", filters=("upgrade",))
-    obstructions = Table(
+    obstructions = Table[Mapping[str, Json]](
         "obstruction_table_rows",
         key="name",
-        files={"image_file": lambda row: f"JellyOp{row['number'] - 1}.png"},
+        files={"image_file": lambda row: f"JellyOp{whole_or_float(row['number']) - 1}.png"},
     )
     cells = Table("cell_table_rows", key="name", files={"image_file": "JellyUnit{index}.png"})
     # Any level, past the listed ones, from the bot's formulas, in the box over it.
