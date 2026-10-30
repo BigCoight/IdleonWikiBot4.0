@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette import (
     GamingPalette as GamingPaletteModel,
 )
@@ -14,7 +15,19 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_repo impor
 )
 
 
-class GamingPalette(Combined[GamingPaletteModel]):
+class GamingPaletteRow(GamingPaletteModel):
+    """A palette colour with its place on the board."""
+
+    page: Count | None = None
+    row: Count | None = None
+    column: Count | None = None
+    shifted: bool | None = None
+
+    class Meta(GamingPaletteModel.Meta):
+        hide = ("row",)
+
+
+class GamingPalette(Combined[GamingPaletteRow]):
     """Each palette colour with its place on the board."""
 
     primary = GamingPaletteRepo

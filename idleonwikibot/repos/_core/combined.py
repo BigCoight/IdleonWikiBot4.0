@@ -19,6 +19,11 @@ The join is declared, never written by hand:
   ``drop`` leaves out fields that only repeat the key; ``rename`` names a
   field another source also holds; ``into`` holds the source's row whole under
   one field (a priced rule as one column: ``Join(FountainPriceRepo, into="cost")``).
+- the row's model, named by ``Combined[...]`` and declared beside the repository:
+  the primary's model with each joined field written out as its source types it,
+  ``| None`` (``class GuildBonusRow(GuildBonus)``, ``class GuildBonus(Combined[GuildBonusRow])``).
+  The class refuses, when it is made, a row that lacks a joined field, types one
+  otherwise than its source, or hides or shows one otherwise than its source.
 
 A table holding one row for the whole system (a shop's level steps) is not one
 row per thing and is never joined: it stays its own repository.
@@ -32,26 +37,29 @@ both hold is a declaration error.
 the source rows a capture stored, so a capture written before a combined
 repository existed reads as if it had held one, and History stays continuous.
 A capture holds a repository's keyed rows only, so a position is read in their
-order; :meth:`Combined.losses` and the archive check compare that with a live
+order; :meth:`AnyCombined.losses` and the archive check compare that with a live
 build of every extracted build.
 """
 
 from __future__ import annotations
 
-import sys
 import typing
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
-from pydantic import create_model
-
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.models._core.exported_data import ExportedRow
+from idleonwikibot.models._core.field_reads import (
+    JoinedParts,
+    defaults_to_none,
+    field_types,
+    field_value,
+)
+from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
-
-#: Reads a field off a row: an attribute of a model, or an exported name of a dict.
-Read = Callable[[Any, str], Any]
 
 
 @dataclass(frozen=True)
@@ -59,7 +67,7 @@ class Join:
     """A source with one row per thing, joined onto the primary's rows."""
 
     #: The source repository.
-    source: type[Repository[Any]]
+    source: type[AnyRepository]
     #: The primary's key for a source row's value, ``{}`` standing for the value.
     key: str = "{}"
     #: The source field holding the value; the source's own key when unset.
@@ -67,7 +75,7 @@ class Join:
     #: What the value names: the primary's key, or its position in the ordered rows.
     to: Literal["key", "position"] = "key"
     #: Field values a source row must hold to join (``{"page": 0}``).
-    where: Mapping[str, Any] = field(default_factory=dict)
+    where: Mapping[str, Json] = field(default_factory=dict)
     #: The source's fields left out: those that only repeat the key.
     drop: tuple[str, ...] = ()
     #: Source field -> its name in the combined row, for a name another source holds.
@@ -86,15 +94,15 @@ class Join:
         """``name``'s field in the combined row."""
         return self.rename.get(name, name)
 
-    def matched(self, rows: Mapping[str, Any], read: Read, primary: list[str | None]) -> dict[str, Any]:
-        """The source ``rows`` under the primary's keys.
+    def matched[T](self, rows: Mapping[str, T], read: Callable[[T, str], object], primary: list[str | None]) -> dict[str, str]:
+        """The source key of each of ``rows``, under the primary's key it joins.
 
         ``primary`` is the primary's keys in its order (``None`` for a
         placeholder). A row whose value names no primary row is returned under
         ``"?<source key>"``, for the caller to report.
         """
         keys = set(filter(None, primary))
-        found: dict[str, Any] = {}
+        found: dict[str, str] = {}
         for key, row in rows.items():
             if any(read(row, name) != value for name, value in self.where.items()):
                 continue
@@ -106,192 +114,208 @@ class Join:
             elif value is not None:
                 target = self.key.format(value)
                 target = target if target in keys else None
-            found[target if target is not None else f"?{key}"] = row
+            found[target if target is not None else f"?{key}"] = key
         return found
 
 
-def _position(value: Any) -> int | None:
+def _position(value: object) -> int | None:
     """``value`` as a position, or ``None`` for one that is not a whole number."""
+    if not isinstance(value, (int, float, str)):
+        return None
     try:
         return int(value) if float(value) == int(value) else None
-    except (TypeError, ValueError):
+    except ValueError:
         return None
 
 
-class Combined[M: Model](Repository[M]):
-    """One row per thing, joined from :attr:`primary` and :attr:`joins`.
+def _model_field(row: object, name: str) -> object:
+    """A built row's field ``name``: the read :meth:`Join.matched` makes of a live source."""
+    return field_value(row, name) if isinstance(row, Model) else None
 
-    Typed by the primary's model: every row is an instance of a model made
-    from it (a subclass), with the joined fields added, so a reader of the
-    primary's fields reads a combined row unchanged.
-    """
+
+class AnyCombined(AnyRepository):
+    """A combined repository of any row model: the joins, read by what holds several."""
 
     #: The thing's own table: it keys and orders the rows.
-    primary: ClassVar[type[Repository[Any]]]
+    primary: ClassVar[type[AnyRepository]]
     #: The sources joined onto it.
     joins: ClassVar[tuple[Join, ...]] = ()
-    #: The row model, made from the primary's and the joined sources' models.
-    row_model: ClassVar[type[Model]]
-
-    #: The built primary, set by the loader.
-    _primary: Repository[Any]
 
     def __init__(self, version: Version) -> None:
         super().__init__(version)
-        self._parts: dict[int, dict[type[Repository[Any]], Any]] = {}
-
-    def __init_subclass__(cls, **kwargs: Any) -> None:
-        super().__init_subclass__(**kwargs)
-        if "primary" not in cls.__dict__:
-            return
-        if cls.place is None:
-            cls.place = cls.primary.place
-        cls.names_from = cls.names_from or cls.primary.names_from
-        cls.keys_are = cls.keys_are or cls.primary.keys_are
-        cls.ts_keyed = cls.ts_keyed or cls.primary.ts_keyed
-        cls.row_model = combined_model(cls)
-        # Named in its module, as the export and a process pool find a model.
-        setattr(sys.modules[cls.__module__], cls.row_model.__name__, cls.row_model)
+        #: The built primary and joined sources, kept with the rows they joined.
+        self._sources: dict[type[AnyRepository], AnyRepository] = {}
+        #: Each row's key in each source, by the row's identity.
+        self._parts: dict[int, dict[type[AnyRepository], str]] = {}
 
     @classmethod
-    def model_class(cls) -> type[Model]:
-        return cls.row_model
-
-    @classmethod
-    def dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def dependencies(cls) -> dict[str, type[AnyRepository]]:
         return {**super().dependencies(), "_primary": cls.primary}
 
     @classmethod
-    def optional_dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def optional_dependencies(cls) -> dict[str, type[AnyRepository]]:
         joined = {f"_join_{at}": one.source for at, one in enumerate(cls.joins)}
         return {**super().optional_dependencies(), **joined}
 
     @classmethod
-    def sources(cls) -> tuple[type[Repository[Any]], ...]:
+    def sources(cls) -> tuple[type[AnyRepository], ...]:
         """The primary and every joined source."""
         return (cls.primary, *(one.source for one in cls.joins))
 
+    def built_sources(self) -> dict[type[AnyRepository], AnyRepository]:
+        """The primary and each joined source this build has, built (the loader built them first)."""
+        if not self._sources:
+            loader = Loader.for_version(self.version)
+            self._sources = {self.primary: loader.get(self.primary), **{
+                one.source: loader.get(one.source) for one in self.joins if one.source(self.version).sections_present()}}
+        return self._sources
+
+    def order(self) -> list[str | None]:
+        """The primary's keys in its order, ``None`` for a placeholder."""
+        primary = self.built_sources()[self.primary]
+        keyed = {id(row): key for key, row in primary.items()}
+        return [keyed.get(id(row)) for row in primary.as_list]
+
+    def losses(self) -> list[str]:
+        """Every source field whose value the combined row does not hold as the source published it."""
+        found: list[str] = []
+        sources = self.built_sources()
+        for key, row in sources[self.primary].items():
+            combined = self.get(key)
+            for name in self.primary.model_class().model_fields:
+                if combined is None or field_value(combined, name) != field_value(row, name):
+                    found.append(f"{self.primary.__name__}[{key}].{name}")
+        order = self.order()
+        for one in self.joins:
+            source = sources.get(one.source)
+            if source is None:
+                continue
+            for key, at in one.matched(source.by_key, _model_field, order).items():
+                if key.startswith("?"):
+                    continue  # matches no primary row: reported as a problem by build
+                combined = self.get(key)
+                for name in one.fields():
+                    if combined is None or field_value(combined, one.named(name)) != field_value(source.require(at), name):
+                        found.append(f"{one.source.__name__}->{key}.{name}")
+        return found
+
+
+class Combined[R: Model](Repository[R], AnyCombined):
+    """One row per thing, joined from :attr:`primary` and :attr:`joins`, each row the ``R`` it names."""
+
+    def __init_subclass__(cls, **kwargs: object) -> None:
+        super().__init_subclass__()
+        try:
+            primary = cls.primary
+        except AttributeError:
+            return  # a kind of combined repository, declaring no join of its own
+        if cls.place is None:
+            cls.place = primary.place
+        cls.names_from = cls.names_from or primary.names_from
+        cls.keys_are = cls.keys_are or primary.keys_are
+        cls.ts_keyed = cls.ts_keyed or primary.ts_keyed
+        faults = row_faults(cls)
+        if faults:
+            raise TypeError(f"{cls.__name__}: " + "; ".join(faults))
+
     def build(self) -> None:
-        primary = self._primary
-        order = self._order()
-        joined = [self._joined(at, one, order) for at, one in enumerate(self.joins)]
-        model = type(self).row_model
+        sources = self.built_sources()
+        primary = sources[self.primary]
+        order = self.order()
+        joined = [self._joined(one, sources.get(one.source), order) for one in self.joins]
         for row, key in zip(primary.as_list, order, strict=True):
-            values = {name: getattr(row, name) for name in type(row).model_fields}
-            for one, rows in zip(self.joins, joined, strict=True):
-                found = rows.get(key) if key is not None else None
-                values.update({one.named(name): getattr(found, name, None) for name in one.fields()})
-                if one.into is not None:
-                    values[one.into] = found
-            combined = typing.cast(M, model.model_validate(values))
-            self._parts[id(combined)] = {
-                self.primary: row,
-                **{one.source: rows.get(key) if key is not None else None for one, rows in zip(self.joins, joined, strict=True)},
-            }
+            found = [(one, sources[one.source].require(rows[key]) if key is not None and key in rows else None)
+                     for one, rows in zip(self.joins, joined, strict=True)]
+            parts = JoinedParts(
+                row,
+                {one.named(name): (part, name) for one, part in found for name in one.fields()},
+                {one.into: part for one, part in found if one.into is not None},
+            )
+            combined = self.row().model_validate(parts, from_attributes=True)
             if key is not None:
                 self._by_key[key] = combined
             self._items.append(combined)
+            self._parts[id(combined)] = {
+                **({self.primary: key} if key is not None else {}),
+                **{one.source: rows[key] for one, rows in zip(self.joins, joined, strict=True) if key is not None and key in rows},
+            }
 
-    def part[S: Model](self, row: M, source: type[Repository[S]]) -> S | None:
+    @classmethod
+    def row(cls) -> type[R]:
+        """The row model ``Combined[R]`` names, typed as the rows are.
+
+        The class read it from its base and checked it when it was made (:func:`row_faults`); the
+        type checker cannot follow a class read from a base, so this states what the check found.
+        """
+        return typing.cast("type[R]", cls.model_class())
+
+    def part[S: Model](self, row: R, source: type[Repository[S]]) -> S | None:
         """``row``'s row in ``source`` (the primary or a joined one), typed as that source's model; ``None`` where it has none."""
-        return typing.cast(S | None, self._parts.get(id(row), {}).get(source))
+        key = self._parts.get(id(row), {}).get(source)
+        built = self.built_sources().get(source)
+        return built.get(key) if key is not None and isinstance(built, source) else None
 
     def only[S: Model](self, source: type[Repository[S]]) -> S | None:
         """For a system's one-row repository: its row in ``source``; ``None`` on a build without it."""
         rows = self.as_list
         return self.part(rows[0], source) if rows else None
 
-    def losses(self) -> list[str]:
-        """Every source field whose value the combined row does not hold as the source published it."""
-        found: list[str] = []
-        for key, row in self._primary.items():
-            combined = self.get(key)
-            for name in self.primary.model_class().model_fields:
-                if combined is None or getattr(combined, name) != getattr(row, name):
-                    found.append(f"{self.primary.__name__}[{key}].{name}")
-        order = self._order()
-        for at, one in enumerate(self.joins):
-            source: Repository[Any] | None = getattr(self, f"_join_{at}")
-            if source is None:
-                continue
-            for key, row in one.matched(source.by_key, getattr, order).items():
-                if key.startswith("?"):
-                    continue  # matches no primary row: reported as a problem by build
-                combined = self.get(key)
-                for name in one.fields():
-                    if combined is None or getattr(combined, one.named(name)) != getattr(row, name):
-                        found.append(f"{one.source.__name__}->{key}.{name}")
-        return found
-
-    def _order(self) -> list[str | None]:
-        """The primary's keys in its order, ``None`` for a placeholder."""
-        keyed = {id(row): key for key, row in self._primary.items()}
-        return [keyed.get(id(row)) for row in self._primary.as_list]
-
-    def _joined(self, at: int, one: Join, order: list[str | None]) -> dict[str, Any]:
-        """The source's rows under the primary's keys, its strays reported."""
-        source: Repository[Any] | None = getattr(self, f"_join_{at}")
+    def _joined(self, one: Join, source: AnyRepository | None, order: list[str | None]) -> dict[str, str]:
+        """The source's keys under the primary's keys, its strays reported."""
         name = type(self).__name__
         if source is None or not len(source):
-            if len(self._primary):
+            if len(self.built_sources()[self.primary]):
                 self.version.problem(f"{name}: {one.source.__name__} has no rows on this build; its fields are empty")
             return {}
-        rows = one.matched(source.by_key, getattr, order)
+        rows = one.matched(source.by_key, _model_field, order)
         for key in rows:
             if key.startswith("?"):
                 self.version.problem(f"{name}: {one.source.__name__} row {key[1:]!r} matches no {self.primary.__name__} row")
         return rows
 
 
-def combined_model(combined: type[Combined[Any]]) -> type[Model]:
-    """The row model of ``combined``: the primary's, with each join's fields optional.
-
-    Raises:
-        TypeError: If two sources hold a field of one name, which the join
-            would silently overwrite.
-    """
+def row_faults(combined: type[AnyCombined]) -> list[str]:
+    """What the declared row of ``combined`` gets wrong: a joined field missing, typed or hidden otherwise than its source."""
+    row = combined.model_class()
     base = combined.primary.model_class()
+    if not issubclass(row, base):
+        return [f"its row {row.__name__} is not a {base.__name__}"]
     held = dict.fromkeys(base.model_fields, combined.primary.__name__)
-    extra: dict[str, Any] = {}
-    declared: dict[str, set[str]] = {"hide": set(), "show": set()}
+    faults: list[str] = []
     for one in combined.joins:
         model = one.source.model_class()
-        for key, names in declared.items():
-            names |= {one.named(name) for name in model.declared(key) & set(one.fields())}
-        for name in one.fields():
-            target = one.named(name)
+        wanted = {one.named(name): model.model_fields[name] for name in one.fields()}
+        for target, info in wanted.items():
             if target in held:
-                raise TypeError(
-                    f"{combined.__name__}: {one.source.__name__}.{name} is also held by {held[target]}; "
-                    f"drop it or rename it in the Join"
-                )
+                faults.append(f"{one.source.__name__} holds {target}, which {held[target]} also holds; drop or rename it in the Join")
             held[target] = one.source.__name__
-            info = model.model_fields[name]
-            extra[target] = (typing.cast(Any, info.annotation) | None, None)
+            faults += _field_faults(row, target, field_types(info), one.source.__name__)
         if one.into is not None:
             if one.into in held:
-                raise TypeError(f"{combined.__name__}: {one.source.__name__} is held as {one.into}, which {held[one.into]} also holds")
+                faults.append(f"{one.source.__name__} is held as {one.into}, which {held[one.into]} also holds")
             held[one.into] = one.source.__name__
-            extra[one.into] = (model | None, None)
-    made: type[Model] = create_model(
-        f"{combined.__name__}Row",
-        __base__=base,
-        __module__=combined.__module__,
-        __doc__=f"A {base.__name__} row joined with {', '.join(j.source.__name__ for j in combined.joins)}.",
-        **extra,
-    )
-    # The primary's own declarations stay; a joined field is hidden or shown
-    # as its source's model declares it.
-    parent = getattr(base, "Meta", None)
-    made.Meta = type(  # type: ignore[attr-defined]
-        "Meta",
-        (parent,) if parent is not None else (),
-        {key: tuple(sorted(names | base.declared(key))) for key, names in declared.items()},
-    )
-    return made
+            faults += _field_faults(row, one.into, frozenset({model}), one.source.__name__)
+        for key in ("hide", "show"):
+            said = {one.named(name) for name in model.declared(key) & set(one.fields())}
+            given = row.declared(key) & set(wanted)
+            if said != given:
+                faults.append(f"{row.__name__} {key}s {sorted(given)} of {one.source.__name__}'s fields, which {key}s {sorted(said)}")
+    return faults
 
 
-def recompose(keyed: Mapping[str, Any], combined: tuple[type[Combined[Any]], ...]) -> dict[str, Any]:
+def _field_faults(row: type[Model], name: str, wanted: frozenset[object], source: str) -> list[str]:
+    """``row``'s field ``name`` against the types its source gives it, ``None`` allowed and the default."""
+    info = row.model_fields.get(name)
+    if info is None:
+        return [f"{row.__name__} lacks {source}'s field {name}"]
+    if field_types(info) != wanted or not defaults_to_none(info):
+        return [f"{row.__name__}.{name} is not {source}'s type | None = None"]
+    return []
+
+
+def recompose(
+    keyed: Mapping[str, Mapping[str, ExportedRow]], combined: tuple[type[AnyCombined], ...],
+) -> dict[str, dict[str, ExportedRow]]:
     """``keyed`` (``Folder/Repo -> rows``, as exported) with each combined repository it lacks joined from its sources.
 
     A capture that holds a combined repository already, or lacks its primary,
@@ -300,36 +324,31 @@ def recompose(keyed: Mapping[str, Any], combined: tuple[type[Combined[Any]], ...
     """
     from idleonwikibot.repos._core.places import key_of
 
-    out = dict(keyed)
+    out = {key: dict(rows) for key, rows in keyed.items()}
     by_name = {key.rpartition("/")[2]: key for key in keyed}
     for repo in combined:
         if repo.primary.__name__ not in by_name or repo.__name__ in by_name:
             continue
-        target = key_of(repo.__name__)
-        primary = out[by_name[repo.primary.__name__]]
-        if not isinstance(primary, dict):
-            continue
-        rows = {key: dict(row) for key, row in primary.items()}
+        rows = {key: dict(row) for key, row in out[by_name[repo.primary.__name__]].items()}
+        keys: list[str | None] = list(rows)
         for one in repo.joins:
             # A source the capture predates adds no fields: the capture did not have them.
-            source = out.get(by_name.get(one.source.__name__, ""))
-            if not isinstance(source, dict):
+            stored = out.get(by_name.get(one.source.__name__, ""))
+            if stored is None:
                 continue
             model = one.source.model_class()
 
-            def read(row: Any, name: str, model: type[Model] = model) -> Any:
+            def read(row: ExportedRow, name: str, model: type[Model] = model) -> Json:
                 return row.get(exported_name(model, name)) if name in model.model_fields else None
 
-            under = one.matched(source, read, list(rows))
-            combined_model_ = repo.model_class()
+            under = one.matched(stored, read, keys)
+            row_model = repo.model_class()
             for key, row in rows.items():
-                found = under.get(key) or {}
-                row.update(
-                    {exported_name(combined_model_, one.named(name)): read(found, name) for name in one.fields()}
-                )
+                found = stored.get(under[key], {}) if key in under else {}
+                row.update({exported_name(row_model, one.named(name)): read(found, name) for name in one.fields()})
                 if one.into is not None:
-                    row[exported_name(combined_model_, one.into)] = under.get(key)
-        out[target] = rows
+                    row[exported_name(row_model, one.into)] = stored.get(under[key]) if key in under else None
+        out[key_of(repo.__name__)] = rows
     return out
 
 
@@ -339,11 +358,11 @@ def exported_name(model: type[Model], name: str) -> str:
     return info.serialization_alias or info.alias or name
 
 
-def combined_repositories() -> tuple[type[Combined[Any]], ...]:
+def combined_repositories() -> tuple[type[AnyCombined], ...]:
     """Every combined repository, in the registry's order."""
     from idleonwikibot.repos._core.registry import all_repositories
 
-    return tuple(repo for repo in all_repositories() if issubclass(repo, Combined))
+    return tuple(repo for repo in all_repositories() if issubclass(repo, AnyCombined))
 
 
 def source_names() -> frozenset[str]:

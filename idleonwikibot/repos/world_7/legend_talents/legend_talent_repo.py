@@ -5,8 +5,10 @@ from __future__ import annotations
 from idleonwikibot.facts.world_7.legend_talents.legend_talent_names import (
     LEGEND_TALENT_NAMES,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.legend_talents.legend_talent import LegendTalent
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue, Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo import (
@@ -24,7 +26,8 @@ class LegendTalentRepo(Repository[LegendTalent]):
     screen when it opens (``legend_talent_names``); they take that name, and the unlock.
     """
 
-    sections = ("LegendTalents", "Spelunky")
+    talent_rows = Section(Texts, "LegendTalents")
+    order_values = OptionalValue(Texts, "Spelunky", entry=ORDER)
     #: The talents are `LegendTalents` rows; `Spelunky` gives only their positions.
     columns_from = "LegendTalents"
     place = Place("Legend Talents")
@@ -32,11 +35,12 @@ class LegendTalentRepo(Repository[LegendTalent]):
     fills: LegendTalentFillRepo
 
     def build(self) -> None:
-        spelunky = self.section("Spelunky")
-        order = [str(one) for one in spelunky[ORDER]] if len(spelunky) > ORDER else []
+        held = self.order_values
+        order = held.values if held is not None else []
         added = self.fact(LEGEND_TALENT_NAMES)
         named = added.names if added else {}
-        for index, raw in enumerate(self.section("LegendTalents")):
+        for index, entry in self.talent_rows.items():
+            raw = entry.values
             if str(index) in named and raw[0] == "filler":
                 raw = [named[str(index)], *raw[1:]]
             try:

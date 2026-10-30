@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.account.minigames.darts_rules import DARTS_RULES
 from idleonwikibot.models.account.minigames.darts_ring import DartsRing
@@ -26,7 +27,7 @@ class DartsRingFacts(Repository[DartsRing]):
         for ring in range(int(rings.count)):
             after = [int(one.from_hits) for one in raised if int(one.ring) > ring]
             try:
-                points = run_rule(f"Math.round({rings.points})", bindings={str(rings.ring): ring})
+                points = real(run_rule(f"Math.round({rings.points})", bindings={str(rings.ring): ring}))
                 row = DartsRing(ring=ring, points=points, misses_after_hits=min(after) if after else None)
             except (RuleRefused, ValueError) as error:
                 self.refused(f"ring {ring}", error)

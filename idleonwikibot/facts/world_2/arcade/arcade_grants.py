@@ -65,15 +65,15 @@ class Grant(Model):
     """What one reward hands out: items, slots, currencies, gems, money, a placed
     item or a portal, as the grant event's branch for it does."""
 
-    items: list[GrantedItem] | None = None
+    items: list[GrantedItem] = []
     #: The roll's upper bound, where the items are picked by one.
     upper: float | None = None
     portal: str | None = None
-    slots: list[int] | None = None
+    slots: list[int] = []
     placed: str | None = None
-    money: bool | None = None
-    currencies: list[str] | None = None
-    gems: bool | None = None
+    money: bool = False
+    currencies: list[str] = []
+    gems: bool = False
 
 
 class Draw(Model):

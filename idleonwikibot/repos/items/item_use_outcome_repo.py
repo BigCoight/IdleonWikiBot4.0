@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import TypedDict
 
 from idleonwikibot.facts._core.roll_leaf import ItemFamily, RolledNumber, outcome_fields
 from idleonwikibot.facts.items.item_uses import ITEM_USES
@@ -35,15 +35,13 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
         for use in found.items:
             for index, leaf in enumerate(use.outcomes):
                 try:
-                    outcome = ItemUseOutcome.model_validate(
-                        {
-                            "index": index,
-                            "used": use.item,
-                            "account_slot": leaf.slot,
-                            **_times(leaf.times),
-                            **outcome_fields(leaf),
-                            "item_pool": self._pool(leaf.item),
-                        }
+                    outcome = ItemUseOutcome(
+                        index=index,
+                        used=use.item,
+                        account_slot=leaf.slot,
+                        **_times(leaf.times),
+                        **outcome_fields(leaf),
+                        item_pool=self._pool(leaf.item),
                     )
                 except ValueError as error:
                     self.version.problem(f"{ITEM_USES.name} {use.item} {index}: {error}")
@@ -68,7 +66,16 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
         return list(rando.at(index).elements)
 
 
-def _times(times: int | RolledNumber | None) -> dict[str, Any]:
+class _Times(TypedDict, total=False):
+    """A loop's count as :class:`ItemUseOutcome`'s fields."""
+
+    times: float
+    times_low: float | None
+    times_high: float | None
+    times_computed: str
+
+
+def _times(times: int | RolledNumber | None) -> _Times:
     """A loop's count as the model's fields: a number, a range, or the code."""
     if isinstance(times, int) and not isinstance(times, bool):
         return {"times": times}

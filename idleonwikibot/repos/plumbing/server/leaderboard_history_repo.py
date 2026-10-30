@@ -2,14 +2,26 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.models.plumbing.server.leaderboard_history import LeaderboardHistory
+from idleonwikibot.models.plumbing.server.server_documents import (
+    LeaderboardLine,
+    LeaderboardPlace,
+)
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
 
 #: The section the server pass writes the recorded lines as.
 HISTORY = "_server_leaderboard_history"
+
+
+def standings(lines: list[LeaderboardLine]) -> list[LeaderboardLine]:
+    """Each board's last line of each day, which is its standing; earlier ones are dropped."""
+    last: dict[tuple[str, int], LeaderboardLine] = {}
+    for line in lines:
+        last[(line.board, line.day)] = line
+    return list(last.values())
 
 
 class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
@@ -19,30 +31,28 @@ class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
     one is the standing; earlier ones are dropped.
     """
 
-    sections = (HISTORY,)
+    lines = Section(LeaderboardLine, HISTORY, entry="lines")
+    pets = Value(TextsByKey, HISTORY, entry="pets")
     place = Place("Server")
 
     def build(self) -> None:
-        pets = self.section(HISTORY)["pets"]
-        last: dict[tuple[str, int], dict[str, Any]] = {}
-        for line in self.section(HISTORY)["lines"]:
-            last[(line["board"], line["day"])] = line
-        for (board, day), line in last.items():
-            kind = "tournament" if board.startswith("T") else "raid"
-            for place, (name, score, numbers, *power) in enumerate(line["top"], start=1):
-                held = [pets[str(number)] for number in numbers]
+        pets = self.pets.values
+        for line in standings(list(self.lines.values())):
+            kind = "tournament" if line.board.startswith("T") else "raid"
+            for place, row in enumerate(line.top, start=1):
+                standing = LeaderboardPlace.from_row(row)
                 self.add(
-                    f"{board}:{day}:{place}",
+                    f"{line.board}:{line.day}:{place}",
                     LeaderboardHistory(
-                        board=board,
+                        board=line.board,
                         kind=kind,
-                        index=int(board[1:]),
-                        day=day,
+                        index=int(line.board[1:]),
+                        day=line.day,
                         place=place,
-                        name=name,
-                        score=score,
-                        pet_power=power[0] if power else None,
-                        pets=held,
-                        taken=str(line["at"]),
+                        name=standing.name,
+                        score=standing.score,
+                        pet_power=standing.power,
+                        pets=[pets[str(number)] for number in standing.pets],
+                        taken=line.at,
                     ),
                 )

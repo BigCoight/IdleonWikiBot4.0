@@ -3,13 +3,46 @@
 from __future__ import annotations
 
 import typing
+from abc import ABC, abstractmethod
+from collections.abc import Mapping, Sequence
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.never_shown import NeverShown
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.version import Version
+
+
+class ReadRows(ABC):
+    """A repository's rows read back as models of any kind: what a holder of any repository reads."""
+
+    @abstractmethod
+    def __len__(self) -> int: ...
+
+    @abstractmethod
+    def get(self, key: str) -> Model | None: ...
+
+    @abstractmethod
+    def require(self, key: str) -> Model: ...
+
+    @abstractmethod
+    def at(self, index: int) -> Model: ...
+
+    @abstractmethod
+    def contains(self, key: str) -> bool: ...
+
+    @property
+    @abstractmethod
+    def by_key(self) -> Mapping[str, Model]: ...
+
+    @property
+    @abstractmethod
+    def as_list(self) -> Sequence[Model]: ...
+
+    @abstractmethod
+    def items(self) -> Sequence[tuple[str, Model]]: ...
 
 
 class _Rows[T: Model]:
@@ -18,6 +51,8 @@ class _Rows[T: Model]:
     version: Version
     names_from: typing.ClassVar[NameSource | None]
     never_shown: typing.ClassVar[tuple[NeverShown, ...]]
+    #: The field the default build keys the declared section's rows by; their position or key where none.
+    row_key: str | None = None
     _items: list[T]
     _by_key: dict[str, T]
 
@@ -50,6 +85,11 @@ class _Rows[T: Model]:
             return
         self._by_key[key] = value
         self._items.append(value)
+
+    def add_rows(self, rows: Mapping[int, T] | Mapping[str, T], key: str | None = None) -> None:
+        """Record a declared section's rows, each under its field ``key``, or under its position where none is named."""
+        for index, row in rows.items():
+            self.add(str(index) if key is None else str(field_value(row, key)), row)
 
     def append(self, value: T) -> None:
         """Record a model that has no meaningful key."""

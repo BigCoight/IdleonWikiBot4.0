@@ -22,7 +22,7 @@ class DungeonKillFacts(Repository[DungeonKill]):
             return
         for entry in found.dungeons:
             try:
-                row = DungeonKill.model_validate(entry)
+                row = DungeonKill.from_record(entry)
             except ValueError as error:
                 self.version.problem(f"{DUNGEON_KILLS.name} {entry.dungeon}: {error}")
                 continue

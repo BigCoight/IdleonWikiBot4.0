@@ -15,6 +15,7 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.module_layout import layouts, lua, module_doc, module_source
 from idleonwikibot.core.wiki.notes import NoteCall, audit
 from idleonwikibot.core.wiki.subject import AtLevel, Subject, Table, Tabs
+from idleonwikibot.models._core.base import Model
 
 MOBS = [
     {"world": 1, "name": "Green Mushroom", "gene": "Fighter", "normal_file": "Green Mushroom Walking.gif"},
@@ -83,12 +84,18 @@ def test_a_data_only_table_s_values_are_published_as_written() -> None:
     assert _declared(Gifts)["values"] == {"bands": [{"pick": "class_level", "per": 33}]}
 
 
+class Mob(Model):
+    """A row model, read by its fields."""
+
+    name: str
+
+
 def test_a_data_only_table_of_repository_rows_names_its_fields() -> None:
     class Objects(Subject):
         mobs = Table("mob_rows", key="name")
 
-        def mob_rows(self) -> list[object]:
-            return [type("Mob", (), {"name": "Frog"})()]
+        def mob_rows(self) -> list[Model]:
+            return [Mob(name="Frog")]
 
     with pytest.raises(TypeError, match="needs fields="):
         _declared(Objects)

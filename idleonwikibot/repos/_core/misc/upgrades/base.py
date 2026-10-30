@@ -17,8 +17,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.tiered_upgrade import TOOLTIP_MARKER, TieredUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import rows_of
 
 
 class TieredUpgradeRepo(Repository[TieredUpgrade]):
@@ -44,7 +46,8 @@ class TieredUpgradeRepo(Repository[TieredUpgrade]):
         return cls.row_model
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
+        for index, held in rows_of(self.version, Texts, self.sections[0]).items():
+            row = held.values
             name, has_tooltip = _strip_tooltip(row[0])
             try:
                 upgrade = self.row_model.from_row(

@@ -9,10 +9,19 @@ to a roll that spawns monsters.
 
 from __future__ import annotations
 
+from typing import TypedDict
+
 from pydantic import Field
 
-from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.plain_values import whole_or_none
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
+    AccountSetting as SetSlot,
+)
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
+    AccountTest as TestedSlot,
+)
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollRange
 
 
 class ItemFamily(Model):
@@ -92,25 +101,51 @@ class RollLeaf(Model):
     spawn_count: int | RolledNumber | None = None
 
 
-def outcome_fields(leaf: RollLeaf) -> dict[str, Json]:
-    """A leaf as :class:`models.misc.roll_outcome.RollOutcome`'s fields, less the index."""
-    fields: dict[str, Json] = {
+class OutcomeFields(TypedDict, total=False):
+    """A leaf as :class:`models.account.guild_bonuses.roll_outcome.RollOutcome`'s fields, less the index:
+    a key is absent where the leaf has no such value, so the model's default stands."""
+
+    monster: str | None
+    spawns: bool
+    chance: float | None
+    picks: list[str]
+    states: list[str]
+    grants: list[str]
+    account_tests: list[TestedSlot]
+    account_settings: list[SetSlot]
+    ranges: list[RollRange]
+    item: str | None
+    family: str | None
+    family_low: int | None
+    family_high: int | None
+    family_except: list[str]
+    item_computed: str | None
+    spawn_count: int | None
+    quantity: float | None
+    quantity_low: float | None
+    quantity_high: float | None
+    quantity_computed: str | None
+
+
+def outcome_fields(leaf: RollLeaf) -> OutcomeFields:
+    """A leaf as :class:`OutcomeFields`."""
+    fields: OutcomeFields = {
         "monster": leaf.monster,
         "spawns": bool(leaf.spawns),
         "chance": leaf.chance,
         "picks": list(leaf.picks),
         "states": list(leaf.states),
         "grants": list(leaf.effects),
-        "account_tests": [one.model_dump() for one in leaf.account_tests or []],
-        "account_settings": [one.model_dump() for one in leaf.account_settings or []],
+        "account_tests": TestedSlot.from_records(leaf.account_tests or []),
+        "account_settings": SetSlot.from_records(leaf.account_settings or []),
         "ranges": [
-            {
-                "draw_low": span.draw.low,
-                "draw_high": span.draw.high,
-                "whole": span.draw.random == "randomInt",
-                "start": span.start,
-                "stop": span.below,
-            }
+            RollRange(
+                draw_low=span.draw.low,
+                draw_high=span.draw.high,
+                whole=span.draw.random == "randomInt",
+                start=span.start,
+                stop=span.below,
+            )
             for span in leaf.ranges
         ],
     }
@@ -119,8 +154,8 @@ def outcome_fields(leaf: RollLeaf) -> dict[str, Json]:
         fields["item"] = item
     elif isinstance(item, ItemFamily) and item.family is not None:
         fields["family"] = item.family
-        fields["family_low"] = item.low
-        fields["family_high"] = item.high
+        fields["family_low"] = whole_or_none(item.low)
+        fields["family_high"] = whole_or_none(item.high)
         fields["family_except"] = list(item.excepted or [])
     elif isinstance(item, ItemFamily) and item.computed is not None:
         fields["item_computed"] = item.computed

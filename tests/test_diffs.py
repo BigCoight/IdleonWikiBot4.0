@@ -17,6 +17,7 @@ from idleonwikibot.core.diff.whole import marked, runs
 from idleonwikibot.core.logic.annotate import Annotator
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules, write_rules
 from idleonwikibot.core.logic.tokens import balanced
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 from idleonwikibot.repos._core.overrides import shared_index_names
 from idleonwikibot.repos._core.version import Version
 
@@ -25,11 +26,10 @@ from idleonwikibot.repos._core.version import Version
 # ----------------------------------------------------------------------
 
 
-def asset(identifier: str, digest: str | None = None, size: int = 100) -> dict[str, object]:
-    record: dict[str, object] = {"id": identifier, "kind": "IMAGE", "bytes": size}
-    if digest is not None:
-        record["hash"] = digest
-    return record
+def asset(identifier: str, digest: str | None = None, size: int = 100) -> AssetRecord:
+    if digest is None:
+        return AssetRecord.from_entry({"id": identifier, "kind": "IMAGE", "bytes": size, "preload": False})
+    return AssetRecord(id=identifier, kind="IMAGE", bytes=size, preload=False, hash=digest)
 
 
 def test_redrawn_art_is_found_by_content_not_by_size() -> None:

@@ -53,11 +53,10 @@
 
 [subjects."subjects/account/character_slots/mechanics.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 6
 "method" = 7
 "rounding" = 3
-"untyped read" = 2
+"untyped read" = 1
 
 [subjects."subjects/account/friends/friend_bonuses.py"]
 "formula" = 8
@@ -458,11 +457,10 @@
 
 [subjects."subjects/world_1/forge/forging.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 2
 "method" = 8
 "rounding" = 1
-"untyped read" = 3
+"untyped read" = 2
 
 [subjects."subjects/world_1/orion/orion.py"]
 "formula" = 1
@@ -515,13 +513,13 @@
 "untyped read" = 1
 
 [subjects."subjects/world_2/obols/obols.py"]
-"formula" = 5
+"formula" = 2
 "game table" = 1
-"lambda" = 6
+"lambda" = 3
 "lookup" = 10
 "method" = 10
 "rounding" = 6
-"untyped read" = 7
+"untyped read" = 5
 
 [subjects."subjects/world_2/poppy/poppy.py"]
 "game code" = 12
@@ -532,7 +530,7 @@
 
 [subjects."subjects/world_2/post_office/post_office.py"]
 "formula" = 13
-"lambda" = 4
+"lambda" = 2
 "lookup" = 8
 "method" = 13
 "rounding" = 13
@@ -540,7 +538,6 @@
 
 [subjects."subjects/world_2/weekly_battles/weekly_battles.py"]
 "formula" = 8
-"lambda" = 1
 "lookup" = 11
 "method" = 13
 "rounding" = 7
@@ -565,9 +562,9 @@
 "untyped read" = 1
 
 [subjects."subjects/world_3/construction/construction.py"]
-"formula" = 23
+"formula" = 22
 "game code" = 2
-"lambda" = 6
+"lambda" = 3
 "lookup" = 32
 "method" = 26
 "rounding" = 20
@@ -635,8 +632,8 @@
 "rounding" = 1
 
 [subjects."subjects/world_4/laboratory/laboratory.py"]
-"formula" = 9
-"lambda" = 3
+"formula" = 8
+"lambda" = 2
 "lookup" = 18
 "method" = 18
 "rounding" = 1
@@ -698,9 +695,9 @@
 
 [subjects."subjects/world_5/sailing/sailing.py"]
 "formula" = 10
-"lambda" = 7
+"lambda" = 4
 "lookup" = 11
-"method" = 27
+"method" = 26
 "pending" = 7
 "rounding" = 5
 "untyped read" = 10
@@ -1088,3 +1085,156 @@
 
 [repositories."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
 "hand rule" = 1
+
+["raw sections"."core/coverage/column_reads.py"]
+"raw section" = 1
+
+["raw sections"."core/coverage/not_yet_read.py"]
+"raw section" = 1
+
+["raw sections"."core/tools/reports/unread_sections.py"]
+"raw section" = 1
+
+["raw sections"."repos/_core/repository_sections.py"]
+"raw section" = 1
+
+["repository text"."repos/account/gem_shop/limited_specials_history_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/account/tome/tome_line_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/cards/card_sets/card_set_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/enemies/map_scene_repo.py"]
+"text by hand" = 3
+
+["repository text"."repos/events/event_minigame_prize_facts.py"]
+"text by hand" = 2
+
+["repository text"."repos/general/skills/skilling_node_repo.py"]
+"text by hand" = 5
+
+["repository text"."repos/items/crafted.py"]
+"text by hand" = 1
+
+["repository text"."repos/items/drops.py"]
+"text by hand" = 1
+
+["repository text"."repos/items/equipment_sets/equipment_set_member_repo.py"]
+"text by hand" = 4
+
+["repository text"."repos/items/item_code_grant_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/items/shops.py"]
+"text by hand" = 2
+
+["repository text"."repos/items/timely_source_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/npcs/npc_appearance_facts.py"]
+"text by hand" = 2
+
+["repository text"."repos/npcs/npc_head_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/npcs/npc_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/npcs/quests/main_quest_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/npcs/quests/quest_name_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/plumbing/assets/asset_naming.py"]
+"text by hand" = 3
+
+["repository text"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/plumbing/text/text_mark_readout_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/talents/active_talent_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/talents/talent_book_library/talent_book_levels.py"]
+"text by hand" = 2
+
+["repository text"."repos/talents/talent_cap_bubble_facts.py"]
+"text by hand" = 2
+
+["repository text"."repos/talents/talent_detail_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py"]
+"text by hand" = 4
+
+["repository text"."repos/world_2/killroy/killroy_room_upgrade_facts.py"]
+"text by hand" = 3
+
+["repository text"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_2/weekly_battles/weekly_boss_action_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_3/worship/prayers/worship_prayer_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_3/worship/worship_totem_repo.py"]
+"text by hand" = 3
+
+["repository text"."repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_4/cooking/cooking_ribbon_repo.py"]
+"text by hand" = 3
+
+["repository text"."repos/world_4/laboratory/lab_jewels/lab_jewel_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_5/divinity/god_rank_term_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_5/the_caverns/the_bell/bell_action_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_6/royal_armory/outpost_command_rank_facts.py"]
+"text by hand" = 3
+
+["repository text"."repos/world_6/royal_statues/royal_statue_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_6/summoning/summoning_endless_round_repo.py"]
+"text by hand" = 1
+
+["repository text"."repos/world_7/luminous_menagerie/menagerie_unlock_repo.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_7/menagerie_doublers.py"]
+"text by hand" = 2
+
+["repository text"."repos/world_7/minehead/minehead_upgrade_fill_repo.py"]
+"text by hand" = 3
+
+["repository text"."repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py"]
+"text by hand" = 1
+
+["wiki overrides"."repos/events/event_shop_history_repo.py"]
+"wiki override" = 1
+
+["wiki overrides"."repos/items/timely_source_repo.py"]
+"wiki override" = 1
+
+["wiki overrides"."repos/talents/talent_detail_repo.py"]
+"wiki override" = 1

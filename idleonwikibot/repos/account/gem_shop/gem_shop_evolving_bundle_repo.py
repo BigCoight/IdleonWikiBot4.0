@@ -6,18 +6,14 @@ from idleonwikibot.models.account.gem_shop.gem_shop_evolving_bundle import (
     GemShopEvolvingBundle,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
 class GemShopEvolvingBundleRepo(Repository[GemShopEvolvingBundle]):
-    sections = ("EvolvingBundles",)
+    rows = Section(GemShopEvolvingBundle, "EvolvingBundles")
     place = Place("Gem Shop")
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = GemShopEvolvingBundle.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"EvolvingBundles row {index}: {error}")
-                continue
+        for row in self.rows.values():
             self.add(str(row.code), row)

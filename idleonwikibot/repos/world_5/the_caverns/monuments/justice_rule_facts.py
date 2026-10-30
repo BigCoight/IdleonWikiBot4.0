@@ -23,5 +23,4 @@ class JusticeRuleFacts(Repository[JusticeRule]):
         found = self.fact(JUSTICE_RULES)
         if found is None:
             return
-        self.add(ONLY, JusticeRule.model_validate({"letters": found.letters, "every": found.every, "picks": found.picks,
-                                                   "redraws": found.redraws, "changes": found.changes}))
+        self.add(ONLY, JusticeRule.from_record(found))

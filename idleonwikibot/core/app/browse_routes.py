@@ -154,7 +154,7 @@ class BrowseRoutes(WorkRoutes):
         self._send(HTTPStatus.OK, "application/json", _json(payload))
 
     def _api_data(self, archive: Archive, label: str) -> None:
-        data = archive.by_label(label).read(Artefact.DATA)
+        data = archive.by_label(label).data().values
         self._send(HTTPStatus.OK, "application/json", _json(data))
 
     def _api_data_links(self, archive: Archive, label: str) -> None:

@@ -14,11 +14,10 @@ fails the check until a model reads that word as absent, which is the point.
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Any
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import REFERS_KEY
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.registry import by_name
 
@@ -36,7 +35,7 @@ def references(model: type[Model]) -> dict[str, str]:
     return found
 
 
-def check_references(built: Iterable[Repository[Any]]) -> int:
+def check_references(built: Iterable[AnyRepository]) -> int:
     """Report every referring value that is not a key of its repository.
 
     Returns:

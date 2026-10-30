@@ -22,6 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import numbered_heads
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.character_slots.character_slot_repo import (
     CharacterSlotRepo,
@@ -68,8 +69,7 @@ class Mechanics(Subject):
         "slot_rows",
         key="key",
         notes=False,
-        values={"s_heads": lambda rows: [str(at) for at in range(1, len(rows[0]["levels"]) + 1)] if rows
-                       else []},
+        values={"s_heads": numbered_heads("levels")},
     )
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:

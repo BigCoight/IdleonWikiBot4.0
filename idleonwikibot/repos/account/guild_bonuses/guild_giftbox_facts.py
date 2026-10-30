@@ -19,7 +19,7 @@ class GuildGiftboxFacts(Repository[RollOutcome]):
             return
         for index, leaf in enumerate(found.outcomes):
             try:
-                outcome = RollOutcome.model_validate({"index": index, **outcome_fields(leaf)})
+                outcome = RollOutcome(index=index, **outcome_fields(leaf))
             except ValueError as error:
                 self.version.problem(f"{GUILD_GIFTBOX.name} {index}: {error}")
                 continue

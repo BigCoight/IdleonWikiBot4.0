@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.models.talents.talent import Talent
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import rando_list_numbers
 from idleonwikibot.repos.talents.active_talent_repo import ActiveTalentRepo, move_key
 from idleonwikibot.repos.talents.talent_detail_repo import TalentDetailRepo
 from idleonwikibot.repos.talents.talent_enhancement_repo import TalentEnhancementRepo
@@ -44,6 +45,8 @@ class TalentRepo(Repository[Talent]):
     enhancements: TalentEnhancementRepo
 
     def build(self) -> None:
+        # Two flags no talent table holds: the game lists the talent ids in `RANDOlist` entries instead. Each
+        # list answers per id (`Membership`): yes, no, or unknown on a build without the list.
         no_book = self._ids(NO_BOOK)
         in_dungeons = self._ids(DUNGEON_ATTACKS)
         claimed: set[str] = set()
@@ -61,20 +64,16 @@ class TalentRepo(Repository[Talent]):
                     detail=detail,
                     active=move,
                     enhancement="" if enhancement is None else enhancement.description,
-                    library_book=None if no_book is None else detail.id not in no_book,
-                    usable_in_dungeons=(
-                        None
-                        if move is None or in_dungeons is None
-                        else detail.id in in_dungeons
-                    ),
+                    library_book=no_book.lacks(detail.id),
+                    # Only an attack can be used in a dungeon or not.
+                    usable_in_dungeons=None if move is None else in_dungeons.holds(detail.id),
                 ),
             )
         self._report_unclaimed(claimed)
 
-    def _ids(self, listing: str) -> set[int] | None:
-        """The talent ids a `RANDOlist` entry lists, or ``None`` without it."""
-        found = listed(self, listing)
-        return None if found is None else {int(one) for one in found}
+    def _ids(self, listing: str) -> Membership[int]:
+        """The talent ids a `RANDOlist` entry lists; unknown without it."""
+        return rando_list_numbers(self, listing)
 
     def _report_unclaimed(self, claimed: set[str]) -> None:
         """Attack moves no talent is named after.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.arithmetic import real, whole
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.account.minigames.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.account.minigames.darts_wind import DartsWind
@@ -37,8 +38,8 @@ class DartsWindFacts(Repository[DartsWind]):
         every = int(wind.every)
         for hits in range(every, HITS_RUN + 1, every):
             try:
-                low = run_rule(str(wind.direction_low), bindings={hits_term: hits})
-                high = run_rule(str(wind.direction_high), bindings={hits_term: hits})
+                low = real(run_rule(str(wind.direction_low), bindings={hits_term: hits}))
+                high = real(run_rule(str(wind.direction_high), bindings={hits_term: hits}))
                 speeds = [
                     _speed(wind, shown, hits_term, hits, float(low), float(bound))
                     for bound in (wind.factor_low, wind.factor_high)
@@ -64,4 +65,4 @@ def _speed(wind: Wind, shown: Shown, hits_term: str, hits: int, direction: float
     bindings = {hits_term: hits, DIRECTION: direction, str(wind.factor_term): factor}
     x = run_rule(str(wind.x), bindings=bindings)
     y = run_rule(str(wind.y), bindings=bindings)
-    return int(run_rule(str(shown.expression), bindings={WIND_X: x, WIND_Y: y}))
+    return whole(run_rule(str(shown.expression), bindings={WIND_X: x, WIND_Y: y}))

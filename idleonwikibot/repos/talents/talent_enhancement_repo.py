@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.models.talents.talent_enhancement import TalentEnhancement
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 
@@ -24,21 +24,14 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
     on the talent it belongs to.
     """
 
-    sections = ("TalentEnhDisp",)
+    enhancements = Value(TextsByKey, "TalentEnhDisp")
     place = Place("Talents")
 
     def build(self) -> None:
-        rows: Any = self.section()
-        if not isinstance(rows, dict):
-            self.version.problem(
-                f"TalentEnhDisp is a {type(rows).__name__}, not the id-to-text "
-                f"mapping this repository reads"
-            )
-            return
-        for talent, text in sorted(self._numbered(rows)):
+        for talent, text in sorted(self._numbered(self.enhancements.values)):
             self.add(str(talent), TalentEnhancement(talent=talent, description=text))
 
-    def _numbered(self, rows: dict[str, Any]) -> list[tuple[int, str]]:
+    def _numbered(self, rows: dict[str, str]) -> list[tuple[int, str]]:
         """The entries with their talent ids read as numbers.
 
         An id that is not a number is reported and left out: no talent could
@@ -48,7 +41,7 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
         numbered = []
         for key, text in rows.items():
             try:
-                numbered.append((int(key), str(text)))
+                numbered.append((int(key), text))
             except ValueError:
                 self.version.problem(
                     f"TalentEnhDisp has the non-numeric talent id {key!r}; every "

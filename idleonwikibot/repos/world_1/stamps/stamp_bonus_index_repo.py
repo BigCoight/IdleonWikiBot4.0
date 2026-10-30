@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.stamps.stamp_bonus_index import StampBonusIndex
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import stamp_books
 from idleonwikibot.repos._core.places import Place
 
@@ -24,19 +24,19 @@ class StampBonusIndexRepo(Repository[StampBonusIndex]):
     collision.
     """
 
-    sections = ("StampBonusIndex",)
+    books = Section(Texts, "StampBonusIndex")
     place = Place("Stamps", plumbing=True)
 
     def build(self) -> None:
         books = stamp_books()
-        groups: Any = self.section()
+        groups = self.books
         if len(groups) != len(books):
             self.version.problem(
                 f"StampBonusIndex holds {len(groups)} list(s) but "
                 f"overrides/tables/item_tables.toml names {len(books)} stamp book(s): "
                 f"{', '.join(books)}"
             )
-        for position, keys in enumerate(groups):
+        for position, keys in groups.items():
             if position >= len(books):
                 self.version.problem(
                     f"StampBonusIndex[{position}] has no book name; add one to "
@@ -44,8 +44,8 @@ class StampBonusIndexRepo(Repository[StampBonusIndex]):
                 )
                 continue
             book = books[position]
-            for index, bonus in enumerate(keys):
+            for index, bonus in enumerate(keys.values):
                 self.add(
                     f"{book}:{index}",
-                    StampBonusIndex(book=book, index=index, bonus=str(bonus)),
+                    StampBonusIndex(book=book, index=index, bonus=bonus),
                 )

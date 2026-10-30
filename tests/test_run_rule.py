@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.core.extract.arithmetic import whole
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
-from idleonwikibot.core.logic.run_rule import _parsed as parsed
+from idleonwikibot.core.logic.run_rule import parsed_expression as parsed
 
 
 def name_of(expression: str) -> str | None:
@@ -44,7 +46,11 @@ def test_an_unbound_term_is_refused_not_read_as_zero() -> None:
 def test_a_block_answers_every_call_when_bound_as_a_family() -> None:
     rule = 'm._customBlock_Divinity("OfferingOdds",t,0)*100'
     odds = {0: 0.01, 1: 0.05}
-    got = run_rule(rule, ("t",), (1,), {"Divinity(...)": lambda _key, tier, _unused: odds[tier]})
+
+    def divinity(*arguments: Evaluated) -> Evaluated:
+        return odds[whole(arguments[1])]
+
+    got = run_rule(rule, ("t",), (1,), {"Divinity(...)": divinity})
     assert got == pytest.approx(5)
 
 

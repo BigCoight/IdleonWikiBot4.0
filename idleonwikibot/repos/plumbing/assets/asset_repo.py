@@ -24,13 +24,14 @@ writes the shortlist of families still to identify.
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from idleonwikibot.core.extract.errors import StaleSection
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.plumbing.assets.asset import Asset, split_family
 from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord, ResourceRecord
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, rows_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import (
     bound_asset_families,
@@ -54,13 +55,12 @@ SHEET_NAMED = re.compile(r"sprite-(\d+)-(\d+)")
 #: table with another's key.
 BACKGROUND, SOUND, ACTOR_TYPE = "MbsBackground", "MbsMusic", "MbsActorType"
 
-#: Where the resource and scene tables are written by the extractor.
+#: Where the resource table is written by the extractor.
 RESOURCES_SECTION = "_resources"
-SCENES_SECTION = "_scenes"
 
 
 class AssetRepo(Repository[Asset]):
-    sections = ("_assets",)
+    files = Section(AssetRecord, "_assets")
     place = Place("Assets")
 
     item_details: ItemDetailRepo
@@ -94,8 +94,8 @@ class AssetRepo(Repository[Asset]):
             loader=Loader.for_version(self.version),
         )
 
-        for record in self.section():
-            path = str(record["id"])
+        for record in self.files.values():
+            path = record.id
             name = file_stem(path)
             family, index = _split(name)
             display, named_by = sources.name_for(name, family, index)
@@ -104,9 +104,9 @@ class AssetRepo(Repository[Asset]):
                 Asset(
                     path=path,
                     name=name,
-                    kind=AssetKind(record["kind"]),
-                    size=int(record["bytes"]),
-                    preload=bool(record["preload"]),
+                    kind=AssetKind(record.kind),
+                    size=record.bytes,
+                    preload=record.preload,
                     display_name=display,
                     named_by=named_by,
                     family=family,
@@ -137,20 +137,20 @@ class AssetRepo(Repository[Asset]):
             return {}
         names: dict[str, str] = {}
         for record in resource_records(self.version):
-            name = str(record.get("name") or "")
+            name = record.name
             if not name:
                 continue
-            kind = str(record["type"])
+            kind = record.type
             if kind == SOUND:
-                names[f"sound-{record['id']}"] = name
+                names[f"sound-{record.id}"] = name
             elif kind == BACKGROUND:
-                names[f"background-{record['id']}"] = name
-            elif kind == ACTOR_TYPE and record.get("spriteId") is not None:
+                names[f"background-{record.id}"] = name
+            elif kind == ACTOR_TYPE and record.sprite_id is not None:
                 # The actor type's name, which is what the sprite as a whole is:
                 # `NPCs`, `Scenery2`, `Monster`. It answers for every one of that
                 # sprite's files, so it is asked after the sheet route, which
                 # knows which picture a single file is.
-                names[f"sprite-{record['spriteId']}"] = name
+                names[f"sprite-{record.sprite_id}"] = name
         return names
 
     def _sheet_animations(self) -> tuple[dict[str, str], dict[str, int]]:
@@ -183,24 +183,20 @@ class AssetRepo(Repository[Asset]):
             return {}, {}
         shipped = {
             stem
-            for record in self.section()
-            if SHEET_NAMED.fullmatch(stem := file_stem(str(record["id"])))
+            for record in self.files.values()
+            if SHEET_NAMED.fullmatch(stem := file_stem(record.id))
         }
 
         sheets: dict[str, str] = {}
         counts: dict[str, int] = {}
         frames: dict[str, int] = {}
         for record in resource_records(self.version):
-            animations = record.get("animations")
-            if not isinstance(animations, list):
-                continue
-            for animation in animations:
-                name = str(animation.get("name") or "")
-                durations = animation.get("durations")
-                count = len(durations) if isinstance(durations, list) else 0
+            for animation in record.animations:
+                name = animation.name
+                count = len(animation.durations)
                 if name and count:
                     frames[name] = count
-                stem = f"sprite-{record['id']}-{animation['id']}"
+                stem = f"sprite-{record.id}-{animation.id}"
                 if stem not in shipped:
                     continue
                 if name:
@@ -217,13 +213,7 @@ class AssetRepo(Repository[Asset]):
         into ``default.pak``, so a bundle extracted without its blob has no map
         names and every ``scene-<id>`` file stays honestly unnamed.
         """
-        if not self.version.has_section(SCENES_SECTION):
-            return {}
-        return {
-            int(record["id"]): str(record["name"])
-            for record in self.version.section(SCENES_SECTION)
-            if record.get("name")
-        }
+        return {scene: name for scene, name in self.version.scene_names().items() if name}
 
 
 def _bind_by_hand(
@@ -261,7 +251,7 @@ def _bind_by_hand(
             counts.pop(stem, None)
 
 
-def resource_records(version: Version) -> list[dict[str, Any]]:
+def resource_records(version: Version) -> list[ResourceRecord]:
     """One capture's resource table, or a refusal if an older extractor wrote it.
 
     Two fields carry the whole of what this module asks the table for: a
@@ -280,8 +270,8 @@ def resource_records(version: Version) -> list[dict[str, Any]]:
             A capture is brought current by re-extracting that one, which is
             what the message says.
     """
-    section: list[dict[str, Any]] = version.section(RESOURCES_SECTION)
-    if any(not record.get("type") for record in section):
+    section = list(rows_of(version, ResourceRecord, RESOURCES_SECTION).values())
+    if any(not record.type for record in section):
         raise StaleSection(
             RESOURCES_SECTION,
             version.version,
@@ -289,9 +279,9 @@ def resource_records(version: Version) -> list[dict[str, Any]]:
             "the names it holds for the numbered assets",
         )
     if any(
-        animation.get("id") is None
+        animation.id is None
         for record in section
-        for animation in record.get("animations") or ()
+        for animation in record.animations
     ):
         raise StaleSection(
             RESOURCES_SECTION,

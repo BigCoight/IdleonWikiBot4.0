@@ -7,10 +7,12 @@ from typing import Any
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_4.rift.rift_rules import RIFT_RULES
 from idleonwikibot.facts.world_4.rift.rift_screen import RIFT_SCREEN
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.rift.rift_level import RiftBonusDetail, RiftLevel
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.rift.rift_bonus_repo import RiftBonusRepo
@@ -30,33 +32,33 @@ PROGRESS = "{"
 MOST_LEVELS = bot_parameter(1000, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
-def _bindings(lists: Any, at: int) -> dict[str, Any]:
+def _bindings(lists: dict[int, Texts], at: int) -> dict[str, Any]:
     # The task each level sets is held as text; the rule indexes with it.
-    numbered = [list(one) for one in lists]
-    numbered[TASKS] = [int(one) for one in lists[TASKS]]
+    numbered: list[list[str | int]] = [list(one.values) for one in lists.values()]
+    numbered[TASKS] = [int(one) for one in lists[TASKS].values]
     return {"Rift": [at, 0], "CustomLists": {"h": {"RiftStuff": numbered}}}
 
 
 class RiftLevelRepo(Repository[RiftLevel]):
     """One row per Rift level, keyed by the level from 1, to the level whose task cannot be done."""
 
-    sections = ("RiftStuff",)
+    rift = Section(Texts, "RiftStuff")
     place = Place("Rift")
 
     def build(self) -> None:
         rules = self.rules(RIFT_RULES)
         if rules is None:
             return
-        lists: Any = self.section("RiftStuff")
+        lists = self.rift
         at = 0
         while True:
             bindings = _bindings(lists, at)
             try:
-                task = str(lists[TEXTS][int(rules[TASK].run(0, bindings=bindings))])
+                task = str(lists[TEXTS].values[int(rules[TASK].run(0, bindings=bindings))])
                 row = RiftLevel(
                     level=at + 1,
                     monster=str(
-                        lists[MONSTERS][int(rules[MOB].run(0, bindings=bindings))]
+                        lists[MONSTERS].values[int(rules[MOB].run(0, bindings=bindings))]
                     ),
                     health=rules[HEALTH].run(0, bindings=bindings),
                     task=task,

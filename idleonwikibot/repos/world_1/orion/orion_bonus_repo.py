@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_1.orion.orion_bonuses import ORION_BONUSES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.orion.orion_bonus import OrionBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: The `Owlz` column the side panels draw from.
@@ -25,22 +27,22 @@ class OrionBonusRepo(Repository[OrionBonus]):
     nothing about `Feather Multiplier`, the upgrade in row 2.
     """
 
-    sections = ("Owlz",)
+    owls = Section(Texts, "Owlz")
     place = Place("Orion")
     facts_optional = True
 
     def build(self) -> None:
-        rows = self.section()
+        rows = self.owls
         found = self.fact(ORION_BONUSES)
         amounts = list(found.bases) if found is not None else []
         for index, row_at in enumerate(ORION_BONUS_ROWS):
             try:
                 bonus = OrionBonus(
                     index=index,
-                    bonus=rows[row_at][PANEL],
+                    bonus=rows[row_at].values[PANEL],
                     amount=amounts[index] if index < len(amounts) else None,
                 )
-            except (ValueError, IndexError) as error:
+            except (ValueError, LookupError) as error:
                 self.version.problem(f"Owlz row {row_at}: {error}")
                 continue
             self.add(str(index), bonus)

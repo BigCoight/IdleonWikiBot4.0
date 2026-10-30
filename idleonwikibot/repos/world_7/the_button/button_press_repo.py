@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_7.the_button.button_bonuses import BUTTON_BONUSES
@@ -39,8 +40,8 @@ class ButtonPressRepo(Repository[ButtonPress]):
         screen = self.fact(BUTTON_BONUSES)
         if rules is None or screen is None:
             return
-        lists = {"h": {"ButtonTasks": self.section("ButtonTasks"),
-                       "Research": self.section("Research")}}
+        lists = {"h": {"ButtonTasks": self.version.section_read_by_rules("ButtonTasks"),
+                       "Research": self.version.section_read_by_rules("Research")}}
         slot = screen.slot
         for press in PRESSES:
             made = press - 1
@@ -50,7 +51,7 @@ class ButtonPressRepo(Repository[ButtonPress]):
                     press=press,
                     task=int(rules[TASK].run(0, 0, bindings=bindings)),
                     requirement=rules[REQUIREMENT].run(0, 0, bindings=bindings),
-                    bonus=int(run_rule(slot.expression, slot.inputs, (made,))),
+                    bonus=whole(run_rule(slot.expression, slot.inputs, (made,))),
                 )
             except (RuleRefused, ValueError) as error:
                 self.refused(f"{BUTTON_RULES.name} press {press}", error)

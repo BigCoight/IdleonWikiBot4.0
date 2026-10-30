@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_5.gaming.gaming_import import GamingImport
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
@@ -33,24 +35,24 @@ class GamingImportRepo(Repository[GamingImport]):
     effect".
     """
 
-    sections = ("GamingBoxes",)
+    boxes = Section(Texts, "GamingBoxes")
     place = Place("Gaming")
 
     rando: RandoListo2Repo
 
     def build(self) -> None:
         texts = [self._list(name) for name in (NAMES, FLAVOURS, EFFECTS, BONUSES)]
-        boxes = self.section("GamingBoxes")
+        boxes = self.boxes
         names = texts[0]
         for index, name in enumerate(names):
             parts = [entries[index] for entries in texts if index < len(entries)]
-            if len(parts) < len(texts) or index >= len(boxes):
+            if len(parts) < len(texts) or index not in boxes:
                 self.version.problem(
                     f"Gaming import {index} ({name!r}) is missing from one of the "
                     f"RandoListo2 text lists or from GamingBoxes"
                 )
                 continue
-            box = boxes[index]
+            box = boxes[index].values
             try:
                 row = GamingImport(
                     index=index,
@@ -58,8 +60,8 @@ class GamingImportRepo(Repository[GamingImport]):
                     flavour=parts[1],
                     effect=parts[2],
                     bonus=parts[3],
-                    cost_mantissa=box[COST_MANTISSA],
-                    cost_exponent=box[COST_EXPONENT],
+                    cost_mantissa=number_of(box[COST_MANTISSA]),
+                    cost_exponent=whole_of(box[COST_EXPONENT]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Gaming import {index}: {error}")

@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any, TypeVar
+from typing import Protocol
 
+from idleonwikibot.models.general.maps.map_file import (
+    MapFile,
+    MapFileActor,
+    MapFileCreated,
+    MapFileLayer,
+    MapFileRegion,
+    MapFiles,
+)
 from idleonwikibot.models.general.maps.map_layout import (
     MapCreatedActor,
     MapLayer,
@@ -13,6 +21,7 @@ from idleonwikibot.models.general.maps.map_layout import (
     MapRegion,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 #: What the map's own behaviour turns a terrain number into, and what the
@@ -20,8 +29,12 @@ from idleonwikibot.repos._core.places import Place
 TERRAIN = "Plat{number}.png"
 BACKDROP = "{number}bg.png"
 
-#: Anything a map holds that is keyed by its own name.
-Named = TypeVar("Named")
+
+class _Named(Protocol):
+    """Anything a map holds that is keyed by its own name."""
+
+    @property
+    def name(self) -> str: ...
 
 
 class MapLayoutRepo(Repository[MapLayout]):
@@ -37,48 +50,38 @@ class MapLayoutRepo(Repository[MapLayout]):
     dropped.
     """
 
-    sections = ("_maps",)
+    files = Value(MapFiles, "_maps")
     place = Place("Maps")
 
     def build(self) -> None:
-        payload = self.section("_maps")
-        if not isinstance(payload, dict):
-            self.version.problem(
-                "The map section is not the object this expects, so no map "
-                "could be read out of it"
-            )
-            return
-        for path, why in (payload.get("problems") or {}).items():
+        for path, why in self.files.problems.items():
             self.version.problem(f"{path} did not decode: {why}")
-        for row in payload.get("maps") or []:
-            self.add(str(row["name"]), self._map(row))
+        for row in self.files.maps:
+            self.add(row.name, self._map(row))
 
-    def _map(self, row: dict[str, Any]) -> MapLayout:
-        ground = row.get("platformFromCode")
-        backdrop = row.get("backgroundFromCode")
+    def _map(self, row: MapFile) -> MapLayout:
+        ground = row.platform_from_code
+        backdrop = row.background_from_code
         return MapLayout(
-            id=row["id"],
-            name=row["name"],
-            width=row["width"],
-            height=row["height"],
-            tile_width=row.get("tileWidth", 0),
-            tile_height=row.get("tileHeight", 0),
+            id=row.id,
+            name=row.name,
+            width=row.width,
+            height=row.height,
+            tile_width=row.tile_width,
+            tile_height=row.tile_height,
             ground_from_code="" if ground is None else TERRAIN.format(number=ground),
-            layers=self._keyed(row, "layers", _layer),
-            actors=self._keyed(row, "actors", _actor),
-            regions=self._keyed(row, "regions", _region),
+            layers=self._keyed(row.name, "layers", row.layers, _layer),
+            actors=self._keyed(row.name, "actors", row.actors, _actor),
+            regions=self._keyed(row.name, "regions", row.regions, _region),
             backdrop_from_code=(
                 "" if backdrop is None else BACKDROP.format(number=backdrop)
             ),
-            created_from_code=_created(row),
+            created_from_code=_created(row.created_from_code),
         )
 
-    def _keyed(
-        self,
-        row: dict[str, Any],
-        field: str,
-        build: Callable[[dict[str, Any]], Named],
-    ) -> dict[str, Named]:
+    def _keyed[E: _Named, O](
+        self, where: str, field: str, entries: list[E], build: Callable[[E], O],
+    ) -> dict[str, O]:
         """One of a map's lists, keyed by each entry's own name.
 
         A repeated name is reported and the first kept. The three this is used
@@ -86,59 +89,58 @@ class MapLayoutRepo(Repository[MapLayout]):
         would otherwise lose an entry silently -- which for actors means a thing
         standing on the map that the export does not mention.
         """
-        found: dict[str, Named] = {}
-        for one in row.get(field) or []:
-            name = str(one["name"])
-            if name in found:
+        found: dict[str, O] = {}
+        for one in entries:
+            if one.name in found:
                 self.version.problem(
-                    f"{row['name']} has two {field} called {name!r}; keeping the first"
+                    f"{where} has two {field} called {one.name!r}; keeping the first"
                 )
                 continue
-            found[name] = build(one)
+            found[one.name] = build(one)
         return found
 
 
-def _layer(row: dict[str, Any]) -> MapLayer:
+def _layer(row: MapFileLayer) -> MapLayer:
     return MapLayer(
-        id=row["id"],
-        name=row["name"],
-        order=row["order"],
-        opacity=row.get("opacity", 100),
-        blend_mode=row.get("blendMode", ""),
-        visible=row.get("visible", True),
-        kind=row.get("kind", ""),
-        resource_id=row.get("resourceId"),
+        id=row.id,
+        name=row.name,
+        order=row.order,
+        opacity=row.opacity,
+        blend_mode=row.blend_mode,
+        visible=row.visible,
+        kind=row.kind,
+        resource_id=row.resource_id,
     )
 
 
-def _actor(row: dict[str, Any]) -> MapPlacedActor:
+def _actor(row: MapFileActor) -> MapPlacedActor:
     return MapPlacedActor(
-        instance=row["instanceId"],
-        name=row["name"],
-        type_id=row["typeId"],
-        type_name=row.get("typeName", ""),
-        sprite_id=row.get("spriteId"),
-        sprite_name=row.get("spriteName", ""),
-        animations=list(row.get("animationFromCode") or []),
-        x=row["x"],
-        y=row["y"],
-        layer=row["layerId"],
-        order_in_layer=row["orderInLayer"],
-        angle=row.get("angle", 0.0),
-        scale_x=row.get("scaleX", 1.0),
-        scale_y=row.get("scaleY", 1.0),
-        moved_to_from_code=list(row.get("movedToFromCode") or []),
-        grown_from_code=list(row.get("grownFromCode") or []),
-        frame_from_code=row.get("frameFromCode"),
-        order_from_code=row.get("orderFromCode", ""),
-        removed_from_code=row.get("removedFromCode", ""),
-        maybe_removed_from_code=row.get("maybeRemovedFromCode", ""),
-        tinted_from_code=row.get("tintedFromCode"),
-        beside_from_code=list(row.get("besideFromCode") or []),
+        instance=row.instance_id,
+        name=row.name,
+        type_id=row.type_id,
+        type_name=row.type_name,
+        sprite_id=row.sprite_id,
+        sprite_name=row.sprite_name,
+        animations=row.animation_from_code,
+        x=row.x,
+        y=row.y,
+        layer=row.layer_id,
+        order_in_layer=row.order_in_layer,
+        angle=row.angle,
+        scale_x=row.scale_x,
+        scale_y=row.scale_y,
+        moved_to_from_code=row.moved_to_from_code,
+        grown_from_code=row.grown_from_code,
+        frame_from_code=row.frame_from_code,
+        order_from_code=row.order_from_code,
+        removed_from_code=row.removed_from_code,
+        maybe_removed_from_code=row.maybe_removed_from_code,
+        tinted_from_code=row.tinted_from_code,
+        beside_from_code=[float(one) for one in row.beside_from_code],
     )
 
 
-def _created(row: dict[str, Any]) -> dict[str, MapCreatedActor]:
+def _created(rows: list[MapFileCreated]) -> dict[str, MapCreatedActor]:
     """What a map makes as it loads, keyed by what it is and where.
 
     Keyed rather than listed, and keyed on the place as well as the type,
@@ -147,25 +149,25 @@ def _created(row: dict[str, Any]) -> dict[str, MapCreatedActor]:
     what tells them apart and is also what a reader wants to see move.
     """
     found: dict[str, MapCreatedActor] = {}
-    for one in row.get("createdFromCode") or []:
+    for one in rows:
         made = MapCreatedActor(
-            type_id=one["typeId"],
-            type_name=one.get("typeName", ""),
-            x=one.get("x", 0.0),
-            y=one.get("y", 0.0),
-            settings=list(one.get("settings") or []),
+            type_id=one.type_id,
+            type_name=one.type_name,
+            x=one.x,
+            y=one.y,
+            settings=one.settings,
         )
         found[f"{made.type_name or made.type_id} at {made.x:g},{made.y:g}"] = made
     return found
 
 
-def _region(row: dict[str, Any]) -> MapRegion:
+def _region(row: MapFileRegion) -> MapRegion:
     return MapRegion(
-        id=row["id"],
-        name=row["name"],
-        x=row.get("x", 0),
-        y=row.get("y", 0),
-        width=row.get("width", 0),
-        height=row.get("height", 0),
-        corners=len(row.get("points") or []),
+        id=row.id,
+        name=row.name,
+        x=row.x,
+        y=row.y,
+        width=row.width,
+        height=row.height,
+        corners=len(row.points),
     )

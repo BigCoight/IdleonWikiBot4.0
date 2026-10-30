@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_7.the_clamworks.clamworks_names import CLAMWORKS_NAMES
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.the_clamworks.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -22,10 +24,11 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
     """
 
     sections = ("Spelunky",)
+    spelunky_lists = Section(Texts, "Spelunky")
     place = Place("The Clamworks")
 
     def build(self) -> None:
-        section = self.section("Spelunky")
+        section = values_by_position(self.spelunky_lists)
         if len(section) <= GROWTH:
             self.version.problem(
                 f"Spelunky has {len(section)} entries; the Clamworks upgrades were "
@@ -54,8 +57,8 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
                     index=index,
                     name=names[index] if index < len(names) else None,
                     description=said[index],
-                    bonus_per_level=per_level[index],
-                    cost_growth=growth[index],
+                    bonus_per_level=number_of(per_level[index]),
+                    cost_growth=number_of(growth[index]),
                 )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{DESCRIPTIONS}][{index}]: {error}")

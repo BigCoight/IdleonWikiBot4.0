@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable
-from typing import Any
+
+from idleonwikibot.core.extract.evaluated import Answer, Evaluated
 
 _HEX = re.compile(r"^0[xX][0-9a-fA-F_]+$")
 
@@ -36,7 +36,7 @@ _SIMPLE_ESCAPES = {
 }
 
 
-def js_truthy(value: Any) -> bool:
+def js_truthy(value: Evaluated) -> bool:
     """JavaScript truthiness, which differs from Python's for ``0.0`` and ``""``."""
     if value is None or value is False:
         return False
@@ -101,7 +101,7 @@ def parse_number(text: str) -> int | float:
     return int(body)
 
 
-def _js_str(value: Any) -> str:
+def _js_str(value: Evaluated) -> str:
     """Render a value the way JavaScript's ``String()`` would."""
     if value is None:
         return "null"
@@ -116,7 +116,7 @@ def _js_str(value: Any) -> str:
 
 # A collector is a shim standing in for an engine method such as
 # `addNewMonster(name, def)`. It receives the evaluated arguments.
-Collector = Callable[..., Any]
+Collector = Answer
 
 
 def js_round(value: float) -> float:

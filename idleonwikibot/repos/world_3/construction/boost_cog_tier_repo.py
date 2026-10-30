@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.facts.world_3.construction.boost_cog_roll import BOOST_COG_ROLL
+from idleonwikibot.models._core.plain_values import GameTextsByKey
 from idleonwikibot.models.world_3.construction.boost_cog_tier import (
     BoostCogArea,
     BoostCogStat,
     BoostCogTier,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 KEYS = "CogMapKeys"
@@ -19,17 +19,17 @@ KEYS = "CogMapKeys"
 class BoostCogTierRepo(Repository[BoostCogTier]):
     """One row per cog tier, keyed by the tier from 0, from the ``boost_cog_roll`` code fact."""
 
-    sections = (KEYS,)
+    labels = Value(GameTextsByKey, KEYS)
     place = Place("Construction")
 
     def build(self) -> None:
         fact = self.fact(BOOST_COG_ROLL)
         if fact is None:
             return
-        keys: Any = self.section(KEYS)
+        keys = self.labels.values
         for tier, one in enumerate(fact.tiers):
             stats = [
-                BoostCogStat(letter=letter, label=str(keys.get(letter, letter)).replace("_", " ").strip(),
+                BoostCogStat(letter=letter, label=str(keys.get(letter, letter)),
                              chance=chance, low=one.ranges[letter][0], high=one.ranges[letter][1])
                 for letter, chance in one.stats.items()
             ]

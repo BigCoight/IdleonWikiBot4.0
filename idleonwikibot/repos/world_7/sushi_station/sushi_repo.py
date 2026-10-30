@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.sushi import Sushi
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -31,10 +33,11 @@ class SushiRepo(Repository[Sushi]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Sushi Station")
 
     def build(self) -> None:
-        rows = self.section()
+        rows = values_by_position(self.research_lists)
         needed = (NAMES, CATEGORY, LABEL, BASE, DESCRIPTION, BONUS)
         if len(rows) <= max(needed):
             self.version.problem(
@@ -68,15 +71,13 @@ class SushiRepo(Repository[Sushi]):
                     f"{known}-entry knowledge table has not got"
                 )
                 which = None
-            self.add(
-                str(name).replace("_", " ").strip(),
-                Sushi(
-                    index=index,
-                    name=name,
-                    unlock_description=rows[DESCRIPTION][index],
-                    unlock_bonus=rows[BONUS][index],
-                    knowledge_category=which,
-                    knowledge_label=labels[which] if which is not None else "",
-                    knowledge_base=bases[which] if which is not None else 0,
-                ),
+            sushi = Sushi(
+                index=index,
+                name=name,
+                unlock_description=rows[DESCRIPTION][index],
+                unlock_bonus=number_of(rows[BONUS][index]),
+                knowledge_category=which,
+                knowledge_label=labels[which] if which is not None else "",
+                knowledge_base=number_of(bases[which]) if which is not None else 0,
             )
+            self.add(str(sushi.name), sushi)

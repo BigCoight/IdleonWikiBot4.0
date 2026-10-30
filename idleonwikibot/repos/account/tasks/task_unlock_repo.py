@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.account.tasks.task_unlock import TaskUnlock, TaskUnlocks
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 
@@ -19,15 +21,16 @@ class TaskUnlockRepo(Repository[TaskUnlocks]):
     build first ships a row that trips it.
     """
 
-    sections = ("TaskUnlocks",)
+    worlds = GroupedSection(TextRows, "TaskUnlocks")
     place = Place("Tasks")
 
     def build(self) -> None:
-        for world, tiers in enumerate(self.section()):
+        for held in self.worlds:
+            world = held.position
             unlocked = []
-            for tier, rows in enumerate(tiers):
+            for tier, rows in held.rows.items():
                 built = []
-                for position, row in enumerate(rows):
+                for position, row in enumerate(rows.values):
                     try:
                         built.append(TaskUnlock.from_row(row))
                     except ValueError as error:

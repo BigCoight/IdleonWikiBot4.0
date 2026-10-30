@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
@@ -33,24 +33,19 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
     """
 
     sections = ("HoleFountUPG", SECTION)
+    fountain_groups = GroupedSection(Texts, "HoleFountUPG")
     columns_from = "HoleFountUPG"
     place = Place("The Caverns", "Fountain")
 
     def build(self) -> None:
-        groups: Any = self.section("HoleFountUPG")
         found = entries(self, NOT_MARBLEIZED)
         excluded = {str(one) for one in found[0]} if found else set()
-        if not isinstance(groups, list):
-            self.version.problem(
-                f"HoleFountUPG is a {type(groups).__name__}, not the one list "
-                f"per group this repository reads"
-            )
-            return
-        for group, upgrades in enumerate(groups):
-            for index, raw in enumerate(upgrades):
+        for held in self.fountain_groups:
+            group = held.position
+            for index, raw in held.rows.items():
                 try:
                     upgrade = FountainUpgrade.from_row(
-                        raw,
+                        raw.values,
                         group=group,
                         index=index,
                         can_marbleize=f"{group}_{index}" not in excluded,

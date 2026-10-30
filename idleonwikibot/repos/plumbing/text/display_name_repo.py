@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.cards.card import Card
 from idleonwikibot.models.plumbing.text.display_name import DecidedBy, DisplayName
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import is_placeholder
@@ -71,6 +72,7 @@ class DisplayNameRepo(Repository[DisplayName]):
     """
 
     sections = ()
+    card_groups = GroupedSection(Texts, CARD_SECTION, optional=True)
     place = Place("Text")
     #: It reaches other repositories through the loader.
     source = "derived"
@@ -139,22 +141,18 @@ class DisplayNameRepo(Repository[DisplayName]):
         which carry a real card's id -- so padding is recognised by its subject,
         the way `CardRepo` recognises it, and not by the id.
         """
-        try:
-            groups = self.version.section(CARD_SECTION)
-        except SectionNotFound:
-            return []
         found: list[Card] = []
-        for group in groups:
-            for row in group:
+        for group in self.card_groups:
+            for row in group.rows.values():
                 try:
-                    card = Card.from_row(row)
+                    card = Card.from_row(row.values)
                 except (ValueError, IndexError):
                     continue
                 if not is_placeholder(card.monster):
                     found.append(card)
         return found
 
-    def _rows(self, loader: Loader, repo_cls: type[Repository[Any]]) -> list[Any]:
+    def _rows(self, loader: Loader, repo_cls: type[AnyRepository]) -> list[Any]:
         """One source repository's rows, or nothing where this build lacks it."""
         if not repo_cls(self.version).sections_present():
             return []

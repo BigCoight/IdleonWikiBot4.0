@@ -7,6 +7,7 @@ Game text goes through :class:`idleonwikibot.models._core.types.GameText` and
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 
 
 def snake(name: str) -> str:
@@ -17,3 +18,8 @@ def snake(name: str) -> str:
 def file_stem(identifier: str) -> str:
     """``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix."""
     return identifier.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+
+
+def nth[T](values: Sequence[T], index: int) -> T | None:
+    """``values[index]``, or ``None`` past the end."""
+    return values[index] if index < len(values) else None

@@ -245,7 +245,7 @@ python -m idleonwikibot new-repo <name>
 | `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
 | `--over` | no | With --rule: the repository whose rows it runs on, <module>:<Class>. |
 | `--stepped` | no | With --rule: a rule at each step of a save slot (Stepped), not a price (Priced). |
-| `--section` | no | Which extracted section it reads, e.g. JadeUpg. Its row 0 is read so the generated columns carry the game's real values beside them. |
+| `--section` | no | Which extracted section it reads, e.g. JadeUpg. Its shape names the declaration that fits (docs/sections.md), and its first row is read so the generated fields carry the game's real values beside them; a section no kind fits is refused with its shape shown. |
 | `--place` | no | Its system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. The places test fails until one is set. |
 | `--area` | no | Which subdirectory of models/ and repos/ to write into. Defaults to misc. Default `misc`. |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |

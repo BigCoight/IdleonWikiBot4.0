@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_5.the_caverns.occurrence import Occurrence
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -15,14 +16,6 @@ class OccurrenceRepo(Repository[Occurrence]):
     repository declares.
     """
 
-    sections = ("Occurrences",)
+    rows = Section(Occurrence, "Occurrences")
     place = Place("The Caverns")
-
-    def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                found = Occurrence.from_row(row)
-            except ValueError as error:
-                self.version.problem(f"Occurrences row {index}: {error}")
-                continue
-            self.add(str(found.name), found)
+    row_key = "name"

@@ -40,9 +40,13 @@ that changed, keeps a hand-written `build()`, and records a rename in
 python -m idleonwikibot new-repo JadeEmporiumUpgrade --section JadeUpg --area world6 --place Sneaking
 ```
 
-It reads the real section, takes row 0, and writes the model, the repository and
-a test with **one `column(n)` per cell, carrying that cell's actual value beside
-it as a comment**. The three files pass `pytest`, `ruff` and `mypy` as generated.
+It reads the real section, names the declaration its shape fits (`Section`,
+`GroupedSection`, `KeyedSection` or `Value`: [sections.md](sections.md) lists every
+section with its kind, and `repos/_core/section_kinds.py` the shapes each kind
+accepts), and writes the model, the repository and a test: **one field per column or
+key of the first row, carrying that cell's actual value beside it as a comment**. A
+section no kind fits is refused with its shape shown. The three files pass `pytest`,
+`ruff` and `mypy` as generated.
 
 What it deliberately does *not* do is guess types. Every field comes out as
 `DisplayText` with a `TODO`, because a column of `"500"` looks like a `Count`

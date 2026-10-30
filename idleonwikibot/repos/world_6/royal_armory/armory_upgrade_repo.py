@@ -6,7 +6,9 @@ from typing import Any
 
 from idleonwikibot.facts.world_6.royal_armory.armory_fills import ARMORY_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
+from idleonwikibot.repos._core.declared_sections import OptionalValue, Section
 from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -25,6 +27,8 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
     the other 14 are on no shelf and keep :attr:`ArmoryUpgrade.shelf` None.
     """
 
+    armory_rows = Section(Texts, "ArmoryUpg")
+    shelf_order = OptionalValue(Texts, "Research", entry=SHELF_ORDER)
     sections = ("ArmoryUpg", "Research")
     columns_from = "ArmoryUpg"
     place = Place("Royal Armory")
@@ -70,15 +74,12 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
 
     def _read_shelves(self) -> dict[int, int]:
         """Each shelved upgrade's row, mapped to its shelf."""
-        research = self.section("Research")
-        if len(research) <= SHELF_ORDER:
-            self.version.problem(
-                f"Research holds {len(research)} entries; the Armory's shelf "
-                f"order is entry {SHELF_ORDER}"
-            )
+        order = self.shelf_order
+        if order is None:
+            self.version.problem(f"Research has no entry {SHELF_ORDER}, the Armory's shelf order")
             return {}
         shelves: dict[int, int] = {}
-        for shelf, which in enumerate(research[SHELF_ORDER]):
+        for shelf, which in enumerate(order.values):
             try:
                 shelves[int(which)] = shelf
             except (TypeError, ValueError):
@@ -93,7 +94,7 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
         shelf = self._shelves.get(index)
         if shelf is None:
             return {}
-        rows = self.section("ArmoryUpg")
+        rows = self.armory_rows
         if shelf >= len(rows):
             self.version.problem(
                 f"Research[{SHELF_ORDER}] puts an upgrade on shelf {shelf}; "
@@ -102,6 +103,6 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
             return {"shelf": shelf}
         return {
             "shelf": shelf,
-            "shelf_cost_type": rows[shelf][3],
-            "shelf_requires": rows[shelf][6],
+            "shelf_cost_type": rows[shelf].values[3],
+            "shelf_requires": rows[shelf].values[6],
         }

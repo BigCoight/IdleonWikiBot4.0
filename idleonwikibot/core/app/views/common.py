@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 from urllib.parse import quote
 
 from idleonwikibot.core.app.crossref import repositories_by_section
@@ -84,12 +83,7 @@ def resolve_label(archive: Archive, label: str | None, artefact: Artefact) -> st
 
 
 def _all_sections(version: ArchivedVersion) -> frozenset[str]:
-    manifest = version.read(Artefact.MANIFEST)
-    return frozenset(
-        row["name"]
-        for row in manifest.get("sections", [])
-        if row.get("status") == "extracted"
-    )
+    return version.manifest().extracted_sections()
 
 
 def _load_records(version: ArchivedVersion) -> tuple[dict[str, RuleRecord], bool]:
@@ -99,10 +93,8 @@ def _load_records(version: ArchivedVersion) -> tuple[dict[str, RuleRecord], bool
     formulas, so the page can say why those fields are empty instead of leaving
     a reader to wonder whether the rule truly calls nothing.
     """
-    raw: dict[str, Any] = version.read(Artefact.RULES)
-    detailed = any(isinstance(value, dict) for value in raw.values())
-    records = {name: RuleRecord.from_json(value) for name, value in raw.items()}
-    return records, detailed
+    saved = version.rules()
+    return saved.records, saved.detailed
 
 
 def _section_destination(version: ArchivedVersion) -> Destination | None:

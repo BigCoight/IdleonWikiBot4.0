@@ -109,7 +109,7 @@ class ArmoryFills(Model):
         return f"Armory fills for {len(self.rows)} rows and {len(self.ranges)} ranges"
 
     class Meta:
-        hide = ("militia_row", "parchment_row", "savage_row", "support_row", "surplus_row")
+        hide: tuple[str, ...] = ("militia_row", "parchment_row", "savage_row", "support_row", "surplus_row")
 
 
 class MarbleDrops(Model):

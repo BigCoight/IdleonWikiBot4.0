@@ -2,7 +2,14 @@
 
 from __future__ import annotations
 
+from pydantic import TypeAdapter
+
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
+
+#: What one server variable holds.
+ServerValue = int | float | str | list[int] | list[str]
+_VALUE: TypeAdapter[ServerValue] = TypeAdapter(ServerValue)
 
 
 class ServerVar(Model):
@@ -20,6 +27,15 @@ class ServerVar(Model):
     """
 
     name: str
-    value: int | float | str | list[int] | list[str]
+    value: ServerValue
     taken: str
     updated: str | None = None
+
+
+def server_value(value: Json) -> ServerValue:
+    """``value`` as :attr:`ServerVar.value` reads it.
+
+    Raises:
+        ValueError: If it is none of the kinds a server variable holds.
+    """
+    return _VALUE.validate_python(value)

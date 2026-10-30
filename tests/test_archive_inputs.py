@@ -14,6 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from captures import asset_record, full_manifest
 
 from idleonwikibot.core.cli.resolve import sections_for
 from idleonwikibot.core.diff.assets import diff_assets
@@ -48,6 +49,7 @@ from idleonwikibot.core.store.release import (
     release,
 )
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 from idleonwikibot.repos._core.places import key_of
 
 #: A real 1x1 PNG. Every check in here decodes rather than sniffing eight bytes,
@@ -71,13 +73,13 @@ def extract(sections_root: Path, version: str, sha256: str) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "_manifest.json").write_text(
         json.dumps(
-            {
+            full_manifest({
                 "extracted_as": version,
                 "source": f"{version}.js",
                 "sha256": sha256,
                 "extracted": 2,
                 "sections": [{"name": "Table0", "status": "extracted", "entries": 1}],
-            }
+            })
         ),
         encoding="utf-8",
     )
@@ -339,7 +341,7 @@ def test_a_truncated_gzip_stream_raises_rather_than_returning_the_packed_bytes(
 
 
 def test_an_image_is_written_under_its_display_name(tmp_path: Path) -> None:
-    assets = [{"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"}]
+    assets = [asset_record({"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"})]
     result = export_images(
         assets,
         {"assets/data/Ccards27.png": "Owlio Card"},
@@ -363,14 +365,14 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
     # `Ccards` would do as well but sits under `Cards/` in the shipped override
     # file, and an edit there should not break a test about disambiguation.
     assets = [
-        {"id": f"assets/data/Zonk{n}.png", "kind": "IMAGE", "hash": "aa"}
+        asset_record({"id": f"assets/data/Zonk{n}.png", "kind": "IMAGE", "hash": "aa"})
         for n in (27, 28)
     ]
-    names = {row["id"]: "DONTFILL" for row in assets}
+    names = {row.id: "DONTFILL" for row in assets}
     result = export_images(
         assets,
         names,
-        from_store({str(row["id"]): "aa" for row in assets}, lambda _d, _s: PNG),
+        from_store({row.id: "aa" for row in assets}, lambda _d, _s: PNG),
         tmp_path,
     )
     assert result.written == 2
@@ -386,7 +388,7 @@ def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> Non
     # 76.1% of images have no display name. The internal name is unique across
     # all 17,440, and it is what the game's own code calls the file. Inventing
     # something that reads better is a name nobody can look up.
-    assets = [{"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"}]
+    assets = [asset_record({"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"})]
     result = export_images(
         assets,
         {},
@@ -404,7 +406,7 @@ def test_an_image_that_cannot_be_read_is_recorded_rather_than_dropped(
     def missing(_identifier: str) -> bytes:
         raise FileNotFoundError("not in any store")
 
-    assets = [{"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"}]
+    assets = [asset_record({"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"})]
     result = export_images(assets, {}, missing, tmp_path)
     assert result.written == 0
     assert "assets/data/Ccards27.png" in result.skipped
@@ -419,16 +421,16 @@ def test_a_repacked_file_is_not_reported_as_redrawn() -> None:
     # The packed hash covers the bytes the pak stores, so a build that
     # recompresses an untouched image at a different setting moves it. Reporting
     # that as a redraw would put art in a patch report that nobody drew.
-    old = [{"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1", "imageHash": "i1"}]
-    new = [{"id": "a.png", "kind": "IMAGE", "bytes": 8, "hash": "p2", "imageHash": "i1"}]
+    old = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1", "imageHash": "i1"})]
+    new = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 8, "hash": "p2", "imageHash": "i1"})]
     result = diff_assets(old, new)
     assert [c.id for c in result.repacked] == ["a.png"]
     assert result.redrawn == []
 
 
 def test_a_real_redraw_is_still_reported_as_redrawn() -> None:
-    old = [{"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1", "imageHash": "i1"}]
-    new = [{"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p2", "imageHash": "i2"}]
+    old = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1", "imageHash": "i1"})]
+    new = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p2", "imageHash": "i2"})]
     result = diff_assets(old, new)
     assert [c.id for c in result.redrawn] == ["a.png"]
     assert result.repacked == []
@@ -437,8 +439,8 @@ def test_a_real_redraw_is_still_reported_as_redrawn() -> None:
 def test_without_picture_hashes_a_repack_is_honestly_called_a_redraw() -> None:
     # Every capture up to 1.20 has packed hashes only. Nothing available can
     # separate the two cases there, so the report says so rather than guessing.
-    old = [{"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1"}]
-    new = [{"id": "a.png", "kind": "IMAGE", "bytes": 8, "hash": "p2"}]
+    old = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 9, "hash": "p1"})]
+    new = [asset_record({"id": "a.png", "kind": "IMAGE", "bytes": 8, "hash": "p2"})]
     result = diff_assets(old, new)
     assert result.image_hashed is False
     assert [c.id for c in result.redrawn] == ["a.png"]
@@ -1132,15 +1134,12 @@ def test_a_conflicting_label_is_refused_by_the_table_not_the_register(
 # the image layout
 
 
-def _png_assets(*names: str) -> list[dict[str, object]]:
-    return [
-        {"id": f"assets/data/{name}.png", "kind": "IMAGE", "hash": "aa"}
-        for name in names
-    ]
+def _png_assets(*names: str) -> list[AssetRecord]:
+    return [asset_record({"id": f"assets/data/{name}.png", "kind": "IMAGE", "hash": "aa"}) for name in names]
 
 
-def _export(assets: list[dict[str, object]], destination: Path) -> ImageExport:
-    ids = {str(row["id"]): "aa" for row in assets}
+def _export(assets: list[AssetRecord], destination: Path) -> ImageExport:
+    ids = {row.id: "aa" for row in assets}
     return export_images(
         assets, {}, from_store(ids, lambda _d, _s: PNG), destination
     )
@@ -1205,7 +1204,7 @@ def test_a_renamed_image_is_findable_through_the_index(tmp_path: Path) -> None:
     # because `background-228-0.png` is written as `Beach.png`, and no count can
     # see a rename: 15,196 written against 17,440 - 2,244 reconciles perfectly
     # while the file is unfindable.
-    assets = [{"id": "assets/graphics/1x/background-228-0.png", "kind": "IMAGE"}]
+    assets = [asset_record({"id": "assets/graphics/1x/background-228-0.png", "kind": "IMAGE"})]
     result = export_images(
         assets,
         {"assets/graphics/1x/background-228-0.png": "Beach"},

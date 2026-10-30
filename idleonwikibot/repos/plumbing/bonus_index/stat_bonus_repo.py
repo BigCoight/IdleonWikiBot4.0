@@ -33,7 +33,7 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     StatBonusTerm,
 )
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import all_repositories
@@ -343,7 +343,7 @@ class StatBonusRepo(Repository[StatBonus]):
             name = repo_cls.__name__
             if name not in names or not repo_cls(self.version).sections_present():
                 continue
-            repo: Repository[Any] = loader.get(repo_cls)
+            repo: AnyRepository = loader.get(repo_cls)
             # A row's place is its index in the ordered view, placeholders counted,
             # as the game indexes the table.
             places = {id(row): at for at, row in enumerate(repo.as_list)}

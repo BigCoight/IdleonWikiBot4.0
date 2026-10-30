@@ -26,8 +26,10 @@ from itertools import pairwise
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.core.logic.canonical import Canon, number_value, text
 from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
@@ -156,8 +158,7 @@ def run_chain(chain: Canon, within: Node, source: bytes) -> ChainRead:
 
     def at(value: float) -> Json:
         try:
-            ran: Json = _ChainRunner({term: value}).evaluate(code)
-            return ran
+            return json_of(_ChainRunner({term: value}).evaluate(code))
         except (RuleRefused, ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
             raise FactNotFound(f"the chain cannot be run at {term} = {value}: {error}") from error
 
@@ -173,9 +174,8 @@ class _ChainRunner(RuleRunner):
     is assigned, and where it is assigned is the same for every arm.
     """
 
-    def _eval_assignment_expression(self, node: Node) -> Json:
-        ran: Json = self.evaluate(self._field(node, "right"))
-        return ran
+    def _eval_assignment_expression(self, node: Node) -> Evaluated:
+        return self.evaluate(self._field(node, "right"))
 
 
 def _steps(thresholds: list[float], at: Callable[[float], Json]) -> list[Step]:

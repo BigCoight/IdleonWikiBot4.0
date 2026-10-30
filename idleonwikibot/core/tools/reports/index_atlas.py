@@ -30,6 +30,8 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides import CONFIRMED, path_of, shared_index_names
 from idleonwikibot.repos._core.version import Version
 
@@ -375,7 +377,7 @@ def _correlation(
     if corpus is None:
         return ""
     try:
-        rows = version.section(section)
+        rows = value_of(version, Shipped, section).values
     except SectionNotFound:
         return ""
     if not isinstance(rows, list) or index >= len(rows):

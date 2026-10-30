@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real, whole
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.logic.run_statements import every_draw, run_statements
 from idleonwikibot.facts._core.rules import RuleRefused
@@ -12,13 +14,16 @@ from idleonwikibot.facts.world_2.post_office.post_office_rewards import (
     POST_OFFICE_REWARDS,
     PostOfficeRewardsRecord,
 )
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.world_2.post_office.post_office_order import PostOfficePart
 from idleonwikibot.models.world_2.post_office.post_office_reward import PostOfficeReward
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
+    REWARDS,
     PostOfficeOrderRepo,
 )
 
@@ -45,7 +50,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
     ``PostOfficeInfo[1][box][0]``; nothing else the loop reads is the player's.
     """
 
-    sections = (SECTION,)
+    box_rows = GroupedSection(TextRows, SECTION)
     place = Place("Post Office")
 
     orders: PostOfficeOrderRepo
@@ -54,7 +59,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
         pick = self.fact(POST_OFFICE_REWARDS)
         if pick is None:
             return
-        lists = self.section(SECTION)
+        lists = self.version.section_read_by_rules(SECTION)
         for box, (name, one) in enumerate(self.orders.items()):
             try:
                 self._box(pick, lists, box, name, one.rewards)
@@ -62,13 +67,13 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
                 self.refused(f"{POST_OFFICE_REWARDS.name} {name}", error)
 
     def _box(
-        self, pick: PostOfficeRewardsRecord, lists: Any, box: int, name: str, rewards: list[PostOfficePart]
+        self, pick: PostOfficeRewardsRecord, lists: GameValue, box: int, name: str, rewards: list[PostOfficePart]
     ) -> None:
         """Every reward of one box: when it comes on offer, and one pick's chance of it."""
 
         def offered(shipped: int) -> float:
-            bindings = _bindings(lists, box, shipped)
-            return float(run_rule(pick.offered, pick.inputs, (COMPLETE, box), bindings))
+            bindings = _bindings(lists, len(self.box_rows), box, shipped)
+            return real(run_rule(pick.offered, pick.inputs, (COMPLETE, box), bindings))
 
         def reaches(at: int) -> Callable[[int], bool]:
             return lambda shipped: offered(shipped) >= at
@@ -81,8 +86,8 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
             raise RuleRefused(f"its last reward is not on offer by {MOST_SHIPMENTS} shipments")
 
         def picked(draw: Any) -> int:
-            bindings = _bindings(lists, box, everything, draw)
-            return int(run_statements(
+            bindings = _bindings(lists, len(self.box_rows), box, everything, draw)
+            return whole(run_statements(
                 pick.statements, pick.picked, pick.inputs, (COMPLETE, box), bindings))
 
         chances: dict[int, float] = {}
@@ -91,15 +96,15 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
         for position, reward in enumerate(rewards, start=1):
             self.add(f"{name}:{position}", PostOfficeReward(
                 box=name, position=position, item=reward.item, quantity=reward.base,
-                thrown_back=int(lists[box][1][position][THROWN_BACK]),
+                thrown_back=int(self.box_rows[box].rows[REWARDS].values[position][THROWN_BACK]),
                 least_shipments=int(least[position - 1] or 0),
                 chance=chances.get(position, 0.0),
             ))
 
 
-def _bindings(lists: Any, box: int, shipped: int, draw: Any = None) -> dict[str, Any]:
-    """What the pick reads: the boxes' lists, the box's shipments made, and the draw."""
-    made = [[0, 0] for _ in lists]
+def _bindings(lists: GameValue, count: int, box: int, shipped: int, draw: Any = None) -> dict[str, Any]:
+    """What the pick reads: the boxes' lists (``count`` of them), the box's shipments made, and the draw."""
+    made = [[0, 0] for _ in range(count)]
     made[box] = [shipped, 0]
     bindings: dict[str, Any] = {
         "CustomLists": {"h": {SECTION: lists}},

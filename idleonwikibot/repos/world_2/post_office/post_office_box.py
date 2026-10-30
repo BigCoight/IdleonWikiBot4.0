@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_2.post_office.post_office_box import (
     PostOfficeBox as PostOfficeBoxModel,
 )
@@ -14,7 +15,14 @@ from idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo import
 )
 
 
-class PostOfficeBox(Combined[PostOfficeBoxModel]):
+class PostOfficeBoxRow(PostOfficeBoxModel):
+    """A Post Office box with its bonuses at the most boxes."""
+
+    most_boxes: Count | None = None
+    at_most: list[Numeric] | None = None
+
+
+class PostOfficeBox(Combined[PostOfficeBoxRow]):
     """Each Post Office box with its bonuses at the most boxes."""
 
     primary = PostOfficeBoxUpgradeRepo

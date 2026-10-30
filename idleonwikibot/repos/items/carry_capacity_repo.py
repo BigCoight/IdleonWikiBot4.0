@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.items.carry_capacity_bag import CarryCapacityBag
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -16,25 +16,9 @@ class CarryCapacityRepo(Repository[CarryCapacityBag]):
     same pair of item kinds, so keying on the contents would lose one of them.
     """
 
-    sections = ("CarryCapItemNames",)
+    bags = Section(Texts, "CarryCapItemNames")
     place = Place("Items")
 
     def build(self) -> None:
-        bags: Any = self.section()
-        if not isinstance(bags, list):
-            self.version.problem(
-                f"CarryCapItemNames is a {type(bags).__name__}, not the one list "
-                f"per bag this repository reads"
-            )
-            return
-        for index, carries in enumerate(bags):
-            if not isinstance(carries, list):
-                self.version.problem(
-                    f"CarryCapItemNames[{index}] is a {type(carries).__name__}, "
-                    f"not a list of item kinds"
-                )
-                continue
-            self.add(
-                str(index),
-                CarryCapacityBag(index=index, carries=[str(one) for one in carries]),
-            )
+        for index, carries in self.bags.items():
+            self.add(str(index), CarryCapacityBag(index=index, carries=carries.values))

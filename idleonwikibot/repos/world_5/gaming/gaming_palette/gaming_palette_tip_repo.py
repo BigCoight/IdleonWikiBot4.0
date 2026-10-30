@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette_tip import (
     GamingPaletteTip,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -17,15 +19,16 @@ class GamingPaletteTipRepo(Repository[GamingPaletteTip]):
     """`Spelunky[15]`, keyed by position."""
 
     sections = ("Spelunky",)
+    messages = OptionalValue(Texts, "Spelunky", entry=MESSAGES)
     place = Place("Gaming", "Gaming Palette", plumbing=True)
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= MESSAGES:
+        held = self.messages
+        if held is None:
             self.version.problem(
-                f"Spelunky has {len(section)} entries; the palette messages were at "
+                f"Spelunky has no entry {MESSAGES}; the palette messages were at "
                 f"{MESSAGES}. The array's layout may have changed."
             )
             return
-        for index, text in enumerate(section[MESSAGES]):
-            self.add(str(index), GamingPaletteTip(index=index, text=str(text)))
+        for index, text in enumerate(held.values):
+            self.add(str(index), GamingPaletteTip(index=index, text=text))

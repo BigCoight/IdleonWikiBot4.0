@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world_2.obols.obol_slot import ObolSlot
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 #: The entries of `ObolXYcoords` that are slots: a character's, then the
@@ -17,11 +18,11 @@ TABS = (PERSONAL, FAMILY)
 class ObolSlotRepo(Repository[ObolSlot]):
     """`ObolXYcoords[0]` and `[1]`, keyed `tab:index`."""
 
-    sections = ("ObolXYcoords",)
+    slots = GroupedSection(ObolSlot, "ObolXYcoords", position="index", group="tab")
     place = Place("Obols")
 
     def build(self) -> None:
-        lists = self.section()
+        lists = self.slots
         if len(lists) <= max(TABS):
             self.version.problem(
                 f"ObolXYcoords holds {len(lists)} list(s); expected the slots at "
@@ -29,10 +30,5 @@ class ObolSlotRepo(Repository[ObolSlot]):
             )
             return
         for tab in TABS:
-            for index, row in enumerate(lists[tab]):
-                try:
-                    entry = ObolSlot.from_row(row, tab=tab, index=index)
-                except ValueError as error:
-                    self.version.problem(f"ObolXYcoords[{tab}][{index}]: {error}")
-                    continue
+            for index, entry in lists[tab].rows.items():
                 self.add(f"{tab}:{index}", entry)

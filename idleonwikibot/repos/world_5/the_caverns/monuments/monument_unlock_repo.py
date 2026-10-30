@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
+from idleonwikibot.models._core.plain_values import whole_or_none
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_unlock import (
     MonumentUnlock,
 )
@@ -12,7 +14,6 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.holes_info import (
     MONUMENT_NAMES,
     SECTION,
-    at,
     entries,
 )
 
@@ -44,9 +45,9 @@ class MonumentUnlockRepo(Repository[MonumentUnlock]):
             try:
                 unlock = MonumentUnlock(
                     monument=monument,
-                    monument_name=at(names, monument),
+                    monument_name=nth(names, monument),
                     position=position,
-                    hours_required=at(hours, position),
+                    hours_required=whole_or_none(nth(hours, position)),
                     description=text,
                 )
             except ValueError as error:

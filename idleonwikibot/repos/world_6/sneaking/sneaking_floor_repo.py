@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_6.sneaking.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world_6.sneaking.sneaking_loot import SneakingLoot
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index, section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_6.sneaking.sneaking_item_repo import SneakingItemRepo
@@ -33,13 +33,13 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
     than the game's.
     """
 
-    sections = ("NinjaInfo",)
+    ninja = Section(Texts, "NinjaInfo")
     place = Place("Sneaking")
 
     gear: SneakingItemRepo
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.ninja)
         doors = section[DOOR_HP]
         if len(section) < FIRST_LOOT + len(doors):
             self.version.problem(
@@ -51,20 +51,20 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
             try:
                 row = SneakingFloor(
                     floor=floor,
-                    door_hp=doors[floor],
-                    detection=section[DETECTION][floor],
-                    coins=section[COINS][floor],
-                    exp=section[EXP][floor],
+                    door_hp=number_of(doors[floor]),
+                    detection=number_of(section[DETECTION][floor]),
+                    coins=number_of(section[COINS][floor]),
+                    exp=number_of(section[EXP][floor]),
                     loot=self._loot(floor, section[FIRST_LOOT + floor]),
-                    boss_y_offset=section[BOSS_Y_OFFSET][floor],
-                    door_x_offset=section[DOOR_X_OFFSET][floor],
+                    boss_y_offset=number_of(section[BOSS_Y_OFFSET][floor]),
+                    door_x_offset=number_of(section[DOOR_X_OFFSET][floor]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Sneaking floor {floor}: {error}")
                 continue
             self.add(str(floor), row)
 
-    def _loot(self, floor: int, entry: list[Any]) -> list[SneakingLoot]:
+    def _loot(self, floor: int, entry: list[str]) -> list[SneakingLoot]:
         """A floor's loot table, pair by pair.
 
         Raises:
@@ -83,7 +83,7 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
                 SneakingLoot(
                     item=item,
                     item_name=known.name if known is not None else None,
-                    chance=entry[at + 1],
+                    chance=number_of(entry[at + 1]),
                 )
             )
         return loot

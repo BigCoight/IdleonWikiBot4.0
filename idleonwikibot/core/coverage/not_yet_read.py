@@ -32,7 +32,6 @@ from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
 from idleonwikibot.core.coverage.not_data import listed
 from idleonwikibot.core.coverage.structures import Structure, find_structures
-from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.logic.handlers import (
     HANDLERS_FILE,
     find_handlers,
@@ -42,7 +41,9 @@ from idleonwikibot.core.logic.handlers import (
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.models._core.rule_branches import RuleBranches
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: Written beside a build's export, read by the app's two pages and the report.
@@ -310,7 +311,7 @@ def _rule_readers(rules: dict[str, str]) -> dict[str, list[str]]:
 
 def _shape(version: Version, name: str) -> tuple[int, int | None]:
     """A section's row count, and its width where every row shares one."""
-    data = version.section(name)
+    data = value_of(version, Shipped, name).values
     rows = list(data.values()) if isinstance(data, dict) else data
     if not isinstance(rows, list):
         return 1, None
@@ -496,12 +497,10 @@ def _code(
 
 def _ruled_branches(version: Version) -> set[str]:
     """The rule branches a ``Rules`` fact holds, as ``Block.key``."""
-    if not version.has_section(FACTS_SECTION):
-        return set()
     found: set[str] = set()
-    for record in version.section(FACTS_SECTION).values():
+    for record in version.fact_records().values():
         if isinstance(record, dict) and "block" in record and "rules" in record:
-            found |= {f"{record['block']}.{key}" for key in record["rules"]}
+            found |= {f"{record['block']}.{key}" for key in RuleBranches.from_entry(record).rules}
     return found
 
 
@@ -533,15 +532,11 @@ def _previous(label: str, archive: Archive, exported_root: Path) -> _Previous:
     before = order[order.index(label) - 1]
     archived = archive.by_label(before)
     try:
-        manifest = archived.read(Artefact.MANIFEST)
-        sections: set[str] | None = {
-            one["name"] for one in manifest.get("sections", []) if one.get("status") == "extracted"
-        }
+        sections: set[str] | None = set(archived.manifest().extracted_sections())
     except MissingArtefact:
         sections = None
     try:
-        raw = archived.read(Artefact.RULES)
-        rules: dict[str, str] | None = {name: str(one["formula"]) for name, one in raw.items()}
+        rules: dict[str, str] | None = {name: one.formula for name, one in archived.rules().records.items()}
     except MissingArtefact:
         rules = None
     handlers: dict[str, str] | None = None

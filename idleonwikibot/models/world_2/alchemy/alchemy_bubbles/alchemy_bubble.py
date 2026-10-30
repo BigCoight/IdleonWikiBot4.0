@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.columns import column, held
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.level_curve import BonusCurved
@@ -26,7 +27,7 @@ class AlchemyBubble(BonusCurved):
     cauldron: str
     index: Count
 
-    name: DisplayText = at(0)
+    name: DisplayText = column(0)
     #: How the bonus grows with the bubble's level: the game's own function and
     #: the two arguments it takes.
     #:
@@ -39,9 +40,7 @@ class AlchemyBubble(BonusCurved):
     #: unnamed for the same reason, and `models.formula` already reads 208 of
     #: the 232 curves into English.
     #:
-    #: Assembled by the repository rather than read from three columns: a
-    #: nested model is not a column, and columns 1, 2 and 3 are its parts.
-    scaling: Scaling | None = None
+    scaling: Scaling | None = held(func=3, x1=1, x2=2)
     description: DisplayText = at(9)
     #: What the bonus is called where the game names it. The last column, whose
     #: position moves with the row's width.

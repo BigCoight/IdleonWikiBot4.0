@@ -22,7 +22,7 @@ from typing import Any
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import writes_as_integer
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import folder_of
 
 #: Containers at or under this length, holding only scalars, go on one line.
@@ -73,7 +73,7 @@ def dump_model(model: Model) -> dict[str, Any]:
     return model.model_dump(by_alias=True, mode="json")
 
 
-def export_repository(repo: Repository[Any], root: Path) -> list[Path]:
+def export_repository(repo: AnyRepository, root: Path) -> list[Path]:
     """Write one repository's keyed and ordered views.
 
     Returns:

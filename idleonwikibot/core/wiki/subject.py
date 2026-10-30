@@ -41,11 +41,9 @@ import importlib
 import json
 import pkgutil
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Mapping
 from types import ModuleType
-from typing import Any, ClassVar
-
-from pydantic import BaseModel
+from typing import ClassVar, Protocol, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_table
@@ -65,15 +63,21 @@ from idleonwikibot.core.wiki.subject_values import (
 from idleonwikibot.core.wiki.table import (
     AtLevel,
     Board,
+    Declared,
+    Drawn,
     Group,
     Highlight,
     LevelBox,
     Notes,
     PageInput,
+    PageRow,
+    RowSource,
     Sections,
     Table,
     Tabs,
 )
+from idleonwikibot.models._core.field_reads import is_class, is_model, own_attributes
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import Place
 
 
@@ -96,7 +100,7 @@ class Subject(_Checks):
     place: ClassVar[Place | None] = None
     #: The module function building the whole page's payload, for a subject whose
     #: tables read slices of one payload (:attr:`_built`).
-    built_by: ClassVar[Callable[[Source, str], dict[str, Any]] | None] = None
+    built_by: ClassVar[Callable[[Source, str], dict[str, Json]] | None] = None
 
     def __init__(self, source: Source, version: str) -> None:
         self.source = source
@@ -104,7 +108,7 @@ class Subject(_Checks):
 
 
     @functools.cached_property
-    def _built(self) -> dict[str, Any]:
+    def _built(self) -> dict[str, Json]:
         """What :attr:`built_by` makes of this build, without its ``_generated`` stamp; built once."""
         built_by = type(self).built_by
         if built_by is None:
@@ -135,11 +139,11 @@ class Subject(_Checks):
         return function, args
 
     @classmethod
-    def tables(cls) -> dict[str, Table | Board]:
+    def tables(cls) -> dict[str, Declared]:
         """Every table and board the subject declares, in the order written."""
-        found: dict[str, Table | Board] = {}
+        found: dict[str, Declared] = {}
         for klass in reversed(cls.__mro__):
-            for name, value in vars(klass).items():
+            for name, value in own_attributes(klass).items():
                 if isinstance(value, (Table, Board)):
                     found[name] = value
         return found
@@ -147,25 +151,25 @@ class Subject(_Checks):
     @classmethod
     def keyed(cls) -> dict[str, Keyed]:
         """Every keyed map the subject declares, in the order written."""
-        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+        return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
                 if isinstance(value, Keyed)}
 
     @classmethod
     def page_values(cls) -> dict[str, Values]:
         """Every block of page values the subject declares, in the order written."""
-        return {name: value for klass in reversed(cls.__mro__) for name, value in vars(klass).items()
+        return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
                 if isinstance(value, Values)}
 
-    def module_keys(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Json]:
         """Keys a module of the subject's own reads from the same page; none by default."""
         return {}
 
-    def payload(self) -> dict[str, Any]:
+    def payload(self) -> dict[str, Json]:
         """The data page's content."""
-        out: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
+        out: dict[str, Json] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
         out |= {name: keyed.published(self.source) for name, keyed in self.keyed().items()}
         out |= self.module_keys()
-        declared = {name: self.declare(name, table) for name, table in self.tables().items()}
+        declared: dict[str, Json] = {name: self.declare(name, table) for name, table in self.tables().items()}
         if self.page_values():
             declared["values"] = values_table(self.source, self.page_values())
         if declared:
@@ -180,24 +184,27 @@ class Subject(_Checks):
             filename=f"{self.wiki_name()}-data.json",
         )
 
-    def read(self, row: Any, name: str) -> Any:
+    def read(self, row: Drawn, name: str) -> object:
         """A field of a row: this subject's method of that name, else the row's own.
 
         Raises:
             UnknownField: Naming the field, when neither has it. A column that
                 reads nothing is a mistake in the declaration, never a blank cell.
         """
-        method = getattr(type(self), name, None)
-        if callable(method) and name not in vars(Subject):
-            return getattr(self, name)(row)
-        if isinstance(row, dict):
+        declared: object = getattr(type(self), name, None)
+        if callable(declared) and name not in own_attributes(Subject):
+            method: object = getattr(self, name)
+            if isinstance(method, RowMethod):
+                return method(row)
+        if isinstance(row, Mapping):
             if name in row:
                 return row[name]
         elif hasattr(row, name):
-            return getattr(row, name)
+            found: object = getattr(row, name)
+            return found
         raise UnknownField(f"{type(self).__name__}: no method or row field {name!r} ({type(row).__name__})")
 
-    def rows_of(self, table: Table | Board) -> list[Any]:
+    def rows_of(self, table: Declared) -> list[Drawn]:
         """A table's rows: its method's, or its repository's, one per key in the repository's order.
 
         **Keyed, not the ordered list.** A repository's ``as_list`` keeps every
@@ -206,26 +213,32 @@ class Subject(_Checks):
         rows under one key would share a level box and a note.
         """
         if isinstance(table.rows, str):
-            return list(getattr(self, table.rows)())
+            return self._method_rows(table.rows)
         source = table.rows
         if isinstance(table, Table) and table.declared_rows() or isinstance(source, Sampled):
             return self.declared_rows(table, source)
-        rows = [one for _key, one in self.source.repo(source).items()]
+        rows = [one for _key, one in self.source.repo(_repository(source)).items()]
         if isinstance(table, Table) and table.row is not None:
             # A column table's columns read the row's own fields; a data-only table's rows are published.
             made = [table.row.of(one, self.source) for one in rows]
-            return made if table.columns else [one.published(self.source.item_name) for one in made]
-        return rows
+            return [*made] if table.columns else [one.published(self.source.item_name) for one in made]
+        return [*rows]
 
-    def declared_rows(self, table: Table | Board, source: type | Sampled) -> list[BaseModel | dict[str, Json]]:
+    def _method_rows(self, name: str) -> list[Drawn]:
+        """The rows the subject's method of that name makes: models, or records of its own."""
+        made: Iterable[object] = getattr(self, name)()
+        return [_drawn(one, name) for one in made]
+
+    def declared_rows(self, table: Declared, source: type[RowSource[PageRow]] | Sampled) -> list[Drawn]:
         """A declared source's rows (:func:`core.wiki.blocks.rows_from`): published as they stand for a
         data-only table, through a `Shown` row where one is named; a column table's rows as models."""
         if not isinstance(table, Table):
-            return [*rows_from(self.source, source)]
-        found = rows_from(self.source, source, table.where, table.order)
+            return [*rows_from(self.source, _loaded(source))]
+        found = rows_from(self.source, _loaded(source), table.where, table.order)
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
-        shown = table.row if isinstance(table.row, type) and issubclass(table.row, Shown) else None
+        row: object = table.row
+        shown = next((one for one in _shown_rows() if one is row), None)
         return [table.renamed(published(one, shown, self.source)) for one in found]
 
 
@@ -237,13 +250,28 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     the modules': moving a subject to another folder leaves the manifest as it was.
     """
     found: list[type[Subject]] = []
-    for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=lambda i: i.name):
+    for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=_module_name):
         module = importlib.import_module(info.name)
-        for value in vars(module).values():
-            if (isinstance(value, type) and issubclass(value, Subject) and value is not Subject
+        for value in own_attributes(module).values():
+            if (is_class(value) and issubclass(value, Subject) and value is not Subject
                     and value.__module__ == module.__name__):
                 found.append(value)
-    return sorted(found, key=lambda one: one.title())
+    return sorted(found, key=_title)
+
+
+def _module_name(info: pkgutil.ModuleInfo) -> str:
+    return info.name
+
+
+def _title(subject: type[Subject]) -> str:
+    return subject.title()
+
+
+@runtime_checkable
+class RowMethod(Protocol):
+    """A subject's method that reads one field of a row."""
+
+    def __call__(self, row: Drawn, /) -> object: ...
 
 
 __all__ = ["AtLevel", "Board", "FactMissing", "Group", "Highlight", "Keyed", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
@@ -255,3 +283,43 @@ def _typed(value: object) -> object:
     if isinstance(value, PerLevel):
         return value.published()
     raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
+def _repository(rows: type[RowSource[PageRow]]) -> type[AnyRepository]:
+    """A table's source class as the build loads it: a repository or a View.
+
+    Raises:
+        TypeError: For a class that is neither.
+    """
+    if not issubclass(rows, AnyRepository):
+        raise TypeError(f"{rows.__name__} is not a repository")
+    return rows
+
+
+def _loaded(rows: type[RowSource[PageRow]] | Sampled) -> type[AnyRepository] | Sampled:
+    """A declared source as a block reads it: a `Sampled`, or a repository class."""
+    return rows if isinstance(rows, Sampled) else _repository(rows)
+
+
+def _drawn(one: object, method: str) -> Drawn:
+    """One of a method's rows.
+
+    Raises:
+        TypeError: For a row that is neither a model nor a record.
+    """
+    if is_model(one):
+        return one
+    if isinstance(one, Mapping):
+        return one
+    raise TypeError(f"{method} makes a {type(one).__name__}, not a row")
+
+
+def _shown_rows() -> list[type[Shown]]:
+    """Every row model adding display columns over a source's row."""
+    found: list[type[Shown]] = []
+    stack = [*Shown.__subclasses__()]
+    while stack:
+        one = stack.pop()
+        found.append(one)
+        stack += one.__subclasses__()
+    return found

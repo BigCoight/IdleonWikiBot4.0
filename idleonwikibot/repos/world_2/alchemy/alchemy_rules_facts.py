@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_2.alchemy.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
-from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyShopReward
+from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
+    AlchemyShopReward,
+    AlchemyShopStep,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -27,4 +29,9 @@ class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
         if found is None:
             return
         for index, reward in sorted(found.purchases.items(), key=lambda pair: int(pair[0])):
-            self.add(index, AlchemyShopReward(index=int(index), **as_record(reward)))
+            self.add(index, AlchemyShopReward(
+                steps=AlchemyShopStep.from_records_or_none(reward.steps),
+                item=reward.item,
+                quantity=reward.quantity,
+                index=int(index),
+            ))

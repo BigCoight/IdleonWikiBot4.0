@@ -42,7 +42,6 @@ from idleonwikibot.core.sprites.audit import choose
 from idleonwikibot.core.sprites.grid import candidates
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.core.store.sprites.find import Sheet, sheets
 from idleonwikibot.repos._core.overrides import path_of
@@ -174,7 +173,7 @@ def gather(version: str, archive_root: Path | None, every: bool) -> list[Job]:
     archive = Archive(archive_root) if archive_root else Archive()
     captured = archive.by_label(version)
     source = picture_source(
-        Pictures(archive, ImageCache()), captured.entry, captured.read(Artefact.ASSETS)
+        Pictures(archive, ImageCache()), captured.entry, captured.assets()
     )
     wanted = None if every else set(blank_stubs(GRIDS.read_text(encoding="utf-8")))
     order = blank_stubs(GRIDS.read_text(encoding="utf-8"))

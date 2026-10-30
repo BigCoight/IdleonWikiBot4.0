@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.account.guild_bonuses.guild_task import GuildTask
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -15,14 +16,6 @@ class GuildTaskRepo(Repository[GuildTask]):
     rows with separate names.
     """
 
-    sections = ("GuildGPtasks",)
+    rows = Section(GuildTask, "GuildGPtasks")
     place = Place("Guild Bonuses")
-
-    def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                task = GuildTask.from_row(row)
-            except ValueError as error:
-                self.version.problem(f"GuildGPtasks row {index}: {error}")
-                continue
-            self.add(str(task.name), task)
+    row_key = "name"

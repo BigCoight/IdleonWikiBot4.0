@@ -2,40 +2,25 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.enemies.monster import Monster
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection, Reads
+from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
+from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import rando_list_names
 
 #: The `RANDOlist` entry naming the monsters drawn with a boss health bar.
 BOSS_BARS = "monsters_boss_hp_bar"
 
-#: The registration key the shims add; not part of the monster.
-REGISTERED_BY = "registeredBy"
 
-#: The game's field names, in the order the model declares them.
-FIELDS = {
-    "Name": "name",
-    "AFKtype": "afk_type",
-    "MonsterFace": "monster_face",
-    "MonsterOffsetX": "monster_offset_x",
-    "MonsterOffsetY": "monster_offset_y",
-    "HeightOfMonster": "height_of_monster",
-    "MonsterMoving": "monster_moving",
-    "MovingFrame": "moving_frame",
-    "DeathFrame": "death_frame",
-    "RespawnTime": "respawn_time",
-    "MonsterHPTotal": "monster_hp_total",
-    "Type": "type",
-    "SpecialType": "special_type",
-    "ExpGiven": "exp_given",
-    "ExpType": "exp_type",
-    "Defence": "defence",
-    "MoveSPEED": "move_speed",
-    "Damages": "damages",
-}
+def boss_bars(reads: Reads) -> Membership[str]:
+    """The monsters the game draws a boss health bar over; unknown on a build without the list.
+
+    The game keeps this outside the monster definitions: `RANDOlist` is a list of plain lists, and the entry
+    named `BOSS_BARS` (named in `overrides/tables/randolist.toml`) holds registration names. Read once per build
+    through `RandoListRepo`, so the entry is found by its checked name rather than its position.
+    """
+    return rando_list_names(reads, BOSS_BARS)
 
 
 class MonsterRepo(Repository[Monster]):
@@ -46,32 +31,10 @@ class MonsterRepo(Repository[Monster]):
     with a registration key and nothing else.
     """
 
-    sections = ("scripts.MonsterDefinitions",)
+    #: Each definition keyed by its registration name. ``boss_hp_bar`` is not in a definition: it is joined from
+    #: `boss_bars`, the list's answer for the row's key put into the row before it is validated: `True` where
+    #: the list names the monster, `False` where it does not, `None` on a build without the list.
+    definitions = KeyedSection(
+        Monster, "scripts.MonsterDefinitions", position="internal_name", joined={"boss_hp_bar": boss_bars}
+    )
     place = Place("Enemies")
-
-    def build(self) -> None:
-        found = listed(self, BOSS_BARS)
-        bars = None if found is None else set(found)
-        for key, entry in self.section().items():
-            unknown = set(entry) - set(FIELDS) - {REGISTERED_BY}
-            if unknown:
-                # A new field is data going missing, which is exactly what the
-                # patch-day report exists to catch.
-                self.version.problem(
-                    f"Monster {key} has fields this does not model: {sorted(unknown)}"
-                )
-            values: dict[str, Any] = {
-                field: entry[game] for game, field in FIELDS.items() if game in entry
-            }
-            try:
-                monster = Monster.model_validate(
-                    {
-                        "internal_name": key,
-                        **values,
-                        "boss_hp_bar": None if bars is None else key in bars,
-                    }
-                )
-            except ValueError as error:
-                self.version.problem(f"Monster {key}: {error}")
-                continue
-            self.add(key, monster)

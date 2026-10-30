@@ -35,7 +35,6 @@ from idleonwikibot.core.cli.wiki_data import (
     build_run,
     recorded_reads,
 )
-from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report, problems_at
 from idleonwikibot.core.wiki import (
@@ -52,6 +51,8 @@ from idleonwikibot.core.wiki import (
 from idleonwikibot.core.wiki.changelog_page.page import held_written
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.trees import Tree, folder_of
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: Where a build's review and checklist are kept.
@@ -78,7 +79,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def _widths(version: Version) -> dict[str, int]:
-    return update_day.section_widths({name: version.section(name) for name in version.available_sections()})
+    return update_day.section_widths({name: value_of(version, Shipped, name).values for name in version.available_sections()})
 
 
 def _row_counts(root: Path) -> dict[str, int]:
@@ -97,7 +98,7 @@ def _section_rows(version: Version, names: set[str]) -> dict[str, int]:
     rows: dict[str, int] = {}
     for name in names:
         if version.has_section(name):
-            data = version.section(name)
+            data = value_of(version, Shipped, name).values
             rows[name] = len(data) if isinstance(data, (dict, list)) else 1
     return rows
 
@@ -127,8 +128,8 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     found.widths = update_day.width_changes(_widths(then), _widths(now), readers)
 
     map_ = recorded_reads(args, found.label)
-    after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
-    before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
+    after_facts = set(now.fact_records())
+    before_facts = set(then.fact_records())
     found.facts = update_day.fact_breaks(
         report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {},
         report.retired_facts,

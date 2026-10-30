@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.shims import REGISTERED_BY
+from idleonwikibot.models._core.definition import detail_of
+from idleonwikibot.models._core.plain_values import Document
 from idleonwikibot.models.items.item_detail import ItemDetail
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import keyed_rows_of
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -49,19 +51,15 @@ class ItemDetailRepo(Repository[ItemDetail]):
 
     def build(self) -> None:
         for section_name in self.resolved_sections():
-            for internal_name, definition in self.section(section_name).items():
-                common = definition.get("common")
-                if common is None:
+            for internal_name, held in keyed_rows_of(self.version, Document, section_name).items():
+                definition = held.values
+                if definition.get("common") is None:
                     self.version.problem(
                         f"{section_name}: item {internal_name!r} has no 'common' block"
                     )
                     continue
                 try:
-                    detail = ItemDetail.from_entry(
-                        common,
-                        internal_name=internal_name,
-                        kind=definition.get(REGISTERED_BY, "Item"),
-                    )
+                    detail = detail_of(internal_name, definition)
                 except ValueError as error:
                     self.version.problem(f"item {internal_name!r}: {error}")
                     continue

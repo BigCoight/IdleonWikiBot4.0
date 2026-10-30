@@ -14,10 +14,10 @@ sections have been cleaned away. Verified byte-identical on 1.19.
 from __future__ import annotations
 
 import argparse
-import json
 
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.diff.sections import load_manifest
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -50,14 +50,14 @@ def run(args: argparse.Namespace) -> int:
     manifest_path = args.sections_root / resolved.label / "_manifest.json"
     if manifest_path.is_file():
         print(f"reading {manifest_path}")
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = load_manifest(resolved.label, args.sections_root)
     elif found is not None and found.holds(Artefact.MANIFEST):
         # The at-the-time copy, which is what the capture kept. Said out loud
         # rather than silently substituted: a report must say whether it read
         # what this code produced then or now, and a reader who cannot tell will
         # read the project's own changes as the game's.
         print(f"reading the archived manifest for {resolved.label}, as captured")
-        manifest = found.read(Artefact.MANIFEST)
+        manifest = found.manifest()
     else:
         return fail(
             f"No manifest for {resolved.label}: neither {manifest_path} nor an "
@@ -66,16 +66,14 @@ def run(args: argparse.Namespace) -> int:
         )
 
     wanted = "failed" if args.failed else "extracted"
-    rows = [
-        section for section in manifest["sections"] if section["status"] == wanted
-    ]
+    rows = [section for section in manifest.sections if section.status == wanted]
     if args.match:
-        rows = [row for row in rows if args.match.lower() in row["name"].lower()]
+        rows = [row for row in rows if args.match.lower() in row.name.lower()]
 
     for row in rows:
         if args.failed:
-            print(f"{row['name']:44} {row['error']}")
+            print(f"{row.name:44} {row.error}")
         else:
-            print(f"{row['name']:44} {row['entries']:>6} entries")
+            print(f"{row.name:44} {row.entries:>6} entries")
     print(f"\n{len(rows)} section(s) with status {wanted!r}")
     return 0

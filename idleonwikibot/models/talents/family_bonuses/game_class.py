@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from idleonwikibot.models._core.columns import column as at
-from idleonwikibot.models._core.columns import held
+from idleonwikibot.models._core.columns import column, held
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.types import Count, DisplayText
@@ -29,16 +28,16 @@ class GameClass(BonusCurved):
     #: What every character gains when one of this class exists in the family.
     #: The seven columns of `ClassFamilyBonuses` are this and the two curves
     #: below; the fields after them come from other tables.
-    family_bonus: DisplayText = at(0)
+    family_bonus: DisplayText = column(0)
     #: How the bonus grows with the family's level: the game fills the `{` of
     #: `family_bonus` with `FormatBonuses(level, func, x1, x2)` over columns 3,
     #: 1 and 2. A class with no family bonus has the game's blank `_` for both
     #: arguments.
-    family_scaling: Scaling | None = held(x1=1, x2=2, func=3)
+    family_scaling: Scaling | None = held(func=3, x1=1, x2=2)
     #: The second curve, which fills the `}` of `family_bonus` the same way
     #: from columns 6, 4 and 5. It is `txt` with blank arguments on every class
     #: today.
-    second_family_scaling: Scaling | None = held(x1=4, x2=5, func=6)
+    second_family_scaling: Scaling | None = held(func=6, x1=4, x2=5)
 
     #: The account-wide bonus and the level at which it arrives.
     account_bonus: DisplayText = ""

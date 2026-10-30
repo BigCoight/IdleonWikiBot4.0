@@ -10,6 +10,7 @@ from idleonwikibot.models.world_1.dungeons.flurbo_shop.dungeon_flurbo_shop impor
     DungeonFlurboShop,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -22,18 +23,13 @@ class DungeonFlurboShopRepo(Repository[DungeonFlurboShop]):
     extracted before the fact existed leaves it None.
     """
 
-    sections = ("DungFlurboShop",)
+    rows = Section(DungeonFlurboShop, "DungFlurboShop")
     place = Place("Dungeons", "Flurbo Shop")
     facts_optional = True
 
     def build(self) -> None:
         locks = self.fact(FLURBO_SHOP_LOCKS)
-        for index, raw in enumerate(self.section()):
-            try:
-                row = DungeonFlurboShop.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"DungFlurboShop row {index}: {error}")
-                continue
+        for index, row in self.rows.items():
             if locks is not None and int(row.no_purchases) == 1:
                 row = row.model_copy(update={"lock": _lock(locks.arms, index)})
             self.add(str(row.int_id), row)

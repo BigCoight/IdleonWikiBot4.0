@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.rift.rift_bonus import RiftBonus
 from idleonwikibot.overrides.constants.world_4.rift import STRIDE
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -26,16 +26,15 @@ class RiftBonusRepo(Repository[RiftBonus]):
     """
 
     sections = ("RiftStuff",)
+    bonus_values = OptionalValue(Texts, "RiftStuff", entry=BONUSES)
     place = Place("Rift")
 
     def build(self) -> None:
-        lists: Any = self.section()
-        if len(lists) <= BONUSES:
-            self.version.problem(
-                f"RiftStuff holds {len(lists)} list(s); the bonuses are list {BONUSES}"
-            )
+        held = self.bonus_values
+        if held is None:
+            self.version.problem(f"RiftStuff has no list {BONUSES}, where the bonuses are")
             return
-        flat = lists[BONUSES]
+        flat = held.values
         if len(flat) % STRIDE:
             self.version.problem(
                 f"RiftStuff[{BONUSES}] holds {len(flat)} value(s), which is not "

@@ -7,6 +7,7 @@ from collections.abc import Callable
 from functools import partial
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import (
     ReadsSave,
     RuleRefused,
@@ -22,9 +23,11 @@ from idleonwikibot.models._core.common.level_curve import (
     fit_level_curve,
     levels_for,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -61,7 +64,7 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
     stopping at a most holds the rule as a formula.
     """
 
-    sections = (SECTION,)
+    spelunky_rows = Section(Texts, SECTION)
     place = Place("The Clamworks", plumbing=True)
 
     def build(self) -> None:
@@ -72,12 +75,13 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
         )
         if fills is None or things is None:
             return
-        lists = self.section(SECTION)
-        if len(lists) <= PER_LEVEL:
+        lists = self.version.section_read_by_rules(SECTION)
+        rows = self.spelunky_rows
+        if PER_LEVEL not in rows:
             return
         for key, expression in fills.dollar.items():
             place, page = (int(one) for one in key.split(":"))
-            if place + PAGE_LENGTH * page >= len(lists[PER_LEVEL]):
+            if place + PAGE_LENGTH * page >= len(rows[PER_LEVEL].values):
                 continue
             number = number_part(expression)
             refusal: RuleRefused | None = None
@@ -125,7 +129,7 @@ def _roundest(
     return found
 
 
-def _bindings(lists: Any, place: int, page: int, level: int) -> dict[str, Any]:
+def _bindings(lists: GameValue, place: int, page: int, level: int) -> dict[str, Any]:
     """The save with the upgrade at ``level`` and every other upgrade at 0."""
     account, owned = [0.0] * SAVE_LENGTH, [0.0] * SAVE_LENGTH
     (owned if page else account)[(0 if page else FIRST_LEVEL) + place] = float(level)
@@ -142,7 +146,7 @@ def _run(
     expression: str,
     things: Any,
     menagerie: Any,
-    lists: Any,
+    lists: GameValue,
     place: int,
     page: int,
     level: int,

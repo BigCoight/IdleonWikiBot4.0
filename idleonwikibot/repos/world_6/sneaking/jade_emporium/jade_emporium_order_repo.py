@@ -5,10 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world_6.sneaking.jade_emporium.jade_emporium_prices import (
     JADE_EMPORIUM_PRICES,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_slot import (
     JadeEmporiumSlot,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_repo import (
@@ -30,20 +32,21 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     # The prices are read with `code_fact`, not declared: a build extracted
     # before the facts pass still has the order, and its prices are None.
     sections = ("NinjaInfo",)
+    order = OptionalValue(Texts, "NinjaInfo", entry=ORDER)
     place = Place("Sneaking", "Jade Emporium")
     facts_optional = True
 
     upgrades: JadeEmporiumUpgradeRepo
 
     def build(self) -> None:
-        entries = self.section()
-        if len(entries) <= ORDER:
+        order = self.order
+        if order is None:
             self.version.problem(f"NinjaInfo has no entry {ORDER}")
             return
         rows = self.upgrades.as_list
         found = self.fact(JADE_EMPORIUM_PRICES)
         prices = list(found.prices or []) if found is not None else []
-        for position, number in enumerate(entries[ORDER]):
+        for position, number in enumerate(order.values):
             index = int(number)
             name = None
             if index >= len(rows):

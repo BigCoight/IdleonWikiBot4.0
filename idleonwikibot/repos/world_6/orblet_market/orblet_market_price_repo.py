@@ -39,7 +39,7 @@ class OrbletMarketPriceRepo(Repository[OrbletMarketPrice]):
         if rules is None:
             return
         rule = rules["OrbletMarketCost"]
-        table = self.section("OrbletMarket")
+        table = self.version.section_read_by_rules("OrbletMarket")
         for position, upgrade in enumerate(self.upgrades.as_list):
             try:
                 prices = [

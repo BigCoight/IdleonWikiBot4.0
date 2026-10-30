@@ -10,8 +10,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.errors import StaleSection
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models.plumbing.assets.asset import Asset
 from idleonwikibot.models.plumbing.assets.asset_kind import NamedBy
+from idleonwikibot.models.plumbing.assets.asset_records import ResourceRecord
 from idleonwikibot.repos._core.overrides import FamilyBinding
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo, resource_records
@@ -38,10 +40,9 @@ def assets(cut: Callable[..., Version]) -> AssetRepo:
 @pytest.fixture(scope="module")
 def resources(
     assets: AssetRepo, cut: Callable[..., Version]
-) -> list[dict[str, Any]]:
+) -> list[ResourceRecord]:
     """The same capture's resource table, once `assets` has shown it can answer."""
-    section: list[dict[str, Any]] = cut().section("_resources")
-    return section
+    return resource_records(cut())
 
 
 def _capture_holding(root: Path, records: list[dict[str, Any]]) -> Version:
@@ -126,21 +127,21 @@ class TestWhatTheSectionHasToCarry:
     """
 
     def test_a_row_says_what_kind_of_thing_it_is(
-        self, resources: list[dict[str, Any]]
+        self, resources: list[ResourceRecord]
     ) -> None:
-        assert all(row.get("type") for row in resources)
-        assert {row["type"] for row in resources} > {"MbsSprite", "MbsMusic"}
+        assert all(row.type for row in resources)
+        assert {row.type for row in resources} > {"MbsSprite", "MbsMusic"}
 
     def test_every_animation_carries_the_id_that_is_its_filename(
-        self, resources: list[dict[str, Any]]
+        self, resources: list[ResourceRecord]
     ) -> None:
         # Without it no sheet is named at all, so a section that lost the field
         # would empty the sixth naming route while everything still passed.
         animations = [
-            one for row in resources for one in (row.get("animations") or [])
+            one for row in resources for one in row.animations
         ]
         assert len(animations) > 800
-        assert all(one.get("id") is not None for one in animations)
+        assert all(one.id is not None for one in animations)
 
     def test_a_section_written_before_the_type_refuses_rather_than_answering(
         self, tmp_path: Path
@@ -167,6 +168,7 @@ class TestWhatTheSectionHasToCarry:
             [
                 {
                     "id": 2,
+                    "kind": 3,
                     "type": "MbsSprite",
                     "name": "monsters",
                     "animations": [{"name": "w7b2", "durations": [1, 1]}],
@@ -180,16 +182,17 @@ class TestWhatTheSectionHasToCarry:
     def test_a_current_section_is_handed_back_whole(self, tmp_path: Path) -> None:
         # The gate reads the two fields and nothing else: a table carrying them
         # is passed through untouched, so no row is dropped on the way in.
-        records = [
-            {"id": 363, "type": "MbsMusic", "name": "GrassMaps"},
+        records: list[dict[str, Json]] = [
+            {"id": 363, "kind": 1, "type": "MbsMusic", "name": "GrassMaps"},
             {
                 "id": 2,
+                "kind": 3,
                 "type": "MbsSprite",
                 "name": "monsters",
                 "animations": [{"id": 215, "name": "w7b2", "durations": [1, 1]}],
             },
         ]
-        assert resource_records(_capture_holding(tmp_path, records)) == records
+        assert resource_records(_capture_holding(tmp_path, records)) == [ResourceRecord.from_entry(one) for one in records]
 
 
 def test_a_sound_takes_the_name_the_table_declares(assets: AssetRepo) -> None:

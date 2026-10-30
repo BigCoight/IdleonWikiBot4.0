@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.plain_values import Figures, Texts, values_of
 from idleonwikibot.models.talents.family_bonuses.game_class import GameClass
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
 
 #: The game's word for "no choice here", in the promotion table.
@@ -43,14 +42,19 @@ class GameClassRepo(Repository[GameClass]):
         "ClassNames",
         "ClassFamilyBonusDISPorder",
     )
+    family_rows = Section(Texts, "ClassFamilyBonuses")
+    account_rows = Section(Texts, "ClassAccountBonus")
+    promotion_rows = Section(Texts, "ClassPromotionChoices")
+    class_names = Value(Texts, "ClassNames")
+    display_order = Value(Figures, "ClassFamilyBonusDISPorder")
     columns_from = "ClassFamilyBonuses"
     place = Place("Family Bonuses")
 
     def build(self) -> None:
-        family = self.section("ClassFamilyBonuses")
-        account = self.section("ClassAccountBonus")
-        promotions = self.section("ClassPromotionChoices")
-        names = self.section("ClassNames")
+        family = values_of(self.family_rows)
+        account = values_of(self.account_rows)
+        promotions = values_of(self.promotion_rows)
+        names = self.class_names.values
         order = self._display_order(len(family))
 
         if not len(family) == len(account) == len(promotions):
@@ -68,21 +72,17 @@ class GameClassRepo(Repository[GameClass]):
         for index, row in enumerate(family):
             if index >= len(names):
                 continue
-            paid: Any = account[index] if index < len(account) else ["", 0]
-            entry = GameClass(
+            paid: list[str | int] = list(account[index]) if index < len(account) else ["", 0]
+            entry = GameClass.from_row(
+                row,
                 index=index,
                 name=names[index],
-                family_bonus=row[0],
-                family_scaling=Scaling(func=row[3], x1=row[1], x2=row[2]),
-                second_family_scaling=Scaling(func=row[6], x1=row[4], x2=row[5]),
-                account_bonus=str(paid[0]) if paid else "",
+                account_bonus=str(paid[0]) if paid else '',
                 account_bonus_level=paid[1] if len(paid) > 1 else 0,
-                promotions=_promotions(
-                    promotions[index] if index < len(promotions) else []
-                ),
+                promotions=_promotions(promotions[index] if index < len(promotions) else []),
                 family_bonus_order=order.get(index),
             )
-            name = str(names[index]).replace("_", " ").strip()
+            name = str(entry.name)
             if name.isdigit():
                 self.append(entry)
             else:
@@ -95,7 +95,7 @@ class GameClassRepo(Repository[GameClass]):
         screen would index a row that is not there.
         """
         order: dict[int, int] = {}
-        for position, raw in enumerate(self.section("ClassFamilyBonusDISPorder")):
+        for position, raw in enumerate(self.display_order.values):
             try:
                 which = int(raw)
             except (TypeError, ValueError):
@@ -110,6 +110,6 @@ class GameClassRepo(Repository[GameClass]):
         return order
 
 
-def _promotions(entry: Any) -> list[int]:
+def _promotions(entry: list[str]) -> list[int]:
     """The classes this one becomes, with the game's `Na` read as none."""
     return [int(one) for one in entry if str(one) != NONE and str(one).isdigit()]

@@ -23,7 +23,8 @@ CASES = REPO_ROOT / "tests" / "pyright_cases.toml"
 
 def counted(files: list[str]) -> Counter[tuple[str, str]]:
     """Each file's strict errors, by its path under the repository (forward slashes) and rule."""
-    done = subprocess.run([sys.executable, "-m", "basedpyright", "--outputjson", *files],
+    # The interpreter running the check is the one whose packages the code imports: a worktree has no `.venv` of its own.
+    done = subprocess.run([sys.executable, "-m", "basedpyright", "--outputjson", "--pythonpath", sys.executable, *files],
                           cwd=REPO_ROOT, capture_output=True, text=True)
     report: dict[str, list[dict[str, str]]] = json.loads(done.stdout or "{}")
     found: Counter[tuple[str, str]] = Counter()

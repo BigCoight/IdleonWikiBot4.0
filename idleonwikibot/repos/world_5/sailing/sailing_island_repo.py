@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import FigureRows, Figures, Texts, values_of
 from idleonwikibot.models.world_5.sailing.sailing_island import SailingIsland
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -28,13 +30,15 @@ class SailingIslandRepo(Repository[SailingIsland]):
     `Sahara` every other row carries, so there is no label to fall back on.
     """
 
-    sections = ("IslandInfo", "IslandInfobox", "SailingMapPaths")
+    islands = Section(Texts, "IslandInfo")
+    infoboxes = Section(Figures, "IslandInfobox")
+    map_paths = Section(FigureRows, "SailingMapPaths")
     columns_from = "IslandInfo"
     place = Place("Sailing")
 
     def build(self) -> None:
-        rows = self.section("IslandInfo")
-        boxes = self.section("IslandInfobox")
+        rows = values_of(self.islands)
+        boxes = values_of(self.infoboxes)
         names = [str(name) for name in load("sailing_islands")["names"]]
 
         if len(boxes) != len(rows):
@@ -43,7 +47,7 @@ class SailingIslandRepo(Repository[SailingIsland]):
                 f"{len(boxes)}; they are joined by position"
             )
 
-        paths = self.section("SailingMapPaths")
+        paths = values_of(self.map_paths)
         if len(paths) != len(rows):
             self.version.problem(
                 f"IslandInfo holds {len(rows)} island(s) and SailingMapPaths "
@@ -60,7 +64,7 @@ class SailingIslandRepo(Repository[SailingIsland]):
         for index, row in enumerate(rows):
             box = boxes[index] if index < len(boxes) else []
             route = paths[index] if index < len(paths) else []
-            dock = route[-1] if route else [None, None]
+            dock: list[int | float | None] = list(route[-1]) if route else [None, None]
             name = names[index] if index < len(names) else f"Island {index}"
             try:
                 island = SailingIsland.from_row(

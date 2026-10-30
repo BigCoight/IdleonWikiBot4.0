@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models.plumbing.server.server_documents import RaidDay, TournamentDay
 from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
     TournamentRaidLineupHistory,
 )
@@ -11,18 +10,21 @@ from idleonwikibot.models.plumbing.server.tournament_raid_loot import (
     TournamentRaidLootHistory,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.server.tournament_raid_repo import add_lineup, add_loot
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 
 
-def _days(repo: Repository[Any], kind: str) -> list[dict[str, Any]]:
-    """Every recorded day holding ``kind``; a day recorded before the raids were kept has none."""
-    return [
-        {kind: line[kind], "raid_day": line.get("rd"), "shop_day": line["day"], "taken": line["at"]}
-        for line in repo.section(HISTORY)["days"]
-        if line.get(kind)
-    ]
+def raid_days(days: list[TournamentDay], loot: bool) -> list[RaidDay]:
+    """Every recorded day holding raid rewards (``loot``) or rosters; a day recorded before the raids
+    were kept has none."""
+    found = []
+    for line in days:
+        strings = line.rr if loot else line.rl
+        if strings:
+            found.append(RaidDay(strings=strings, raid_day=line.rd, shop_day=line.day, taken=line.at))
+    return found
 
 
 class TournamentRaidLootHistoryRepo(Repository[TournamentRaidLootHistory]):
@@ -31,12 +33,13 @@ class TournamentRaidLootHistoryRepo(Repository[TournamentRaidLootHistory]):
     Keyed ``day:difficulty:companionId``.
     """
 
-    sections = (HISTORY, "CompanionDB")
+    sections = ("CompanionDB",)
+    days = Section(TournamentDay, HISTORY, entry="days")
     place = Place("Server")
 
     def build(self) -> None:
-        for day in _days(self, "rr"):
-            add_loot(self, day, TournamentRaidLootHistory, prefix=f"{day['shop_day']}:")
+        for day in raid_days(list(self.days.values()), loot=True):
+            add_loot(self, day, TournamentRaidLootHistory, prefix=f"{day.shop_day}:")
 
 
 class TournamentRaidLineupHistoryRepo(Repository[TournamentRaidLineupHistory]):
@@ -45,9 +48,10 @@ class TournamentRaidLineupHistoryRepo(Repository[TournamentRaidLineupHistory]):
     Keyed ``day:difficulty:order``.
     """
 
-    sections = (HISTORY, "CompanionDB")
+    sections = ("CompanionDB",)
+    days = Section(TournamentDay, HISTORY, entry="days")
     place = Place("Server")
 
     def build(self) -> None:
-        for day in _days(self, "rl"):
-            add_lineup(self, day, TournamentRaidLineupHistory, prefix=f"{day['shop_day']}:")
+        for day in raid_days(list(self.days.values()), loot=False):
+            add_lineup(self, day, TournamentRaidLineupHistory, prefix=f"{day.shop_day}:")

@@ -101,7 +101,7 @@
 "validation" = 1
 
 ["subjects/cards/card_packs/card_pack.py"]
-"cast" = 11
+"cast" = 10
 "regex" = 6
 "string rows" = 3
 

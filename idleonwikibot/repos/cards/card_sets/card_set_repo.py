@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.cards.card_sets.card_set import CardSet
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import card_sets
 from idleonwikibot.repos._core.places import Place
 
@@ -16,20 +18,20 @@ class CardSetRepo(Repository[CardSet]):
     through, and out of the keyed one.
     """
 
-    sections = ("CardSets",)
+    set_rows = Section(Texts, "CardSets")
     place = Place("Card Sets")
 
     def build(self) -> None:
         names = card_sets()
-        rows = self.section()
+        rows = self.set_rows
         if len(names) > len(rows):
             self.version.problem(
                 f"item_tables' card_sets names {len(names)} sets and CardSets holds {len(rows)}"
             )
-        for index, row in enumerate(rows):
+        for index, row in rows.items():
             try:
                 entry = CardSet.from_row(
-                    row, name=names[index] if index < len(names) else f"Set {index}"
+                    row.values, name=names[index] if index < len(names) else f"Set {index}"
                 )
             except ValueError as error:
                 self.version.problem(f"CardSets row {index}: {error}")

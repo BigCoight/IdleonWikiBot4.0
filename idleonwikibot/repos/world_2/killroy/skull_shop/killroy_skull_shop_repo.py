@@ -19,8 +19,9 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
 from idleonwikibot.facts._core.rules import GameRule, RuleBranch
 from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
@@ -31,6 +32,7 @@ from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
     Shown,
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -41,6 +43,7 @@ from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer im
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import readable
 
@@ -72,6 +75,11 @@ TIER_SEARCHED_TO = bot_parameter(10_000, why="a bound, step or probe of the bot'
 BONUS_SYMBOL = "v"
 
 
+
+def _one(*_arguments: Evaluated) -> Evaluated:
+    """``RiftStuff(...)``: the rift's gate answered as open."""
+    return 1
+
 class _Counted(dict[int, float]):
     """``OptionsListAccount`` holding ``count`` in every slot, noting the slots read."""
 
@@ -92,13 +100,13 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
     without their tier, rewards rolled out or bonus.
     """
 
-    sections = ("SkullShopDesc",)
+    offers = Section(Texts, "SkullShopDesc")
     place = Place("Killroy", "Skull Shop")
     facts_optional = True
 
     def build(self) -> None:
         fact = self.fact(KILLROY_SHOP)
-        rows = self.section()
+        rows = values_of(self.offers)
         tiers: dict[int, tuple[int, str | None, int | None]] = {}
         bonuses: dict[int, KillroyShopBonus] = {}
         if fact is not None:
@@ -112,10 +120,9 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 drops = str(raw[DROPS]) != "0"
                 reward = str(raw[REWARD]) if drops else None
                 tier, unlocked_by, unlocked_at = tiers.get(index, (None, None, None))
-                offer = KillroySkullShopOffer(
+                offer = KillroySkullShopOffer.from_row(
+                    raw,
                     offer=index,
-                    description=raw[DESCRIPTION],
-                    price=raw[PRICE],
                     drops_item=drops,
                     reward_id=reward,
                     quantity=raw[QUANTITY] if drops else None,
@@ -130,7 +137,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 continue
             self.add(str(index), offer)
 
-    def _bonuses(self, fact: KillroyShopRecord, rows: list[list[Any]]) -> dict[int, KillroyShopBonus]:
+    def _bonuses(self, fact: KillroyShopRecord, rows: list[list[str]]) -> dict[int, KillroyShopBonus]:
         """Each printed bonus, by offer.
 
         Raises:
@@ -169,8 +176,7 @@ def _tiers(fact: KillroyShopRecord, count: int) -> dict[int, tuple[int, str | No
         rule = _rule(f"RiftStuff.{key}", fact.tiers[key])
 
         def opens(value: int, rule: GameRule = rule, attribute: str = attribute, index: int = index) -> bool:
-            bindings: dict[str, Any] = {attribute: {index: value}}
-            bindings["RiftStuff(...)"] = lambda *_arguments: 1
+            bindings: dict[str, Evaluated] = {attribute: {index: value}, "RiftStuff(...)": _one}
             return rule.run(0, bindings=bindings) >= 1
 
         at = least_whole(opens, 0, TIER_SEARCHED_TO)
@@ -226,7 +232,7 @@ def _bonus(rule: GameRule, shown: Shown, fact: KillroyShopRecord, description: s
     slot = slots.pop()
     example = value(EXAMPLE_PURCHASES)
     term = str(shown.term)
-    printed = run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: example})
+    printed = real(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: example}))
     if abs(printed - example) <= 0.01:
         divisor = 1.0
     elif abs(printed - example / 100) <= 0.01:
@@ -315,7 +321,7 @@ def _reader(
     summed = str(record.sum_)
 
     def applied(bonus: float) -> float:
-        return float(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
+        return real(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
 
     is_bonus = all(math.isclose(applied(one), one) for one in (1.5, example))
     # A percent sum takes the bonus as a hundredth of itself; anything else takes

@@ -31,7 +31,7 @@ class FriendBonusHistoryRepo(Repository[FriendBonusEra]):
     history_root: ClassVar[Path | None] = None
 
     def build(self) -> None:
-        own = self.section(FACTS_SECTION).get(FRIEND_BONUSES.name)
+        own = self.version.fact_records().get(FRIEND_BONUSES.name)
         root = self.history_root or history.folder(EXPORTED_ROOT)
         for first, last, day, record in runs(stored(self, history.FRIEND_BONUSES_FILE, root, own)):
             if record is None:

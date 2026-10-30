@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.account.gem_shop.gem_shop_item import GemShopItem
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.overrides import is_placeholder, load
 from idleonwikibot.repos._core.places import Place
 
@@ -35,7 +37,7 @@ class GemShopItemRepo(Repository[GemShopItem]):
     draws.
     """
 
-    sections = ("MTXinfo",)
+    grid = GroupedSection(TextRows, "MTXinfo")
     place = Place("Gem Shop")
 
     def build(self) -> None:
@@ -44,12 +46,13 @@ class GemShopItemRepo(Repository[GemShopItem]):
             int(one["group"]): [str(name) for name in one["names"]] for one in declared
         }
         tabs = {int(one["group"]): str(one.get("tab", "")) for one in declared}
-        for group, lists in enumerate(self.section()):
+        for held in self.grid:
+            group = held.position
             names = sections.get(group, [])
             tab = tabs.get(group, "")
-            for position, entries in enumerate(lists):
+            for position, entries in held.rows.items():
                 label = names[position] if position < len(names) else ""
-                for index, row in enumerate(entries):
+                for index, row in enumerate(entries.values):
                     try:
                         item = GemShopItem.from_row(
                             row, tab=tab, section=label, slot=index + 1

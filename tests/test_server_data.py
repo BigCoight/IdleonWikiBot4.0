@@ -99,7 +99,7 @@ def _with_tournament(
 def _version(tmp_path: Path, root: Path, sha256: str) -> Version:
     sections = tmp_path / "sections" / "1.00"
     sections.mkdir(parents=True)
-    companions = [[f"pet{n}", "", 0, 0, 0, 0, 0, 0] for n in range(3)]
+    companions = [[f"pet{n}", "", "0", "0", "0", "0", "0", "0"] for n in range(3)]
     (sections / "CompanionDB.json").write_text(json.dumps(companions), encoding="utf-8")
     server_pass(sha256, sections, 1, root)
     return Version("1.00", tmp_path / "sections")
@@ -155,9 +155,9 @@ def test_server_variables_are_a_repository_keyed_by_name(tmp_path: Path) -> None
     version = _version(tmp_path, _only_recorded(tmp_path), recorded().bundle)
     found = ServerVarRepo.load(version)
     assert len(found.as_list) == 78
-    assert found.get("A_MineHP").value == 1.01
-    assert found.get("GameVERSION").value == 141
-    assert found.get("GameVERSION").taken == "2026-09-28T23:20:33Z"
+    assert found.by_key["A_MineHP"].value == 1.01
+    assert found.by_key["GameVERSION"].value == 141
+    assert found.by_key["GameVERSION"].taken == "2026-09-28T23:20:33Z"
     # `Test` is a real key on the server, not padding, and stays in the keyed view.
     assert found.get("Test") is not None
     assert len(found.by_key) == 78

@@ -17,10 +17,10 @@ from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
     FactNotFound,
+    Memo,
     Record,
-    remembered,
 )
-from idleonwikibot.core.extract.manifest import read_manifest
+from idleonwikibot.core.extract.manifest import Asset, read_manifest
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.places import Place
@@ -28,6 +28,9 @@ from idleonwikibot.repos._core.places import Place
 #: A rank icon's path, around its rank.
 PREFIX, SUFFIX = "assets/data/Dung_Rank", ".png"
 
+
+#: The asset manifest, read once per facts pass.
+_MANIFEST: Memo[list[Asset]] = Memo()
 
 def read_dungeon_ranks(root: Node, source: bytes) -> Record:
     """``{"most": n}``: the highest rank with an icon.
@@ -42,7 +45,7 @@ def read_dungeon_ranks(root: Node, source: bytes) -> Record:
     ]
     if not drawn:
         raise FactNotFound("the dungeon screen does not draw Dung_Rank by rank")
-    assets = remembered(("manifest",), lambda: read_manifest(source))
+    assets = _MANIFEST.remembered(("manifest",), lambda: read_manifest(source))
     ranks = sorted({
         int(rank)
         for rank in (one.id.removeprefix(PREFIX).removesuffix(SUFFIX) for one in assets if one.id.startswith(PREFIX))

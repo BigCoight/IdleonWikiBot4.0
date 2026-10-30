@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.enemies.map_data import MapData
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
@@ -25,7 +27,7 @@ class MonsterMapRepo(Repository[MapData]):
     are not.
     """
 
-    sections = ("MapAFKtarget",)
+    targets = Value(Texts, "MapAFKtarget")
     place = Place("Enemies", plumbing=True)
     names_from = NameSource.MONSTER
 
@@ -36,7 +38,7 @@ class MonsterMapRepo(Repository[MapData]):
         names = worlds()
         per_world = maps_per_world()
         seen: set[str] = set()
-        for index, enemy in enumerate(self.section()):
+        for index, enemy in enumerate(self.targets.values):
             world = index // per_world
             if world >= len(names):
                 self.version.problem(

@@ -29,6 +29,10 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import (
+    listed_heads,
+    record_line,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.obols.obol_reroll_step_facts import ObolRerollStepFacts
@@ -155,13 +159,12 @@ class Obols(Subject):
     combining = Table(
         "combining_rows",
         key="what",
-        values={"tier_heads": lambda rows: [str(one) for one in (rows[0]["names"] if rows else [])]},
+        values={"tier_heads": listed_heads("names")},
     )
     reroll = Table(
         "reroll_rows",
         key="stat",
-        values={"shape_heads": lambda rows: [str(one) for one in (rows[0]["shapes"] if rows else [])], "footer": lambda rows: "Tier: " + ", ".join(f"{one['name']} {one['tier']}" for one in rows[0]["tiers"]) + "."
-        if rows else ""},
+        values={"shape_heads": listed_heads("shapes"), "footer": record_line("tiers", "{name} {tier}", before="Tier: ", after=".")},
     )
     fragmenting = Table("tiers", key="name")
 

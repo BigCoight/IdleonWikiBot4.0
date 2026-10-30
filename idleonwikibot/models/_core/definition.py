@@ -13,10 +13,12 @@ of having twenty types rather than one with every field optional.
 from __future__ import annotations
 
 import string
+from collections.abc import Mapping
 from typing import Annotated, Any, Self
 
 from pydantic import BeforeValidator, Field
 
+from idleonwikibot.core.extract.game_values import Json, mapped
 from idleonwikibot.models._core.bag_type import BagType
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.class_type import ClassType
@@ -215,11 +217,7 @@ class ItemDefinition(Model):
                 one item being odd.
             ValueError: If a block does not validate.
         """
-        detail = ItemDetail.from_entry(
-            entry["common"],
-            internal_name=internal_name,
-            kind=entry.get("registeredBy", "Item"),
-        )
+        detail = detail_of(internal_name, entry)
         equip = entry.get("equip")
         described = entry.get("consumable")
         return cls(
@@ -257,3 +255,17 @@ def _describe(block: dict[str, Any]) -> DescriptionBlock:
     if set(block) >= CONSUMABLE_KEYS:
         return ConsumableBlock.model_validate(block)
     return DescriptionBlock.model_validate(block)
+
+
+def detail_of(internal_name: str, entry: Mapping[str, Json]) -> ItemDetail:
+    """An item definition's ``common`` block, as its detail.
+
+    Raises:
+        KeyError: If the entry has no ``common`` block.
+        ValueError: If the block is not a map, or does not validate.
+    """
+    return ItemDetail.from_entry({
+        **mapped(entry["common"], f"item {internal_name} common"),
+        "internal_name": internal_name,
+        "kind": entry.get("registeredBy", "Item"),
+    })

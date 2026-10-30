@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.plumbing.server.server_var import ServerVar
+from idleonwikibot.models.plumbing.server.server_documents import ServerReading
+from idleonwikibot.models.plumbing.server.server_var import ServerVar, server_value
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 #: The section the server pass writes the `_vars` document as.
@@ -13,19 +15,14 @@ VARS = "_server_vars"
 class ServerVarRepo(Repository[ServerVar]):
     """Every server variable, keyed by its name, as the server last held it for this build."""
 
-    sections = (VARS,)
+    reading = Value(ServerReading, VARS)
     place = Place("Server")
 
     def build(self) -> None:
-        payload = self.section()
-        for name, value in sorted(payload["fields"].items()):
+        reading = self.reading
+        for name, value in sorted(reading.fields.items()):
             try:
-                row = ServerVar(
-                    name=name,
-                    value=value,
-                    taken=payload["taken"],
-                    updated=payload.get("updated"),
-                )
+                row = ServerVar(value=server_value(value), name=name, taken=reading.taken, updated=reading.updated)
             except ValueError as error:
                 self.version.problem(f"{VARS} {name}: {error}")
                 continue

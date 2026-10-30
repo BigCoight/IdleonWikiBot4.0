@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import re
 
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 from idleonwikibot.models.world_5.the_caverns.the_harp.harp import HarpNote
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -21,17 +23,14 @@ class HarpNoteRepo(Repository[HarpNote]):
     check: a build shipping more or fewer notes than the names is reported.
     """
 
-    sections = ("_assets",)
+    files = Section(AssetRecord, "_assets", optional=True)
     place = Place("The Caverns", "The Harp")
 
     def build(self) -> None:
         names = [str(name) for name in load("hole_tables").get("harp_notes", [])]
         for index, name in enumerate(names):
             self.add(str(index), HarpNote(index=index, name=name))
-        if not self.sections_present():
-            return
-        pictures = {int(found.group(1)) for one in self.section()
-                    if (found := NOTE_PICTURE.fullmatch(str(one.get("id", ""))))}
+        pictures = {int(found.group(1)) for one in self.files.values() if (found := NOTE_PICTURE.fullmatch(one.id))}
         if pictures and pictures != set(range(len(names))):
             self.version.problem(
                 f"hole_tables.toml names {len(names)} harp notes; the build draws {len(pictures)} "

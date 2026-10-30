@@ -2,7 +2,7 @@
 
 A file here claims the game ships no data for this, so a person wrote it down; the bundle can contradict it.
 
-23 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+22 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -27,5 +27,4 @@ A file here claims the game ships no data for this, so a person wrote it down; t
 | `sailing_islands.toml` | The sailing islands' player-facing names, in the order `IslandInfo` lists them. | `repos/world_5/sailing/sailing_island_repo.py` | no | CHECKED BY: `SailingIslandRepo` on every run: the islands named against the rows of `IslandInfo`. |
 | `skill_drops.toml` | Where a skilling node's drops link to, and what the link is called. | `core/wiki/override_claims.py`, `subjects/enemies/enemy_places.py`, `subjects/items/item_source.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each afk type is still one a monster has. The page and label are the wiki's. |
 | `spelunking_amber.toml` | The spelunking amber ladder. | `repos/world_7/spelunking/spelunking_amber_repo.py` | no | CHECKED BY: `SpelunkingAmberRepo` on every run: each tier's unlocking shop upgrade is in the build's shop and names amber. |
-| `talent_names.toml` | Talents whose displayed name is not what title-casing the game's own gives. | `core/wiki/override_claims.py`, `repos/talents/talent_detail_repo.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each talent the bot spells differently still exists in the build. |
 | `written_questions.toml` | Questions for the game's developer that nothing in this project can derive. | `core/app/update_view.py`, `core/tools/reports/question_finders.py` | no | NOT CHECKABLE: questions for the developer, not claims about the game. |

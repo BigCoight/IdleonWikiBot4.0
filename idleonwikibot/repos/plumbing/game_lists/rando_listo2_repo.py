@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import typing
 
+from idleonwikibot.models.overrides.tables.randolisto2 import Randolisto2File
+from idleonwikibot.models.plumbing.game_lists.rando_list import RandoListNames
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -29,4 +31,4 @@ class RandoListo2Repo(RandoListRepo):
 
     sections = ("RandoListo2",)
     place = Place("Game Lists")
-    names_override: typing.ClassVar[str] = "randolisto2"
+    names_file: typing.ClassVar[type[RandoListNames]] = Randolisto2File

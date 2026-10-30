@@ -6,11 +6,13 @@ from typing import Any
 
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.alchemy.cauldron_cost_rule import CAULDRON_COSTS
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.alchemy.alchemy_liquid_shop_cost import (
     AlchemyLiquidShopCost,
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 RULE = "CauldronCosts"
@@ -37,19 +39,20 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
     purchases already made, ``CauldronInfo[10][item]``.
     """
 
-    sections = (SECTION,)
+    descriptions = GroupedSection(Texts, SECTION)
     place = Place("Alchemy")
 
     def build(self) -> None:
         rules = self.rules(CAULDRON_COSTS)
         if rules is None:
             return
-        groups = self.section(SECTION)
+        groups = self.descriptions
         if len(groups) <= SHOP:
             self.version.problem(f"{SECTION} has no group {SHOP}, the Liquid Shop")
             return
-        custom = {"h": {SECTION: groups}}
-        for item, row in enumerate(groups[SHOP]):
+        custom = {"h": {SECTION: self.version.section_read_by_rules(SECTION)}}
+        for item, held in groups[SHOP].rows.items():
+            row = held.values
             liquids = [
                 str(one)
                 for one in row[FIRST_LIQUID : FIRST_LIQUID + MOST_LIQUIDS]

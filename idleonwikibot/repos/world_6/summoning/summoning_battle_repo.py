@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import (
+    Texts,
+    maybe_number_of,
+    number_of,
+    values_by_position,
+    whole_of,
+)
 from idleonwikibot.models.world_6.summoning.summoning_battle import SummoningBattle
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -40,11 +48,11 @@ class SummoningBattleRepo(Repository[SummoningBattle]):
     of other lengths and are not read here.
     """
 
-    sections = ("SummonEnemies",)
+    enemy_lists = Section(Texts, "SummonEnemies")
     place = Place("Summoning")
 
     def build(self) -> None:
-        lists = self.section()
+        lists = values_by_position(self.enemy_lists)
         if len(lists) <= DIFFICULTY:
             self.version.problem(
                 f"SummonEnemies has {len(lists)} sub-lists; the opponents need "
@@ -58,12 +66,12 @@ class SummoningBattleRepo(Repository[SummoningBattle]):
                 battle = SummoningBattle(
                     index=index,
                     enemy_id=lists[ENEMY_ID][index],
-                    picture_x_offset=lists[PICTURE_X_OFFSET][index],
-                    picture_y_offset=lists[PICTURE_Y_OFFSET][index],
+                    picture_x_offset=number_of(lists[PICTURE_X_OFFSET][index]),
+                    picture_y_offset=number_of(lists[PICTURE_Y_OFFSET][index]),
                     name=name,
-                    win_bonus=lists[WIN_BONUS][index],
-                    win_bonus_value=lists[WIN_BONUS_VALUE][index],
-                    difficulty=lists[DIFFICULTY][index],
+                    win_bonus=whole_of(lists[WIN_BONUS][index]),
+                    win_bonus_value=number_of(lists[WIN_BONUS_VALUE][index]),
+                    difficulty=maybe_number_of(lists[DIFFICULTY][index]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"SummonEnemies opponent {index}: {error}")

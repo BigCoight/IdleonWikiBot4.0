@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.plumbing.rules.log_rules import LOG_RULES
 from idleonwikibot.facts.world_6.tesseract.arcane_rules import ARCANE_RULES
@@ -41,7 +42,7 @@ class ArcaneCrystalStepFacts(Repository[ArcaneCrystalStep]):
         rules, logs = self.rules(ARCANE_RULES), self.rules(LOG_RULES)
         if rules is None or logs is None:
             return
-        bindings: dict[str, object] = {
+        bindings: dict[str, Evaluated] = {
             f"{LOG10}(...)": logs[LOG10].run,
             f"{LOG2}(...)": logs[LOG2].run,
         }
@@ -62,5 +63,5 @@ class ArcaneCrystalStepFacts(Repository[ArcaneCrystalStep]):
             self.add(f"{step:g}", ArcaneCrystalStep(multiplier=step, kills_required=kills))
 
 
-def _percent(rule: GameRule, kills: int, bindings: Mapping[str, object]) -> float:
+def _percent(rule: GameRule, kills: int, bindings: Mapping[str, Evaluated]) -> float:
     return rule.run(kills, 0, bindings=bindings)

@@ -30,6 +30,7 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.run_rule import (
@@ -178,7 +179,7 @@ def table_row(rule: GameRule, table: str, arguments: Sequence[Any]) -> int:
                 found = RuleRunner(scope).evaluate(index)
             except (ExtractionError, KeyError, IndexError, TypeError, ValueError) as error:
                 raise RuleRefused(f"{rule.name}: the row of {table} does not run: {error}") from error
-            return int(found)
+            return whole(found)
     raise RuleRefused(f"{rule.name} reads no row of {table}")
 
 

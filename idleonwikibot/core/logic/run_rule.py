@@ -36,25 +36,24 @@ account's value, and the term is recorded for the repository to report.
 
 from __future__ import annotations
 
-import math
-from collections.abc import Callable, Mapping, Sequence
-from functools import cache
-from typing import Any
+from collections.abc import Mapping, Sequence
 
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
+from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.extract.evaluate_body import NO_RETURN
+from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import (
-    js_round,
     js_truthy,
     parse_number,
     unescape,
 )
+from idleonwikibot.core.extract.evaluated import Evaluated, HostValue, length
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.rule_math import CONVERSIONS, MATH, number_text
 
 
 class RuleRefused(ValueError):
@@ -88,7 +87,7 @@ class ReadsSave(RuleRefused):
         self.shows = shows
 
 
-class PlayerState:
+class PlayerState(HostValue):
     """A term bound as the player's own state: reading or calling it raises :class:`ReadsSave`.
 
     A repository binds each save read its rows knowingly do not have (a
@@ -102,7 +101,7 @@ class PlayerState:
     def refuse(self, name: str) -> ReadsSave:
         return ReadsSave(f"`{name}` is {self.what}", shows=self.what)
 
-    def __call__(self, *_: Any) -> Any:
+    def __call__(self, *_: Evaluated) -> Evaluated:
         raise self.refuse("the call")
 
 
@@ -115,40 +114,6 @@ def player_states(whats: Mapping[str, str]) -> dict[str, PlayerState]:
     """Each term or block branch bound as the player's own state it names: ``{"FuelCap": "the station's fuel cap"}``."""
     return {term: PlayerState(what) for term, what in whats.items()}
 
-
-def _pow(base: Any, exponent: Any) -> float:
-    """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
-    try:
-        return float(float(base) ** float(exponent))
-    except OverflowError:
-        return math.inf
-
-
-def _log(value: float) -> float:
-    return math.log(value) if value > 0 else float("-inf")
-
-
-#: The ``Math`` functions a rule may call, as JavaScript defines them: each takes
-#: its arguments as numbers, so ``Math.round("46")`` is 46.
-MATH: dict[str, Callable[..., float]] = {
-    "pow": _pow,
-    "floor": lambda value: float(math.floor(float(value))),
-    "ceil": lambda value: float(math.ceil(float(value))),
-    "round": lambda value: js_round(float(value)),
-    "max": lambda *values: max(float(one) for one in values),
-    "min": lambda *values: min(float(one) for one in values),
-    "log": _log,
-    "sqrt": lambda value: math.sqrt(value),
-    "abs": lambda value: abs(value),
-    "cos": lambda radians: math.cos(radians),
-    "sin": lambda radians: math.sin(radians),
-}
-
-#: Engine calls that convert their one argument and are otherwise transparent.
-CONVERSIONS: dict[str, Callable[[Any], Any]] = {
-    "asNumber": lambda value: float(value),
-    "string": lambda value: value if isinstance(value, str) else _number_text(value),
-}
 
 #: Engine calls whose receiver is a game attribute's name.
 ATTRIBUTE_CALLS = ("getGameAttribute",)
@@ -177,12 +142,6 @@ CONTAINS = "contains"
 #: The longest name the minifier gives a module: a call on one is named
 #: ``engine.<method>(...)``, whatever the module is called in this build.
 MODULE_ALIAS = 2
-
-
-def _number_text(value: Any) -> str:
-    if isinstance(value, float) and value.is_integer():
-        return str(int(value))
-    return str(value)
 
 
 def _unquoted(node: Node) -> str | None:
@@ -258,7 +217,7 @@ def _call_name(node: Node) -> str | None:
 def _argument(node: Node) -> str:
     """One argument or index as a name writes it: literals as the game wrote them."""
     if node.type == "number":
-        return _number_text(parse_number(nodes.own_text(node)))
+        return number_text(parse_number(nodes.own_text(node)))
     if node.type == "binary_expression" and nodes.own_text(node).startswith("0|"):
         right = node.child_by_field_name("right")
         if right is not None:
@@ -276,14 +235,14 @@ class RuleRunner(Evaluator):
             block, with the call's arguments.
     """
 
-    def __init__(self, bindings: Mapping[str, Any]) -> None:
+    def __init__(self, bindings: Mapping[str, Evaluated]) -> None:
         super().__init__(scope=dict(bindings))
         #: The bindings, and every local the expression assigns as it runs.
         self.bindings = self.scope
         #: The terms the caller bound, which a new account's value never overrides.
         self.given = frozenset(bindings)
 
-    def _bound(self, node: Node) -> tuple[bool, Any]:
+    def _bound(self, node: Node) -> tuple[bool, Evaluated]:
         name = term_name(node)
         if name is not None and name in self.bindings:
             found = self.bindings[name]
@@ -292,7 +251,7 @@ class RuleRunner(Evaluator):
             return True, found
         return False, None
 
-    def _new_account(self, name: str) -> Any:
+    def _new_account(self, name: str) -> Evaluated:
         """A save read nothing binds, at a fresh account's value; refused if the table lacks it.
 
         The value is kept with the bindings, so a rule that pushes onto it sees its own push.
@@ -304,7 +263,7 @@ class RuleRunner(Evaluator):
         self.bindings[name] = value
         return value
 
-    def _eval_binary_expression(self, node: Node) -> Any:
+    def _eval_binary_expression(self, node: Node) -> Evaluated:
         """As the data evaluator, with ``&&`` and ``||`` short-circuiting.
 
         A rule guards an assignment with them --
@@ -319,7 +278,7 @@ class RuleRunner(Evaluator):
             return left
         return self.evaluate(self._field(node, "right"))
 
-    def _exec(self, node: Node) -> Any:
+    def _exec(self, node: Node) -> Evaluated | Unreturned:
         """As the data evaluator, with ``if`` and blocks: a rule's statements set a
         scratch value only where a row asks for it."""
         if node.type == "statement_block":
@@ -337,7 +296,7 @@ class RuleRunner(Evaluator):
             return self._exec(other.named_children[-1] if other.type == "else_clause" else other)
         return super()._exec(node)
 
-    def _eval_this(self, node: Node) -> Any:
+    def _eval_this(self, node: Node) -> Evaluated:
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
         if "this" not in self.bindings:
             raise RuleRefused("`this` is not bound")
@@ -346,27 +305,27 @@ class RuleRunner(Evaluator):
             raise found.refuse("this")
         return found
 
-    def _eval_identifier(self, node: Node) -> Any:
+    def _eval_identifier(self, node: Node) -> Evaluated:
         found, value = self._bound(node)
         if found:
             return value
         raise RuleRefused(f"`{nodes.own_text(node)}` is not bound")
 
-    def _eval_member_expression(self, node: Node) -> Any:
+    def _eval_member_expression(self, node: Node) -> Evaluated:
         found, value = self._bound(node)
         if found:
             return value
         prop = node.child_by_field_name("property")
         target = node.child_by_field_name("object")
         if prop is not None and target is not None and nodes.own_text(prop) == "length":
-            return len(self.evaluate(target))
+            return length(self.evaluate(target))
         if target is not None and target.type == "member_expression" and nodes.own_text(target).endswith("gameAttributes.h"):
             return self._new_account(term_name(node) or nodes.own_text(node))
         if target is not None and term_name(target) is not None:
             return super()._eval_member_expression(node)
         raise RuleRefused(f"`{nodes.own_text(node)[:80]}` is not bound")
 
-    def _eval_subscript_expression(self, node: Node) -> Any:
+    def _eval_subscript_expression(self, node: Node) -> Evaluated:
         found, value = self._bound(node)
         if found:
             return value
@@ -376,7 +335,7 @@ class RuleRunner(Evaluator):
             return self._new_account(name)
         return super()._eval_subscript_expression(node)
 
-    def _eval_call_expression(self, node: Node) -> Any:
+    def _eval_call_expression(self, node: Node) -> Evaluated:
         found, value = self._bound(node)
         if found:
             return value
@@ -420,7 +379,8 @@ class RuleRunner(Evaluator):
         target = self.evaluate(self._field(callee, "object"))
         if isinstance(target, list) and method == "indexOf" and len(arguments) == 1:
             # `Array.indexOf`: the first entry equal to it, or -1.
-            return next((at for at, one in enumerate(target) if one == arguments[0]), -1)
+            entries: Sequence[Evaluated] = target
+            return next((at for at, one in enumerate(entries) if one == arguments[0]), -1)
         if isinstance(target, list) and method == "push":
             # A rule that builds a list pushes onto a temporary it emptied first.
             target.extend(arguments)
@@ -429,7 +389,7 @@ class RuleRunner(Evaluator):
             if method == "indexOf":
                 return target.find(str(arguments[0]))
             if method == "substring":
-                return target[int(arguments[0]) : int(arguments[1]) if len(arguments) > 1 else None]
+                return target[whole(arguments[0]) : whole(arguments[1]) if len(arguments) > 1 else None]
             return self._invoke(node, target, method, arguments)
         raise RuleRefused(f"`{term_name(node) or nodes.own_text(node)[:80]}` is not bound")
 
@@ -457,29 +417,26 @@ def _save_root(node: Node) -> str | None:
     return None
 
 
-@cache
-def _parsed(expression: str) -> tuple[Tree, Node]:
-    """The expression's syntax node, kept with the tree that owns it."""
-    tree = parse(f"({expression});".encode())
-    statement = tree.root_node.named_children[0]
-    return tree, statement.named_children[0]
-
-
-@cache
-def _parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
-    """The statements as one block, kept with the tree that owns it."""
-    tree = parse(("{" + "\n".join(statements) + "}").encode())
-    return tree, tree.root_node.named_children[0]
+#: Each expression's syntax node and the tree that owns it, parsed once.
+_EXPRESSIONS: dict[str, tuple[Tree, Node]] = {}
+#: Each block of statements' node and the tree that owns it, parsed once.
+_BLOCKS: dict[tuple[str, ...], tuple[Tree, Node]] = {}
 
 
 def parsed_expression(expression: str) -> tuple[Tree, Node]:
-    """A rule's return expression as a syntax node, with the tree that owns it."""
-    return _parsed(expression)
+    """A rule's return expression as a syntax node, with the tree that owns it; parsed once."""
+    if expression not in _EXPRESSIONS:
+        tree = parse(f"({expression});".encode())
+        _EXPRESSIONS[expression] = tree, tree.root_node.named_children[0].named_children[0]
+    return _EXPRESSIONS[expression]
 
 
 def parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
-    """A rule's statements as one block node, with the tree that owns it."""
-    return _parsed_statements(statements)
+    """A rule's statements as one block node, with the tree that owns it; parsed once."""
+    if statements not in _BLOCKS:
+        tree = parse(("{" + "\n".join(statements) + "}").encode())
+        _BLOCKS[statements] = tree, tree.root_node.named_children[0]
+    return _BLOCKS[statements]
 
 
 def exact_levels(expression: str, level: str) -> set[int]:
@@ -489,7 +446,7 @@ def exact_levels(expression: str, level: str) -> set[int]:
     ``ArcadeUpg[t]`` against 100 and 101: the levels a rule prices or treats on
     their own. Only ``==`` and ``!=`` against a number literal count.
     """
-    _tree, node = _parsed(expression)
+    _tree, node = parsed_expression(expression)
     found: set[int] = set()
     stack = [node]
     while stack:
@@ -512,10 +469,10 @@ def exact_levels(expression: str, level: str) -> set[int]:
 def run_rule(
     expression: str,
     inputs: Sequence[str] = (),
-    arguments: Sequence[Any] = (),
-    bindings: Mapping[str, Any] | None = None,
+    arguments: Sequence[Evaluated] = (),
+    bindings: Mapping[str, Evaluated] | None = None,
     statements: Sequence[str] = (),
-) -> Any:
+) -> Evaluated:
     """What ``expression`` returns, with its inputs and terms bound.
 
     Args:
@@ -531,13 +488,13 @@ def run_rule(
         RuleRefused: If the rule reads a term with no binding, or uses a
             construct the evaluator does not run.
     """
-    scope: dict[str, Any] = dict(bindings or {})
+    scope: dict[str, Evaluated] = dict(bindings or {})
     scope.update(zip(inputs, arguments, strict=False))
-    _tree, node = _parsed(expression)
+    _tree, node = parsed_expression(expression)
     try:
         runner = RuleRunner(scope)
         if statements:
-            _block_tree, block = _parsed_statements(tuple(statements))
+            _block_tree, block = parsed_statements(tuple(statements))
             runner.run_body(block)
         return runner.evaluate(node)
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:

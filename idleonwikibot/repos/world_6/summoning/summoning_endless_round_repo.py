@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.summoning.summoning_endless_round import (
     SummoningEndlessRound,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.entries import in_step
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
@@ -32,13 +34,14 @@ class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):
     """
 
     sections = ("SummonEnemies",)
+    modifier_texts = Value(Texts, "SummonEnemies", entry=MODIFIERS)
     place = Place("Summoning")
 
     def build(self) -> None:
         found = in_step(self, "SummonEnemies", BONUS, AMOUNT, MODIFIER)
         if found is None:
             return
-        modifiers = [str(one).split("|", 1) for one in self.section()[MODIFIERS]]
+        modifiers = [one.split("|", 1) for one in self.modifier_texts.values]
         for index, (bonus, amount, modifier) in enumerate(zip(*found, strict=True)):
             try:
                 name, said = modifiers[int(str(modifier))]

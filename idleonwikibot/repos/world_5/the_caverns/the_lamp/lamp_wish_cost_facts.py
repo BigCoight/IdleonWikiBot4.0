@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_5.the_caverns.the_lamp.lamp_wish_costs import (
     LAMP_WISH_COSTS,
 )
@@ -20,4 +19,10 @@ class LampWishCostFacts(Repository[LampWishCost]):
         if found is None:
             return
         for wish, cost in found.root.items():
-            self.add(wish, LampWishCost(wish=int(wish), **as_record(cost)))
+            self.add(wish, LampWishCost(
+                base=cost.base,
+                per=cost.per,
+                power=cost.power,
+                below=cost.below,
+                wish=int(wish),
+            ))

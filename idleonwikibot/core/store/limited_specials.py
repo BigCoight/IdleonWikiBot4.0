@@ -20,13 +20,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models.account.gem_shop.gem_shop_item import (
     EMPTY_SLOT,
     NO_ITEM,
     GemShopItem,
 )
+from idleonwikibot.models.account.gem_shop.limited_specials_period import LineupSlot
 from idleonwikibot.repos._core.overrides import load
 
 #: The section holding the gem shop's grid: groups of lists of slots.
@@ -52,24 +53,25 @@ def panel() -> tuple[int, int]:
     raise LookupError(f"gem_shop.toml names no {PANEL!r} panel")
 
 
-def lineup(mtx_info: list[Any]) -> list[dict[str, Any]] | None:
-    """The slots the panel sells in one build, from its `MTXinfo`; None if it sells none.
-
-    Each slot is ``{"slot": n, "row": [...]}``: its place in the panel, counting
-    from one, and the shop's row as written, read by `GemShopItem.from_row`.
-    """
+def lineup(mtx_info: list[list[list[list[str]]]]) -> list[LineupSlot] | None:
+    """The slots the panel sells in one build, from its `MTXinfo`; None if it sells none."""
     group, position = panel()
     lists = mtx_info[group] if len(mtx_info) > group else []
     slots = lists[position] if len(lists) > position else []
     sold = [
-        {"slot": index + 1, "row": [str(one) for one in row]}
+        LineupSlot(slot=index + 1, row=list(row))
         for index, row in enumerate(slots)
-        if len(row) > NAME and str(row[NAME]) != EMPTY_SLOT and str(row[ITEM]) != NO_ITEM
+        if len(row) > NAME and row[NAME] != EMPTY_SLOT and row[ITEM] != NO_ITEM
     ]
     return sold or None
 
 
-def lineup_of_sections(directory: Path) -> list[dict[str, Any]] | None:
+def recorded(slots: list[LineupSlot] | None) -> list[dict[str, Json]]:
+    """A lineup as the history file holds it: ``{"slot": n, "row": [...]}`` per slot, empty for none."""
+    return [{"slot": one.slot, "row": [*one.row]} for one in slots or []]
+
+
+def lineup_of_sections(directory: Path) -> list[LineupSlot] | None:
     """The lineup of a build extracted into ``directory``, or None."""
     path = directory / f"{SECTION}.json"
     if not path.is_file():
@@ -77,7 +79,7 @@ def lineup_of_sections(directory: Path) -> list[dict[str, Any]] | None:
     return lineup(json.loads(path.read_text(encoding="utf-8")))
 
 
-def offers(record: list[dict[str, Any]]) -> list[GemShopItem]:
+def offers(record: list[LineupSlot]) -> list[GemShopItem]:
     """A lineup's slots as gem shop rows, in the panel's order.
 
     Raises:
@@ -85,7 +87,7 @@ def offers(record: list[dict[str, Any]]) -> list[GemShopItem]:
     """
     return [
         GemShopItem.from_row(
-            one["row"], tab="Usables", section=PANEL, slot=int(one["slot"])
+            one.row, tab="Usables", section=PANEL, slot=one.slot
         )
         for one in record
     ]

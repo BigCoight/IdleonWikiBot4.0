@@ -62,7 +62,7 @@ class Tier(Model):
     test: str | None
     row: int | None
     slots: dict[str, float]
-    items: list[list[int | float | str]]
+    items: list[tuple[str, int | float]]
     ribbons: list[int]
     computed: list[str]
 

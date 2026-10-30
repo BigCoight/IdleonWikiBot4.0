@@ -33,10 +33,10 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, Rooted, find_definitions
 from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
+from idleonwikibot.core.logic.rule_math import CONVERSIONS
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
     BLOCK,
-    CONVERSIONS,
     MODULE_ALIAS,
     term_name,
 )

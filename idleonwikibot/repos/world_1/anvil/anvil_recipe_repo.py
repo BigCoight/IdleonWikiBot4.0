@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.component import Component, component_for
+from idleonwikibot.models._core.plain_values import TextRows, Texts, values_of, whole_of
 from idleonwikibot.models.world_1.anvil.recipe import (
     DetailedComponent,
     DetailedRecipe,
     Recipe,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
@@ -24,7 +26,9 @@ class AnvilRecipeRepo(Repository[Recipe]):
     the wrong cost, so the widths are checked rather than zipped over blindly.
     """
 
-    sections = ("ItemToCraftNAME", "ItemToCraftCostTYPE", "ItemToCraftEXP")
+    names = Section(Texts, "ItemToCraftNAME")
+    costs = GroupedSection(TextRows, "ItemToCraftCostTYPE")
+    levels = GroupedSection(Texts, "ItemToCraftEXP")
     place = Place("Anvil")
     ts_keyed = True
     names_from = NameSource.ITEM
@@ -32,14 +36,16 @@ class AnvilRecipeRepo(Repository[Recipe]):
     details: ItemDetailRepo
 
     def build(self) -> None:
-        names, costs, levels = (self.section(name) for name in self.sections)
+        names, costs, levels = self.names, self.costs, self.levels
         if not len(names) == len(costs) == len(levels):
             self.version.problem(
                 f"The recipe sections disagree on how many anvil tabs there are: "
                 f"names {len(names)}, costs {len(costs)}, levels {len(levels)}"
             )
         for tab in range(min(len(names), len(costs), len(levels))):
-            self._build_tab(tab, names[tab], costs[tab], levels[tab])
+            if tab in names:
+                self._build_tab(tab, names[tab].values, values_of(costs[tab].rows),
+                                values_of(levels[tab].rows))
 
         # Expansion is a second pass because a recipe's ingredients are very
         # often other recipes, and a recipe declared in tab 1 can be made of one
@@ -68,20 +74,17 @@ class AnvilRecipeRepo(Repository[Recipe]):
                 )
                 continue
             try:
-                # The level columns arrive as the strings the game wrote them
-                # as, so validation does the coercion rather than the caller.
-                recipe = Recipe.model_validate(
-                    {
-                        "internal_name": names[index],
-                        "components": [
-                            component_for(part, quantity)
-                            for part, quantity in costs[index]
-                        ],
-                        "level_req_to_craft": level[0],
-                        "exp_given": level[1],
-                        "craft_number": index + 1,
-                        "tab": tab + 1,
-                    }
+                # The level columns arrive as the strings the game wrote them as.
+                recipe = Recipe(
+                    internal_name=names[index],
+                    level_req_to_craft=whole_of(level[0]),
+                    exp_given=whole_of(level[1]),
+                    craft_number=index + 1,
+                    tab=tab + 1,
+                    components=[
+                        component_for(part, quantity)
+                        for part, quantity in costs[index]
+                    ],
                 )
             except ValueError as error:
                 self.version.problem(f"recipe {names[index]!r}: {error}")

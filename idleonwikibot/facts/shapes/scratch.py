@@ -24,6 +24,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.pushed import push_at, pushed_at, pushes_from
+from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import canonical_of
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Int
@@ -133,7 +134,7 @@ def _constant(push: Node, index: int, source: bytes) -> Json:
     if pushed is None:
         raise FactNotFound(f"_GenINFO[{index}] is pushed with no value")
     try:
-        found: Json = Evaluator().evaluate(pushed)
+        found = json_of(Evaluator().evaluate(pushed))
     except (UnsupportedConstruct, UnknownIdentifier) as error:
         raise FactNotFound(f"_GenINFO[{index}] is pushed `{text_of(pushed, source)[:60]}`, not a constant") from error
     return found

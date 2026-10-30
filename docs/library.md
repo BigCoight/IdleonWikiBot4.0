@@ -14,6 +14,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `ItemId` (`models._core.types`): An item's id as the game writes it (``ArcBallOmega``)
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
+- `nth` (`core.text`): ``values[index]``, or ``None`` past the end
 
 ## Numbers and words on a page
 
@@ -100,6 +101,60 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 
+## Reading a section (which declaration fits: `docs/sections.md`)
+
+- class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its kind and the model its rows become
+- `shape_of` (`repos._core.section_kinds`): A section's raw shape in words: ``list[list[text]]``, ``map[number|text]``
+- `fit_of` (`repos._core.section_kinds`): The kind that reads ``value``, its rows named ``row``; None where no kind fits
+- class `Reads` (`repos._core.declared_sections`): What reads a declared section: a repository, with the build it reads
+- class `PerKey` (`repos._core.declared_sections`): A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)
+- class `Joined` (`repos._core.declared_sections`): What a declared section joins onto each row: worked out once per read, from the repository reading it
+- class `RowSection` (`repos._core.declared_sections`): A declared section of rows, as the default build reads it: its rows by position or key
+- class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
+- class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
+- class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays
+- class `Value` (`repos._core.declared_sections`): The whole section, or its entry, as one ``M``
+- class `OptionalValue` (`repos._core.declared_sections`): As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it
+- class `Entries` (`repos._core.declared_sections`): Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose section stops short of one (the repository reports it in its own words)
+- `rows_of` (`repos._core.declared_sections`): ``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several repositories share (each still lists the section it reads)
+- `groups_of` (`repos._core.declared_sections`): ``name``'s groups of rows read into ``model``, as a declared :class:`GroupedSection` reads them, for a check outside the repositories
+- `keyed_rows_of` (`repos._core.declared_sections`): A map section's entries read into ``model``, as a declared :class:`KeyedSection` reads them, for a repository that reads every section of a prefix (``ItemDefinitions1`` on)
+- `value_of` (`repos._core.declared_sections`): ``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads sections named in data rather than declared (each still lists the sections it reads)
+- `entry_of` (`repos._core.declared_sections`): Entry ``entry`` of ``name`` as ``model``, as a declared :class:`OptionalValue` reads it: ``None`` where the section stops short of it
+- `declared_sections` (`repos._core.declared_sections`): Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional
+- `row_sections` (`repos._core.declared_sections`): ``owner``'s declared sections of rows, its bases' first
+- class `PlainValues` (`models._core.plain_values`): A list of plain values the game ships as one entry; built with :meth:`of`
+- class `Recorded` (`models._core.plain_values`): A list a coverage run records the reads of (`core/coverage/column_reads.py`): a plain-value model built from it is read through it, so a read of ``values[2]`` is a read of the game's column 2
+- class `Texts` (`models._core.plain_values`): A list of text the game ships as one entry (``ClassNames``)
+- class `Figures` (`models._core.plain_values`): A list of numbers the game ships as one entry, each whole or not as it ships (``DungMobs`` rows)
+- class `TextRows` (`models._core.plain_values`): A list of rows of text the game ships as one entry (an anvil recipe's ingredient pairs)
+- class `FigureRows` (`models._core.plain_values`): A list of rows of numbers the game ships as one entry, each whole or not as it ships (``CogMatrices`` offsets)
+- class `ByKey` (`models._core.plain_values`): A map of plain values the game ships as one entry; built with :meth:`of`
+- class `TextsByKey` (`models._core.plain_values`): A map of text the game ships as one entry (``CogMapKeys``: a letter to its label)
+- class `Single` (`models._core.plain_values`): One plain value the game ships as a whole section (``get_platformName``: ``"HTML5"``)
+- class `Record` (`models._core.plain_values`): A map of plain values of any kind the game ships as one entry (a code grant, an attack move)
+- class `Entry` (`models._core.plain_values`): A map of plain values, and lists of them, the game ships as one entry (a monster's definition)
+- class `Document` (`models._core.plain_values`): A map the game ships as one entry whose values nest (an item's definition), each value as it ships; a model of the layer below reads it
+- class `GameTexts` (`models._core.plain_values`): A list of names the game ships as one entry, each read as :class:`~idleonwikibot.models._core.types.GameText` (``ClassNames``): ``str(name)`` is the spaced name, :func:`~idleonwikibot.models._core.types.shipped` the game's
+- class `PlainRows` (`models._core.plain_values`): A list of rows the game ships as one entry whose values are text or numbers as they come (``SceneTransitions``: a map number and a scene name)
+- class `GameTextsByKey` (`models._core.plain_values`): A map of the game's text shipped as one entry, each value read as :class:`~idleonwikibot.models._core.types.GameText` (``CogMapKeys``: a letter to its label, spaced)
+- class `FiguresByKey` (`models._core.plain_values`): A map of numbers the game ships as one entry (``WorshipMapType``: a map to its totem)
+- class `Wholes` (`models._core.plain_values`): A list of whole numbers the game ships as one entry, as numbers or their text (``AlchemyVialQTYreq``)
+- class `Numbers` (`models._core.plain_values`): A list of numbers the game ships as one entry, as numbers or their text (``HolesInfo`` building order)
+- class `Shipped` (`models._core.plain_values`): A section whole, any shape, as the game ships it: for a reader that walks sections named in data (the text-mark readouts)
+- class `HoldsValues` (`models._core.plain_values`): A plain-value model: what it holds, as :attr:`values`
+- `values_of` (`models._core.plain_values`): Each row's values, in the section's order (a declared section of plain values, read as lists)
+- `values_by_position` (`models._core.plain_values`): Each row's values by its position in the section: an entry the game did not ship stays absent
+- `number_of` (`models._core.plain_values`): ``value`` as a :data:`~idleonwikibot.models._core.types.Numeric` field reads it: the game's number, or its text
+- `whole_of` (`models._core.plain_values`): ``value`` as a :data:`~idleonwikibot.models._core.types.Count` field reads it
+- `flag_of` (`models._core.plain_values`): ``value`` as a :data:`~idleonwikibot.models._core.types.Flag` field reads it: ``0`` or ``1``, as a number or text
+- `number_or_none` (`models._core.plain_values`): ``value`` as a ``Numeric | None`` field reads it: nothing stays nothing, anything else is :func:`number_of`
+- `whole_or_none` (`models._core.plain_values`): ``value`` as a ``Count | None`` field reads it: nothing stays nothing, anything else is :func:`whole_of`
+- `maybe_number_of` (`models._core.plain_values`): ``value`` as a :data:`~idleonwikibot.models._core.types.MaybeNumeric` field reads it: the game's blank words and nothing are nothing, anything else a number
+- `numbers_of` (`models._core.plain_values`): Each of ``values`` as :func:`number_of` reads it
+- `wholes_of` (`models._core.plain_values`): Each of ``values`` as :func:`whole_of` reads it
+- class `Group` (`models._core.group`): A group of rows, as :class:`~idleonwikibot.repos._core.declared_sections.GroupedSection` reads it
+
 ## Overrides
 
 - `path_of` (`repos._core.overrides.loader`): Where the override file or directory with this stem lives
@@ -109,9 +164,11 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `RowWidthError` (`models._core.base`): A game row was not the width its model expects
 - class `Model` (`models._core.base`): Base for every game data model
-- class `Repository` (`repos._core.base`): Builds models for one kind of game data
+- class `AnyRepository` (`repos._core.base`): Builds models for one kind of game data: a repository of any model, as a mixed collection holds one
+- class `Repository` (`repos._core.base`): A repository of ``T`` rows
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
+- `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
 - `scaling` (`subjects._core.shared`): One scaling as three fields, or three blanks where there is none
 - `name_key` (`subjects._core.shared`): A talent's name in a form a Cargo query can carry
 - `says` (`subjects._core.shared`): One description split into what it does and what the game reads out
@@ -130,6 +187,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
+- class `RowMethod` (`core.wiki.subject`): A subject's method that reads one field of a row
 - class `DataPage` (`core.wiki.data_page`): One page this project owns, and where it goes
 - `layouts` (`core.wiki.module_layout`): Each table's layout: its declaration without the data, in the module's names
 - `headings_from_data` (`core.wiki.module_layout`): The ids of a table's columns whose heading the subject computes from its rows: written into a first version as the build had it, to be read from the table's values instead

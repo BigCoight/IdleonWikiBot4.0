@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_2.arcade.arcade_grants import ARCADE_GRANTS
-from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant
+from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant, ArcadeGrantItem
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -19,7 +18,17 @@ class ArcadeGrantFacts(Repository[ArcadeGrant]):
             return
         for reward, grant in fact.grants.items():
             try:
-                row = ArcadeGrant(id=reward, **as_record(grant))
+                row = ArcadeGrant(
+                    items=ArcadeGrantItem.from_records(grant.items),
+                    upper=grant.upper,
+                    slots=grant.slots,
+                    currencies=grant.currencies,
+                    gems=grant.gems,
+                    money=grant.money,
+                    placed=grant.placed,
+                    portal=grant.portal,
+                    id=reward,
+                )
             except ValueError as error:
                 self.version.problem(f"{ARCADE_GRANTS.name} {reward}: {error}")
                 continue

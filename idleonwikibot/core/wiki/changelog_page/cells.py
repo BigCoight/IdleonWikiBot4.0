@@ -70,7 +70,7 @@ def _curve(row: Any) -> curves.PerLevel | None:
     if not found:
         per = next((row[one] for one in PER_LEVEL if isinstance(row.get(one), (int, float))), None)
         return None if per is None or isinstance(per, bool) else curves.curve("add", per=per)
-    return curves.PerLevel.model_validate(found[0]) if len(found) == 1 else None
+    return curves.PerLevel.from_entry(found[0]) if len(found) == 1 else None
 
 
 def filled(text: str, row: Any) -> str:

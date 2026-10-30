@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import ARCADE_BONUS
@@ -46,7 +47,7 @@ class ArcadeLevelStepRepo(Repository[ArcadeLevelStep]):
         if set(reached) != priced:
             self.version.problem(f"{ARCADE_BONUS.name} names levels {reached}, {ARCADE_COST.name} prices {sorted(priced)}")
             return
-        info = self.section()
+        info = self.version.section_read_by_rules("ArcadeShopInfo")
         for level in reached:
             currency = currencies.steps.get(str(level - 1))
             if currency is None:
@@ -63,7 +64,7 @@ class ArcadeLevelStepRepo(Repository[ArcadeLevelStep]):
                                                  with_companions=owned))
 
     @staticmethod
-    def _bonus_terms(info: list[Any], level: int, owned: int = 0) -> dict[str, Any]:
+    def _bonus_terms(info: GameValue, level: int, owned: int = 0) -> dict[str, Any]:
         """``ArcadeBonus``'s terms with the bonus's curve at 1: its multiplier alone, with every
         companion it reads owned (``owned=1``) or none."""
         return {

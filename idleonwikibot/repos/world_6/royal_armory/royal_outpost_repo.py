@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import whole
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_6.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.models.world_6.royal_armory.royal_outpost import RoyalOutpost
@@ -50,10 +52,10 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
             return
         per_world = maps_per_world()
         bindings: dict[str, Any] = {
-            "CustomLists": {"h": {DETAILS: self.section(DETAILS)}},
+            "CustomLists": {"h": {DETAILS: self.version.section_read_by_rules(DETAILS)}},
             "CustomMaps": {"h": {
-                KILLS_SET: {"h": self.section(KILLS_SET)},
-                SCREENS: {"h": self.section(SCREENS)},
+                KILLS_SET: {"h": self.version.section_read_by_rules(KILLS_SET)},
+                SCREENS: {"h": self.version.section_read_by_rules(SCREENS)},
             }},
         }
         for one in self.maps.as_list:
@@ -70,15 +72,16 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
                 map_id=index, map=one.internal_name, kills=kills, world=world, world_reached=world < reached,
             ))
 
-    def _bought(self, name: str, row: float, _: float) -> float:
+    def _bought(self, *arguments: Evaluated) -> Evaluated:
         """An Armory upgrade's bonus at the most a player can buy of it.
 
         Raises:
             RuleRefused: If the rule asks for anything but an Armory bonus.
         """
+        name, row = arguments[0], arguments[1]
         if name != "ArmoryUpgBonus":
             raise RuleRefused(f"MapWorldsUnlocked reads RoyalG({name!r})")
         upgrades = self.armory.as_list
-        one = upgrades[int(row)]
+        one = upgrades[whole(row)]
         on_shelf = getattr(one, "shelf", None) is not None
         return float(one.value) * float(one.max_level) if on_shelf else 0.0

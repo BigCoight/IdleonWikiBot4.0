@@ -29,14 +29,16 @@ import time
 from collections.abc import Callable, Collection, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Protocol
 
 from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: How a refusal shows what it matched: characters of each match, and how many matches.
@@ -84,7 +86,7 @@ class WholeFile:
 
     For a value the game keeps on an actor or a scene rather than in a dispatch
     function. **Every such reader starts from ten million nodes**, so a query it
-    shares with others goes through :func:`remembered`.
+    shares with others goes through a :class:`Memo`.
     """
 
 
@@ -137,7 +139,7 @@ class Fact[M: BaseModel]:
             ) from error
 
 
-def as_record(model: BaseModel) -> Any:
+def as_record(model: BaseModel) -> dict[str, Json]:
     """``model`` as the plain record it was read from: the keys it was given,
     spelled as the export spells them, and nothing it was not given.
 
@@ -146,34 +148,63 @@ def as_record(model: BaseModel) -> Any:
     refused: pydantic validates a model field from a dict, not from an instance
     of another model.
     """
-    return model.model_dump(by_alias=True, exclude_unset=True)
+    found: dict[str, Evaluated] = model.model_dump(by_alias=True, exclude_unset=True)
+    return {name: json_of(value) for name, value in found.items()}
 
 
-#: What readers have worked out so far in the facts pass running, or ``None``
-#: outside one. Its keys are byte spans, which name a node only within one tree.
-_memory: dict[tuple[Any, ...], Any] | None = None
+#: What a reader's answer is remembered by: what it asked, then the node's kind and byte span.
+type MemoryKey = tuple[str | int, ...]
+
+class _Forgets(Protocol):
+    def forget(self) -> None: ...
+
+
+#: Every memo, emptied when the outermost pass ends.
+_MEMOS: list[_Forgets] = []
+#: One entry per open :func:`remembering` block: a memo holds answers only inside one.
+_open: list[None] = []
+
+
+class Memo[T]:
+    """One kind of answer the readers of a facts pass share (a query's captures, a bundle's strings), by
+    what was asked. Its keys are byte spans, which name a node only within one tree."""
+
+    def __init__(self) -> None:
+        self._held: dict[MemoryKey, T] = {}
+        _MEMOS.append(self)
+
+    def holds(self, key: MemoryKey) -> bool | None:
+        """Whether ``key`` is held, or ``None`` outside :func:`remembering`."""
+        return key in self._held if _open else None
+
+    def remembered(self, key: MemoryKey, work: Callable[[], T]) -> T:
+        """``work()``, once per ``key`` while a pass is :func:`remembering`."""
+        if not _open:
+            return work()
+        if key not in self._held:
+            self._held[key] = work()
+        return self._held[key]
+
+    def forget(self) -> None:
+        self._held.clear()
 
 
 @contextmanager
 def remembering() -> Iterator[None]:
-    """Keep what :func:`remembered` is given until the block ends.
+    """Keep what each :class:`Memo` is given until the block ends.
 
     A pass reads one tree many times, and some readers ask the same question of
     the same node thousands of times over. The memory is dropped at the end of
-    the pass, so no answer outlives the tree it was worked out on.
+    the outermost pass, so no answer outlives the tree it was worked out on.
     """
-    global _memory
-    outer = _memory
-    _memory = {} if outer is None else outer
+    _open.append(None)
     try:
         yield
     finally:
-        _memory = outer
-
-
-def is_remembered(key: tuple[Any, ...]) -> bool | None:
-    """Whether ``key`` is held, or ``None`` outside :func:`remembering`."""
-    return None if _memory is None else key in _memory
+        _open.pop()
+        if not _open:
+            for memo in _MEMOS:
+                memo.forget()
 
 
 def exactly_one[T](found: Collection[T], what: str) -> T:
@@ -186,19 +217,9 @@ def exactly_one[T](found: Collection[T], what: str) -> T:
     """
     if len(found) == 1:
         return next(iter(found))
-    plain = all(isinstance(one, str | int | float | tuple) for one in found)
+    plain = all(isinstance(one, (str, int, float, tuple)) for one in found)
     shown = ", ".join(sorted(repr(one)[:SHOWN_CHARS] for one in found)[:SHOWN_MATCHES]) if plain else ""
     raise FactNotFound(f"{what} matched {len(found)} times, wanted 1" + (f": {shown}" if shown else ""))
-
-
-def remembered[T](key: tuple[Any, ...], work: Callable[[], T]) -> T:
-    """``work()``, once per ``key`` while a pass is :func:`remembering`."""
-    if _memory is None:
-        return work()
-    if key not in _memory:
-        _memory[key] = work()
-    found: T = _memory[key]
-    return found
 
 
 def block_body(
@@ -218,13 +239,17 @@ def block_body(
     found = [one for one in listed if one.name.endswith(wanted)]
     if not found:
         return None
-    return max(found, key=lambda one: one.body.end_byte - one.body.start_byte).body
+    return max(found, key=_body_length).body
+
+
+def _body_length(definition: Definition) -> int:
+    return definition.body.end_byte - definition.body.start_byte
 
 
 def read_facts(
     tree: Tree,
     source: bytes,
-    facts: tuple[Fact[Any], ...],
+    facts: tuple[Fact[BaseModel], ...],
     seconds: dict[str, float] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
@@ -249,7 +274,8 @@ def read_facts(
                 record = fact.read(pointed(tree, source, fact.at, definitions), source)
                 # Validated as it is written: JSON makes a key a string and a
                 # tuple a list, and a repository reads the written form.
-                fact.validate(json.loads(json.dumps(record, ensure_ascii=False)))
+                written: Json = json.loads(json.dumps(record, ensure_ascii=False))
+                fact.validate(written)
                 records[fact.name] = record
             except (FactNotFound, ExtractionError) as error:
                 # A fact that cannot read its build (an asset manifest of an older form) is that
@@ -264,7 +290,7 @@ def read_facts(
 RETIRED = "retired in "
 
 
-def retired(fact: Fact[Any], why: str) -> str:
+def retired(fact: Fact[BaseModel], why: str) -> str:
     """``why`` as recorded: a retired fact's refusal says so first."""
     return why if fact.retired_in is None else f"{RETIRED}{fact.retired_in}: the game removed this rule ({why})"
 

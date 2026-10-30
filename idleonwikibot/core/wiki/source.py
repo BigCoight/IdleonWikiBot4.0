@@ -14,10 +14,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any
 
 from idleonwikibot.core.wiki import name_rules
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
@@ -83,7 +82,7 @@ class Source:
     def for_version(cls, version: Version) -> Source:
         return cls(version=version, loader=Loader.for_version(version))
 
-    def repo[T: Repository[Any]](self, repo_class: type[T]) -> T:
+    def repo[T: AnyRepository](self, repo_class: type[T]) -> T:
         """One built repository.
 
         Raises:

@@ -16,7 +16,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import KW_ONLY, dataclass
 from operator import attrgetter
-from typing import Protocol
 
 from pydantic import BaseModel
 from pydantic.alias_generators import to_camel
@@ -26,31 +25,26 @@ from idleonwikibot.core.wiki.row import Shown, published
 from idleonwikibot.core.wiki.sampled import Sample, Sampled, Series
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import published_value
-
-
-class _Keyed(Protocol):
-    """A repository as a block reads it: each row by its key."""
-
-    def items(self) -> Sequence[tuple[str, BaseModel]]: ...
-
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.field_reads import field_value
+from idleonwikibot.repos._core.base import AnyRepository
 
 #: A block's source: a repository class, or a `Sampled` range over stepped rules.
-type Rows = type | Sampled
+type Rows = type[AnyRepository] | Sampled
 
 
 def rows_from(source: Source, rows: Rows, where: str | None = None,
-              order: str | tuple[str, ...] | None = None) -> Sequence[BaseModel]:
+              order: str | tuple[str, ...] | None = None) -> Sequence[Model]:
     """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order; only
     those whose field ``where`` holds, sorted by ``order`` where one is declared."""
-    found: list[BaseModel]
+    found: list[Model]
     if isinstance(rows, Sampled):
         sampled: list[Sample] | list[Series] = rows.rows(source)
         found = [*sampled]
     else:
-        repository: _Keyed = source.repo(rows)
-        found = [one for _key, one in repository.items()]
+        found = [one for _key, one in source.repo(rows).items()]
     if where is not None:
-        found = [one for one in found if one.model_dump()[where]]
+        found = [one for one in found if field_value(one, where)]
     return found if order is None else sorted(found, key=attrgetter(*((order,) if isinstance(order, str) else order)))
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
@@ -102,9 +103,9 @@ class KillroySkullShopOffer(Model):
 
     #: The row in ``SkullShopDesc``, from 0.
     offer: Count
-    description: DisplayText
+    description: DisplayText = column(0)
     #: Skulls, every purchase.
-    price: Count
+    price: Count = column(1)
     #: Whether the purchase drops :attr:`reward_id` on the floor.
     drops_item: bool
     #: The dropped item, ``#`` standing for a number the shop rolls; None where

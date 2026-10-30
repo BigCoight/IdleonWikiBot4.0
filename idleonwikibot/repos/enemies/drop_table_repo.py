@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.drop_table import DropTable
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.overrides import drop_inserts
 from idleonwikibot.repos._core.places import Place
 
@@ -51,14 +53,14 @@ class DropTableRepo(Repository[DropTable]):
     without them the exported tables disagree with the game by 18 rows.
     """
 
-    sections = ("DropTables",)
+    tables_of = KeyedSection(TextRows, "DropTables")
     place = Place("Enemies")
 
     def build(self) -> None:
         tables: dict[str, DropTable] = {}
-        for name, rows in self.section().items():
+        for name, rows in self.tables_of.items():
             drops = []
-            for index, row in enumerate(rows):
+            for index, row in enumerate(rows.values):
                 try:
                     drops.append(drop_from_row(row))
                 except ValueError as error:

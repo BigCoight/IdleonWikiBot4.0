@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import nth
+from idleonwikibot.models._core.plain_values import number_or_none
 from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
     BolaiaStudy,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, at, entries
+from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
 
 #: The caverns' names, the study bonus texts, and the value per study level.
 CAVERNS, TEXTS, VALUES = section_indexes("HolesInfo", "BolaiaCaverns", "BolaiaStudyTexts", "StudyBolaiaBonuses")
@@ -37,8 +39,8 @@ class BolaiaStudyRepo(Repository[BolaiaStudy]):
                 study = BolaiaStudy(
                     index=index,
                     cavern=cavern,
-                    description=at(texts, index),
-                    bonus_per_level=at(values, index),
+                    description=nth(texts, index),
+                    bonus_per_level=number_or_none(nth(values, index)),
                 )
             except ValueError as error:
                 self.version.problem(f"HolesInfo[{CAVERNS}][{index}]: {error}")

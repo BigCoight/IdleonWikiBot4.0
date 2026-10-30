@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.gaming.gaming_superbits.gaming_superbits import (
     GamingSuperbit as GamingSuperbitModel,
 )
@@ -14,7 +15,19 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_repo im
 )
 
 
-class GamingSuperbit(Combined[GamingSuperbitModel]):
+class GamingSuperbitRow(GamingSuperbitModel):
+    """A superbit with its place on the board."""
+
+    page: Count | None = None
+    row: Count | None = None
+    column: Count | None = None
+    shifted: bool | None = None
+
+    class Meta(GamingSuperbitModel.Meta):
+        hide = ("row",)
+
+
+class GamingSuperbit(Combined[GamingSuperbitRow]):
     """Each superbit with its place on the board."""
 
     primary = GamingSuperbitRepo

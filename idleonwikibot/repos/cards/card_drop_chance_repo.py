@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import Figures, TextRows
 from idleonwikibot.models.cards.card_drop_chance import CardDropChance
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_repo import CardRepo
@@ -43,7 +45,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
     for the source rows that draw a dungeon.
     """
 
-    sections = ("FishPools", "DungMobs")
+    pools = KeyedSection(TextRows, "FishPools")
+    mobs = KeyedSection(Figures, "DungMobs")
     place = Place("Cards")
     ts_keyed = True
     names_from = NameSource.ITEM
@@ -83,7 +86,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
             offers.setdefault(item, []).append((value, reference, kind))
 
     def _read_fish_pools(self, offers: dict[str, list[tuple[float, str, str]]]) -> None:
-        for pool, lists in self.section("FishPools").items():
+        for pool, held in self.pools.items():
+            lists = held.values
             if len(lists) <= POOL_CHANCES:
                 self.version.problem(
                     f"FishPools[{pool}] holds {len(lists)} list(s); expected the "
@@ -106,7 +110,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
         # -- 9 of the 49 in 1.19 -- are simply not carded, which is not a fault.
         by_monster = {card.monster: card.id for _, card in self.cards.items()}
         found: dict[str, float] = {}
-        for monster, row in self.section("DungMobs").items():
+        for monster, mob in self.mobs.items():
+            row = mob.values
             card = by_monster.get(monster)
             if card is None:
                 continue

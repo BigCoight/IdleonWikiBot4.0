@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.npcs.npc_appearance import NPC_APPEARANCE
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.npcs.npc_appearance import NpcAppearance
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 
 
@@ -12,7 +14,7 @@ class NpcAppearanceFacts(Repository[NpcAppearance]):
     """The ``npc_appearance`` code fact, keyed by the NPC's internal name, each class named by
     ``ClassNames``. A build extracted before the fact existed holds nothing here."""
 
-    sections = ("ClassNames",)
+    class_names = Value(Texts, "ClassNames")
     place = Place("NPCs")
     facts_optional = True
 
@@ -20,7 +22,7 @@ class NpcAppearanceFacts(Repository[NpcAppearance]):
         fact = self.fact(NPC_APPEARANCE)
         if fact is None:
             return
-        names = [str(one).replace("_", " ").title() for one in self.section("ClassNames")]
+        names = [one.replace("_", " ").title() for one in self.class_names.values]
         for npc, one in fact.npcs.items():
             self.add(npc, NpcAppearance(
                 npc=npc, first_level=one.get("first_level"), highest_level=one.get("highest_level"),

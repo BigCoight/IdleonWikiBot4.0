@@ -45,6 +45,8 @@ from typing import Any
 
 from idleonwikibot.core.save.dating import served_version, taken_at
 from idleonwikibot.core.save.state import SaveState, load_save
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.version import Version
 
 #: A word shorter than this matches by accident. Shared with
@@ -339,7 +341,7 @@ def _row_counts(version: Version) -> dict[str, int]:
     for path in sorted(version.directory.glob("*.json")):
         if path.name.startswith("_"):
             continue
-        rows = version.section(path.stem)
+        rows = value_of(version, Shipped, path.stem).values
         if isinstance(rows, (list, dict)):
             counts[path.stem] = len(rows)
     return counts

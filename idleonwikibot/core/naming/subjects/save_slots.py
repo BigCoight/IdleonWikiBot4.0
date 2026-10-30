@@ -63,6 +63,8 @@ from idleonwikibot.core.naming.verdicts import (
     words,
 )
 from idleonwikibot.core.save.evidence import Corpus
+from idleonwikibot.models._core.plain_values import Shipped
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import PROPOSED, SaveIndex, save_indexes
 from idleonwikibot.repos._core.version import Version
@@ -372,7 +374,7 @@ def _aligned_names(
     shipped = Loader.for_version(known).get(DisplayNameRepo)
     for alignment in find_alignments(tree):
         try:
-            rows = known.section(alignment.table)
+            rows = value_of(known, Shipped, alignment.table).values
         except (SectionNotFound, FileNotFoundError, OSError):
             continue
         names = aligned.named_rows(rows)

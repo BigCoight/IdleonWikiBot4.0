@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.bonus_ballot.ballot_bonus import BallotBonus
 from idleonwikibot.overrides.constants.world_2.bonus_ballot import WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -20,15 +22,15 @@ class BallotBonusRepo(Repository[BallotBonus]):
     with its neighbour's value.
     """
 
-    sections = ("NinjaInfo",)
+    ninja = Section(Texts, "NinjaInfo")
     place = Place("Bonus Ballot")
 
     def build(self) -> None:
-        entries = self.section()
-        if len(entries) <= BONUSES:
+        entries = self.ninja
+        if BONUSES not in entries:
             self.version.problem(f"NinjaInfo has no entry {BONUSES}")
             return
-        flat = entries[BONUSES]
+        flat = entries[BONUSES].values
         if len(flat) % WIDTH:
             self.version.problem(
                 f"NinjaInfo[{BONUSES}] holds {len(flat)} values, not a whole "

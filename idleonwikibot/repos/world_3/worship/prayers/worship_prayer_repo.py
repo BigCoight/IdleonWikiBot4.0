@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.worship.prayers.worship_prayer import WorshipPrayer
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -20,14 +22,15 @@ MAX_LEVEL = section_column(9)
 
 
 class WorshipPrayerRepo(Repository[WorshipPrayer]):
-    sections = ("PrayerInfo",)
+    prayers = Section(Texts, "PrayerInfo")
     place = Place("Worship", "Prayers")
 
     areas: RandoListRepo
 
     def build(self) -> None:
         zones = [spaced(one) for one in self.areas.elements(ZONES)]
-        for index, row in enumerate(self.section()):
+        for index, entry in self.prayers.items():
+            row = entry.values
             try:
                 zone = int(row[ZONE])
             except (ValueError, IndexError) as error:

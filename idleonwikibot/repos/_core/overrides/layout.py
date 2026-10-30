@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from idleonwikibot.repos._core.overrides.loader import load
+from idleonwikibot.models.overrides.layout.asset_groups import AssetGroupsFile
+from idleonwikibot.models.overrides.layout.changelog_pages import ChangelogPagesFile
+from idleonwikibot.models.overrides.layout.placeholders import PlaceholdersFile
+from idleonwikibot.models.overrides.layout.scale_families import ScaleFamiliesFile
+from idleonwikibot.repos._core.overrides.files import override_file
 
 
 @lru_cache(maxsize=1)
 def placeholder_names() -> frozenset[str]:
     """Names marking a row as padding rather than content."""
-    names = load("placeholders").get("names", [])
-    return frozenset(str(name).strip().lower() for name in names)
+    return frozenset(name.strip().lower() for name in override_file(PlaceholdersFile).names)
 
 
 @lru_cache(maxsize=1)
@@ -23,8 +26,7 @@ def unpublished_repositories() -> frozenset[str]:
     through another repository's page, so a second page would say the same
     change happened twice.
     """
-    excluded = load("changelog_pages").get("excluded", [])
-    return frozenset(str(name) for name in excluded)
+    return frozenset(override_file(ChangelogPagesFile).excluded)
 
 
 @lru_cache(maxsize=1)
@@ -37,24 +39,17 @@ def asset_groups() -> dict[str, str]:
     avoid grouping everything else that starts with a digit.
 
     Raises:
-        ValueError: If an entry is missing a field, or two rules name the same
-            pattern. Two rules for one family means the folder a picture lands in
+        pydantic.ValidationError: If an entry is missing a field.
+        ValueError: If two rules name the same pattern. Two rules for one family means the folder a picture lands in
             depends on file order, which is the kind of answer that is right
             until somebody re-saves the file.
     """
     groups: dict[str, str] = {}
-    for entry in load("asset_groups").get("group", []):
-        try:
-            name, families = str(entry["name"]), entry["families"]
-        except KeyError as missing:
-            raise ValueError(f"An asset group has no {missing} field: {entry}") from None
-        for pattern in families:
-            if str(pattern) in groups:
-                raise ValueError(
-                    f"Two asset groups claim {pattern!r}: "
-                    f"{groups[str(pattern)]!r} and {name!r}."
-                )
-            groups[str(pattern)] = name
+    for entry in override_file(AssetGroupsFile).group:
+        for pattern in entry.families:
+            if pattern in groups:
+                raise ValueError(f"Two asset groups claim {pattern!r}: {groups[pattern]!r} and {entry.name!r}.")
+            groups[pattern] = entry.name
     return groups
 
 
@@ -76,11 +71,10 @@ def scale_families() -> frozenset[str]:
             nothing and read as though it had.
     """
     prefixes: set[str] = set()
-    for entry in load("scale_families").get("family", []):
-        prefix = str(entry.get("prefix", ""))
-        if not prefix:
+    for entry in override_file(ScaleFamiliesFile).family:
+        if not entry.prefix:
             raise ValueError(f"A scale-family entry has no prefix: {entry}")
-        prefixes.add(prefix)
+        prefixes.add(entry.prefix)
     return frozenset(prefixes)
 
 

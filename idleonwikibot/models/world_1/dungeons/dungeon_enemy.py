@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, Numeric, ShippedName
 
 
@@ -21,14 +22,14 @@ class DungeonEnemy(Model):
     """
 
     internal_name: str
-    health: Count
-    damage: Count
-    credit1_dr: Numeric
-    credit2_dr: Numeric
-    card_value: Count
-    coins: Count
-    item_drop_chance: Numeric
-    card_drop_chance: Numeric
+    health: Count = column(0)
+    damage: Count = column(1)
+    credit1_dr: Numeric = column(2)
+    credit2_dr: Numeric = column(3)
+    card_value: Count = column(4)
+    coins: Count = column(5)
+    item_drop_chance: Numeric = column(6)
+    card_drop_chance: Numeric = column(7)
 
     #: The monster's shipped name, the same one `MonsterRepo` carries.
     display_name: ShippedName = None

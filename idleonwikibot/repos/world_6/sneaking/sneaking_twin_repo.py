@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_6.sneaking.sneaking_twin import SneakingTwin
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -20,24 +22,25 @@ class SneakingTwinRepo(Repository[SneakingTwin]):
     there are. A slot a shorter entry does not reach is reported and left out.
     """
 
-    sections = ("NinjaInfo",)
+    twin_lists = Entries(Texts, "NinjaInfo", START_FLOOR, UNTIE_REQUIRED, UNTIE_BAR_X_OFFSET)
     place = Place("Sneaking")
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= UNTIE_REQUIRED:
+        found = self.twin_lists
+        if found is None:
             self.version.problem(
-                f"NinjaInfo has {len(section)} entries; the Ninja Twin slots were at "
+                f"NinjaInfo has no entry {UNTIE_REQUIRED}; the Ninja Twin slots were at "
                 f"{UNTIE_BAR_X_OFFSET}-{UNTIE_REQUIRED}. The array's layout may have changed."
             )
             return
-        for slot, floor in enumerate(section[START_FLOOR]):
+        floors, required, offsets = (one.values for one in found)
+        for slot, floor in enumerate(floors):
             try:
                 twin = SneakingTwin(
                     slot=slot,
-                    start_floor=floor,
-                    untie_required=section[UNTIE_REQUIRED][slot],
-                    untie_bar_x_offset=section[UNTIE_BAR_X_OFFSET][slot],
+                    start_floor=whole_of(floor),
+                    untie_required=number_of(required[slot]),
+                    untie_bar_x_offset=number_of(offsets[slot]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Ninja Twin slot {slot}: {error}")

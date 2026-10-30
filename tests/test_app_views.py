@@ -11,6 +11,7 @@ from typing import Any
 from unittest import mock
 
 import pytest
+from captures import full_asset, full_manifest
 
 from idleonwikibot.core.app import page_cache
 from idleonwikibot.core.app.views import asset_previews
@@ -36,12 +37,14 @@ from idleonwikibot.core.app.views.review import _review_row
 from idleonwikibot.core.app.views.rules import rule_browser_context
 from idleonwikibot.core.app.views.versions import releases, version_choices
 from idleonwikibot.core.diff.presentation.words import words
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.versions import VersionLabel
+from idleonwikibot.models._core.manifest import ExtractionManifest
 from idleonwikibot.repos._core.places import key_of
 
 # ----------------------------------------------------------------------
@@ -52,8 +55,8 @@ from idleonwikibot.repos._core.places import key_of
 def seed(
     tmp_path: Path,
     label: str,
-    manifest: dict[str, Any] | None = None,
-    assets: list[dict[str, Any]] | None = None,
+    manifest: dict[str, Json] | None = None,
+    assets: list[dict[str, Json]] | None = None,
     rules: dict[str, Any] | None = None,
     data: dict[str, Any] | None = None,
 ) -> Archive:
@@ -61,8 +64,8 @@ def seed(
     directory = archive.root / label
     directory.mkdir(parents=True, exist_ok=True)
     written = {
-        Artefact.MANIFEST: manifest,
-        Artefact.ASSETS: assets,
+        Artefact.MANIFEST: None if manifest is None else full_manifest(manifest),
+        Artefact.ASSETS: None if assets is None else [full_asset(one) for one in assets],
         Artefact.RULES: rules,
         Artefact.DATA: data,
     }
@@ -83,7 +86,7 @@ def seed(
             # one that is about it, and stamps its own.
             format_version=format_version(),
             renderer_version=renderer_version(),
-            sections=len(manifest["sections"]) if manifest else None,
+            sections=len(ExtractionManifest.from_entry(full_manifest(manifest)).sections) if manifest else None,
             rules=len(rules) if rules is not None else None,
             repositories=len(data) if data is not None else None,
             assets=len(assets) if assets is not None else None,
@@ -92,7 +95,7 @@ def seed(
     return archive
 
 
-MANIFEST = {
+MANIFEST: dict[str, Json] = {
     "version": "1.19",
     "sections": [
         {"name": "TalentIconNames", "status": "extracted", "entries": 3},
@@ -223,7 +226,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     monkeypatch.setattr(data_view, "_repo_class", lambda key: FakeAchievements)
     monkeypatch.setattr(crossref, "resolvers", lambda: {})
 
-    manifest = {
+    manifest: dict[str, Json] = {
         "sections": [{"name": "AchievementInfo", "status": "extracted", "entries": 1}]
     }
     data = {key_of("AchievementRepo"): {"0": {"name": "First"}}}
@@ -377,7 +380,7 @@ class TestTheBrowsersDefaultToTheNewestBuild:
             (directory / Artefact.DATA.filename).write_text("{}", encoding="utf-8")
             (directory / Artefact.ASSETS.filename).write_text("[]", encoding="utf-8")
             (directory / Artefact.MANIFEST.filename).write_text(
-                json.dumps(MANIFEST), encoding="utf-8"
+                json.dumps(full_manifest(MANIFEST)), encoding="utf-8"
             )
         expected = ["1.20b", "1.20", "1.19"]
         assert [v.label for v in picker_versions(archive)] == expected
@@ -745,14 +748,14 @@ def test_a_table_names_the_section_it_decodes_into(tmp_path: Path) -> None:
     # worklists written from one capture that cannot say what moved between
     # two. What can say is the section the table decodes into, compared by
     # this same page's section 1.
-    manifest = {
+    manifest: dict[str, Json] = {
         "version": "1.19",
         "sections": [
             {"name": "_resources", "status": "extracted", "entries": 691},
             {"name": "_scenes", "status": "extracted", "entries": 160},
         ],
     }
-    grown = {
+    grown: dict[str, Json] = {
         "version": "1.19",
         "sections": [
             {"name": "_resources", "status": "extracted", "entries": 691},

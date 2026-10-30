@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_4.breeding.pet_arena.crucible_rules import CRUCIBLE_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.breeding.pet_arena.breeding_arena_bonus import (
     BreedingArenaBonus,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -30,7 +32,7 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
     every bonus in the Arena.
     """
 
-    sections = ("LabMainBonusDESC",)
+    descriptions = Value(Texts, "LabMainBonusDESC")
     place = Place("Breeding", "Pet Arena")
     #: It reaches other repositories through the loader.
     source = "derived"
@@ -52,12 +54,12 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
             except KeyError:
                 self.version.problem(f"RANDOlist has no entry named {CRUCIBLE_ROUNDS!r}; the Crucible bonuses have no rounds")
         arena = len(rounds)
-        for rank, description in enumerate(self.section()):
+        for rank, description in enumerate(self.descriptions.values):
             past = bool(crucible) and rank >= arena
             at = rank - arena if past else rank
             by_round = crucible if past else rounds
             self.add(
                 str(rank),
-                BreedingArenaBonus(rank=rank, description=str(description),
+                BreedingArenaBonus(rank=rank, description=description,
                                    round=by_round[at] if at < len(by_round) else None, crucible=past),
             )

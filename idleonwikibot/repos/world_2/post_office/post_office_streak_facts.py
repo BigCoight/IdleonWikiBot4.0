@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.post_office.post_office_streak import POST_OFFICE_STREAK
 from idleonwikibot.models.world_2.post_office.post_office_streak import PostOfficeStreak
@@ -28,7 +29,7 @@ class PostOfficeStreakFacts(Repository[PostOfficeStreak]):
         if rules is None:
             return
         for streak in STREAKS:
-            bindings = {"PostOfficeInfo": [[], [[0, streak]]], "DNSM": {"h": {}}}
+            bindings: dict[str, Evaluated] = {"PostOfficeInfo": [[], [[0, streak]]], "DNSM": {"h": {}}}
             try:
                 bonus = rules[RULE].run("Complete", 0, bindings=bindings)
             except RuleRefused as error:

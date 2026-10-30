@@ -23,7 +23,6 @@ stops them, naming the command.
 
 from __future__ import annotations
 
-import dataclasses
 import hashlib
 import json
 import re
@@ -36,8 +35,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.row_patterns import cased, filled
+from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos._core.overrides import load, wiki_names
+from idleonwikibot.repos._core.overrides import wiki_names
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 
 #: The index's file, beside the build's export.
@@ -115,16 +116,13 @@ def rules() -> dict[str, Rule]:
     """Each repository's rule, by class name.
 
     Raises:
-        ValueError: If a rule names a field a rule does not take.
+        pydantic.ValidationError: If a rule names a field a rule does not take.
     """
-    known = {one.name for one in dataclasses.fields(Rule)} - {"repository"}
-    found = {}
-    for repository, entry in load(RULES).items():
-        unknown = set(entry) - known
-        if unknown:
-            raise ValueError(f"row_pictures: {repository} names {sorted(unknown)}, which a rule does not take")
-        found[str(repository)] = Rule(str(repository), **entry)
-    return found
+    return {
+        repository: Rule(repository, asset=one.asset, picture=one.picture, item=one.item, renamed=one.renamed,
+                         none=one.none, owner=one.owner, case=one.case, words=one.words, rows=one.rows)
+        for repository, one in override_file(RowPicturesFile).repository.items()
+    }
 
 
 def loose(name: str) -> str:

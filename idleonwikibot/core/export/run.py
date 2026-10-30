@@ -30,7 +30,7 @@ from idleonwikibot.core.export.parts import (
 )
 from idleonwikibot.core.export.ts_export import TsPlan, write_typescript
 from idleonwikibot.core.extract.workers import worker_count
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import folder_of
 from idleonwikibot.repos._core.registry import all_repositories, by_name
 from idleonwikibot.repos._core.version import Version
@@ -141,7 +141,7 @@ def export_all(
             if folder != "ts" or typescript:
                 _remove(root / folder)
 
-    present: list[type[Repository[Any]]] = []
+    present: list[type[AnyRepository]] = []
     for repo_class in classes:
         missing = repo_class(version).missing_section()
         if missing is not None:
@@ -179,7 +179,7 @@ def export_all(
             results[name] = build_one(version, by_class[name], root, typescript, tolerant)
             done(name)
 
-    built: list[type[Repository[Any]]] = []
+    built: list[type[AnyRepository]] = []
     plans: list[TsPlan] = []
     for repo_class in present:
         result = results[repo_class.__name__]
@@ -261,7 +261,7 @@ def _write_problems(root: Path, version: Version) -> None:
     (root / PROBLEMS).write_text(f"{text}\n", encoding="utf-8")
 
 
-def _write_sources(root: Path, classes: list[type[Repository[Any]]], merge: bool) -> None:
+def _write_sources(root: Path, classes: list[type[AnyRepository]], merge: bool) -> None:
     """Write ``sources.json``: each repository's source and category, by name.
 
     Args:

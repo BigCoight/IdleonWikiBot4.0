@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pydantic import AliasChoices, Field
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -28,9 +30,9 @@ class ActiveTalent(Model):
     mana_cost: Count = 0
 
     #: How the move behaves when the character is left running it.
-    afk_range: Count = 0
-    afk_type: str = ""
-    afk_activity: Count = 0
+    afk_range: Count = Field(0, validation_alias=AliasChoices("AFKrange", "afk_range"))
+    afk_type: str = Field("", validation_alias=AliasChoices("AFKtype", "afk_type"))
+    afk_activity: Count = Field(0, validation_alias=AliasChoices("AFKactivity", "afk_activity"))
 
     class Meta:
         match_on = "name"

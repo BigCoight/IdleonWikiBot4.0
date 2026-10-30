@@ -114,8 +114,8 @@ def widths_by_model() -> dict[int, list[str]]:
     found: dict[int, list[str]] = {}
     for repo in all_repositories():
         model = repo.model_class()
-        width = model.meta("width")
-        if isinstance(width, int):
+        width = model.meta_options.width
+        if width is not None:
             found.setdefault(width, []).append(model.__name__)
     return {width: sorted(set(names)) for width, names in found.items()}
 

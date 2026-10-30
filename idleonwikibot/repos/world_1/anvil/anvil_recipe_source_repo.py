@@ -10,12 +10,14 @@ from idleonwikibot.facts.world_1.anvil.anvil_recipe_unlocks import (
 )
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.drop_kind import DropKind
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.anvil.anvil_recipe_source import (
     AnvilRecipeSources,
     RecipeSource,
     RecipeSourceKind,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.tasks.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo
@@ -45,7 +47,7 @@ class AnvilRecipeSourceRepo(Repository[AnvilRecipeSources]):
     nothing unlocks keeps its row, with no source.
     """
 
-    sections = (ACHIEVEMENTS,)
+    achievement_rows = Section(Texts, ACHIEVEMENTS)
     place = Place("Anvil")
 
     recipes: AnvilRecipeRepo
@@ -122,16 +124,16 @@ class AnvilRecipeSourceRepo(Repository[AnvilRecipeSources]):
                 self.version.problem(f"anvil recipe {key} unlocks by crafting {one.after_tab}:{one.after}, which no recipe is")
                 continue
             found[key].append(RecipeSource(kind=RecipeSourceKind.Crafting, reference=crafted))
-        achievements = self.section(ACHIEVEMENTS)
+        achievements = self.achievement_rows
         for earned in fact.achievements:
             at = int(earned.achievement)
-            if at >= len(achievements):
+            named = achievements.get(at)
+            if named is None:
                 self.version.problem(f"anvil recipe unlock names achievement {at}, past RegAchieves")
                 continue
             found[(int(earned.tab), int(earned.recipe))].append(
-                RecipeSource(kind=RecipeSourceKind.Achievement, reference=str(achievements[at][0])))
-        rows = self.version.section(SCENES) if self.version.has_section(SCENES) else []
-        scenes = {int(row["id"]): str(row.get("name") or "") for row in rows if row.get("id") is not None}
+                RecipeSource(kind=RecipeSourceKind.Achievement, reference=named.values[0]))
+        scenes = self.version.scene_names()
         for placed in fact.scenes:
             scene = scenes.get(int(placed.scene), "")
             if not scene:

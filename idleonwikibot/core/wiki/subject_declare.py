@@ -6,8 +6,16 @@ from collections.abc import Callable, Mapping
 from dataclasses import fields
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cost_formula import notation
-from idleonwikibot.core.wiki.part import Reader, RowFields, _declared, entry_reader, said
+from idleonwikibot.core.wiki.part import (
+    Reader,
+    RowFields,
+    _declared,
+    entries_of,
+    entry_reader,
+    said,
+)
 from idleonwikibot.core.wiki.subject_values import (
     _board,
     _fields_of,
@@ -19,7 +27,15 @@ from idleonwikibot.core.wiki.subject_values import (
     formula_values,
     published_value,
 )
-from idleonwikibot.core.wiki.table import AtLevel, Board, Notes, Table
+from idleonwikibot.core.wiki.table import (
+    AtLevel,
+    Board,
+    Declared,
+    Drawn,
+    Notes,
+    PageRow,
+    Table,
+)
 
 
 class _Declaring:
@@ -36,12 +52,12 @@ class _Declaring:
         @classmethod
         def notes_page(cls) -> str: ...
 
-        def read(self, row: Any, name: str) -> Any: ...
+        def read(self, row: Drawn, name: str) -> object: ...
 
-        def rows_of(self, table: Table | Board) -> list[Any]: ...
+        def rows_of(self, table: Declared) -> list[Drawn]: ...
 
 
-    def declare(self, name: str, table: Table | Board) -> dict[str, Any]:
+    def declare(self, name: str, table: Declared) -> dict[str, Json]:
         """One table's declaration and its published rows, with ``fields``: every
         field a row holds, for Module:GameTable to check a layout against."""
         rows = self.rows_of(table)
@@ -53,7 +69,7 @@ class _Declaring:
         out["fields"] = _fields_of(out)
         return out
 
-    def _declare_data(self, table: Table, rows: list[Any]) -> dict[str, Any]:
+    def _declare_data(self, table: Table[PageRow], rows: list[Any]) -> dict[str, Any]:
         """A data-only table: its key, filters, notes, values and rows; its
         module lays it out."""
         out: dict[str, Any] = {"key": table.key}
@@ -74,7 +90,7 @@ class _Declaring:
         _publish_once(table, out)
         return out
 
-    def _values(self, table: Table, rows: list[Any],
+    def _values(self, table: Table[PageRow], rows: list[Any],
                 publish: Callable[[Any], Any] = said) -> dict[str, Any]:
         """A table's values: its method's, or each by its name, worked out from the rows.
         A data-only table's are published as its rows are (`published_value`)."""
@@ -82,14 +98,15 @@ class _Declaring:
             return dict(publish(getattr(self, table.values)()))
         out = {}
         for name, how in (table.values or {}).items():
+            found: object = how
             if callable(how):
-                how = how(rows)
+                found = how(rows)
             elif isinstance(how, str) and callable(getattr(type(self), how, None)):
-                how = getattr(self, how)(rows)
-            out[name] = publish(how)
+                found = getattr(self, how)(rows)
+            out[name] = publish(found)
         return out
 
-    def _data_row(self, table: Table, row: Any, position: int) -> dict[str, Any]:
+    def _data_row(self, table: Table[PageRow], row: Any, position: int) -> dict[str, Any]:
         """A data-only table's row: a mapping's own fields and the named ones, the
         computed ones, and each file's name by its rule."""
         read = self.reader_at(position)
@@ -105,7 +122,7 @@ class _Declaring:
             own = isinstance(row, Mapping) and one in row and one not in table.fields
             value = row[one] if own else read(row, one)
             fields = table.records.get(one)
-            out[one] = ([published_value({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
+            out[one] = ([published_value({name: entry_reader(entry, name) for name in fields}) for entry in entries_of(value, one)]
                         if fields else published_value(value))
         for one, how in table.computed.items():
             out[one] = published_value(how(row))
@@ -113,7 +130,7 @@ class _Declaring:
             out[one] = rule(row) if callable(rule) else rule.format_map(RowFields(read, row))
         return out
 
-    def _declare_drawn(self, table: Table | Board, rows: list[Any]) -> dict[str, Any]:
+    def _declare_drawn(self, table: Declared, rows: list[Any]) -> dict[str, Any]:
         """A table drawn from the data page's own layout."""
         reader: Reader = self.read
         out: dict[str, Any] = {"key": table.key}
@@ -128,7 +145,7 @@ class _Declaring:
             _publish_once(table, out)
         return out
 
-    def _drawn_board(self, table: Board, rows: list[Any], reader: Reader) -> dict[str, Any]:
+    def _drawn_board(self, table: Board[PageRow], rows: list[Any], reader: Reader) -> dict[str, Any]:
         """A board's layout: its cards, the level box and the notes page."""
         out: dict[str, Any] = {}
         out |= _board(table)
@@ -140,7 +157,7 @@ class _Declaring:
             out["notes"] = {"page": self.notes_page(), "template": "TableNote"}
         return out
 
-    def _drawn_table(self, table: Table, rows: list[Any], reader: Reader) -> dict[str, Any]:
+    def _drawn_table(self, table: Table[PageRow], rows: list[Any], reader: Reader) -> dict[str, Any]:
         """A table's layout: the options it changes, its values and notes, and its columns."""
         out: dict[str, Any] = {}
         defaults = {one.name: one.default for one in fields(Table) if one.name != "_"}
@@ -209,7 +226,7 @@ class _Declaring:
             out["notes"] = [notation(formula, named, box.word) for _label, formula in outputs]
         return out
 
-    def notes_of(self, table: Table) -> Notes | None:
+    def notes_of(self, table: Table[PageRow]) -> Notes | None:
         if table.notes is False or (table.notes is None and not self.table_notes):
             return None
         if isinstance(table.notes, Notes):
@@ -227,7 +244,7 @@ class _Declaring:
 
         return read
 
-    def publish_row(self, table: Table | Board, row: Any, position: int) -> dict[str, Any]:
+    def publish_row(self, table: Declared, row: Any, position: int) -> dict[str, Any]:
         """One row's values: its key, every field its parts read, and its place."""
         read = self.reader_at(position)
         out: dict[str, Any] = {table.key: said(read(row, table.key))}

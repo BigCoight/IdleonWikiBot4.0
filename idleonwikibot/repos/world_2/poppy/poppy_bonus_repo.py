@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_2.poppy.poppy_bonuses import POPPY_BONUSES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.poppy.poppy_bonus import PoppyBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import PANEL
 
@@ -22,22 +24,22 @@ class PoppyBonusRepo(Repository[PoppyBonus]):
     `OrionBonusRepo` gives.
     """
 
-    sections = ("Owlz",)
+    owls = Section(Texts, "Owlz")
     place = Place("Poppy")
     facts_optional = True
 
     def build(self) -> None:
-        rows = self.section()
+        rows = self.owls
         found = self.fact(POPPY_BONUSES)
         amounts = list(found.bases) if found is not None else []
         for index, row_at in enumerate(POPPY_BONUS_ROWS):
             try:
                 bonus = PoppyBonus(
                     index=index,
-                    bonus=rows[row_at][PANEL],
+                    bonus=rows[row_at].values[PANEL],
                     amount=amounts[index] if index < len(amounts) else None,
                 )
-            except (ValueError, IndexError) as error:
+            except (ValueError, LookupError) as error:
                 self.version.problem(f"Owlz row {row_at}: {error}")
                 continue
             self.add(str(index), bonus)

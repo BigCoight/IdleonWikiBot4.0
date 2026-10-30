@@ -5,12 +5,15 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.post_office.post_office_rules import POST_OFFICE_RULES
 from idleonwikibot.models._core import formula
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.post_office.post_office_box_cap import PostOfficeBoxCap
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo import (
     MAX_LEVEL_COLUMN,
@@ -32,7 +35,7 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
     ``ArbitraryCode5Inputs``, is :func:`models.formula.evaluate`.
     """
 
-    sections = (SECTION,)
+    upgrade_rows = Section(Texts, SECTION)
     place = Place("Post Office")
 
     boxes: PostOfficeBoxUpgradeRepo
@@ -41,10 +44,11 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
         rules = self.rules(POST_OFFICE_RULES)
         if rules is None:
             return
-        rows = self.section(SECTION)
+        rows = self.upgrade_rows
+        lists = self.version.section_read_by_rules(SECTION)
         for index, (name, _box) in enumerate(self.boxes.items()):
-            most = math.ceil(float(rows[index][MAX_LEVEL_COLUMN])) - 1
-            bindings = _bindings(rows, index, most)
+            most = math.ceil(float(rows[index].values[MAX_LEVEL_COLUMN])) - 1
+            bindings = _bindings(lists, len(rows), index, most)
             try:
                 values = [rules[RULE].run(index, which, bindings=bindings) for which in BONUSES]
             except RuleRefused as error:
@@ -53,9 +57,9 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
             self.add(name, PostOfficeBoxCap(box=name, most_boxes=most, at_most=values))
 
 
-def _bindings(rows: Any, index: int, boxes: int) -> dict[str, Any]:
-    """What ``BonusAmount`` reads, with ``boxes`` in the box at ``index``."""
-    invested = [[0] for _ in rows]
+def _bindings(rows: GameValue, count: int, index: int, boxes: int) -> dict[str, Any]:
+    """What ``BonusAmount`` reads, with ``boxes`` in the box at ``index`` of ``count``."""
+    invested = [[0] for _ in range(count)]
     invested[index] = [boxes]
     return {
         "CustomLists": {"h": {SECTION: rows}},

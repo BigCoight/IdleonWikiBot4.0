@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.upgrade_vault.vault_most_upgrade import VaultMostUpgrade
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -19,15 +21,15 @@ class VaultMostUpgradeRepo(Repository[VaultMostUpgrade]):
     branch of `Summoning("VaultUpgMaxLV", t)` adds it.
     """
 
-    sections = ("Research",)
+    upgrades = OptionalValue(Texts, "Research", entry=UPGRADES)
     place = Place("Upgrade Vault")
 
     def build(self) -> None:
-        found = self.section("Research")
-        if len(found) <= UPGRADES:
-            self.version.problem(f"VaultMostUpgradeRepo: Research has {len(found)} entries and this reads {UPGRADES}")
+        found = self.upgrades
+        if found is None:
+            self.version.problem(f"VaultMostUpgradeRepo: Research has no entry {UPGRADES}, which this reads")
             return
-        for one in found[UPGRADES]:
+        for one in found.values:
             try:
                 row = VaultMostUpgrade(upgrade=int(one))
             except ValueError as error:

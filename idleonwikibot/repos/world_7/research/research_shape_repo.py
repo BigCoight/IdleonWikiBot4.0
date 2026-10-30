@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_7.research.research_shape_text import RESEARCH_SHAPE_TEXT
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.research.research_shape import ResearchShape
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -35,10 +37,11 @@ class ResearchShapeRepo(Repository[ResearchShape]):
     """
 
     sections = ("Research",)
+    research_lists = Section(Texts, "Research")
     place = Place("Research")
 
     def build(self) -> None:
-        section = self.section()
+        section = values_by_position(self.research_lists)
         if len(section) <= max(ENTRIES):
             self.version.problem(
                 f"Research has {len(section)} entries; the shapes were at "
@@ -61,7 +64,7 @@ class ResearchShapeRepo(Repository[ResearchShape]):
                     index=index,
                     name=section[NAMES][index],
                     description=section[DESCRIPTIONS][index],
-                    bonus=section[BONUSES][index],
+                    bonus=number_of(section[BONUSES][index]),
                     vertices=section[VERTICES][index],
                     size=section[SIZES][index],
                     screen_text=None

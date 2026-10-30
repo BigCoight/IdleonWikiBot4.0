@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_4.breeding.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.models.world_4.breeding.breeding_upgrade_effect import (
     BreedingUpgradeEffect,
@@ -33,8 +32,17 @@ class BreedingUpgradeEffectFacts(Repository[BreedingUpgradeEffect]):
             slot = number - 1
             level = 0 if slot < 0 else found.step * slot + found.late_step * max(0, slot - found.late_from)
             try:
-                row = BreedingUpgradeEffect(index=number, unlock_level=max(1, level),
-                                            minehead_max=number in found.max_raised, **as_record(bonus))
+                row = BreedingUpgradeEffect(
+                    kind=bonus.kind,
+                    scale=bonus.scale,
+                    power=bonus.power,
+                    achievement=bonus.achievement,
+                    step=bonus.step,
+                    most=bonus.most,
+                    index=number,
+                    unlock_level=max(1, level),
+                    minehead_max=number in found.max_raised,
+                )
             except ValueError as error:
                 self.version.problem(f"{BREEDING_UPGRADES.name} upgrade {index}: {error}")
                 continue

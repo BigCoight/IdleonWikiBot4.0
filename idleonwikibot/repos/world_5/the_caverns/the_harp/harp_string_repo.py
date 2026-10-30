@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import number_of
 from idleonwikibot.models.world_5.the_caverns.the_harp.harp_string import HarpString
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_indexes
@@ -43,7 +44,7 @@ class HarpStringRepo(Repository[HarpString]):
                     index=index,
                     strum_effect=strum,
                     level_bonus=bonus,
-                    level_bonus_per_level=per_level[index],
+                    level_bonus_per_level=number_of(per_level[index]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"HolesInfo[{TEXTS}][{index}]: {error}")

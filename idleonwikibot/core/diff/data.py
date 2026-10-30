@@ -17,9 +17,15 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.exported_data import ExportedRow, exported_rows
 from idleonwikibot.repos._core.renamed import current_keyed
+
+#: One repository's exported rows, by row key.
+type Rows = Mapping[str, ExportedRow]
+#: A merged keyed export: ``Category/RepoName -> rows``.
+type Keyed = Mapping[str, Rows]
 
 
 class _Missing:
@@ -45,8 +51,8 @@ class FieldChange:
     """One field of one row."""
 
     field: str
-    before: Any
-    after: Any
+    before: Json | _Missing
+    after: Json | _Missing
 
     @property
     def shape_only(self) -> bool:
@@ -89,7 +95,7 @@ class RepoDiff:
     #: a *new* row is, which is the one thing 387 `new` rows did not say.
     #: Which field carries the name is the model's to declare, so that decision
     #: is made a layer up, in `diff.presentation`.
-    rows: dict[str, Any] = field(default_factory=dict)
+    rows: dict[str, ExportedRow] = field(default_factory=dict)
     #: Every key in the order the game keeps them, new version first and any
     #: key only the old one had in its own place. Sorting a report
     #: alphabetically puts `A0, A1, A10, A11` in that order, which is nobody's
@@ -158,8 +164,8 @@ class ExportDiff:
         return "\n".join(lines)
 
 
-def _short(value: Any, width: int = 60) -> str:
-    if value is MISSING:
+def _short(value: Json | _Missing, width: int = 60) -> str:
+    if isinstance(value, _Missing):
         return repr(value)
     text = json.dumps(value, ensure_ascii=False) if not isinstance(value, str) else value
     text = text.replace("\n", " ")
@@ -187,7 +193,7 @@ def _keyed_exports(version: str, exported_root: Path) -> dict[str, Path]:
     }
 
 
-def load_keyed(version: str, exported_root: Path) -> dict[str, Any]:
+def load_keyed(version: str, exported_root: Path) -> dict[str, dict[str, ExportedRow]]:
     """A version's whole keyed export, as ``Category/RepoName -> rows``.
 
     This is the shape the archive stores, so one comparison serves both a
@@ -197,7 +203,7 @@ def load_keyed(version: str, exported_root: Path) -> dict[str, Any]:
         FileNotFoundError: If that version was never exported.
     """
     return {
-        key: json.loads(path.read_text(encoding="utf-8"))
+        key: exported_rows(path.read_text(encoding="utf-8"))
         for key, path in _keyed_exports(version, exported_root).items()
     }
 
@@ -208,9 +214,7 @@ def split_key(key: str) -> tuple[str, str]:
     return category, name
 
 
-def _bodies(
-    keys: list[str], old: Mapping[str, Any], new: Mapping[str, Any]
-) -> dict[str, Any]:
+def _bodies(keys: list[str], old: Rows, new: Rows) -> dict[str, ExportedRow]:
     """Each key's whole row, preferring the new version's copy of it.
 
     A removed row has no new copy, so the old one is what there is; a row that
@@ -224,36 +228,34 @@ def _bodies(
 OLD_POSITION = "old "
 
 
-def _positional(*sides: Mapping[str, Any]) -> bool:
+def _positional(*sides: Rows) -> bool:
     """Whether every key on both sides is a position (``"0"``, ``"1"``, ...)."""
     return all(key.isdigit() for side in sides for key in side) and any(sides)
 
 
-def _position_fields(*sides: Mapping[str, Any]) -> frozenset[str]:
+def _position_fields(*sides: Rows) -> frozenset[str]:
     """The fields that hold their row's position on every row of both sides (``index``)."""
     rows = [(key, row) for side in sides for key, row in side.items()]
-    if not rows or not all(isinstance(row, dict) for _, row in rows):
+    if not rows:
         return frozenset()
     names = set.intersection(*(set(row) for _, row in rows))
     return frozenset(name for name in names if all(str(row[name]) == key for key, row in rows))
 
 
-def _content(row: Any, positions: frozenset[str]) -> Any:
+def _content(row: ExportedRow, positions: frozenset[str]) -> ExportedRow:
     """A row without the fields that only repeat its position."""
-    if not isinstance(row, dict) or not positions:
+    if not positions:
         return row
     return {name: value for name, value in row.items() if name not in positions}
 
 
-def _alike(old: Any, new: Any) -> float:
+def _alike(old: ExportedRow, new: ExportedRow) -> float:
     """The share of fields two rows hold equal, from 0 to 1."""
-    if not isinstance(old, dict) or not isinstance(new, dict):
-        return 1.0 if old == new else 0.0
     names = set(old) | set(new)
     return sum(old.get(one, MISSING) == new.get(one, MISSING) for one in names) / len(names) if names else 1.0
 
 
-def aligned(old: Mapping[str, Any], new: Mapping[str, Any], positions: frozenset[str] = frozenset()) -> dict[str, str]:
+def aligned(old: Rows, new: Rows, positions: frozenset[str] = frozenset()) -> dict[str, str]:
     """Which old row each new row is, for a table keyed by position: new key -> old key.
 
     Rows are paired by their content, not their position, so a row the game
@@ -273,16 +275,24 @@ def aligned(old: Mapping[str, Any], new: Mapping[str, Any], positions: frozenset
         elif kind == "replace":
             at = j1
             for i in range(i1, i2):
-                best = max(range(at, j2), key=lambda j: _alike(olds[i][1], news[j][1]), default=None)
-                if best is not None and _alike(olds[i][1], news[best][1]) >= 0.5:
+                best = _closest(olds[i][1], news, at, j2)
+                if best is not None:
                     pairs[news[best][0]] = olds[i][0]
                     at = best + 1
     return pairs
 
 
-def _realigned(
-    old: Mapping[str, Any], new: Mapping[str, Any]
-) -> tuple[dict[str, Any], frozenset[str]]:
+def _closest(row: ExportedRow, news: list[tuple[str, ExportedRow]], start: int, end: int) -> int | None:
+    """The first of ``news[start:end]`` most like ``row``, if it holds at least half its fields equal."""
+    best, score = None, -1.0
+    for at in range(start, end):
+        alike = _alike(row, news[at][1])
+        if alike > score:
+            best, score = at, alike
+    return best if score >= 0.5 else None
+
+
+def _realigned(old: Rows, new: Rows) -> tuple[dict[str, ExportedRow], frozenset[str]]:
     """``old`` under the keys of the new rows they are, and the table's position fields.
 
     A table keyed by anything but position is returned as it is.
@@ -297,7 +307,7 @@ def _realigned(
     return out, positions
 
 
-def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
+def diff_repo(name: str, old: Rows, new: Rows, category: str = "") -> RepoDiff:
     """Compare one repository's keyed rows.
 
     **A table keyed by position is aligned by content first** (:func:`aligned`):
@@ -306,8 +316,6 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
     position is not a change when the row moved.
     """
     result = RepoDiff(name=name, category=category)
-    if not isinstance(old, dict) or not isinstance(new, dict):
-        return result
     old, positions = _realigned(old, new)
 
     result.added = sorted(set(new) - set(old))
@@ -320,16 +328,13 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
             result.unchanged += 1
             continue
         changes: list[FieldChange] = []
-        if isinstance(before, dict) and isinstance(after, dict):
-            for name_ in sorted(set(before) | set(after)):
-                was = before.get(name_, MISSING)
-                now = after.get(name_, MISSING)
-                if name_ in positions:
-                    continue
-                if was != now or was is MISSING or now is MISSING:
-                    changes.append(FieldChange(name_, was, now))
-        else:
-            changes.append(FieldChange("", before, after))
+        for name_ in sorted(set(before) | set(after)):
+            was = before.get(name_, MISSING)
+            now = after.get(name_, MISSING)
+            if name_ in positions:
+                continue
+            if was != now or was is MISSING or now is MISSING:
+                changes.append(FieldChange(name_, was, now))
         result.changed.append(RowChange(key, tuple(changes)))
     result.rows = _bodies(
         result.added + result.removed + [row.key for row in result.changed], old, new
@@ -338,8 +343,8 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
 
 
 def diff_keyed(
-    old: Mapping[str, Any],
-    new: Mapping[str, Any],
+    old: Keyed,
+    new: Keyed,
     old_version: str = "old",
     new_version: str = "new",
     only: str | None = None,
@@ -366,8 +371,7 @@ def diff_keyed(
             # whole of what appeared or vanished. Reporting the name alone --
             # which is all this did -- makes the largest event in a patch the
             # least informative line in the report.
-            present = new[key] if key in new else old[key]
-            rows = present if isinstance(present, dict) else {}
+            rows = new[key] if key in new else old[key]
             side = new_version if key in new else old_version
             gone = key not in new
             result.repos.append(

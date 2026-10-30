@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_4.rift.skill_mastery.skill_mastery import SKILL_MASTERY
+from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_4.rift.skill_mastery.rift_skill_mastery import (
     RiftSkillMastery,
 )
@@ -24,14 +25,12 @@ class RiftSkillMasteryFacts(Repository[RiftSkillMastery]):
             return
         for row in found.skills:
             try:
-                mastery = RiftSkillMastery.model_validate(
-                    {
-                        "skill": row.skill,
-                        "skill_word": row.word,
-                        "line": row.line,
-                        "level_required": row.level,
-                        "bonus": row.text,
-                    }
+                mastery = RiftSkillMastery(
+                    skill=row.skill,
+                    skill_word=row.word,
+                    line=row.line,
+                    level_required=whole_of(row.level),
+                    bonus=row.text,
                 )
             except ValueError as error:
                 self.version.problem(f"{SKILL_MASTERY.name} {row.skill}:{row.line}: {error}")

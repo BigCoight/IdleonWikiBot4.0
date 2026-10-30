@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_6.tesseract.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.tesseract.tesseract_rules import TesseractRules
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -32,6 +33,7 @@ class TesseractRulesRepo(Repository[TesseractRules]):
     """
 
     sections = ("NinjaInfo",)
+    barred_maps = OptionalValue(Texts, "NinjaInfo", entry=NO_ENERGY)
     columns_from = "_customblocks"
     place = Place("Tesseract")
 
@@ -39,10 +41,21 @@ class TesseractRulesRepo(Repository[TesseractRules]):
         found = self.fact(TESSERACT_RULES)
         if found is None:
             return
-        barred = self.section("NinjaInfo")
-        maps = [str(one) for one in barred[NO_ENERGY]] if len(barred) > NO_ENERGY else []
+        barred = self.barred_maps
+        maps = barred.values if barred is not None else []
         if not maps:
             self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
         self.add(
-            ONLY, TesseractRules(**as_record(found), maps_without_arcane_energy=maps)
+            ONLY, TesseractRules(
+                prisma_base=found.prisma_base,
+                prisma_growth=found.prisma_growth,
+                prisma_mult_base=found.prisma_mult_base,
+                prisma_mult_cap=found.prisma_mult_cap,
+                charge_start=found.charge_start,
+                charge_floor=found.charge_floor,
+                charge_bonus_cap=found.charge_bonus_cap,
+                tenteyecle_talent=found.tenteyecle_talent,
+                cosmos_base=found.cosmos_base,
+                maps_without_arcane_energy=maps,
+            )
         )

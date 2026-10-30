@@ -25,7 +25,6 @@ from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archived_version import ArchivedVersion
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.core.store.npcs import DEFAULT_DURATION, actor_sprite
 
@@ -48,7 +47,7 @@ def export_version_coins(pictures: Pictures, version: ArchivedVersion, destinati
     source = archive.read_bundle(entry.sha256)
     pak = pictures.pak or Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
     sprite = actor_sprite(source, pak, COIN_ACTOR)
-    read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
+    read = picture_source(pictures, entry, version.assets()).read
     coins = sorted((one for one in sprite.animations if one.name.isdigit()), key=lambda one: int(one.name))
     if not coins:
         raise ValueError(f"the {COIN_ACTOR} sprite has no animation named by a coin's number")

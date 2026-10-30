@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import blank_heads
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
@@ -263,11 +264,6 @@ def game_text(text: str, amount: Any = None) -> str:
     return re.sub(r"<br>$", "", re.sub(r"^<br>", "", text))
 
 
-def _ship_heads(rows: list[dict[str, Any]]) -> list[str]:
-    """A blank heading per ship: the heading rows above name them."""
-    return [""] * len(rows[0]["costs"]) if rows else []
-
-
 class SailingShips(Subject):
     """The islands, artifacts and captains, the loot and speed upgrade tables, slots, frames and chests."""
 
@@ -275,9 +271,9 @@ class SailingShips(Subject):
 
     # A ship upgrade kind's costs: each ship over the treasure it is paid in.
     loot = Table("loot_rows", key="upgrade", notes=False,
-                 values={"head_rows": "loot_heading", "ship_heads": lambda rows: _ship_heads(rows)})
+                 values={"head_rows": "loot_heading", "ship_heads": blank_heads("costs")})
     speed = Table("speed_rows", key="upgrade", notes=False,
-                  values={"head_rows": "speed_heading", "ship_heads": lambda rows: _ship_heads(rows)})
+                  values={"head_rows": "speed_heading", "ship_heads": blank_heads("costs")})
     # Every island: its treasures, route distance, cloud unlock, captain EXP and
     # the artifacts it can turn up. A note's display= stands for its name.
     islands = Table("island_rows", key="name", notes=False)
@@ -292,7 +288,7 @@ class SailingShips(Subject):
         "captain_rows",
         key="index",
         notes=False,
-        values={"most_heads": lambda rows: [""] * len(rows[0]["most"]) if rows else [], "head_rows": "captain_heading"},
+        values={"most_heads": blank_heads("most"), "head_rows": "captain_heading"},
     )
     slots = Table(
         "slot_rows",

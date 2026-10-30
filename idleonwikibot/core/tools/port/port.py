@@ -578,7 +578,6 @@ def _repo_source(spec: Spec, names: _Names) -> list[str]:
         add = f'            self.add(f"{template}", row)'
 
     area = spec.area.replace("/", ".")
-    problem = f'self.version.problem(f"{spec.section} row {{index}}: {{error}}")'
     return [
         f'"""{spec.concept}."""',
         "",
@@ -586,20 +585,16 @@ def _repo_source(spec: Spec, names: _Names) -> list[str]:
         "",
         f"from idleonwikibot.models.{area}.{names.module} import {spec.model}",
         "from idleonwikibot.repos._core.base import Repository",
+        "from idleonwikibot.repos._core.declared_sections import Section",
         "from idleonwikibot.repos._core.places import Place",
         "",
         "",
         f"class {spec.repo}(Repository[{spec.model}]):",
-        f'    sections = ("{spec.section}",)',
+        f'    rows = Section({spec.model}, "{spec.section}")',
         '    place = Place("")',
         "",
         "    def build(self) -> None:",
-        "        for index, raw in enumerate(self.section()):",
-        "            try:",
-        f"                row = {spec.model}.from_row(raw)",
-        "            except ValueError as error:",
-        f"                {problem}",
-        "                continue",
+        "        for index, row in self.rows.items():",
         add,
         "",
     ]

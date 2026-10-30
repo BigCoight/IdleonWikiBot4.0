@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_6.farming.crop_rules import CROP_RULES
+from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_6.farming.farming_crop import FarmingCrop
 from idleonwikibot.models.world_6.farming.farming_seed import FarmingSeed
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -21,7 +23,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = ("SeedInfo",)
+    seeds = Section(Texts, "SeedInfo")
     columns_from = "SeedInfo"
     place = Place("Farming")
 
@@ -29,7 +31,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
         rules = self.fact(CROP_RULES)
         if rules is None:
             return
-        raw = self.section("SeedInfo")
+        raw = values_of(self.seeds)
         base = rules.base
         chance = float(raw[base.seed][base.column])
         for index, row in enumerate(raw):

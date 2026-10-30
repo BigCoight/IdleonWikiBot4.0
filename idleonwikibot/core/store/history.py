@@ -178,7 +178,7 @@ def values_of_sections(directory: Path) -> dict[str, Any]:
     facts_file = directory / f"{FACTS_SECTION}.json"
     facts = json.loads(facts_file.read_text(encoding="utf-8")) if facts_file.is_file() else {}
     return {
-        LIMITED_SPECIALS[0]: limited_specials.lineup_of_sections(directory) or [],
+        LIMITED_SPECIALS[0]: limited_specials.recorded(limited_specials.lineup_of_sections(directory)),
         EVENT_SHOP[0]: event_shop.edition_of_sections(directory),
         EVENT_PRIZES[0]: event_prizes.of_sections(directory),
         **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},
@@ -216,7 +216,7 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
         else set()
     )
     return {
-        LIMITED_SPECIALS[0]: limited_specials.lineup(mtx) or [],
+        LIMITED_SPECIALS[0]: limited_specials.recorded(limited_specials.lineup(mtx)),
         EVENT_SHOP[0]: event_shop.edition(dict(facts), ninja),
         EVENT_PRIZES[0]: event_prizes.value(dict(facts), monsters),
         **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},

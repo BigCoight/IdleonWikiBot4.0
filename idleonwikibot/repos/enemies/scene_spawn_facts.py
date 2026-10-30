@@ -29,8 +29,7 @@ class SceneSpawnFacts(Repository[SceneSpawn]):
         fact = self.fact(SCENE_SPAWNS)
         if fact is None or not self.version.has_section(SCENES_SECTION):
             return
-        scenes = {int(row["id"]): str(row.get("name") or "") for row in self.version.section(SCENES_SECTION)
-                  if row.get("id") is not None}
+        scenes = self.version.scene_names()
         names, per_world = worlds(), maps_per_world()
         for number, enemies in fact.scenes.items():
             found = self.maps.get(scenes.get(int(number), ""))

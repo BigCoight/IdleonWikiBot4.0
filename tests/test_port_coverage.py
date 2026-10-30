@@ -262,7 +262,7 @@ def test_the_generator_still_writes_the_same_files(
     assert 'match_on = "name"' in model
 
     repo = (tmp_path / "repos/general/bribe_repo.py").read_text(encoding="utf-8")
-    assert 'sections = ("BribeDescriptions",)' in repo
+    assert 'rows = Section(Bribe, "BribeDescriptions")' in repo
     assert "self.add(str(row.name), row)" in repo
 
 

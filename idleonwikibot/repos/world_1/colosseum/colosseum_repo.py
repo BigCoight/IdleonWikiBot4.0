@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.group import Group
+from idleonwikibot.models._core.plain_values import Figures, TextRows
 from idleonwikibot.models.world_1.colosseum.colosseum import Colosseum, ColosseumEnemy
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -17,13 +20,14 @@ class ColosseumRepo(Repository[Colosseum]):
     and a count that stops matching is reported.
     """
 
-    sections = ("ColosseumInfo", "ColosseumWaves")
+    info = Section(Figures, "ColosseumInfo")
+    waves = GroupedSection(TextRows, "ColosseumWaves")
     columns_from = "ColosseumInfo"
     place = Place("Colosseum")
 
     def build(self) -> None:
-        info = self.section("ColosseumInfo")
-        waves = self.section("ColosseumWaves")
+        info = self.info
+        waves = self.waves
         names = [str(name) for name in load("colosseums")["names"]]
 
         if not len(info) == len(waves) == len(names):
@@ -34,25 +38,25 @@ class ColosseumRepo(Repository[Colosseum]):
             )
 
         for index, name in enumerate(names):
-            if index >= len(info):
+            if index not in info:
                 continue
             try:
                 arena = Colosseum.from_row(
-                    info[index],
+                    info[index].values,
                     name=name,
-                    waves=self._waves(name, waves[index] if index < len(waves) else []),
+                    waves=self._waves(name, waves[index] if index < len(waves) else None),
                 )
             except ValueError as error:
                 self.version.problem(f"ColosseumInfo row {index}: {error}")
                 continue
             self.add(name, arena)
 
-    def _waves(self, name: str, groups: object) -> list[list[ColosseumEnemy]]:
+    def _waves(self, name: str, groups: Group[TextRows] | None) -> list[list[ColosseumEnemy]]:
         """Each wave's monsters, kept nested because a wave is a position."""
         built = []
-        for number, wave in enumerate(groups if isinstance(groups, list) else []):
+        for number, wave in (groups.rows if groups is not None else {}).items():
             enemies = []
-            for entry in wave:
+            for entry in wave.values:
                 try:
                     enemies.append(ColosseumEnemy.from_row(entry))
                 except ValueError as error:

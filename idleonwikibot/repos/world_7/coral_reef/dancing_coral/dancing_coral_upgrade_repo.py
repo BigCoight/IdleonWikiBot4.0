@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.coral_reef.dancing_coral.dancing_coral_upgrade import (
     DancingCoralUpgrade,
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -32,11 +34,13 @@ class DancingCoralUpgradeRepo(Repository[DancingCoralUpgrade]):
     """
 
     sections = ("Spelunky", "TowerInfo")
+    spelunky_lists = Section(Texts, "Spelunky")
+    tower_info_lists = Section(Texts, "TowerInfo")
     place = Place("Coral Reef", "Dancing Coral")
 
     def build(self) -> None:
-        section = self.section("Spelunky")
-        towers = self.section("TowerInfo")
+        section = values_by_position(self.spelunky_lists)
+        towers = values_by_position(self.tower_info_lists)
         if len(section) <= PER_LEVEL:
             self.version.problem(
                 f"Spelunky has {len(section)} entries; the Dancing Coral upgrades "
@@ -57,9 +61,9 @@ class DancingCoralUpgradeRepo(Repository[DancingCoralUpgrade]):
             try:
                 coral = DancingCoralUpgrade(
                     index=index,
-                    cost=costs[index],
+                    cost=number_of(costs[index]),
                     bonus=bonuses[index],
-                    bonus_per_level=per_level[index],
+                    bonus_per_level=number_of(per_level[index]),
                     shrine=towers[FIRST_SHRINE + index][SHRINE_NAME],
                 )
             except (ValueError, IndexError) as error:

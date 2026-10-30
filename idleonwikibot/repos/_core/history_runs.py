@@ -7,10 +7,10 @@ from typing import Any
 
 from idleonwikibot.core.store import history
 from idleonwikibot.core.store.published import pacific_day
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
-def stored(repo: Repository[Any], subject: tuple[str, str], root: Path, own: Any) -> list[tuple[str, str | None, Any]]:
+def stored(repo: AnyRepository, subject: tuple[str, str], root: Path, own: Any) -> list[tuple[str, str | None, Any]]:
     """(build, published day on US Pacific time, value) per build of ``subject``'s history before
     ``repo``'s build, oldest first, then its own build's ``own`` value."""
     sha256 = str(repo.version.manifest().get("sha256") or "")
@@ -24,7 +24,7 @@ def stored(repo: Repository[Any], subject: tuple[str, str], root: Path, own: Any
     return found
 
 
-def found_day(repo: Repository[Any], root: Path, subject: tuple[str, str], sha256: str) -> str | None:
+def found_day(repo: AnyRepository, root: Path, subject: tuple[str, str], sha256: str) -> str | None:
     """The day ``repo``'s own build was published, where its history record says."""
     for one in history.read(root / subject[0]):
         if one["sha256"] == sha256 and one.get("published"):

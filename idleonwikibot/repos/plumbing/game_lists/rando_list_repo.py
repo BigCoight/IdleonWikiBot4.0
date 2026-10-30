@@ -19,12 +19,19 @@ on every patch.
 from __future__ import annotations
 
 import typing
-from typing import Any
 
-from idleonwikibot.models.plumbing.game_lists.rando_list import RandoList
+from idleonwikibot.models._core.plain_values import Texts, values_of
+from idleonwikibot.models.overrides.tables.randolist import RandolistFile
+from idleonwikibot.models.plumbing.game_lists.rando_list import (
+    RandoList,
+    RandoListName,
+    RandoListNames,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.declared_sections import Reads, rows_of
+from idleonwikibot.repos._core.membership import Membership
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
 
 #: Fraction of an entry's recorded sample that must still be present for the name
@@ -44,18 +51,19 @@ class RandoListRepo(Repository[RandoList]):
     sections = ("RANDOlist",)
     place = Place("Game Lists")
 
-    #: Override stem holding this section's names. One file per section, because
+    #: The override file holding this section's names. One file per section, because
     #: the names are unrelated and a single file would make an index ambiguous.
-    names_override: typing.ClassVar[str] = "randolist"
+    names_file: typing.ClassVar[type[RandoListNames]] = RandolistFile
 
     def build(self) -> None:
-        rows: list[list[str]] = self.section()
+        rows = values_of(rows_of(self.version, Texts, self.section_name))
         names = self._names()
 
         for index, elements in enumerate(rows):
-            name = names.get(index, {}).get("name", "")
+            named = names.get(index)
+            name = named.name if named is not None else ""
             entry = RandoList(
-                index=index, name=name, elements=[str(x) for x in elements]
+                index=index, name=name, elements=list(elements)
             )
             # Unnamed entries have no key worth using, but must keep their slot in
             # the ordered view because the game indexes into this array.
@@ -71,18 +79,16 @@ class RandoListRepo(Repository[RandoList]):
         """The section this repository names, for the messages a person reads."""
         return next(iter(self.sections))
 
-    def _names(self) -> dict[int, dict[str, Any]]:
-        entries = load(self.names_override).get("entry", [])
-        return {int(entry["index"]): entry for entry in entries}
+    def _names(self) -> dict[int, RandoListName]:
+        return {entry.index: entry for entry in override_file(self.names_file).entry}
 
-    def _verify(self, rows: list[list[str]], names: dict[int, dict[str, Any]]) -> None:
+    def _verify(self, rows: list[list[str]], names: dict[int, RandoListName]) -> None:
         """Check every named entry still holds the contents it was named for."""
         for index, entry in sorted(names.items()):
-            sample = [str(x) for x in entry.get("sample", [])]
-            name = entry["name"]
+            sample, name = entry.sample, entry.name
             # Some entries -- the patch notes, for one -- are rewritten in full
             # every release, so there is nothing stable to check against.
-            if not sample or entry.get("volatile"):
+            if not sample or entry.volatile:
                 continue
             if index < len(rows) and _overlap(sample, rows[index]) >= MATCH_THRESHOLD:
                 continue
@@ -93,13 +99,13 @@ class RandoListRepo(Repository[RandoList]):
                     f"{self.section_name} entry {name!r} (index {index}) no longer "
                     f"matches its recorded sample {sample} and was not found "
                     f"elsewhere. It may have been removed; check "
-                    f"overrides/tables/{self.names_override}.toml."
+                    f"overrides/tables/{self.names_file.stem}.toml."
                 )
             else:
                 self.version.problem(
                     f"{self.section_name} entry {name!r} moved from index {index} to "
                     f"{moved_to}. Every name at or after {index} is now wrong. "
-                    f"Update overrides/tables/{self.names_override}.toml."
+                    f"Update overrides/tables/{self.names_file.stem}.toml."
                 )
 
     # ------------------------------------------------------------------
@@ -137,7 +143,7 @@ def _find(sample: list[str], rows: list[list[str]]) -> int | None:
     return best_index
 
 
-def listed(repo: Repository[Any], name: str) -> list[str] | None:
+def listed(repo: Reads, name: str) -> list[str] | None:
     """The elements of the `RANDOlist` entry called ``name``, for another repository.
 
     For a repository that joins one entry onto rows of its own. Read through
@@ -152,7 +158,20 @@ def listed(repo: Repository[Any], name: str) -> list[str] | None:
     if entry is None:
         repo.version.problem(
             f"{type(repo).__name__}: RANDOlist has no entry named {name!r}; see "
-            f"overrides/tables/{RandoListRepo.names_override}.toml"
+            f"overrides/tables/{RandoListRepo.names_file.stem}.toml"
         )
         return None
     return list(entry.elements)
+
+
+def rando_list_names(repo: Reads, name: str) -> Membership[str]:
+    """The names the `RANDOlist` entry called ``name`` lists (:func:`listed`); unknown without it."""
+    return Membership[str].of(listed(repo, name))
+
+
+def rando_list_numbers(repo: Reads, name: str) -> Membership[int]:
+    """:func:`rando_list_names`, for an entry that lists numbers (talent ids)."""
+    found = listed(repo, name)
+    if found is None:
+        return Membership[int].of(None)
+    return Membership[int].of(int(one) for one in found)

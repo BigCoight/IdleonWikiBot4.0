@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Wholes
 from idleonwikibot.models.account.achievements.steam_achievement import SteamAchievement
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 
@@ -21,22 +23,14 @@ class SteamAchievementRepo(Repository[SteamAchievement]):
     disagree.
     """
 
-    sections = ("AchSteam2Reg",)
+    entries = Value(Wholes, "AchSteam2Reg")
     place = Place("Achievements")
 
     achievements: AchievementRepo
 
     def build(self) -> None:
         known = self.achievements.as_list
-        for steam, raw in enumerate(self.section()):
-            try:
-                which = int(str(raw))
-            except ValueError:
-                self.version.problem(
-                    f"AchSteam2Reg[{steam}] reads {raw!r}, which is not an "
-                    f"achievement index"
-                )
-                continue
+        for steam, which in enumerate(self.entries.values):
             if not 0 <= which < len(known):
                 self.version.problem(
                     f"Steam achievement {steam} points at achievement {which}, "
@@ -48,6 +42,6 @@ class SteamAchievementRepo(Repository[SteamAchievement]):
                 SteamAchievement(
                     steam_index=steam,
                     achievement_index=which,
-                    display_name=getattr(known[which], "name", None),
+                    display_name=known[which].name,
                 ),
             )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_3.worship.worship_tower_trait import WorshipTowerTrait
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 
@@ -15,14 +16,9 @@ class WorshipTowerTraitRepo(Repository[WorshipTowerTrait]):
     distinct.
     """
 
-    sections = ("TDtraits",)
+    rows = Section(WorshipTowerTrait, "TDtraits")
     place = Place("Worship")
 
     def build(self) -> None:
-        for index, row in enumerate(self.section()):
-            try:
-                trait = WorshipTowerTrait.from_row(row)
-            except ValueError as error:
-                self.version.problem(f"TDtraits row {index}: {error}")
-                continue
+        for trait in self.rows.values():
             self.add(str(trait.bonus), trait)

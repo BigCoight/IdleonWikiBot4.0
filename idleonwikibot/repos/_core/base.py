@@ -30,17 +30,19 @@ import sys
 import typing
 from abc import ABC, abstractmethod
 from types import CodeType
-from typing import Any, Literal, get_type_hints
+from typing import Any, Literal, Self, TypeIs, get_type_hints
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.repos._core.declared_rows import add_declared_rows
+from idleonwikibot.repos._core.declared_sections import declared_sections
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.never_shown import NeverShown
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.repository_facts import _FactReads
-from idleonwikibot.repos._core.repository_rows import _Rows
+from idleonwikibot.repos._core.repository_rows import ReadRows, _Rows
 from idleonwikibot.repos._core.repository_sections import _SectionReads
 from idleonwikibot.repos._core.version import Version
 
@@ -58,8 +60,8 @@ type Source = Literal["table", "code", "server", "derived", "hand"]
 SERVER_SECTIONS = frozenset({"_server_vars", "_server_vars_history", "_server_tournament"})
 
 
-class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
-    """Builds models for one kind of game data.
+class AnyRepository(ReadRows, _SectionReads, _FactReads, ABC):
+    """Builds models for one kind of game data: a repository of any model, as a mixed collection holds one.
 
     Subclasses declare the sections they read, any repositories they depend on as
     annotated attributes, and implement :meth:`build`.
@@ -153,6 +155,9 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
         repository whose sections come from a prefix.
         """
         super().__init_subclass__(**kwargs)
+        declared = [name for name, optional in declared_sections(cls) if not optional and name not in cls.sections]
+        if declared:
+            cls.sections = (*cls.sections, *(name for at, name in enumerate(declared) if name not in declared[:at]))
         if cls.facts_optional or cls.section_prefix is not None or FACTS_SECTION in cls.sections:
             return
         if _reads_a_fact(cls):
@@ -165,8 +170,6 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
 
     def __init__(self, version: Version) -> None:
         self.version = version
-        self._by_key: dict[str, T] = {}
-        self._items: list[T] = []
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}({self.version.version!r}, {len(self)} items)"
@@ -251,7 +254,7 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
         )
 
     @classmethod
-    def dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def dependencies(cls) -> dict[str, type[AnyRepository]]:
         """Annotated attributes whose type is another repository.
 
         Raises:
@@ -260,7 +263,7 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
                 would drop a dependency and leave the attribute unset, surfacing
                 much later as an ``AttributeError`` far from its cause.
         """
-        found: dict[str, type[Repository[Any]]] = {}
+        found: dict[str, type[AnyRepository]] = {}
         try:
             hints = get_type_hints(cls)
         except NameError as error:
@@ -275,19 +278,19 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
             if name.startswith("_") or name in _NOT_DEPENDENCIES:
                 continue
             origin = typing.get_origin(hint) or hint
-            if isinstance(origin, type) and issubclass(origin, Repository):
+            if isinstance(origin, type) and issubclass(origin, AnyRepository):
                 found[name] = origin
         return found
 
     @classmethod
-    def optional_dependencies(cls) -> dict[str, type[Repository[Any]]]:
+    def optional_dependencies(cls) -> dict[str, type[AnyRepository]]:
         """Attributes annotated ``SomeRepo | None``: built when the version has
         their sections, ``None`` when it does not.
 
         For data a later patch added to something older builds still have:
         an item exists before equipment sets do, and is simply in no set.
         """
-        found: dict[str, type[Repository[Any]]] = {}
+        found: dict[str, type[AnyRepository]] = {}
         for name, hint in get_type_hints(cls).items():
             if name.startswith("_") or name in _NOT_DEPENDENCIES:
                 continue
@@ -295,7 +298,7 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
             if type(None) not in arguments:
                 continue
             for argument in arguments:
-                if isinstance(argument, type) and issubclass(argument, Repository):
+                if isinstance(argument, type) and issubclass(argument, AnyRepository):
                     found[name] = argument
         return found
 
@@ -336,7 +339,7 @@ class Repository[T: Model](_Rows[T], _SectionReads, _FactReads, ABC):
         return self.missing_section() is None
 
     @classmethod
-    def load(cls, version: Version) -> Any:
+    def load(cls, version: Version) -> Self:
         """Build this repository, and everything it depends on, for a version."""
         return Loader.for_version(version).get(cls)
 
@@ -376,3 +379,18 @@ _NOT_DEPENDENCIES = {
 }
 
 
+class Repository[T: Model](_Rows[T], AnyRepository):
+    """A repository of ``T`` rows."""
+
+    def build(self) -> None:
+        """Without a build of its own: its one declared row section's rows (:func:`add_declared_rows`)."""
+        add_declared_rows(self)
+
+    def is_row(self, row: Model) -> TypeIs[T]:
+        """Whether ``row`` is this repository's model."""
+        return isinstance(row, self.model_class())
+
+    def __init__(self, version: Version) -> None:
+        super().__init__(version)
+        self._by_key: dict[str, T] = {}
+        self._items: list[T] = []

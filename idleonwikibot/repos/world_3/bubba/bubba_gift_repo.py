@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_3.bubba.bubba_gift import BubbaGift
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -21,18 +23,21 @@ class BubbaGiftRepo(Repository[BubbaGift]):
     """
 
     sections = ("Spelunky",)
+    names = OptionalValue(Texts, "Spelunky", entry=NAMES)
+    descriptions = OptionalValue(Texts, "Spelunky", entry=DESCRIPTIONS)
+    bonuses = OptionalValue(Texts, "Spelunky", entry=BONUSES)
     place = Place("Bubba")
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= BONUSES:
+        held_names, held_said, held_bonuses = self.names, self.descriptions, self.bonuses
+        if held_names is None or held_said is None or held_bonuses is None:
             self.version.problem(
-                f"Spelunky has {len(section)} entries; Bubba's gifts were at "
+                f"Spelunky has no entry {BONUSES}; Bubba's gifts were at "
                 f"{NAMES} to {BONUSES}. The list's layout may have changed."
             )
             return
 
-        names, said, bonuses = section[NAMES], section[DESCRIPTIONS], section[BONUSES]
+        names, said, bonuses = held_names.values, held_said.values, held_bonuses.values
         reach = min(len(names), len(said), len(bonuses))
         if len({len(names), len(said), len(bonuses)}) > 1:
             self.version.problem(
@@ -47,7 +52,7 @@ class BubbaGiftRepo(Repository[BubbaGift]):
                     index=index,
                     name=names[index],
                     description=said[index],
-                    bonus=bonuses[index],
+                    bonus=number_of(bonuses[index]),
                 )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{NAMES}][{index}]: {error}")

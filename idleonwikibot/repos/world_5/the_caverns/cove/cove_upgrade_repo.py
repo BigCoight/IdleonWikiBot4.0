@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import number_of
 from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import CoveUpgrade
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
@@ -43,15 +44,13 @@ class CoveUpgradeRepo(Repository[CoveUpgrade]):
             return
         for index, name in enumerate(names):
             try:
-                upgrade = CoveUpgrade.model_validate(
-                    {
-                        "index": index,
-                        "page": index // PER_PAGE,
-                        "name": name,
-                        "description": descriptions[index],
-                        "bonus_per_level": bonuses[index],
-                        "cost_base": costs[index],
-                    }
+                upgrade = CoveUpgrade(
+                    index=index,
+                    page=index // PER_PAGE,
+                    name=name,
+                    description=descriptions[index],
+                    bonus_per_level=number_of(bonuses[index]),
+                    cost_base=number_of(costs[index]),
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"RandoListo2 Cove upgrade {index}: {error}")

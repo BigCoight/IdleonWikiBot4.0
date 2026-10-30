@@ -11,10 +11,12 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from captures import asset_record
 
 from idleonwikibot.core.export import image_groups
 from idleonwikibot.core.export.image_groups import group_families, head_word
 from idleonwikibot.core.export.images import Category
+from idleonwikibot.models.overrides.layout.asset_groups import AssetGroupsFile
 from idleonwikibot.repos._core import overrides
 
 #: A one-pixel PNG. The exporter decodes what it writes rather than checking
@@ -131,16 +133,12 @@ class TestTheShippedFile:
     ) -> None:
         # Two rules for one family means the folder a picture lands in depends on
         # file order -- an answer that is right until somebody re-saves the file.
-        monkeypatch.setattr(
-            overrides.layout,
-            "load",
-            lambda _name: {
-                "group": [
-                    {"name": "Cards", "families": ["Ccards"]},
-                    {"name": "UI", "families": ["Ccards"]},
-                ]
-            },
-        )
+        claimed = AssetGroupsFile.of({"group": [{"name": "Cards", "families": ["Ccards"]}, {"name": "UI", "families": ["Ccards"]}]})
+
+        def read(_model: type[AssetGroupsFile]) -> AssetGroupsFile:
+            return claimed
+
+        monkeypatch.setattr(overrides.layout, "override_file", read)
         overrides.asset_groups.cache_clear()
         with pytest.raises(ValueError, match="Two asset groups claim"):
             overrides.asset_groups()
@@ -175,10 +173,10 @@ class TestTheRepositoryDecidesTheFolder:
         from idleonwikibot.core.export.images import _folders
 
         assets = [
-            {"id": "assets/data/CopperA0.png", "kind": "IMAGE"},
-            {"id": "assets/data/CopperA1.png", "kind": "IMAGE"},
-            {"id": "assets/data/CopperB0.png", "kind": "IMAGE"},
-            {"id": "assets/data/CopperB1.png", "kind": "IMAGE"},
+            asset_record({"id": "assets/data/CopperA0.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/CopperA1.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/CopperB0.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/CopperB1.png", "kind": "IMAGE"}),
         ]
         categories = {"assets/data/CopperA0.png": Category("Item")}
         folders = _folders(assets, categories)
@@ -192,7 +190,7 @@ class TestTheRepositoryDecidesTheFolder:
         # `_loose/` -- adrift from the items it is one of.
         from idleonwikibot.core.export.images import _folders
 
-        assets = [{"id": "assets/data/Copper.png", "kind": "IMAGE"}]
+        assets = [asset_record({"id": "assets/data/Copper.png", "kind": "IMAGE"})]
         folders = _folders(assets, {"assets/data/Copper.png": Category("Item")})
         assert folders["assets/data/Copper.png"] == Path("Item")
 
@@ -200,7 +198,7 @@ class TestTheRepositoryDecidesTheFolder:
         # `Worlds/3` is two directories, not one called `Worlds_3`.
         from idleonwikibot.core.export.images import _folders
 
-        assets = [{"id": "assets/data/Salt.png", "kind": "IMAGE"}]
+        assets = [asset_record({"id": "assets/data/Salt.png", "kind": "IMAGE"})]
         folders = _folders(assets, {"assets/data/Salt.png": Category("Worlds/3")})
         assert folders["assets/data/Salt.png"] == Path("Worlds/3")
 
@@ -214,8 +212,8 @@ class TestTheRepositoryDecidesTheFolder:
         from idleonwikibot.core.export.images import _folders
 
         assets = [
-            {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
-            {"id": "assets/data/CardsA1.png", "kind": "IMAGE"},
+            asset_record({"id": "assets/data/CardsA0.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/CardsA1.png", "kind": "IMAGE"}),
         ]
         categories = {
             "assets/data/CardsA0.png": Category("Cards", "Blunder Hills"),
@@ -235,13 +233,13 @@ class TestTheRepositoryDecidesTheFolder:
         from idleonwikibot.core.export.images import _folders
 
         assets = [
-            {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
-            {"id": "assets/data/CardsA1.png", "kind": "IMAGE"},
-            {"id": "assets/data/2CardsA0.png", "kind": "IMAGE"},
-            {"id": "assets/data/2CardsA1.png", "kind": "IMAGE"},
+            asset_record({"id": "assets/data/CardsA0.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/CardsA1.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/2CardsA0.png", "kind": "IMAGE"}),
+            asset_record({"id": "assets/data/2CardsA1.png", "kind": "IMAGE"}),
         ]
         set_a = Category("Cards", "Blunder Hills")
-        categories = {str(row["id"]): set_a for row in assets}
+        categories = {row.id: set_a for row in assets}
         folders = _folders(assets, categories)
         assert folders["assets/data/2CardsA0.png"] == Path("Cards/Blunder Hills")
 
@@ -250,7 +248,7 @@ class TestTheRepositoryDecidesTheFolder:
         them are not, and they keep the grouping they had."""
         from idleonwikibot.core.export.images import _folders
 
-        assets = [{"id": "assets/data/Beach.png", "kind": "IMAGE"}]
+        assets = [asset_record({"id": "assets/data/Beach.png", "kind": "IMAGE"})]
         folders = _folders(assets, {})
         assert folders["assets/data/Beach.png"] == Path("_other/_loose")
 
@@ -268,10 +266,10 @@ class TestTheScaleCopies:
         from idleonwikibot.core.export.images import export_images, from_store
 
         assets = [
-            {"id": "assets/data/Copper.png", "kind": "IMAGE", "hash": "aa"},
-            {"id": "assets/data/Copper_x1.png", "kind": "IMAGE", "hash": "aa"},
+            asset_record({"id": "assets/data/Copper.png", "kind": "IMAGE", "hash": "aa"}),
+            asset_record({"id": "assets/data/Copper_x1.png", "kind": "IMAGE", "hash": "aa"}),
         ]
-        ids = {str(row["id"]): "aa" for row in assets}
+        ids = {row.id: "aa" for row in assets}
         result = export_images(
             assets, {}, from_store(ids, lambda _d, _s: _PNG), tmp_path
         )

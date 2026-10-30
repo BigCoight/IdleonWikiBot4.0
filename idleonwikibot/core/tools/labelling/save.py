@@ -32,7 +32,7 @@ from idleonwikibot.core.tools.labelling.labels import (
 )
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import by_name
 
 NAMES = PACKAGE_ROOT / "overrides" / "names"
@@ -198,7 +198,7 @@ def plan_existing(
     return plan
 
 
-def _repository_class(labels: TableLabels) -> type[Repository[Any]]:
+def _repository_class(labels: TableLabels) -> type[AnyRepository]:
     return by_name(labels.repository)
 
 

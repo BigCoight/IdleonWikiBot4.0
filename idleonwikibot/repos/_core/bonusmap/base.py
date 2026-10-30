@@ -7,10 +7,10 @@ the difference between fixing a bug here and fixing it three times.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models._core.bonus_map import BonusMap
+from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import value_of
 
 
 class BonusMapRepo(Repository[BonusMap]):
@@ -23,11 +23,11 @@ class BonusMapRepo(Repository[BonusMap]):
     """
 
     def build(self) -> None:
-        rows: Any = self.section()
-        if not isinstance(rows, dict):
+        try:
+            rows = value_of(self.version, TextsByKey, self.sections[0]).values
+        except ValueError as error:
             self.version.problem(
-                f"{self.sections[0]} is a {type(rows).__name__}, not the "
-                f"id-to-bonus mapping this repository reads"
+                f"{self.sections[0]} is not the id-to-bonus mapping this repository reads: {error}"
             )
             return
 
@@ -35,9 +35,9 @@ class BonusMapRepo(Repository[BonusMap]):
         # carries: "10" sorts before "2" as text, which would publish the ordered
         # view in an order the game never uses.
         for identifier, bonus in sorted(self._numbered(rows)):
-            self.add(str(identifier), BonusMap(id=identifier, bonus=str(bonus)))
+            self.add(str(identifier), BonusMap(id=identifier, bonus=bonus))
 
-    def _numbered(self, rows: dict[str, Any]) -> list[tuple[int, Any]]:
+    def _numbered(self, rows: dict[str, str]) -> list[tuple[int, str]]:
         """The table's entries with their ids read as numbers.
 
         An id that is not a number is reported and left out: it is not a slot any

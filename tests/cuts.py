@@ -240,7 +240,7 @@ class CutVersion(Version):
             path = self.directory / f"{name}.json.gz"
             if not path.is_file():
                 raise SectionNotFound(name, self.version)
-            self._cache[name] = _read(path)
+            self._cache[name] = self._read_by_rules[name] = _read(path)
         return self._cache[name]
 
     def has_section(self, name: str) -> bool:

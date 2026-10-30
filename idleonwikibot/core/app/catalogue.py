@@ -22,11 +22,10 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import INDEX_FILE
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import folder_of
 from idleonwikibot.repos._core.published import OneRowFacts
 from idleonwikibot.repos._core.registry import all_repositories
@@ -87,7 +86,7 @@ def _relative(path: str | None) -> str | None:
         return None
 
 
-def _files_of(cls: type[Repository[Any]]) -> list[str]:
+def _files_of(cls: type[AnyRepository]) -> list[str]:
     found: list[str] = []
     modules = [cls.__module__]
     with contextlib.suppress(Exception):  # a repository with no resolvable model has no model file
@@ -100,7 +99,7 @@ def _files_of(cls: type[Repository[Any]]) -> list[str]:
     return found
 
 
-def _fields_of(cls: type[Repository[Any]]) -> list[Field]:
+def _fields_of(cls: type[AnyRepository]) -> list[Field]:
     try:
         model = cls.model_class()
     except Exception:  # noqa: BLE001 - see `_files_of`
@@ -111,7 +110,7 @@ def _fields_of(cls: type[Repository[Any]]) -> list[Field]:
     ]
 
 
-def _sections_of(cls: type[Repository[Any]]) -> list[str]:
+def _sections_of(cls: type[AnyRepository]) -> list[str]:
     if cls.section_prefix is not None:
         return [f"{cls.section_prefix}*"]
     return list(cls.sections)

@@ -31,6 +31,7 @@ from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.table_heads import first_row_line
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
@@ -195,7 +196,7 @@ class Laboratory(Subject):
     jewels = Table(
         "jewel_rows",
         key="name",
-        values={"effect_head": lambda rows: f"Effect (Base/{rows[0]['node_for_jewels']} Node)" if rows else ""},
+        values={"effect_head": first_row_line("Effect (Base/{node_for_jewels} Node)")},
     )
     chips = Table("chip_rows", key="name")
     board = Table("_no_rows", key="key", notes=False, values="board_values")

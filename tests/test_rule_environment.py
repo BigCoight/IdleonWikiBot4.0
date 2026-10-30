@@ -31,6 +31,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts._core.rules import RuleCalls, Rules
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRules
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
@@ -194,7 +195,13 @@ def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: Calla
     assert any("declare slot=" in one for one in version.problems_by_repository()[""])
 
 
-class ShopRow(Combined[CampEntry]):
+class ShopRowRow(CampEntry):
+    """A shop row with its price."""
+
+    cost: RulePrice | None = None
+
+
+class ShopRow(Combined[ShopRowRow]):
     """Each row with its price, the priced rule held whole as one column."""
 
     primary = ShopRowRepo

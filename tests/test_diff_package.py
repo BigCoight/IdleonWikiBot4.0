@@ -7,18 +7,20 @@ from idleonwikibot.core.diff.assets import diff_assets
 from idleonwikibot.core.diff.data import diff_keyed
 from idleonwikibot.core.diff.logic import diff_rules
 from idleonwikibot.core.diff.sections import diff_manifests
+from idleonwikibot.models._core.manifest import ExtractionManifest, ManifestSection
+from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 
 
-def _manifest(
-    extracted_as: str, names: list[str], sha256: str = ""
-) -> dict[str, object]:
-    return {
-        "extracted_as": extracted_as,
-        "sha256": sha256,
-        "sections": [
-            {"name": name, "status": "extracted", "entries": 1} for name in names
-        ],
-    }
+def _manifest(extracted_as: str, names: list[str], sha256: str = "") -> ExtractionManifest:
+    return ExtractionManifest(
+        extracted_as=extracted_as, total_definitions=len(names), candidates=len(names), extracted=len(names),
+        empty=0, failed=0, sha256=sha256, build_id=None,
+        sections=[_section(name, "extracted", 1) for name in names],
+    )
+
+
+def _section(name: str, status: str, entries: int, error: str | None = None) -> ManifestSection:
+    return ManifestSection(name=name, owner="", module=None, offset=0, status=status, entries=entries, error=error)
 
 
 def test_all_four_diffs_satisfy_the_protocol() -> None:
@@ -26,7 +28,7 @@ def test_all_four_diffs_satisfy_the_protocol() -> None:
     # that the objects happen to have a `render` method at runtime.
     comparisons: list[Comparison] = [
         diff_manifests(_manifest("1", ["A"]), _manifest("2", ["A", "B"])),
-        diff_assets([{"id": "a.png", "bytes": 1}], [{"id": "a.png", "bytes": 2}]),
+        diff_assets([_asset("a.png", 1)], [_asset("a.png", 2)]),
         diff_rules({"Fn.R": "return 1"}, {"Fn.R": "return 2"}),
         diff_keyed({"Misc/R": {"A": {"x": 1}}}, {"Misc/R": {"A": {"x": 2}}}),
     ]
@@ -98,8 +100,8 @@ def test_a_hash_is_never_reported_as_a_version() -> None:
     # the extraction was written into.
     manifest = _manifest("25daf0ee63c5", ["A"])
 
-    assert "version" not in manifest
-    assert manifest["extracted_as"] == "25daf0ee63c5"
+    assert "version" not in ExtractionManifest.model_fields
+    assert manifest.extracted_as == "25daf0ee63c5"
 
 
 def test_one_build_compared_against_itself_is_reported() -> None:
@@ -126,3 +128,7 @@ def test_two_different_builds_are_not_called_the_same_one() -> None:
     ).render()
 
     assert "against itself" not in text
+
+
+def _asset(identifier: str, size: int) -> AssetRecord:
+    return AssetRecord.from_entry({"id": identifier, "kind": "IMAGE", "bytes": size, "preload": False})

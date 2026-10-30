@@ -7,7 +7,11 @@ from typing import Any, ClassVar
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
-from idleonwikibot.facts.events.event_pet_gambles import EVENT_PET_GAMBLES
+from idleonwikibot.facts.events.event_pet_gambles import (
+    EVENT_PET_GAMBLES,
+    PetGamble,
+    WishGamble,
+)
 from idleonwikibot.models.events.event_pet_era import EventPetEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
@@ -34,7 +38,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
     history_root: ClassVar[Path | None] = None
 
     def build(self) -> None:
-        own = self.section(FACTS_SECTION).get(EVENT_PET_GAMBLES.name) or {}
+        own = self.version.fact_records().get(EVENT_PET_GAMBLES.name) or {}
         root = self.history_root or history.folder(EXPORTED_ROOT)
         builds = stored(self, history.EVENT_PETS, root, own)
         events = _events(root)
@@ -43,9 +47,10 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
             for first, last, day, screen in runs(screens):
                 if screen is None:
                     continue
-                self.add(f"{kind} {first}", EventPetEra.model_validate(
-                    {"kind": kind, "first": first, "last": last, "published": day, "event": events.get(first),
-                     kind: screen}))
+                self.add(f"{kind} {first}", EventPetEra(
+                    kind=kind, first=first, last=last, published=day, event=events.get(first),
+                    wish=WishGamble.from_entry(screen) if kind == "wish" else None,
+                    pet=PetGamble.from_entry(screen) if kind == "pet" else None))
 
 
 def _events(root: Path) -> dict[str, Any]:

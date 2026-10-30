@@ -145,6 +145,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Total` (`facts.shapes.inside`): The sum of the numbers ``hole`` reads (a list of them, or one): a count the code raises in several places, ``+ 1`` in one and ``+ 2`` in another reading 3
 - class `NotEmpty` (`facts.shapes.inside`): What ``hole`` reads, refused where none of its values holds anything (each a zero, an empty list or None): code that pays out, told from code beside it that pays nothing
 - class `After` (`facts.shapes.inside`): The code after this code in the function holding it, its nested functions included, as one block in the code's order (a block: a comma sequence would be matched by its last value), read by ``hole``: what the code goes on to do with a value it has just worked out (a count stored, then a monster created that many times)
+- `prototypes_of` (`facts.shapes.inside`): The tree's behaviour prototypes, worked out once per tree while a facts pass is remembering
 - class `InBlock` (`facts.shapes.join`): A part read on the body of ``_customBlock_<block>``, found from the whole bundle the fact is pointed at
 - class `InBranch` (`facts.shapes.join`): A part read on the branch ``key`` of ``_customBlock_<block>``: the expression it returns, or its statements where it runs more than a return
 - class `Join` (`facts.shapes.join`): Named parts, each read on the fact's node, as one record
@@ -302,7 +303,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `player_states` (`core.logic.run_rule`): Each term or block branch bound as the player's own state it names: ``{"FuelCap": "the station's fuel cap"}``
 - `term_name` (`core.logic.run_rule`): The minifier-proof name of the term ``node`` reads, or None
 - class `RuleRunner` (`core.logic.run_rule`): The data evaluator, with every term looked up in the caller's bindings
-- `parsed_expression` (`core.logic.run_rule`): A rule's return expression as a syntax node, with the tree that owns it
-- `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it
+- `parsed_expression` (`core.logic.run_rule`): A rule's return expression as a syntax node, with the tree that owns it; parsed once
+- `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it; parsed once
 - `exact_levels` (`core.logic.run_rule`): Every whole number ``expression`` tests the term ``level`` equal to
 - `run_rule` (`core.logic.run_rule`): What ``expression`` returns, with its inputs and terms bound

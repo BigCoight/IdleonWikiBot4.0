@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world_3.bubba.bubba_fills import BUBBA_FILLS
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.bubba.bubba_fills import BubbaFills
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 
@@ -30,6 +31,7 @@ class BubbaFillsRepo(Repository[BubbaFills]):
     """
 
     sections = ("Spelunky",)
+    smoke_meat = OptionalValue(Texts, "Spelunky", entry=SMOKE_MEAT)
     columns_from = "_customblocks"
     place = Place("Bubba", plumbing=True)
 
@@ -37,8 +39,8 @@ class BubbaFillsRepo(Repository[BubbaFills]):
         found = self.fact(BUBBA_FILLS)
         if found is None:
             return
-        spelunky = self.section("Spelunky")
-        multipliers = spelunky[SMOKE_MEAT] if len(spelunky) > SMOKE_MEAT else []
+        held = self.smoke_meat
+        multipliers = held.values if held is not None else []
         if not multipliers:
             self.version.problem(
                 f"Spelunky has no entry {SMOKE_MEAT}; no smoke-meat multipliers"
@@ -46,7 +48,10 @@ class BubbaFillsRepo(Repository[BubbaFills]):
         self.add(
             ONLY,
             BubbaFills(
-                **as_record(found),
+                pats_cap=found.pats_cap,
+                happiness_most=found.happiness_most,
+                happiness_half=found.happiness_half,
+                discounts=found.discounts,
                 smoke_meat_multipliers=[float(one) for one in multipliers],
             ),
         )

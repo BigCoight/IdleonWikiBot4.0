@@ -24,17 +24,21 @@ from dataclasses import dataclass, field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
-    behaviour_prototypes,
     enclosing_behaviour,
     place_of,
 )
-from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.guards import BOUNDARIES, guards
 from idleonwikibot.core.logic.canonical import text
 from idleonwikibot.facts.shapes.dispatch import dispatch_key
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
-from idleonwikibot.facts.shapes.inside import guard_values, in_bundle, laid_out
+from idleonwikibot.facts.shapes.inside import (
+    guard_values,
+    in_bundle,
+    laid_out,
+    prototypes_of,
+)
 from idleonwikibot.facts.shapes.pattern import holes_in, pattern
 from idleonwikibot.facts.shapes.pieces import (
     Found,
@@ -183,7 +187,7 @@ class Collect:
             found = {span: one for span, one in tested.items() if one is not None}
         listed = [found[span] for span in sorted(found)]
         prototypes = (
-            remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
+            prototypes_of(root, source)
             if isinstance(self.by, Behaviour | Method) else {}
         )
         if self.keyed:

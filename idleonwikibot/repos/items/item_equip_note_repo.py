@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.models.items.item_equip_note import ItemEquipNote
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -21,17 +21,10 @@ class ItemEquipNoteRepo(Repository[ItemEquipNote]):
     after a monster on data that looks perfectly well behaved.
     """
 
-    sections = ("ItemEquipDesc",)
+    notes = Value(TextsByKey, "ItemEquipDesc")
     place = Place("Items")
     names_from = NameSource.ITEM
 
     def build(self) -> None:
-        rows: Any = self.section()
-        if not isinstance(rows, dict):
-            self.version.problem(
-                f"ItemEquipDesc is a {type(rows).__name__}, not the item-to-text "
-                f"mapping this repository reads"
-            )
-            return
-        for item, note in rows.items():
-            self.add(str(item), ItemEquipNote(item=str(item), note=str(note)))
+        for item, note in self.notes.values.items():
+            self.add(item, ItemEquipNote(item=item, note=note))

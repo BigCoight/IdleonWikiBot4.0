@@ -27,6 +27,7 @@ from typing import Any
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table_heads import numbered_heads
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
@@ -135,8 +136,7 @@ class WeeklyBattles(Subject):
         "trophy_rows",
         key="key",
         notes=False,
-        values={"d_heads": lambda rows: [_place(at) for at in range(1, len(rows[0]["pays"]) + 1)]
-                            if rows else [], "footer": "cloud_line"},
+        values={"d_heads": numbered_heads("pays", named=_place), "footer": "cloud_line"},
     )
     items = Table("item_rows", key="name")
     bosses = Table("boss_list", key="name", notes=False)

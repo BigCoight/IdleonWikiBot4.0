@@ -22,7 +22,7 @@ class BreedingInfiniteTerritory(Model):
     #: The ids of the enemies the wave spawns, in slot order.
     enemies: list[str] = []
     #: Unread: nothing in the game reads column 20, which is `0` in all 50 rows.
-    unread_column_20: Numeric = column(20, asked=True)
+    unread_column_20: Numeric = column(20)
     #: The wave's enemies' health summed as the arena fights them, for cycle
     #: 0, 1, 2 and 3 of the fifty waves; empty for a build with no rule for it.
     hp_by_cycle: list[Numeric] = []

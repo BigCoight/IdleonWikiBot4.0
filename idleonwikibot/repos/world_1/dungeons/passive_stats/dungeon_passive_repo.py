@@ -5,11 +5,13 @@ from __future__ import annotations
 from idleonwikibot.facts.world_1.dungeons.passive_stats.dungeon_passive_caps import (
     DUNGEON_PASSIVE_CAPS,
 )
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.passive_stats.dungeon_passive import (
     DungeonPassive,
     DungeonPassiveSet,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: The two sections, and what each one's passives are offered by. The order is
@@ -35,7 +37,8 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
     game buys a passive level only under it.
     """
 
-    sections = PASSIVE_SECTIONS
+    first = Section(Texts, PASSIVE_SECTIONS[0])
+    second = Section(Texts, PASSIVE_SECTIONS[1])
     place = Place("Dungeons", "Passive Stats")
 
     def build(self) -> None:
@@ -49,14 +52,14 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
         caps = found.root if found is not None else {}
         for index, source in enumerate(SOURCES):
             passives = []
-            for position, row in enumerate(self.section(PASSIVE_SECTIONS[index])):
+            for position, entry in (self.first, self.second)[index].items():
+                row = entry.values
                 try:
                     # `@` is the game's line break inside a name -- `Max@HP` is
                     # one bonus shown on two lines, not two words joined by a
                     # symbol. Done here rather than in `DisplayText`, which every
                     # model shares and where `@` is a real character in several.
-                    passive = DungeonPassive.from_row([str(row[0]).replace("@", " "), *row[1:]])
-                    passive.position = position
+                    passive = DungeonPassive.from_row([row[0].replace("@", " "), *row[1:]], position=position)
                     passives.append(passive)
                 except ValueError as error:
                     self.version.problem(

@@ -18,7 +18,7 @@ class DartsStreakFacts(Repository[DartsStreak]):
             return
         for one in found.streak:
             try:
-                row = DartsStreak.model_validate(one)
+                row = DartsStreak.from_record(one)
             except ValueError as error:
                 self.version.problem(f"{type(self).__name__}: every {one.every}: {error}")
                 continue

@@ -7,7 +7,12 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.override_row import OverrideFile
+from idleonwikibot.models.overrides.sprites.sprite_groups import SpriteGroupsFile
+from idleonwikibot.models.overrides.tables.drop_inserts import DropInsertsFile
+from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
 from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_sets import card_set_repo
 from idleonwikibot.repos.cards.card_sets.card_set_repo import CardSetRepo
@@ -140,19 +145,28 @@ def test_a_name_the_build_lacks_is_reported(extracted: Callable[[str], Version])
 
     from idleonwikibot.core.wiki import override_claims
 
-    real = overrides.load
-    fake = {"insert": [{"table": "DropTable1", "item": "NoSuchItem"}]}
-    with mock.patch.object(override_claims, "load", lambda n: fake if n == "drop_inserts" else real(n)):
+    real = override_file
+    fake = DropInsertsFile.of({"bundle": "", "insert": [{"table": "DropTable1", "item": "NoSuchItem", "chance": 1,
+                                                         "quantity": 1, "evidence": "invented"}]})
+
+    def read[F: OverrideFile](model: type[F]) -> F:
+        return fake if isinstance(fake, model) else real(model)
+
+    with mock.patch.object(override_claims, "override_file", read):
         assert any("NoSuchItem" in one for one in override_claims.table_claims(extracted("1.23")))
 
 
 def test_a_monster_the_build_lacks_is_reported(cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
     from idleonwikibot.core.wiki import override_claims
 
-    real = overrides.load
-    invented = {"enemy_pages": {"page": [{"monster": "notAMonster", "title": "Nothing"}]},
-                "sprite_groups": {"group": [{"name": "None", "monsters": ["alsoNotAMonster"]}]}}
-    monkeypatch.setattr(override_claims, "load", lambda stem: invented.get(stem) or real(stem))
+    real = override_file
+    invented: list[OverrideFile] = [EnemyPagesFile.of({"page": [{"monster": "notAMonster", "title": "Nothing"}]}),
+                                    SpriteGroupsFile.of({"group": [{"name": "None", "monsters": ["alsoNotAMonster"]}]})]
+
+    def read[F: OverrideFile](model: type[F]) -> F:
+        return next((one for one in invented if isinstance(one, model)), None) or real(model)
+
+    monkeypatch.setattr(override_claims, "override_file", read)
     found = override_claims.table_claims(cut())
     assert "enemy_pages: notAMonster is not a monster of the build" in found
     assert "sprite_groups: alsoNotAMonster is not a monster of the build" in found

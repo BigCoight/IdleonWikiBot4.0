@@ -123,12 +123,11 @@ def repository_source(labels: TableLabels) -> str:
         imports.append("from idleonwikibot.repos._core.never_shown import NeverShown")
     body = [
         f"class {labels.repository}(Repository[{labels.name}]):",
-        f'    sections = ("{labels.section}",)',
+        *([] if made.declares else [f'    sections = ("{labels.section}",)']),
         f'    place = Place("{labels.system}")',
         *made.attributes,
         *never_shown_block(labels),
-        "",
-        *made.method,
+        *(["", *made.method] if made.method else []),
     ]
     constants = "\n".join(made.constants) + "\n\n\n" if made.constants else ""
     return (

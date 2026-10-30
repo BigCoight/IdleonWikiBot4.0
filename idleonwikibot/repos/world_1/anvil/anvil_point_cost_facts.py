@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_1.anvil.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world_1.anvil.anvil_rules import ANVIL_RULES
+from idleonwikibot.models._core.plain_values import whole_or_none
 from idleonwikibot.models.world_1.anvil.anvil_point_cost import AnvilPointCost
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -39,15 +40,13 @@ class AnvilPointCostFacts(Repository[AnvilPointCost]):
                 total = None if rules is None or end is None else round(
                     sum(_cost(rules[COST], bought) for bought in range(int(start), int(end)))
                 )
-                cost = AnvilPointCost.model_validate(
-                    {
-                        "index": index,
-                        "bought_from": start,
-                        "bought_below": step.below,
-                        "item": step.value,
-                        "last_point": end,
-                        "total": total,
-                    }
+                cost = AnvilPointCost(
+                    index=index,
+                    bought_from=start,
+                    bought_below=whole_or_none(step.below),
+                    item=step.value,
+                    last_point=whole_or_none(end),
+                    total=total,
                 )
             except (RuleRefused, ValueError) as error:
                 self.refused(f"{ANVIL_POINT_COSTS.name} step {index}", error)

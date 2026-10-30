@@ -8,6 +8,7 @@ from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEG
 from idleonwikibot.models.account.pets.companion import Companion
 from idleonwikibot.models.account.pets.companion_pool import CompanionPool
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.pets.companion_bundle_repo import CompanionBundleRepo
@@ -34,7 +35,7 @@ class CompanionRepo(Repository[Companion]):
     because the two rows join to different pools and only one of them can.
     """
 
-    sections = ("CompanionDB",)
+    rows = Section(Companion, "CompanionDB")
     columns_from = "CompanionDB"
     place = Place("Pets")
     names_from = NameSource.MONSTER
@@ -44,12 +45,7 @@ class CompanionRepo(Repository[Companion]):
     odds: CompanionOddsFacts
 
     def build(self) -> None:
-        for index, raw in enumerate(self.section()):
-            try:
-                row = Companion.from_row(raw)
-            except ValueError as error:
-                self.version.problem(f"CompanionDB row {index}: {error}")
-                continue
+        for index, row in self.rows.items():
             if self.contains(str(row.id)):
                 self.version.problem(
                     f"CompanionDB row {index} repeats the name {row.id!r}; the "

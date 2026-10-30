@@ -30,7 +30,7 @@ from idleonwikibot.core.store.fingerprint import (
     digest_json,
     digest_text,
 )
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.version import Version
 
 #: Raised when what an entry holds, or how its key is made, changes.
@@ -52,7 +52,7 @@ class ExportCache:
         root: Path,
         version: Version,
         typescript: bool,
-        classes: dict[str, type[Repository[Any]]],
+        classes: dict[str, type[AnyRepository]],
     ) -> None:
         self.root = root
         self.version = version
@@ -84,11 +84,7 @@ class ExportCache:
 
     def _fact_digest(self, fact: str) -> str:
         if self._facts is None:
-            self._facts = (
-                self.version.section(FACTS_SECTION)
-                if self.version.has_section(FACTS_SECTION)
-                else {}
-            )
+            self._facts = self.version.fact_records()
         record = self._facts.get(fact) if isinstance(self._facts, dict) else None
         return "absent" if record is None else digest_json(record)
 

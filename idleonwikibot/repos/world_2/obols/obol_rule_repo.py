@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import real, whole
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.obols.obol_rules import OBOL_RULES
@@ -60,7 +61,7 @@ class ObolRuleRepo(Repository[ObolRule]):
             }
 
         def run(key: str, **extra: Any) -> float:
-            return float(run_rule(rules[key], ("t",), (item,), {**base, **extra}))
+            return real(run_rule(rules[key], ("t",), (item,), {**base, **extra}))
 
         return ObolRule(
             item=item,
@@ -69,8 +70,8 @@ class ObolRuleRepo(Repository[ObolRule]):
             loss_chance=_chance(run("loss_low"), run("loss_high")),
             fragment_cost=int(run("fragment_cost")),
             coin_cost=run("coin_cost"),
-            fragments=int(run_rule(rules["fragments"], bindings=earned(False))),
-            fragments_with_achievement=int(run_rule(rules["fragments"], bindings=earned(True))),
+            fragments=whole(run_rule(rules["fragments"], bindings=earned(False))),
+            fragments_with_achievement=whole(run_rule(rules["fragments"], bindings=earned(True))),
         )
 
 

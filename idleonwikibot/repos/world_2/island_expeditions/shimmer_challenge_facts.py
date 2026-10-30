@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.arithmetic import whole
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_2.island_expeditions.island_expeditions import (
@@ -65,5 +67,5 @@ class ShimmerChallengeFacts(Repository[ShimmerChallenge]):
 
 
 def _shimmers(rule: str, thresholds: list[Any], index: int, score: float) -> int:
-    actor = {"_GenINFO": {"20": thresholds, "21": index}}
-    return int(run_rule(rule, bindings={"this": actor, "OptionsListAccount": {181: score}}))
+    actor: dict[str, Evaluated] = {"_GenINFO": {"20": thresholds, "21": index}}
+    return whole(run_rule(rule, bindings={"this": actor, "OptionsListAccount": {181: score}}))

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Figures
 from idleonwikibot.models.world_3.trapping.trap_box import TrapBox, TrapBoxTime
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_3.trapping import EXPERIENCE, SHINY
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -28,14 +30,16 @@ class TrappingTrapBoxRepo(Repository[TrapBox]):
     something to file each set under, not because the game uses them.
     """
 
-    sections = ("TrapBoxInfo",)
+    boxes = GroupedSection(Figures, "TrapBoxInfo")
     place = Place("Trapping")
     names_from = NameSource.ITEM
 
     def build(self) -> None:
-        for index, rows in enumerate(self.section(), start=1):
+        for box in self.boxes:
+            index = box.position + 1
             times = []
-            for position, row in enumerate(rows):
+            for position, entry in box.rows.items():
+                row = entry.values
                 if len(row) != KIND + 1:
                     self.version.problem(
                         f"TrapBoxInfo[{index - 1}][{position}] has {len(row)} "
@@ -50,9 +54,8 @@ class TrappingTrapBoxRepo(Repository[TrapBox]):
                     )
                     continue
                 times.append(
-                    TrapBoxTime(
-                        time=row[TIME],
-                        qty_x=row[QTY],
+                    TrapBoxTime.from_row(
+                        row,
                         exp_x=row[MULTIPLIER] if kind == EXPERIENCE else 0,
                         shiny_x=row[MULTIPLIER] if kind == SHINY else 0,
                     )

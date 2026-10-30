@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_6.farming.land_ranks.farming_rules import FARMING_RULES
+from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_6.farming.land_ranks.farming_land_rank_upgrade import (
     FarmingLandRankUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -27,21 +29,19 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
     is reported and left out rather than published with a field missing.
     """
 
-    sections = ("NinjaInfo",)
+    upgrade_lists = Entries(Texts, "NinjaInfo", NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED)
     place = Place("Farming", "Land Ranks")
     facts_optional = True
 
     def build(self) -> None:
-        section = self.section()
-        if len(section) <= RANKS_REQUIRED:
+        found = self.upgrade_lists
+        if found is None:
             self.version.problem(
-                f"NinjaInfo has {len(section)} entries; the land rank upgrades were "
+                f"NinjaInfo has no entry {RANKS_REQUIRED}; the land rank upgrades were "
                 f"at {NAMES}-{RANKS_REQUIRED}. The array's layout may have changed."
             )
             return
-        names, descriptions, values, ranks = (
-            section[entry] for entry in (NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED)
-        )
+        names, descriptions, values, ranks = (one.values for one in found)
         rules = self.fact(FARMING_RULES)
         for index, name in enumerate(names):
             curved = rules is not None and index not in rules.linear
@@ -50,8 +50,8 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
                     index=index,
                     name=name,
                     description=descriptions[index],
-                    value=values[index],
-                    rank_required=ranks[index],
+                    value=number_of(values[index]),
+                    rank_required=whole_of(ranks[index]),
                     curve_most=rules.curve_most if curved and rules else None,
                     curve_half=rules.curve_half if curved and rules else None,
                 )

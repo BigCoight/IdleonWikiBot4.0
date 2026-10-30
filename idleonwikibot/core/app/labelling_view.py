@@ -39,7 +39,7 @@ from idleonwikibot.core.tools.labelling.labels import (
 )
 from idleonwikibot.core.tools.labelling.render import model_source
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import all_repositories, by_name
 
 #: How many of a section's rows the page shows as a table.
@@ -272,7 +272,7 @@ def _plan(
     analysed = section_evidence(roots, label, wanted.section, wanted.shape, rows)
     found = {one.index: one for one in analysed.columns}
     if payload.get("mode") == "existing":
-        repo: type[Repository[Any]] = by_name(wanted.repository)
+        repo: type[AnyRepository] = by_name(wanted.repository)
         return wanted, save.plan_existing(open_repository(repo), wanted, found), rows
     return wanted, save.plan_new(wanted, data, found), rows
 

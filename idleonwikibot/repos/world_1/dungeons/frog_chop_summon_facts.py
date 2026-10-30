@@ -25,7 +25,7 @@ class FrogChopSummonFacts(Repository[FrogChopSummon]):
             return
         for chop in found.chops:
             try:
-                row = FrogChopSummon.model_validate(chop)
+                row = FrogChopSummon.from_record(chop)
             except ValueError as error:
                 self.version.problem(f"{FROG_CAULDRON.name} chop {chop.stage}: {error}")
                 continue

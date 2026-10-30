@@ -47,7 +47,7 @@ def _hiding_models() -> list[type[Model]]:
             continue
         seen.add(model)
         queue.extend(_held_models(model).values())
-    return sorted((one for one in seen if one.meta("hide", ())), key=lambda one: one.__name__)
+    return sorted((one for one in seen if one.meta_options.hide), key=lambda one: one.__name__)
 
 
 def _source(**fields: Any) -> ItemSource:
@@ -95,12 +95,12 @@ def test_a_hidden_field_is_still_exported(model: type[Model]) -> None:
     # in the changelog but not the exports"; a field dropped from `model_dump`
     # would break every consumer reading the JSON, silently and one release
     # later.
-    hidden = tuple(model.meta("hide", ()) or ())
+    hidden = model.meta_options.hide
     assert hidden, f"{model.__name__} hides nothing, so this asserts nothing"
     # Read off the schema rather than a dump, because the models differ in what
     # they need to be built at all and the claim is about every one of them:
-    # the field is still declared, still aliased, still written.
-    exported = model.model_json_schema(by_alias=True)["properties"]
+    # the field is still declared, still aliased, still written (the schema of what is written, not read).
+    exported = model.model_json_schema(by_alias=True, mode="serialization")["properties"]
     for name in hidden:
         key = model.model_fields[name].alias or name
         assert key in exported, f"{model.__name__}.{name} is hidden and unexported"
@@ -605,7 +605,7 @@ def test_a_list_the_model_says_is_one_value_writes_one_value() -> None:
     # number on the page that means nothing.
     from idleonwikibot.models.enemies.monster import Monster
 
-    assert Monster.meta("first_only") == ("damages",)
+    assert Monster.meta_options.first_only == ("damages",)
     style = style_of_model(Monster, "Monster")
     assert "damages" in style.first_only
 
@@ -828,7 +828,7 @@ def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
     # news. Still exported; just not published as a change.
     from idleonwikibot.models.npcs.npc import Npc
 
-    assert "derived_maps" in Npc.meta("hide", ())
+    assert "derived_maps" in Npc.meta_options.hide
 
 
 # ----------------------------------------------------------------------

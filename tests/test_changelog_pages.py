@@ -143,8 +143,8 @@ class _Numbered(Model):
 
 
 def test_a_model_may_rename_a_field_and_leave_one_out() -> None:
-    assert _Labelled.meta("labels") == {"cost": "Price"}
-    assert _Labelled.meta("hide") == ("internal",)
+    assert _Labelled.meta_options.labels == {"cost": "Price"}
+    assert _Labelled.meta_options.hide == ("internal",)
 
 
 def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:

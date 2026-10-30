@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import FactNotFound, remembered
+from idleonwikibot.core.extract.facts import FactNotFound, Memo
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.core.logic.canonical import unquoted as string_value
@@ -239,9 +239,13 @@ def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
     return [canonical_of(unique[span]) for span in sorted(outer)]
 
 
+#: Each node's canonical tree, by its span.
+_CANONS: Memo[Canon] = Memo()
+
+
 def canonical_of(node: Node) -> Canon:
     """``node``'s canonical tree, built once per facts pass."""
-    return remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))
+    return _CANONS.remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))
 
 
 def read_wanted(wanted: tuple[str, Mapping[str, HoleType]], node: Node | Canon) -> dict[str, Json] | None:

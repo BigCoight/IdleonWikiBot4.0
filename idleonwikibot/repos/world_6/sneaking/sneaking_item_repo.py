@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.facts.world_6.sneaking.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.sneaking.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.world_6.sneaking.sneaking_item import (
     FOR_KIND,
@@ -14,6 +13,7 @@ from idleonwikibot.models.world_6.sneaking.sneaking_item import (
     SneakingItem,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
@@ -39,21 +39,15 @@ class SneakingItemRepo(Repository[SneakingItem]):
     another kind's columns produces a row that validates and is wrong.
     """
 
-    sections = ("NjEQ",)
+    equipment = KeyedSection(Texts, "NjEQ")
     columns_from = "NjEQ"
     place = Place("Sneaking")
 
     def build(self) -> None:
-        rows: Any = self.section()
-        if not isinstance(rows, dict):
-            self.version.problem(
-                f"NjEQ is a {type(rows).__name__}, not the id-to-row mapping "
-                f"this repository reads"
-            )
-            return
+        rows = self.equipment
         bonuses = self._gemstone_bonuses()
         for key, raw in rows.items():
-            row = list(raw)
+            row: list[str | None] = list(raw.values)
             if len(row) == SHORT_ROW:
                 row.append(None)
             kind = self._kind_of(str(key), row)
@@ -85,7 +79,7 @@ class SneakingItemRepo(Repository[SneakingItem]):
         found = listed(self, GEMSTONE_BONUSES) or []
         return {f"NjGem{number}": text for number, text in enumerate(found)}
 
-    def _kind_of(self, key: str, row: list[Any]) -> NinjaItemKind | None:
+    def _kind_of(self, key: str, row: list[str | None]) -> NinjaItemKind | None:
         """The row's kind, or nothing with a problem recorded."""
         try:
             return KINDS[int(str(row[0]))]

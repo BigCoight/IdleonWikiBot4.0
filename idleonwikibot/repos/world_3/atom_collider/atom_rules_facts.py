@@ -24,7 +24,7 @@ class AtomRulesFacts(Repository[AtomRules]):
             return
         self.add(ONLY, AtomRules(
             available=fact.available,
-            opens=[AtomRuleSource.model_validate(one) for one in fact.opens],
+            opens=[AtomRuleSource.from_record(one) for one in fact.opens],
             max_base=fact.max_level.base,
-            max_sources=[AtomRuleSource.model_validate(one) for one in fact.max_level.sources],
+            max_sources=[AtomRuleSource.from_record(one) for one in fact.max_level.sources],
         ))

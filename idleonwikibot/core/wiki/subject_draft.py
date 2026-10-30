@@ -40,7 +40,7 @@ from idleonwikibot.core.wiki.draft_schema import KINDS, TABLE, Option, options_o
 from idleonwikibot.core.wiki.part import Field, Noted, Part
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core import registry
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 @dataclass
@@ -60,7 +60,7 @@ class ColumnDraft:
                    dict(data.get("options") or {}), str(data.get("sample") or ""))
 
     def as_json(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"kind": self.kind, "head": self.head, "field": self.field}
+        out: dict[str, object] = {"kind": self.kind, "head": self.head, "field": self.field}
         if self.options:
             out["options"] = self.options
         if self.sample:
@@ -123,7 +123,7 @@ class SubjectDraft:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(self.as_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    def repositories(self) -> list[type[Repository[Any]]]:
+    def repositories(self) -> list[type[AnyRepository]]:
         """Each table's repository, by name.
 
         Raises:

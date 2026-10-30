@@ -45,11 +45,13 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.models._core.plain_values import Figures
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
     TalentBooks,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.drop_tables import DropTableReads
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
@@ -95,7 +97,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_win_bonus_repo import (
 class TalentBookRepo(TalentBookSources, TalentBookCodeBooks, TalentBookLevels, DropTableReads, Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
-    sections = ("TalentOrder",)
+    talent_order = Value(Figures, "TalentOrder")
     place = Place("Talent Book Library")
     facts_optional = True
 
@@ -120,7 +122,7 @@ class TalentBookRepo(TalentBookSources, TalentBookCodeBooks, TalentBookLevels, D
 
     def build(self) -> None:
         names = {int(one.id): str(one.name) for one in self.talents.as_list}
-        self._order = [int(one) for one in self.section("TalentOrder")]
+        self._order = [int(one) for one in self.talent_order.values]
         found: dict[int, list[TalentBook]] = defaultdict(list)
         self._drops(found)
         self._drop_tables(found)

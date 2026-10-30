@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import FACTS_SECTION, as_record
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
-from idleonwikibot.models.events.running_event import RunningEvent
+from idleonwikibot.models.events.running_event import (
+    EventEpoch,
+    EventJackpotPityStart,
+    RunningEvent,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -24,14 +28,12 @@ class RunningEventFacts(Repository[RunningEvent]):
         names = self.fact(EVENT_NAMES)
         pity = self.fact(JACKPOT_PITY)
         try:
-            row = RunningEvent.model_validate(
-                {
-                    "server_keys": status.server_keys if status else [],
-                    "epochs": [as_record(one) for one in status.epochs] if status else [],
-                    "names": dict(names.names) if names else {},
-                    "pity_starts": [as_record(one) for one in pity.starts] if pity else [],
-                    "pity_counts_down_in": pity.counts_down_in if pity else [],
-                }
+            row = RunningEvent(
+                epochs=EventEpoch.from_records(status.epochs) if status else [],
+                names=dict(names.names) if names else {},
+                pity_starts=EventJackpotPityStart.from_records(pity.starts) if pity else [],
+                server_keys=status.server_keys if status else [],
+                pity_counts_down_in=pity.counts_down_in if pity else [],
             )
         except ValueError as error:
             self.version.problem(f"{type(self).__name__}: {error}")

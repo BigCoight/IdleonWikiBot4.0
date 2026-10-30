@@ -19,7 +19,6 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import (
     NoPictures,
     Pictures,
@@ -77,7 +76,7 @@ def run(args: argparse.Namespace) -> int:
         result = export_version_images(
             Pictures(archive, ImageCache(), pak, manifest),
             version.entry,
-            version.read(Artefact.ASSETS),
+            version.assets(),
             version.asset_names(),
             args.exported_root / args.version,
             entry_categories=version.asset_categories(),

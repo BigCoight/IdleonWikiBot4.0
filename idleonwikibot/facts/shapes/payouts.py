@@ -14,7 +14,6 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     account_slot,
-    behaviour_prototypes,
     literal,
     matches,
     place_of,
@@ -23,11 +22,10 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.code_reads import raises
 from idleonwikibot.core.extract.code_shapes import operator_of
-from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused
-from idleonwikibot.facts.shapes.inside import Around
+from idleonwikibot.facts.shapes.inside import Around, prototypes_of
 
 #: Every call of a block, with its first two arguments.
 CALLED = (
@@ -80,7 +78,7 @@ class CodePlace(Around):
     (:func:`core.extract.code_literals.place_of`)."""
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> str:
-        prototypes = remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
+        prototypes = prototypes_of(root, source)
         return place_of(prototypes, syntax_of(node, root), source)
 
     def describe(self) -> str:

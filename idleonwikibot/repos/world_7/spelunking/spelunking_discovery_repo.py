@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_7.spelunking.discovery import SpelunkingDiscovery
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
 
 
@@ -15,17 +16,11 @@ class SpelunkingDiscoveryRepo(Repository[SpelunkingDiscovery]):
     rather than being left implicit in the export's ordering.
     """
 
-    sections = ("SpelunkRocks",)
+    tunnels = GroupedSection(SpelunkingDiscovery, "SpelunkRocks", group="tunnel")
     place = Place("Spelunking")
 
     def build(self) -> None:
-        for tunnel, rows in enumerate(self.section()):
-            for position, row in enumerate(rows):
-                try:
-                    rock = SpelunkingDiscovery.from_row(row, tunnel=tunnel)
-                except ValueError as error:
-                    self.version.problem(
-                        f"SpelunkRocks[{tunnel}] row {position}: {error}"
-                    )
-                    continue
+        for tunnel in self.tunnels:
+            for rock in tunnel.rows.values():
                 self.add(str(rock.name), rock)
+

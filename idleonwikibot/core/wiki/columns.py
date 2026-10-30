@@ -23,8 +23,10 @@ from idleonwikibot.core.wiki.part import (
     Reader,
     RowFields,
     UnknownField,
+    entries_of,
     entry_reader,
     named_in,
+    records_of,
     said,
 )
 
@@ -309,16 +311,14 @@ class List(Part):
         self.each = each
 
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
-        entries = self.value(row) if self.value is not None else read(row, self.field or "")
-        published = []
-        for entry in entries or []:
-            if not reads_fields(self.each):
-                published.append(self.each.prepare(entry))
-                continue
+        name = self.field or ""
+        entries = self.value(row) if self.value is not None else read(row, name)
+        published = [] if reads_fields(self.each) else [self.each.prepare(one) for one in entries_of(entries, name)]
+        for entry in records_of(entries, name) if reads_fields(self.each) else []:
             record: dict[str, Any] = {}
             self.each.publish(entry_reader, entry, record)
             published.append(_entry(self.each, record))
-        into[self.field or ""] = published
+        into[name] = published
         # The list's own options read per row (its sep, its before) are the row's,
         # not an entry's.
         self.publish_fields(read, row, into)
@@ -415,17 +415,18 @@ class Spread(Part):
         self.heads, self.head_of, self.each = heads, head, each
 
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
-        found = self.value(row) if self.value is not None else read(row, self.field or "")
+        name = self.field or ""
+        found = self.value(row) if self.value is not None else read(row, name)
         if reads_fields(self.each):
             # An entry that is a record is drawn as a row of its own.
             records = []
-            for entry in found or []:
+            for entry in records_of(found, name):
                 record: dict[str, Any] = {}
                 self.each.publish(entry_reader, entry, record)
                 records.append(_entry(self.each, record))
-            into[self.field or ""] = records
+            into[name] = records
         else:
-            into[self.field or ""] = [self.each.prepare(one) for one in found or []]
+            into[name] = [self.each.prepare(one) for one in entries_of(found, name)]
             # Each entry is drawn with the row's options (a unit after it).
             self.each.publish_fields(read, row, into)
         self.publish_fields(read, row, into)
@@ -434,7 +435,7 @@ class Spread(Part):
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         out = super().declaration(read, rows)
         if isinstance(self.heads, str):
-            listed = list(read(rows[0], self.heads) or []) if rows else []
+            listed = entries_of(read(rows[0], self.heads), self.heads) if rows else []
         elif callable(self.heads):
             listed = list(self.heads(rows))
         else:

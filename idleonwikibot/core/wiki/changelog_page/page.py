@@ -14,7 +14,6 @@ from idleonwikibot.core.diff.data import ExportDiff
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.changelog_page.rows import system
@@ -215,8 +214,8 @@ def problems_of(version: ArchivedVersion) -> dict[str, list[str]] | None:
 def row_counts(version: ArchivedVersion) -> dict[str, int]:
     """Each repository's row count in a capture, by class name."""
     return {
-        key.rpartition("/")[2]: len(rows) if isinstance(rows, (dict, list)) else 0
-        for key, rows in version.read(Artefact.DATA).items()
+        key.rpartition("/")[2]: len(rows)
+        for key, rows in version.data().values.items()
     }
 
 

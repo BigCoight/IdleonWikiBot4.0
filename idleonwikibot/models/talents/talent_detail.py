@@ -39,7 +39,7 @@ class TalentDetail(BonusCurved):
     #: `Fist Of Rage` and the wiki writes `Fist of Rage`; the template makes a
     #: filename out of this, so the two are different images. The repository
     #: title-cases and then corrects from
-    #: `overrides/tables/talent_names.toml`, and the field must not re-derive
+    #: `overrides/wiki/talent_names.toml`, and the field must not re-derive
     #: it -- a validator that title-cased here would undo every correction.
     name: str
     description: DisplayText = ""

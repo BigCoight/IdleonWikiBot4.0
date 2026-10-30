@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.plumbing.game_lists.game_attribute import (
     GameAttribute,
     GameAttributeEntry,
 )
+from idleonwikibot.models.plumbing.game_lists.game_list_records import (
+    GameAttributeRecord,
+    MapElementRecord,
+)
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 
 #: How a map's pairs arrive from the container, and the two fields each carries.
@@ -28,52 +31,48 @@ class GameAttributeRepo(Repository[GameAttribute]):
     nothing inside any of them.
     """
 
-    sections = ("_gameattributes",)
+    attributes = Section(GameAttributeRecord, "_gameattributes")
     place = Place("Game Lists")
 
     def build(self) -> None:
-        for row in self.section("_gameattributes"):
-            self.add(str(row["key"]), _attribute(row))
+        for row in self.attributes.values():
+            self.add(row.key, _attribute(row))
 
 
-def _attribute(row: dict[str, Any]) -> GameAttribute:
-    starts = row.get("starts")
+def _attribute(row: GameAttributeRecord) -> GameAttribute:
+    starts = row.starts
     if isinstance(starts, list):
         return _listed(row, starts)
     if isinstance(starts, str):
-        return GameAttribute(key=row["key"], kind="text", starts_text=starts)
+        return GameAttribute(key=row.key, kind="text", starts_text=starts)
     return GameAttribute(
-        key=row["key"],
+        key=row.key,
         kind="number",
         starts_number=None if starts is None else float(starts),
     )
 
 
-def _listed(row: dict[str, Any], starts: list[Any]) -> GameAttribute:
+def _listed(row: GameAttributeRecord, starts: list[MapElementRecord | float | str]) -> GameAttribute:
     """A list attribute, told apart from a map by what its elements are."""
-    pairs = [one for one in starts if _is_pair(one)]
+    pairs = [one for one in starts if isinstance(one, MapElementRecord) and one.element == MAP_ELEMENT]
     if pairs:
         return GameAttribute(
-            key=row["key"],
+            key=row.key,
             kind="map",
             starting_length=len(starts),
             entries=[
-                GameAttributeEntry(key=str(one["key"]), value=str(one["value"]))
+                GameAttributeEntry(key=one.key, value=one.value)
                 for one in pairs
             ],
         )
     return GameAttribute(
-        key=row["key"],
+        key=row.key,
         kind="list",
         starting_length=len(starts),
-        values=[str(one) for one in starts] if _says_something(starts) else [],
+        values=[str(one) for one in starts if not isinstance(one, MapElementRecord)] if _says_something(starts) else [],
     )
 
 
-def _is_pair(value: Any) -> bool:
-    return isinstance(value, dict) and value.get("__type__") == MAP_ELEMENT
-
-
-def _says_something(starts: list[Any]) -> bool:
+def _says_something(starts: list[MapElementRecord | float | str]) -> bool:
     """Whether a list's starting contents are worth carrying at all."""
     return any(one not in EMPTY for one in starts)

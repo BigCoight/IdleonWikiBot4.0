@@ -5,12 +5,14 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.plain_values import TextRows, Texts, values_of
 from idleonwikibot.models._core.types import titlecase
 from idleonwikibot.models.talents.talent_detail import (
     NO_FORMULA,
     TalentDetail,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
 
@@ -30,7 +32,7 @@ class TalentDetailRepo(Repository[TalentDetail]):
     is right for 347 of the 353 talents the wiki's class pages name and wrong
     for six -- a small word, an acronym, a letter after an apostrophe. The
     template writes `[[File:<name>.png]]`, so a name spelled the other way is a
-    talent with no icon; `overrides/tables/talent_names.toml` holds the six.
+    talent with no icon; `overrides/wiki/talent_names.toml` holds the six.
 
     **The second list is the talent's two scalings.** It holds
     ``[x1, x2, form1, y1, y2, form2]``, which is what a description means by
@@ -38,7 +40,8 @@ class TalentDetailRepo(Repository[TalentDetail]):
     every Barbarian talent it agrees **63 of 63**.
     """
 
-    sections = ("TalentIconNames", "TalentDescriptions")
+    icon_names = Value(Texts, "TalentIconNames")
+    descriptions = Section(TextRows, "TalentDescriptions")
     place = Place("Talents")
 
     def build(self) -> None:
@@ -46,21 +49,21 @@ class TalentDetailRepo(Repository[TalentDetail]):
             str(one["ours"]): str(one["name"])
             for one in load("talent_names").get("talent", [])
         }
-        names = self.section()
-        details = self.section("TalentDescriptions")
+        names = self.icon_names.values
+        details = values_of(self.descriptions)
         if len(details) != len(names):
             self.version.problem(
                 f"TalentDescriptions has {len(details)} entries but TalentIconNames "
                 f"has {len(names)}; descriptions may be misaligned."
             )
         for index, name in enumerate(names):
-            detail = details[index] if index < len(details) else []
+            detail: list[list[str]] = details[index] if index < len(details) else []
             scalings = _scalings(detail)
             self.add(
                 str(index),
                 TalentDetail(
                     id=index,
-                    name=_spelled(str(name), spelled),
+                    name=_spelled(name, spelled),
                     description=_line(detail, 0),
                     bonus=_line(detail, 2),
                     first=scalings["first"],

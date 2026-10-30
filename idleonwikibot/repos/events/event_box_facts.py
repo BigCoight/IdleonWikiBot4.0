@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.facts._core.roll_leaf import outcome_fields
 from idleonwikibot.facts.events.event_boxes import EVENT_BOXES, EventBoxesRecord
-from idleonwikibot.models.events.event_box_outcome import EventBoxOutcome
+from idleonwikibot.models.events.event_box_outcome import (
+    BoxCounter,
+    BoxRarePrize,
+    EventBoxOutcome,
+    SpawnedStat,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
@@ -35,17 +40,15 @@ def outcomes_of(found: EventBoxesRecord) -> tuple[list[tuple[str, EventBoxOutcom
     for box in found.boxes:
         for index, leaf in enumerate(box.outcomes):
             try:
-                outcome = EventBoxOutcome.model_validate(
-                    {
-                        "index": index,
-                        "box": box.box,
-                        "trigger": box.trigger,
-                        "opens_with": box.opens_with,
-                        "counter": box.counter,
-                        "rare": box.rules.rare if box.rules else None,
-                        "spawned": box.rules.spawned if box.rules else {},
-                        **outcome_fields(leaf),
-                    }
+                outcome = EventBoxOutcome(
+                    index=index,
+                    box=box.box,
+                    trigger=box.trigger,
+                    opens_with=box.opens_with,
+                    **outcome_fields(leaf),
+                    counter=BoxCounter.from_record_or_none(box.counter),
+                    rare=BoxRarePrize.from_record_or_none(box.rules.rare if box.rules else None),
+                    spawned={name: SpawnedStat.from_record(stat) for name, stat in box.rules.spawned.items()} if box.rules else {},
                 )
             except ValueError as error:
                 problems.append(f"{EVENT_BOXES.name} {box.box} {index}: {error}")

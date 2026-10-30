@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_4.rift.rift_task import RiftTask
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 
@@ -27,18 +27,22 @@ class RiftTaskRepo(Repository[RiftTask]):
     """
 
     sections = ("RiftStuff",)
+    description_texts = OptionalValue(Texts, "RiftStuff", entry=DESCRIPTION)
+    order_values = OptionalValue(Texts, "RiftStuff", entry=ORDER)
+    requirement_values = OptionalValue(Texts, "RiftStuff", entry=REQUIREMENT)
     place = Place("Rift")
 
     def build(self) -> None:
-        lists: Any = self.section()
-        if len(lists) <= REQUIREMENT:
+        held_descriptions, held_order, held_requirements = (
+            self.description_texts, self.order_values, self.requirement_values)
+        if held_descriptions is None or held_order is None or held_requirements is None:
             self.version.problem(
-                f"RiftStuff holds {len(lists)} list(s); the tasks are in lists "
+                f"RiftStuff has no list {REQUIREMENT}; the tasks are in lists "
                 f"{DESCRIPTION}, {ORDER} and {REQUIREMENT}"
             )
             return
-        descriptions = lists[DESCRIPTION]
-        requirements = lists[REQUIREMENT]
+        descriptions = held_descriptions.values
+        requirements = held_requirements.values
         if len(descriptions) != len(requirements):
             self.version.problem(
                 f"RiftStuff has {len(descriptions)} task description(s) against "
@@ -46,7 +50,7 @@ class RiftTaskRepo(Repository[RiftTask]):
             )
             return
         levels: dict[int, list[int]] = {index: [] for index in range(len(descriptions))}
-        for level, raw in enumerate(lists[ORDER]):
+        for level, raw in enumerate(held_order.values):
             task = int(float(raw))
             if task not in levels:
                 self.version.problem(
@@ -61,7 +65,7 @@ class RiftTaskRepo(Repository[RiftTask]):
                 RiftTask(
                     id=task,
                     description=str(description),
-                    requirement=requirements[task],
+                    requirement=number_of(requirements[task]),
                     levels=levels[task],
                 ),
             )

@@ -34,3 +34,25 @@ class FontGlyph(Model):
 
     class Meta:
         hide = ("code_point",)
+
+
+class GlyphRecord(Model):
+    """One glyph of a font as the font pass writes it, under the ``.fnt`` file's own names."""
+
+    id: int
+    x: int
+    y: int
+    width: int
+    height: int
+    x_offset: int
+    y_offset: int
+    advance: int
+
+
+class FontRecord(Model):
+    """One bitmap font as the font pass writes it (``_fonts``): its number, its picture and its glyphs."""
+
+    font: int
+    page: str
+    line_height: int
+    glyphs: list[GlyphRecord]

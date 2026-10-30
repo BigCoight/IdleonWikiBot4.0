@@ -14,14 +14,21 @@ other -- see `PlacementEvidence`.
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models._core.common.component import Component, reward_kind
+from idleonwikibot.models._core.plain_values import whole_of
+from idleonwikibot.models.general.maps.map_file import MapFiles
 from idleonwikibot.models.npcs.dialogue import DialogueLine, NpcCustomRequirement, Quest
+from idleonwikibot.models.npcs.dialogue_definition import (
+    DialogueArguments,
+    DialogueDefinition,
+    DialogueDefinitions,
+)
 from idleonwikibot.models.npcs.npc import Npc
 from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
+from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.overrides.constants.npcs import REQUIREMENT_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection, OptionalValue
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
@@ -37,12 +44,6 @@ QUEST_KINDS = frozenset({"addLine_Custom", "addLine_ItemsAndSpaceRequired"})
 #: A custom requirement is four values: what it says, the target, how it
 #: compares, and where it starts.
 
-#: The decoded map files, one entry per map the game ships. Read by name rather
-#: than through `MapLayoutRepo`, which cannot be built for a capture extracted
-#: before the map reader existed: an NPC's dialogue must not stop arriving
-#: because a section a later patch added is missing.
-MAPS_SECTION = "_maps"
-
 #: What the resource table calls the actor type every NPC is drawn as. The
 #: type's own name is the whole claim -- an id is a number a rebuild can move,
 #: and no other actor type in any map carries an NPC's name.
@@ -57,8 +58,13 @@ class NpcRepo(Repository[Npc]):
     appears in both files.
     """
 
-    sections = ("scripts.DialogueDefinitions", "scripts.DialogueDefinitions2")
+    first_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions")
+    second_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions2")
     place = Place("NPCs")
+    #: The decoded map files, read here rather than through `MapLayoutRepo`, which cannot be built for a
+    #: capture extracted before the map reader existed: an NPC's dialogue must not stop arriving because a
+    #: section a later patch added is missing.
+    map_files = OptionalValue(MapFiles, "_maps")
 
     heads: NpcHeadRepo
     account_wide: AccountWideQuestRepo
@@ -70,16 +76,15 @@ class NpcRepo(Repository[Npc]):
     def build(self) -> None:
         placed = self._placements()
         marks = self._marked()
-        for section in self.sections:
-            for raw_name, lines in self.section(section).items():
-                name = str(raw_name).replace("_", " ")
-                internal_name = str(raw_name)
+        for section in (self.first_lines, self.second_lines):
+            for internal_name, lines in section.items():
+                name = internal_name.replace("_", " ")
                 self.add(
                     name,
                     self._npc(
                         name,
                         internal_name,
-                        lines,
+                        lines.values,
                         placed.get(internal_name, []),
                         marks,
                     ),
@@ -128,23 +133,17 @@ class NpcRepo(Repository[Npc]):
         costs this half of the answer and reports nothing: a section a later
         patch added is not a fault in an earlier build.
         """
-        if not self.version.has_section(MAPS_SECTION):
-            return {}
-        payload = self.version.section(MAPS_SECTION)
-        if not isinstance(payload, dict):
-            self.version.problem(
-                f"{MAPS_SECTION} is not the object this expects, so no NPC "
-                f"could be placed by a map's own actors"
-            )
+        files = self.map_files
+        if files is None:
             return {}
         found: dict[str, list[str]] = {}
-        for row in payload.get("maps") or []:
-            where = str(row["name"])
-            for actor in row.get("actors") or []:
-                if actor.get("typeName") != NPC_ACTOR:
+        for row in files.maps:
+            where = row.name
+            for actor in row.actors:
+                if actor.type_name != NPC_ACTOR:
                     continue
-                for who in actor.get("animationFromCode") or []:
-                    standing = found.setdefault(str(who), [])
+                for who in actor.animation_from_code:
+                    standing = found.setdefault(who, [])
                     if where not in standing:
                         standing.append(where)
         return found
@@ -183,24 +182,24 @@ class NpcRepo(Repository[Npc]):
         self,
         name: str,
         internal_name: str,
-        lines: Any,
+        lines: list[DialogueDefinition],
         places: list[NpcPlace],
         marks: tuple[set[tuple[str, int]], set[tuple[str, int]]],
     ) -> Npc:
         dialogue: list[DialogueLine] = []
         quests: list[Quest] = []
         for index, line in enumerate(lines):
-            kind = str(line["kind"])
-            args = line["args"][0]
+            kind = line.kind
+            args = line.args[0]
             titled = self.quest_names.get(f"{name}{index}")
             dialogue.append(
                 DialogueLine(
                     index=index,
                     kind=kind.removeprefix("addLine_"),
-                    text=args["DialogueText"],
-                    next_index=args["NextIndex"],
-                    level_requirement=args.get("LevelReq"),
-                    level_type=args.get("LevelType"),
+                    text=args.dialogue_text,
+                    next_index=args.next_index,
+                    level_requirement=args.level_req,
+                    level_type=args.level_type,
                     quest_index=index if kind in QUEST_KINDS else None,
                     name=titled.name if titled else "",
                 )
@@ -233,8 +232,8 @@ class NpcRepo(Repository[Npc]):
     def _quest(
         self,
         index: int,
-        args: Any,
-        titled: Any,
+        args: DialogueArguments,
+        titled: QuestName | None,
         npc: str,
         marks: tuple[set[tuple[str, int]], set[tuple[str, int]]],
     ) -> Quest:
@@ -249,13 +248,13 @@ class NpcRepo(Repository[Npc]):
             index=index,
             account_wide=(npc, index) in marks[0],
             main_story=(npc, index) in marks[1],
-            internal_name=str(args.get("QuestName", "")),
+            internal_name=args.quest_name,
             name=titled.name if titled else "",
             difficulty=titled.difficulty if titled else 0,
-            text=args["DialogueText"],
-            consume_items=args.get("ConsumeItems", False),
-            inventory_spaces_needed=args.get("InventorySpacesNeeded", 0),
-            no_space_index=args.get("NoSpaceIndex", 0),
+            text=args.dialogue_text,
+            consume_items=args.consume_items,
+            inventory_spaces_needed=args.inventory_spaces_needed,
+            no_space_index=args.no_space_index,
             item_requirements=self._wanted_items(args),
             custom_requirements=self._conditions(index, args),
             rewards=self._rewards(index, args),
@@ -294,25 +293,21 @@ class NpcRepo(Repository[Npc]):
             }
         return wide, story
 
-    def _wanted_items(self, args: Any) -> list[Component]:
+    def _wanted_items(self, args: DialogueArguments) -> list[Component]:
         """An `ItemsAndSpaceRequired` quest's shopping list.
 
         Not `_items`: that is the base class's ordered view, and shadowing it
         breaks at export time rather than here.
         """
-        wanted = args.get("ItemTypeReq") or []
-        counts = args.get("ItemNumReq") or []
         return [
-            Component.model_validate(
-                {"item": str(item), "quantity": count, "kind": reward_kind(str(item))}
-            )
-            for item, count in zip(wanted, counts, strict=False)
+            Component(item=item, quantity=count, kind=reward_kind(item))
+            for item, count in zip(args.item_type_req, args.item_num_req, strict=False)
         ]
 
-    def _conditions(self, index: int, args: Any) -> list[NpcCustomRequirement]:
+    def _conditions(self, index: int, args: DialogueArguments) -> list[NpcCustomRequirement]:
         """A `Custom` quest's conditions, already grouped four to a row."""
         found = []
-        for position, entry in enumerate(args.get("CustomArray") or []):
+        for position, entry in enumerate(args.custom_array):
             if len(entry) != REQUIREMENT_WIDTH:
                 self.version.problem(
                     f"A custom quest at line {index} has a condition of "
@@ -324,31 +319,29 @@ class NpcRepo(Repository[Npc]):
                 NpcCustomRequirement(
                     description=entry[0],
                     target=entry[1],
-                    comparison=str(entry[2]),
+                    comparison=entry[2],
                     start=entry[3],
                 )
             )
         return found
 
-    def _rewards(self, index: int, args: Any) -> list[Component]:
+    def _rewards(self, index: int, args: DialogueArguments) -> list[Component]:
         """A quest's rewards, read as item-then-quantity pairs.
 
         Every reward block on 1.20a is an even number of values. An odd one is
         reported and its trailing value dropped rather than paired with nothing.
         """
-        raw = args.get("Rewards") or []
+        raw = args.rewards
         if len(raw) % 2:
             self.version.problem(
                 f"A quest at line {index} has {len(raw)} reward values, which is "
                 f"not a whole number of item-and-quantity pairs"
             )
         return [
-            Component.model_validate(
-                {
-                    "item": str(raw[at]),
-                    "quantity": raw[at + 1],
-                    "kind": reward_kind(str(raw[at])),
-                }
+            Component(
+                item=str(raw[at]),
+                quantity=whole_of(raw[at + 1]),
+                kind=reward_kind(str(raw[at])),
             )
             for at in range(0, len(raw) - 1, 2)
         ]

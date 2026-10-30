@@ -151,8 +151,8 @@ class GameRule:
 
     def run(
         self,
-        *arguments: object,
-        bindings: Mapping[str, object] | None = None,
+        *arguments: GameValue,
+        bindings: Mapping[str, GameValue] | None = None,
         with_statements: bool = False,
     ) -> float:
         """The rule's value for these inputs and terms.

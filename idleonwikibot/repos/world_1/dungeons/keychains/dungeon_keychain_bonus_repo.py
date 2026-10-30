@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.keychains.dungeon_keychain_bonus import (
     DungeonKeychainBonus,
 )
@@ -9,6 +10,7 @@ from idleonwikibot.models.world_1.dungeons.keychains.dungeon_keychain_bonuses im
     DungeonKeychainBonuses,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
@@ -27,7 +29,7 @@ class DungeonKeychainBonusRepo(Repository[DungeonKeychainBonuses]):
     disjoint, and a keychain's rows all sit in one of them.
     """
 
-    sections = ("DungKEYCHAINS",)
+    rows = Section(Texts, "DungKEYCHAINS")
     place = Place("Dungeons", "Keychains")
     names_from = NameSource.ITEM
 
@@ -37,14 +39,13 @@ class DungeonKeychainBonusRepo(Repository[DungeonKeychainBonuses]):
             for one in listed(self, listing) or []:
                 tier_of.setdefault(int(one), tier)
         gathered: dict[str, DungeonKeychainBonuses] = {}
-        for index, row in enumerate(self.section()):
+        for index, keychain in self.rows.items():
+            row = keychain.values
             if len(row) < 5:
                 self.version.problem(f"DungKEYCHAINS row {index}: only {len(row)} columns")
                 continue
             try:
-                bonus = DungeonKeychainBonus(
-                    bonus=row[1], lvl1=row[2], lvl2=row[3], lvl3=row[4]
-                )
+                bonus = DungeonKeychainBonus.from_row(row)
             except ValueError as error:
                 self.version.problem(f"DungKEYCHAINS row {index}: {error}")
                 continue

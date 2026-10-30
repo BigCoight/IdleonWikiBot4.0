@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_4.breeding.breeding_rules import BREEDING_RULES
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_max_levels import (
@@ -18,6 +19,7 @@ RULE, ASKED = "SpecialPassives", "REQ"
 #: The last level before the Luminous Menagerie: the ``"Lv"`` count tests 19
 #: thresholds. A build with the Menagerie reads its top from ``menagerie_max_levels``.
 BEFORE_MENAGERIE = pending(20)
+
 
 
 class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
@@ -43,7 +45,11 @@ class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
         if rules is None:
             return
         for level in range(2, self._top() + 1):
-            bindings = {"Breeding(...)": lambda *_args, below=level - 1: below, "DNSM": {"h": {}}}
+
+            def below(*_arguments: Evaluated, below: int = level - 1) -> Evaluated:
+                return below
+
+            bindings: dict[str, Evaluated] = {"Breeding(...)": below, "DNSM": {"h": {}}}
             try:
                 days = rules[RULE].run(ASKED, 0, 0, bindings=bindings)
             except RuleRefused as error:

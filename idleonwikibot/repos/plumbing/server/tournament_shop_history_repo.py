@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.plumbing.server.server_documents import TournamentDay
 from idleonwikibot.models.plumbing.server.tournament_shop_history import (
     TournamentShopHistory,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import companion_ids
 
 #: The section the server pass writes the recorded days as.
 HISTORY = "_server_tournament_history"
@@ -19,29 +22,30 @@ class TournamentShopHistoryRepo(Repository[TournamentShopHistory]):
     was never recorded has no rows, and so is not a day the shop was empty.
     """
 
-    sections = (HISTORY, "CompanionDB")
+    sections = ("CompanionDB",)
+    days = Section(TournamentDay, HISTORY, entry="days")
     place = Place("Server")
 
     def build(self) -> None:
-        companions = self.section("CompanionDB")
-        for line in self.section(HISTORY)["days"]:
-            for index, base, price in line["shop"]:
-                known = 0 <= index < len(companions)
-                if not known:
+        companions = companion_ids(self.version)
+        for line in self.days.values():
+            for index, base, price in line.shop:
+                known = companions.get(index)
+                if known is None:
                     self.version.problem(
-                        f"{HISTORY} day {line['day']}: no CompanionDB row {index!r}"
+                        f"{HISTORY} day {line.day}: no CompanionDB row {index!r}"
                     )
-                companion_id = str(companions[index][0]) if known else str(index)
+                companion_id = known or str(index)
                 self.add(
-                    f"{line['day']}:{companion_id}",
+                    f"{line.day}:{companion_id}",
                     TournamentShopHistory(
-                        shop_day=line["day"],
+                        shop_day=line.day,
                         companion=index,
-                        companion_id=companion_id if known else None,
+                        companion_id=known,
                         base_price=base,
                         price=price,
                         discounted=price < base,
-                        taken=line["at"],
-                        updated=line.get("upd"),
+                        taken=line.at,
+                        updated=line.upd,
                     ),
                 )

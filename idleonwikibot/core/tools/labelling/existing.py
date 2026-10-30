@@ -44,7 +44,7 @@ from idleonwikibot.core.tools.labelling.render import (
 )
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 @dataclass(slots=True)
@@ -87,7 +87,7 @@ class Edit:
     text: str
 
 
-def open_repository(repo_class: type[Repository[Any]]) -> Opened:
+def open_repository(repo_class: type[AnyRepository]) -> Opened:
     """Read a repository and its model into labels.
 
     Raises:
@@ -127,7 +127,7 @@ def open_repository(repo_class: type[Repository[Any]]) -> Opened:
             NeverShownLabel(one.field, one.value, one.reason) for one in repo_class.never_shown
         ],
     )
-    written = builds.recover(tree, build, labels) if build is not None else None
+    written = builds.recover(tree, build, labels)
     key = _generated_key(build, model.__name__) if build is not None and written is None else None
     if written is not None:
         labels = written
@@ -306,7 +306,7 @@ def rename_attributes(text: str, old: str, new: str) -> str:
     return "".join(lines)
 
 
-def other_readers(model: type[Model], repo: type[Repository[Any]], old: str) -> list[str]:
+def other_readers(model: type[Model], repo: type[AnyRepository], old: str) -> list[str]:
     """Lines elsewhere in the package that may read the field, as ``path:line: text``.
 
     A module counts when it names the model or the repository and has an
@@ -384,10 +384,10 @@ def _key_edit(tree: ast.ClassDef, lines: list[str], key: str) -> Edit:
 
 
 def _build_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:
-    """The whole generated ``build()``, written again for ``wanted``'s key."""
-    method = next(
-        one for one in tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"
-    )
+    """The generated ``build()``, or a build-less repository's ``row_key``, written again for ``wanted``'s key."""
+    method = next((one for one in tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"), None)
+    if method is None:
+        return Edit(*builds.key_lines(tree, wanted.key))
     text = "\n".join(builds.build(wanted).method)
     return Edit(method.lineno, method.end_lineno or method.lineno, text)
 

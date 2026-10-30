@@ -5,9 +5,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 
@@ -48,7 +50,7 @@ class EquipmentSetMemberRepo(Repository[ItemSet]):
     the item alone cannot address a row.
     """
 
-    sections = ("EquipmentSets",)
+    sets = KeyedSection(TextRows, "EquipmentSets")
     place = Place("Equipment Sets")
     #: The keys are pairs rather than item ids, so `names_from` has nothing to
     #: resolve; `ItemSet.display_name` is filled from the item where a caller
@@ -56,7 +58,8 @@ class EquipmentSetMemberRepo(Repository[ItemSet]):
     keys_are = NameSource.ITEM
 
     def build(self) -> None:
-        for raw, groups in self.section().items():
+        for raw, held in self.sets.items():
+            groups = held.values
             name = self._set_name(str(raw))
             if len(groups) <= DETAIL:
                 self.version.problem(

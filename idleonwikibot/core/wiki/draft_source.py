@@ -27,7 +27,7 @@ from idleonwikibot.core.wiki.subject_draft import (
     subject_class,
     table_options,
 )
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 
 
 def reader_source(path: str) -> str:
@@ -38,7 +38,7 @@ def reader_source(path: str) -> str:
     return f"lambda row: None if {guard} else row.{path}"
 
 
-def repo_reference(repo: type[Repository[Any]]) -> tuple[str, list[str]]:
+def repo_reference(repo: type[AnyRepository]) -> tuple[str, list[str]]:
     """How the file names a repository, and the imports that takes."""
     return repo.__name__, [f"from {repo.__module__} import {repo.__name__}"]
 

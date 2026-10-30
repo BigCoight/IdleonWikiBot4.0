@@ -24,13 +24,11 @@ class CardPackFacts(Repository[CardPackOutcome]):
         for pack in found.packs:
             for index, leaf in enumerate(pack.outcomes):
                 try:
-                    outcome = CardPackOutcome.model_validate(
-                        {
-                            "index": index,
-                            "pack": pack.pack,
-                            "passes": pack.passes,
-                            **outcome_fields(leaf),
-                        }
+                    outcome = CardPackOutcome(
+                        index=index,
+                        pack=pack.pack,
+                        passes=pack.passes,
+                        **outcome_fields(leaf),
                     )
                 except ValueError as error:
                     self.version.problem(f"{CARD_PACKS.name} {pack.pack} {index}: {error}")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -20,7 +21,7 @@ class StarSign(Model):
     """
 
     index: Count
-    name: DisplayText
+    name: DisplayText = column(0)
     #: One entry per bonus the sign gives. The game's blank `_` is left out.
     bonuses: list[DisplayText] = []
     #: The key each bonus is totalled under, in the bonuses' order

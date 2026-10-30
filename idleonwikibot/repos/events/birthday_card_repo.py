@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts._core.roll_leaf import RolledNumber
 from idleonwikibot.facts.events.birthday_card import BIRTHDAY_CARD
 from idleonwikibot.models.events.birthday_card_drop import BirthdayCardDrop
 from idleonwikibot.models.world_1.anvil.anvil_recipe_source import RecipeSourceKind
@@ -42,14 +43,18 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
             if item.startswith(RECIPE_ITEM) and recipe is None:
                 self.version.problem(f"{BIRTHDAY_CARD.name} {index}: no {item} recipe names {card} as its source")
                 continue
+            quantity = leaf.quantity
+            if isinstance(quantity, RolledNumber):
+                self.version.problem(f"{BIRTHDAY_CARD.name} {index}: a rolled quantity")
+                continue
             try:
-                row = BirthdayCardDrop.model_validate({
-                    "index": index,
-                    "item": item,
-                    "quantity": None if recipe else leaf.quantity,
-                    "recipe": recipe,
-                    "chance": chance,
-                })
+                row = BirthdayCardDrop(
+                    index=index,
+                    item=item,
+                    recipe=recipe,
+                    chance=chance,
+                    quantity=None if recipe else quantity,
+                )
             except ValueError as error:
                 self.version.problem(f"{BIRTHDAY_CARD.name} {index}: {error}")
                 continue

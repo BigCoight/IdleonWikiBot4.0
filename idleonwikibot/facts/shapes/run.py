@@ -26,9 +26,11 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import branch_value, literal
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.rule_expressions import find_branch
+from idleonwikibot.core.extract.values import json_of
 
 
 @dataclass(frozen=True, slots=True)
@@ -109,11 +111,11 @@ class Run:
         grids = [one.values(node, source) if isinstance(one, Count) else one for one in self.inputs]
         found: list[Outcome] = []
         for given in itertools.product(*grids):
-            scope: dict[str, Json] = dict(zip(names, given, strict=False))
+            scope: dict[str, Evaluated] = dict(zip(names, given, strict=False))
             scope["Math"] = {}
             try:
                 value = Evaluator(scope=scope, collectors=dict(self.calls)).evaluate(code)
             except (UnsupportedConstruct, UnknownIdentifier, KeyError, IndexError, TypeError) as error:
                 raise FactNotFound(f"{self.code.key} does not run for {given}: {error}") from error
-            found.append(Outcome(tuple(given), value))
+            found.append(Outcome(tuple(given), json_of(value)))
         return found

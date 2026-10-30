@@ -2,9 +2,16 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.plain_values import (
+    Figures,
+    Numbers,
+    Texts,
+    values_by_position,
+)
 from idleonwikibot.models.world_2.alchemy.alchemy_vial import AlchemyVial
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Value
 from idleonwikibot.repos._core.places import Place
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
@@ -29,21 +36,19 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
     holds them as rows.
     """
 
-    sections = (
-        "AlchemyVialItems",
-        "AlchemyVialItemsPCT",
-        "AlchemyVialQTYreq",
-        "AlchemyDescription",
-    )
+    items_of = Value(Texts, "AlchemyVialItems")
+    chances = Value(Numbers, "AlchemyVialItemsPCT")
+    levels = Value(Figures, "AlchemyVialQTYreq")
+    descriptions = GroupedSection(Texts, "AlchemyDescription")
     columns_from = "AlchemyVialItems"
     place = Place("Alchemy")
 
     def build(self) -> None:
-        items = self.section("AlchemyVialItems")
-        chances = self.section("AlchemyVialItemsPCT")
-        groups = self.section("AlchemyDescription")
+        items = self.items_of.values
+        chances = self.chances.values
+        groups = self.descriptions
 
-        names = groups[VIALS] if len(groups) > VIALS else []
+        names = values_by_position(groups[VIALS].rows) if len(groups) > VIALS else {}
         if not len(items) == len(chances) == len(names):
             self.version.problem(
                 f"The vial tables are not in step: AlchemyVialItems has "
@@ -52,20 +57,17 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
             )
 
         for index, item in enumerate(items):
-            if index >= len(names) or index >= len(chances):
+            if index not in names or index >= len(chances):
                 continue
-            name = str(names[index][NAME]).replace("_", " ").strip()
-            self.add(
-                name,
-                AlchemyVial(
-                    index=index,
-                    name=names[index][NAME],
-                    item=str(item),
-                    chance=chances[index],
-                ),
+            vial = AlchemyVial(
+                index=index,
+                name=names[index][NAME],
+                item=item,
+                chance=chances[index],
             )
+            self.add(str(vial.name), vial)
 
     @property
     def thresholds(self) -> list[int]:
         """How many of a vial's item each level costs. Shared by every vial."""
-        return [int(value) for value in self.section("AlchemyVialQTYreq")]
+        return [int(value) for value in self.levels.values]

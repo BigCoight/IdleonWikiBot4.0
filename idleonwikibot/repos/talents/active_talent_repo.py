@@ -2,26 +2,16 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.models._core.plain_values import Record
 from idleonwikibot.models.talents.active_talent import ActiveTalent
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
 
 #: The game's field names, and what this project calls them. The four left as
 #: the game writes them are the ones nobody has worked out.
-FIELDS = {
-    "K": "K",
-    "D": "D",
-    "s": "s",
-    "inputReq": "input_req",
-    "cooldown": "cooldown",
-    "castTime": "cast_time",
-    "manaCost": "mana_cost",
-    "AFKrange": "afk_range",
-    "AFKtype": "afk_type",
-    "AFKactivity": "afk_activity",
-}
+FIELDS = ("K", "D", "s", "inputReq", "cooldown", "castTime", "manaCost", "AFKrange", "AFKtype", "AFKactivity")
 
 
 class ActiveTalentRepo(Repository[ActiveTalent]):
@@ -38,42 +28,31 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
     expression listing every punctuation character a move name might contain.
     """
 
-    sections = ("scripts.CustomMaps",)
+    moves = KeyedSection(Record, "scripts.CustomMaps")
     place = Place("Talents")
 
     def build(self) -> None:
-        moves: Any = self.section()
-        if not isinstance(moves, dict):
-            self.version.problem(
-                f"scripts.CustomMaps is a {type(moves).__name__}, not the "
-                f"name-to-move mapping this repository reads"
-            )
-            return
-        for name, move in moves.items():
-            fields = {ours: move[theirs] for theirs, ours in FIELDS.items() if theirs in move}
+        for name, held in self.moves.items():
+            move = held.values
             missing = sorted(set(FIELDS) - set(move))
             if missing:
                 self.version.problem(
                     f"Attack move {name!r} has no {', '.join(missing)}"
                 )
-            self.add(move_key(name), ActiveTalent(name=name, **fields))
+            read: dict[str, Json] = {"name": name, **{key: value for key, value in move.items() if key in FIELDS}}
+            talent = ActiveTalent.from_entry(read)
+            self.add(move_key(talent.name), talent)
 
 
 def move_key(name: str) -> str:
-    """The key a move is filed under, from the name either table spells it with.
+    """The key a move is filed under: its name, as read, in capitals.
 
-    Both this section and ``TalentIconNames`` write a move's name with
-    underscores for spaces, and `TalentRepo` joins the two by that name -- 92 of
-    the 93 moves are a talent. Written once and used by both, because the join
-    is exact and two ways of spelling a name break it:
-
-    - **Underscores.** With them left in, 13 of the 93 match instead of 92, and
-      a join that quietly finds a seventh of what is there looks like a correct
-      join over a game that ships less than it does.
-    - **Case.** The game writes every one of these names in capitals, but a
-      talent's name reaches the join through `TalentDetail.name`, which is
-      title-cased for display -- so ``FIST_OF_RAGE`` arrives as ``Fist Of
-      Rage``. Upper-casing here costs nothing: all 93 of the game's own move
-      names are already capitals, so no key this repository files under moves.
+    `TalentRepo` joins this repository to `TalentDetailRepo` by name -- 92 of the 93
+    moves are a talent -- so both sides file under this one key. Both names arrive
+    spaced by the model layer: an `ActiveTalent`'s name is a `DisplayText`, and a
+    `TalentDetail`'s is title-cased by `titlecase`, which spaces it first. What is
+    left is the case: the game writes every move name in capitals and the detail's
+    name is title-cased for display (``FIST_OF_RAGE`` arrives as ``Fist Of Rage``),
+    so the key is upper-cased.
     """
-    return str(name).replace("_", " ").strip().upper()
+    return name.upper()

@@ -33,7 +33,6 @@ import ast
 import inspect
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.tools.reports.unnamed_columns import PLACEHOLDER, row_models
@@ -44,7 +43,7 @@ from idleonwikibot.models.world_2.post_office.post_office_order import PostOffic
 from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
     SpelunkingChapterBonus,
 )
-from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import all_repositories
 
 REPORT = paths.REPORTS_ROOT / "named-columns.md"
@@ -132,7 +131,7 @@ def _comments(model: type[Model]) -> dict[str, str]:
     return found
 
 
-def _table(repo: type[Repository[Any]]) -> str:
+def _table(repo: type[AnyRepository]) -> str:
     """Which table a repository's columns sit in, for a reader's context.
 
     Named loosely on purpose, and this is the one place it may be.

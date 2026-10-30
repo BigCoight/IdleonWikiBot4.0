@@ -9,7 +9,7 @@ from idleonwikibot.core.wiki.columns import Picture
 from idleonwikibot.core.wiki.notes import audit, note_calls
 from idleonwikibot.core.wiki.subject_declare import _Declaring
 from idleonwikibot.core.wiki.subject_values import _collect, _every_part, expanded
-from idleonwikibot.core.wiki.table import Board, Table
+from idleonwikibot.core.wiki.table import Declared, Table
 
 
 class _Checks(_Declaring):
@@ -18,7 +18,7 @@ class _Checks(_Declaring):
     if TYPE_CHECKING:
 
         @classmethod
-        def tables(cls) -> dict[str, Table | Board]: ...
+        def tables(cls) -> dict[str, Declared]: ...
 
 
     def pictures(self, optional: bool = False) -> list[str]:

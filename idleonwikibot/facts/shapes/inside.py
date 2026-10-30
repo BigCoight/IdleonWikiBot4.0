@@ -11,7 +11,9 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.code_literals import behaviour_prototypes
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.extract.pass_memos import PROTOTYPES
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import Binding, hold, matches, pattern
@@ -375,3 +377,9 @@ class After(Around):
 
     def describe(self) -> str:
         return f"the code after, read as {self.hole.describe()}"
+
+
+def prototypes_of(root: Node, source: bytes) -> dict[str, Node]:
+    """The tree's behaviour prototypes, worked out once per tree while a facts pass is remembering."""
+    return PROTOTYPES.remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
+
