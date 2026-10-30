@@ -41,6 +41,9 @@ HOMES = {
     "copied row": "the repository's row, published as it is (a Shown row for a display column)",
     "hand rule": "a declared Priced or Stepped repository (repos/_core/declared.py)",
     "declared with a build": "the kind's own build: a declared repository is its declaration alone",
+    "hand join": "a declared Join (on a repository or an override file); a check on it is the override's per-build claim",
+    "re-keyed rows": "a declared section keyed by row_key: a repository that only adds its section's rows writes no build",
+    "number formatting": "the number writer (core/wiki/numbers.py); a repository keeps numbers as numbers",
     "game table": "read from the build (a repository or a fact); a value the game holds is never typed into a table",
     "raw section": "a declared Section, KeyedSection or Value (repos/_core/declared_sections.py): a repository reads models",
     "text by hand": "the model's DisplayText field, or a GameTexts / GameTextsByKey section (models/_core/plain_values.py): "
@@ -146,7 +149,8 @@ def subject_shortcuts(source: str) -> Counter[str]:
 
 
 def repository_shortcuts(source: str) -> Counter[str]:
-    """How often a repository module runs a rule by hand, or writes a declared kind's build, by kind."""
+    """How often a repository module runs a rule, joins or re-keys rows by hand, reads a model untyped,
+    formats a number, or writes a declared kind's build, by kind."""
     found: Counter[str] = Counter()
     for node in ast.walk(ast.parse(source)):
         if not isinstance(node, ast.ClassDef):
@@ -159,7 +163,26 @@ def repository_shortcuts(source: str) -> Counter[str]:
             runs = any(isinstance(one, ast.Call) and isinstance(one.func, ast.Attribute) and one.func.attr in RUNS
                        for one in ast.walk(build))
             found["hand rule"] += loops and runs
+            found["hand join"] += sum(1 for one in ast.walk(build) if isinstance(one, ast.DictComp))
+            found["re-keyed rows"] += sum(1 for one in ast.walk(build) if _only_adds(one))
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in UNTYPED - {"str"}:
+            found["untyped read"] += 1
+        elif isinstance(node, ast.FormattedValue) and node.format_spec is not None:
+            found["number formatting"] += 1
     return +found
+
+
+def _only_adds(node: ast.AST) -> bool:
+    """A loop whose body only adds each row under a key it makes: a section's rows re-keyed by hand."""
+    if not isinstance(node, ast.For) or len(node.body) != 1:
+        return False
+    one = node.body[0]
+    if not (isinstance(one, ast.Expr) and isinstance(one.value, ast.Call) and isinstance(one.value.func, ast.Attribute)
+            and one.value.func.attr == "add"):
+        return False
+    # Rows passed on as they are: nothing is computed for them, only their key is made.
+    return not any(isinstance(inner, ast.Call) for argument in one.value.args for inner in ast.walk(argument))
 
 
 def table_shortcuts(source: str) -> Counter[str]:
@@ -246,7 +269,7 @@ def _scan(package: Path, folder: str, read: Callable[[str], Counter[str]]) -> di
 
 
 def totals(package: Path | None = None) -> dict[str, int]:
-    """The two ratchets: subject shortcuts and repositories running a rule by hand."""
+    """The two ratchets: subject shortcuts and repository shortcuts."""
     return {
         "subject_shortcuts": sum(sum(one.values()) for one in scan_subjects(package).values()),
         "hand_rules": sum(sum(one.values()) for one in scan_repositories(package).values()),
