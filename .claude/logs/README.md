@@ -70,6 +70,18 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W111:** `Holding` (gathered.py) and `Peaks` (monument_reward_waves): two evaluators of a canonical expression over one counter. A shared evaluator of canonical arithmetic and comparisons, with the counter bound, would replace both and `CALLS`.
 - **W111:** Pass cost: a `Screen` reads its behaviour's prototype whole (event_screen 12 s of its 13 on 1.24, the event screen being the bundle's largest); `boss_rules` 20 s, anvil 12 s, against the readers' 1 s. Canonicalising only the run around each anchor, as noted for enemy_rules and killroy_room, would bring these down.
 - **W111:** `Every` read a comma sequence by its last value besides the value itself (a row twice, out of order); fixed in the library. `Collect` keys matches by span and may hold the same double reading: worth the same check.
+- **W116:** `Membership` and `KeyedSection(joined=...)` (`repos/_core/membership.py`, `declared_sections.py`): every
+- **W116:** `exported_rows` (`models/_core/exported_data.py`): any reader of an exported repository file
+- **W116:** `table_heads` helpers (`core/wiki/table_heads.py`): the subject method tables whose heads are worked out
+- **W116:** `Section` kinds and `docs/sections.md`: the new-repository path; `new-repo --section` already uses them.
+- **W116:** `override_file(<File>)` and the 78 models under `models/overrides/` (`repos/_core/overrides/files.py`): every
+- **W116:** `Memo[T]` (`core/extract/facts.py`): any answer a facts pass shares; one memo per kind of answer.
+- **W116:** `is_class`, `is_model`, `own_attributes` (`models/_core/field_reads.py`): every `isinstance(x, type)`,
+- **W116:** Type the rows of the 316 subject method tables (144 subject files): they hold `PageRow`
+- **W116:** Take the wiki spellings out of the repositories, starting with the three `wiki overrides` cases in
+- **W116:** The raw-section scanner matches the method name `section` on any receiver: three of the four raw reads
+- **W116:** Convert the 84 listed raw override reads to `override_file`, the `overrides/` readers first; then `load`
+- **W116:** Convert the 31 listed `model_copy(update=)` cases to a declared section's `joined=`, and the 2 listed hand
 
 ## Hardcoded
 
@@ -144,3 +156,4 @@ Each task's `<task>.md` holds its two logs ([`standards/merge_review.md`](../sta
 - **W111:** `"Jackpot_Guaranteed_in_"`, `"CanExitEventMinigame"`, `"_TRIGGEREDtext"`, `"_DN4"`, `"_DT1"`, `"HolesInfo"` with `"62"`, `"BossHP"`, `"_customEvent_Boss_HIT"`, `"_event_BossDoor2"`, `"AnvilCraftStatus"`, `"_TriggerNUM"`, `"WeeklyBoss"`: anchors and pattern literals naming where each reading is; the code's own vocabulary, needed.
 - **W111:** `PITY = 344`, `EVENT_POINTS = 310` and the event screen's push positions (38, 213, 242) are gone: each is read from the code naming it (the jackpot text, the shop purchase, `CanExitEventMinigame`, the odds loop).
 - **W111:** The byte windows of boss_rules (`SCENE`, `HIT_WITHIN`, `MINION_WITHIN`, `SPLICE_BEFORE`, `SPAWN_WITHIN`, `MARKS_APART`), anvil_unlocks (`REACH`, `LOOP_REACH`, `WORLD_REACH`, `OWNER_REACH`, `RECIPES` as a window) and justice (`FORMULA_WITHIN`) are gone with their readers: each reading is placed by the scene, handler, guard, block or function holding it.
+- **W116:** None added. The `RANDOlist` entry names the monster and talent joins read (`monsters_boss_hp_bar`,
