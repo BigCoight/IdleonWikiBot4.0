@@ -62,3 +62,5 @@ You are the master (wiki agent) for IdleonWikiBot 4.0, taking over. Main checkou
 ```
 
 - **The `guards` GitHub workflow runs by hand only** (2026-10-31: it failed on every push and mailed the maintainer). Turn `push:`/`pull_request:` back on in `.github/workflows/guards.yml` once a manual run on main is green; the commit hook runs the same checks meanwhile.
+
+- **Fold the remaining single-module folders** (198 on main on 2026-10-31, across models/repos/subjects/facts) in one restructure after W115, by `move-places`, proven by identical output; W115 folds the ones it touches as it goes.
