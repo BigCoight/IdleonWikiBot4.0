@@ -7,11 +7,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import ARCADE_BONUS
 from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.text_marks import leading_mark
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
     ArcadeRewording,
     ArcadeShopBonus,
-    ArcadeShopRow,
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
@@ -26,6 +27,17 @@ from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
 
 #: The Gold Ball Stamp's bonus past the floor ``ArcadeCost`` holds its discount at.
 FULL_STAMP = bot_parameter(100, why="a page input the bot sets: the stamp's bonus past the rule's floor")
+
+
+class ArcadeShopRow(ArcadeShopBonus):
+    """A bonus with its price by level (``ArcadeCost``), its gold balls to max without the Gold Ball
+    Stamp and with it, and the bonus at its last gold ball level and at the shop's top (``ArcadeBonus``)."""
+
+    cost: RulePrice | None = None
+    cost_to_max: Numeric | None = None
+    cost_to_max_reduced: Numeric | None = None
+    max_bonus: Numeric | None = None
+    top_bonus: Numeric | None = None
 
 
 class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):

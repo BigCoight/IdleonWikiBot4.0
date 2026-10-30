@@ -4,7 +4,11 @@ he offers by his level (``SchematicsAvailable``)."""
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import WORKSHOP_RULES
-from idleonwikibot.models.world_5.the_caverns.building import Schematic, SchematicSlot
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models.world_5.the_caverns.building import (
+    FlatCostApplies,
+    SchematicSlot,
+)
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
@@ -20,6 +24,18 @@ UNREAD = bot_parameter(0, why="the schematic rules' second argument, which neith
 KAIPU_LEVELS = pending(range(1, 41), why="fact: the Kaipu level where SchematicsAvailable reaches min(105, HolesBuildings.length), in workshop_rules")
 
 
+class SchematicRepoRow(SchematicSlot):
+    """A schematic Kaipu offers: its place, the building there, and its price (``BuildCost``)."""
+
+    name: DisplayText | None = None
+    frame: Count | None = None
+    cost_resource: Count | None = None
+    flat_cost: Numeric | None = None
+    flat_cost_applies: FlatCostApplies | None = None
+    description: DisplayText | None = None
+    cost: float | None = None
+
+
 class SchematicSlotRepo(Repository[SchematicSlot]):
     """Each place in Kaipu's list and the building row it names, keyed by the place."""
 
@@ -27,7 +43,7 @@ class SchematicSlotRepo(Repository[SchematicSlot]):
     place = Place("The Caverns")
 
 
-class SchematicRepo(Combined[Schematic]):
+class SchematicRepo(Combined[SchematicRepoRow]):
     """Each schematic Kaipu offers, in his order, with its building and its price as the screen rounds it, with no
     Lamp discount. **A building no place names is a problem**: the screen has not been told where to draw it."""
 

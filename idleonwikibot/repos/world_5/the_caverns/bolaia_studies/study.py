@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import STUDY_RULES
-from idleonwikibot.models.world_5.the_caverns.bolaia_study import StudyRow
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models.world_5.the_caverns.bolaia_study import BolaiaStudy
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
@@ -14,6 +15,12 @@ from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo im
 
 #: The rule's second argument where the game reads a study's bonus (``99`` asks whether it is studied).
 BONUS = bot_parameter(0, why="StudyBolaiaBonuses' second argument where it returns the bonus; 99 asks whether the study is done instead")
+
+
+class StudyRow(BolaiaStudy):
+    """A Bolaia study with the bonus a study level gives."""
+
+    bonus: RulePrice | None = None
 
 
 class StudyBonusRepo(PricedRepo):

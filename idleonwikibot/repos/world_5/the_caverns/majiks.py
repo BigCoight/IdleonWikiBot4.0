@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import MAJIK_RULES
-from idleonwikibot.models.world_5.the_caverns.majik import MajikRow
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import CosmoUpgradeRepo
+
+
+class MajikRow(CosmoUpgrade):
+    """A Cosmo upgrade with what its level gives (``CosmoBonusQTY``), written in its level."""
+
+    bonus: RulePrice | None = None
 
 
 class Majik(Combined[MajikRow]):

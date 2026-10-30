@@ -4,7 +4,8 @@ its effect's ``{``; the Den's score multiplier by each amplifier's level (``AmpM
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import DEN_RULES
-from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import AmplifierRow
+from idleonwikibot.models._core.types import Numeric
+from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import DenAmplifier
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
@@ -19,6 +20,13 @@ from idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo import (
 
 #: The amplifier levels the page samples, until a fact reads each amplifier's top level.
 AMP_LEVELS = pending(range(0, 2), why="fact: each amplifier's top level, AmpStoneMAX(t) in den_rules; the page samples levels 0 and 1")
+
+
+class AmplifierRow(DenAmplifier):
+    """An amplifier with its most levels (``AmpStoneMAX``) and the formula filling its text's ``{``."""
+
+    max_level: Numeric | None = None
+    formula: str | None = None
 
 
 class Amplifier(Combined[AmplifierRow]):

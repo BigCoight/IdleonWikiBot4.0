@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Flag, MaybeText, Numeric
 
 
@@ -37,8 +36,3 @@ class GambitBonus(Model):
         return str(self.description)
 
 
-class GambitRow(GambitBonus):
-    """A Gambit bonus with the points it needs and its value at the page's points."""
-
-    points: float | None = None
-    at_points: RulePrice | None = None

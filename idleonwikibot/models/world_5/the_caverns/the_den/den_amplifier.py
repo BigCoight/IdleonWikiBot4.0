@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText
 
 
 class DenAmplifier(Model):
@@ -27,8 +27,3 @@ class DenAmplifier(Model):
         return str(self.name)
 
 
-class AmplifierRow(DenAmplifier):
-    """An amplifier with its most levels (``AmpStoneMAX``) and the formula filling its text's ``{``."""
-
-    max_level: Numeric | None = None
-    formula: str | None = None

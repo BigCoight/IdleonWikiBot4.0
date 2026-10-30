@@ -8,9 +8,7 @@ from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
 from idleonwikibot.models.world_5.the_caverns.bolaia_study import (
     BolaiaStudy as BolaiaStudy,
 )
-from idleonwikibot.models.world_5.the_caverns.bolaia_study import StudyRow as StudyRow
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding as HoleBuilding
-from idleonwikibot.models.world_5.the_caverns.building import Schematic as Schematic
 from idleonwikibot.models.world_5.the_caverns.building import (
     SchematicSlot as SchematicSlot,
 )
@@ -21,14 +19,8 @@ from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import (
 from idleonwikibot.models.world_5.the_caverns.cove_upgrade import (
     CoveUpgrade as CoveUpgrade,
 )
-from idleonwikibot.models.world_5.the_caverns.cove_upgrade import (
-    CoveUpgradeRow as CoveUpgradeRow,
-)
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade as FountainUpgrade,
-)
-from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
-    FountainUpgradeRow as FountainUpgradeRow,
 )
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill import (
     FountainUpgradeFill as FountainUpgradeFill,
@@ -36,12 +28,8 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill imp
 from idleonwikibot.models.world_5.the_caverns.gambit_bonus import (
     GambitBonus as GambitBonus,
 )
-from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitRow as GambitRow
 from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
     HoleMeasurement as HoleMeasurement,
-)
-from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
-    MeasurementRow as MeasurementRow,
 )
 from idleonwikibot.models.world_5.the_caverns.hole_measurement import (
     MeasurementStat as MeasurementStat,
@@ -59,7 +47,6 @@ from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_type import (
 from idleonwikibot.models.world_5.the_caverns.layered_cavern import (
     LayeredCavern as LayeredCavern,
 )
-from idleonwikibot.models.world_5.the_caverns.majik import MajikRow as MajikRow
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
     BraveryEnemy as BraveryEnemy,
 )
@@ -71,9 +58,6 @@ from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name im
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
     JusticeCase as JusticeCase,
-)
-from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
-    JusticeCaseRow as JusticeCaseRow,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
     JusticeSpeaker as JusticeSpeaker,
@@ -114,9 +98,6 @@ from idleonwikibot.models.world_5.the_caverns.the_den.amp_debuff import (
     AmpDebuff as AmpDebuff,
 )
 from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import (
-    AmplifierRow as AmplifierRow,
-)
-from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import (
     DenAmplifier as DenAmplifier,
 )
 from idleonwikibot.models.world_5.the_caverns.the_harp.harp import HarpNote as HarpNote
@@ -125,9 +106,6 @@ from idleonwikibot.models.world_5.the_caverns.the_harp.harp_string import (
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
     LampWish as LampWish,
-)
-from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import (
-    LampWishRow as LampWishRow,
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import (
     LampWishCost as LampWishCost,

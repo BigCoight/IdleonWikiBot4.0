@@ -5,9 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.earlier_value import EarlierValue
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.text_marks import Unit, reworded
-from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.types import Count
 
 
 class ArcadeRewording(Model):
@@ -60,12 +59,3 @@ class ArcadeShopBonus(Model):
         return f"{self.order}: {self.bonus} ({self.unit}) to {self.max_level}"
 
 
-class ArcadeShopRow(ArcadeShopBonus):
-    """A bonus with its price by level (``ArcadeCost``), its gold balls to max without the Gold Ball
-    Stamp and with it, and the bonus at its last gold ball level and at the shop's top (``ArcadeBonus``)."""
-
-    cost: RulePrice | None = None
-    cost_to_max: Numeric | None = None
-    cost_to_max_reduced: Numeric | None = None
-    max_bonus: Numeric | None = None
-    top_bonus: Numeric | None = None

@@ -3,13 +3,16 @@ it (``justice_rules``); and the changes no one case makes."""
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
     JusticeCase,
-    JusticeCaseRow,
     JusticeSpeaker,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
+    JusticeAppearance,
+    JusticeChange,
     JusticeLooseChange,
+    JusticeTest,
     JusticeVerdict,
 )
 from idleonwikibot.repos._core.across import Across, Split
@@ -20,6 +23,15 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.justice_rule_facts import
     ONLY,
     JusticeRuleFacts,
 )
+
+
+class JusticeCasesRow(JusticeCase):
+    """A case with its speaker's name and how the picker treats it."""
+
+    npc: DisplayText | None = None
+    appears: list[JusticeAppearance] | None = None
+    redrawn: list[list[JusticeTest]] | None = None
+    changes: list[JusticeChange] | None = None
 
 
 class JusticeCaseRepo(Repository[JusticeCase]):
@@ -52,7 +64,7 @@ class JusticeVerdictRepo(Repository[JusticeVerdict]):
             self.add(key, rules.verdict(one.index))
 
 
-class JusticeCases(Combined[JusticeCaseRow]):
+class JusticeCases(Combined[JusticeCasesRow]):
     """`JusticeCaseRepo`'s cases with their speaker's name and how the picker treats them."""
 
     primary = JusticeCaseRepo

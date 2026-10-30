@@ -81,3 +81,9 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **A row's derived game value is a computed field on its model**, published by the writer: the bucket rewards' item shares (`ArcadeGrant.shares(chance)`) on the Combined of the draws and the grants.
 - **A fact's map of lists is read by a declaration**: `FactGroups(fact, field, model, group=...)`, its rows tagged with their group, as `GroupedSection` reads a section; no lookups into a fact's dicts in a build.
 - **The guards count** a raw unit scaling, a model rebuilt field by field from another row, and a lookup into a fact's dicts in a build, per file and kind, today's cases listed, only falling.
+
+## The Bonuses pilot's reads, formulas and rows (the maintainer, 2026-10-30)
+
+- **A row gives its bonus by its type.** Each row model a bonus is read from declares its bonus face as typed fields or properties (name, text, curve, marks, fixed amount) behind one Protocol; `BonusEntryRepo` reads that face. The field-path reading of `bonus_reads.toml` (name patterns, curve paths over exported rows) is not kept; page, family and icon stay in `overrides/wiki/`. Why: the path language is an untyped read of every system, which no list allows.
+- **A bonus the game gives as a formula publishes the formula.** The Lamp's marks and the Fountain's `$` are the game's formulas on `L` (`LampBonuses`, the Fountain's fill) as strings in `marks` and `dollarCurve`; `Module:Bonuses` draws a string as a formula fill, as `Module:Caverns` does. One sandboxed module edit at the second stop.
+- **A Combined repository's row is declared beside it**, named `<Combined>Row` (as `typed_core.md` rules); the pilots' rows in `models/` move back beside their repositories.

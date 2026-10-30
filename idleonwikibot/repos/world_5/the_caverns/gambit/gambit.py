@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.gambit_rules import GAMBIT_RULES
-from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitRow
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitBonus
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
@@ -16,6 +17,13 @@ from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
 
 #: ``GambitPtsREQ``'s second argument where it gives a bonus's need.
 NEED = bot_parameter(0, why="GambitPtsREQ's second argument where the rule returns a bonus's points needed")
+
+
+class GambitRow(GambitBonus):
+    """A Gambit bonus with the points it needs and its value at the page's points."""
+
+    points: float | None = None
+    at_points: RulePrice | None = None
 
 
 class GambitNeedRepo(AtRepo):

@@ -5,11 +5,6 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
-from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
-    JusticeAppearance,
-    JusticeChange,
-    JusticeTest,
-)
 
 #: What a verdict's field writes for no effect.
 NO_EFFECT = "_"
@@ -73,10 +68,3 @@ class JusticeSpeaker(Model):
         hide = ("index",)
 
 
-class JusticeCaseRow(JusticeCase):
-    """A case with its speaker's name and how the picker treats it."""
-
-    npc: DisplayText | None = None
-    appears: list[JusticeAppearance] | None = None
-    redrawn: list[list[JusticeTest]] | None = None
-    changes: list[JusticeChange] | None = None

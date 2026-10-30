@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -32,7 +31,3 @@ class LampWish(Model):
         return str(self.name)
 
 
-class LampWishRow(LampWish):
-    """A wish with the bonuses its made count gives (``LampBonuses``), each written in that count."""
-
-    bonuses: list[RulePrice] | None = None

@@ -5,13 +5,22 @@ from __future__ import annotations
 from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_cost_rule import (
     MEASUREMENT_COST,
 )
-from idleonwikibot.models.world_5.the_caverns.hole_measurement import MeasurementRow
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.types import DisplayText
+from idleonwikibot.models.world_5.the_caverns.hole_measurement import HoleMeasurement
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
     HoleMeasurementRepo,
     MeasurementStatRepo,
 )
+
+
+class MeasurementRow(HoleMeasurement):
+    """A measurement with its stat's name and its price by level (``MeasurementCost``)."""
+
+    stat: DisplayText | None = None
+    cost: RulePrice | None = None
 
 
 class Measurement(Combined[MeasurementRow]):

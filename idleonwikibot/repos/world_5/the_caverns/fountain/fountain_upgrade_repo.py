@@ -6,10 +6,11 @@ from __future__ import annotations
 from idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules import (
     CAVERNS_SHOP_COSTS,
 )
+from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.plain_values import Texts
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade,
-    FountainUpgradeRow,
 )
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
@@ -46,6 +47,14 @@ def currencies(reads: Reads) -> Always:
     return Always(FOUNTAIN_CURRENCIES)
 
 
+class FountainRow(FountainUpgrade):
+    """A Fountain upgrade with its price by level and what the screen fills its ``$`` with."""
+
+    cost: RulePrice | None = None
+    dollar_curve: LevelCurve | None = None
+    dollar_shows: str | None = None
+
+
 class FountainUpgradeRepo(Repository[FountainUpgrade]):
     """``HoleFountUPG``'s three lists, one per water, keyed ``water:index``: every rule indexes an upgrade by both
     (its level is ``Holes[31][g][i]``), and names repeat across the waters."""
@@ -57,7 +66,7 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
     row_key = "{group}:{index}"
 
 
-class Fountain(Combined[FountainUpgradeRow]):
+class Fountain(Combined[FountainRow]):
     """`FountainUpgradeRepo`'s upgrades with ``Cost_FountainUPG`` by level as ``cost`` and the screen's ``$``."""
 
     primary = FountainUpgradeRepo

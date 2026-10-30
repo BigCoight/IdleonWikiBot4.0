@@ -34,8 +34,9 @@ from idleonwikibot.models._core.field_reads import (
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
 
-#: The package holding the repositories' row models (``models/``), as against the facts' records.
-ROW_MODELS = "idleonwikibot.models."
+#: The packages holding the repositories' row models (``models/``, and a Combined's row beside it in ``repos/``),
+#: as against the facts' records.
+ROW_MODELS = ("idleonwikibot.models.", "idleonwikibot.repos.")
 
 #: The build a row is being written from, for a column the writer reads the build for (a priced rule).
 _writing: ContextVar[Source] = ContextVar("writing")

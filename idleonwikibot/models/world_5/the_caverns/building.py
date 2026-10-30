@@ -27,6 +27,10 @@ def _flat(value: object) -> object:
     return value
 
 
+#: Column 4 read as whether the flat cost applies (:func:`_flat`).
+FlatCostApplies = Annotated[bool, BeforeValidator(_flat)]
+
+
 class HoleBuilding(Model):
     """A schematic of Kaipu's: what it costs, and what it does.
 
@@ -49,7 +53,7 @@ class HoleBuilding(Model):
     flat_cost: Numeric = at(3)
     #: The game writes ``"1"`` here on 26 of the 107 rows and its blank ``f`` on
     #: the rest, whose price is the curve.
-    flat_cost_applies: Annotated[bool, BeforeValidator(_flat)] = at(4)
+    flat_cost_applies: FlatCostApplies = at(4)
     description: DisplayText = at(5)
 
     class Meta:
@@ -76,13 +80,3 @@ class SchematicSlot(Model):
         return f"{self.position}: building {self.building}"
 
 
-class Schematic(SchematicSlot):
-    """A schematic Kaipu offers: its place, the building there, and its price (``BuildCost``)."""
-
-    name: DisplayText | None = None
-    frame: Count | None = None
-    cost_resource: Count | None = None
-    flat_cost: Numeric | None = None
-    flat_cost_applies: Annotated[bool, BeforeValidator(_flat)] | None = None
-    description: DisplayText | None = None
-    cost: float | None = None

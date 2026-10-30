@@ -7,8 +7,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
-from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -84,9 +83,3 @@ class FountainUpgrade(BonusCurved):
         return {"resource": self.resource}
 
 
-class FountainUpgradeRow(FountainUpgrade):
-    """A Fountain upgrade with its price by level and what the screen fills its ``$`` with."""
-
-    cost: RulePrice | None = None
-    dollar_curve: LevelCurve | None = None
-    dollar_shows: str | None = None

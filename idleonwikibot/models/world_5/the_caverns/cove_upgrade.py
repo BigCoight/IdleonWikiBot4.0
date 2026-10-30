@@ -7,7 +7,6 @@ from typing import ClassVar
 from pydantic import Field
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 from idleonwikibot.overrides.constants import section_column
 
@@ -75,8 +74,3 @@ class CoveUpgrade(BonusCurved):
         return {"dollar_curve": LevelCurve(kind="cheaper", per=per) if per else None}
 
 
-class CoveUpgradeRow(CoveUpgrade):
-    """A Cove upgrade with its price by level and its first price."""
-
-    cost: RulePrice | None = None
-    cost_times: float | None = None

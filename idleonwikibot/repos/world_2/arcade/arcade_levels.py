@@ -9,11 +9,11 @@ from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.facts.world_2.arcade.arcade_level_currencies import (
     ARCADE_LEVEL_CURRENCIES,
 )
+from idleonwikibot.models._core.currency import Currency
+from idleonwikibot.models._core.rule_price import RuleTested
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.overrides.names.arcade_currencies import ArcadeCurrenciesFile
-from idleonwikibot.models.world_2.arcade.arcade_level_step import (
-    ArcadeLevelCounter,
-    ArcadeLevelStep,
-)
+from idleonwikibot.models.world_2.arcade.arcade_level_step import ArcadeLevelCounter
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
@@ -25,6 +25,20 @@ from idleonwikibot.repos._core.places import Place
 FIRST = bot_parameter(0, why="the bonus row ArcadeBonus's shared level tests run on; they test the level alone, so any row answers alike")
 #: The companion the bonus rule doubles a bonus for, owned.
 OWNED = bot_parameter(1, why="a page input the bot sets: the companion the rule tests, owned")
+
+
+class ArcadeLevelStepRepoRow(RuleTested):
+    """One level ``ArcadeBonus`` treats on its own: ``value`` is the first bonus there, as the rule gives
+    it (its curve times the step's multiplier); ``with_companion`` the same with the companion the rule
+    reads owned; ``price`` ``ArcadeCost`` at the level before, paid from ``counter`` in ``currency``."""
+
+    with_companion: Numeric | None = None
+    price: Numeric | None = None
+    counter: Count | None = None
+    currency: Currency | None = None
+
+    def render(self) -> str:
+        return f"{self.level}: {self.value} (owned {self.with_companion}), {self.price} from counter {self.counter}"
 
 
 class ArcadeLevelBonusRepo(TestedRepo):
@@ -48,7 +62,7 @@ class ArcadeLevelCounterRepo(Repository[ArcadeLevelCounter]):
             self.add(str(level), ArcadeLevelCounter(level=level, counter=counter))
 
 
-class ArcadeLevelStepRepo(Combined[ArcadeLevelStep]):
+class ArcadeLevelStepRepo(Combined[ArcadeLevelStepRepoRow]):
     """Each level ``ArcadeBonus`` names on its own (``101 == ArcadeUpg[e]``), keyed by the level, with the bonus
     there with the companion owned, ``ArcadeCost``'s price of reaching it and its counter's currency. **A level
     one rule names and the other does not, or a counter the currency file does not hold, is a problem**."""

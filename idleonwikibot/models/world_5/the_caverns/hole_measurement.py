@@ -8,7 +8,6 @@ from pydantic import BeforeValidator
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: The suffix that makes a base bonus approach its value instead of growing by it (``MeasurementBaseBonus``).
@@ -76,8 +75,3 @@ class MeasurementStat(Model):
         hide = ("index",)
 
 
-class MeasurementRow(HoleMeasurement):
-    """A measurement with its stat's name and its price by level (``MeasurementCost``)."""
-
-    stat: DisplayText | None = None
-    cost: RulePrice | None = None
