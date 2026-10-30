@@ -38,3 +38,29 @@ class Membership[K]:
     def value_of(self, key: K) -> bool | None:
         """:meth:`holds`, as a declared section joins it onto a row."""
         return self.holds(key)
+
+    def lacking(self) -> Lacking[K]:
+        """This list joined as whether it leaves each key out (``lacks``): a list of exceptions."""
+        return Lacking(self)
+
+
+@dataclass(frozen=True)
+class Lacking[K]:
+    """A :class:`Membership` joined onto a row as :meth:`Membership.lacks`: ``True`` where the list leaves it out."""
+
+    members: Membership[K]
+
+    def value_of(self, key: K) -> bool | None:
+        """Whether the list leaves ``key`` out; none where there is no list."""
+        return self.members.lacks(key)
+
+
+@dataclass(frozen=True)
+class Always:
+    """One value joined onto every row (a value the game holds that no fact reads yet, given by the repository)."""
+
+    value: int | float | str
+
+    def value_of(self, key: str) -> int | float | str:
+        """The value, whatever the row."""
+        return self.value

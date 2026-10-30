@@ -724,7 +724,6 @@
 "reportUnknownMemberType" = 3
 
 ["idleonwikibot/core/logic/rule_environment.py"]
-"reportAssignmentType" = 1
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 6
@@ -1883,12 +1882,7 @@
 "reportUnknownArgumentType" = 4
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
-"reportUnknownLambdaType" = 1
 
-["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_repo.py"]
-"reportUnknownArgumentType" = 3
-"reportUnknownVariableType" = 3
 
 ["idleonwikibot/repos/world_6/compass/compass_upgrade_fill_repo.py"]
 "reportUnknownArgumentType" = 1
@@ -2239,18 +2233,6 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
-"reportUnknownMemberType" = 3
-"reportUnknownVariableType" = 2
-
-
-["idleonwikibot/subjects/world_5/the_caverns/monuments.py"]
-"reportUnknownMemberType" = 4
-"reportUnknownVariableType" = 2
-
-["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
 
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "reportUnknownArgumentType" = 1

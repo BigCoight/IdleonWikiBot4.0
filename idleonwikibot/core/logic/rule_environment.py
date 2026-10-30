@@ -35,6 +35,7 @@ from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
     BLOCK,
     MODULE_ALIAS,
+    PlayerState,
     RuleRefused,
     RuleRunner,
     parsed_expression,
@@ -128,6 +129,24 @@ class Environment:
     calls: Mapping[str, Branch] = field(default_factory=dict)
     #: Save slots a page sets, by attribute and path; a path names every slot under it.
     slots: Mapping[tuple[str, Path], GameValue] = field(default_factory=dict)
+    #: The player's own state, with what the screen shows there: a call by the name it uses, a save slot
+    #: by its attribute and path (past the slots a page sets; a path names every slot under it), or
+    #: ``this``. Reading one raises ``ReadsSave``.
+    states: Mapping[str | tuple[str, Path], PlayerState] = field(default_factory=dict)
+    #: Blocks that hand their first argument back: the screen's number formatting around a value.
+    passes: frozenset[str] = frozenset()
+
+    def with_states(self, states: Mapping[str | tuple[str, Path], PlayerState]) -> Environment:
+        """This environment with ``states`` declared as the player's own."""
+        return replace(self, states={**self.states, **states})
+
+    def with_passes(self, blocks: frozenset[str]) -> Environment:
+        """This environment with ``blocks`` handing their first argument back (``CommaNotation``)."""
+        return replace(self, passes=self.passes | blocks)
+
+    def with_calls(self, calls: Mapping[str, Branch]) -> Environment:
+        """This environment with ``calls`` answerable as well (the branches of a rules fact a screen calls)."""
+        return replace(self, calls={**self.calls, **calls})
 
     def with_slots(self, slots: Mapping[tuple[str, Path], GameValue]) -> Environment:
         """This environment with ``slots`` set as well (a page's step, a row's own level)."""
@@ -144,13 +163,19 @@ class Environment:
         for (attribute, path), value in self.slots.items():
             if attribute == slot.attribute and slot.path[: len(path)] == path:
                 return value
+        for (attribute, path), state in ((key, one) for key, one in self.states.items() if isinstance(key, tuple)):
+            if attribute == slot.attribute and slot.path[: len(path)] == path:
+                raise state.refuse(f"{slot.attribute}{list(slot.path)}")
         found, held = self.profile(slot.attribute)
         if not found:
             return 0
         for step in slot.path:
-            if not isinstance(held, list | dict) or (isinstance(held, list) and not 0 <= int(step) < len(held)):
+            if isinstance(held, list) and 0 <= int(step) < len(held):
+                held = held[int(step)]
+            elif isinstance(held, Mapping):
+                held = _keyed(held, step)
+            else:
                 return 0
-            held = held[int(step)] if isinstance(held, list) else held.get(str(step), 0)
         return held
 
 
@@ -197,6 +222,12 @@ class EnvironmentRunner(RuleRunner):
             self._exec(node)
         else:
             self._exec_expression(node)
+
+    def _eval_this(self, node: Node) -> Evaluated:
+        """``this``, the screen's actor: its declared state where the environment holds one."""
+        if "this" in self.environment.states:
+            raise self.environment.states["this"].refuse("this")
+        return super()._eval_this(node)
 
     def attribute(self, name: str, node: Node) -> GameValue:
         """A game attribute as the build and the profile give it."""
@@ -284,6 +315,11 @@ class EnvironmentRunner(RuleRunner):
         arguments = [self.evaluate(one) for one in self._field(node, "arguments").named_children]
         keyed = bool(arguments) and isinstance(arguments[0], str)
         name = f"{block}.{arguments[0]}" if keyed else block
+        if block in self.environment.passes and arguments:
+            passed: GameValue = arguments[0]
+            return passed
+        if name in self.environment.states:
+            raise self.environment.states[name].refuse(term_name(node) or name)
         branch = self.environment.calls.get(name)
         if branch is None:
             found, family = new_account.value(f"{block}(...)")
@@ -292,6 +328,14 @@ class EnvironmentRunner(RuleRunner):
                 return answer
             raise RuleRefused(f"`{term_name(node) or name}` calls a rule the fact does not store")
         return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch)
+
+
+def _keyed(held: Mapping[str, GameValue] | Mapping[int, GameValue], step: int | str) -> GameValue:
+    """A save map's entry ``step``, keyed as text or as a number; 0 where it holds none."""
+    for key, value in held.items():
+        if str(key) == str(step):
+            return value
+    return 0
 
 
 def _held(value: GameValue) -> GameValue:

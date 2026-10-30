@@ -47,7 +47,7 @@ class Across[M: Model](_Positional[M]):
     to its entry's name); the first entry fixes the rows. ``fixed`` gives every row the same value of a field
     the section does not hold (a share of a rule the screen draws, until a fact reads it)."""
 
-    def __init__(self, model: type[M], name: str, position: str | None = None, start: int = 0,
+    def __init__(self, model: type[M], name: str, /, position: str | None = None, start: int = 0,
                  fixed: Mapping[str, Json] | None = None, **fields: str) -> None:
         super().__init__(model, name, position, start)
         self.fields = fields

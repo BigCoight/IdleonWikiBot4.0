@@ -4,12 +4,12 @@
 # `any:<folder>` is the uses of `Any` under a folder of the package.
 [limit]
 long_functions = 82
-pending_constants = 60
+pending_constants = 58
 ported_formulas = 28
 hand_readers = 21
 known_failures = 81
-subject_shortcuts = 4227
-hand_rules = 203
+subject_shortcuts = 4094
+hand_rules = 200
 "any:core/app" = 90
 "any:core/bonuses" = 19
 "any:core/cli" = 5
@@ -27,6 +27,6 @@ hand_rules = 203
 "any:core/tools" = 216
 "any:core/wiki" = 289
 "any:facts" = 0
-"any:models" = 20
-"any:repos" = 212
-"any:subjects" = 998
+"any:models" = 18
+"any:repos" = 205
+"any:subjects" = 965

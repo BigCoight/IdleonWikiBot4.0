@@ -2932,9 +2932,6 @@
 "explicit-any" = 1
 
 
-["idleonwikibot/models/world_5/the_caverns/building.py"]
-"explicit-any" = 2
-"misc" = 3
 
 ["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
 "explicit-any" = 1
@@ -2942,11 +2939,7 @@
 ["idleonwikibot/models/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/cove/cove_upgrade.py"]
-"explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
 "explicit-any" = 1
@@ -3725,9 +3718,6 @@
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
-"explicit-any" = 3
-"misc" = 18
 
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
@@ -4256,21 +4246,9 @@
 "explicit-any" = 22
 "misc" = 139
 
-["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
-"explicit-any" = 7
-"misc" = 24
-
-["idleonwikibot/subjects/world_5/the_caverns/camp.py"]
-"explicit-any" = 1
-"misc" = 6
-
 ["idleonwikibot/subjects/world_5/the_caverns/layers.py"]
 "explicit-any" = 1
 "misc" = 5
-
-["idleonwikibot/subjects/world_5/the_caverns/monuments.py"]
-"explicit-any" = 15
-"misc" = 85
 
 ["idleonwikibot/subjects/world_5/the_caverns/page.py"]
 "explicit-any" = 20
@@ -4283,10 +4261,6 @@
 ["idleonwikibot/subjects/world_5/the_caverns/villagers.py"]
 "explicit-any" = 1
 "misc" = 14
-
-["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
-"explicit-any" = 3
-"misc" = 13
 
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "explicit-any" = 20

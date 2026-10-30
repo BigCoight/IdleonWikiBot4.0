@@ -1,56 +1,67 @@
-"""The Fountain's upgrades."""
+"""The Fountain's upgrades, each with its price by level (``Cost_FountainUPG``) and what the screen fills its
+``$`` with."""
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules import (
+    CAVERNS_SHOP_COSTS,
+)
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade,
+    FountainUpgradeRow,
 )
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos._core.declared_sections import GroupedSection, Reads, entry_of
+from idleonwikibot.repos._core.membership import Always, Lacking, Membership
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_5.the_caverns.holes_info import SECTION, entries
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
+    FountainUpgradeFillRepo,
+)
 
-#: The `HolesInfo` entry listing the upgrades that cannot be marbleized, each
-#: written ``"<group>_<index>"``.
-NOT_MARBLEIZED = section_index("HolesInfo", "Holes2")
+#: The ragged section holding the not-marbleized list.
+NOT_MARBLEIZED_IN = "HolesInfo"
+#: Where the Fountain's currencies start among the Hole's resources (``Holes[9]``).
+FOUNTAIN_CURRENCIES = pending(30, why="fact: CanWeAfford_FountainUPG pays from Holes[9][30 + column 3]")
+
+
+def _row_keys(listed: Texts) -> list[str]:
+    """The list's ``g_i`` as the rows' keys, ``g:i``."""
+    return [":".join(one.split("_")) for one in listed.values]
+
+
+def marbleizable(reads: Reads) -> Lacking[str]:
+    """Whether each upgrade can be marbleized: ``CanWeBUY_Marbleize(g, i)`` is 0 exactly where the not-marbleized
+    list names ``g_i``."""
+    held = entry_of(reads.version, Texts, NOT_MARBLEIZED_IN, section_index(NOT_MARBLEIZED_IN, "Holes2"))
+    return Membership[str].of(None if held is None else _row_keys(held)).lacking()
+
+
+def currencies(reads: Reads) -> Always:
+    """Where the Fountain's currencies start, for every upgrade."""
+    return Always(FOUNTAIN_CURRENCIES)
 
 
 class FountainUpgradeRepo(Repository[FountainUpgrade]):
-    """`HoleFountUPG`, keyed by group and position.
+    """``HoleFountUPG``'s three lists, one per water, keyed ``water:index``: every rule indexes an upgrade by both
+    (its level is ``Holes[31][g][i]``), and names repeat across the waters."""
 
-    The section is three lists of upgrades rather than one flat table, and every
-    rule that reads it indexes by both the group and the position -- the level
-    of upgrade *i* of group *g* is ``save.Holes[31][g][i]`` -- so both are
-    carried and the pair is the key.
-
-    Keyed by the pair and not by the name: `Currency Booster I` and its numbered
-    siblings repeat across groups, and keying on the word would lose the repeats
-    to a collision.
-
-    Whether an upgrade can be marbleized comes from `HolesInfo[76]`.
-    """
-
-    sections = ("HoleFountUPG", SECTION)
-    fountain_groups = GroupedSection(Texts, "HoleFountUPG")
+    upgrades = GroupedSection(FountainUpgrade, "HoleFountUPG", position="index", group="group",
+                              joined={"can_marbleize": marbleizable, "currencies_from": currencies})
     columns_from = "HoleFountUPG"
     place = Place("The Caverns", "Fountain")
+    row_key = "{group}:{index}"
 
-    def build(self) -> None:
-        found = entries(self, NOT_MARBLEIZED)
-        excluded = {str(one) for one in found[0]} if found else set()
-        for held in self.fountain_groups:
-            group = held.position
-            for index, raw in held.rows.items():
-                try:
-                    upgrade = FountainUpgrade.from_row(
-                        raw.values,
-                        group=group,
-                        index=index,
-                        can_marbleize=f"{group}_{index}" not in excluded,
-                    )
-                except ValueError as error:
-                    self.version.problem(f"HoleFountUPG[{group}][{index}]: {error}")
-                    continue
-                self.add(f"{group}:{index}", upgrade)
+
+class Fountain(Combined[FountainUpgradeRow]):
+    """`FountainUpgradeRepo`'s upgrades with ``Cost_FountainUPG`` by level as ``cost`` and the screen's ``$``."""
+
+    primary = FountainUpgradeRepo
+    joins = (
+        Join(Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, args=("group", "index")), into="cost"),
+        Join(FountainUpgradeFillRepo, drop=("water", "index"), rename={"curve": "dollar_curve", "shows": "dollar_shows"}),
+    )

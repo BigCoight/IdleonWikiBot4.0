@@ -137,7 +137,6 @@
 "models/items/item_use_outcome.py" = 1
 "models/talents/talent.py" = 1
 "models/world_3/construction/construction_building.py" = 1
-"models/world_5/the_caverns/fountain/fountain_upgrade.py" = 1
 "models/world_6/sneaking/sneaking_item.py" = 1
 "models/world_6/sneaking/sneaking_twin.py" = 1
 "repos/_core/rule_text.py" = 1
@@ -198,9 +197,6 @@
 "repos/world_5/gaming/msa_bonus_facts.py" = 2
 "repos/world_5/sailing/bog_log_guess_repo.py" = 3
 "repos/world_5/sailing/sailing_ship_frame_facts.py" = 1
-"repos/world_5/the_caverns/cove/cove_upgrade_repo.py" = 3
-"repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py" = 4
-"repos/world_5/the_caverns/hole_building_repo.py" = 3
 "repos/world_5/the_caverns/measurements/hole_measurement_repo.py" = 1
 "repos/world_5/the_caverns/monuments/bravery_enemy_repo.py" = 1
 "repos/world_5/the_caverns/monuments/bravery_line_repo.py" = 1
@@ -232,9 +228,6 @@
 "subjects/world_3/bubba/bubba.py" = 1
 "subjects/world_4/breeding/breeding_tables.py" = 1
 "subjects/world_5/divinity/divinity.py" = 6
-"subjects/world_5/the_caverns/buff_caverns.py" = 4
-"subjects/world_5/the_caverns/camp.py" = 1
-"subjects/world_5/the_caverns/workshop.py" = 7
 "subjects/world_6/compass/windwalker.py" = 2
 "subjects/world_6/farming/farming.py" = 1
 "subjects/world_6/grimoire/grimoire.py" = 1
@@ -294,7 +287,6 @@
 "repos/world_5/gaming/gaming_fertilizer/gaming_fertilizer_repo.py" = 1
 "repos/world_5/gaming/msa_bonus_facts.py" = 1
 "repos/world_5/sailing/sailing_ship_frame_facts.py" = 1
-"repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py" = 2
 "repos/world_6/compass/compass_upgrade_fill_repo.py" = 2
 "repos/world_6/orblet_market/orblet_market_price_repo.py" = 1
 "repos/world_6/royal_armory/outpost_command_rank_facts.py" = 1
@@ -462,9 +454,6 @@
 "subjects/world_5/divinity/divinity.py" = 2
 "subjects/world_5/gaming/upgrades.py" = 1
 "subjects/world_5/sailing/sailing.py" = 1
-"subjects/world_5/the_caverns/buff_caverns.py" = 2
-"subjects/world_5/the_caverns/monuments.py" = 1
-"subjects/world_5/the_caverns/workshop.py" = 2
 "subjects/world_7/coral_reef/coral_reef.py" = 1
 "subjects/world_7/jelly_operation/jelly_operator.py" = 6
 "subjects/world_7/minehead/minehead.py" = 1
@@ -739,7 +728,6 @@
 "models/items/stat_item.py" = 2
 "models/talents/talent_book_library/talent_book.py" = 2
 "models/world_1/statues/statue.py" = 2
-"models/world_5/the_caverns/building.py" = 2
 "repos/_core/base.py" = 2
 "repos/_core/history_runs.py" = 5
 "repos/_core/misc/upgrades/base.py" = 3
@@ -799,7 +787,6 @@
 "repos/world_5/gaming/gaming_mutation_repo.py" = 2
 "repos/world_5/gaming/gaming_shop_upgrade_repo.py" = 2
 "repos/world_5/sailing/bog_log_guess_repo.py" = 2
-"repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py" = 4
 "repos/world_6/compass/compass_upgrade_fill_repo.py" = 5
 "repos/world_6/royal_armory/armory_upgrade_repo.py" = 2
 "repos/world_6/royal_armory/outpost_command_rank_facts.py" = 2
@@ -912,10 +899,6 @@
 "subjects/world_5/gaming/palette.py" = 2
 "subjects/world_5/gaming/superbits.py" = 2
 "subjects/world_5/sailing/sailing.py" = 23
-"subjects/world_5/the_caverns/buff_caverns.py" = 8
-"subjects/world_5/the_caverns/camp.py" = 2
-"subjects/world_5/the_caverns/monuments.py" = 16
-"subjects/world_5/the_caverns/workshop.py" = 4
 "subjects/world_6/compass/windwalker.py" = 22
 "subjects/world_6/farming/farming.py" = 16
 "subjects/world_6/grimoire/grimoire.py" = 3

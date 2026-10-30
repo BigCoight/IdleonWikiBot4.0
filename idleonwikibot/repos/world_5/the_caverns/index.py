@@ -12,6 +12,10 @@ from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import
     StudyRow as StudyRow,
 )
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding as HoleBuilding
+from idleonwikibot.models.world_5.the_caverns.building import Schematic as Schematic
+from idleonwikibot.models.world_5.the_caverns.building import (
+    SchematicSlot as SchematicSlot,
+)
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry as CampEntry
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (
     CosmoUpgrade as CosmoUpgrade,
@@ -19,8 +23,14 @@ from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade impor
 from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import (
     CoveUpgrade as CoveUpgrade,
 )
+from idleonwikibot.models.world_5.the_caverns.cove.cove_upgrade import (
+    CoveUpgradeRow as CoveUpgradeRow,
+)
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade as FountainUpgrade,
+)
+from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
+    FountainUpgradeRow as FountainUpgradeRow,
 )
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill import (
     FountainUpgradeFill as FountainUpgradeFill,
@@ -129,17 +139,15 @@ from idleonwikibot.repos.world_5.the_caverns.cavern_step_rules_repo import (
 from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
     CosmoUpgradeRepo as CosmoUpgradeRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.cove.cove_price_repo import (
-    CovePriceRepo as CovePriceRepo,
-)
+from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import Cove as Cove
 from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import (
     CoveUpgradeRepo as CoveUpgradeRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_price_repo import (
-    FountainPriceRepo as FountainPriceRepo,
-)
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo as FountainUpgradeFillRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
+    Fountain as Fountain,
 )
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
     FountainUpgradeRepo as FountainUpgradeRepo,
@@ -231,6 +239,15 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo impo
 )
 from idleonwikibot.repos.world_5.the_caverns.occurrence_repo import (
     OccurrenceRepo as OccurrenceRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.schematics import (
+    SchematicRepo as SchematicRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.schematics import (
+    SchematicSlotRepo as SchematicSlotRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.schematics import (
+    SchematicsOfferedRepo as SchematicsOfferedRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_action_repo import (
     BellActionRepo as BellActionRepo,

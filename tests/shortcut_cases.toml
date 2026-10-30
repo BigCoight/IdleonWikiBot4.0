@@ -698,47 +698,13 @@
 "rounding" = 5
 "untyped read" = 10
 
-["subjects"."subjects/world_5/the_caverns/buff_caverns.py"]
-"formula" = 2
-"game code" = 3
-"lookup" = 10
-"method" = 7
-"rounding" = 8
-"untyped read" = 4
-
-["subjects"."subjects/world_5/the_caverns/camp.py"]
-"formula" = 1
-"game code" = 2
-"game table" = 1
-"lookup" = 5
-"method" = 3
-"rounding" = 1
-"untyped read" = 1
-
-
-["subjects"."subjects/world_5/the_caverns/monuments.py"]
-"formula" = 5
-"game code" = 1
-"lambda" = 3
-"lookup" = 19
-"method" = 16
-"pending" = 2
-"rounding" = 3
-"untyped read" = 3
 
 
 
 
-["subjects"."subjects/world_5/the_caverns/workshop.py"]
-"formula" = 1
-"game code" = 9
-"game table" = 1
-"lambda" = 1
-"lookup" = 4
-"method" = 7
-"pending" = 3
-"rounding" = 4
-"untyped read" = 3
+
+
+
 
 ["subjects"."subjects/world_6/compass/windwalker.py"]
 "formula" = 8
@@ -1220,9 +1186,6 @@
 ["repositories"."repos/world_5/sailing/sailing_slot_cost_facts.py"]
 "hand rule" = 1
 
-["repositories"."repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
-"hand join" = 1
-"untyped read" = 2
 
 ["repositories"."repos/world_5/the_caverns/holes_info.py"]
 "untyped read" = 1
@@ -1754,8 +1717,6 @@
 ["hand rebuilds"."subjects/world_5/gaming/palette.py"]
 "unit scaling" = 2
 
-["hand rebuilds"."subjects/world_5/the_caverns/monuments.py"]
-"unit scaling" = 1
 
 ["hand rebuilds"."subjects/world_6/royal_armory/fills.py"]
 "unit scaling" = 8

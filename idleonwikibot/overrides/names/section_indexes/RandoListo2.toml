@@ -17,12 +17,26 @@ evidence = "rule"
 
 [[entry]]
 section = "RandoListo2"
+index = 11
+name = "CoveUpgradeNames"
+evidence = "content"
+note = "the Cove upgrades' names, Opal_Find first, lined up with the next three entries"
+
+[[entry]]
+section = "RandoListo2"
+index = 12
+name = "CoveUpgradeTexts"
+evidence = "content"
+note = "the Cove upgrades' texts, each with the { its bonus is written at"
+
+[[entry]]
+section = "RandoListo2"
 index = 13
-name = "Holes2"
-evidence = "function"
+name = "Cglunko_upgBon"
+evidence = "rule"
 
 [[entry]]
 section = "RandoListo2"
 index = 14
-name = "Holes2"
-evidence = "function"
+name = "Cglunko_upgCost"
+evidence = "rule"

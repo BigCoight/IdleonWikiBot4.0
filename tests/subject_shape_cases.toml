@@ -362,22 +362,12 @@
 "regex" = 8
 "string rows" = 8
 
-["subjects/world_5/the_caverns/buff_caverns.py"]
-"cast" = 7
-"validation" = 2
-
-["subjects/world_5/the_caverns/camp.py"]
-"cast" = 2
-
-["subjects/world_5/the_caverns/monuments.py"]
-"cast" = 5
-"regex" = 3
 
 
 
 
-["subjects/world_5/the_caverns/workshop.py"]
-"cast" = 12
+
+
 
 ["subjects/world_6/compass/windwalker.py"]
 "cast" = 9

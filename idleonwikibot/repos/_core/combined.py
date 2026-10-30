@@ -85,7 +85,8 @@ class Join:
     into: str | None = None
     #: Whether every primary row has a source row: one without is a problem.
     required: bool = False
-    #: The primary row's field naming the source row's key, where several primary rows share one source row.
+    #: The primary row's field naming the source row's key (or, with ``to="position"``, its position in the
+    #: source's rows), where several primary rows share one source row.
     on: str | None = None
 
     @property
@@ -303,9 +304,7 @@ class Combined[R: Model](Repository[R], AnyCombined):
                 self.version.problem(f"{name}: {one.repo.__name__} has no rows on this build; its fields are empty")
             return {}
         if one.on is not None:
-            on = one.on
-            return {key: str(field_value(row, on)) for key, row in self.built_sources()[self.primary].items()
-                    if str(field_value(row, on)) in source.by_key}
+            return self._joined_on(one, one.on, source)
         rows = one.matched(source.by_key, _model_field, order)
         for key in rows:
             if key.startswith("?"):
@@ -313,6 +312,23 @@ class Combined[R: Model](Repository[R], AnyCombined):
         for key in (key for key in order if one.required and key is not None and key not in rows):
             self.version.problem(f"{name}: {self.primary.__name__} row {key!r} has no {one.repo.__name__} row")
         return rows
+
+
+    def _joined_on(self, one: Join, on: str, source: AnyRepository) -> dict[str, str]:
+        """The source key each primary row's field ``on`` names: the key itself, or with ``to="position"`` the
+        source row at that position, a source row no primary row names then reported."""
+        keys = list(source.by_key)
+        found: dict[str, str] = {}
+        for key, row in self.built_sources()[self.primary].items():
+            value = field_value(row, on)
+            at = _position(value) if one.to == "position" else None
+            named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
+            if named is not None and named in source.by_key:
+                found[key] = named
+        if one.to == "position":
+            for stray in (key for key in keys if key not in set(found.values())):
+                self.version.problem(f"{type(self).__name__}: {one.repo.__name__} row {stray!r} is named by no {self.primary.__name__} row")
+        return found
 
 
 def row_faults(combined: type[AnyCombined]) -> list[str]:

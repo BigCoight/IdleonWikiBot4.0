@@ -232,9 +232,12 @@ class GroupedSection[M: Model](DeclaredSection[M]):
     """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
-                 position: str | None = None, start: int = 0, group: str | None = None) -> None:
+                 position: str | None = None, start: int = 0, group: str | None = None,
+                 joined: Mapping[str, Joined] | None = None) -> None:
         super().__init__(model, name, entry, optional, position, start)
         self.group = group
+        #: Fields each row takes from elsewhere, by field, looked up by the row's ``<group>:<position>``.
+        self.joined = dict(joined or {})
         self._read: weakref.WeakKeyDictionary[Reads, list[Group[M]]] = weakref.WeakKeyDictionary()
 
     @overload
@@ -250,8 +253,9 @@ class GroupedSection[M: Model](DeclaredSection[M]):
         version = instance.version
         found: list[Group[M]] = []
         if not self.absent(version):
+            readers = {field: join(instance) for field, join in self.joined.items()}
             for at, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
-                found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"))))
+                found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"), readers)))
         self._read[instance] = found
         return found
 
@@ -260,12 +264,13 @@ class GroupedSection[M: Model](DeclaredSection[M]):
         group by its declared field."""
         return {f"{group.position}:{index}": row for group in self.__get__(reads, type(reads)) for index, row in group.rows.items()}
 
-    def _rows(self, version: Version, at: int, raws: list[Json]) -> dict[int, M]:
-        """Group ``at``'s rows, each with its position and the group's where declared."""
+    def _rows(self, version: Version, at: int, raws: list[Json], readers: Mapping[str, PerKey]) -> dict[int, M]:
+        """Group ``at``'s rows, each with its position, the group's and its joined fields where declared."""
         rows: dict[int, M] = {}
         for index, raw in enumerate(raws):
             where = f"{self.where}[{at}] row {index}"
-            extra = self.placed(index) | ({} if self.group is None else {self.group: at})
+            extra = (self.placed(index) | ({} if self.group is None else {self.group: at})
+                     | {field: reader.value_of(f"{at}:{index}") for field, reader in readers.items()})
             try:
                 rows[index] = _one(self.model, raw, where, extra)
             except ValueError as error:

@@ -4,8 +4,15 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from pydantic import Field
+
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
+from idleonwikibot.overrides.constants import section_column
+
+#: Upgrades on each page of the Cove screen (``_GenINFO[270]`` picks the page).
+PER_PAGE = section_column(12)
 
 
 class CoveUpgrade(BonusCurved):
@@ -23,14 +30,29 @@ class CoveUpgrade(BonusCurved):
 
     #: The position in the four lists, from 0.
     index: Count
-    #: The Cove screen's page, 0 or 1.
-    page: Count
     name: DisplayText
     description: DisplayText
     #: `RandoListo2[13]`: what one level adds.
     bonus_per_level: Numeric
     #: `RandoListo2[14]`: the base the cost raises to the level.
     cost_base: Numeric
+    #: The shape item's id with its slot left as ``{}``: given by the repository, which holds it until a fact reads
+    #: the screen's counter; not a value of the upgrade's own.
+    shape_item: str = Field(exclude=True)
+
+    @property
+    def page(self) -> int:
+        """The Cove screen's page the upgrade is drawn on, from 0."""
+        return self.index // PER_PAGE
+
+    @property
+    def shape(self) -> ItemId:
+        """The shape item the upgrade is paid in: two upgrades to a shape, a page's shapes after the last page's."""
+        return ItemId(self.shape_item.format(self.index % PER_PAGE // 2 + PER_PAGE // 2 * self.page))
+
+    def derived(self) -> dict[str, object]:
+        """The page and the shape, worked out from the upgrade's place."""
+        return {"page": self.page, "shape": self.shape}
 
     class Meta:
         match_on = "index"
@@ -51,3 +73,10 @@ class CoveUpgrade(BonusCurved):
         """The text's ``$``: the bonus as a discount."""
         per = float(self.bonus_per_level or 0)
         return {"dollar_curve": LevelCurve(kind="cheaper", per=per) if per else None}
+
+
+class CoveUpgradeRow(CoveUpgrade):
+    """A Cove upgrade with its price by level and its first price."""
+
+    cost: RulePrice | None = None
+    cost_times: float | None = None

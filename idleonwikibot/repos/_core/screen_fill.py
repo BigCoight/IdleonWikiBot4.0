@@ -20,13 +20,16 @@ entry of a list by an upgrade's level is read by :func:`list_entry`.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.core.logic import new_account
-from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused
+from idleonwikibot.core.logic.rule_environment import Branch, Path
+from idleonwikibot.core.logic.run_rule import PlayerState, ReadsSave, RuleRefused
+from idleonwikibot.facts._core.rules import GameRule, Rules
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.repos._core.rule_runs import ReadsFacts, environment
 
 if TYPE_CHECKING:
     from idleonwikibot.repos._core.base import AnyRepository
@@ -39,6 +42,9 @@ FORMATTING: dict[str, Any] = {
     "CommaNotation(...)": lambda value, *_: value,
     "NotateNumber(...)": lambda value, *_: value,
 }
+
+#: The same blocks, by name, for a fill run in the rule environment (:func:`fill_at`).
+FORMATTED = frozenset({"CommaNotation", "NotateNumber"})
 
 
 #: A unit written after the number: ``... + "x"``.
@@ -143,6 +149,21 @@ def fitted(repo: AnyRepository, what: str, value_at: Callable[[int], float]) -> 
         except RuleRefused as error:
             repo.refused(what, error)
             return Fitted(None, None, tuple(filled))
+
+
+def fill_at(repository: ReadsFacts, expression: str, slot: tuple[str, Path], states: Mapping[str | tuple[str, Path], PlayerState],
+            rules: Rules | None = None, others: tuple[Path, ...] = ()) -> Callable[[int], float]:
+    """A screen fill's value with the save ``slot`` at each level, run in ``repository``'s build.
+
+    Every call is answered by its stored rule or one of ``rules``' (the screen's own block); every other slot under each of ``others`` reads
+    none (the other upgrades' levels, every marble); a term in ``states`` is the player's own readout
+    (:class:`ReadsSave`)."""
+    rule = GameRule(name="screen fill", inputs=(), statements=(), expression=number_part(expression))
+    calls: dict[str, Branch] = {} if rules is None else {f"{rules.block}.{key}": one for key, one in rules.all().items()}
+    built = environment(repository).with_states(states).with_calls(calls).with_passes(FORMATTED)
+    if others:
+        built = built.with_slots({slot: 0} | {(slot[0], path): 0 for path in others})
+    return lambda level: rule.at(built.with_slots({slot: level}))
 
 
 def curves_from_fills(rows: Iterable[Any], fills: Iterable[Any]) -> None:

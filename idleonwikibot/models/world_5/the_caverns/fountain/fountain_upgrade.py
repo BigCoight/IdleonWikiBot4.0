@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from pydantic import Field
+
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -31,8 +34,11 @@ class FountainUpgrade(BonusCurved):
     #: Position within the group, and the number every rule above indexes by.
     index: Count
     #: Whether the upgrade can be marbleized. ``CanWeBUY_Marbleize(g, i)`` is 0
-    #: exactly where ``"g_i"`` is in `HolesInfo[76]`.
-    can_marbleize: bool = True
+    #: exactly where the not-marbleized list names it, as ``g_i``.
+    can_marbleize: bool | None = True
+    #: Where the Fountain's currencies start among the Hole's resources: given by the repository until a fact
+    #: reads it, not a value of the upgrade's own.
+    currencies_from: int = Field(default=0, exclude=True)
 
     name: DisplayText = column(0)
 
@@ -67,3 +73,20 @@ class FountainUpgrade(BonusCurved):
 
     #: The bonus is the level times this.
     level_times: ClassVar[str] = "bonus_per_level"
+
+    @property
+    def resource(self) -> int:
+        """The Hole resource the upgrade is paid in: its currency past the resources before the Fountain's."""
+        return self.currencies_from + self.currency
+
+    def derived(self) -> dict[str, object]:
+        """The resource the upgrade is paid in, worked out from its currency."""
+        return {"resource": self.resource}
+
+
+class FountainUpgradeRow(FountainUpgrade):
+    """A Fountain upgrade with its price by level and what the screen fills its ``$`` with."""
+
+    cost: RulePrice | None = None
+    dollar_curve: LevelCurve | None = None
+    dollar_shows: str | None = None

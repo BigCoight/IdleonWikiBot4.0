@@ -1,0 +1,47 @@
+"""Kaipu's schematics: each place in his list with the building there and its price (``BuildCost``), and how many
+he offers by his level (``SchematicsAvailable``)."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world_5.the_caverns.cavern_rules import WORKSHOP_RULES
+from idleonwikibot.models.world_5.the_caverns.building import Schematic, SchematicSlot
+from idleonwikibot.overrides.constants import bot_parameter, pending
+from idleonwikibot.repos._core.across import Across
+from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.levelled import At
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
+
+#: The schematic rules' second argument, which neither reads.
+UNREAD = bot_parameter(0, why="the schematic rules' second argument, which neither rule reads")
+#: The Kaipu levels the page samples, until a fact reads where the offered schematics reach their cap.
+KAIPU_LEVELS = pending(range(1, 41), why="fact: the Kaipu level where SchematicsAvailable reaches min(105, HolesBuildings.length), in workshop_rules")
+
+
+class SchematicSlotRepo(Repository[SchematicSlot]):
+    """Each place in Kaipu's list and the building row it names, keyed by the place."""
+
+    slots = Across(SchematicSlot, "HolesInfo", position="position", building="BuildCost")
+    place = Place("The Caverns")
+
+
+class SchematicRepo(Combined[Schematic]):
+    """Each schematic Kaipu offers, in his order, with its building and its price as the screen rounds it, with no
+    Lamp discount. **A building no place names is a problem**: the screen has not been told where to draw it."""
+
+    primary = SchematicSlotRepo
+    joins = (
+        Join(HoleBuildingRepo, on="building", to="position", required=True),
+        Join(At(WORKSHOP_RULES, "BuildCost", over=SchematicSlotRepo, args=("position",), arguments=(UNREAD,), shown="round"),
+             drop=("level",), rename={"value": "cost"}),
+    )
+
+
+class SchematicsOfferedRepo(SteppedRepo):
+    """How many schematics Kaipu offers, by his level."""
+
+    place = Place("The Caverns")
+    stepped = Stepped(WORKSHOP_RULES, "SchematicsAvailable", arguments=(UNREAD, UNREAD))
+    steps = KAIPU_LEVELS
