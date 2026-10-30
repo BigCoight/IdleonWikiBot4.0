@@ -51,9 +51,9 @@ def test_arcade_buckets_carry_each_rewards_grant(cut: Cut) -> None:
     source = Source.for_version(cut())
     buckets = source.repo(ArcadeBucketRepo).as_list
     assert len(buckets) == 7
-    white = {one.id: one for one in buckets[0].rewards}
-    assert (white["a0"].portal, white["a7"].slots, white["a8"].amount) == ("d0", [75], "50xLV")
-    gold = {one.id: one for one in buckets[3].rewards}
+    white = {one.reward: one for one in buckets[0].rewards}
+    assert (white["a0"].grant and white["a0"].grant.portal, white["a7"].grant and white["a7"].grant.slots, white["a8"].amount) == ("d0", [75], "50xLV")
+    gold = {one.reward: one for one in buckets[3].rewards}
     stamps = gold["a19"].items
     assert [source.item_name(one.item) for one in stamps] == ["Arcade Ball Stamp", "Gold Ball Stamp", "Ball Timer Stamp"]
     assert [one.share for one in stamps] == pytest.approx([0.08, 0.184, 0.736])
@@ -65,12 +65,12 @@ def test_a_buckets_chances_are_its_codes(cut: Cut) -> None:
         assert bucket.name
         assert sum(one.chance for one in bucket.rewards) == pytest.approx(
             1 if len(bucket.rewards) > 3 or bucket.tier == 0 else len(bucket.rewards))  # noqa: PLR2004 -- the jackpot grants each of its three
-    dementia = {one.id: one for one in buckets[4].rewards}
+    dementia = {one.reward: one for one in buckets[4].rewards}
     # The panel omits BallJoePickle; the code draws it from the dice's share.
     assert dementia["a27"].items[0].item == "BallJoePickle"
     assert (dementia["a27"].chance, dementia["a4"].chance) == pytest.approx((0.01, 0.17))
     # The panel omits BallJoePickle and lists the dice above the code's chance.
-    assert dementia["a27"].listed is None and dementia["a4"].listed == pytest.approx(0.18)
+    assert dementia["a27"].panel_chance is None and dementia["a4"].panel_chance == pytest.approx(18)
     assert not dementia["a27"].panel_agrees and not dementia["a4"].panel_agrees
     # A panel figure that is the code's rounded to the panel's decimals is no mismatch.
     assert all(one.panel_agrees for one in buckets[3].rewards)

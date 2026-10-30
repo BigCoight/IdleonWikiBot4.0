@@ -29,6 +29,7 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
     AlchemyShopReward,
     AlchemyShopStep,
 )
+from idleonwikibot.models.world_2.arcade.arcade_bucket import ArcadeBucketReward
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import code_grant_names, worlds
 from idleonwikibot.repos._core.version import Version
@@ -264,9 +265,8 @@ def _repo() -> ItemSourceRepo:
     repo.arcade_grants = _Rows(  # type: ignore[assignment]
         {"a10": SimpleNamespace(items=[SimpleNamespace(item="Timecandy1", qty=1)])}
     )
-    repo.arcade_buckets = _Rows(  # type: ignore[assignment]
-        {"1": SimpleNamespace(tier=1, name="Copper", rewards=[SimpleNamespace(id="a10")])}
-    )
+    copper: list[ArcadeBucketReward] = [ArcadeBucketReward(tier=1, reward="a10", chance=1)]
+    repo.arcade_buckets = _Rows({"1": SimpleNamespace(tier=1, name="Copper", rewards=copper)})  # type: ignore[assignment]
     repo.crossover = _Rows(  # type: ignore[assignment]
         {
             "0": SimpleNamespace(

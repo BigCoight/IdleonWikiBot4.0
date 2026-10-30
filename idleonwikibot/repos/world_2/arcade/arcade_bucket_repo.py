@@ -2,55 +2,28 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.overrides.names.arcade_buckets import ArcadeBucketsFile
 from idleonwikibot.models.world_2.arcade.arcade_bucket import (
     ArcadeBucket,
     ArcadeBucketReward,
     ArcadeBucketRow,
-    ArcadeGrantShare,
 )
-from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
-from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
-from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
 from idleonwikibot.repos._core.override_joins import JoinOverride
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
     ArcadeBucketDrawRepo,
-    panel_agrees,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
 
 
-class ArcadeBucketRewardRepo(Repository[ArcadeBucketReward]):
-    """Each drawn reward, keyed ``tier:reward``, with what it hands out (`ArcadeGrantFacts`): its items,
-    each with its share where the code picks one of several, and the other kinds of grant."""
+class ArcadeBucketRewardRepo(Combined[ArcadeBucketReward]):
+    """Each drawn reward, keyed ``tier:reward``, with its grant (`ArcadeGrantFacts`) joined on the reward's id:
+    a reward drawn in several buckets is granted the same way in each."""
 
-    place = Place("Arcade")
-
-    draws: ArcadeBucketDrawRepo
-    grants: ArcadeGrantFacts
-
-    def build(self) -> None:
-        for key, one in self.draws.items():
-            self.add(key, self._reward(one))
-
-    def _reward(self, one: ArcadeBucketDraw) -> ArcadeBucketReward:
-        listed = None if one.panel_chance is None else one.panel_chance / 100
-        agrees = panel_agrees(one.chance, one.panel_chance)
-        grant = self.grants.get(one.reward)
-        if grant is None:
-            return ArcadeBucketReward(tier=one.tier, id=one.reward, picture=picture_number(one.reward), amount=one.amount,
-                                      chance=one.chance, listed=listed, panel_agrees=agrees)
-        shares = [ArcadeGrantShare(item=ItemId(item.item), count=item.qty, share=share)
-                  for item, share in zip(grant.items, grant.shares(one.chance), strict=True)]
-        return ArcadeBucketReward(
-            tier=one.tier, id=one.reward, picture=picture_number(one.reward), amount=one.amount, chance=one.chance,
-            listed=listed, panel_agrees=agrees, items=shares, slots=grant.slots, currencies=grant.currencies,
-            gems=grant.gems, money=grant.money, placed=grant.placed, portal=grant.portal,
-        )
+    primary = ArcadeBucketDrawRepo
+    joins = (Join(ArcadeGrantFacts, on="reward", into="grant"),)
 
 
 class ArcadeBucketGroupRepo(GroupedRepo[ArcadeBucket]):

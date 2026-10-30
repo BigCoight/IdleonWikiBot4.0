@@ -276,10 +276,10 @@ end
 -- The note for a reward whose bucket panel shows another chance than its code draws, or none.
 local function panelNote(reward)
     local draws = string.format('its code draws it at %g%%', reward.chance * 100)
-    if reward.listed == nil then
+    if reward.panelChance == nil then
         return "The game's bucket panel does not list this reward; " .. draws .. '.'
     end
-    return string.format("The game's bucket panel shows %g%%; ", reward.listed * 100) .. draws .. '.'
+    return string.format("The game's bucket panel shows %g%%; ", reward.panelChance) .. draws .. '.'
 end
 
 function p.buckets(frame)
@@ -294,14 +294,14 @@ function p.buckets(frame)
             local said = reward.panelAgrees and '' or ('<br><small>' .. panelNote(reward) .. '</small>')
             if reward.items then
                 for _, one in ipairs(reward.items) do
-                    rows[#rows + 1] = { key = reward.id .. ':' .. one.item, cells = {
+                    rows[#rows + 1] = { key = reward.reward .. ':' .. one.item, cells = {
                         amount = T.amount(one.count), reward = picture .. '{{ItemDisplay|' .. one.item .. '}}',
                         chance = T.chance(reward.chance * one.share) .. said,
                     } }
                 end
             else
-                local name = (notes.get('rewards', reward.id) or {}).name or ''
-                rows[#rows + 1] = { key = reward.id, cells = {
+                local name = (notes.get('rewards', reward.reward) or {}).name or ''
+                rows[#rows + 1] = { key = reward.reward, cells = {
                     amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance) .. said,
                 } }
             end
@@ -316,7 +316,7 @@ function p.buckets(frame)
     -- Every bucket's and reward's note marked as read: each is read by one tab.
     for _, bucket in ipairs(T.rows('Arcade', 'buckets')) do
         notes.get('buckets', bucket.tier)
-        for _, reward in ipairs(bucket.rewards) do notes.get('rewards', reward.id) end
+        for _, reward in ipairs(bucket.rewards) do notes.get('rewards', reward.reward) end
     end
     local stray = {}
     for _, table_name in ipairs({ 'buckets', 'rewards' }) do

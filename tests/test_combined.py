@@ -35,7 +35,9 @@ def test_the_sources_are_registered_and_get_no_changelog_page() -> None:
     names = {repo.__name__ for repo in all_repositories()}
     assert source_names() <= names
     assert source_names() <= changes.unpublished()
-    assert not {repo.__name__ for repo in combined_repositories()} & changes.unpublished()
+    # A combined repository another joins is a source like any other; the one at the top gets the page.
+    tops = {repo.__name__ for repo in combined_repositories()} - source_names()
+    assert not tops & changes.unpublished()
 
 
 def test_a_capture_before_the_combined_repository_is_recomposed_from_its_sources() -> None:

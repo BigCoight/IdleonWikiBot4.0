@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from contextvars import ContextVar
-from typing import Self
+from typing import Protocol, Self, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -90,7 +90,17 @@ def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[s
         default: object = info.get_default(call_default_factory=True)
         if info.is_required() or value != default:
             out[info.alias or to_camel(name)] = _published(value, item_name)
+    if isinstance(model, Derives):
+        # A game value the row works out from its fields (an item's share of a reward) is published as one.
+        out |= {to_camel(name): _published(value, item_name) for name, value in model.derived().items()}
     return out
+
+
+@runtime_checkable
+class Derives(Protocol):
+    """A row that works values out from its own fields (``derived``), each published beside them."""
+
+    def derived(self) -> dict[str, object]: ...
 
 
 def _nested_row(info: FieldInfo) -> type[Row] | None:

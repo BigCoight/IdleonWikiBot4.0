@@ -75,3 +75,23 @@ def test_grouped_rows_hold_their_field_and_the_override_names_each_group(tmp_bui
     # The names file names seven buckets; this build holds two: the claim reports each it lacks.
     problems = [one for held in version.problems_by_repository().values() for one in held]
     assert any("names no row of this build" in one for one in problems), problems
+
+
+def test_a_percent_becomes_a_fraction_only_through_its_conversion() -> None:
+    from idleonwikibot.models._core.units import Percent
+
+    assert (Percent.to_fraction(25), Percent.of_fraction(0.25)) == (0.25, 25)
+
+
+def test_the_guards_count_a_unit_scaled_a_row_copied_and_a_fact_picked_apart() -> None:
+    from idleonwikibot.core.tools.checks.shortcuts import hand_rebuilds
+
+    source = (
+        "class R:\n"
+        "    def build(self):\n"
+        "        fact = self.fact(F)\n"
+        "        draws = fact.buckets\n"
+        "        one = draws.get('0')\n"
+        "        made = Row(tier=one.tier, reward=one.reward, amount=one.amount, chance=one.chance / 100)\n"
+    )
+    assert hand_rebuilds(source) == {"unit scaling": 1, "copied fields": 1, "fact lookup": 1}

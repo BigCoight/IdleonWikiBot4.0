@@ -30,6 +30,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
+- class `Percent` (`models._core.units`): A chance the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 
 ## Places, worlds and names
 
@@ -107,6 +108,13 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `SummedRepo` (`repos._core.levelled`): A rule summed over its page input on each row of another repository (:class:`Summed`)
 - class `TestedRepo` (`repos._core.levelled`): A rule at each value its code tests its page input equal to (:class:`Tested`)
 - class `AtRepo` (`repos._core.levelled`): A rule on each row of another repository at a level the row holds (:class:`At`)
+- class `Grouped` (`repos._core.grouped`): ``over``'s rows grouped by their field ``by``, each group's rows held under ``into``
+- class `GroupedRepo` (`repos._core.grouped`): A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order
+- `named_in` (`repos._core.override_joins`): A joined field ``name`` under the combined row's name for it: ``rename``'s, else its own
+- class `JoinOverride` (`repos._core.override_joins`): The rows of ``file``'s ``table``, each joined onto the row it names
+- class `ReadsFacts` (`repos._core.fact_groups`): What reads a fact's rows: a repository, which reads its build's facts
+- class `FactGroups` (`repos._core.fact_groups`): The groups ``groups`` reads of ``fact``'s record (a map of lists of ``E``), as ``model`` rows tagged with their key under ``group``
+- class `FactEntries` (`repos._core.fact_groups`): The entries ``entries`` reads of ``fact``'s record (a map of ``E`` by key, a reward's grant by its id), as ``model`` rows with the key under ``key``; an entry that does not fit is reported and left out
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
@@ -129,6 +137,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `value_of` (`repos._core.declared_sections`): ``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads sections named in data rather than declared (each still lists the sections it reads)
 - `entry_of` (`repos._core.declared_sections`): Entry ``entry`` of ``name`` as ``model``, as a declared :class:`OptionalValue` reads it: ``None`` where the section stops short of it
 - `declared_sections` (`repos._core.declared_sections`): Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional
+- `declare_rows` (`repos._core.declared_sections`): Name ``section`` as one of ``owner``'s declared sections of rows, for the default build: a declaration that is not a game section (a fact's rows) joins the list this way
 - `row_sections` (`repos._core.declared_sections`): ``owner``'s declared sections of rows, its bases' first
 - class `PlainValues` (`models._core.plain_values`): A list of plain values the game ships as one entry; built with :meth:`of`
 - class `Recorded` (`models._core.plain_values`): A list a coverage run records the reads of (`core/coverage/column_reads.py`): a plain-value model built from it is read through it, so a read of ``values[2]`` is a read of the game's column 2
@@ -162,6 +171,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `wholes_of` (`models._core.plain_values`): Each of ``values`` as :func:`whole_of` reads it
 - class `Group` (`models._core.group`): A group of rows, as :class:`~idleonwikibot.repos._core.declared_sections.GroupedSection` reads it
 - `group_row` (`models._core.group`): One ``model`` row of a grouping: ``value`` under ``by`` and its ``rows`` under ``into``, as the model types them
+- `tagged_row` (`models._core.group`): ``entry``'s fields (nested records as their fields) with ``value`` under ``field`` (the group or key it was read under), as ``model``
 
 ## Overrides
 

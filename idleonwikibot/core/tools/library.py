@@ -22,7 +22,7 @@ FACT_LIBRARY_FILE = REPO_ROOT / "docs" / "fact_library.md"
 #: is declared once here; the functions under it are read from the modules.
 NEEDS: dict[str, tuple[str, ...]] = {
     "Game text and plain text": ("models/_core/types.py", "core/text.py"),
-    "Numbers and words on a page": ("core/wiki/numbers.py", "core/wiki/words.py"),
+    "Numbers and words on a page": ("core/wiki/numbers.py", "core/wiki/words.py", "models/_core/units.py"),
     "Places, worlds and names": (
         "repos/_core/places.py",
         "core/wiki/name_rules.py",
@@ -33,7 +33,8 @@ NEEDS: dict[str, tuple[str, ...]] = {
         "core/wiki/picture_index.py",
         "core/wiki/asset_files.py",
     ),
-    "Declared repositories": ("repos/_core/declared.py", "repos/_core/levelled.py"),
+    "Declared repositories": ("repos/_core/declared.py", "repos/_core/levelled.py", "repos/_core/grouped.py",
+                              "repos/_core/override_joins.py", "repos/_core/fact_groups.py"),
     "Reading a section (which declaration fits: `docs/sections.md`)": (
         "repos/_core/section_kinds.py",
         "repos/_core/declared_sections.py",

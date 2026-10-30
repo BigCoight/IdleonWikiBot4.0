@@ -2,25 +2,25 @@
 
 from __future__ import annotations
 
-from decimal import ROUND_HALF_EVEN, Decimal
+from collections.abc import Mapping, Sequence
+from decimal import Decimal
 
-from idleonwikibot.facts.world_2.arcade.arcade_grants import ARCADE_GRANTS
+from idleonwikibot.facts.world_2.arcade.arcade_grants import (
+    ARCADE_GRANTS,
+    ArcadeGrantsRecord,
+    Draw,
+)
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeBucketDraw,
+    ArcadeCodeDraw,
     ArcadeDraw,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.fact_groups import FactGroups
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRepo
-
-
-def panel_agrees(code: float, panel: float | None) -> bool:
-    """Whether the bucket panel's percentage ``panel`` is the code's chance written to the panel's own decimals."""
-    if panel is None:
-        return False
-    step = Decimal(1).scaleb(-len(repr(panel).partition(".")[2]))
-    return Decimal(code * 100).quantize(step, ROUND_HALF_EVEN) == Decimal(panel).quantize(step, ROUND_HALF_EVEN)
 
 
 def _between(lower: float, upper: float) -> float:
@@ -29,30 +29,51 @@ def _between(lower: float, upper: float) -> float:
     return float(Decimal(repr(upper)) - Decimal(repr(lower)))
 
 
+def bucket_draws(record: ArcadeGrantsRecord) -> Mapping[str, Sequence[Draw]] | None:
+    """Each bucket's draw by its tier, as ``arcade_grants`` reads it; None before the draws were read."""
+    return record.buckets
+
+
+class ArcadeCodeDrawRepo(Repository[ArcadeCodeDraw]):
+    """Each bucket's code draw, keyed ``tier:reward`` (``arcade_grants``); none on a build read before the draws were."""
+
+    draws = FactGroups(ARCADE_GRANTS, bucket_draws, ArcadeCodeDraw, group="tier")
+    place = Place("Arcade")
+    row_key = "{tier}:{reward}"
+
+
 class ArcadeDrawRepo(Repository[ArcadeDraw]):
-    """One row per bucket and reward its code draws, keyed ``tier:reward``, in the draw order
-    (``arcade_grants``' draws). A bucket that grants without a draw (the jackpot) grants every reward its
-    panel lists, each at 1, and a panel figure other than 100% there is a problem; a build read before the
-    draws were takes the panel's chances."""
+    """One row per bucket and reward its code draws, keyed ``tier:reward``, in the draw order. A bucket that
+    grants without a draw (the jackpot: one draw from 0 to 1) grants every reward its panel lists, each at
+    1, and a panel figure other than 100% there is a problem; a bucket with no draw (a build read before
+    the draws were) takes the panel's chances."""
 
     place = Place("Arcade")
+    code: ArcadeCodeDrawRepo
     rewards: ArcadeRewardRepo
 
     def build(self) -> None:
-        fact = self.fact(ARCADE_GRANTS)
-        draws = fact.buckets if fact is not None and fact.buckets else {}
-        for tier in sorted({one.tier for one in self.rewards.as_list}):
-            drawn = draws.get(str(tier))
-            if drawn is not None and not (len(drawn) == 1 and (drawn[0].lower, drawn[0].upper) == (0, 1)):
-                for draw in drawn:
-                    self.add(f"{tier}:{draw.reward}", ArcadeDraw(tier=tier, reward=draw.reward, chance=_between(draw.lower, draw.upper)))
+        drawn: list[int] = []
+        for tier in sorted({one.tier for one in self.code.as_list}):
+            draws = [one for one in self.code.as_list if one.tier == tier]
+            drawn.append(tier)
+            if len(draws) == 1 and (draws[0].lower, draws[0].upper) == (0, 1):
+                self._panel(tier, whole=True)
                 continue
-            if drawn is None and draws:
+            for draw in draws:
+                self.add(f"{tier}:{draw.reward}", ArcadeDraw(tier=tier, reward=draw.reward, chance=_between(draw.lower, draw.upper)))
+        for tier in sorted({one.tier for one in self.rewards.as_list} - set(drawn)):
+            if drawn:
                 self.version.problem(f"{ARCADE_GRANTS.name} reads no draw for Arcade bucket {tier}")
-            for one in (one for one in self.rewards.as_list if one.tier == tier):
-                if drawn is not None and one.chance != 100:  # noqa: PLR2004 -- a whole grant is the panel's 100%
-                    self.version.problem(f"Arcade bucket {tier} grants without a draw, but its panel gives {one.id} {one.chance}%")
-                self.add(f"{tier}:{one.id}", ArcadeDraw(tier=tier, reward=str(one.id), chance=1 if drawn is not None else one.chance / 100))
+            self._panel(tier, whole=False)
+
+    def _panel(self, tier: int, whole: bool) -> None:
+        """Bucket ``tier``'s panel rewards: each at 1 where the bucket grants them all, else at the panel's chance."""
+        for one in (one for one in self.rewards.as_list if one.tier == tier):
+            chance = Percent.to_fraction(one.chance)
+            if whole and chance != 1:
+                self.version.problem(f"Arcade bucket {tier} grants without a draw, but its panel gives {one.id} {one.chance}%")
+            self.add(f"{tier}:{one.id}", ArcadeDraw(tier=tier, reward=str(one.id), chance=1 if whole else chance))
 
 
 class ArcadeBucketDrawRepo(Combined[ArcadeBucketDraw]):

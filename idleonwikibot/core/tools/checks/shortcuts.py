@@ -27,6 +27,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: Where each shortcut's work belongs.
 HOMES = {
@@ -48,6 +49,9 @@ HOMES = {
     "raw section": "a declared Section, KeyedSection or Value (repos/_core/declared_sections.py): a repository reads models",
     "text by hand": "the model's DisplayText field, or a GameTexts / GameTextsByKey section (models/_core/plain_values.py): "
                     "the model layer reads game text; the wiki side spells it",
+    "unit scaling": "the unit's named conversion (models/_core/units.py: Percent.to_fraction); a field's unit is its type",
+    "copied fields": "a Combined over the source row (repos/_core/combined.py), its derived values the row's own (derived)",
+    "fact lookup": "a declared read of the fact (FactGroups, repos/_core/fact_groups.py), never its dicts picked apart",
     "wiki override": "the subject or core/wiki: an override under overrides/wiki/ is how the wiki writes something, "
                      "and a repository gives the game's own",
 }
@@ -69,6 +73,12 @@ GAME_VALUES = "idleonwikibot.core.extract.game_values"
 RAW_HOMES = ("core/extract/", "core/logic/", "repos/_core/version.py", "repos/_core/declared_sections.py")
 #: The calls that run a rule.
 RUNS = frozenset({"run", "at"})
+#: The factors a unit is scaled by: a percent, a thousand, seconds and minutes, a day's seconds.
+SCALES = bot_parameter(frozenset({60, 100, 1000, 3600, 86400}), why="the factors the unit guard counts: a percent, a thousand, minutes, hours, a day")
+#: How many fields read off one row make a copy of it.
+COPIED = bot_parameter(3, why="how many fields read straight off one row the copy guard counts as rebuilding it")
+#: The one module that converts a unit.
+UNITS_HOME = "models/_core/units.py"
 #: Game text worked on by hand: the text functions of `models/_core/types.py`, and the string methods.
 TEXT_CALLS = frozenset({"despace", "titlecase", "spaced"})
 TEXT_METHODS = frozenset({"replace", "strip", "lstrip", "rstrip", "upper", "lower", "title", "capitalize"})
@@ -241,6 +251,63 @@ def scan_raw_sections(package: Path | None = None) -> dict[str, Counter[str]]:
     root = package or paths.PACKAGE_ROOT
     found = {path: kinds for folder in ("repos", "subjects", "core") for path, kinds in _scan(root, folder, raw_section_reads).items()}
     return {path: kinds for path, kinds in found.items() if not path.startswith(RAW_HOMES)}
+
+
+def hand_rebuilds(source: str) -> Counter[str]:
+    """How often a module scales a number by a unit by hand, rebuilds a model field by field from one
+    row, or looks into a code fact's dicts inside a repository's build."""
+    tree = ast.parse(source)
+    found: Counter[str] = Counter()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Mult, ast.Div, ast.FloorDiv)) and any(
+                isinstance(side, ast.Constant) and not isinstance(side.value, bool) and side.value in SCALES
+                for side in (node.left, node.right)):
+            found["unit scaling"] += 1
+        elif isinstance(node, ast.Call) and _copies_fields(node):
+            found["copied fields"] += 1
+        elif isinstance(node, ast.FunctionDef) and node.name == "build":
+            found["fact lookup"] += _fact_lookups(node)
+    return +found
+
+
+def _copies_fields(call: ast.Call) -> bool:
+    """Three or more of a call's keywords read straight off one row (``one.tier``, ``one.reward``, ...)."""
+    sources = Counter(keyword.value.value.id for keyword in call.keywords
+                      if isinstance(keyword.value, ast.Attribute) and isinstance(keyword.value.value, ast.Name)
+                      and keyword.value.value.id != "self")
+    return any(count >= COPIED for count in sources.values())
+
+
+def _fact_lookups(build: ast.FunctionDef) -> int:
+    """Lookups (``.get``, ``[...]``) on a code fact's record, or on a part of it a build took straight off it
+    (``draws = fact.buckets``); a value the build worked out from it (a call's answer) is its own."""
+    held: set[str] = set()
+    for node in ast.walk(build):
+        if isinstance(node, ast.Assign) and _takes_fact(node.value, held):
+            held |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+    lookups = 0
+    for node in ast.walk(build):
+        looked = node.func.value if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "get"             else node.value if isinstance(node, ast.Subscript) else None
+        if looked is not None and any(isinstance(inner, ast.Name) and inner.id in held for inner in ast.walk(looked)):
+            lookups += 1
+    return lookups
+
+
+def _takes_fact(value: ast.expr, held: set[str]) -> bool:
+    """Whether ``value`` is a fact's record, or a part of one taken without working anything out."""
+    calls = [one for one in ast.walk(value) if isinstance(one, ast.Call)]
+    if any(isinstance(one.func, ast.Attribute) and one.func.attr == "fact" for one in calls):
+        return True
+    taken = all(isinstance(one.func, ast.Attribute) and one.func.attr == "get" for one in calls)
+    return taken and any(isinstance(one, ast.Name) and one.id in held for one in ast.walk(value))
+
+
+def scan_hand_rebuilds(package: Path | None = None) -> dict[str, Counter[str]]:
+    """Every repository, model and subject module's unit scalings, field-by-field copies and fact lookups by
+    hand, by its path under the package; the unit types' own module aside."""
+    root = package or paths.PACKAGE_ROOT
+    found = {path: kinds for folder in ("repos", "models", "subjects") for path, kinds in _scan(root, folder, hand_rebuilds).items()}
+    return {path: kinds for path, kinds in found.items() if path != UNITS_HOME}
 
 
 def scan_subjects(package: Path | None = None) -> dict[str, Counter[str]]:

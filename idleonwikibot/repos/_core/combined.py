@@ -85,6 +85,8 @@ class Join:
     into: str | None = None
     #: Whether every primary row has a source row: one without is a problem.
     required: bool = False
+    #: The primary row's field naming the source row's key, where several primary rows share one source row.
+    on: str | None = None
 
     def fields(self) -> tuple[str, ...]:
         """The source model's fields the combined row takes, under their source names; none where it is held whole."""
@@ -285,6 +287,10 @@ class Combined[R: Model](Repository[R], AnyCombined):
             if len(self.built_sources()[self.primary]):
                 self.version.problem(f"{name}: {one.source.__name__} has no rows on this build; its fields are empty")
             return {}
+        if one.on is not None:
+            on = one.on
+            return {key: str(field_value(row, on)) for key, row in self.built_sources()[self.primary].items()
+                    if str(field_value(row, on)) in source.by_key}
         rows = one.matched(source.by_key, _model_field, order)
         for key in rows:
             if key.startswith("?"):

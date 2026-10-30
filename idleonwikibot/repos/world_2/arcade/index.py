@@ -16,6 +16,9 @@ from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeBucketDraw as ArcadeBucketDraw,
 )
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
+    ArcadeCodeDraw as ArcadeCodeDraw,
+)
+from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeDraw as ArcadeDraw,
 )
 from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant as ArcadeGrant
@@ -60,6 +63,9 @@ from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import (
 )
 from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
     ArcadeBucketDrawRepo as ArcadeBucketDrawRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
+    ArcadeCodeDrawRepo as ArcadeCodeDrawRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
     ArcadeDrawRepo as ArcadeDrawRepo,

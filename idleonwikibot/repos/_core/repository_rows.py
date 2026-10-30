@@ -202,4 +202,5 @@ def row_key(key: str | None, position: int | str, row: Model) -> str:
     if "{" not in key:
         return str(field_value(row, key))
     names = {name for _, name, _, _ in Formatter().parse(key) if name}
-    return key.format_map({name: position if name == "position" else field_value(row, name) for name in names})
+    values: dict[str, object] = {name: position if name == "position" else field_value(row, name) for name in names}
+    return key.format_map(values)

@@ -204,8 +204,8 @@ def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, buckets_held: ArcadeB
     buckets: dict[str, list[str]] = {}
     for bucket in buckets_held.as_list if buckets_held is not None else []:
         for reward in bucket.rewards:
-            if bucket.name and bucket.name not in buckets.setdefault(reward.id, []):
-                buckets[reward.id].append(bucket.name)
+            if bucket.name and bucket.name not in buckets.setdefault(reward.reward, []):
+                buckets[reward.reward].append(bucket.name)
     for row in odds.as_list:
         named = ", ".join(buckets.get(str(row.reward), []))
         grant = grants.get(str(row.reward))

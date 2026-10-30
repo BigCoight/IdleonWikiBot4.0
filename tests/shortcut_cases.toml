@@ -1504,3 +1504,309 @@
 
 ["wiki overrides"."repos/talents/talent_detail_repo.py"]
 "wiki override" = 1
+
+["hand rebuilds"."models/_core/common/level_curve.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."models/_core/types.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."models/world_3/construction/tiny_cog_roll.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."models/world_7/spelunking/auto_mode.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/account/achievements/achievement_task_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/account/gem_shop/limited_specials_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/account/guild_bonuses/guild_bonus_screen_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/account/minigames/arcane_crystal_step_facts.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/account/pets/companion_repo.py"]
+"unit scaling" = 3
+
+["hand rebuilds"."repos/enemies/drop_table_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/enemies/monster_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/events/event_box_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/events/event_box_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/events/event_minigame_prize_facts.py"]
+"copied fields" = 1
+"unit scaling" = 1
+
+["hand rebuilds"."repos/general/maps/map_exit_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/general/maps/map_layout_repo.py"]
+"copied fields" = 5
+
+["hand rebuilds"."repos/items/opened.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/items/timely_source_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/npcs/npc_head_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/npcs/npc_repo.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
+"copied fields" = 2
+"fact lookup" = 1
+
+["hand rebuilds"."repos/plumbing/game_lists/behaviour_repo.py"]
+"copied fields" = 4
+
+["hand rebuilds"."repos/plumbing/server/leaderboard_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/server/tournament_level_up_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/server/tournament_raid_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/server/tournament_raid_repo.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/plumbing/server/tournament_shop_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/text/font_glyph_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/talents/talent_bonus_rule_facts.py"]
+"fact lookup" = 3
+
+["hand rebuilds"."repos/talents/talent_book_library/talent_book_code.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_1/forge/forge_card_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_1/forge/forge_material_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_1/star_signs/star_sign_repo.py"]
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_2/killroy/killroy_prime_facts.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_3/bubba/bubba_fills_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_3/construction/basic_cog_repo.py"]
+"fact lookup" = 4
+
+["hand rebuilds"."repos/world_3/construction/boost_cog_tier_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/construction/construction_cog_boost_area_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/equinox/equinox_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/worship/worship_enemy_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/breeding/shiny_pets/breeding_pet_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_4/cooking/cooking_ribbon_repo.py"]
+"unit scaling" = 6
+
+["hand rebuilds"."repos/world_4/laboratory/lab_board_repo.py"]
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_4/rift/rift_level_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/divinity/divinity_god_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_5/gaming/gaming_palette/gaming_palette_rule_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
+"fact lookup" = 3
+
+["hand rebuilds"."repos/world_5/gaming/msa_bonus_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_5/the_caverns/monuments/justice_ending_facts.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_5/the_caverns/the_lamp/lamp_wish_cost_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/farming/farming_crop_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/orblet_market/orblet_glorification_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_6/royal_armory/armory_upgrade_repo.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."repos/world_6/sneaking/beanstalk_food_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_6/sneaking/sneaking_mastery_scaling_facts.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/sneaking/sneaking_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/tesseract/tesseract_rules_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_7/jelly_operation/jelly_cell_repo.py"]
+"fact lookup" = 4
+
+["hand rebuilds"."repos/world_7/legend_talents/legend_talent_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_7/luminous_menagerie/menagerie_jelly_repo.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/world_7/minehead/minehead_rules_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_7/research/research_lens_fill_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_7/research/research_shape_repo.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/world_7/spelunking/spelunking_auto_mode_repo.py"]
+"copied fields" = 1
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."subjects/_core/editions.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/_core/shared.py"]
+"unit scaling" = 5
+
+["hand rebuilds"."subjects/account/minigames/minigames.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/account/pet_mart/pet_mart.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/all_systems/royal_guardian.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/cards/card_packs/card_pack.py"]
+"unit scaling" = 3
+
+["hand rebuilds"."subjects/enemies/bosses/boss.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
+"unit scaling" = 3
+
+["hand rebuilds"."subjects/world_1/dungeons/dungeon.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_2/weekly_battles/weekly_battles.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_3/construction/construction.py"]
+"unit scaling" = 5
+
+["hand rebuilds"."subjects/world_3/trapping/trapping.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_4/cooking/cooking.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."subjects/world_4/laboratory/laboratory.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_5/divinity/divinity.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_5/gaming/gaming.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."subjects/world_5/gaming/palette.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_5/the_caverns/monuments.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_6/royal_armory/fills.py"]
+"unit scaling" = 8
+
+["hand rebuilds"."subjects/world_6/sneaking/beanstalk.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/big_fish/big_fish.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/coral_reef/coral_reef.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/jelly_operation/jelly_operator.py"]
+"unit scaling" = 7
+
+["hand rebuilds"."subjects/world_7/research/research.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/spelunking/auto.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/spelunking/rocks.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/sushi_station/sushi_station.py"]
+"unit scaling" = 5
+
+["hand rebuilds"."subjects/world_7/the_button/button.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/the_clamworks/clamworks.py"]
+"unit scaling" = 3

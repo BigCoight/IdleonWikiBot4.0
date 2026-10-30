@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
+from decimal import ROUND_HALF_EVEN, Decimal
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Chance, Count, ItemId
+from idleonwikibot.models._core.units import Percent
+from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
+from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant
+from idleonwikibot.models.world_2.arcade.arcade_reward import picture_number
 
 
 class ArcadeGrantShare(Model):
@@ -14,30 +20,39 @@ class ArcadeGrantShare(Model):
     share: Chance
 
 
-class ArcadeBucketReward(Model):
-    """A reward a bucket draws: its chance by the code, the panel's figure where it differs,
-    and what it hands out (items, account slots, currencies, gems, money, a placed picture or a
-    portal)."""
+class ArcadeBucketReward(ArcadeBucketDraw):
+    """A reward a bucket draws, with what its grant hands out (``grant``: items, account slots,
+    currencies, gems, money, a placed picture or a portal; None where the code grants nothing of its
+    own). The row works out the rest from these: its picture, whether the panel agrees with the code, and each item's share of the reward."""
 
-    #: The bucket that draws it: what the bucket's rows are grouped by.
-    tier: Count
-    id: str
-    #: The number of the reward's picture on the wiki.
-    picture: Count
-    #: How much one payout gives: a number on most rows, ``50xLV`` where it scales with a level.
-    amount: str | None
-    chance: Chance
-    #: The bucket panel's chance, None where the panel does not list the reward.
-    listed: Chance | None
-    #: Whether the panel's figure is the code's chance written to the panel's decimals.
-    panel_agrees: bool
-    items: list[ArcadeGrantShare] = []
-    slots: list[Count] = []
-    currencies: list[str] = []
-    gems: bool = False
-    money: bool = False
-    placed: str | None = None
-    portal: str | None = None
+    grant: ArcadeGrant | None = None
+
+    @property
+    def picture(self) -> int:
+        """The number of the reward's picture on the wiki."""
+        return picture_number(self.reward)
+
+    @property
+    def panel_agrees(self) -> bool:
+        """Whether the panel's percent is the code's chance written to the panel's own decimals."""
+        if self.panel_chance is None:
+            return False
+        step = Decimal(1).scaleb(-len(repr(self.panel_chance).partition(".")[2]))
+        code = Decimal(Percent.of_fraction(self.chance)).quantize(step, ROUND_HALF_EVEN)
+        return code == Decimal(self.panel_chance).quantize(step, ROUND_HALF_EVEN)
+
+    @property
+    def items(self) -> list[ArcadeGrantShare]:
+        """Each item the grant can hand out, with its share of the reward (``ArcadeGrant.shares``)."""
+        if self.grant is None:
+            return []
+        return [ArcadeGrantShare(item=ItemId(one.item), count=one.qty, share=share)
+                for one, share in zip(self.grant.items, self.grant.shares(self.chance), strict=True)]
+
+    def derived(self) -> dict[str, object]:
+        """The values the row works out from its fields, published beside them."""
+        items: dict[str, object] = {"items": self.items} if self.items else {}
+        return {"picture": self.picture, "panel_agrees": self.panel_agrees, **items}
 
 
 class ArcadeBucket(Model):

@@ -126,7 +126,8 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
                         if bucket is not None:
                             spawn[tier][bucket] += float(one.chance) * chance
         jackpot = ball.jackpot
-        last = int(ball.edges[-1].bucket[1:])
+        # The jackpot is the last bucket: the highest the ball can land in.
+        last = max(int(edge.bucket[1:]) for edge in ball.edges)
         for gate, share in ((jackpot.gate, 1 - jackpot.other_gate_chance),
                             (jackpot.other_gate, jackpot.other_gate_chance)):
             for bucket, chance in gates[gate].items():

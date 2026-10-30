@@ -386,6 +386,12 @@ def declared_sections(owner: type) -> list[tuple[str, bool]]:
     return [one for klass in reversed(owner.__mro__) for one in _DECLARED.get(klass, [])]
 
 
+def declare_rows(owner: type, section: RowSection) -> None:
+    """Name ``section`` as one of ``owner``'s declared sections of rows, for the default build: a
+    declaration that is not a game section (a fact's rows) joins the list this way."""
+    _ROW_SECTIONS.setdefault(owner, []).append(section)
+
+
 def row_sections(owner: type) -> list[RowSection]:
     """``owner``'s declared sections of rows, its bases' first."""
     return [one for klass in reversed(owner.__mro__) for one in _ROW_SECTIONS.get(klass, [])]

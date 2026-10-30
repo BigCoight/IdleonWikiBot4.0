@@ -74,3 +74,10 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **A composed row key is a pattern on the declaration**: `row_key="Bonus {position}"`, `row_key="{tier}:{id}"`, over the row's fields and its position. Export keys stay as they are, so the changelog and History stay continuous.
 - **An override table is joined by `JoinOverride`**: a join whose source is an override file's table, keyed by one of its fields, inside a `Combined`; its claim (each override row names a row the build has, and each row has its override row) is checked on every build and reported.
 - **The levels past the gold balls publish the rule's value**: the first bonus's `ArcadeBonus` at each tested level, with and without the companion; `Module:Arcade` divides by that bonus's curve, which the page carries. The repository is declared (`Tested` rows joined by level); `multiplier` becomes the rule's value on the data page, with a sandboxed module edit.
+
+## The Arcade's last hand work (the maintainer, 2026-10-30)
+
+- **A unit lives in its type; a conversion is named.** No raw scaling by 100, 1000, 60 or 3600 in repositories, models or subjects: a percent becomes a fraction only through `Percent.to_fraction` (`models/_core/units.py`), whose docstring says what the game's number means.
+- **A row's derived game value is a computed field on its model**, published by the writer: the bucket rewards' item shares (`ArcadeGrant.shares(chance)`) on the Combined of the draws and the grants.
+- **A fact's map of lists is read by a declaration**: `FactGroups(fact, field, model, group=...)`, its rows tagged with their group, as `GroupedSection` reads a section; no lookups into a fact's dicts in a build.
+- **The guards count** a raw unit scaling, a model rebuilt field by field from another row, and a lookup into a fact's dicts in a build, per file and kind, today's cases listed, only falling.
