@@ -2810,9 +2810,6 @@
 ["tests/test_wiki_card_pack.py"]
 "reportPrivateUsage" = 2
 
-["tests/test_wiki_caverns.py"]
-"reportPrivateUsage" = 1
-
 ["tests/test_wiki_changed_only.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownLambdaType" = 4

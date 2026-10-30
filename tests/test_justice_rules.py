@@ -1,22 +1,11 @@
-"""How the Justice monument picks its next case, and the tests guarding code (``core.extract.guards``).
-
-The guard walk is checked on a snippet; the Justice rules on build 1.22, the
-picker being one hand-written handler.
-"""
+"""The tests guarding code (``core.extract.guards``), which the Justice monument's picker is read through,
+checked on a snippet. How the picker treats each case is checked on the Caverns page (``test_wiki_caverns``)."""
 
 from __future__ import annotations
-
-from collections.abc import Callable
 
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.guards import guards
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.world_5.the_caverns.monuments import (
-    justice_case_rows,
-    justice_change_rows,
-)
 
 
 def test_the_tests_on_the_way_to_a_node() -> None:
@@ -30,19 +19,3 @@ def test_the_tests_on_the_way_to_a_node() -> None:
         stack.extend(node.children)
     assert found["g=2"] == [("d", True), ("c", True), ("a>1", False), ("b", False)]
     assert found["h=3"] == [("(x=1,a>1)&&b", True)]
-
-
-def test_each_case_carries_how_it_is_picked(cut: Callable[..., Version]) -> None:
-    rows = {row["case"]: row for row in justice_case_rows(Source.for_version(cut()))}
-    assert rows[25]["appears"] == [{"when": [{"every": 5, "at": 0}, {"stat": "h", "op": ">", "value": 2},
-                                             {"chance": ".4*h/(h+20)"}]}]
-    assert {"mark": "TimmyRejections", "op": ">=", "value": 3} in rows[13]["appears"][0]["when"]
-    assert rows[59]["redrawn"] == [[{"mark": "ScareLegal", "held": False}]]
-    assert rows[60]["changes"] == [{"stat": "c", "value": "Math.round(c+Math.abs(6*approve_c))",
-                                    "when": [{"verdict": 0}, {"chance": "1/3"}]}]
-
-
-def test_a_speaker_s_arrival_changes_the_currencies(cut: Callable[..., Version]) -> None:
-    rows = justice_change_rows(Source.for_version(cut()))
-    hand = [row for row in rows if {"npc": 1} in row["when"] and {"mark": "HandLaw", "held": True} in row["when"]]
-    assert sorted((row["stat"], row["value"]) for row in hand) == [("c", "Math.ceil(c+4)"), ("h", "Math.ceil(h+-2)")]

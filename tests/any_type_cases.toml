@@ -4409,7 +4409,7 @@
 
 ["tests/test_arcade_rotations.py"]
 "explicit-any" = 1
-"misc" = 20
+"misc" = 1
 
 ["tests/test_archive.py"]
 "misc" = 1
@@ -4478,7 +4478,7 @@
 
 ["tests/test_caverns_tables.py"]
 "explicit-any" = 6
-"misc" = 44
+"misc" = 25
 
 ["tests/test_changelog_hiding.py"]
 "explicit-any" = 14
@@ -4765,10 +4765,6 @@
 ["tests/test_jelly_upgrade_repo.py"]
 "misc" = 1
 
-["tests/test_justice_rules.py"]
-"explicit-any" = 2
-"misc" = 26
-
 ["tests/test_kill_time.py"]
 "misc" = 1
 
@@ -4851,10 +4847,6 @@
 ["tests/test_mbs_repos.py"]
 "explicit-any" = 2
 "misc" = 42
-
-["tests/test_measurement_rules.py"]
-"explicit-any" = 1
-"misc" = 10
 
 ["tests/test_menagerie.py"]
 "explicit-any" = 3
@@ -4956,9 +4948,8 @@
 "misc" = 2
 
 ["tests/test_parallel_list_tables.py"]
-"attr-defined" = 7
 "explicit-any" = 1
-"misc" = 50
+"misc" = 43
 "operator" = 2
 
 ["tests/test_parent_repositories.py"]
@@ -5047,7 +5038,7 @@
 
 ["tests/test_rule_formula.py"]
 "explicit-any" = 3
-"misc" = 87
+"misc" = 78
 
 ["tests/test_run_statements.py"]
 "explicit-any" = 2
@@ -5077,7 +5068,7 @@
 
 ["tests/test_screen_fills.py"]
 "explicit-any" = 8
-"misc" = 77
+"misc" = 44
 
 ["tests/test_screen_formulas.py"]
 "explicit-any" = 3
@@ -5362,8 +5353,8 @@
 "misc" = 51
 
 ["tests/test_wiki_caverns.py"]
-"explicit-any" = 12
-"misc" = 62
+"explicit-any" = 2
+"misc" = 1
 
 ["tests/test_wiki_changed_only.py"]
 "explicit-any" = 3

@@ -34,7 +34,6 @@ from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
-from idleonwikibot.subjects.world_5.the_caverns import camp, workshop
 from idleonwikibot.subjects.world_6.compass import windwalker
 from idleonwikibot.subjects.world_6.farming import farming
 from idleonwikibot.subjects.world_6.grimoire import grimoire
@@ -151,7 +150,6 @@ PAGES = (
     CostPage(bubba.COST, lambda source: bubba.Bubba(source, "").upgrade_rows(), "cost_formula", None, "max_level"),
     CostPage(minehead.COST, lambda source: minehead.Minehead(source, "").upgrade_rows(), "cost_formula", None,
              "cost_max"),
-    CostPage(camp.MEASUREMENT_COST_READ, camp.measurement_rows, "costFormula", None, UNCAPPED),
     CostPage(sushi_station.COST, sushi_station.sushi_upgrade_rows, "costFormula", "costToMax", "maxLevel"),
     CostPage(grimoire.COST, grimoire._upgrades, "costFormula", None, "maxLevel"),
     CostPage(tesseract.COST, tesseract._upgrades, "costFormula", None, "maxLevel"),
@@ -167,9 +165,6 @@ PAGES = (
              "maxLevel"),
     CostPage(breeding_tables.COST, breeding_tables.upgrades, "dnaCostFormula", "dna", "max"),
     CostPage(sneaking.COST, lambda source: sneaking._payload(source, "")["upgrades"], "costFormula", None, UNCAPPED),
-    CostPage(workshop.FOUNTAIN_COST, lambda source: [one for water in workshop.fountain_rows(source) for one in water],
-             "costFormula", None, UNCAPPED),
-    CostPage(workshop.COVE_COST, workshop.cove_rows, "costFormula", None, UNCAPPED),
     CostPage(windwalker.COMPASS, lambda source: windwalker._lists(source)["compass"], "costFormula", "costToMax",
              "maxLevel"),
     CostPage(minigames.COSTS["Darts"], lambda source: minigames.Minigames(source, "").darts_rows(), "cost_formula",
