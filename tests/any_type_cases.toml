@@ -2036,9 +2036,6 @@
 ["idleonwikibot/models/_core/owl_upgrade.py"]
 "explicit-any" = 2
 
-["idleonwikibot/models/_core/rule_price.py"]
-"explicit-any" = 2
-
 ["idleonwikibot/models/_core/text_marks.py"]
 "misc" = 2
 
@@ -2588,33 +2585,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/alchemy/sigils/alchemy_sigil.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bonus.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bonus_cost.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bucket_draw.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_grant.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/world_2/arcade/arcade_level_step.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_odds.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_reward.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_rotation.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/omega_ball_drop.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/bonus_ballot/ballot_bonus.py"]
@@ -3672,18 +3642,6 @@
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
 "misc" = 2
 
-["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
-"explicit-any" = 1
-"misc" = 13
-
-["idleonwikibot/repos/world_2/arcade/arcade_odds_repo.py"]
-"explicit-any" = 1
-"misc" = 19
-
-["idleonwikibot/repos/world_2/arcade/arcade_page_views.py"]
-"explicit-any" = 8
-"misc" = 3
-
 ["idleonwikibot/repos/world_2/island_expeditions/shimmer_challenge_facts.py"]
 "explicit-any" = 1
 "misc" = 4
@@ -4200,10 +4158,6 @@
 ["idleonwikibot/subjects/world_2/alchemy/alchemy.py"]
 "explicit-any" = 19
 "misc" = 111
-
-["idleonwikibot/subjects/world_2/arcade/arcade.py"]
-"explicit-any" = 8
-"misc" = 4
 
 ["idleonwikibot/subjects/world_2/bonus_ballot/bonus_ballot.py"]
 "explicit-any" = 1

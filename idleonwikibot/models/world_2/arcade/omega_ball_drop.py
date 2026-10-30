@@ -17,4 +17,4 @@ class OmegaBallDrop(Model):
     map: Count
 
     def render(self) -> str:
-        return f"Omega Arcade Ball: unlock {self.unlock}, counted in OptionsListAccount[{self.found}]"
+        return f"Omega Arcade Ball: unlock {self.unlock}, counted in account option {self.found}"

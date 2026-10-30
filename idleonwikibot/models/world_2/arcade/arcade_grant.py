@@ -61,7 +61,7 @@ class ArcadeGrant(Model):
             low = float(self.upper) - chance
             edges = [low] + [float(one.below) for one in self.items[:-1] if one.below is not None] + [float(self.upper)]
             return [(edges[at + 1] - edges[at]) / chance for at in range(len(self.items))]
-        left, found = 1.0, []
+        left, found = 1.0, list[float]()
         for one in self.items[:-1]:
             taken = left * float(one.chance or 0)
             found.append(taken)

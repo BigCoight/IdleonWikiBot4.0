@@ -136,7 +136,6 @@
 "models/account/pets/companion_food.py" = 1
 "models/items/item_use_outcome.py" = 1
 "models/talents/talent.py" = 1
-"models/world_2/arcade/omega_ball_drop.py" = 1
 "models/world_3/construction/construction_building.py" = 1
 "models/world_5/the_caverns/fountain/fountain_upgrade.py" = 1
 "models/world_5/the_caverns/jar_collectibles/jar_collectible.py" = 1
@@ -797,7 +796,6 @@
 "repos/world_1/statues/statue_flair_repo.py" = 3
 "repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py" = 4
 "repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py" = 2
-"repos/world_2/arcade/arcade_odds_repo.py" = 2
 "repos/world_2/island_expeditions/shimmer_challenge_facts.py" = 2
 "repos/world_2/killroy/killroy_room_upgrade_facts.py" = 2
 "repos/world_2/obols/obol_rule_repo.py" = 4

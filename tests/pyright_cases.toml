@@ -1570,9 +1570,6 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 5
 
-["idleonwikibot/models/world_2/arcade/arcade_grant.py"]
-"reportUnknownMemberType" = 1
-
 ["idleonwikibot/repos/_core/base.py"]
 "reportPrivateUsage" = 3
 "reportUnknownVariableType" = 1
@@ -1807,13 +1804,6 @@
 ["idleonwikibot/repos/world_2/alchemy/alchemy_vial_repo.py"]
 "reportUnknownArgumentType" = 5
 "reportUnknownVariableType" = 1
-
-["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
-"reportUnknownLambdaType" = 2
-
-["idleonwikibot/repos/world_2/arcade/arcade_reward_repo.py"]
-"reportUnknownArgumentType" = 3
-"reportUnknownVariableType" = 2
 
 ["idleonwikibot/repos/world_2/island_expeditions/island_expedition_facts.py"]
 "reportUnknownVariableType" = 1

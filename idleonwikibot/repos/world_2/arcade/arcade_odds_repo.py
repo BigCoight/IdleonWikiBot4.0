@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.facts.world_2.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
+from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import ArcadeBucketDraw
 from idleonwikibot.models.world_2.arcade.arcade_odds import ArcadeOdds
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -82,7 +81,8 @@ def solve(matrix: list[list[float]], start: list[float]) -> list[float]:
     # (I - M)^T n^T = start^T, by Gauss-Jordan elimination.
     rows = [[(1.0 if i == j else 0.0) - matrix[j][i] for j in range(size)] + [start[i]] for i in range(size)]
     for col in range(size):
-        pivot = max(range(col, size), key=lambda r: abs(rows[r][col]))
+        sizes = [abs(row[col]) for row in rows]
+        pivot = max(range(col, size), key=sizes.__getitem__)
         rows[col], rows[pivot] = rows[pivot], rows[col]
         rows[col] = [value / rows[col][col] for value in rows[col]]
         for r in range(size):
@@ -110,7 +110,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
         ball = self.fact(ARCADE_BALL)
         if ball is None:
             return
-        tiers: dict[int, list[Any]] = {}
+        tiers: dict[int, list[ArcadeBucketDraw]] = {}
         for one in self.draws.as_list:
             tiers.setdefault(int(one.tier), []).append(one)
         size = max(tiers) + 1
