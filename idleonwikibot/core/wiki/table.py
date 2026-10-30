@@ -40,6 +40,9 @@ class Published(Protocol):
 class RowOf[R](Protocol):
     """A row model a table's rows are made into (``core/wiki/row.py``): ``Row.of`` over each source row."""
 
+    #: Whether its rows add display columns over the source's row (`Shown`).
+    shown: bool
+
     def of(self, one: R, source: Source, /) -> Published: ...
 
 
@@ -337,8 +340,10 @@ class Table[R: PageRow = Mapping[str, Json]]:
 
     def declared_rows(self) -> bool:
         """Whether its rows are a declared source's, published as they stand: a `Sampled`, ``where``,
-        ``order`` or ``names``, or a repository with no row model, columns or fields of the table's own."""
-        plain = not isinstance(self.rows, Sampled) and not (self.row or self.columns or self.fields or self.computed or self.files)
+        ``order`` or ``names``, or a repository with no row model (a `Shown` row adds display columns to it),
+        columns or fields of the table's own."""
+        own_row = self.row is not None and not self.row.shown
+        plain = not isinstance(self.rows, Sampled) and not (own_row or self.columns or self.fields or self.computed or self.files)
         return isinstance(self.rows, Sampled) or plain or bool(self.where or self.order or self.names)
 
     def renamed(self, row: dict[str, Json]) -> dict[str, Json]:

@@ -3291,9 +3291,6 @@
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 6
 
-["idleonwikibot/repos/_core/earlier_values.py"]
-"misc" = 7
-
 ["idleonwikibot/repos/_core/history_runs.py"]
 "explicit-any" = 4
 "misc" = 36
@@ -4394,7 +4391,6 @@
 
 ["tests/test_arcade_rotations.py"]
 "explicit-any" = 1
-"misc" = 1
 
 ["tests/test_archive.py"]
 "misc" = 1

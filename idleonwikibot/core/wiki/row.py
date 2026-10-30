@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from contextvars import ContextVar
-from typing import Protocol, Self, runtime_checkable
+from typing import ClassVar, Protocol, Self, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -47,12 +47,14 @@ class Row[S: BaseModel = BaseModel](BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid", alias_generator=to_camel, populate_by_name=True,
                               arbitrary_types_allowed=True, from_attributes=True)
+    #: Whether the row adds display columns over its source's row (`Shown`) rather than replacing it.
+    shown: ClassVar[bool] = False
 
     @classmethod
-    def of(cls, one: S, source: Source) -> Self:
+    def of(cls, one: S, source: Source, **given: object) -> Self:
         """The row for one of the table's source rows: its fields of the same names, a field of
         rows (one, or a list) made by that row's own ``of``. A row model with a display-only
-        column of its own derives it here, from the typed row."""
+        column of its own derives it here, from the typed row, and hands it in ``given``."""
 
         def made(name: str, value: object) -> object:
             nested = _nested_row(cls.model_fields[name])
@@ -62,7 +64,7 @@ class Row[S: BaseModel = BaseModel](BaseModel):
                 return [nested.of(_source_row(one), source) for one in value]
             return nested.of(_source_row(value), source)
 
-        return cls.model_validate(RowParts(one, cls.model_fields, made), from_attributes=True)
+        return cls.model_validate(RowParts(one, cls.model_fields, made, given), from_attributes=True)
 
     def published(self, item_name: Callable[[str], str]) -> dict[str, Json]:
         """The row as the data page carries it (:func:`published_model`)."""
@@ -73,6 +75,8 @@ class Shown(Row[BaseModel]):
     """Columns derived for display over a repository's row: the row is published as it stands, then
     these fields after it. Its ``of`` derives them from the row (narrowed to its model inside); it
     repeats none of the row's."""
+
+    shown: ClassVar[bool] = True
 
 
 def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:

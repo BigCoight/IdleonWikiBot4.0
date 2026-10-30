@@ -18,12 +18,11 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced
-from idleonwikibot.repos._core.earlier_values import earlier_values
+from idleonwikibot.repos._core.field_history import FieldHistory
 from idleonwikibot.repos._core.levelled import At, Summed
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.world_2.arcade.arcade_levels import OWNED, ArcadeLevelStepRepo
-from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
 
 #: The Gold Ball Stamp's bonus past the floor ``ArcadeCost`` holds its discount at.
 FULL_STAMP = bot_parameter(100, why="a page input the bot sets: the stamp's bonus past the rule's floor")
@@ -40,6 +39,14 @@ class ArcadeShopRow(ArcadeShopBonus):
     top_bonus: Numeric | None = None
 
 
+class ArcadeEffectHistory(FieldHistory):
+    """Each earlier wording of an Arcade bonus, by the build that reworded it."""
+
+    place = Place("Arcade")
+    of = ArcadeBonusRepo
+    field = "effect"
+
+
 class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):
     """Each bonus of the gold ball shop, keyed by its row in ``ArcadeShopInfo``.
 
@@ -52,6 +59,7 @@ class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):
 
     bonuses: ArcadeBonusRepo
     steps: ArcadeLevelStepRepo
+    earlier: ArcadeEffectHistory
 
     def build(self) -> None:
         steps = self.steps.as_list
@@ -59,14 +67,13 @@ class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):
             self.version.problem("ArcadeLevelStepRepo holds no level past the gold balls")
             return
         gold, top = steps[0].level - 1, steps[-1]
-        earlier = earlier_values(self.version, ArcadeBonusRepo, "effect", arcade_rotations())
         for index, (key, one) in enumerate(self.bonuses.items()):
             effect = str(one.effect)
             said, unit = leading_mark(effect)
             self.add(str(index), ArcadeShopBonus(
                 index=index, order=index + 1, effect=effect, bonus=said, unit=unit, curve=LevelCurve.of(one.scaling),
                 max_level=gold, top_level=top.level,
-                history=[ArcadeRewording.of(held) for held in earlier.get(key, [])],
+                history=[ArcadeRewording.of(held) for held in self.earlier.as_list if held.key == key],
             ))
 
 

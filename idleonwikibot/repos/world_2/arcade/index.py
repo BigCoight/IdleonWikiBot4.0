@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.earlier_value import EarlierValue as EarlierValue
 from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeDraw as ArcadeDraw,
@@ -54,6 +55,9 @@ from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import (
 )
 from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import (
     ArcadeRewardRepo as ArcadeRewardRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
+    ArcadeEffectHistory as ArcadeEffectHistory,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop as ArcadeShop
 from idleonwikibot.repos.world_2.arcade.arcade_shop import (

@@ -27,6 +27,7 @@ from idleonwikibot.models.overrides.tables.enemy_tables import EnemyTablesFile
 from idleonwikibot.models.overrides.tables.flurbo_keychains import FlurboKeychainsFile
 from idleonwikibot.models.overrides.tables.gem_shop import GemShopFile
 from idleonwikibot.models.overrides.tables.skill_drops import SkillDropsFile
+from idleonwikibot.models.overrides.wiki.arcade_rotations import ArcadeRotationsFile
 from idleonwikibot.models.overrides.wiki.talent_names import TalentNamesFile
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
@@ -42,7 +43,6 @@ from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_2.arcade.arcade_levels import (
     ArcadeLevelCounterRepo,
 )
-from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
 
 
 def index_claims(version: Version) -> list[str]:
@@ -175,7 +175,7 @@ def rotation_claims(version: Version) -> list[str]:
     """``arcade_rotations``' entry for this build where the rotation the build was captured at is
     before the first rotation the entry says it shows (the server's ``ArcadeRotation``)."""
     out: list[str] = []
-    for rotation in arcade_rotations():
+    for rotation in override_file(ArcadeRotationsFile).build:
         if rotation.build != version.version:
             continue
         shown = Source.for_version(version).repo(ServerVarRepo).get("ArcadeRotation")

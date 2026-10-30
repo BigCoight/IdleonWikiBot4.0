@@ -10,10 +10,10 @@ from idleonwikibot.models._core.types import Count
 
 
 class ArcadeRewording(Model):
-    """A bonus as an earlier build worded it, through the last rotation that showed it: its whole
-    sentence, and what it did and its unit where those changed."""
+    """A bonus as it was worded before ``build`` reworded it: its whole sentence, and what it did and
+    its unit where those changed."""
 
-    through: Count
+    build: str
     effect: str
     bonus: str | None = None
     unit: Unit | None = None
@@ -22,10 +22,10 @@ class ArcadeRewording(Model):
     def of(cls, earlier: EarlierValue) -> ArcadeRewording:
         """The rewording one earlier value of a bonus's ``effect`` records."""
         changed = reworded(str(earlier.before), str(earlier.after))
-        return cls(through=earlier.through, effect=str(earlier.before), bonus=changed.said, unit=changed.unit)
+        return cls(build=earlier.build, effect=str(earlier.before), bonus=changed.said, unit=changed.unit)
 
     def render(self) -> str:
-        return f"through {self.through}: {self.effect}"
+        return f"before {self.build}: {self.effect}"
 
 
 class ArcadeShopBonus(Model):
@@ -48,7 +48,7 @@ class ArcadeShopBonus(Model):
     curve: LevelCurve | None
     max_level: Count
     top_level: Count
-    #: The bonus's earlier wordings, each through the last rotation that showed it.
+    #: The bonus's earlier wordings, each with the build that reworded it.
     history: list[ArcadeRewording] = []
 
     class Meta:

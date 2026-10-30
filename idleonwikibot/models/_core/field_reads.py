@@ -105,16 +105,21 @@ class RowParts:
         source: The row a table draws.
         names: The published row's fields; any other name is absent.
         made: The field's name and the source's value -> the value the published row takes.
+        given: Values for fields the source does not hold, by name.
     """
 
-    def __init__(self, source: BaseModel, names: Collection[str], made: Made) -> None:
+    def __init__(self, source: BaseModel, names: Collection[str], made: Made,
+                 given: Mapping[str, object] | None = None) -> None:
         self._source = source
         self._names = names
         self._made = made
+        self._given = given or {}
 
     def __getattr__(self, name: str) -> object:
         if name not in self._names:
             raise AttributeError(name)
+        if name in self._given:
+            return self._given[name]
         return self._made(name, field_value(self._source, name))
 
 

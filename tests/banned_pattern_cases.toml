@@ -1026,7 +1026,6 @@
 "models/world_2/killroy/killroy_room_upgrade.py" = 1
 "models/world_7/spelunking/discovery.py" = 4
 "models/world_7/spelunking/spelunking_lore/chapter.py" = 2
-"repos/_core/earlier_values.py" = 1
 "repos/_core/overrides/__init__.py" = 2
 "repos/_core/overrides/loader.py" = 19
 "repos/_core/overrides/names.py" = 1
@@ -1039,7 +1038,6 @@
 "repos/events/event_box_fold.py" = 1
 "repos/world_1/dungeons/dungeon_party_drop_facts.py" = 1
 "repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py" = 1
-"repos/world_2/arcade/arcade_overrides.py" = 1
 "repos/world_2/killroy/killroy_prime_facts.py" = 1
 "repos/world_2/post_office/post_office_streak_facts.py" = 1
 "repos/world_3/equinox/equinox_bar_facts.py" = 1
