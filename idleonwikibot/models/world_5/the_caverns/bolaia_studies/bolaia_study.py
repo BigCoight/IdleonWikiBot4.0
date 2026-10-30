@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -32,3 +33,9 @@ class BolaiaStudy(Model):
 
     def render(self) -> str:
         return str(self.cavern)
+
+
+class StudyRow(BolaiaStudy):
+    """A Bolaia study with the bonus a study level gives."""
+
+    bonus: RulePrice | None = None

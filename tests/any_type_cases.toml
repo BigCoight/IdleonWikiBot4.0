@@ -1315,8 +1315,6 @@
 ["idleonwikibot/core/wiki/rule_terms.py"]
 "misc" = 9
 
-["idleonwikibot/core/wiki/sampled.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/core/wiki/sandbox.py"]
 "explicit-any" = 5
@@ -2933,8 +2931,6 @@
 ["idleonwikibot/models/world_5/sailing/sailing_slot_cost.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/bolaia_studies/bolaia_study.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/building.py"]
 "explicit-any" = 2
@@ -2955,14 +2951,10 @@
 ["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/gambit/gambit_bonus.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/hole_rules.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible.py"]
-"explicit-any" = 1
 
 ["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible_page.py"]
 "explicit-any" = 1
@@ -3006,8 +2998,6 @@
 ["idleonwikibot/models/world_5/the_caverns/occurrence.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/the_bell/bell.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/models/world_5/the_caverns/the_bell/bell_method.py"]
 "explicit-any" = 1
@@ -3741,8 +3731,6 @@
 "explicit-any" = 3
 "misc" = 18
 
-["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
-"misc" = 8
 
 ["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
 "misc" = 11
@@ -4271,12 +4259,12 @@
 "misc" = 139
 
 ["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
-"explicit-any" = 10
-"misc" = 38
+"explicit-any" = 7
+"misc" = 24
 
 ["idleonwikibot/subjects/world_5/the_caverns/camp.py"]
-"explicit-any" = 4
-"misc" = 13
+"explicit-any" = 1
+"misc" = 6
 
 ["idleonwikibot/subjects/world_5/the_caverns/layers.py"]
 "explicit-any" = 1
@@ -4299,8 +4287,8 @@
 "misc" = 14
 
 ["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
-"explicit-any" = 7
-"misc" = 24
+"explicit-any" = 3
+"misc" = 13
 
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "explicit-any" = 20

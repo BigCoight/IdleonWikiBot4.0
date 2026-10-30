@@ -44,31 +44,46 @@ class Sampled:
     """Stepped rules run at every step of a range the page chose.
 
     Args:
-        runs: The `Stepped` repositories each step runs, in order; with a source, keyed alike.
-        steps: The steps, as the page numbers them.
+        runs: The `Stepped` repositories each step runs, in order; with a source, keyed alike, and
+            without one, each its one row.
+        steps: The steps, as the page numbers them; the first run's own (`SteppedRepo.steps`, a count the
+            game caps) where none are given.
         offset: What a step sets the slot to is its number less this (the page numbers from 1, the
             save from 0).
     """
 
     runs: tuple[type[SteppedRepo], ...]
-    steps: range
+    steps: range | None = None
     offset: int = 0
+
+    def __post_init__(self) -> None:
+        if self.steps is None and self.runs[0].steps is None:
+            raise TypeError(f"{self.runs[0].__name__} declares no steps; give the page's (page_rows)")
 
     def series(self, source: Source) -> list[Series]:
         """Each row's steps, read from ``source``'s build, in the first run's row order."""
         repositories = [source.repo(one) for one in self.runs]
         out = []
         for key, _row in repositories[0].items():
-            rows = [(repository, repository.get(key)) for repository in repositories]
+            rows = [(repository, repository.get(key) if repository.stepped.over else next(iter(repository.as_list), None))
+                    for repository in repositories]
             try:
                 steps = [Sample(at=at, values=[repository.value_at(row, at - self.offset)
                                                for repository, row in rows if row is not None])
-                         for at in self.steps]
+                         for at in self._steps()]
             except RuleRefused as error:
                 repositories[0].refused(f"row {key}", error)
                 continue
             out.append(Series(key=key, steps=steps))
         return out
+
+    def _steps(self) -> range:
+        """The page's steps, else the first run's capped ones."""
+        if self.steps is not None:
+            return self.steps
+        if self.runs[0].steps is None:
+            raise TypeError(f"{self.runs[0].__name__} declares no steps")
+        return self.runs[0].steps
 
     def rows(self, source: Source) -> list[Sample] | list[Series]:
         """The steps where the rules run once, else each row's series."""

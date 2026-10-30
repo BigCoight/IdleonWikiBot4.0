@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count, DisplayText, Flag, Numeric
+from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.types import Count, DisplayText, Flag, MaybeText, Numeric
 
 
 class GambitBonus(Model):
@@ -19,13 +21,13 @@ class GambitBonus(Model):
     #: The position in `HolesInfo[71]`, from 0.
     index: Count
     #: Field 0.
-    value: Numeric
+    value: Numeric = column(0)
     #: Field 1.
-    grows_with_points: Flag
+    grows_with_points: Flag = column(1)
     #: Field 2, or `None` where the game writes ``no``.
-    note: DisplayText | None
+    note: MaybeText = column(2)
     #: Field 3.
-    description: DisplayText
+    description: DisplayText = column(3)
 
     class Meta:
         match_on = "index"
@@ -33,3 +35,10 @@ class GambitBonus(Model):
 
     def render(self) -> str:
         return str(self.description)
+
+
+class GambitRow(GambitBonus):
+    """A Gambit bonus with the points it needs and its value at the page's points."""
+
+    points: float | None = None
+    at_points: RulePrice | None = None

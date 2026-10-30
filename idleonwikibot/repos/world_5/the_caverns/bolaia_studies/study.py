@@ -1,0 +1,30 @@
+"""Study: each cavern Bolaia can study, with the bonus a study level gives there (``StudyBolaiaBonuses``)."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world_5.the_caverns.cavern_rules import STUDY_RULES
+from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import StudyRow
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
+    BolaiaStudyRepo,
+)
+
+#: The rule's second argument where the game reads a study's bonus (``99`` asks whether it is studied).
+BONUS = bot_parameter(0, why="StudyBolaiaBonuses' second argument where it returns the bonus; 99 asks whether the study is done instead")
+
+
+class StudyBonusRepo(PricedRepo):
+    """Each cavern's study bonus by its study level, its base and cap included."""
+
+    place = Place("The Caverns", "Bolaia Studies")
+    priced = Priced(STUDY_RULES, "StudyBolaiaBonuses", over=BolaiaStudyRepo, arguments=(BONUS,))
+
+
+class Study(Combined[StudyRow]):
+    """`BolaiaStudyRepo`'s caverns with their study bonus as ``bonus``."""
+
+    primary = BolaiaStudyRepo
+    joins = (Join(StudyBonusRepo, into="bonus"),)

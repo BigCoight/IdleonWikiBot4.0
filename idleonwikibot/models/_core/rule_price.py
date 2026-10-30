@@ -35,12 +35,14 @@ class RuleStep(Model):
     #: The save slot a step sets: its attribute, and the numbers into it (a path names every slot under it).
     slot_attribute: str
     slot_path: list[int]
+    #: The page input a step sets instead of a save slot (a count the game keeps outside the save).
+    input: str | None = None
     #: How the screen draws the figure: the game's own ``Math`` call, by name.
     shown: str | None = None
 
     class Meta:
         #: Where the step goes, not what the game gives a player.
-        hide = ("slot_attribute", "slot_path")
+        hide = ("slot_attribute", "slot_path", "input")
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"

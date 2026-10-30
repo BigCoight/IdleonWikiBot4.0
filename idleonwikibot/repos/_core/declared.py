@@ -55,7 +55,8 @@ class Rows(Protocol):
 
 @dataclass(frozen=True, slots=True)
 class Priced:
-    """A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row."""
+    """A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row, and
+    ``arguments`` the literal ones after the row's."""
 
     fact: Fact[Rules]
     rule: str
@@ -63,14 +64,16 @@ class Priced:
     args: tuple[str, ...] | None = None
     #: The page input the formula is written in, as the fact declares it.
     input: str = "L"
+    arguments: tuple[float | str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
 class Stepped:
     """A rule run with one save slot at a step; how far is the page's (``Sampled``).
 
-    With ``over``, the rule runs for each of its rows. ``slot`` (a save name) only where the rule reads
-    more than one save slot by number.
+    With ``over``, the rule runs for each of its rows; without, with ``arguments``. ``slot`` (a save name)
+    only where the rule reads several save slots by number and none at an index it works out; ``input``
+    where a step sets a page input the fact declares (a count the game keeps outside the save).
     """
 
     fact: Fact[Rules]
@@ -79,6 +82,11 @@ class Stepped:
     args: tuple[str, ...] | None = None
     slot: str | None = None
     shown: Shown | None = None
+    arguments: tuple[float | str, ...] = ()
+    input: str | None = None
+    #: The row field that picks each row's own slot under the one the rule reads at a worked-out index
+    #: (an amplifier's level at ``Holes[12][<its index>]``).
+    slot_by: str | None = None
 
 
 def _picked(rule: GameRule) -> tuple[str, list[str]]:
@@ -108,6 +116,7 @@ def _positions(key: str, count: int) -> list[float | str]:
 
 def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch]) -> tuple[str, tuple[int, ...]]:
     """The save slot a step of ``rule`` sets: the one it and the rules it calls read by number, or ``named``.
+    Of several, the one read at an index the code works out (its path a prefix of the others').
 
     Raises:
         RuleRefused: If they read none, or several and none is named.
@@ -123,6 +132,10 @@ def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch
         seen.add(call)
         found |= {(one.attribute, tuple(one.path)) for one in calls[call].reads.slots}
         todo.extend(calls[call].reads.calls)
+    computed = [one for one in found if any(other[0] == one[0] and other[1][: len(one[1])] == one[1] != other[1]
+                                            for other in found)]
+    if len(found) != 1 and len(computed) == 1:
+        return computed[0]
     if len(found) != 1:
         raise RuleRefused(f"{rule.name} reads {len(found)} save slots by number ({sorted(found)}): declare slot=")
     return found.pop()
@@ -204,7 +217,8 @@ class PricedRepo(Declared[RulePrice]):
             return
 
         def add(key: str, arguments: list[float | str]) -> None:
-            self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=arguments, input=declared.input))
+            self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=[*arguments, *declared.arguments],
+                                    input=declared.input))
 
         self.each(rule, declared.args, True, add)
 
@@ -213,6 +227,9 @@ class SteppedRepo(Declared[RuleStep]):
     """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)."""
 
     stepped: ClassVar[Stepped]
+    #: The steps a page samples where the game caps the stepped count (a purchase's last count); None
+    #: where the page chooses them (``page_rows``).
+    steps: ClassVar[range | None] = None
     #: The build's environment, made on the first step a page asks for.
     _built: Environment | None = None
 
@@ -225,16 +242,23 @@ class SteppedRepo(Declared[RuleStep]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
+        page_input = declared.input
         self._built = environment(self)
         try:
-            attribute, path = _step_slot(rule, declared.slot, self.called())
+            if page_input is not None and page_input not in rule.page_inputs:
+                raise RuleRefused(f"{rule.name} declares no page input {page_input!r}")
+            attribute, path = ("", ()) if page_input else _step_slot(rule, declared.slot, self.called())
         except RuleRefused as error:
             self.refused(rule.name, error)
             return
 
+        rows = dict(self.over.items()) if declared.slot_by is not None else {}
+
         def add(key: str, arguments: list[float | str]) -> None:
-            self.add(key or declared.rule, RuleStep(fact=declared.fact.name, rule=declared.rule, arguments=arguments,
-                                                    slot_attribute=attribute, slot_path=list(path), shown=declared.shown))
+            own = [] if declared.slot_by is None else [int(Declared.fields(rows[key], (declared.slot_by,))[0])]
+            self.add(key or declared.rule, RuleStep(
+                fact=declared.fact.name, rule=declared.rule, arguments=arguments or list(declared.arguments),
+                slot_attribute=attribute, slot_path=[*path, *own], input=page_input, shown=declared.shown))
 
         self.each(rule, declared.args, declared.over is not None, add)
 
@@ -254,5 +278,8 @@ class SteppedRepo(Declared[RuleStep]):
             raise RuleRefused(f"{self.stepped.fact.name} is missing from this build")
         if self._built is None:
             self._built = environment(self)
-        value = rule.at(self._built.with_slots({(row.slot_attribute, tuple(row.slot_path)): step}), *row.arguments)
+        if row.input is not None:
+            value = rule.at(self._built, *row.arguments, **{row.input: step})
+        else:
+            value = rule.at(self._built.with_slots({(row.slot_attribute, tuple(row.slot_path)): step}), *row.arguments)
         return MATH[self.stepped.shown](value) if self.stepped.shown is not None else value

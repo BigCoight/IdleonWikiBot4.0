@@ -35,5 +35,5 @@ class JarCollectible(BonusCurved):
     def render(self) -> str:
         return str(self.name)
 
-    #: ``level × HolesInfo[67][t]``'s second field (``Holes2("JarCollectibleBonus")``).
+    #: The level times the collectible's second field, as the Holes2 block's JarCollectibleBonus counts it.
     level_times: ClassVar[str] = "bonus_per_level"

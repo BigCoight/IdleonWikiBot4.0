@@ -23,6 +23,8 @@ from pydantic import (
 )
 from pydantic_core import core_schema
 
+from idleonwikibot.models._core.units import Percent
+
 
 def despace(text: str) -> str:
     """Turn ``Quick_Ref_Access`` into ``Quick Ref Access``.
@@ -61,6 +63,14 @@ def _numeric(value: object) -> object:
     return value
 
 
+def _percent_as_fraction(value: object) -> object:
+    """A percent the game ships (``5``) as the fraction it is (``0.05``); anything not a number as it came."""
+    number = _numeric(value)
+    if isinstance(number, int | float) and not isinstance(number, bool):
+        return Percent.to_fraction(number)
+    return number
+
+
 def _flag(value: object) -> object:
     """The game writes booleans as ``"0"``/``"1"``.
 
@@ -95,6 +105,7 @@ BLANK_WORDS = frozenset(
         "filler",
         "blank",
         "none",
+        "no",
         "null",
         "n/a",
         "na",
@@ -116,6 +127,13 @@ def _maybe_numeric(value: object) -> object:
     if isinstance(value, str) and value.strip().lower() in BLANK_WORDS:
         return None
     return _numeric(value)
+
+
+def _maybe_text(value: object) -> object:
+    """A text field's blank word (``no``, ``filler``) as nothing; any other text as it ships."""
+    if isinstance(value, str) and value.strip().lower() in BLANK_WORDS:
+        return None
+    return value
 
 
 #: The largest magnitude a float carries every integer up to. Past it the
@@ -259,6 +277,9 @@ TitleText = Annotated[str, BeforeValidator(_titlecase)]
 #: an option.
 ShippedName = DisplayText | None
 
+#: Game text where the game may write a blank word instead (a Gambit bonus's ``no`` note): nothing there.
+MaybeText = Annotated[DisplayText | None, BeforeValidator(_maybe_text)]
+
 #: A number the game may have written as a string.
 Numeric = Annotated[
     float, BeforeValidator(_numeric), PlainSerializer(_plain_number, return_type=float)
@@ -278,7 +299,7 @@ Flag = Annotated[bool, BeforeValidator(_flag)]
 #: says which of the two it is. The fraction is the form that composes.
 Fraction = Annotated[
     float,
-    BeforeValidator(lambda one: _numeric(one) / 100),
+    BeforeValidator(_percent_as_fraction),
     PlainSerializer(_plain_number, return_type=float),
 ]
 
@@ -298,6 +319,7 @@ __all__ = [
     "GameText",
     "TwoForms",
     "MaybeNumeric",
+    "MaybeText",
     "Numeric",
     "TitleText",
     "despace",

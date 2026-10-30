@@ -96,7 +96,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 ## Declared repositories
 
 - class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
-- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
+- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row, and ``arguments`` the literal ones after the row's
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
 - class `Declared` (`repos._core.declared`): A repository built from one declaration over the rows of another
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
@@ -125,6 +125,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `PerKey` (`repos._core.declared_sections`): A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)
 - class `Joined` (`repos._core.declared_sections`): What a declared section joins onto each row: worked out once per read, from the repository reading it
 - class `RowSection` (`repos._core.declared_sections`): A declared section of rows, as the default build reads it: its rows by position or key
+- class `DeclaredSection` (`repos._core.declared_sections`): What every declared section holds: its model, the section's name and the entry the rows sit in
+- class `PositionalSection` (`repos._core.declared_sections`): A declared section of rows by position, read once per repository: a kind says how in ``_rows``
 - class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
 - class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
 - class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays

@@ -10,6 +10,9 @@
     MonarchHP              the Monarch's HP
 
     VillagerExpREQ         the EXP a villager's level takes (a fact of its own)
+    HarpNewNote_Cost       the harp's next note, by the notes owned (a fact of its own, with the next two)
+    JarNewJar_Cost         the next jar, by the jar types owned
+    LampWishCost           wish t's next wish, by the wishes of it made
 
 Each is stored as the bundle writes it, and the Caverns page runs it at each step it lists.
 """
@@ -24,7 +27,33 @@ CAVERN_RULES = rules_fact(
     ("MotherlodeEffBase", "TotalOreREQ", "WellOpal_cost", "HoundNextOpalScoreReq", "Bravery_MonsterHP",
      "BellEXPreq", "MushKillsLeft", "MonarchHP"),
     "the Caverns' layers, opals, waves and pings: what each next step needs or costs",
+    page_inputs={"Bravery_MonsterHP": {"wave": 'PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670")._GenINFO[76]'}},
     place=Place("The Caverns"),
 )
 
-VILLAGER_RULES = rules_fact("villager_rules", "Holes", ("VillagerExpREQ",), "the EXP each villager's level takes", place=Place("The Caverns"))
+VILLAGER_RULES = rules_fact("villager_rules", "Holes", ("VillagerExpREQ",), "the EXP each villager's level takes",
+                            place=Place("The Caverns"))
+
+STUDY_RULES = rules_fact(
+    "study_rules", "Holes2", ("StudyBolaiaBonuses",), "the bonus a Bolaia study level gives in each cavern",
+    page_inputs={"StudyBolaiaBonuses": {"L": "Holes[26][t]"}},
+    place=Place("The Caverns"),
+)
+
+WORKSHOP_RULES = rules_fact(
+    "workshop_rules", "Holes", ("BuildCost", "SchematicsAvailable"),
+    "Kaipu's schematics: their price, and how many a level of his offers",
+    place=Place("The Caverns"),
+)
+
+DEN_RULES = rules_fact(
+    "den_rules", "Holes", ("AmpMulti", "AmpStoneMAX"),
+    "the Dawg Den's score multiplier from its amplifiers' levels, and each amplifier's most levels",
+    place=Place("The Caverns"),
+)
+
+BUFF_CAVERN_RULES = rules_fact(
+    "buff_cavern_rules", "Holes", ("HarpNewNote_Cost", "JarNewJar_Cost", "LampWishCost"),
+    "the buff caverns' growing costs: the harp's next note, the next jar, and each wish's next wish",
+    place=Place("The Caverns"),
+)

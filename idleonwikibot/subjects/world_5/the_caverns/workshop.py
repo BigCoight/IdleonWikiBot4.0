@@ -13,7 +13,6 @@ Discounts that read a save are left out: the Lamp's schematic discount
 
 from __future__ import annotations
 
-import math
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
@@ -25,7 +24,6 @@ from idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules import (
     CAVERNS_SHOP_COSTS,
 )
 from idleonwikibot.models._core.types import shipped, spaced
-from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade import (
     CosmoUpgrade,
 )
@@ -33,9 +31,6 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade,
 )
 from idleonwikibot.overrides.constants import bot_parameter, pending
-from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
-    CosmoUpgradeRepo,
-)
 from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import CoveUpgradeRepo
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
@@ -44,7 +39,6 @@ from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
     FountainUpgradeRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
 
 #: The most schematics the game ever offers (``SchematicsAvailable``).
 MOST_SCHEMATICS = bot_parameter(105, why="a bound, step or probe of the bot's own search, not a value of the game")
@@ -81,75 +75,10 @@ def unlock_level(position: int) -> int | None:
     return level
 
 
-def build_cost(position: int, building: HoleBuilding) -> float:
-    """``BuildCost(t)`` for the schematic at display position ``t``, before discounts.
-
-    ``building`` is the schematic shown there: where its flat cost applies the
-    price is that cost as written; otherwise the resource it is paid in picks
-    one of three curves.
-    """
-    if building.flat_cost_applies:
-        return float(building.flat_cost)
-    tier = float(building.cost_resource)
-    t = position
-    if tier < 10:
-        return float(50 * 1.28 ** (t + math.floor(t / 2.7)))
-    if tier < 20:
-        u = t - 16
-        return float(50 * 1.28 ** (u + math.floor(u / 2.7)) * 1.23 ** min(max(0, u / 2), 14))
-    u = t - 54
-    return float(40 * 1.34 ** (u + math.floor(u / 2.7)) * 1.26 ** min(max(0, u / 2), 14))
 
 
-def schematic_rows(source: Source) -> list[dict[str, Any]]:
-    """Every schematic Kaipu can offer, in the order his screen lists them.
-
-    ``position`` is the place in that order (``HolesInfo[40]``) and names the
-    picture (``Schematic<position>``); ``level`` is the Kaipu level that offers
-    it, None for a schematic past the most he offers. ``currency`` indexes the
-    Hole's resources. A building with no position is not offered.
-    """
-    offered = [
-        one for one in source.repo(HoleBuildingRepo).as_list if one.position is not None
-    ]
-    rows = []
-    for one in sorted(offered, key=lambda one: one.position or 0):
-        position = one.position or 0
-        rows.append({
-            "position": position,
-            "name": spaced(shipped(one.name)),
-            "level": unlock_level(position),
-            "cost": round(build_cost(position, one)),
-            "currency": one.cost_resource,
-            "description": spaced(shipped(one.description)),
-        })
-    return rows
 
 
-def majik_rows(source: Source) -> list[list[dict[str, Any]]]:
-    """Cosmo's three groups of majiks: Hole, Village, Idleon.
-
-    ``maxLevel`` is one conjured level and ``EnhanceMaxLV`` enhanced ones.
-    ``compounds`` is set where a level multiplies the bonus by that much.
-    """
-    groups: list[list[dict[str, Any]]] = [[] for _ in MAJIKS_MADE]
-    for upgrade in source.repo(CosmoUpgradeRepo).as_list:
-        assert isinstance(upgrade, CosmoUpgrade)
-        group, index = int(upgrade.group), int(upgrade.index)
-        if index >= MAJIKS_MADE[group] or str(upgrade.name) == spaced(UNMADE_MAJIK):
-            continue
-        row: dict[str, Any] = {
-            "name": str(upgrade.name),
-            "perLevel": whole_or_float(upgrade.bonus_per_level),
-            "maxLevel": (
-                None if upgrade.enhance_max_level is None else 1 + upgrade.enhance_max_level
-            ),
-            "description": str(upgrade.description),
-        }
-        if (group, index) in COMPOUNDING:
-            row["compounds"] = COMPOUNDING[(group, index)]
-        groups[group].append(row)
-    return groups
 
 
 def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:

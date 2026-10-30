@@ -701,18 +701,17 @@
 ["subjects"."subjects/world_5/the_caverns/buff_caverns.py"]
 "formula" = 2
 "game code" = 3
-"lambda" = 1
-"lookup" = 14
-"method" = 10
-"rounding" = 10
+"lookup" = 10
+"method" = 7
+"rounding" = 8
 "untyped read" = 4
 
 ["subjects"."subjects/world_5/the_caverns/camp.py"]
 "formula" = 1
 "game code" = 2
 "game table" = 1
-"lookup" = 7
-"method" = 5
+"lookup" = 5
+"method" = 3
 "rounding" = 1
 "untyped read" = 1
 
@@ -732,8 +731,6 @@
 "rounding" = 3
 "untyped read" = 3
 
-["subjects"."subjects/world_5/the_caverns/page.py"]
-"method" = 20
 
 ["subjects"."subjects/world_5/the_caverns/scaling.py"]
 "lambda" = 6
@@ -748,14 +745,14 @@
 
 ["subjects"."subjects/world_5/the_caverns/workshop.py"]
 "formula" = 1
-"game code" = 10
+"game code" = 9
 "game table" = 1
-"lambda" = 2
-"lookup" = 6
-"method" = 10
+"lambda" = 1
+"lookup" = 4
+"method" = 7
 "pending" = 3
-"rounding" = 11
-"untyped read" = 7
+"rounding" = 4
+"untyped read" = 3
 
 ["subjects"."subjects/world_6/compass/windwalker.py"]
 "formula" = 8
@@ -1472,8 +1469,6 @@
 ["repository text"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
 "text by hand" = 2
 
-["repository text"."repos/world_5/the_caverns/the_bell/bell_action_repo.py"]
-"text by hand" = 2
 
 ["repository text"."repos/world_6/royal_armory/outpost_command_rank_facts.py"]
 "text by hand" = 3
@@ -1508,8 +1503,6 @@
 ["hand rebuilds"."models/_core/common/level_curve.py"]
 "unit scaling" = 4
 
-["hand rebuilds"."models/_core/types.py"]
-"unit scaling" = 1
 
 ["hand rebuilds"."models/world_3/construction/tiny_cog_roll.py"]
 "unit scaling" = 1

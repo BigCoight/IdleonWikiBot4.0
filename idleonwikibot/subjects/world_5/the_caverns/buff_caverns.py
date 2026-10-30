@@ -23,24 +23,9 @@ from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
     GambitBonusRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible import (
-    JarCollectible,
-)
-from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_page_repo import (
-    JarCollectiblePageRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_type_repo import (
-    JarTypeRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_action_repo import (
-    BellActionRepo,
-)
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_bonus_repo import BellBonusRepo
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_odds_record_facts import (
     BellMethodOddsRecordFacts,
-)
-from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
-    BellMethodRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world_5.the_caverns.the_harp.harp_rules_record_facts import (
@@ -148,37 +133,6 @@ def _wish_cost(cost: Any, base: Any, per: Any) -> dict[str, Any]:
     return {"costFill": curve("intervalAdd", x1=float(base), x2=round(1 / per, 6), counter="wish")}
 
 
-def jar_rows(source: Source) -> dict[str, Any]:
-    """The jars, their collectibles, and which rupies each jar gives.
-
-    A collectible's ``page`` is the collectibles screen's page it is on
-    (`JarCollectiblePageRepo`).
-
-    A jar's cost (``JarNewJar_Cost``) is ``50 * (1 + k) ** 1.5 * 4.8 ** k`` for
-    the jar after the ``k``-th, paid in rupie ``k`` (Hole resource ``20 + k``).
-    ``rupies`` is ``JarRupieTypeGiven``: each rupie, the jar it comes from,
-    and the count of another rupie that must be held first.
-    """
-    jars = [
-        {
-            "jar": one.index,
-            "bonus": spaced(shipped(one.description)),
-            "cost": None if one.index == 0 else round(50 * one.index**1.5 * 4.8 ** (one.index - 1)),
-        }
-        for one in source.repo(JarTypeRepo).as_list
-    ]
-    jar_collectibles = source.repo(JarCollectible)
-    collectibles = [
-        {
-            "collectible": one.index,
-            "name": spaced(shipped(one.name)),
-            "value": whole_or_float(one.bonus_per_level),
-            "bonus": spaced(shipped(one.description)),
-            **({"page": page.page} if (page := jar_collectibles.part(one, JarCollectiblePageRepo)) is not None else {}),
-        }
-        for one in jar_collectibles.as_list
-    ]
-    return {"jars": jars, "collectibles": collectibles, "rupies": RUPIES}
 
 
 #: ``JarRupieTypeGiven``: rupie, the jar that gives it, and (held rupie, count)
@@ -234,20 +188,8 @@ def gambit_rows(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def bell_action_rows(source: Source) -> list[dict[str, Any]]:
-    """The Bell's four actions, in the game's order: name and what it does."""
-    return [
-        {"action": one.index, "name": spaced(shipped(one.name)), "text": spaced(shipped(one.description))}
-        for _key, one in sorted(source.repo(BellActionRepo).items(), key=lambda item: item[1].index)
-    ]
 
 
-def bell_method_rows(source: Source) -> list[dict[str, Any]]:
-    """The Bell's improvement methods and each one's base cost."""
-    return [
-        {"method": one.index, "text": spaced(shipped(one.description)), "baseCost": whole_or_float(one.base_cost)}
-        for one in source.repo(BellMethodRepo).as_list
-    ]
 
 
 def bell_bonus_rows(source: Source) -> list[dict[str, Any]]:

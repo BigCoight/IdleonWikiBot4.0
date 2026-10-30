@@ -373,8 +373,6 @@
 "cast" = 5
 "regex" = 3
 
-["subjects/world_5/the_caverns/page.py"]
-"string rows" = 17
 
 ["subjects/world_5/the_caverns/scaling.py"]
 "cast" = 6
@@ -383,7 +381,7 @@
 "cast" = 1
 
 ["subjects/world_5/the_caverns/workshop.py"]
-"cast" = 19
+"cast" = 12
 
 ["subjects/world_6/compass/windwalker.py"]
 "cast" = 9

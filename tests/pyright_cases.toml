@@ -2248,17 +2248,14 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 2
 
-["idleonwikibot/subjects/world_5/the_caverns/camp.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
 
 ["idleonwikibot/subjects/world_5/the_caverns/monuments.py"]
 "reportUnknownMemberType" = 4
 "reportUnknownVariableType" = 2
 
 ["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
-"reportUnknownMemberType" = 2
-"reportUnknownVariableType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
 
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "reportUnknownArgumentType" = 1

@@ -80,7 +80,7 @@ class RowSection(Protocol):
     def rows_for(self, reads: Reads) -> Mapping[int, Model] | Mapping[str, Model]: ...
 
 
-class _Declared[M: Model]:
+class DeclaredSection[M: Model]:
     """What every declared section holds: its model, the section's name and the entry the rows sit in."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
@@ -96,7 +96,7 @@ class _Declared[M: Model]:
     def __set_name__(self, owner: type, attribute: str) -> None:
         self.attribute = attribute
         _DECLARED.setdefault(owner, []).append((self.name, self.optional))
-        if isinstance(self, (Section, KeyedSection, GroupedSection)):
+        if isinstance(self, (PositionalSection, KeyedSection, GroupedSection)):
             _ROW_SECTIONS.setdefault(owner, []).append(self)
 
     @property
@@ -134,13 +134,8 @@ def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, Json]
     return model.from_row(listed(raw, where), **(extra or {}))
 
 
-class Section[M: Model](_Declared[M]):
-    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
-
-    Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
-    or a map (``_assets``: ``[{"id": ..., "kind": ..., ...}, ...]``); with ``entry=``, the list one entry of a
-    ragged section or a map's payload holds. :mod:`~idleonwikibot.repos._core.section_kinds` says which fits.
-    """
+class PositionalSection[M: Model](DeclaredSection[M]):
+    """A declared section of rows by position, read once per repository: a kind says how in ``_rows``."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None, start: int = 0) -> None:
@@ -155,26 +150,37 @@ class Section[M: Model](_Declared[M]):
         if instance is None:
             return self
         held = self._read.get(instance)
-        if held is not None:
-            return held
-        version = instance.version
-        model = self.model
-        found: dict[int, M] = {}
-        if not self.absent(version):
-            for index, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
-                try:
-                    found[index] = _one(model, raw, f"{self.where} row {index}", self.placed(index))
-                except ValueError as error:
-                    version.problem(f"{self.where} row {index}: {error}")
-        self._read[instance] = found
-        return found
+        if held is None:
+            held = self._read[instance] = {} if self.absent(instance.version) else self._rows(instance.version)
+        return held
 
     def rows_for(self, reads: Reads) -> Mapping[int, M]:
         """This section's rows as ``reads`` reads them."""
         return self.__get__(reads, type(reads))
 
+    def _rows(self, version: Version) -> dict[int, M]:
+        raise NotImplementedError
 
-class KeyedSection[M: Model](_Declared[M]):
+
+class Section[M: Model](PositionalSection[M]):
+    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
+
+    Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
+    or a map (``_assets``: ``[{"id": ..., "kind": ..., ...}, ...]``); with ``entry=``, the list one entry of a
+    ragged section or a map's payload holds. :mod:`~idleonwikibot.repos._core.section_kinds` says which fits.
+    """
+
+    def _rows(self, version: Version) -> dict[int, M]:
+        found: dict[int, M] = {}
+        for index, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
+            try:
+                found[index] = _one(self.model, raw, f"{self.where} row {index}", self.placed(index))
+            except ValueError as error:
+                version.problem(f"{self.where} row {index}: {error}")
+        return found
+
+
+class KeyedSection[M: Model](DeclaredSection[M]):
     """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out.
 
     Fits a map of rows, each a list or a map (``AccountWideQuests``: ``{"Obol_Altar1": ["Obol_Altar", "1", "0"],
@@ -217,7 +223,7 @@ class KeyedSection[M: Model](_Declared[M]):
         return self.__get__(reads, type(reads))
 
 
-class GroupedSection[M: Model](_Declared[M]):
+class GroupedSection[M: Model](DeclaredSection[M]):
     """A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left
     out, and its group stays.
 
@@ -267,7 +273,7 @@ class GroupedSection[M: Model](_Declared[M]):
         return rows
 
 
-class Value[M: Model](_Declared[M]):
+class Value[M: Model](DeclaredSection[M]):
     """The whole section, or its entry, as one ``M``.
 
     Fits a list of plain values (``ClassNames``: ``["0", "BEGINNER", ...]``, as ``Texts``), a map of them
@@ -295,7 +301,7 @@ class Value[M: Model](_Declared[M]):
         return held
 
 
-class OptionalValue[M: Model](_Declared[M]):
+class OptionalValue[M: Model](DeclaredSection[M]):
     """As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None) -> None:
@@ -316,7 +322,7 @@ class OptionalValue[M: Model](_Declared[M]):
         return self._read[instance]
 
 
-class Entries[M: Model](_Declared[M]):
+class Entries[M: Model](DeclaredSection[M]):
     """Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose
     section stops short of one (the repository reports it in its own words).
 

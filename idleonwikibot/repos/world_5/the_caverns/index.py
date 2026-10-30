@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
 from idleonwikibot.models._core.rule_price import RuleStep as RuleStep
+from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
 from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
     BolaiaStudy as BolaiaStudy,
+)
+from idleonwikibot.models.world_5.the_caverns.bolaia_studies.bolaia_study import (
+    StudyRow as StudyRow,
 )
 from idleonwikibot.models.world_5.the_caverns.building import HoleBuilding as HoleBuilding
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry as CampEntry
@@ -23,6 +27,9 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade_fill imp
 )
 from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import (
     GambitBonus as GambitBonus,
+)
+from idleonwikibot.models.world_5.the_caverns.gambit.gambit_bonus import (
+    GambitRow as GambitRow,
 )
 from idleonwikibot.models.world_5.the_caverns.hole_rules import HoleRules as HoleRules
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible_page import (
@@ -94,6 +101,10 @@ from idleonwikibot.models.world_5.the_caverns.the_well.well_sediment import (
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     BolaiaStudyRepo as BolaiaStudyRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.study import Study as Study
+from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.study import (
+    StudyBonusRepo as StudyBonusRepo,
+)
 from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
     CosmoUpgradeRepo as CosmoUpgradeRepo,
 )
@@ -112,11 +123,15 @@ from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
     FountainUpgradeRepo as FountainUpgradeRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit import Gambit as Gambit
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit import (
+    GambitNeedRepo as GambitNeedRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.gambit.gambit import (
+    GambitPointsRepo as GambitPointsRepo,
+)
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
     GambitBonusRepo as GambitBonusRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_points_repo import (
-    GambitPointsRepo as GambitPointsRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import (
     HoleBuildingRepo as HoleBuildingRepo,
