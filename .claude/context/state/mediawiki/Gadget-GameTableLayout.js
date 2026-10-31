@@ -45,6 +45,22 @@
 		}, [] );
 	}
 
+	/** The heading cells over the picture columns: nothing to sort by in the card look. */
+	function markPictureHeads( table ) {
+		var heads = table.querySelector( 'tr.gt-headrow' ) || table.rows[ 0 ];
+		var row = Array.prototype.find.call( table.rows, function ( one ) {
+			return one.querySelector( 'td.gt-img' ) && !one.classList.contains( 'gt-group' );
+		} );
+		if ( !heads || !row ) {
+			return;
+		}
+		Array.prototype.forEach.call( row.cells, function ( cell, index ) {
+			if ( cell.classList.contains( 'gt-img' ) && heads.cells[ index ] ) {
+				heads.cells[ index ].classList.add( 'gt-img-head' );
+			}
+		} );
+	}
+
 	function pin( table ) {
 		var columns = pinnedColumns( table );
 		var left = 0;
@@ -139,6 +155,7 @@
 				}
 			} ).observe( table );
 		}
+		markPictureHeads( table );
 		show( table, startingLook( table ) );
 	}
 
