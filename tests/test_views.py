@@ -33,22 +33,22 @@ def _module(path: Path) -> str:
     return "idleonwikibot." + path.relative_to(PACKAGE_ROOT).with_suffix("").as_posix().replace("/", ".")
 
 
-def _readers(module: str) -> list[str]:
+def _texts() -> dict[str, str]:
+    """Every module outside ``views/``, by its path."""
+    return {rel: one.read_text(encoding="utf-8") for one in PACKAGE_ROOT.rglob("*.py")
+            if not (rel := one.relative_to(PACKAGE_ROOT).as_posix()).startswith("views/")}
+
+
+def _readers(module: str, texts: dict[str, str]) -> list[str]:
     pattern = re.compile(rf"\b{re.escape(module)}\b|from {re.escape(module.rsplit('.', 1)[0])} import [^\n]*\b{module.rsplit('.', 1)[1]}\b")
-    found: list[str] = []
-    for one in PACKAGE_ROOT.rglob("*.py"):
-        rel = one.relative_to(PACKAGE_ROOT).as_posix()
-        if rel.startswith("views/"):
-            continue
-        if pattern.search(one.read_text(encoding="utf-8")):
-            found.append(rel)
-    return found
+    return [rel for rel, text in texts.items() if pattern.search(text)]
 
 
 def test_every_view_has_several_readers_or_serves_the_machinery() -> None:
     lonely: dict[str, list[str]] = {}
+    texts = _texts()
     for view in _views():
-        readers = _readers(_module(view))
+        readers = _readers(_module(view), texts)
         if len(readers) < 2 and not any(one.startswith(MACHINERY) for one in readers):
             lonely[view.relative_to(PACKAGE_ROOT).as_posix()] = readers
     assert not lonely, f"a view with one page reading it belongs in that subject: {lonely}"

@@ -9,7 +9,7 @@ import pytest
 from idleonwikibot.core.tools.reports import override_readmes
 from idleonwikibot.paths import OVERRIDES_DIR
 
-pytestmark = pytest.mark.guard
+pytestmark = [pytest.mark.guard, pytest.mark.lists]
 
 
 @pytest.mark.parametrize("folder", sorted(override_readmes.CLAIMS))

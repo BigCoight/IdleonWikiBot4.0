@@ -41,6 +41,7 @@ def test_no_file_gains_a_shortcut() -> None:
     assert not wrong, "a shortcut where a declaration belongs:\n" + "\n".join(wrong)
 
 
+@pytest.mark.lists
 def test_a_listed_shortcut_that_went_leaves_the_list() -> None:
     now = found()
     loose = [

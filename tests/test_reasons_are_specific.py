@@ -49,6 +49,7 @@ def test_no_reason_is_repeated_beyond_the_listed() -> None:
     assert not wrong, "say what each value is (a game count is read, a game cap is a fact, a page's rows are the page's):\n" + "\n".join(wrong)
 
 
+@pytest.mark.lists
 def test_a_listed_repeat_that_fell_leaves_the_list() -> None:
     found = reasons()
     loose = [f"{why!r}: listed {count}, found {found.get(why, 0)}" for why, count in REPEATED.items() if found.get(why, 0) < count]

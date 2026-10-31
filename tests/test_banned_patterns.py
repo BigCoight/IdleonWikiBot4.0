@@ -176,6 +176,7 @@ def test_no_banned_pattern_beyond_the_listed() -> None:
     assert not wrong, "written out again, a helper exists:\n" + "\n".join(wrong)
 
 
+@pytest.mark.lists
 def test_a_listed_case_that_was_fixed_leaves_the_list() -> None:
     loose: list[str] = []
     for name, pattern, allowed, _use in BANNED:

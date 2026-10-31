@@ -331,7 +331,19 @@ def scan_models(package: Path | None = None) -> dict[str, Counter[str]]:
     return _scan(package or paths.PACKAGE_ROOT, "models", table_shortcuts)
 
 
+#: Each scan made this run, by its package, folder and reader: the files do not change while the guards read them.
+_SCANNED: dict[tuple[Path, str, str], dict[str, Counter[str]]] = {}
+
+
 def _scan(package: Path, folder: str, read: Callable[[str], Counter[str]]) -> dict[str, Counter[str]]:
+    """Each module's kinds under ``folder``, as ``read`` counts them; scanned once a run."""
+    key = (package, folder, read.__qualname__)
+    if key not in _SCANNED:
+        _SCANNED[key] = _scanned(package, folder, read)
+    return _SCANNED[key]
+
+
+def _scanned(package: Path, folder: str, read: Callable[[str], Counter[str]]) -> dict[str, Counter[str]]:
     out: dict[str, Counter[str]] = {}
     for file in sorted((package / folder).rglob("*.py")):
         found = read(file.read_text(encoding="utf-8"))
