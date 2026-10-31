@@ -50,7 +50,8 @@
  *    kind counts from the level plus data-offset; a fill counting something
  *    other than the level computes from its row's box where the row's data-gt-counter
  *    names the same thing (a card's tier); a fill with data-form="down" computes
- *    rounded down (a value the game floors);
+ *    rounded down (a value the game floors); a fill with data-from reads its data-below text
+ *    while its row's box holds less (an object below its first depth);
  *  - a link to a place inside a collapsed block (mw-collapsible mw-collapsed) opens that
  *    block, and every collapsed block around it, before the page goes there: a picker of
  *    collapsed sections (the Justice monument's NPCs). An address arriving with such a
@@ -2466,7 +2467,13 @@
 		} else if ( elm.dataset.calculatorType !== 'passthru' ) {
 			// plain type.
 			elm.setAttribute( 'data-calculator-real-value', res );
-			if ( elm.dataset.calculatorNote !== undefined && isNaN( res ) ) {
+			var holder = elm.dataset.from !== undefined && elm.closest( '[data-gt-level]' );
+			var box = holder && holder.querySelector( 'input.calculator-level' );
+			if ( box && box.value !== '' && Number( box.value ) < Number( elm.dataset.from ) ) {
+				// idleon.wiki: below the least level the fill exists at, it reads its data-below text.
+				elm.textContent = elm.dataset.below || '';
+				elm.removeAttribute( 'title' );
+			} else if ( elm.dataset.calculatorNote !== undefined && isNaN( res ) ) {
 				// idleon.wiki: no level typed, so the fill reads as its notation again.
 				elm.textContent = elm.dataset.calculatorNote;
 				elm.removeAttribute( 'title' );
