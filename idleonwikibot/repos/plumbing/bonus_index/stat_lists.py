@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.models.overrides.names.stat_names import StatNamesFile
+from idleonwikibot.repos._core.overrides.files import override_file
 
 
 def stat_names() -> dict[str, str]:
@@ -16,8 +17,8 @@ def stat_names() -> dict[str, str]:
     """
     names: dict[str, str] = {}
     seen: dict[str, str] = {}
-    for entry in load("stat_names").get("stat", []):
-        rule, name = str(entry["rule"]), str(entry["name"])
+    for entry in override_file(StatNamesFile).stat:
+        rule, name = entry.rule, entry.name
         if name in seen:
             raise ValueError(f"stat_names: {name!r} names both {seen[name]} and {rule}")
         seen[name] = rule
@@ -43,12 +44,12 @@ def stat_views() -> list[StatView]:
     """
     names = set(stat_names().values())
     views: list[StatView] = []
-    for entry in load("stat_names").get("view", []):
-        if not entry.get("evidence"):
+    for entry in override_file(StatNamesFile).view:
+        if not entry.evidence:
             raise ValueError(f"stat_names view {entry}: needs evidence")
-        if entry["name"] in names:
-            raise ValueError(f"stat_names view {entry['name']!r} is also a stat's name")
-        views.append(StatView(str(entry["rule"]), str(entry["target"]), str(entry["name"])))
+        if entry.name in names:
+            raise ValueError(f"stat_names view {entry.name!r} is also a stat's name")
+        views.append(StatView(entry.rule, entry.target, entry.name))
     return views
 
 
@@ -78,11 +79,10 @@ def stat_stores() -> list[StatStore]:
     """
     names = set(stat_names().values())
     stores: list[StatStore] = []
-    for entry in load("stat_names").get("store", []):
-        if not entry.get("evidence"):
+    for entry in override_file(StatNamesFile).store:
+        if not entry.evidence:
             raise ValueError(f"stat_names store {entry}: needs evidence")
-        if entry["name"] in names:
-            raise ValueError(f"stat_names store {entry['name']!r} is also a stat's name")
-        stores.append(StatStore(str(entry["rule"]), str(entry["into"]), str(entry["name"]),
-                                str(entry.get("labels", ""))))
+        if entry.name in names:
+            raise ValueError(f"stat_names store {entry.name!r} is also a stat's name")
+        stores.append(StatStore(entry.rule, entry.into, entry.name, entry.labels))
     return stores

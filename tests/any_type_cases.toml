@@ -3404,15 +3404,9 @@
 "explicit-any" = 2
 "misc" = 16
 
-["idleonwikibot/repos/plumbing/bonus_index/named_bonus_repo.py"]
-"misc" = 8
-
 ["idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py"]
 "explicit-any" = 2
 "misc" = 38
-
-["idleonwikibot/repos/plumbing/bonus_index/stat_lists.py"]
-"misc" = 21
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
 "explicit-any" = 1

@@ -969,9 +969,6 @@
 ["repositories"."repos/plumbing/assets/asset_repo.py"]
 "hand join" = 2
 
-["repositories"."repos/plumbing/bonus_index/named_bonus_repo.py"]
-"hand join" = 1
-
 ["repositories"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
 "number formatting" = 1
 "untyped read" = 1

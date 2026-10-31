@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.overrides.names.named_bonuses import NamedBonusesBonus
 
 
 class NamedBonus(Model):
@@ -26,3 +27,8 @@ class NamedBonus(Model):
 
     def render(self) -> str:
         return self.name
+
+    @classmethod
+    def entered(cls, entry: NamedBonusesBonus) -> NamedBonus:
+        """The bonus an entry of the file names, its evidence left with the file."""
+        return cls.model_validate(entry, from_attributes=True)

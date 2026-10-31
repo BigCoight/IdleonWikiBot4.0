@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.overrides.names.named_bonuses import NamedBonusesFile
 from idleonwikibot.models.plumbing.bonus_index.named_bonus import NamedBonus
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
 
 
@@ -21,14 +22,8 @@ class NamedBonusRepo(Repository[NamedBonus]):
     source = "hand"
 
     def build(self) -> None:
-        for entry in load("named_bonuses").get("bonus", []):
-            if not entry.get("evidence"):
-                self.version.problem(f"named_bonuses {entry.get('key')}: needs evidence")
+        for entry in override_file(NamedBonusesFile).bonus:
+            if not entry.evidence:
+                self.version.problem(f"named_bonuses {entry.key}: needs evidence")
                 continue
-            try:
-                one = NamedBonus(**{field: entry[field] for field in
-                                    ("key", "name", "system", "page", "family", "text")})
-            except (KeyError, ValueError) as error:
-                self.version.problem(f"named_bonuses {entry.get('key')}: {error}")
-                continue
-            self.add(one.key, one)
+            self.add(entry.key, NamedBonus.entered(entry))

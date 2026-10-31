@@ -964,8 +964,6 @@
 "repos/items/shops.py" = 1
 "repos/items/timely_source_repo.py" = 1
 "repos/npcs/npc_head_repo.py" = 2
-"repos/plumbing/bonus_index/named_bonus_repo.py" = 1
-"repos/plumbing/bonus_index/stat_lists.py" = 3
 "repos/plumbing/text/text_mark_readout_repo.py" = 1
 "repos/talents/talent_detail_repo.py" = 1
 "repos/world_1/colosseum/colosseum_repo.py" = 1
