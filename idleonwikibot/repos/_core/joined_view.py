@@ -16,7 +16,22 @@ from idleonwikibot.repos._core.view import View
 
 
 class JoinedView[R: Model](View[R], Combined[R]):
-    """A view whose rows are ``primary``'s joined with ``joins`` (repositories and views), each the ``R`` it names."""
+    """A view whose rows are ``primary``'s joined with ``joins`` (repositories and views), each the ``R`` it names.
+
+    Reads:
+        Its ``primary`` repository or view and each `Join`'s source, repositories and views only.
+    Gives:
+        One ``R`` row per primary row, as a `Combined` gives them, built for the build being sent and never
+        exported.
+    Use when:
+        A page needs a repository's rows joined with wiki-side data: told names, pictures, override words.
+    Not when:
+        Every source is game data (`Combined`, which the changelog sees), or one rule is joined (a repository's
+        `Combined`).
+    Example:
+        ``class BonusListing(JoinedView[BonusListingRow]): primary = BonusEntryRepo; joins = (Join(BonusRows,
+        rename={"name": "listed_name"}), ...)``.
+    """
 
     sections = ()
     source = "derived"

@@ -23,7 +23,19 @@ from idleonwikibot.repos._core.override_joins import JoinOverride
 
 @dataclass(frozen=True)
 class Grouped:
-    """``over``'s rows grouped by their field ``by``, each group's rows held under ``into``."""
+    """``over``'s rows grouped by their field ``by``, each group's rows held under ``into``.
+
+    Reads:
+        One repository's rows and the field they are grouped by.
+    Gives:
+        The declaration a `GroupedRepo` builds from: each value's rows under ``into``.
+    Use when:
+        A `GroupedRepo` declares what it groups.
+    Not when:
+        The rows group in the raw section itself (`Section` with ``grouped=True``).
+    Example:
+        ``grouped = Grouped(ArcadeBucketRewardRepo, by="tier", into="rewards")`` (`ArcadeBucketRepo`).
+    """
 
     over: type[AnyRepository]
     by: str
@@ -31,7 +43,21 @@ class Grouped:
 
 
 class GroupedRepo[G: Model](Repository[G]):
-    """A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order."""
+    """A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order.
+
+    Reads:
+        Another repository's rows (its `Grouped`), and override files' tables joined on each group (`Join` with
+        ``table=``).
+    Gives:
+        One ``G`` row per value of the grouping field, in first-seen order, its rows held under ``into``.
+    Use when:
+        Several rows describe one thing (a bucket's rewards) and the page lists them together.
+    Not when:
+        Each thing has one row in each table (`Combined`).
+    Example:
+        ``class ArcadeBucketRepo(GroupedRepo[ArcadeBucketRow]): grouped = Grouped(ArcadeBucketRewardRepo, by="tier",
+        into="rewards")``.
+    """
 
     grouped: ClassVar[Grouped]
     #: Override files' tables joined onto each group (`Join` with ``table=``), each checked against the build.

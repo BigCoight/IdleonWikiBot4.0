@@ -45,7 +45,19 @@ class _Positional[M: Model](PositionalSection[M]):
 class Across[M: Model](_Positional[M]):
     """Rows by position across entries of a ragged section, each field from its own entry (``fields``: a field
     to its entry's name); the first entry fixes the rows. ``fixed`` gives every row the same value of a field
-    the section does not hold (a share of a rule the screen draws, until a fact reads it)."""
+    the section does not hold (a share of a rule the screen draws, until a fact reads it).
+
+    Reads:
+        A ragged section whose entries are parallel lists (``HolesInfo``: one entry per field of the studies).
+    Gives:
+        One row per position, each field from its own entry.
+    Use when:
+        One table's columns are spread over several entries of one section.
+    Not when:
+        A table sits in one entry (`Section` with ``entry=``), or each row is one joined string (`Split`).
+    Example:
+        ``studies = Across(BolaiaStudy, "HolesInfo", position="index", cavern="BolaiaCaverns", ...)``.
+    """
 
     def __init__(self, model: type[M], name: str, /, position: str | None = None, start: int = 0,
                  fixed: Mapping[str, Json] | None = None, **fields: str) -> None:
@@ -73,7 +85,19 @@ class Across[M: Model](_Positional[M]):
 class Split[M: Model](_Positional[M]):
     """Entry ``entry`` of a ragged section, one row per string of fields joined by ``mark``, read by the model's
     declared columns; a row of any other width than the model's is reported and left out, since the game reads
-    each field by its place and one field more or less moves every later one."""
+    each field by its place and one field more or less moves every later one.
+
+    Reads:
+        One entry of a ragged section, a list of strings each joining a row's fields by ``mark``.
+    Gives:
+        One row per string, its fields read by the model's columns.
+    Use when:
+        A row's fields arrive joined in one string (``"1|2|Gambit Bonus"``).
+    Not when:
+        Each row is a list already (`Section`), or the entry is one flat run (`Chunks`).
+    Example:
+        ``bonuses = Split(GambitBonus, "HolesInfo", "GambitBonuses", mark="|", position="index")``.
+    """
 
     def __init__(self, model: type[M], name: str, entry: str, mark: str, position: str | None = None,
                  start: int = 0) -> None:
@@ -100,7 +124,19 @@ class Split[M: Model](_Positional[M]):
 class Chunks[M: Model](_Positional[M]):
     """Entry ``entry`` of a ragged section read as runs of values, each as wide as the model's declared columns
     (``HolesInfo``'s bell bonuses: a text, then its value); a trailing run short of that is reported, never
-    read with a field missing."""
+    read with a field missing.
+
+    Reads:
+        One entry of a ragged section, a flat run of values, a row every so many.
+    Gives:
+        One row per run, as wide as the model's declared columns.
+    Use when:
+        Rows arrive flattened into one list.
+    Not when:
+        Each row is a list (`Section`) or a joined string (`Split`).
+    Example:
+        ``bonuses = Chunks(BellBonus, "HolesInfo", "BellBonuss", position="index")``.
+    """
 
     def __init__(self, model: type[M], name: str, entry: str, position: str | None = None, start: int = 0) -> None:
         super().__init__(model, name, position, start)

@@ -35,7 +35,19 @@ class Series(Model):
 def page_rows(start: int, stop: int, *, why: str) -> range:
     """The steps a page lists of a quantity the game sets no end to (``range(start, stop)``), with the
     page's reason: what it lists and why there. A count the game holds is read, and a cap it sets is a
-    fact, instead."""
+    fact, instead.
+
+    Reads:
+        The first and stop step of a range the game sets no end to, and the page's reason for it.
+    Gives:
+        The range a `Sampled` runs over, its reason counted with the bot's own numbers.
+    Use when:
+        A sampled table needs an end and the game gives none.
+    Not when:
+        The game caps the input (read the cap: a fact, or ``pending(..., why="fact: ...")``).
+    Example:
+        ``VILLAGER_LEVELS = d.page_rows(1, 200, why="Module:Caverns lists villager levels 1 to 199; ...")``.
+    """
     return range(start, stop)
 
 
@@ -50,6 +62,17 @@ class Sampled:
             game caps) where none are given.
         offset: What a step sets the slot to is its number less this (the page numbers from 1, the
             save from 0).
+
+    Reads:
+        `Stepped` repositories and the range of steps a page lists (`page_rows`, or the rule's own).
+    Gives:
+        One row per step and rule (``steps``), or per series (a grid's rows).
+    Use when:
+        A page tabulates stepped rules over a range.
+    Not when:
+        The table is a repository's rows as they stand (a repository in `Table`).
+    Example:
+        ``d.Table(d.Sampled((the_caverns.VillagerExpRepo,), VILLAGER_LEVELS), key="key")``.
     """
 
     runs: tuple[type[SteppedRepo], ...]

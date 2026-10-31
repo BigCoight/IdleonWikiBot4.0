@@ -24,7 +24,20 @@ from idleonwikibot.repos._core.rule_runs import environment
 @dataclass(frozen=True, slots=True)
 class Summed:
     """A rule summed over its page input ``input`` from 0 up to each row's ``upto`` field, on each row of
-    ``over``; ``page`` sets the rule's other page inputs (a stamp past its floor)."""
+    ``over``; ``page`` sets the rule's other page inputs (a stamp past its floor).
+
+    Reads:
+        A rules fact's rule, the repository whose rows it runs on and the field each row's sum runs to.
+    Gives:
+        The rule summed from 0 up to each row's ``upto`` (a cost to max).
+    Use when:
+        A page shows a total over levels the row bounds.
+    Not when:
+        The page shows the value at one level (`At`) or a formula (`Priced`).
+    Example:
+        ``COST_TO_MAX = Summed(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, upto="max_level",
+        args=("index",))``.
+    """
 
     fact: Fact[Rules]
     rule: str
@@ -38,7 +51,19 @@ class Summed:
 @dataclass(frozen=True, slots=True)
 class At:
     """A rule on each row of ``over``, with its page input ``input`` at the row's ``at`` field where one is
-    named; ``page`` sets the rule's other page inputs."""
+    named; ``page`` sets the rule's other page inputs.
+
+    Reads:
+        A rules fact's rule, the repository whose rows it runs on and the field naming each row's input.
+    Gives:
+        The rule's value on each row at that row's own level.
+    Use when:
+        A row shows the rule at a level it holds (its maximum).
+    Not when:
+        The level is the page's choice (`Stepped`), or every level matters (`Summed`).
+    Example:
+        ``At(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, at="max_level", args=("index",))``.
+    """
 
     fact: Fact[Rules]
     rule: str
@@ -55,7 +80,19 @@ class At:
 @dataclass(frozen=True, slots=True)
 class Tested:
     """A rule at each value its code tests the page input ``input`` equal to, run with ``arguments``;
-    each row keyed by the value plus ``offset``. ``page`` sets the rule's other page inputs."""
+    each row keyed by the value plus ``offset``. ``page`` sets the rule's other page inputs.
+
+    Reads:
+        A rules fact's rule and the values its code tests its input against.
+    Gives:
+        One row per tested value, the rule's value there.
+    Use when:
+        The game branches on given values of the input (the arcade's levels past the gold balls).
+    Not when:
+        The input runs over a range (`Stepped`).
+    Example:
+        ``tested = Tested(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,))`` (`ArcadeLevelBonusRepo`).
+    """
 
     fact: Fact[Rules]
     rule: str

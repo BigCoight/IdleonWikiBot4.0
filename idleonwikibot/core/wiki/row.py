@@ -81,7 +81,19 @@ class Row[S: BaseModel = BaseModel](BaseModel):
 
 class Shown[S: BaseModel = BaseModel](Row[S]):
     """Columns derived for display over a repository's or a view's row ``S``: the row is published as it
-    stands, then these fields after it. Its ``of`` derives them from the typed row; it repeats none of the row's."""
+    stands, then these fields after it. Its ``of`` derives them from the typed row; it repeats none of the row's.
+
+    Reads:
+        A table's or block's typed source row ``S``.
+    Gives:
+        The source row as it stands, then the display columns the `Shown` row declares (owning those names).
+    Use when:
+        A page needs a column the row does not hold: words a page writes, a spaced text, a label.
+    Not when:
+        The column is game data (a field of the repository's model) or a join (`Join`, `JoinedView`).
+    Example:
+        ``class BonusShown(d.Shown[BonusListingRow]): name: str; text: str = ""`` (`Bonuses`).
+    """
 
     shown: ClassVar[bool] = True
 

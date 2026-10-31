@@ -265,6 +265,17 @@ class Table[R: PageRow = Mapping[str, Json]]:
             options give (a converted table keeping its live order).
         highlight: Each row's attributes, by a field's value (`Highlight`).
         across, wide, style, attrs: As ``T.draw`` takes them.
+
+    Reads:
+        A repository or view (or a `Sampled`, or a method's rows), and how the page draws it.
+    Gives:
+        One table of the data page: its rows published by the writer, keyed, with notes and columns.
+    Use when:
+        A module draws rows as a table.
+    Not when:
+        A module reads rows by key with no table (`Keyed`) or reads one block of values (`Values`).
+    Example:
+        ``bonuses = d.Table(arcade.ArcadeShop, key="order", row=ShopBonus)`` (`Arcade`).
     """
 
     rows: type[RowSource[R]] | str | Sampled

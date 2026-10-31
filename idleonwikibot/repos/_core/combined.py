@@ -153,7 +153,21 @@ class AnyCombined(AnyRepository):
 
 
 class Combined[R: Model](Repository[R], AnyCombined):
-    """One row per thing, joined from :attr:`primary` and :attr:`joins`, each row the ``R`` it names."""
+    """One row per thing, joined from :attr:`primary` and :attr:`joins`, each row the ``R`` it names.
+
+    Reads:
+        Its ``primary`` repository and each `Join`'s source: repositories, rules run on each row, override files.
+    Gives:
+        One ``R`` row per primary row, by the primary's key and in its order, the joined fields filled from each
+        source (``None`` where a source holds none); exported, stored and diffed.
+    Use when:
+        One thing of the game is described in several tables, codes or rules (a guild bonus, its screen's cost).
+    Not when:
+        The join adds the wiki's words or pictures (`JoinedView`), or the rows group another's (`GroupedRepo`).
+    Example:
+        ``class GuildBonus(Combined[GuildBonusRow]): primary = GuildBonusRepo; joins = (Join(GuildBonusScreenRepo,
+        to="position", drop=("index",)),)``.
+    """
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__()

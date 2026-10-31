@@ -23,7 +23,22 @@ from idleonwikibot.repos._core.rule_joins import RuleDeclaration, is_rule
 class Join:
     """A source with one row per thing, joined onto the primary's rows: a repository, a rule run on each
     primary row, or an override file's ``table`` (its rows' fields ``take``, each row naming its row by ``by``;
-    its claim, each row naming a row and each row named, is checked on every build)."""
+    its claim, each row naming a row and each row named, is checked on every build).
+
+    Reads:
+        One source with one row per thing: a repository, a rule declaration (`Priced`, `Tested`, ...), or an
+        override file's ``table``.
+    Gives:
+        Its fields on the combined row, under ``rename``'s names, or its row whole under ``into``.
+    Use when:
+        A `Combined` or a `JoinedView` takes a source's fields; a `GroupedRepo` an override file's table.
+    Not when:
+        The source holds several rows per thing (group them first: `GroupedRepo`), or it is a section (read it into
+        a repository first: `Section`).
+    Example:
+        ``Join(GuildBonusScreenRepo, to="position", drop=("index",))``; ``Join(ArcadeBucketsFile, table="bucket",
+        by="tier", take=("name",))``.
+    """
 
     #: The source repository, a rule run on each primary row (its repository made with the combined one), or an
     #: override file.

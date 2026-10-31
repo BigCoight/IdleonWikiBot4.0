@@ -49,7 +49,20 @@ class _FactRows(ABC):
 
 class FactGroups[R: BaseModel, E: Model, M: Model](_FactRows):
     """The groups ``groups`` reads of ``fact``'s record (a map of lists of ``E``), as ``model`` rows tagged
-    with their key under ``group``."""
+    with their key under ``group``.
+
+    Reads:
+        A code fact's record holding a map of lists (``arcade_grants``: each bucket's draws by tier).
+    Gives:
+        One ``model`` row per list entry, tagged with its list's key under ``group``, keyed by position.
+    Use when:
+        A repository reads rows a code fact holds in groups.
+    Not when:
+        The rows sit in a raw section (`Section` with ``grouped=True``) or the fact holds a map of single entries
+        (`FactEntries`).
+    Example:
+        ``code = FactGroups(ARCADE_GRANTS, bucket_draws, ArcadeCodeDraw, group="tier")`` (`ArcadeCodeDrawRepo`).
+    """
 
     def __init__(self, fact: Fact[R], groups: Callable[[R], Mapping[str, Sequence[E]] | None], model: type[M],
                  group: str) -> None:
@@ -78,7 +91,19 @@ class FactGroups[R: BaseModel, E: Model, M: Model](_FactRows):
 
 class FactEntries[R: BaseModel, E: Model, M: Model](_FactRows):
     """The entries ``entries`` reads of ``fact``'s record (a map of ``E`` by key, a reward's grant by its id), as
-    ``model`` rows with the key under ``key``; an entry that does not fit is reported and left out."""
+    ``model`` rows with the key under ``key``; an entry that does not fit is reported and left out.
+
+    Reads:
+        A code fact's record holding a map of entries by key (``arcade_grants``: each reward's grant by its id).
+    Gives:
+        One ``model`` row per entry, its key under ``key``.
+    Use when:
+        A repository reads one-per-key rows a code fact holds.
+    Not when:
+        The fact holds lists (`FactGroups`), or the rows are a raw section's (`Section` with ``keyed=True``).
+    Example:
+        ``grants = FactEntries(ARCADE_GRANTS, grants_of, ArcadeGrant, key="id")`` (`ArcadeGrantFacts`).
+    """
 
     def __init__(self, fact: Fact[R], entries: Callable[[R], Mapping[str, E] | None], model: type[M], key: str) -> None:
         super().__init__(fact.name)

@@ -58,7 +58,21 @@ class Rows(Protocol):
 @dataclass(frozen=True, slots=True)
 class Priced:
     """A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row, and
-    ``arguments`` the literal ones after the row's."""
+    ``arguments`` the literal ones after the row's.
+
+    Reads:
+        A rules fact's rule (``ArcadeCost``) and the repository whose rows it prices (``over``), its arguments from
+        each row (``args``).
+    Gives:
+        The rule's price on each row: a formula the writer publishes (``RulePrice``), held whole where joined
+        (``into="cost"``).
+    Use when:
+        A row's cost or value is a rule the game runs on it, and the page shows the rule's formula.
+    Not when:
+        The page shows the rule's value at levels (`Stepped`, `Tested`, `At`, `Summed`).
+    Example:
+        ``Join(Priced(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",)), into="cost")``.
+    """
 
     fact: Fact[Rules]
     rule: str
@@ -78,6 +92,17 @@ class Answered:
     also at each value its code tests it equal to), and whose they are is the slot (the row's ``slot_by``, under
     the one the rule reads at a worked-out index) a run's value moves with. Each answer is the rule written in
     the page input that moves it, named ``L``: whichever slot it reads, it is the row's own count.
+
+    Reads:
+        A rules fact's rule that reads a save slot per row, and the rows of ``over`` whose slot it reads.
+    Gives:
+        Every pair of arguments the rule answers, on the row whose slot its run reads: a table of answers.
+    Use when:
+        A row's bonus is a rule over several of its own inputs (the Lamp's wishes).
+    Not when:
+        The rule takes one input (`Stepped`, `Tested`).
+    Example:
+        ``Join(Answered(BUFF_CAVERN_RULES, "LampBonuses", over=LampWishRepo, slot_by="index"), ...)``.
     """
 
     fact: Fact[Rules]
@@ -93,6 +118,17 @@ class Stepped:
     With ``over``, the rule runs for each of its rows; without, with ``arguments``. ``slot`` (a save name)
     only where the rule reads several save slots by number and none at an index it works out; ``input``
     where a step sets a page input the fact declares (a count the game keeps outside the save).
+
+    Reads:
+        A rules fact's rule and the save slot it reads, set step by step.
+    Gives:
+        The rule's value at each step of a range the page chooses (`Sampled`).
+    Use when:
+        A page tabulates a rule over levels, waves or counts the game sets no end to.
+    Not when:
+        The game tests the input at given values (`Tested`), or a row names the level (`At`).
+    Example:
+        ``stepped = Stepped(CAVERN_RULES, "HoundNextOpalScoreReq", shown="round")`` (`CavernStepRulesRepo`).
     """
 
     fact: Fact[Rules]
@@ -248,7 +284,20 @@ class PricedRepo(Declared[RulePrice]):
 
 
 class SteppedRepo(Declared[RuleStep]):
-    """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)."""
+    """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`).
+
+    Reads:
+        A `Stepped` declaration (``stepped``): one rule and the save slot it steps.
+    Gives:
+        The rule at each step, the rows a `Sampled` range on a page reads.
+    Use when:
+        A page tabulates a stepped rule: the repository its `Sampled` runs.
+    Not when:
+        The rule is priced as one formula (`Priced`) or tested at given values (`Tested`).
+    Example:
+        ``class HoundOpalScoreRepo(SteppedRepo): stepped = Stepped(CAVERN_RULES, "HoundNextOpalScoreReq",
+        shown="round")``.
+    """
 
     stepped: ClassVar[Stepped]
     #: The steps a page samples where the game caps the stepped count (a purchase's last count); None

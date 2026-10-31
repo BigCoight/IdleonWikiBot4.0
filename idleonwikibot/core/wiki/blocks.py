@@ -78,6 +78,17 @@ class Keyed[R: Model = Model]:
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         hidden: The row's fields the page does not carry: what tells a row apart in its repository
             and no module reads (the row a bonus is read from).
+
+    Reads:
+        A repository or view, its rows typed ``R``, and an optional `Shown` row over them.
+    Gives:
+        A map of rows by a field at the page's top level (the field leaves the row).
+    Use when:
+        A module reads rows by name (``{{BonusModifiers|bonuses=...}}``).
+    Not when:
+        The module draws a table (`Table`) or reads page values (`Values`).
+    Example:
+        ``bonuses = d.Keyed(bonus_views.BonusListing, key="name", row=BonusShown, hidden=(...))`` (`Bonuses`).
     """
 
     rows: type[Repository[R]]
@@ -110,6 +121,18 @@ class Values:
         where: Only the rows whose field of this name holds (``made``).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         one: The repository holds one row, published as that row's fields (the Harp's rules).
+
+    Reads:
+        A repository or a `Sampled` range, and where the block sits under ``values``.
+    Gives:
+        One block of the page's own values: a list, a map by ``key=``, lists by ``group=``, or one row (``one=``).
+    Use when:
+        A module reads a grid or a set of values beside its tables.
+    Not when:
+        The rows are drawn as a table (`Table`) or read by name at the top level (`Keyed`).
+    Example:
+        ``well_opals = d.Values(d.Sampled((the_caverns.WellOpalCostRepo,), WELL_OPALS, offset=1),
+        under="grids.wellOpals")``.
     """
 
     rows: Rows

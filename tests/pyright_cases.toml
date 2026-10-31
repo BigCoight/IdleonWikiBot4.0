@@ -1575,7 +1575,7 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/combined.py"]
-"reportUnknownVariableType" = 3
+"reportUnknownVariableType" = 1
 
 ["idleonwikibot/repos/_core/overrides/__init__.py"]
 "reportPrivateUsage" = 5
