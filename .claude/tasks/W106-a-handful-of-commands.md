@@ -45,14 +45,15 @@ DONE WHEN: the maintainer approved the surface; every command sits under its ver
 
 - **`check` on a large change** fails on Windows with `[WinError 206] The filename or extension is too long` (measured on the 947-file merge of W111 stage 2): it passes every changed file to ruff and mypy on one command line. Pass them in chunks, or through a file list.
 
-## core/wiki is the machinery: its wiki-side data moves out (the maintainer, 2026-10-31)
+## core/wiki reads and writes the wiki; the page machinery moves to subjects/_core (the maintainer, 2026-10-31)
 
 Measured on main: 27 of `core/wiki`'s 106 modules (about 4,100 lines) read game repositories or wiki overrides and make no wiki call. A guard ("game repository in core/wiki", `tests/test_banned_patterns.py`) holds today's 46 imports in 18 files and only falls. Each move is proven by identical output; the rule is `context/decisions/subject-pipeline.md`, "The wiki-side layer".
 
 | Kind | Modules | Goes to |
 | --- | --- | --- |
 | Shared wiki-side data (names, titles, pictures, lookups several pages use) | `item.py`, `npc.py`, `enemy.py`, `world_maps.py`, `world_titles.py`, `shared_names.py`, `name_rules.py`, `glyphs.py`, `shops.py`, `traps.py`, `recipes.py`, `weekly_boss.py`, `drop_tables.py`, `max_levels.py`, `omit.py` | `views/` (a view with one page reading it goes to that subject: `tests/test_views.py` says which) |
-| Machinery reading its own configuration | `numbers.py`, `prose.py`, `rule_formula.py`, `changelog_store.py`, `changelog_page/marking.py`, `effect_notes.py`, `row_patterns.py`, `ported_rules.py`, `cost_checks.py` | stays; any game repository it reads moves out |
-| Mixed | `source.py`, `override_claims.py`, `subject_values.py` | split: the machinery stays, the data it holds moves to `views/`; override claims are checks and may sit with `repos/_core` |
+| Page machinery (declarations, rows, the data-page writer, numbers, notation, the changelog) | `subject.py`, `declare`, `row.py`, `columns.py`, `subject_values.py`, `numbers.py`, `curves.py`, `prose.py`, `rule_formula.py`, `effect_notes.py`, `row_patterns.py`, `ported_rules.py`, `cost_checks.py`, `changelog_store.py`, `changelog_page/` | `subjects/_core/`; `whole_or_float` to the model layer first (a repository and `core/store` read it) |
+| Wiki traffic (client, sandbox writes, handover, files, uploads, purges, wiki checks) | `client.py`, `read_client.py`, `write_client.py`, `sandbox_write.py`, `handover.py`, `files.py`, `upload.py`, `maintenance.py` and their helpers | stays in `core/wiki` |
+| Mixed | `source.py`, `override_claims.py` | split by the same line; the data either holds moves to `views/`; override claims are checks and may sit with `repos/_core` |
 
-W115 moves the bonus and item pieces it touches (`bonus_names`, `bonus_display`, `item_titles`) first; W106 takes the rest after W115 merges.
+W115 moves the bonus and item pieces it touches (`bonus_names`, `bonus_display`, `item_titles`) first and splits `bonus_grants` (data to a view, words to `Shown` rows); W106 takes the rest after W115 merges. Each module's exact side is checked against its imports before it moves (the layer order: a view never imports `subjects/`).
