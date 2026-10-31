@@ -2,7 +2,7 @@
 
 Reads each repository's rows, the build's images export and the wiki's file list with
 SHA-1 (read-only), and writes ``exported/<v>/pictures.json``, which the changelog and the
-bonus lists read (:mod:`idleonwikibot.core.wiki.picture_index`). Sends nothing. Run it
+bonus lists read (:mod:`idleonwikibot.views.picture_index`). Sends nothing. Run it
 after ``images --version <v>`` and again after pictures are uploaded.
 """
 
@@ -23,11 +23,12 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.wiki import picture_index, shared_names
+from idleonwikibot.core.wiki import shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.views import picture_index
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -61,7 +62,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
         game = picture_index.game_hashes(args.exported_root / resolved.label / "images")
-        wiki = picture_index.WikiFiles.from_wiki(Wiki(api_for(args.api)))
+        wiki = picture_index.WikiFiles(*Wiki(api_for(args.api)).held_files())
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
     unbuilt: list[str] = []

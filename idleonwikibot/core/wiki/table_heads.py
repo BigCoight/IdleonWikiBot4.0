@@ -28,6 +28,15 @@ def first_row_list(rows: Sequence[Mapping[str, Json]], field: str) -> list[Json]
     return row_list(rows[0], field) if rows else []
 
 
+def first_row_values(field: str) -> Callable[[Records], list[Json]]:
+    """A table value: the first row's list ``field`` as it stands (:func:`first_row_list`)."""
+
+    def values(rows: Records) -> list[Json]:
+        return first_row_list(rows, field)
+
+    return values
+
+
 def records_in(values: list[Json]) -> list[dict[str, Json]]:
     """A list field's records, each a map.
 

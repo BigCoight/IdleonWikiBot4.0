@@ -21,6 +21,10 @@ class BonusEntry(BonusFace):
     #: The item a vial holds, drawn inside its bottle.
     vial: ItemId | None = None
 
+    class Meta:
+        # The bonus's row in its repository: what the bonus is read from, not what it gives.
+        hide = ("key", "slot")
+
     @classmethod
     def given(cls, bonus: BonusKey, face: BonusFace, *, worn: bool = False, vial: ItemId | None = None) -> BonusEntry:
         """``bonus`` with the face its row gives."""

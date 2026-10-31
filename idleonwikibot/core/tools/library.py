@@ -32,7 +32,7 @@ NEEDS: dict[str, tuple[str, ...]] = {
     ),
     "Pictures and files": (
         "core/wiki/files.py",
-        "core/wiki/picture_index.py",
+        "views/picture_index.py",
         "core/wiki/asset_files.py",
     ),
     "Declared repositories": ("repos/_core/declared.py", "repos/_core/levelled.py", "repos/_core/grouped.py",

@@ -106,17 +106,17 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `png_bytes` (`core.wiki.files`): A picture as PNG bytes
 - class `Indexed` (`core.wiki.files`): A row that holds its index
 - `index_number` (`core.wiki.files`): A row's number, as its picture is named: its index
-- class `MissingIndex` (`core.wiki.picture_index`): A build has no picture index yet
-- class `Rule` (`core.wiki.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
-- `rules` (`core.wiki.picture_index`): Each repository's rule, by class name
-- `loose` (`core.wiki.picture_index`): A file name with case and everything but letters and digits dropped
-- class `WikiFiles` (`core.wiki.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
-- `game_hashes` (`core.wiki.picture_index`): Each internal asset path the images export wrote, to its file's SHA-1
-- class `Built` (`core.wiki.picture_index`): The index of one build: each repository's rows, and what the build contradicted
-- `build` (`core.wiki.picture_index`): The index of every row
-- class `RowPicture` (`core.wiki.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
-- class `PictureIndex` (`core.wiki.picture_index`): A build's index, as ``wiki-pictures`` wrote it
-- `write` (`core.wiki.picture_index`): Write a build's index beside its export
+- class `MissingIndex` (`views.picture_index`): A build has no picture index yet
+- class `Rule` (`views.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
+- `rules` (`views.picture_index`): Each repository's rule, by class name
+- `loose` (`views.picture_index`): A file name with case and everything but letters and digits dropped
+- class `WikiFiles` (`views.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
+- `game_hashes` (`views.picture_index`): Each internal asset path the images export wrote, to its file's SHA-1
+- class `Built` (`views.picture_index`): The index of one build: each repository's rows, and what the build contradicted
+- `build` (`views.picture_index`): The index of every row
+- class `RowPicture` (`views.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
+- class `PictureIndex` (`views.picture_index`): A build's index, as ``wiki-pictures`` wrote it
+- `write` (`views.picture_index`): Write a build's index beside its export
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
 - `render` (`core.wiki.asset_files`)

@@ -22,7 +22,6 @@
 "core/wiki/ledger.py" = 1
 "core/wiki/override_claims.py" = 1
 "core/wiki/part.py" = 2
-"core/wiki/picture_index.py" = 1
 "core/wiki/sandbox_write.py" = 1
 "facts/account/friends/friend_bonuses.py" = 1
 "facts/account/guild_bonuses/guild_bonus_screen.py" = 1
@@ -674,7 +673,7 @@
 "core/wiki/changelog_page/rows.py" = 14
 "core/wiki/changelog_page/titles.py" = 5
 "core/wiki/changelog_store.py" = 8
-"core/wiki/client.py" = 4
+"core/wiki/client.py" = 3
 "core/wiki/columns.py" = 19
 "core/wiki/draft_guess.py" = 11
 "core/wiki/draft_schema.py" = 5
@@ -689,7 +688,6 @@
 "core/wiki/notes.py" = 3
 "core/wiki/override_claims.py" = 4
 "core/wiki/part.py" = 3
-"core/wiki/picture_index.py" = 7
 "core/wiki/prose.py" = 4
 "core/wiki/prose_file.py" = 3
 "core/wiki/read_client.py" = 2

@@ -22,6 +22,10 @@ class EarlierValue(Model):
     before: StoredValue
     after: StoredValue
 
+    class Meta:
+        # The changed row's key: which row a change is of, read by its history's key.
+        hide = ("key",)
+
     @classmethod
     def changed(cls, key: str, build: str, before: object, after: object) -> Self:
         """A stored change's field, its two values typed as a stored value."""

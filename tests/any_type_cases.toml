@@ -1266,7 +1266,7 @@
 "explicit-any" = 2
 "misc" = 39
 
-["idleonwikibot/core/wiki/picture_index.py"]
+["idleonwikibot/views/picture_index.py"]
 "explicit-any" = 6
 "misc" = 46
 

@@ -653,7 +653,7 @@
 
 ["subjects"."subjects/world_5/sailing/sailing.py"]
 "formula" = 10
-"lambda" = 4
+"lambda" = 1
 "lookup" = 11
 "method" = 26
 "pending" = 7

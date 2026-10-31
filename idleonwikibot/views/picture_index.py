@@ -31,9 +31,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
-from typing import Any
 
-from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import wiki_names
@@ -90,11 +89,11 @@ class Rule:
     #: ``Repository|key`` for the row whose picture they share. Checked on every build.
     rows: dict[str, str] = field(default_factory=dict)
 
-    def names(self, row: Mapping[str, Any], place: int) -> list[str]:
+    def names(self, row: Mapping[str, Json], place: int) -> list[str]:
         """The wiki files a row's picture could be, in the order the rule prefers them."""
-        found = []
+        found: list[str] = []
         for pattern in self.picture.split("|"):
-            name = filled(pattern.strip(), dict(row), place, words=self.words)
+            name = filled(pattern.strip(), row, place, words=self.words)
             stem, dot, suffix = name.rpartition(".")
             if self.case == "title" and dot:
                 name = f"{cased(stem)}.{suffix}"
@@ -102,12 +101,12 @@ class Rule:
                 found.append(name)
         return found
 
-    def sprite(self, row: Mapping[str, Any], place: int, key: str = "") -> str:
+    def sprite(self, row: Mapping[str, Json], place: int, key: str = "") -> str:
         """The internal path of the row's sprite, or ``""`` where the rule names none."""
         given = self.rows.get(key, "")
         if not (self.asset or given) or "|" in given:
             return ""
-        name = given or filled(self.asset, dict(row), place)
+        name = given or filled(self.asset, row, place)
         return name if "/" in name else f"{SPRITES}{name}.png"
 
 
@@ -148,27 +147,6 @@ class WikiFiles:
         self._loose = dict(found)
         self._sha1 = {name: sha for sha, held in self.by_sha1.items() for name in held}
 
-    @classmethod
-    def from_wiki(cls, wiki: Wiki) -> WikiFiles:
-        """Every file the wiki holds, with its SHA-1, and its file redirects (read-only)."""
-        by_sha1: dict[str, list[str]] = defaultdict(list)
-        redirects: set[str] = set()
-        for params in ({"action": "query", "list": "allimages", "ailimit": "500", "aiprop": "sha1"},
-                       {"action": "query", "list": "allpages", "apnamespace": "6", "apfilterredir": "redirects",
-                        "aplimit": "500"}):
-            listed = str(params["list"])
-            while True:
-                got = wiki._call(params)  # noqa: SLF001
-                for one in got["query"][listed]:
-                    if listed == "allimages":
-                        by_sha1[str(one["sha1"])].append(str(one["name"]).replace("_", " "))
-                    else:
-                        redirects.add(str(one["title"]).partition(":")[2])
-                if "continue" not in got:
-                    break
-                params = {**params, **{key: str(value) for key, value in got["continue"].items()}}
-        return cls({sha: tuple(sorted(held)) for sha, held in by_sha1.items()}, frozenset(redirects))
-
     def held(self, name: str) -> str:
         """The file ``name`` stands for on the wiki, or ``""``: itself, or the one
         file it differs from only in case or punctuation."""
@@ -206,12 +184,12 @@ class Built:
     #: The files the wiki held when the index was built, for a name a page shows.
     files: frozenset[str] = frozenset()
 
-    def payload(self, label: str) -> dict[str, Any]:
+    def payload(self, label: str) -> dict[str, object]:
         return {"_generated": {"from": label}, "rows": self.rows, "problems": self.problems,
                 "files": sorted(self.files)}
 
 
-def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites: frozenset[str],
+def _own_name(row: Mapping[str, Json], key: str, game: Mapping[str, str], sprites: frozenset[str],
               wiki: WikiFiles) -> dict[str, str]:
     """A rule-less row's picture: the file its name gives, unless that file holds another sprite.
 
@@ -222,10 +200,10 @@ def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites
     sprite = f"{SPRITES}{key}.png"
     own = game.get(sprite, "")
     for one in NAME_FIELDS:
-        value = row.get(one)
-        if not isinstance(value, str) or not value.strip():
+        value = filled(f"{{{one}}}", row, 0).strip()
+        if not value:
             continue
-        for name in dict.fromkeys((value.strip(), cased(value.strip()))):
+        for name in dict.fromkeys((value, cased(value))):
             for extension in EXTENSIONS:
                 held = wiki.held(f"{name}{extension}")
                 if not held:
@@ -239,19 +217,19 @@ def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites
     return {}
 
 
-def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mapping[str, str], wiki: WikiFiles,
+def _entry(rule: Rule, key: str, row: Mapping[str, Json], place: int, game: Mapping[str, str], wiki: WikiFiles,
            problems: list[str], where: str, titles: Mapping[str, str]) -> dict[str, str]:
     if "|" in rule.rows.get(key, ""):
         return {"owner": rule.rows[key]}
     if rule.item:
-        name = filled(rule.item, dict(row), place).strip()
+        name = filled(rule.item, row, place).strip()
         name = titles.get(f"{rule.renamed}:{key}", name) if rule.renamed else name
         return {"item": cased(name) if rule.case == "title" else name} if name else {}
     if rule.none:
         return {"none": rule.none}
     if rule.owner:
         repository, _, key = rule.owner.partition("|")
-        at = filled(key, dict(row), place)
+        at = filled(key, row, place)
         return {"owner": f"{repository}|{at}"} if at else {"none": f"names no {repository} row"}
     wanted = rule.names(row, place)
     sprite = rule.sprite(row, place, key)
@@ -272,7 +250,7 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mappi
     return {key: value for key, value in (("want", wanted[0] if wanted else ""), ("sprite", sprite)) if value}
 
 
-def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str, str], wiki: WikiFiles,
+def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[str, str], wiki: WikiFiles,
           rule_of: Mapping[str, Rule] | None = None, titles: Mapping[str, str] | None = None) -> Built:
     """The index of every row.
 
@@ -363,7 +341,7 @@ class PictureIndex:
         held = self.rows.get(repository)
         if held is None:
             held = self.rows.get(_primaries().get(repository, ""), {})
-        entry = held.get(str(key), {})
+        entry = held.get(key, {})
         return RowPicture(file=entry.get("file", ""), item=entry.get("item", ""))
 
     def named(self, repository: str, name: str) -> RowPicture:

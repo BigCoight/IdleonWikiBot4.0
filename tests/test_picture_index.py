@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.wiki import picture_index as pi
-from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule, WikiFiles
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.views import picture_index as pi
+from idleonwikibot.views.picture_index import PictureIndex, Rule, WikiFiles
 
 WIKI = WikiFiles(
     {"a1": ("Gold Ball Shop 1.png",), "b2": ("Menagerie Mission 1.png", "Twin Copy.png"),
@@ -21,7 +22,7 @@ GAME = {"assets/data/PachiShopICON0.png": "a1", "assets/data/PachiShopICON1.png"
         "assets/data/MenaIconY0.png": "b2"}
 
 
-def built(rows: dict[str, dict[str, dict[str, object]]], rules: dict[str, Rule]) -> pi.Built:
+def built(rows: dict[str, dict[str, dict[str, Json]]], rules: dict[str, Rule]) -> pi.Built:
     return pi.build(rows, GAME, WIKI, rules)
 
 

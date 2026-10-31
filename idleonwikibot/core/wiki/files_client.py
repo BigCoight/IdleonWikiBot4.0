@@ -11,11 +11,13 @@ client is reached, by :mod:`idleonwikibot.core.wiki.files`.
 from __future__ import annotations
 
 import hashlib
+from collections import defaultdict
 from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.errors import Refused, WikiError
 from idleonwikibot.core.wiki.wiki_calls import WikiCalls
+from idleonwikibot.models._core.types import spaced
 
 
 class FileCalls(WikiCalls):
@@ -44,6 +46,15 @@ class FileCalls(WikiCalls):
             return None
         info: dict[str, Any] = page["imageinfo"][0]
         return info
+
+    def held_files(self) -> tuple[dict[str, tuple[str, ...]], frozenset[str]]:
+        """Every file the wiki holds, by SHA-1, and its file redirects (read-only)."""
+        by_sha1: dict[str, list[str]] = defaultdict(list)
+        for one in self._listed({"list": "allimages", "ailimit": "500", "aiprop": "sha1"}):
+            by_sha1[str(one.get("sha1"))].append(spaced(str(one.get("name"))))
+        redirects = frozenset(str(one.get("title")).partition(":")[2] for one in self._listed(
+            {"list": "allpages", "apnamespace": "6", "apfilterredir": "redirects", "aplimit": "500"}))
+        return {sha: tuple(sorted(held)) for sha, held in by_sha1.items()}, redirects
 
     def missing_files(self, names: Sequence[str]) -> list[str]:
         """The files of these names the wiki does not have, in the order asked.

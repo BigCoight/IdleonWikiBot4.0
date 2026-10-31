@@ -6,7 +6,7 @@
 #
 # `wiki-pictures --version N` reads it, with each row, the game's sprites and the
 # wiki's files, into `exported/<v>/pictures.json`, which the changelog and the bonus
-# lists read (core/wiki/picture_index.py). A row's picture is the first of:
+# lists read (views/picture_index.py). A row's picture is the first of:
 #
 #   item    = "{displayName}"            # the item the row names, {{ItemDisplay}}
 #   none    = "a step of a cost table"   # no picture: why the game draws none

@@ -79,13 +79,14 @@ from idleonwikibot.core.store.update_report import (
     load_report,
     write_report,
 )
-from idleonwikibot.core.wiki import changelog_store, changes, picture_index
+from idleonwikibot.core.wiki import changelog_store, changes
 from idleonwikibot.core.wiki.changelog_page.page import held_written, write
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.views import picture_index
+from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
 #: minutes reads as a hang.

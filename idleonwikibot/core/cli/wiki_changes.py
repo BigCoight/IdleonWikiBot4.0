@@ -50,11 +50,11 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
 )
 from idleonwikibot.core.wiki.changelog_page.titles import builds as changelog_page_builds
 from idleonwikibot.core.wiki.client import Wiki, WikiError
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

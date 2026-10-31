@@ -138,7 +138,6 @@ RAW_WIKI_CALLS: dict[str, int] = {
     "core/wiki/help_check.py": 2,
     "core/wiki/help_index.py": 1,
     "core/wiki/maintenance.py": 1,
-    "core/wiki/picture_index.py": 1,
     "core/wiki/read_client.py": 6,
     "core/wiki/render_client.py": 4,
     "core/wiki/sandbox.py": 4,

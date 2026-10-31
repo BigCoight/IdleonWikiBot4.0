@@ -46,7 +46,7 @@ from typing import Any
 from idleonwikibot.core.logic.new_account import NEW_ACCOUNT_READ
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki import reads_map, update_checks
-from idleonwikibot.core.wiki.picture_index import PictureIndex
+from idleonwikibot.views.picture_index import PictureIndex
 
 #: A repository that loses at least this share of its rows is listed.
 LOSS_SHARE = 0.5

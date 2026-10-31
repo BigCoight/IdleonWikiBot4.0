@@ -44,10 +44,9 @@ from typing import Any
 from idleonwikibot.core.bonuses.text_effect import capped
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.numbers import figure
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.table_heads import blank_heads
+from idleonwikibot.core.wiki.table_heads import blank_heads, first_row_values
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
@@ -69,6 +68,7 @@ from idleonwikibot.repos.world_5.sailing.sailing_slot_cost_facts import (
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.emporium_unlock_facts import (
     EmporiumUnlockFacts,
 )
+from idleonwikibot.views.picture_index import PictureIndex
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = pending(20)
@@ -294,14 +294,14 @@ class SailingShips(Subject):
         "slot_rows",
         key="key",
         notes=False,
-        values={"s_heads": lambda rows: rows[0]["slot_heads"] if rows else []},
+        values={"s_heads": first_row_values("slot_heads")},
     )
     frames = Table(
         "frame_rows",
         key="key",
         notes=False,
-        values={"f_heads": lambda rows: rows[0]["frame_heads"] if rows else [],
-                "f_notes": lambda rows: rows[0]["frame_notes"] if rows else []},
+        values={"f_heads": first_row_values("frame_heads"),
+                "f_notes": first_row_values("frame_notes")},
     )
     chests = Table(
         "chest_rows",

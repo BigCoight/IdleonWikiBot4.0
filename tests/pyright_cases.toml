@@ -1271,7 +1271,7 @@
 "reportUnknownArgumentType" = 2
 "reportUnknownVariableType" = 11
 
-["idleonwikibot/core/wiki/picture_index.py"]
+["idleonwikibot/views/picture_index.py"]
 "reportPrivateUsage" = 1
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1

@@ -13,7 +13,7 @@ from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.cells import Cells, _curve, _fields, filled
 from idleonwikibot.core.wiki.changelog_page.marking import marking
 from idleonwikibot.core.wiki.part import with_breaks
-from idleonwikibot.core.wiki.picture_index import PictureIndex
+from idleonwikibot.views.picture_index import PictureIndex
 
 
 def units_of(area: Mapping[str, Any]) -> list[tuple[str, int]]:

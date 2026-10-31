@@ -8,6 +8,7 @@ from pathlib import Path
 from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.cells import filled
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, unmarked
@@ -33,7 +34,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     split,
 )
 
-CURVE = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+CURVE: dict[str, Json] = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
 
 
 def test_every_repository_is_marked_once() -> None:
@@ -101,7 +102,7 @@ def test_a_row_with_no_curve_or_two_keeps_its_mark() -> None:
     assert filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+{% Critters"
 
 
-def _system(fields: tuple[FieldLine, ...], row: dict[str, object], slug: str = "SailingArtifactRepo") -> dict[str, object]:
+def _system(fields: tuple[FieldLine, ...], row: dict[str, Json], slug: str = "SailingArtifactRepo") -> dict[str, object]:
     line = RowLine(kind="added", title="Moai Head", key="0", fields=fields)
     page = Page(kind="data", slug=slug, title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name=slug, added=["0"], rows={"0": row})
@@ -183,7 +184,7 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
 
 
 def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
-    from idleonwikibot.core.wiki.picture_index import PictureIndex
+    from idleonwikibot.views.picture_index import PictureIndex
 
     line = RowLine(kind="added", title="Moai Head", key="0", fields=(FieldLine("Bonus", ABSENT, "x"),))
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])

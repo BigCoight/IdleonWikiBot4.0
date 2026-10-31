@@ -59,9 +59,9 @@ from idleonwikibot.core.wiki.changelog_page.page import (
     problems_of,
     row_counts,
 )
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.facts._core.registry import absent_from
 from idleonwikibot.repos._core.overrides import wiki_names
+from idleonwikibot.views.picture_index import PictureIndex
 
 
 class _Recorded:
@@ -196,7 +196,7 @@ def store(report: Changelog, names: Names) -> Stored:
     _drawn(stored, None, recorded, export)
     stored.names = dict(sorted(recorded.said.items()))
     stored.rows = {key: dict(rows.read) for key, rows in export.items()
-                   if isinstance(rows, _ReadRows) and rows.read}
+                   if rows.read}
     return stored
 
 

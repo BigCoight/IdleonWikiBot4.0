@@ -7,11 +7,11 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 from idleonwikibot.subjects.items.item import item_data
+from idleonwikibot.views.picture_index import PictureIndex
 
 
 def test_picture_is_published_only_where_it_differs_from_the_name(

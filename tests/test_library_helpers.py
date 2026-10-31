@@ -8,6 +8,7 @@ from idleonwikibot.core.wiki.curves import scaling
 from idleonwikibot.core.wiki.files import index_number
 from idleonwikibot.core.wiki.numbers import chance_text, multiplier
 from idleonwikibot.core.wiki.readouts import says, without_phrases
+from idleonwikibot.core.wiki.table_heads import first_row_values
 from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
@@ -65,3 +66,9 @@ def test_an_item_block_s_nested_objects_are_read_or_nothing() -> None:
     assert nested(block, "bonus") == nested(block, "missing") == {}
     assert nested_entries(nested(block, "trapBox"), "times") == [{"time": 1}, {"time": 2}]
     assert nested_entries(block, "bonus") == []
+
+
+def test_a_table_value_is_the_first_rows_list_and_empty_without_rows() -> None:
+    heads = first_row_values("heads")
+    assert heads([{"heads": ["a", "b"]}, {"heads": ["c"]}]) == ["a", "b"]
+    assert heads([]) == []

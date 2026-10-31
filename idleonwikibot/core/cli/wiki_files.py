@@ -35,7 +35,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import files
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
+from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

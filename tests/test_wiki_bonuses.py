@@ -10,7 +10,6 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.bonus_face import counted, cut_from, without_marks
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -27,6 +26,7 @@ from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.row_paths import cased as titled
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.all_systems.bonuses import Bonuses
+from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import place_label
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import bonus_names, listed_name
 

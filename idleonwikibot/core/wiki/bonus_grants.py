@@ -14,7 +14,6 @@ from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.numbers import whole_or_float
-from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
 from idleonwikibot.core.wiki.row import Row, published
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.exported_data import exported_dump
@@ -25,6 +24,7 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, Stat
 from idleonwikibot.models.plumbing.bonus_index.stat_list import StatList
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.row_paths import field_at
+from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import (
     GROUPED,
     HIDDEN,
