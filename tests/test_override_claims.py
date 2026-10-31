@@ -11,6 +11,7 @@ from idleonwikibot.models._core.override_row import OverrideFile
 from idleonwikibot.models.overrides.sprites.sprite_groups import SpriteGroupsFile
 from idleonwikibot.models.overrides.tables.drop_inserts import DropInsertsFile
 from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
+from idleonwikibot.models.overrides.tables.hole_tables import HoleTablesFile
 from idleonwikibot.repos._core import overrides
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
@@ -78,8 +79,9 @@ def test_harp_names_past_the_pictures_are_reported(
 ) -> None:
     from idleonwikibot.repos.world_5.the_caverns.the_harp import harp_note_repo
 
-    held = overrides.load("hole_tables")
-    monkeypatch.setattr(harp_note_repo, "load", lambda name: {"harp_notes": [*held["harp_notes"], "Extra Note"]})
+    held = override_file(HoleTablesFile)
+    extra = HoleTablesFile(harp_notes=[*held.harp_notes, "Extra Note"])
+    monkeypatch.setattr(harp_note_repo, "override_file", lambda model: extra)
     version = cut()
     Source.for_version(version).repo(HarpNoteRepo)
     assert any("harp notes" in one for one in _problems(version, "HarpNoteRepo"))

@@ -30,7 +30,7 @@ def entries(repo: AnyRepository, *indexes: int) -> list[list[str]] | None:
     section = rows_of(repo.version, Texts, SECTION)
     if max(indexes) not in section:
         repo.version.problem(
-            f"{type(repo).__name__}: HolesInfo has {len(section)} entries and this "
+            f"{repo.__class__.__name__}: {SECTION} has {len(section)} entries and this "
             f"reads {sorted(indexes)}. The list's layout may have changed."
         )
         return None

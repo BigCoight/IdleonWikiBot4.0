@@ -25,7 +25,7 @@ EACH = section_column(8)
 
 
 class MonumentUnlockRepo(Repository[MonumentUnlock]):
-    """`HolesInfo[30]` and `[31]`, keyed ``monument:position``.
+    """The `HolesInfo` lists `MonumentUnlockHours` and `MonumentUnlockBonuses`, keyed ``monument:position``.
 
     Every bonus the list holds is a row, the placeholder monuments past Wisdom
     (``Monument_4`` onwards) included: they are the game's, and a page shows
@@ -51,6 +51,6 @@ class MonumentUnlockRepo(Repository[MonumentUnlock]):
                     description=text,
                 )
             except ValueError as error:
-                self.version.problem(f"HolesInfo[{BONUSES}][{spot}]: {error}")
+                self.version.problem(f"{SECTION}[{BONUSES}][{spot}]: {error}")
                 continue
             self.add(f"{monument}:{position}", unlock)

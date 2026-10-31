@@ -49,7 +49,8 @@ LAST_WAVE = 1000
 #: ``random.randomFloat()`` at its largest: ``floor(r ** 2 * x)`` reaches ``ceil(x) - 1``.
 LARGEST_RANDOM = 1 - 1e-12
 #: The calls a roll may make.
-CALLS: dict[str, Callable[..., float]] = {"min": min, "max": max, "floor": math.floor, "pow": pow}
+CALLS: dict[str, Callable[[list[float]], float]] = {
+    "min": min, "max": max, "floor": lambda values: math.floor(values[0]), "pow": lambda values: math.pow(values[0], values[1])}
 
 
 def _value(node: Canon, wave: int) -> float:
@@ -70,7 +71,7 @@ def _value(node: Canon, wave: int) -> float:
         first, second = values
         return first - second if node.label == "-" else first / second
     if node.kind == "call" and node.label in CALLS:
-        return float(CALLS[node.label](*(_value(one, wave) for one in node.children)))
+        return float(CALLS[node.label]([_value(one, wave) for one in node.children]))
     said = text(node)
     if said == "random.randomFloat()":
         return LARGEST_RANDOM

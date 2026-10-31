@@ -20,6 +20,9 @@ from idleonwikibot.models.overrides.wiki.bonus_systems import BonusSystemsFile
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
 from idleonwikibot.models.plumbing.bonus_index.stat_list import StatList, StatListPlace
+from idleonwikibot.models.world_5.the_caverns.monuments.made_monument import (
+    MonumentRewardLine,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -156,6 +159,28 @@ def one_world(place: StatBonusPlace) -> int | None:
         return start // per_world + 1
     return None
 
+
+#: How a stat formula's kind of term reads on a reward card: summed with others, or a factor of its own.
+STACKING_WORDS = {"added": "Additive", "percent group": "Additive", "multiplier group": "Additive",
+                  "percent": "Multiplicative", "multiplier": "Multiplicative"}
+#: What a reward the monument's own rule reads is said to do.
+MULTIPLIES_REWARDS = "its sum multiplies the other rewards"
+
+
+def stacking_words(line: MonumentRewardLine) -> str:
+    """How a reward stacks as its card says it: each way and the stat it feeds ("Additive (Mining
+    Efficiency)"); for the reward the monument's own rule reads, the way it multiplies the others."""
+    ways = sorted({(STACKING_WORDS[one.kind], one.stat) for one in line.stacking if one.kind in STACKING_WORDS},
+                  key=_way_order)
+    if ways:
+        return "; ".join(f"{word} ({stat})" if stat else word for word, stat in ways)
+    own = sorted({STACKING_WORDS[kind] for kind in line.multiplies_rewards if kind in STACKING_WORDS})
+    return f"{' / '.join(own)} ({MULTIPLIES_REWARDS})" if own else ""
+
+
+def _way_order(way: tuple[str, str | None]) -> tuple[str, bool, str | None]:
+    """A way's place among a reward's: by its word, an unnamed stat's first, then by the stat."""
+    return way[0], way[1] is not None, way[1]
 
 class StatGroup(Model):
     """A term of a stat's formula reading several of the bonuses its list shows, by name; its system and

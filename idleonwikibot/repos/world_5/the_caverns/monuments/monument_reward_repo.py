@@ -23,7 +23,7 @@ EACH = section_column(10)
 
 
 class MonumentRewardRepo(Repository[MonumentReward]):
-    """`HolesInfo[32]` with `[37]` at the same position, keyed ``monument:position``.
+    """The `HolesInfo` lists `MonumentRewards` and `MonumentROGbonuses` read at the same position, keyed ``monument:position``.
 
     The rewards fix the rows. Values past the last reward belong to no reward
     and are not rows -- the value list runs on through the placeholder
@@ -50,6 +50,6 @@ class MonumentRewardRepo(Repository[MonumentReward]):
                     value=number_of(values[spot]),
                 )
             except (ValueError, IndexError) as error:
-                self.version.problem(f"HolesInfo[{REWARDS}][{spot}]: {error}")
+                self.version.problem(f"{SECTION}[{REWARDS}][{spot}]: {error}")
                 continue
             self.add(f"{monument}:{position}", reward)

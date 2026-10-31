@@ -4192,22 +4192,6 @@
 "explicit-any" = 22
 "misc" = 139
 
-["idleonwikibot/subjects/world_5/the_caverns/layers.py"]
-"explicit-any" = 1
-"misc" = 5
-
-["idleonwikibot/subjects/world_5/the_caverns/page.py"]
-"explicit-any" = 20
-"misc" = 105
-
-["idleonwikibot/subjects/world_5/the_caverns/scaling.py"]
-"explicit-any" = 1
-"misc" = 6
-
-["idleonwikibot/subjects/world_5/the_caverns/villagers.py"]
-"explicit-any" = 1
-"misc" = 14
-
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "explicit-any" = 20
 "misc" = 126

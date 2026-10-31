@@ -74,6 +74,9 @@ from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
     JusticeVerdict as JusticeVerdict,
 )
+from idleonwikibot.models.world_5.the_caverns.monuments.made_monument import (
+    MadeMonument as MadeMonument,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.monument import (
     Monument as Monument,
 )
@@ -236,6 +239,9 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.justice_ending_facts impo
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.justice_rule_facts import (
     JusticeRuleFacts as JusticeRuleFacts,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.made_monument_repo import (
+    MadeMonumentRepo as MadeMonumentRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_repo import (
     MonumentRepo as MonumentRepo,

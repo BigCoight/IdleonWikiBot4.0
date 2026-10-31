@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.world_5.the_caverns.monuments.made_monument import (
+    MonumentRewardLine,
+)
 from idleonwikibot.repos.world_5.the_caverns import index as the_caverns
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import stacking_words
 
 #: How far each sampled table runs, as the article numbers its rows, where the game sets no end.
 VILLAGER_LEVELS = d.page_rows(1, 200, why="Module:Caverns lists villager levels 1 to 199; VillagerExpREQ grows without a top level")
@@ -16,6 +23,27 @@ GLOOMIE_OPALS = d.page_rows(0, 21, why="Module:Caverns lists Gloomie opals 0 to 
 LAMP_WISHES = d.page_rows(0, 21, why="Module:Caverns lists wish counts 0 to 20; LampWishCost has no last count, wish 0's cost staying 999999 from 11")
 
 
+class RewardShown(d.Shown[MonumentRewardLine]):
+    """A monument's reward as its card writes it, with how it stacks."""
+
+    bonus: str
+    decays: bool
+    value: float
+    curve: LevelCurve | None = None
+    wave: int | None = None
+    stacks: str = ""
+
+    @classmethod
+    def of(cls, one: MonumentRewardLine, source: Source, **given: object) -> RewardShown:
+        return super().of(one, source, bonus=spaced(one.bonus), stacks=stacking_words(one))
+
+
+class MonumentShown(d.Shown[the_caverns.MadeMonument]):
+    """A made monument's rewards, each with how it stacks."""
+
+    rewards: list[RewardShown]
+
+
 class Caverns(d.Subject):
     """``Module:Caverns/data.json``'s tables, data only: ``Module:Caverns`` draws them itself."""
 
@@ -25,6 +53,7 @@ class Caverns(d.Subject):
     villagers = d.Table(d.Sampled((the_caverns.VillagerExpRepo,), VILLAGER_LEVELS), key="key")
     layers = d.Table(d.Sampled((the_caverns.LayerEfficiencyRepo, the_caverns.LayerResourceRepo), LAYERS, offset=1), key="key")
     caverns = d.Table(the_caverns.LayeredCavernRepo, key="index")
+    monuments = d.Table(the_caverns.MadeMonumentRepo, key="name", row=MonumentShown)
     schematics = d.Table(the_caverns.SchematicRepo, key="position")
     cove = d.Table(the_caverns.Cove, key="index")
     studies = d.Table(the_caverns.Study, key="index")

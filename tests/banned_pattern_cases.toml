@@ -194,8 +194,6 @@
 "repos/world_5/gaming/msa_bonus_facts.py" = 2
 "repos/world_5/sailing/bog_log_guess_repo.py" = 3
 "repos/world_5/sailing/sailing_ship_frame_facts.py" = 1
-"repos/world_5/the_caverns/monuments/monument_reward_repo.py" = 1
-"repos/world_5/the_caverns/monuments/monument_unlock_repo.py" = 1
 "repos/world_5/the_slab/slab_rules_repo.py" = 2
 "repos/world_6/compass/compass_rules_repo.py" = 2
 "repos/world_6/compass/compass_upgrade_fill_repo.py" = 2
@@ -977,7 +975,6 @@
 "repos/world_2/post_office/post_office_order_repo.py" = 1
 "repos/world_3/worship/worship_totem_repo.py" = 1
 "repos/world_5/sailing/sailing_island_repo.py" = 1
-"repos/world_5/the_caverns/the_harp/harp_note_repo.py" = 1
 "repos/world_6/royal_statues/royal_statue_repo.py" = 1
 "repos/world_7/spelunking/spelunking_amber_repo.py" = 1
 "subjects/_core/boxes.py" = 1

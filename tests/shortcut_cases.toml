@@ -1137,9 +1137,6 @@
 ["repositories"."repos/world_5/sailing/sailing_slot_cost_facts.py"]
 "hand rule" = 1
 
-["repositories"."repos/world_5/the_caverns/holes_info.py"]
-"untyped read" = 1
-
 ["repositories"."repos/world_6/compass/compass_titan_repo.py"]
 "re-keyed rows" = 1
 
