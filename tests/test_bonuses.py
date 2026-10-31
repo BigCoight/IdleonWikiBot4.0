@@ -12,9 +12,10 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import Place, rule_places
 from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
-from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
+from idleonwikibot.core.bonuses.terms import Term, code_terms, rule_code
 from idleonwikibot.core.bonuses.vocabulary import Working
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
@@ -556,7 +557,6 @@ def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
 
 
 def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
-    from idleonwikibot.core.bonuses.terms import Formulas, Term
 
     formulas = Formulas(rules={"ExpMulti.5": {"statements": [], "expression": "1"}})
     assert formulas.reference(Term("call", "ExpMulti", (5.0,))) == "ExpMulti.5"

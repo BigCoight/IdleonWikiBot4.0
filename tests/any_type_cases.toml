@@ -117,9 +117,13 @@
 ["idleonwikibot/core/bonuses/stacking.py"]
 "misc" = 1
 
+["idleonwikibot/core/bonuses/formulas.py"]
+"explicit-any" = 4
+"misc" = 22
+
 ["idleonwikibot/core/bonuses/terms.py"]
-"explicit-any" = 5
-"misc" = 25
+"explicit-any" = 1
+"misc" = 9
 
 ["idleonwikibot/core/bonuses/text_effect.py"]
 "misc" = 8
@@ -3405,8 +3409,7 @@
 "misc" = 16
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"explicit-any" = 2
-"misc" = 38
+"misc" = 19
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
 "explicit-any" = 1

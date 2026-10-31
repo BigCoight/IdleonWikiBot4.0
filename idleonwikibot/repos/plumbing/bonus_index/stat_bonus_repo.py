@@ -6,6 +6,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import TypedDict
 
+from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
     cavern_names,
@@ -20,7 +21,7 @@ from idleonwikibot.core.bonuses.resolve import (
     equipment_totals,
 )
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
-from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
+from idleonwikibot.core.bonuses.terms import Term, rule_code
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
@@ -93,13 +94,9 @@ class StatBonusRepo(Repository[StatBonus]):
         record = self.fact(STAT_FORMULAS)
         if record is None:
             return
-        # The stats a screen or an event computes inline are read like the stat blocks' own.
-        merged = record.model_dump()
         screens = self.fact(SCREEN_FORMULAS)
-        if screens is not None:
-            merged["blocks"].update(screens.model_dump()["blocks"])
-            merged["refused"].update(screens.refused)
-        formulas = Formulas.from_record(merged)
+        formulas = Formulas.joined(Formulas.from_record(record.model_dump()),
+                                   *([] if screens is None else [Formulas.from_record(screens.model_dump())]))
         sources, working = bonus_terms()
         totals = equipment_totals()
         resolver = Resolver(self._repositories({one.repository for one in sources}
@@ -270,7 +267,7 @@ class StatBonusRepo(Repository[StatBonus]):
             if target is not None and (source is None or source.descends):
                 if target != rule:
                     against = found.targets.get(term, "")
-                    argument = _block_argument(term, target)
+                    argument = term.block_argument(target)
                     for where in wheres(term):
                         if (target, where, against, argument) not in {
                                 (one, at, on, said) for one, _, at, on, said in includes}:
@@ -337,19 +334,6 @@ class StatBonusRepo(Repository[StatBonus]):
                 "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
         return found
-
-
-def _block_argument(term: Term, target: str) -> str:
-    """The arguments a whole-block rule is read with (``TalentEnh(79)`` gives ``79``), "" for a keyed rule.
-
-    A keyed rule's argument is its name (``SkillStats.AllSkillxpz``); a block with no
-    dispatch (``TalentEnh.TalentEnh``) branches on its argument inside, and the
-    argument is otherwise lost.
-    """
-    if target != f"{term.name}.{term.name}" or not term.args:
-        return ""
-    return ", ".join("" if one is None else f"{one:g}" if isinstance(one, int | float) else str(one)
-                     for one in term.args)
 
 
 class _Stacks(TypedDict):

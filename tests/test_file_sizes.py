@@ -88,7 +88,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_app_views.py": 844,
     "tests/test_archive.py": 441,
     "tests/test_archive_inputs.py": 1422,
-    "tests/test_bonuses.py": 581,
+    "tests/test_bonuses.py": 580,
     "tests/test_changelog_hiding.py": 876,
     "tests/test_changelog_pages.py": 900,
     "tests/test_cli.py": 517,

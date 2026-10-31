@@ -969,10 +969,6 @@
 ["repositories"."repos/plumbing/assets/asset_repo.py"]
 "hand join" = 2
 
-["repositories"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"number formatting" = 1
-"untyped read" = 1
-
 ["repositories"."repos/plumbing/game_lists/game_attribute_repo.py"]
 "untyped read" = 4
 
@@ -1446,7 +1442,6 @@
 
 ["hand rebuilds"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
 "copied fields" = 2
-"fact lookup" = 1
 
 ["hand rebuilds"."repos/plumbing/game_lists/behaviour_repo.py"]
 "copied fields" = 4

@@ -32,8 +32,8 @@ That is :mod:`core.bonuses.resolve`'s, from ``overrides/names/bonus_terms.toml``
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator, Mapping
-from dataclasses import dataclass, field
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from tree_sitter import Node
@@ -57,6 +57,16 @@ class Term:
     name: str
     #: The call's arguments, the table's key, or the save's literal indexes.
     args: tuple[Argument, ...] = ()
+
+    def block_argument(self, target: str) -> str:
+        """The arguments a whole-block rule ``target`` is read with (``TalentEnh(79)`` gives ``79``), "" for a
+        keyed rule. A keyed rule's argument is its name (``SkillStats.AllSkillxpz``); a block with no
+        dispatch (``TalentEnh.TalentEnh``) branches on its argument inside, and the argument is otherwise lost.
+        """
+        if target != f"{self.name}.{self.name}" or not self.args:
+            return ""
+        return ", ".join("" if one is None else f"{one:g}" if isinstance(one, int | float) else str(one)
+                         for one in self.args)
 
     def __str__(self) -> str:
         shown = ", ".join("·" if one is None else repr(one) for one in self.args)
@@ -318,91 +328,3 @@ def rule_code(rule: Mapping[str, Any]) -> str:
     if rule.get("expression") is not None:
         parts.append(f"return {rule['expression']}")
     return "function _(){" + ";".join(parts) + "}"
-
-
-@dataclass(frozen=True, slots=True)
-class Leaf:
-    """A term reached from a stat, through the stats it was found in."""
-
-    term: Term
-    #: The stats between the one asked about and the term, nearest first.
-    via: tuple[str, ...] = ()
-
-
-@dataclass
-class Formulas:
-    """The stored stat formulas, by ``<block>.<key>``, with their terms.
-
-    Built from the ``stat_formulas`` fact's record.
-    """
-
-    rules: dict[str, Mapping[str, Any]]
-    refused: dict[str, str] = field(default_factory=dict)
-    _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
-
-    @classmethod
-    def from_record(cls, record: Mapping[str, Any]) -> Formulas:
-        rules: dict[str, Mapping[str, Any]] = {}
-        for block, branches in record["blocks"].items():
-            for key, rule in branches.items():
-                rules[f"{block}.{key}"] = rule
-        return cls(rules=rules, refused=dict(record.get("refused", {})))
-
-    def percent(self, stat: str) -> frozenset[Term]:
-        """The stat's terms that only multiply it by a percentage."""
-        return code_percent(rule_code(self.rules[stat]))
-
-    def terms(self, stat: str) -> list[Term]:
-        """The stat's own terms, other stats included as calls."""
-        if stat not in self._terms:
-            self._terms[stat] = code_terms(rule_code(self.rules[stat]))
-        return self._terms[stat]
-
-    def reference(self, term: Term) -> str | None:
-        """The stat a call term asks for, or None if it is not a stat.
-
-        ``SkillStats("AllEfficiencies")`` is the rule ``SkillStats.AllEfficiencies``;
-        a block with no dispatch is its own rule, ``CritChance()`` is
-        ``CritChance.CritChance``. A call whose first argument names no stored
-        rule is a term (``Summoning("VotingBonusz", 7, 0)``, where Summoning has
-        no ``VotingBonusz`` stat, is a row lookup).
-        """
-        if term.kind != "call":
-            return None
-        if term.args and isinstance(term.args[0], str):
-            key = f"{term.name}.{term.args[0]}"
-            if key in self.rules:
-                return key
-        if term.args and isinstance(term.args[0], int | float) and not isinstance(term.args[0], bool):
-            # A block chosen by a number: ExpMulti(5) is the rule ExpMulti.5.
-            key = f"{term.name}.{term.args[0]:g}"
-            if key in self.rules:
-                return key
-        whole = f"{term.name}.{term.name}"
-        return whole if whole in self.rules else None
-
-    def leaves(self, stat: str, stop: Callable[[Term], bool] | None = None) -> list[Leaf]:
-        """Every term the stat reaches, following other stats; each term once,
-        through the shortest chain. A stat that reaches itself is not followed
-        again.
-
-        Args:
-            stop: Says a call is a row lookup and not a stat, whatever rule
-                its first argument names (``Holes("B_UPG", 49)`` is building
-                49). Such a call is a leaf.
-        """
-        found: dict[Term, Leaf] = {}
-        queue: list[tuple[str, tuple[str, ...]]] = [(stat, ())]
-        visited = {stat}
-        while queue:
-            current, via = queue.pop(0)
-            for term in self.terms(current):
-                target = None if stop is not None and stop(term) else self.reference(term)
-                if target is not None:
-                    if target not in visited:
-                        visited.add(target)
-                        queue.append((target, (*via, target)))
-                    continue
-                if term not in found:
-                    found[term] = Leaf(term, via)
-        return list(found.values())
