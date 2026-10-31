@@ -7,6 +7,8 @@ never exported, so the wiki's names never reach the changelog.
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.exported_data import exported_dump
@@ -19,6 +21,16 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
 from idleonwikibot.views.picture_index import RowPictures
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusRows
+
+#: The game's picture of a bit, drawn in its font, and the word a page writes for it.
+BIT_MARK = re.compile(r"\s*₣")
+BITS = " Bits"
+
+
+def bonus_text(entry: BonusEntry) -> str:
+    """The game's words for the bonus, a bit's picture written as the word; "" for a worn item's, which
+    a page writes from the stats it adds (`subjects/_core/bonus_shown.py`)."""
+    return BIT_MARK.sub(BITS, entry.text).strip()
 
 
 class WornStat(Model):
@@ -51,6 +63,11 @@ class BonusListingRow(BonusEntry):
         told = {"item": self.base if self.base is not None and self.base != self.listed_name else "",
                 "icon": "item" if self.picture_item and not self.worn else ""}
         return super().derived() | {name: value for name, value in told.items() if value}
+
+    @property
+    def words(self) -> str:
+        """The game's words for the bonus (`bonus_text`)."""
+        return bonus_text(self)
 
     @property
     def worn_stats(self) -> list[WornStat]:

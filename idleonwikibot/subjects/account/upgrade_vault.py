@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.bonus_grants import grant_entries
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
@@ -41,12 +41,13 @@ from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
     VaultMostUpgradeRepo,
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
-from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
     MineheadGlimboTradeRepo,
 )
+from idleonwikibot.subjects._core.bonus_shown import FeedShown
+from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 
 
 def cost_formula(one: VaultUpgrade) -> str | None:
@@ -199,10 +200,10 @@ class UpgradeVault(Subject):
                             if at not in glimbo and at not in listed and int(one.max_level) < rule.least],
         }}
 
-    def _boosters(self) -> dict[str, dict[str, Any]]:
+    def _boosters(self) -> dict[str, dict[str, Json]]:
         """Each term of ``VaultUpgMaxLV`` as the bonus flow names it, by the term."""
-        stat = self.source.repo(StatBonusRepo).get(VAULT_MAX)
-        return grant_entries(self.source, stat) if stat is not None else {}
+        feeds = self.source.repo(bonus_views.StatFeeds).of_stat(VAULT_MAX)
+        return {one.term: FeedShown.of(one.bonus, self.source, name=one.name, item=one.item).published(self.source.item_name) for one in feeds}
 
     def _raised_by(self, at: int, own: int) -> list[dict[str, Any]] | None:
         """What can raise one upgrade's max level past its own, each with the levels it adds:

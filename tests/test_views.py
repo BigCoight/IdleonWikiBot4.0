@@ -40,7 +40,10 @@ def _texts() -> dict[str, str]:
 
 
 def _readers(module: str, texts: dict[str, str]) -> list[str]:
-    pattern = re.compile(rf"\b{re.escape(module)}\b|from {re.escape(module.rsplit('.', 1)[0])} import [^\n]*\b{module.rsplit('.', 1)[1]}\b")
+    """The modules importing ``module``, directly or through its place's index (which lists every view there)."""
+    place, name = module.rsplit(".", 1)
+    pattern = re.compile(rf"\b{re.escape(module)}\b|from {re.escape(place)} import [^\n]*\b{name}\b"
+                         rf"|\b{re.escape(place)}\.index\b|from {re.escape(place)} import [^\n]*\bindex\b")
     return [rel for rel, text in texts.items() if pattern.search(text)]
 
 

@@ -43,6 +43,7 @@ from decimal import Decimal
 from enum import StrEnum
 from fractions import Fraction
 from functools import cache
+from typing import Protocol
 
 from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki import template
@@ -193,9 +194,19 @@ def figure(value: object, digits: int = 10) -> str:
 
 
 
-def signed_amounts(amounts: Sequence[tuple[str, float]]) -> str:
+class Labelled(Protocol):
+    """An amount with the label a page writes after it (``5`` ``STR``)."""
+
+    @property
+    def label(self) -> str: ...
+
+    @property
+    def amount(self) -> float: ...
+
+
+def signed_amounts(amounts: Sequence[Labelled]) -> str:
     """Amounts with their labels, each signed: ``+5 STR, -1 AGI``."""
-    return ", ".join(f"{'+' if amount > 0 else ''}{whole_or_float(amount)} {label}" for label, amount in amounts)
+    return ", ".join(f"{'+' if one.amount > 0 else ''}{whole_or_float(one.amount)} {one.label}" for one in amounts)
 
 def wrapped(repository: str, label: str, text: str) -> str:
     """One side of a changelog line, through the template its field takes.

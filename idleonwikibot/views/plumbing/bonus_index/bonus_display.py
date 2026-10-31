@@ -8,8 +8,6 @@ words a list writes for a target and the file a world's places are pictured by.
 
 from __future__ import annotations
 
-import re
-
 from pydantic import Field
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
@@ -33,11 +31,9 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_list_repo import StatListRepo
 from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
     BonusListing,
     BonusListingRow,
+    bonus_text,
 )
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusRows
-
-#: The fields of a bonus that tell it apart in its repository and no module reads.
-HIDDEN = ("repository", "key", "slot", "grant_text", "worn")
 
 #: What a list writes for a rule that only stores: its rows raise another's max level.
 STORED_AIM = "raises the max level of"
@@ -45,20 +41,11 @@ STORED_AIM = "raises the max level of"
 #: The fewest bonuses a term reads to be listed as a group.
 GROUPED = bot_parameter(2, why="a term of the formula reading one bonus is no group")
 
-#: The game's picture of a bit, drawn in its font, and the word a page writes for it.
-BIT_MARK = re.compile(r"\s*₣")
-BITS = " Bits"
 
 
 
 def _wiki() -> BonusSystemsFile:
     return override_file(BonusSystemsFile)
-
-
-def bonus_text(entry: BonusEntry) -> str:
-    """The game's words for the bonus, a bit's picture written as the word; "" for a worn item's, which
-    a page writes from the stats it adds (`core/wiki/bonus_grants.py`)."""
-    return BIT_MARK.sub(BITS, entry.text).strip()
 
 
 def worn_stats(rows: BonusRows, entry: BonusEntry) -> tuple[str, ...]:

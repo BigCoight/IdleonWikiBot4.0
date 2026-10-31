@@ -1,15 +1,5 @@
 # Subject modules not yet in the shape, per departure kind (tests/test_subject_shape.py). Only fall.
 
-["subjects/_core/bonus_curves.py"]
-"cast" = 6
-
-["subjects/_core/bonus_entries.py"]
-"cast" = 1
-"regex" = 2
-
-["subjects/_core/bonus_systems.py"]
-"validation" = 2
-
 ["subjects/_core/boxes.py"]
 "cast" = 2
 "validation" = 4
@@ -86,10 +76,6 @@
 "cast" = 10
 "regex" = 4
 "string rows" = 3
-
-["subjects/all_systems/bonus_list.py"]
-"regex" = 1
-"validation" = 1
 
 ["subjects/all_systems/royal_guardian.py"]
 "cast" = 14
@@ -407,7 +393,7 @@
 
 ["subjects/world_7/jelly_operator.py"]
 "cast" = 19
-"string rows" = 5
+"string rows" = 4
 
 ["subjects/world_7/legend_talents/legend_talents.py"]
 "cast" = 11

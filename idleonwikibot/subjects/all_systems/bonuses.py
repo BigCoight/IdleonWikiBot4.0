@@ -5,41 +5,14 @@ stat's list of them, so ``{{BonusModifiers|bonuses=Iron Ore Card, Golden Peanut}
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
-from idleonwikibot.core.wiki.bonus_grants import (
-    JOINED,
-    bonus_words,
-    group_label,
-)
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.places import ALL_SYSTEMS
+from idleonwikibot.subjects._core.bonus_shown import (
+    HIDDEN,
+    JOINED,
+    BonusShown,
+    GroupShown,
+)
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
-from idleonwikibot.views.plumbing.bonus_index.bonus_display import HIDDEN
-
-
-class BonusShown(d.Shown[bonus_views.BonusListingRow]):
-    """The name a bonus is listed by, its system, family, words, page and picture."""
-
-    name: str
-    system: str
-    family: str = ""
-    text: str = ""
-    page: str = ""
-    picture: str | None = None
-
-    @classmethod
-    def of(cls, one: bonus_views.BonusListingRow, source: Source, **given: object) -> BonusShown:
-        return super().of(one, source, name=one.listed_name, text=bonus_words(one))
-
-
-class GroupShown(d.Shown[bonus_views.StatGroup]):
-    """A term reading several bonuses, labelled by its system and its first bonus's words."""
-
-    label: str
-    bonuses: list[str]
-
-    @classmethod
-    def of(cls, one: bonus_views.StatGroup, source: Source, **given: object) -> GroupShown:
-        return super().of(one, source, label=group_label(one))
 
 
 class StatShown(d.Shown[bonus_views.StatListed]):

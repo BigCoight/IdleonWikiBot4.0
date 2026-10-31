@@ -16,7 +16,7 @@
   scales by the character's own efficiency is drawn at the factor's low bound,
   with a generated note (``blessingNote``, :func:`core.bonuses.text_effect.scaled`).
 - **God Ranks** (`GodRankTermRepo`): every bonus a rule scales by God Rank, in
-  the code's order. Each is named through the bonus flow (``grant_entries``:
+  the code's order. Each is named through the bonus flow (``StatFeeds``:
   its name, system, page and the game's text); one the flow names nowhere (a
   number in the rule) is Divinity's own. ``stat`` is the stat the rule
   computes, ``form`` ``times`` (so much per rank) or ``power`` (a factor per
@@ -34,7 +34,6 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import scaled
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.core.wiki.bonus_grants import grant_entries
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, geometric
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
@@ -59,6 +58,8 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
     flow_term,
     stat_of,
 )
+from idleonwikibot.subjects._core.bonus_shown import FeedShown
+from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"
@@ -97,11 +98,13 @@ def _owned(term: str) -> bool:
 def god_rank_rows(source: Source) -> list[dict[str, Any]]:
     """Every bonus the game scales by God Rank, as :mod:`subjects.divinity` describes."""
     stats = source.repo(StatBonusRepo).by_key
+    feeds = source.repo(bonus_views.StatFeeds)
     gods = [spaced(one.name) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
     rows: list[dict[str, Any]] = []
     for term in source.repo(GodRankTermRepo).as_list:
         stat = stats.get(stat_of(term))
-        named = grant_entries(source, stat).get(flow_term(term)) if stat is not None else None
+        feed = feeds.feed(stat_of(term), flow_term(term))
+        named = FeedShown.of(feed.bonus, source, name=feed.name, item=feed.item).published(source.item_name) if feed is not None else None
         row: dict[str, Any] = {"order": len(rows) + 1, "stat": stat.name if stat is not None else None,
                                "form": term.form, "past": term.past}
         if named is not None:

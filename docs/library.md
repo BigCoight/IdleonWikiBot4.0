@@ -26,6 +26,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chosen` (`core.wiki.numbers`): Which template one field's values go through
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
+- class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)
 - `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
@@ -38,6 +39,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 - `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
 - `without_phrases` (`core.wiki.readouts`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
+- `group_label` (`core.wiki.readouts`): A group of bonuses labelled by its system and its first bonus's words without their amount: ``Items: % Drop Rate``; the system alone where nothing is left
 - `item_field` (`core.wiki.cargo_fields`): One field of an item's row, or nothing where it holds nothing
 - `nested` (`core.wiki.cargo_fields`): An item block's nested object ``name`` (a card's ``cardData``, a stamp's ``scaling``), or nothing where it holds none: each nested object is a Cargo table of its own
 - `nested_entries` (`core.wiki.cargo_fields`): An item block's list of objects ``name`` (a trap box's ``times``), each a row of its own table

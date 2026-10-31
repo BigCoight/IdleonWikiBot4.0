@@ -7,7 +7,7 @@ from idleonwikibot.core.wiki.cargo_fields import item_field, nested, nested_entr
 from idleonwikibot.core.wiki.curves import scaling
 from idleonwikibot.core.wiki.files import index_number
 from idleonwikibot.core.wiki.numbers import chance_text, multiplier, signed_amounts
-from idleonwikibot.core.wiki.readouts import says, without_phrases
+from idleonwikibot.core.wiki.readouts import group_label, says, without_phrases
 from idleonwikibot.core.wiki.table_heads import first_row_values
 from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models._core.base import Model
@@ -15,6 +15,7 @@ from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.field_reads import is_items, is_list
 from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.row_paths import number_at
+from idleonwikibot.views.plumbing.bonus_index.bonus_listing import WornStat
 
 
 def test_a_multiplier_is_written_as_the_game_writes_it() -> None:
@@ -95,5 +96,11 @@ def test_a_number_in_a_row_is_read_and_anything_else_is_none() -> None:
 
 
 def test_amounts_are_signed_and_written_whole_where_whole() -> None:
-    assert signed_amounts([("STR", 5.0), ("AGI", -1.5)]) == "+5 STR, -1.5 AGI"
+    assert signed_amounts([WornStat(label="STR", amount=5.0), WornStat(label="AGI", amount=-1.5)]) == "+5 STR, -1.5 AGI"
     assert signed_amounts([]) == ""
+
+
+def test_a_group_is_labelled_by_its_system_and_its_first_bonus_s_words_without_their_amount() -> None:
+    assert group_label("Items", "+12% Drop Rate") == "Items: % Drop Rate"
+    assert group_label("Items", "+5 STR, +1 AGI") == "Items: STR, +1 AGI"
+    assert group_label("Stamps", "") == group_label("Stamps", "+3") == "Stamps"

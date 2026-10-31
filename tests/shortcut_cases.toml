@@ -149,7 +149,7 @@
 ["subjects"."subjects/account/upgrade_vault.py"]
 "formula" = 5
 "game code" = 3
-"lookup" = 15
+"lookup" = 14
 "method" = 20
 "rounding" = 8
 "untyped read" = 2

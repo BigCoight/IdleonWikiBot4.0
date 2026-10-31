@@ -802,7 +802,7 @@
 "subjects/account/tome.py" = 9
 "subjects/account/tournament/leaderboards.py" = 14
 "subjects/account/tournament/tournament.py" = 15
-"subjects/account/upgrade_vault.py" = 10
+"subjects/account/upgrade_vault.py" = 9
 "subjects/all_systems/royal_guardian.py" = 10
 "subjects/card_pack.py" = 11
 "subjects/enemies/boss.py" = 12
@@ -1028,7 +1028,7 @@
 "core/wiki/enemy.py" = 1
 "core/wiki/glyphs.py" = 1
 "core/wiki/item.py" = 5
-"core/wiki/max_levels.py" = 7
+"core/wiki/max_levels.py" = 6
 "core/wiki/npc.py" = 1
 "core/wiki/omit.py" = 3
 "core/wiki/override_claims.py" = 6
