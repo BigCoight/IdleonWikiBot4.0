@@ -1849,43 +1849,8 @@
 ["idleonwikibot/facts/world_5/sailing/sailing_chest_tiers.py"]
 "explicit-any" = 2
 
-["idleonwikibot/facts/world_5/the_caverns/fountain/fountain_fills.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/jar_collectible_pages.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/measurements/measurement_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/bravery_overflow_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/justice_endings.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/facts/world_5/the_caverns/monuments/justice_rules.py"]
-"explicit-any" = 1
 "misc" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/monument_reward_waves.py"]
-"explicit-any" = 2
-"misc" = 4
-
-["idleonwikibot/facts/world_5/the_caverns/the_bell/bell_actions.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/the_bell/bell_method_odds.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/amp_debuffs.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/harp_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/lamp_wish_costs.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/facts/world_6/compass/compass_fills.py"]
 "explicit-any" = 1
@@ -2927,54 +2892,6 @@
 ["idleonwikibot/models/world_5/sailing/sailing_slot_cost.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/hole_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible_page.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_type.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_overflow_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_ending.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_reward.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_reward_wave.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_unlock.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/occurrence.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_bell/bell_method.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_den/amp_debuff.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_harp/harp.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/well_sediment.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_5/the_slab/slab_item.py"]
 "explicit-any" = 1
 
@@ -3675,9 +3592,6 @@
 
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
-
-["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"misc" = 3
 
 ["idleonwikibot/repos/world_5/the_slab/slab_rules_repo.py"]
 "misc" = 2
