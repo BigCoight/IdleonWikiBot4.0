@@ -160,14 +160,14 @@
 
 /* A caption or group heading over cards, as a table's caption. */
 .gt-caption,
-.gt-group {
+div.gt-group {
 	grid-column: 1 / -1;
 	font-weight: bold;
 	text-align: center;
 	margin: 0.3em 0;
 }
 
-.gt-group {
+div.gt-group {
 	padding: 4px 10px;
 	text-align: left;
 	background-color: var(--base-1);
@@ -954,7 +954,7 @@ table.gt-ncards.gt-as-cards tr.gt-headrow > th {
 /* Cards in the upgrade look: picture and name on top, each field a chip, the
    text below. The same rules for a chosen card view (gt-as-cards) and for the
    narrow screen's default. */
-table.gt-ncards.gt-as-cards tr:not(.gt-headrow):not(.gt-group) {
+table.gt-ncards.gt-as-cards tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
@@ -994,7 +994,9 @@ table.gt-ncards.gt-as-cards tr > td.gt-title {
 	flex: 1 1 60%;
 }
 table.gt-ncards.gt-as-cards tr > td.gt-img .gt-cell-label,
-table.gt-ncards.gt-as-cards tr > td.gt-title .gt-cell-label {
+table.gt-ncards.gt-as-cards tr > td.gt-title .gt-cell-label,
+table.gt-ncards.gt-as-cards tr > td.gt-long .gt-cell-label,
+table.gt-ncards.gt-as-cards tr.gt-subhead {
 	display: none;
 }
 table.gt-ncards.gt-as-cards tr > td.gt-long {
@@ -1012,7 +1014,7 @@ table.gt-ncards.gt-as-cards tr > td.gt-none {
 }
 
 @media screen and (max-width: 850px) {
-table.gt-ncards:not(.gt-as-table) tr:not(.gt-headrow):not(.gt-group) {
+table.gt-ncards:not(.gt-as-table) tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
@@ -1052,7 +1054,9 @@ table.gt-ncards:not(.gt-as-table) tr > td.gt-title {
 	flex: 1 1 60%;
 }
 table.gt-ncards:not(.gt-as-table) tr > td.gt-img .gt-cell-label,
-table.gt-ncards:not(.gt-as-table) tr > td.gt-title .gt-cell-label {
+table.gt-ncards:not(.gt-as-table) tr > td.gt-title .gt-cell-label,
+table.gt-ncards:not(.gt-as-table) tr > td.gt-long .gt-cell-label,
+table.gt-ncards:not(.gt-as-table) tr.gt-subhead {
 	display: none;
 }
 table.gt-ncards:not(.gt-as-table) tr > td.gt-long {
