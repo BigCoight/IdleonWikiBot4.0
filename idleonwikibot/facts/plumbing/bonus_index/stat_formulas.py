@@ -302,6 +302,12 @@ class StatRule(Model):
     statements: list[str]
     expression: str | None
 
+    @property
+    def code(self) -> str:
+        """The rule's statements and expression, joined as the bundle runs them."""
+        returned = [] if self.expression is None else [f"return {self.expression}"]
+        return "function _(){" + ";".join([*self.statements, *returned]) + "}"
+
 
 class StatFormulasRecord(Model):
     """The ``stat_formulas`` record."""

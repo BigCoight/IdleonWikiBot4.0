@@ -228,6 +228,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
+- `section_readers` (`repos._core.registry`): Each section's reading repositories, by class name, from what each declares or lists
 
 ## Wiki tables
 

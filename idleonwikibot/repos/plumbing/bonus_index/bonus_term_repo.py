@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.bonuses.code_lists import code_lists
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.overrides.names.bonus_terms import (
     BonusTermsFile,
-    BonusTermsSource,
-    BonusTermsTotal,
 )
 from idleonwikibot.models.plumbing.bonus_index.bonus_term import BonusTerm
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.registry import all_repositories, section_readers
 
 
 class BonusTermRepo(Repository[BonusTerm]):
@@ -25,15 +27,38 @@ class BonusTermRepo(Repository[BonusTerm]):
 
     def build(self) -> None:
         held = override_file(BonusTermsFile)
+        branches, readers = self._branches(), _readers()
         for at, source in enumerate(held.source):
-            self._entered("source", at, source, source.evidence)
+            if self._shown(f"source {at}", source.evidence):
+                lists = branches.get(f"{source.call}.{source.dispatch or source.call}", frozenset())
+                # A term reading its rows through another list (a stamp's key in StampBonusIndex, its row
+                # an item) is not shown by its list alone, and stays the file's until its model reads it.
+                read = bool(lists) and source.repository in {name for one in lists for name in readers.get(one, ())}
+                self.add(f"source {at}", BonusTerm.entered("source", source, lists, read))
         for at, total in enumerate(held.total):
-            self._entered("total", at, total, total.evidence)
+            if self._shown(f"total {at}", total.evidence):
+                self.add(f"total {at}", BonusTerm.entered("total", total))
 
-    def _entered(self, kind: str, at: int, entry: BonusTermsSource | BonusTermsTotal,
-                 shown_by: str) -> None:
-        """One entry of the file, refused where nothing shows it in the game's code."""
-        if not shown_by:
-            self.version.problem(f"bonus_terms {kind} {at}: needs evidence")
-            return
-        self.add(f"{kind} {at}", BonusTerm.entered(kind, entry))
+    def _shown(self, key: str, evidence: str) -> bool:
+        """Whether the entry quotes the code that shows it; refused where it does not."""
+        if not evidence:
+            self.version.problem(f"bonus_terms {key}: needs evidence")
+        return bool(evidence)
+
+    def _branches(self) -> dict[str, frozenset[str]]:
+        """The lists each branch of the stat formulas' blocks reads, by the branch's rule (``Holes.CosmoBonusQTY``)."""
+        record = self.fact(STAT_FORMULAS)
+        if record is None:
+            return {}
+        return {f"{block}.{key}": code_lists(rule.code) for block, branches in record.blocks.items()
+                for key, rule in branches.items()}
+
+
+def _readers() -> dict[str, set[str]]:
+    """Each section's reading repositories, and the Combined repositories joining onto one of them."""
+    joining: dict[str, set[str]] = {}
+    for one in all_repositories():
+        if issubclass(one, Combined):
+            joining.setdefault(one.primary.__name__, set()).add(one.__name__)
+    return {name: {*held, *(joined for one in held for joined in joining.get(one, set()))}
+            for name, held in section_readers().items()}

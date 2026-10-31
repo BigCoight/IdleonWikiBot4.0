@@ -82,7 +82,7 @@ def _literal(node: Node, source: bytes) -> Argument:
     return None
 
 
-def _attribute(node: Node, source: bytes) -> str | None:
+def game_attribute(node: Node, source: bytes) -> str | None:
     """``X`` for ``<anything>.getGameAttribute("X")``, else None."""
     if node.type != "call_expression":
         return None
@@ -111,7 +111,7 @@ def _table_field(node: Node, source: bytes, aliases: frozenset[str]) -> tuple[st
     table = holder.child_by_field_name("object")
     if h is None or table is None or text_of(h, source) != "h":
         return None
-    is_table = _attribute(table, source) in DNSM_NAMES or (
+    is_table = game_attribute(table, source) in DNSM_NAMES or (
         table.type == "identifier" and text_of(table, source) in aliases
     )
     return (text_of(name, source), node) if is_table else None
@@ -200,7 +200,7 @@ def _aliases(root: Node, source: bytes) -> frozenset[str]:
             target is not None
             and value is not None
             and target.type == "identifier"
-            and _attribute(value, source) in DNSM_NAMES
+            and game_attribute(value, source) in DNSM_NAMES
         ):
             names.add(text_of(target, source))
     return frozenset(names)
@@ -273,7 +273,7 @@ def term_nodes(root: Node, source: bytes) -> Iterator[tuple[Term, Node]]:
                     yield (Term("call", called.removeprefix("_customBlock_"),
                                 tuple(_literal(one, source) for one in arguments.named_children)), node)
                     continue
-            attribute = _attribute(node, source)
+            attribute = game_attribute(node, source)
             if attribute is not None and attribute not in DNSM_NAMES and not _is_written(node):
                 yield Term("save", attribute, _save_indexes(node, source)), node
             continue

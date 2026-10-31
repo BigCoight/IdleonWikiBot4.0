@@ -19,3 +19,6 @@ def test_every_term_is_a_row_of_its_kind_and_names_a_repository_the_bot_builds(n
     reading = terms.as_list
     assert reading and all(one.repository in names for one in reading)
     assert all(one.evidence for one in reading)
+    # The game's code shows most terms' repository: the list the called branch reads is a section of it.
+    assert sum(one.read_from_code for one in reading) >= len(reading) // 3
+    assert all(one.lists for one in reading if one.read_from_code)

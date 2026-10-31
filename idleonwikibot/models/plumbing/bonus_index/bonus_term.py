@@ -47,11 +47,19 @@ class BonusTerm(Model):
     label: str = ""
     total: str = ""
     evidence: str = ""
+    #: The game's lists the called branch's code reads (``HolesInfo``); none where the formulas' fact
+    #: holds no such branch, or it reads a save or another block.
+    lists: list[str] = []
+    #: One of ``lists`` is a section of ``repository`` (or of the repository a Combined joins onto): the
+    #: game's code shows the term reads that repository's rows.
+    read_from_code: bool = False
 
     @classmethod
-    def entered(cls, kind: str, entry: BonusTermsSource | BonusTermsTotal) -> BonusTerm:
-        """The term an entry of the file names, of ``kind``."""
-        return cls.model_validate(RowParts(entry, {*type(entry).model_fields, "kind"}, _kept, {"kind": kind}),
+    def entered(cls, kind: str, entry: BonusTermsSource | BonusTermsTotal, lists: frozenset[str] = frozenset(),
+                read_from_code: bool = False) -> BonusTerm:
+        """The term an entry of the file names, of ``kind``, with the lists its called code reads."""
+        given = {"kind": kind, "lists": sorted(lists), "read_from_code": read_from_code}
+        return cls.model_validate(RowParts(entry, {*type(entry).model_fields, *given}, _kept, given),
                                   from_attributes=True)
 
 

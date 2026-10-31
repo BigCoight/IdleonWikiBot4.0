@@ -20,7 +20,7 @@ from pathlib import Path
 
 from idleonwikibot import repos
 from idleonwikibot.repos._core.base import AnyRepository, Repository
-from idleonwikibot.repos._core.declared_sections import row_sections
+from idleonwikibot.repos._core.declared_sections import declared_sections, row_sections
 from idleonwikibot.repos._core.places import PlaceError, folder_of
 from idleonwikibot.repos._core.view import View
 
@@ -96,3 +96,13 @@ def builds_rows(repository: type[AnyRepository]) -> bool:
     """Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row
     section. A base that declares none and leaves the build to its subclasses (`RulesRepository`) does not."""
     return repository.build is not REPOSITORY.build or len(row_sections(repository)) == 1
+
+
+def section_readers() -> dict[str, tuple[str, ...]]:
+    """Each section's reading repositories, by class name, from what each declares or lists."""
+    found: dict[str, set[str]] = {}
+    for repository in all_repositories():
+        names = {name for name, _optional in declared_sections(repository)} | set(repository.sections)
+        for name in names:
+            found.setdefault(name, set()).add(repository.__name__)
+    return {name: tuple(sorted(held)) for name, held in found.items()}
