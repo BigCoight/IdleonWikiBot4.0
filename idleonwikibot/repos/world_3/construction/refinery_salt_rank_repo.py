@@ -9,8 +9,8 @@ from idleonwikibot.facts.world_3.construction.refinery_rules import REFINERY_RUL
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.construction.refinery_salt_rank import RefinerySaltRank
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
 
@@ -31,7 +31,7 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
     """
 
     sections = (LISTS,)
-    caps = OptionalValue(Texts, LISTS, entry=CAPS)
+    caps = Section(Texts, LISTS, entry=CAPS, one=True, optional=True)
     place = Place("Construction")
 
     def build(self) -> None:

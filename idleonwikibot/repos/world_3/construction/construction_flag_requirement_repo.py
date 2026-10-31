@@ -7,8 +7,8 @@ from idleonwikibot.models.world_3.construction.construction_flag_requirement imp
     ConstructionFlagRequirement,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ConstructionFlagRequirementRepo(Repository[ConstructionFlagRequirement]):
@@ -18,7 +18,7 @@ class ConstructionFlagRequirementRepo(Repository[ConstructionFlagRequirement]):
     requirement is 25 times the stored one; see the model.
     """
 
-    requirements = Value(Figures, "FlagReqs")
+    requirements = Section(Figures, "FlagReqs", one=True)
     place = Place("Construction")
 
     def build(self) -> None:

@@ -18,8 +18,8 @@ from idleonwikibot.models.account.gem_shop.limited_specials_period import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: An offer's identity within a lineup: its slot and the item it hands over.
 type Offer = tuple[int, str]
@@ -43,7 +43,7 @@ class LimitedSpecialsHistoryRepo(Repository[LimitedSpecialsPeriod]):
     before the capture's manifest was known.
     """
 
-    grid = Value(GemShopGrid, SECTION)
+    grid = Section(GemShopGrid, SECTION, one=True)
     place = Place("Gem Shop")
 
     #: Where the history files are. The project's; a test points it elsewhere.

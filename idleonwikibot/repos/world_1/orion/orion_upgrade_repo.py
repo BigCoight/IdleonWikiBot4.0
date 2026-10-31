@@ -13,8 +13,8 @@ from idleonwikibot.models._core.owl_upgrade import OrionUpgrade, reworked
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Where Orion's upgrades end and Poppy's begin.
 POPPY_STARTS_AT = section_column(9)

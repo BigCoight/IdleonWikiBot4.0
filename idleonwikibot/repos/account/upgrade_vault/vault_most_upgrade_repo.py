@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.upgrade_vault.vault_most_upgrade import VaultMostUpgrade
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entry of `Research` listing the upgrades.
 UPGRADES = section_index("Research", "VaultUpgMaxLV_most")
@@ -21,7 +21,7 @@ class VaultMostUpgradeRepo(Repository[VaultMostUpgrade]):
     branch of `Summoning("VaultUpgMaxLV", t)` adds it.
     """
 
-    upgrades = OptionalValue(Texts, "Research", entry=UPGRADES)
+    upgrades = Section(Texts, "Research", entry=UPGRADES, one=True, optional=True)
     place = Place("Upgrade Vault")
 
     def build(self) -> None:

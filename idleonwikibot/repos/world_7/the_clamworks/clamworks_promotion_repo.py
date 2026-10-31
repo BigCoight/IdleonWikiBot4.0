@@ -7,9 +7,9 @@ from idleonwikibot.models.world_7.the_clamworks.clamworks_promotion import (
     ClamworksPromotion,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which entry of `Spelunky` holds the bonuses.
 SPELUNKY_ROW = section_index("Spelunky", "ClamworksPromotionSpelunkyRow")

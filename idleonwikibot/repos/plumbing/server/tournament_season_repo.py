@@ -7,8 +7,8 @@ from datetime import UTC, datetime
 from idleonwikibot.models.plumbing.server.server_documents import TournamentDay
 from idleonwikibot.models.plumbing.server.tournament_season import TournamentSeason
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 
 

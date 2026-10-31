@@ -23,7 +23,7 @@ from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, rows_of
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import (
@@ -33,6 +33,7 @@ from idleonwikibot.repos._core.screen_fill import (
     number_and_unit,
     pieces,
 )
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )

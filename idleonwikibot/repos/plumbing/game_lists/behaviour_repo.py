@@ -15,8 +15,8 @@ from idleonwikibot.models.plumbing.game_lists.game_list_records import (
     BehaviourRecord,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class BehaviourRepo(Repository[Behaviour]):

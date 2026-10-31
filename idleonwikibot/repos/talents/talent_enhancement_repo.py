@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.models.talents.talent_enhancement import TalentEnhancement
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class TalentEnhancementRepo(Repository[TalentEnhancement]):
@@ -24,7 +24,7 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
     on the talent it belongs to.
     """
 
-    enhancements = Value(TextsByKey, "TalentEnhDisp")
+    enhancements = Section(TextsByKey, "TalentEnhDisp", one=True)
     place = Place("Talents")
 
     def build(self) -> None:

@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_5.gaming.gaming_import import GamingImport
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 #: The four `RandoListo2` entries, by the names

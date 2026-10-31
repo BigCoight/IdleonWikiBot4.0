@@ -8,8 +8,8 @@ from idleonwikibot.models.world_2.weekly_battles.weekly_shop_section import (
     WeeklyShopSection,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section's two groups, in order.
 SECTIONS_IN_ORDER = (WeeklyShopSection.UI, WeeklyShopSection.Items)
@@ -18,7 +18,7 @@ SECTIONS_IN_ORDER = (WeeklyShopSection.UI, WeeklyShopSection.Items)
 class WeeklyBossShopRepo(Repository[WeeklyBossShop]):
     """`WeeklySHOP`, keyed by the purchasable's name."""
 
-    halves = GroupedSection(Texts, "WeeklySHOP")
+    halves = Section(Texts, "WeeklySHOP", grouped=True)
     place = Place("Weekly Battles")
 
     def build(self) -> None:

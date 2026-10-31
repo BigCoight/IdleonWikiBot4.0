@@ -11,8 +11,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.star_signs.star_sign import StarSign
 from idleonwikibot.models.world_1.star_signs.star_sign_interface import StarSignInterface
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
 

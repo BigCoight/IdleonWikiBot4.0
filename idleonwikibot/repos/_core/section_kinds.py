@@ -1,23 +1,23 @@
 """Which declaration fits a section, read from the section's raw shape, never guessed.
 
-Each kind in :mod:`~idleonwikibot.repos._core.declared_sections` accepts these shapes (examples from the
+Each option of `Section` (:mod:`~idleonwikibot.repos._core.section`) accepts these shapes (examples from the
 newest build):
 
 | Shape | Kind | Example |
 | --- | --- | --- |
 | a list of rows, each a list | ``Section(Row, name)``; ``Row`` declares ``column(n)``, or ``Texts``/``Figures`` | ``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]`` |
 | a list of rows, each a map | ``Section(Row, name)``, read by ``from_entry`` | ``_assets``: ``[{"id": "...", "kind": "...", ...}, ...]`` |
-| a list of groups of rows | ``GroupedSection(Row, name)`` | ``CardStuff``: ``[[["mushG", "A0", "5", "+{_Base_HP"], ...], ...]`` |
-| a map of rows, each a list or a map | ``KeyedSection(Row, name)`` | ``AccountWideQuests``: ``{"Obol_Altar1": ["Obol_Altar", "1", "0"], ...}`` |
-| a list of text | ``Value(Texts, name)``, ``GameTexts`` for names | ``ClassNames``: ``["0", "BEGINNER", "JOURNEYMAN", ...]`` |
-| a list of numbers | ``Value(Figures, name)`` | ``AlchemyVialQTYreq``: ``[0, 100, 1000, 2500, ...]`` |
-| a map of text | ``Value(TextsByKey, name)`` | ``IDforCardBonus``: ``{"1": "+{_Base_HP", ...}`` |
-| a map of numbers | ``Value(FiguresByKey, name)`` | ``WorshipMapType`` |
-| a map of plain values and nested ones | ``Value(Document, name)``, read by a model of the layer below | an item's definition |
-| one plain value | ``Value(Single, name)`` | ``get_platformName``: ``"HTML5"`` |
+| a list of groups of rows | ``Section(Row, name, grouped=True)`` | ``CardStuff``: ``[[["mushG", "A0", "5", "+{_Base_HP"], ...], ...]`` |
+| a map of rows, each a list or a map | ``Section(Row, name, keyed=True)`` | ``AccountWideQuests``: ``{"Obol_Altar1": ["Obol_Altar", "1", "0"], ...}`` |
+| a list of text | ``Section(Texts, name, one=True)``, ``GameTexts`` for names | ``ClassNames``: ``["0", "BEGINNER", "JOURNEYMAN", ...]`` |
+| a list of numbers | ``Section(Figures, name, one=True)`` | ``AlchemyVialQTYreq``: ``[0, 100, 1000, 2500, ...]`` |
+| a map of text | ``Section(TextsByKey, name, one=True)`` | ``IDforCardBonus``: ``{"1": "+{_Base_HP", ...}`` |
+| a map of numbers | ``Section(FiguresByKey, name, one=True)`` | ``WorshipMapType`` |
+| a map of plain values and nested ones | ``Section(Document, name, one=True)``, read by a model of the layer below | an item's definition |
+| one plain value | ``Section(Single, name, one=True)`` | ``get_platformName``: ``"HTML5"`` |
 
 A list whose entries mean different things (``HolesInfo``, ``NinjaInfo``: each entry its own list) has the
-shape of rows; it is read entry by entry (``Entries``, ``Section(..., entry=n)``), which only the game's
+shape of rows; it is read entry by entry (``Section(..., entries=(n, m))``, ``Section(..., entry=n)``), which only the game's
 code can say. A section no kind fits -- a list mixing plain values with rows -- is refused with its shape.
 """
 
@@ -32,6 +32,11 @@ from idleonwikibot.overrides.constants import bot_parameter
 DEPTH = bot_parameter(3, why="deep enough to tell rows, groups and rows of rows apart")
 
 
+
+#: Each shape's option on `Section`, written after its model and name.
+OPTION_OF = {"Section": "", "GroupedSection": ", grouped=True", "KeyedSection": ", keyed=True", "Value": ", one=True"}
+
+
 @dataclass(frozen=True)
 class Fit:
     """The declaration that reads a section: its kind and the model its rows become."""
@@ -40,8 +45,8 @@ class Fit:
     model: str
 
     def declaration(self, name: str) -> str:
-        """The declaration as a repository writes it: ``Section(AtomInfoRow, "AtomInfo")``."""
-        return f'{self.kind}({self.model}, "{name}")'
+        """The declaration as a repository writes it: ``Section(AtomInfoRow, "AtomInfo")``, the shape's option after."""
+        return f'Section({self.model}, "{name}"{OPTION_OF[self.kind]})'
 
 
 def _leaf(value: Json) -> str | None:

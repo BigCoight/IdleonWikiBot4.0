@@ -7,8 +7,8 @@ from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette import (
     GamingPalette,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts import (
     ONLY as PALETTE_RULE,
 )

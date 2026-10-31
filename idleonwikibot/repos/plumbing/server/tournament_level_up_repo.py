@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models.plumbing.server.server_documents import TournamentReading
 from idleonwikibot.models.plumbing.server.tournament_level_up import TournamentLevelUp
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import (
     TOURNAMENT,
     add_offers,
@@ -23,7 +23,7 @@ class TournamentLevelUpRepo(Repository[TournamentLevelUp]):
     """
 
     sections = ("CompanionDB",)
-    reading = Value(TournamentReading, TOURNAMENT)
+    reading = Section(TournamentReading, TOURNAMENT, one=True)
     place = Place("Server")
 
     def build(self) -> None:

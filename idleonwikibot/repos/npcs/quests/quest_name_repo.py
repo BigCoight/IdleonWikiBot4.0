@@ -8,8 +8,8 @@ from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 TITLE = section_column(0)
 NPC = section_column(1)
@@ -38,8 +38,8 @@ class QuestNameRepo(Repository[QuestName]):
     """
 
     infos = Section(Texts, "SceneNPCquestInfo")
-    quest_order = Value(Texts, "SceneNPCquestOrder")
-    reclaim = Value(Texts, "QuestsToRECLAIM")
+    quest_order = Section(Texts, "SceneNPCquestOrder", one=True)
+    reclaim = Section(Texts, "QuestsToRECLAIM", one=True)
     columns_from = "SceneNPCquestInfo"
     place = Place("Quests")
 

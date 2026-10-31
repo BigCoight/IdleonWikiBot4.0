@@ -13,8 +13,8 @@ from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_6.sneaking.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The column of ``NinjaUpg`` naming the row whose first level opens this one.
 NEEDS_COLUMN = section_column(9)

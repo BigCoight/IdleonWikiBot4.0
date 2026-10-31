@@ -18,9 +18,9 @@ from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
+from idleonwikibot.repos._core.section import Section
 
 SECTION = "LegendTalents"
 

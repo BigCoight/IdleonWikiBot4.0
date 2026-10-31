@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.stamps.stamp_description import StampDescription
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import stamp_books
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class StampDescriptionRepo(Repository[StampDescription]):

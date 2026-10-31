@@ -13,8 +13,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.post_office.post_office_box_cap import PostOfficeBoxCap
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_2.post_office.post_office_box_upgrade_repo import (
     MAX_LEVEL_COLUMN,
     PostOfficeBoxUpgradeRepo,

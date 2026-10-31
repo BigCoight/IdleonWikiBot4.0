@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of, whole_of
 from idleonwikibot.models.world_6.sneaking.sneaking_twin import SneakingTwin
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The `NinjaInfo` entries holding one value per character slot.
 UNTIE_BAR_X_OFFSET, START_FLOOR, UNTIE_REQUIRED = section_indexes(
@@ -22,7 +22,7 @@ class SneakingTwinRepo(Repository[SneakingTwin]):
     there are. A slot a shorter entry does not reach is reported and left out.
     """
 
-    twin_lists = Entries(Texts, "NinjaInfo", START_FLOOR, UNTIE_REQUIRED, UNTIE_BAR_X_OFFSET)
+    twin_lists = Section(Texts, "NinjaInfo", entries=(START_FLOOR, UNTIE_REQUIRED, UNTIE_BAR_X_OFFSET))
     place = Place("Sneaking")
 
     def build(self) -> None:

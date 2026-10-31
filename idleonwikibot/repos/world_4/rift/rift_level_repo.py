@@ -12,9 +12,9 @@ from idleonwikibot.models.world_4.rift.rift_level import RiftBonusDetail, RiftLe
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_4.rift.rift_bonus_repo import RiftBonusRepo
 
 MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"

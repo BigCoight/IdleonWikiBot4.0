@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.general.maps.map_name import MapName
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The internal name the game pads unused map slots with. It is not in
 #: `overrides/layout/placeholders.toml`: a single letter is too easy a match to put in
@@ -25,8 +25,8 @@ class MapNameRepo(Repository[MapName]):
     This stays the place to come with a map's internal name and nothing else.
     """
 
-    internal_names = Value(Texts, "MapName")
-    display_names = Value(Texts, "MapDispName")
+    internal_names = Section(Texts, "MapName", one=True)
+    display_names = Section(Texts, "MapDispName", one=True)
     place = Place("Maps")
     ts_keyed = True
 

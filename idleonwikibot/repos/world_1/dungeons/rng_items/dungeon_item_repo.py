@@ -7,8 +7,8 @@ from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.models.world_1.dungeons.rng_items.dungeon_item import DungeonItem
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 
 #: The row stores rarity as an index into this.
@@ -33,8 +33,8 @@ class DungeonItemRepo(Repository[DungeonItem]):
     carried by name, taken from `AchievementRepo` so the two cannot disagree.
     """
 
-    item_rows = KeyedSection(Texts, "DungItems")
-    unlocks = Value(Figures, "UnlockinRNGitems")
+    item_rows = Section(Texts, "DungItems", keyed=True)
+    unlocks = Section(Figures, "UnlockinRNGitems", one=True)
     columns_from = "DungItems"
     place = Place("Dungeons", "RNG Items")
 

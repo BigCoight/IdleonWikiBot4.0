@@ -7,8 +7,8 @@ from idleonwikibot.models.plumbing.server.tournament_shop_history import (
     TournamentShopHistory,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import companion_ids
 
 #: The section the server pass writes the recorded days as.

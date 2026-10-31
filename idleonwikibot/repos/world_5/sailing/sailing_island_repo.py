@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import FigureRows, Figures, Texts, 
 from idleonwikibot.models.world_5.sailing.sailing_island import SailingIsland
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which columns of `IslandInfobox` hold the island's artifact count and its
 #: centre on the Sailing screen.

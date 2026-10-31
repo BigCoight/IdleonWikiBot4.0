@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.rift.rift_bonus import RiftBonus
 from idleonwikibot.overrides.constants.world_4.rift import STRIDE
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which of the section's seven lists holds the bonuses, and how many values
 #: each one takes. The game itself divides the list's length by this.
@@ -26,7 +26,7 @@ class RiftBonusRepo(Repository[RiftBonus]):
     """
 
     sections = ("RiftStuff",)
-    bonus_values = OptionalValue(Texts, "RiftStuff", entry=BONUSES)
+    bonus_values = Section(Texts, "RiftStuff", entry=BONUSES, one=True, optional=True)
     place = Place("Rift")
 
     def build(self) -> None:

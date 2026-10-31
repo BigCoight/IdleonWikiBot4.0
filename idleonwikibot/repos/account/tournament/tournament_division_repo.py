@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.tournament.tournament_division import TournamentDivision
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The ``TournyStuff`` row naming the divisions, lowest first.
 NAMES = section_column(13)
@@ -25,7 +25,7 @@ class TournamentDivisionRepo(Repository[TournamentDivision]):
     (``getTournamentDivReqs``).
     """
 
-    names = Value(Texts, "TournyStuff", entry=NAMES)
+    names = Section(Texts, "TournyStuff", entry=NAMES, one=True)
     place = Place("Tournament")
 
     def build(self) -> None:

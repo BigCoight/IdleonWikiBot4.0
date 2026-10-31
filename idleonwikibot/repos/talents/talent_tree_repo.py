@@ -7,8 +7,8 @@ from idleonwikibot.models._core.types import shipped
 from idleonwikibot.models.talents.talent_tree import TalentTree
 from idleonwikibot.overrides.constants.talents import PER_CLASS, PER_SPECIAL, SPECIAL_TABS
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 
 #: How many talents a class tab shows, and how many a special tab shows. Both
@@ -36,8 +36,8 @@ class TalentTreeRepo(Repository[TalentTree]):
     another tab are the price, and they are the reason this held ids before.
     """
 
-    talent_order = Value(Figures, "TalentOrder")
-    class_names = Value(GameTexts, "ClassNames")
+    talent_order = Section(Figures, "TalentOrder", one=True)
+    class_names = Section(GameTexts, "ClassNames", one=True)
     columns_from = "TalentOrder"
     place = Place("Talents")
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Wholes
 from idleonwikibot.models.world_2.alchemy.alchemy_vial_level import AlchemyVialLevel
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class AlchemyVialLevelRepo(Repository[AlchemyVialLevel]):
@@ -16,7 +16,7 @@ class AlchemyVialLevelRepo(Repository[AlchemyVialLevel]):
     ``AlchemyVialQTYreq[level]`` with the vial's current level.
     """
 
-    levels = Value(Wholes, "AlchemyVialQTYreq")
+    levels = Section(Wholes, "AlchemyVialQTYreq", one=True)
     place = Place("Alchemy")
 
     def build(self) -> None:

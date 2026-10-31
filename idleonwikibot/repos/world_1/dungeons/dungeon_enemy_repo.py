@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Figures
 from idleonwikibot.models.world_1.dungeons.dungeon_enemy import DungeonEnemy
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class DungeonEnemyRepo(Repository[DungeonEnemy]):
@@ -18,7 +18,7 @@ class DungeonEnemyRepo(Repository[DungeonEnemy]):
     `overrides/names/port_map.toml` and evidenced by the shared `DungMobs` section.
     """
 
-    mobs = KeyedSection(Figures, "DungMobs")
+    mobs = Section(Figures, "DungMobs", keyed=True)
     place = Place("Dungeons")
     names_from = NameSource.MONSTER
 

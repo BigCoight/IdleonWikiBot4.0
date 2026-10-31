@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.world_4.laboratory.lab_bonus import LabBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: A lab bonus row is this wide. `NinjaInfo` holds rows of many widths, and this
 #: is the first half of what tells a lab bonus from the rest of them.

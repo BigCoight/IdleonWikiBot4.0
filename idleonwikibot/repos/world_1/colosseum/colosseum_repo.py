@@ -6,9 +6,9 @@ from idleonwikibot.models._core.group import Group
 from idleonwikibot.models._core.plain_values import Figures, TextRows
 from idleonwikibot.models.world_1.colosseum.colosseum import Colosseum, ColosseumEnemy
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ColosseumRepo(Repository[Colosseum]):
@@ -21,7 +21,7 @@ class ColosseumRepo(Repository[Colosseum]):
     """
 
     info = Section(Figures, "ColosseumInfo")
-    waves = GroupedSection(TextRows, "ColosseumWaves")
+    waves = Section(TextRows, "ColosseumWaves", grouped=True)
     columns_from = "ColosseumInfo"
     place = Place("Colosseum")
 

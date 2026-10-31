@@ -8,8 +8,8 @@ from idleonwikibot.models.world_4.breeding.pet_arena.breeding_arena_bonus import
     BreedingArenaBonus,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding the round each bonus unlocks at, by rank.
@@ -32,7 +32,7 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
     every bonus in the Arena.
     """
 
-    descriptions = Value(Texts, "LabMainBonusDESC")
+    descriptions = Section(Texts, "LabMainBonusDESC", one=True)
     place = Place("Breeding", "Pet Arena")
     #: It reaches other repositories through the loader.
     source = "derived"

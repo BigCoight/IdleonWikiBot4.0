@@ -10,8 +10,8 @@ from idleonwikibot.models.plumbing.server.tournament_raid_loot import (
     TournamentRaidLootHistory,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_raid_repo import add_lineup, add_loot
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 
@@ -19,7 +19,7 @@ from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HIS
 def raid_days(days: list[TournamentDay], loot: bool) -> list[RaidDay]:
     """Every recorded day holding raid rewards (``loot``) or rosters; a day recorded before the raids
     were kept has none."""
-    found = []
+    found: list[RaidDay] = []
     for line in days:
         strings = line.rr if loot else line.rl
         if strings:

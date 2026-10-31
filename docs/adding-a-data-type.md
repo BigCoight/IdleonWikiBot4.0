@@ -41,7 +41,7 @@ python -m idleonwikibot new-repo JadeEmporiumUpgrade --section JadeUpg --area wo
 ```
 
 It reads the real section, names the declaration its shape fits (`Section`,
-`GroupedSection`, `KeyedSection` or `Value`: [sections.md](sections.md) lists every
+`Section` with its shape option (`grouped=True`, `keyed=True`, `one=True`): [sections.md](sections.md) lists every
 section with its kind, and `repos/_core/section_kinds.py` the shapes each kind
 accepts), and writes the model, the repository and a test: **one field per column or
 key of the first row, carrying that cell's actual value beside it as a comment**. A

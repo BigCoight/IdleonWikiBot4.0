@@ -11,8 +11,8 @@ from idleonwikibot.models.plumbing.game_lists.game_list_records import (
     MapElementRecord,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: How a map's pairs arrive from the container, and the two fields each carries.
 MAP_ELEMENT = "MbsMapElement"

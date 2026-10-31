@@ -5,10 +5,10 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.enemies.map_data import MapData
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
 
@@ -27,7 +27,7 @@ class MonsterMapRepo(Repository[MapData]):
     are not.
     """
 
-    targets = Value(Texts, "MapAFKtarget")
+    targets = Section(Texts, "MapAFKtarget", one=True)
     place = Place("Enemies", plumbing=True)
     names_from = NameSource.MONSTER
 

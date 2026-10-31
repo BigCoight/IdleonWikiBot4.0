@@ -5,10 +5,10 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.cards.card import Card
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import card_sets, is_placeholder
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class CardRepo(Repository[Card]):
@@ -29,7 +29,7 @@ class CardRepo(Repository[Card]):
     which namespace that subject is in comes from the game's own `Type`.
     """
 
-    card_groups = GroupedSection(Texts, "CardStuff")
+    card_groups = Section(Texts, "CardStuff", grouped=True)
     place = Place("Cards")
     #: Keyed by the card's own id. The resolver reads `CardStuff` itself rather
     #: than reading this repository, which is what lets the naming go this way

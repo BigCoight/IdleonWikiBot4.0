@@ -31,13 +31,14 @@ from idleonwikibot.models.plumbing.assets.asset import Asset, split_family
 from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord, ResourceRecord
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, rows_of
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides import (
     bound_asset_families,
     sprite_sheets,
 )
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo

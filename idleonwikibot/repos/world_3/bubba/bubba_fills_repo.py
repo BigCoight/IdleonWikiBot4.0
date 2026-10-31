@@ -6,9 +6,9 @@ from idleonwikibot.facts.world_3.bubba.bubba_fills import BUBBA_FILLS
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.bubba.bubba_fills import BubbaFills
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The one row.
 ONLY = "bubba"
@@ -31,7 +31,7 @@ class BubbaFillsRepo(Repository[BubbaFills]):
     """
 
     sections = ("Spelunky",)
-    smoke_meat = OptionalValue(Texts, "Spelunky", entry=SMOKE_MEAT)
+    smoke_meat = Section(Texts, "Spelunky", entry=SMOKE_MEAT, one=True, optional=True)
     columns_from = "_customblocks"
     place = Place("Bubba", plumbing=True)
 

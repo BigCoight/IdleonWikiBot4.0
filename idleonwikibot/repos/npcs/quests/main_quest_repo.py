@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.types import despace
 from idleonwikibot.models.npcs.quests.quest_meta import MainQuestLine
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class MainQuestRepo(Repository[MainQuestLine]):
@@ -18,7 +18,7 @@ class MainQuestRepo(Repository[MainQuestLine]):
 
     # A table a later patch added is empty in an earlier build, not a fault in it. `NpcRepo` reads this
     # one for two flags on a quest, so refusing would cost every NPC of every capture older than the table.
-    lines = KeyedSection(MainQuestLine, "MainQuests", optional=True, position="npc")
+    lines = Section(MainQuestLine, "MainQuests", optional=True, position="npc", keyed=True)
     place = Place("Quests")
 
     def build(self) -> None:

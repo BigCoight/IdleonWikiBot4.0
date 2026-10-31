@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import FiguresByKey, Texts
 from idleonwikibot.models.world_3.worship.worship import WorshipTotem
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -30,7 +30,7 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
     """
 
     bases = Section(Texts, "WorshipBASEinfos")
-    map_types = Value(FiguresByKey, "WorshipMapType")
+    map_types = Section(FiguresByKey, "WorshipMapType", one=True)
     columns_from = "WorshipBASEinfos"
     place = Place("Worship")
 

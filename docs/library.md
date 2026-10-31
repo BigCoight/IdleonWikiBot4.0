@@ -163,13 +163,13 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `RowSection` (`repos._core.declared_sections`): A declared section of rows, as the default build reads it: its rows by position or key
 - class `DeclaredSection` (`repos._core.declared_sections`): What every declared section holds: its model, the section's name and the entry the rows sit in
 - class `PositionalSection` (`repos._core.declared_sections`): A declared section of rows by position, read once per repository: a kind says how in ``_rows``
-- class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
+- class `SectionRows` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
 - class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
 - class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays
 - class `Value` (`repos._core.declared_sections`): The whole section, or its entry, as one ``M``
 - class `OptionalValue` (`repos._core.declared_sections`): As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it
 - class `Entries` (`repos._core.declared_sections`): Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose section stops short of one (the repository reports it in its own words)
-- `rows_of` (`repos._core.declared_sections`): ``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several repositories share (each still lists the section it reads)
+- `rows_of` (`repos._core.declared_sections`): ``name``'s rows read into ``model``, as a declared :class:`SectionRows` reads them, for a helper several repositories share (each still lists the section it reads)
 - `groups_of` (`repos._core.declared_sections`): ``name``'s groups of rows read into ``model``, as a declared :class:`GroupedSection` reads them, for a check outside the repositories
 - `keyed_rows_of` (`repos._core.declared_sections`): A map section's entries read into ``model``, as a declared :class:`KeyedSection` reads them, for a repository that reads every section of a prefix (``ItemDefinitions1`` on)
 - `value_of` (`repos._core.declared_sections`): ``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads sections named in data rather than declared (each still lists the sections it reads)

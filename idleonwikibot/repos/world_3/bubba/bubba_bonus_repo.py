@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_3.bubba.bubba_bonus import BubbaBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Spelunky` holding the bonuses, in step. The game's own logic
 #: annotates the second `Bubbastuff`.
@@ -29,8 +29,8 @@ class BubbaBonusRepo(Repository[BubbaBonus]):
     """
 
     sections = ("Spelunky",)
-    texts = OptionalValue(Texts, "Spelunky", entry=TEXTS)
-    per_level_texts = OptionalValue(Texts, "Spelunky", entry=PER_LEVEL)
+    texts = Section(Texts, "Spelunky", entry=TEXTS, one=True, optional=True)
+    per_level_texts = Section(Texts, "Spelunky", entry=PER_LEVEL, one=True, optional=True)
     place = Place("Bubba")
 
     def build(self) -> None:

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.sushi import Sushi
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The six rows of `Research` that describe the sushi between them. Named in
 #: `overrides/names/section_indexes/`; two of the six on content alone.

@@ -8,9 +8,9 @@ from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import (
     CosmoUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The first of the `HolesInfo` entries holding each group's enhance caps
 #: (``EnhanceMaxLV``: ``HolesInfo[56 + group][index]``).
@@ -34,7 +34,7 @@ class CosmoUpgradeRepo(Repository[CosmoUpgrade]):
     position; one the list does not reach has none.
     """
 
-    cosmo_groups = GroupedSection(Texts, "CosmoUpgrades")
+    cosmo_groups = Section(Texts, "CosmoUpgrades", grouped=True)
     holes = Section(Texts, "HolesInfo")
     columns_from = "CosmoUpgrades"
     place = Place("The Caverns", "Cosmo Upgrades")

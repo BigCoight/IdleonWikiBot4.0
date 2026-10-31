@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_1.dungeons.dungeon_enhancement import DungeonEnhancement
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class DungeonEnhancementRepo(Repository[DungeonEnhancement]):
@@ -15,7 +15,7 @@ class DungeonEnhancementRepo(Repository[DungeonEnhancement]):
     tier is kept on the row and the key carries it too.
     """
 
-    tiers = GroupedSection(DungeonEnhancement, "DungEnhanceINFO", group="tier")
+    tiers = Section(DungeonEnhancement, "DungEnhanceINFO", group="tier", grouped=True)
     place = Place("Dungeons")
 
     def build(self) -> None:

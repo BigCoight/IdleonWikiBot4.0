@@ -8,9 +8,9 @@ from idleonwikibot.models.overrides.tables.hole_tables import HoleTablesFile
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 from idleonwikibot.models.world_5.the_caverns.the_harp.harp import HarpNote
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: A note's picture, which the harp draws by the note's number.
 NOTE_PICTURE = re.compile(r"assets/data/HoleHarpNote(\d+)\.png")

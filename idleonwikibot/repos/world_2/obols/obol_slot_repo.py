@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models.world_2.obols.obol_slot import ObolSlot
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `ObolXYcoords` that are slots: a character's, then the
 #: family's. Entries 2 and 3 are drawn items the level check does not read.
@@ -18,7 +18,7 @@ TABS = (PERSONAL, FAMILY)
 class ObolSlotRepo(Repository[ObolSlot]):
     """`ObolXYcoords[0]` and `[1]`, keyed `tab:index`."""
 
-    slots = GroupedSection(ObolSlot, "ObolXYcoords", position="index", group="tab")
+    slots = Section(ObolSlot, "ObolXYcoords", position="index", group="tab", grouped=True)
     place = Place("Obols")
 
     def build(self) -> None:

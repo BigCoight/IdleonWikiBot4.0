@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.items.storage_order import StorageOrder
 from idleonwikibot.overrides.constants.items import ORDERED_GROUPS
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which groups of ``PlayerCapacities`` hold orderings. The section has three:
 #: 0 is the inventory bags, 1 the storage chests, and 2 is the material-bag
@@ -24,7 +24,7 @@ class StorageOrderRepo(Repository[StorageOrder]):
     that grants the bag, and the key is that item's internal name.
     """
 
-    capacity_groups = GroupedSection(Texts, "PlayerCapacities")
+    capacity_groups = Section(Texts, "PlayerCapacities", grouped=True)
     place = Place("Items", plumbing=True)
     ts_keyed = True
     names_from = NameSource.ITEM

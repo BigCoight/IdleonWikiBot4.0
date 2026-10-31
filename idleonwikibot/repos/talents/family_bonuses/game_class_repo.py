@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Figures, Texts, values_of
 from idleonwikibot.models.talents.family_bonuses.game_class import GameClass
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The game's word for "no choice here", in the promotion table.
 NONE = "Na"
@@ -45,8 +45,8 @@ class GameClassRepo(Repository[GameClass]):
     family_rows = Section(Texts, "ClassFamilyBonuses")
     account_rows = Section(Texts, "ClassAccountBonus")
     promotion_rows = Section(Texts, "ClassPromotionChoices")
-    class_names = Value(Texts, "ClassNames")
-    display_order = Value(Figures, "ClassFamilyBonusDISPorder")
+    class_names = Section(Texts, "ClassNames", one=True)
+    display_order = Section(Figures, "ClassFamilyBonusDISPorder", one=True)
     columns_from = "ClassFamilyBonuses"
     place = Place("Family Bonuses")
 

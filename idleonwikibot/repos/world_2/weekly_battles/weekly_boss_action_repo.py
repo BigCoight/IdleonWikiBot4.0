@@ -7,8 +7,8 @@ from idleonwikibot.models.world_2.weekly_battles.weekly_boss_action import (
     WeeklyBossAction,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class WeeklyBossActionRepo(Repository[WeeklyBossAction]):

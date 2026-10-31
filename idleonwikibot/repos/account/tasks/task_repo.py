@@ -8,8 +8,8 @@ from idleonwikibot.models._core.plain_values import Texts, maybe_number_of, numb
 from idleonwikibot.models.account.tasks.task import Task
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The five columns before the run of thresholds.
@@ -41,7 +41,7 @@ class TaskRepo(Repository[Task]):
     grouping is the only thing that says which set of tasks a row belongs to.
     """
 
-    task_groups = GroupedSection(Texts, "TaskDescriptions")
+    task_groups = Section(Texts, "TaskDescriptions", grouped=True)
     place = Place("Tasks")
 
     def build(self) -> None:

@@ -5,10 +5,10 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import curves_from_fills
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
     SushiUpgradeFillsRepo,
 )
@@ -45,7 +45,7 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
                 f"SushiUPG holds {len(rows)} upgrade(s) and Research"
                 f"[{UPGRADE_ORDER}] orders {len(order)}"
             )
-        places = {}
+        places: dict[int, int] = {}
         for position, which in enumerate(order):
             try:
                 places[int(which)] = position

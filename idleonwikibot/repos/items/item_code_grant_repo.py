@@ -28,9 +28,9 @@ from typing import Any
 from idleonwikibot.models._core.plain_values import Record
 from idleonwikibot.models.items.item_code_grant import ItemCodeGrant, ItemCodeGrants
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 #: A family member: the prefix followed by nothing but digits. A suffix carrying

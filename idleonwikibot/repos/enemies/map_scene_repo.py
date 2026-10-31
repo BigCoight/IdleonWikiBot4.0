@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Plain, PlainRows, Texts, val
 from idleonwikibot.models.enemies.map_scene import MapScene, MapTransition
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The game's blanks. `_` marks an empty slot and `Na` a map with no nodes.
 BLANK, NO_NODES = "_", "Na"
@@ -38,7 +38,7 @@ class MapSceneRepo(Repository[MapScene]):
         "SceneNPCnodes",
     )
     columns_from = "MapMainNPC"
-    main_npcs = Value(Texts, "MapMainNPC")
+    main_npcs = Section(Texts, "MapMainNPC", one=True)
     side_rows = Section(Texts, "MapAFKtargetSide")
     transition_rows = Section(PlainRows, "SceneTransitions")
     node_rows = Section(Texts, "SceneNPCnodes")

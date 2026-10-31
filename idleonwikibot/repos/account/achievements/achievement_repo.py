@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Figures, Texts, Wholes, numb
 from idleonwikibot.models.account.achievements.achievement import Achievement
 from idleonwikibot.overrides.constants.account.achievements import PER_WORLD
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place, world_names
+from idleonwikibot.repos._core.section import Section
 
 #: Achievements come in fixed blocks, one per world, in world order.
 
@@ -24,7 +24,7 @@ class AchievementRepo(Repository[Achievement]):
     """
 
     achievements = Section(Texts, "RegAchieves")
-    steam_numbers = Value(Wholes, "AchSteam2Reg")
+    steam_numbers = Section(Wholes, "AchSteam2Reg", one=True)
     ball_bonuses = Section(Figures, "AchBallzBonuses")
     orderings = Section(Wholes, "AchieveOrderingz")
     columns_from = "RegAchieves"

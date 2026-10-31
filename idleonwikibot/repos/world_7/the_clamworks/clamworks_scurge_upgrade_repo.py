@@ -12,8 +12,8 @@ from idleonwikibot.models.world_7.the_clamworks.clamworks_scurge_upgrade import 
 )
 from idleonwikibot.overrides.constants import bot_parameter, pending, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_upgrade_repo import (
     DESCRIPTIONS,
     PER_LEVEL,

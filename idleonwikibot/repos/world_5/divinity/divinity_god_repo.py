@@ -9,8 +9,8 @@ from idleonwikibot.facts.world_5.divinity.divinity_blessings import DIVINITY_BLE
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class DivinityGodRepo(Repository[DivinityGod]):

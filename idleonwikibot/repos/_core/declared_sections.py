@@ -13,7 +13,7 @@ attribute reads the section once per repository: a row that does not fit its mod
 (``<Section> row <i>: <error>``) and is left out, as a malformed row always was; a section that is
 not the shape declared (a map where rows are declared) refuses loudly.
 
-- :class:`Section`: rows by position (``dict[int, M]``), each a list (:meth:`Model.from_row`) or a
+- :class:`SectionRows` (`Section`, :mod:`~idleonwikibot.repos._core.section`): rows by position (``dict[int, M]``), each a list (:meth:`Model.from_row`) or a
   map (:meth:`Model.from_entry`).
 - :class:`GroupedSection`: a list of groups of rows (``list[Group[M]]``), read row by row; a row that
   does not fit is ``<Section>[<group>] row <i>: <error>`` and its group stays.
@@ -23,7 +23,7 @@ not the shape declared (a map where rows are declared) refuses loudly.
 counted from ``start``; ``group="tier"`` puts a grouped row's group position into that field.
 - :class:`Entries`: several entries of a ragged section, in the order named, or ``None`` where the
   section stops short of one.
-- :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`Section` reads them;
+- :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`SectionRows` reads them;
   :func:`keyed_rows_of` the same for a map section; :func:`value_of` a section whole, by a name held in data; :func:`entry_of` one entry, for a base class;
   :func:`groups_of` a grouped section's groups.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
@@ -162,7 +162,7 @@ class PositionalSection[M: Model](DeclaredSection[M]):
         raise NotImplementedError
 
 
-class Section[M: Model](PositionalSection[M]):
+class SectionRows[M: Model](PositionalSection[M]):
     """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
 
     Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
@@ -363,9 +363,9 @@ class _Build:
 
 
 def rows_of[M: Model](version: Version, model: type[M], name: str) -> dict[int, M]:
-    """``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several
+    """``name``'s rows read into ``model``, as a declared :class:`SectionRows` reads them, for a helper several
     repositories share (each still lists the section it reads)."""
-    return Section(model, name).__get__(_Build(version), _Build)
+    return SectionRows(model, name).__get__(_Build(version), _Build)
 
 
 def groups_of[M: Model](version: Version, model: type[M], name: str) -> list[Group[M]]:

@@ -9,9 +9,9 @@ from idleonwikibot.models.world_1.star_signs.star_chart_constellation import (
     StarChartConstellation,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: A padding row: every column is the game's blank.
 BLANK = "_"

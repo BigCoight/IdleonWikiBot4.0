@@ -6,8 +6,8 @@ from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_5.divinity.divinity_rules import DIVINITY_RULES
 from idleonwikibot.models.world_5.divinity.divinity_style import DivinityStyle
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 LEVEL = "StyleLvReq"
 

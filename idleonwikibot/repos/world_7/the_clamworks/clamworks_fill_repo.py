@@ -27,11 +27,11 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.the_clamworks.clamworks_fill import ClamworksFill
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos._core.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos._core.section import Section
 
 SECTION = "Spelunky"
 

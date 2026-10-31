@@ -10,12 +10,12 @@ from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.overrides.names.arcade_buckets import ArcadeBucketsFile
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.override_joins import JoinOverride
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.repository_rows import row_key
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos._core.version import Version
 
 
@@ -40,7 +40,7 @@ class NamedBucket(Model):
 
 
 class PrizeRepo(Repository[Prize]):
-    tiers = GroupedSection(Prize, "ArcadeRewardPossibilities", group="tier")
+    tiers = Section(Prize, "ArcadeRewardPossibilities", group="tier", grouped=True)
     place = Place("Arcade")
     row_key = "{tier}:{id}"
 

@@ -8,9 +8,9 @@ from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEG
 from idleonwikibot.models.account.pets.companion import Companion
 from idleonwikibot.models.account.pets.companion_pool import CompanionPool
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.pets.companion_bundle_repo import CompanionBundleRepo
 from idleonwikibot.repos.account.pets.companion_odds_facts import CompanionOddsFacts
 from idleonwikibot.repos.account.pets.companion_pool_repo import CompanionPoolRepo

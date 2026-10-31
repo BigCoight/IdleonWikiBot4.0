@@ -6,8 +6,8 @@ from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_upgrade i
     JadeEmporiumUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):

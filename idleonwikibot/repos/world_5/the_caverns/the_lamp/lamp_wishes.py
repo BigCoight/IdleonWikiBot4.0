@@ -9,8 +9,8 @@ from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import LampWish
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Answered
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The marks a wish's words are filled at, in the order the game's ``LampBonuses`` answers them.
 MARKS = "{}~#$"

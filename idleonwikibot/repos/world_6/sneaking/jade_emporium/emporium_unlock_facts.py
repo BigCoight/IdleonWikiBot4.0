@@ -12,8 +12,8 @@ from idleonwikibot.models.world_6.sneaking.jade_emporium.emporium_unlock import 
     EmporiumUnlock,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section a lab bonus row is read from; its first column is the bonus's index in the lab.
 NINJA_INFO = "NinjaInfo"

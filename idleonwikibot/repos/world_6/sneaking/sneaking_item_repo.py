@@ -13,8 +13,8 @@ from idleonwikibot.models.world_6.sneaking.sneaking_item import (
     SneakingItem,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entry holding each gemstone's bonus text, in gemstone order.
@@ -39,7 +39,7 @@ class SneakingItemRepo(Repository[SneakingItem]):
     another kind's columns produces a row that validates and is wrong.
     """
 
-    equipment = KeyedSection(Texts, "NjEQ")
+    equipment = Section(Texts, "NjEQ", keyed=True)
     columns_from = "NjEQ"
     place = Place("Sneaking")
 

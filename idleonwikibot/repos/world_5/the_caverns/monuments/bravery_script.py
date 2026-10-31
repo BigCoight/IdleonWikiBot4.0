@@ -10,9 +10,9 @@ from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
 )
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_overflow_name_facts import (
     BraveryOverflowNameFacts,
 )
@@ -31,7 +31,7 @@ class BraveryEnemyRepo(Repository[BraveryEnemy]):
 class BraveryScriptRepo(Repository[BraveryScript]):
     """The story in one row, ``bravery``: a foe past the game's names named by `BraveryOverflowNameFacts`."""
 
-    endings = Entries(GameTexts, "HolesInfo", DEFEAT, FLED)
+    endings = Section(GameTexts, "HolesInfo", entries=(DEFEAT, FLED))
     place = Place("The Caverns", "Monuments")
 
     foes: BraveryEnemyRepo

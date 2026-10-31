@@ -12,15 +12,8 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.plain_values import Numbers, Texts
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import (
-    Entries,
-    GroupedSection,
-    KeyedSection,
-    OptionalValue,
-    Section,
-    Value,
-    rows_of,
-)
+from idleonwikibot.repos._core.declared_sections import rows_of
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos._core.version import Version
 
 
@@ -49,7 +42,7 @@ class _Tiered(Model):
 
 
 class _Tiers(Repository[_Tiered]):
-    tiers = GroupedSection(_Tiered, "Tiers", position="index", start=1, group="tier")
+    tiers = Section(_Tiered, "Tiers", position="index", start=1, group="tier", grouped=True)
 
     def build(self) -> None:
         for group in self.tiers:
@@ -59,13 +52,13 @@ class _Tiers(Repository[_Tiered]):
 
 class _Upgrades(Repository[_Upgrade]):
     upgrades = Section(_Upgrade, "Upgrades")
-    order = Value(Numbers, "Ragged", entry=1)
-    classes = Value(Texts, "ClassNames")
-    named = KeyedSection(_Named, "Named", optional=True)
-    later = OptionalValue(Texts, "Later")
-    unshipped = OptionalValue(Texts, "Ragged", entry=5)
-    pair = Entries(Numbers, "Ragged", 1, 0)
-    short = Entries(Numbers, "Ragged", 0, 5)
+    order = Section(Numbers, "Ragged", entry=1, one=True)
+    classes = Section(Texts, "ClassNames", one=True)
+    named = Section(_Named, "Named", optional=True, keyed=True)
+    later = Section(Texts, "Later", one=True, optional=True)
+    unshipped = Section(Texts, "Ragged", entry=5, one=True, optional=True)
+    pair = Section(Numbers, "Ragged", entries=(1, 0))
+    short = Section(Numbers, "Ragged", entries=(0, 5))
 
     def build(self) -> None:
         for index, row in self.upgrades.items():

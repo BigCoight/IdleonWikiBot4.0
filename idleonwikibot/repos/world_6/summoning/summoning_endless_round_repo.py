@@ -7,10 +7,10 @@ from idleonwikibot.models.world_6.summoning.summoning_endless_round import (
     SummoningEndlessRound,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.entries import in_step
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `SummonEnemies` read at the round, and the one read at the
 #: modifier.
@@ -34,7 +34,7 @@ class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):
     """
 
     sections = ("SummonEnemies",)
-    modifier_texts = Value(Texts, "SummonEnemies", entry=MODIFIERS)
+    modifier_texts = Section(Texts, "SummonEnemies", entry=MODIFIERS, one=True)
     place = Place("Summoning")
 
     def build(self) -> None:

@@ -8,8 +8,8 @@ from idleonwikibot.models.world_2.post_office.post_office_upgrade import PostOff
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_2.post_office import UPGRADES
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 KEY_OFFSET = section_column(16)
 INVESTMENT_OFFSET = section_column(12)

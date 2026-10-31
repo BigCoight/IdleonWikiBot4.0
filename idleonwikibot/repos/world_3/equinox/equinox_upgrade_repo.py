@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.facts.world_3.equinox.equinox_upgrade_max import EQUINOX_UPGRADE_MAX
 from idleonwikibot.models.world_3.equinox.equinox_upgrade import EquinoxUpgrade
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class EquinoxUpgradeRepo(Repository[EquinoxUpgrade]):

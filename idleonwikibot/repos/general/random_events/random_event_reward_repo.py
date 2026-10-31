@@ -7,8 +7,8 @@ from idleonwikibot.models.general.random_events.random_event_reward import (
     RandomEventReward,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry naming each event's boss, by its name in
@@ -27,7 +27,7 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
     """
 
     randolist: RandoListRepo
-    odds_of = Value(FiguresByKey, "RandoMap")
+    odds_of = Section(FiguresByKey, "RandoMap", one=True)
     place = Place("Random Events")
 
     def build(self) -> None:

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_4.rift.rift_task import RiftTask
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which of the section's seven lists each part of a task lives in.
 DESCRIPTION, ORDER, REQUIREMENT = section_indexes(
@@ -27,9 +27,9 @@ class RiftTaskRepo(Repository[RiftTask]):
     """
 
     sections = ("RiftStuff",)
-    description_texts = OptionalValue(Texts, "RiftStuff", entry=DESCRIPTION)
-    order_values = OptionalValue(Texts, "RiftStuff", entry=ORDER)
-    requirement_values = OptionalValue(Texts, "RiftStuff", entry=REQUIREMENT)
+    description_texts = Section(Texts, "RiftStuff", entry=DESCRIPTION, one=True, optional=True)
+    order_values = Section(Texts, "RiftStuff", entry=ORDER, one=True, optional=True)
+    requirement_values = Section(Texts, "RiftStuff", entry=REQUIREMENT, one=True, optional=True)
     place = Place("Rift")
 
     def build(self) -> None:

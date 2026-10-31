@@ -16,10 +16,11 @@ from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined, Join
 from idleonwikibot.repos._core.declared import Priced
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Reads, entry_of
+from idleonwikibot.repos._core.declared_sections import Reads, entry_of
 from idleonwikibot.repos._core.membership import Always, Lacking, Membership
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
 )
@@ -59,8 +60,8 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
     """``HoleFountUPG``'s three lists, one per water, keyed ``water:index``: every rule indexes an upgrade by both
     (its level is ``Holes[31][g][i]``), and names repeat across the waters."""
 
-    upgrades = GroupedSection(FountainUpgrade, "HoleFountUPG", position="index", group="group",
-                              joined={"can_marbleize": marbleizable, "currencies_from": currencies})
+    upgrades = Section(FountainUpgrade, "HoleFountUPG", position="index", group="group",
+                              joined={"can_marbleize": marbleizable, "currencies_from": currencies}, grouped=True)
     columns_from = "HoleFountUPG"
     place = Place("The Caverns", "Fountain")
     row_key = "{group}:{index}"

@@ -8,9 +8,9 @@ from idleonwikibot.models.world_4.tome_epilogue.tome_epilogue_bonus import (
 )
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import is_placeholder, section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Spelunky` holding the bonuses: the text, and the two numbers
 #: joined by `DELIMITER`. The game's own logic annotates both `LoreEpiBon`.
@@ -31,8 +31,8 @@ class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):
     """
 
     sections = ("Spelunky",)
-    bonus_texts = OptionalValue(Texts, "Spelunky", entry=TEXTS)
-    bonus_numbers = OptionalValue(Texts, "Spelunky", entry=NUMBERS)
+    bonus_texts = Section(Texts, "Spelunky", entry=TEXTS, one=True, optional=True)
+    bonus_numbers = Section(Texts, "Spelunky", entry=NUMBERS, one=True, optional=True)
     place = Place("Tome Epilogue")
 
     def build(self) -> None:

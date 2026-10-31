@@ -51,9 +51,9 @@ from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBooks,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.drop_tables import DropTableReads
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
 )
@@ -97,7 +97,7 @@ from idleonwikibot.repos.world_6.summoning.summoning_win_bonus_repo import (
 class TalentBookRepo(TalentBookSources, TalentBookCodeBooks, TalentBookLevels, DropTableReads, Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
-    talent_order = Value(Figures, "TalentOrder")
+    talent_order = Section(Figures, "TalentOrder", one=True)
     place = Place("Talent Book Library")
     facts_optional = True
 

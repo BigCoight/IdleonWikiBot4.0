@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_7.spelunking.discovery import SpelunkingDiscovery
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class SpelunkingDiscoveryRepo(Repository[SpelunkingDiscovery]):
@@ -16,7 +16,7 @@ class SpelunkingDiscoveryRepo(Repository[SpelunkingDiscovery]):
     rather than being left implicit in the export's ordering.
     """
 
-    tunnels = GroupedSection(SpelunkingDiscovery, "SpelunkRocks", group="tunnel")
+    tunnels = Section(SpelunkingDiscovery, "SpelunkRocks", group="tunnel", grouped=True)
     place = Place("Spelunking")
 
     def build(self) -> None:

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.bubba.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_3.bubba.bubba_fills_repo import BubbaFillsRepo
 
 
@@ -22,7 +22,7 @@ class BubbaUpgradeRepo(Repository[BubbaUpgrade]):
 
     def build(self) -> None:
         facts = self.fills.as_list
-        discounts = Membership.of(facts[0].discounts if facts else None)
+        discounts = Membership[int].of(facts[0].discounts if facts else None)
         for index, raw in self.upgrades.items():
             try:
                 row = BubbaUpgrade.from_row(

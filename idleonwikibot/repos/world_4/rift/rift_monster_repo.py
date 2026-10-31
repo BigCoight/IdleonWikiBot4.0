@@ -5,10 +5,10 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.world_4.rift.rift_monster import RiftMonster
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which of the section's seven lists hold the ladder. The game indexes both
 #: with the same number.
@@ -30,8 +30,8 @@ class RiftMonsterRepo(Repository[RiftMonster]):
     """
 
     sections = ("RiftStuff",)
-    monster_names = OptionalValue(Texts, "RiftStuff", entry=MONSTERS)
-    hue_values = OptionalValue(Texts, "RiftStuff", entry=HUES)
+    monster_names = Section(Texts, "RiftStuff", entry=MONSTERS, one=True, optional=True)
+    hue_values = Section(Texts, "RiftStuff", entry=HUES, one=True, optional=True)
     place = Place("Rift")
     names_from = NameSource.MONSTER
 

@@ -16,9 +16,9 @@ from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble import 
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Value
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Columns holding the four ingredient slots, and the columns holding how many
 #: of each. The two runs are not adjacent -- the game puts the description
@@ -94,8 +94,8 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
         "AlchemyVialQTYreq",
     )
     columns_from = "AlchemyDescription"
-    descriptions = GroupedSection(Texts, "AlchemyDescription")
-    vial_chances = Value(Texts, "AlchemyVialItemsPCT")
+    descriptions = Section(Texts, "AlchemyDescription", grouped=True)
+    vial_chances = Section(Texts, "AlchemyVialItemsPCT", one=True)
     place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:

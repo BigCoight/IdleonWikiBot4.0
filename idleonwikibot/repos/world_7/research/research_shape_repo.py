@@ -6,9 +6,9 @@ from idleonwikibot.facts.world_7.research.research_shape_text import RESEARCH_SH
 from idleonwikibot.models._core.plain_values import Texts, number_of, values_by_position
 from idleonwikibot.models.world_7.research.research_shape import ResearchShape
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Research` describing the shapes, in step. The game's own
 #: logic annotates `BONUSES` `Grid_Bonus`.

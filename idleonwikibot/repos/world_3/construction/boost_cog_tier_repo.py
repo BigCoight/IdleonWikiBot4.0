@@ -10,8 +10,8 @@ from idleonwikibot.models.world_3.construction.boost_cog_tier import (
     BoostCogTier,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 KEYS = "CogMapKeys"
 
@@ -19,7 +19,7 @@ KEYS = "CogMapKeys"
 class BoostCogTierRepo(Repository[BoostCogTier]):
     """One row per cog tier, keyed by the tier from 0, from the ``boost_cog_roll`` code fact."""
 
-    labels = Value(GameTextsByKey, KEYS)
+    labels = Section(GameTextsByKey, KEYS, one=True)
     place = Place("Construction")
 
     def build(self) -> None:

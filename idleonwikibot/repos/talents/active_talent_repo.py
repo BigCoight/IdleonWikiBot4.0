@@ -6,8 +6,8 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.plain_values import Record
 from idleonwikibot.models.talents.active_talent import ActiveTalent
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The game's field names, and what this project calls them. The four left as
 #: the game writes them are the ones nobody has worked out.
@@ -28,7 +28,7 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
     expression listing every punctuation character a move name might contain.
     """
 
-    moves = KeyedSection(Record, "scripts.CustomMaps")
+    moves = Section(Record, "scripts.CustomMaps", keyed=True)
     place = Place("Talents")
 
     def build(self) -> None:
