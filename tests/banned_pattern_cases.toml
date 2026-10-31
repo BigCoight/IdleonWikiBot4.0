@@ -78,7 +78,6 @@
 "core/bonuses/terms.py" = 1
 "core/bonuses/unread_rows.py" = 1
 "core/wiki/curves.py" = 1
-"models/_core/types.py" = 1
 
 ["js_round"]
 "subjects/talents/talent_book_library/talent_book_library.py" = 1
@@ -1010,7 +1009,6 @@
 "repos/account/minigames/arcane_crystal_step_facts.py" = 1
 "repos/enemies/drop_table_source_repo.py" = 1
 "repos/enemies/giant_monster_chance_repo.py" = 1
-"repos/events/event_box_fold.py" = 1
 "repos/world_1/dungeons/dungeon_party_drop_facts.py" = 1
 "repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py" = 1
 "repos/world_2/killroy/killroy_prime_facts.py" = 1

@@ -13,8 +13,9 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki import numbers
-from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure, whole_or_float
+from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure
 from idleonwikibot.core.wiki.values import reading
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: The range the changelog actually publishes, measured over every consecutive

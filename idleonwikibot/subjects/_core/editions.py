@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts

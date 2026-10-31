@@ -95,7 +95,6 @@ LAYER_BREAKS: dict[str, int] = {
     "models/account/friends/friend_bonus_era.py -> facts": 1,
     "models/events/event_pet_era.py -> facts": 1,
     "models/items/tables.py -> repos": 1,
-    "repos/events/event_box_fold.py -> core.wiki": 1,
     "repos/world_7/luminous_menagerie/menagerie_boost_repo.py -> core.wiki": 1,
     "repos/world_7/luminous_menagerie/menagerie_jelly_repo.py -> core.wiki": 1,
 }

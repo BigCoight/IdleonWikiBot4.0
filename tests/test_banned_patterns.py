@@ -41,8 +41,8 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "whole or float",
         r"int\((\w+)\) if \1\.is_integer\(\) else \1",
-        ("core/wiki/numbers.py",),
-        "a whole number as an int: `numbers.whole_or_float(value)` (core/wiki/numbers.py)",
+        ("models/_core/types.py",),
+        "a whole number as an int: `whole_or_float(value)` (models/_core/types.py)",
     ),
     (
         "js_round",

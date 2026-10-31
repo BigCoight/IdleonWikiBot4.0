@@ -1287,10 +1287,6 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/core/wiki/row.py"]
-"reportUnknownArgumentType" = 5
-"reportUnknownVariableType" = 6
-
 ["idleonwikibot/core/wiki/rule_formula.py"]
 "reportPrivateUsage" = 1
 "reportUnknownArgumentType" = 1

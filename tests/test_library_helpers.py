@@ -12,7 +12,8 @@ from idleonwikibot.core.wiki.table_heads import first_row_values
 from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
-from idleonwikibot.models._core.field_reads import is_list
+from idleonwikibot.models._core.field_reads import is_items, is_list
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.row_paths import number_at
 
 
@@ -59,6 +60,16 @@ def test_a_row_is_numbered_by_its_index() -> None:
 def test_a_list_is_told_from_any_other_value() -> None:
     assert is_list([1, "a"]) and is_list([])
     assert not is_list((1,)) and not is_list("ab") and not is_list(None)
+
+
+def test_a_list_or_a_tuple_is_told_from_any_other_value() -> None:
+    assert is_items([1]) and is_items((1, "a")) and is_items(())
+    assert not is_items("ab") and not is_items({"a": 1}) and not is_items(None)
+
+
+def test_a_whole_number_is_an_int_and_any_other_stays_a_float() -> None:
+    assert (whole_or_float(3.0), whole_or_float("2"), whole_or_float(2.5)) == (3, 2, 2.5)
+    assert isinstance(whole_or_float(3.0), int)
 
 
 def test_an_item_block_s_nested_objects_are_read_or_nothing() -> None:

@@ -46,6 +46,7 @@ from functools import cache
 
 from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki import template
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.overrides import load
 
 #: Where a field's path is joined in a changelog label, the same separator
@@ -189,12 +190,6 @@ def figure(value: object, digits: int = 10) -> str:
         raise Unwritable(f"{value!r} is not a finite number")
     text = f"{number:.{digits}g}"
     return f"{Decimal(text):f}" if "e" in text else text
-
-
-def whole_or_float(value: object) -> int | float:
-    """A number as an int where it is whole, else as the float it is."""
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number
 
 
 

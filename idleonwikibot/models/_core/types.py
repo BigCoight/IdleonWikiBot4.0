@@ -168,6 +168,12 @@ def _plain_number(value: float) -> float | int:
     return int(value) if writes_as_integer(value) else value
 
 
+def whole_or_float(value: object) -> int | float:
+    """A number as an int where it is whole, else as the float it is."""
+    number = float(value)  # type: ignore[arg-type]
+    return int(number) if number.is_integer() else number
+
+
 def titlecase(text: str) -> str:
     """Title-case a short category name: ``ORE`` becomes ``Ore``.
 

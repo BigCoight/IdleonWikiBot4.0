@@ -11,9 +11,9 @@ of values each through the writer.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from contextvars import ContextVar
-from typing import ClassVar, Protocol, Self, runtime_checkable
+from typing import ClassVar, Protocol, Self, TypeIs, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -32,6 +32,8 @@ from idleonwikibot.models._core.field_reads import (
     dumped_as_written,
     field_value,
     held_types,
+    is_items,
+    is_list,
     is_map,
 )
 from idleonwikibot.models._core.rule_price import RulePrice
@@ -63,7 +65,7 @@ class Row[S: BaseModel = BaseModel](BaseModel):
             nested = _nested_row(cls.model_fields[name])
             if nested is None:
                 return value
-            if isinstance(value, list):
+            if is_list(value):
                 return [nested.of(_source_row(one), source) for one in value]
             return nested.of(_source_row(value), source)
 
@@ -152,10 +154,12 @@ class Derives(Protocol):
 
 def _nested_row(info: FieldInfo) -> type[Row] | None:
     """The row model a field holds, alone or in a list."""
-    for one in held_types(info):
-        if isinstance(one, type) and issubclass(one, Row):
-            return one
-    return None
+    return next((one for one in held_types(info) if _is_row_model(one)), None)
+
+
+def _is_row_model(one: object) -> TypeIs[type[Row]]:
+    """Whether ``one`` is a row model."""
+    return isinstance(one, type) and issubclass(one, Row)
 
 
 def _source_row(value: object) -> Model:
@@ -191,7 +195,7 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return item_name(value)
     if isinstance(value, Currency):
         return value.published_as(item_name)
-    if isinstance(value, (list, tuple)):
+    if is_items(value):
         return [_published(one, item_name) for one in value]
     if is_map(value):
         return {str(key): _published(one, item_name) for key, one in value.items()}
@@ -208,8 +212,8 @@ def _plain(value: object) -> Json:
         return value
     if isinstance(value, PerLevel):
         return _plain(value.published())
-    if isinstance(value, Mapping):
+    if is_map(value):
         return {str(key): _plain(one) for key, one in value.items()}
-    if isinstance(value, (list, tuple)):
+    if is_items(value):
         return [_plain(one) for one in value]
     raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

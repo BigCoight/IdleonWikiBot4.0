@@ -6,6 +6,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - `despace` (`models._core.types`): Turn ``Quick_Ref_Access`` into ``Quick Ref Access``
 - `writes_as_integer` (`models._core.types`): Whether this number should be *written out* as an integer
+- `whole_or_float` (`models._core.types`): A number as an int where it is whole, else as the float it is
 - `titlecase` (`models._core.types`): Title-case a short category name: ``ORE`` becomes ``Ore``
 - class `GameText` (`models._core.types`): The game's text, in both the form it ships and the form it reads in
 - `shipped` (`models._core.types`): The game's text as it ships, underscores and marks kept: a :class:`GameText`'s ``raw``
@@ -25,7 +26,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chosen` (`core.wiki.numbers`): Which template one field's values go through
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
-- `whole_or_float` (`core.wiki.numbers`): A number as an int where it is whole, else as the float it is
 - `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string

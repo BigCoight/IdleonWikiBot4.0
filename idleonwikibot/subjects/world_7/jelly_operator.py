@@ -46,11 +46,11 @@ from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.effect_notes import noted
-from idleonwikibot.core.wiki.numbers import figure, multiplier, price, whole_or_float
+from idleonwikibot.core.wiki.numbers import figure, multiplier, price
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
-from idleonwikibot.models._core.types import GameText, spaced
+from idleonwikibot.models._core.types import GameText, spaced, whole_or_float
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
