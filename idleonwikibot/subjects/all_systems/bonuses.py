@@ -4,16 +4,14 @@ stat's list of them, so ``{{BonusModifiers|bonuses=Iron Ore Card, Golden Peanut}
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.blocks import Keyed
+from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.bonus_grants import (
     JOINED,
     bonus_words,
     group_label,
 )
-from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject
-from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
+from idleonwikibot.repos._core.places import ALL_SYSTEMS
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import (
     HIDDEN,
     StatGroup,
@@ -27,7 +25,7 @@ from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import VialPictures
 
 
-class BonusShown(Shown[BonusListingRow]):
+class BonusShown(d.Shown[BonusListingRow]):
     """The name a bonus is listed by, its system, family, words, page and picture."""
 
     name: str
@@ -42,7 +40,7 @@ class BonusShown(Shown[BonusListingRow]):
         return super().of(one, source, name=one.listed_name, text=bonus_words(one))
 
 
-class GroupShown(Shown[StatGroup]):
+class GroupShown(d.Shown[StatGroup]):
     """A term reading several bonuses, labelled by its system and its first bonus's words."""
 
     label: str
@@ -53,17 +51,17 @@ class GroupShown(Shown[StatGroup]):
         return super().of(one, source, label=group_label(one))
 
 
-class StatShown(Shown[StatListed]):
+class StatShown(d.Shown[StatListed]):
     """A list's groups, each labelled."""
 
     groups: list[GroupShown] = []
 
 
-class Bonuses(Subject):
+class Bonuses(d.Subject):
     """``Module:Bonuses/data.json``'s keys: Module:Bonuses reads them by name, and the page has no tables."""
 
-    place = Place(ALL_SYSTEMS)
+    place = d.Place(ALL_SYSTEMS)
 
-    bonuses = Keyed(BonusListing, key="name", row=BonusShown, hidden=(*HIDDEN, *JOINED))
-    stats = Keyed(StatListing, key="name", row=StatShown)
-    vial = Keyed(VialPictures, key=None, hidden=("bottle_sprite", "overlay_sprite"))
+    bonuses = d.Keyed(BonusListing, key="name", row=BonusShown, hidden=(*HIDDEN, *JOINED))
+    stats = d.Keyed(StatListing, key="name", row=StatShown)
+    vial = d.Keyed(VialPictures, key=None, hidden=("bottle_sprite", "overlay_sprite"))
