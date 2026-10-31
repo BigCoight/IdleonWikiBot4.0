@@ -35,6 +35,7 @@ CASES = [
     (curve("decay", x1=40, x2=70), "multi", "{1 + 0.4 × level ÷ (70 + level)}"),
     (curve("cheaper", per=1), "value", "{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}"),
     (curve("power", per=3), "value", "{3^level}"),
+    (curve("power", per=1.15, base=619, offset=-12, counter="depth"), "value", "{619 × 1.15^(depth − 12)}"),
     (curve("decay", x1=50, x2=10, base=10), "value", "{10 + 50 × level ÷ (10 + level)}"),
     (curve("decay", x1=-200, x2=50, base=100), "value", "{100 − 200 × level ÷ (50 + level)}"),
     (curve("intervalAdd", x1=1, x2=10), "value", "{1 + 1 per 10 levels}"),

@@ -46,7 +46,8 @@
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), a fill of kind
  *    addRising (the game's add with an x2) as x1 * level + x2 * level * (level + 1) / 2,
  *    a fill of kind charm as a Sneaking charm's stat, min(x1 + x2 L / (50 + L), x2) +
- *    x2 L / (900 + L), and every kind counts from the level plus data-offset; a fill counting something
+ *    x2 L / (900 + L), a fill of kind power with a data-base as base x per^level, and every
+ *    kind counts from the level plus data-offset; a fill counting something
  *    other than the level computes from its row's box where the row's data-gt-counter
  *    names the same thing (a card's tier); a fill with data-form="down" computes
  *    rounded down (a value the game floors);
@@ -1262,6 +1263,12 @@
 	// idleon.wiki: a per-level fill's curve as a formula on its row's level box.
 	var literal = function ( value ) {
 		var text = String( value );
+		// idleon.wiki: from 1e21 toFixed writes an exponent too, which the parser
+		// cannot read; such a number is written as m * pow(10, e).
+		if ( Math.abs( value ) >= 1e21 ) {
+			var parts = value.toExponential().split( 'e' );
+			return '(' + literal( parseFloat( parts[0] ) ) + ' * pow(10, ' + parseInt( parts[1], 10 ) + '))';
+		}
 		if ( /e/i.test( text ) ) {
 			text = value.toFixed( 20 ).replace( /0+$/, '' ).replace( /\.$/, '' );
 		}
@@ -1293,7 +1300,8 @@
 				value = number( 'base', 0 ) + ' + decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
 				break;
 			case 'power':
-				value = 'pow(' + per + ', ' + level + ')';
+				// idleon.wiki: base x per^level where the fill carries a base.
+				value = ( data.base ? number( 'base', 1 ) + ' * ' : '' ) + 'pow(' + per + ', ' + level + ')';
 				break;
 			case 'cheaper':
 				value = 'cheaper(' + level + ', ' + per + ')';

@@ -11,6 +11,7 @@
 --   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
 --   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 --   { kind = 'power', per = 3 }                      {3^level}
+--   { kind = 'power', per = 1.15, base = 619 }       {619 × 1.15^level}
 --   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
 --   { kind = 'add', per = -2, base = 600 }           {600 − 2 per level}
 --   { kind = 'addRising', x1 = 1, x2 = 0.02 }        {1 × level + 0.02 × level × (level + 1) ÷ 2}
@@ -50,17 +51,20 @@
 -- p.text(curve, form)   the notation in its span, form defaulting to 'value'
 -- p.plain(curve, form)  the notation alone
 -- p.perLevel(per, base) {per per level}, or {base + per per level}, in its span
+-- p.fill(frame)         p.text from a template's arguments: the curve's fields, and `form`:
+--                       {{#invoke:PerLevel|fill|kind=power|per=1.15|base=619|offset=-12|counter=depth}}
 
 local p = {}
 
 -- A number as a fill writes it: up to ten significant figures, so an exact
 -- coefficient is written in full; one with more than six is a repeating
 -- fraction of the game's arithmetic and is cut to four, never below its whole
--- digits.
+-- digits. One written with an exponent (2.167e+37) is cut to four.
 local function figure(value)
     local text = string.format('%.10g', value)
     local mantissa = text:gsub('e.*$', ''):gsub('[-.]', ''):gsub('^0+', '')
     if #mantissa <= 6 then return text end
+    if text:find('e', 1, true) then return string.format('%.4g', value) end
     local whole = math.abs(value) >= 1 and #string.format('%d', math.floor(math.abs(value))) or 0
     return string.format('%.' .. math.max(4, whole) .. 'g', value)
 end
@@ -113,7 +117,9 @@ local function expression(curve, scale, lead)
         if base ~= 0 then return figure(base) .. (x1 < 0 and ' − ' or ' + ') .. decay end
         return (x1 < 0 and '−' or '') .. decay
     elseif kind == 'power' then
-        return figure(curve.per) .. '^' .. counter
+        local power, base = figure(curve.per) .. '^' .. counter, (curve.base or 0) * scale
+        if base == 0 then return power end
+        return figure(base) .. ' × ' .. power
     elseif kind == 'charm' then
         -- A Sneaking charm's stat: a decay capped at x2, and a slower one past it.
         local x1, x2 = figure(curve.x1 * scale), figure(curve.x2 * scale)
@@ -172,6 +178,26 @@ end
 
 function p.perLevel(per, base)
     return p.text({ kind = 'add', per = per, base = base })
+end
+
+-- The fields a template passes as numbers; an empty argument is no field.
+local NUMBERS = { per = true, base = true, x1 = true, x2 = true, every = true, offset = true }
+
+function p.fill(frame)
+    local curve, form = {}, nil
+    for key, value in pairs(frame.args) do
+        value = mw.text.trim(value)
+        if value ~= '' then
+            if key == 'form' then
+                form = value
+            elseif NUMBERS[key] then
+                curve[key] = tonumber(value) or error('Module:PerLevel: ' .. key .. ' is no number: "' .. value .. '"')
+            else
+                curve[key] = value
+            end
+        end
+    end
+    return p.text(curve, form)
 end
 
 return p
