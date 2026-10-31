@@ -5,7 +5,7 @@
  * (Template:GameTable/styles.css, gt-as-cards / gt-as-table). The switch only changes a class,
  * so it is instant and the page holds one copy of the list. The reader's choice is kept in
  * localStorage for every list; without one, a list starts as its page wrote it. The switch is one
- * text button beside the list's [Collapse] toggle, naming the look it changes to. Sorting is the
+ * text button inside the list's [Collapse] bar, on its right, naming the look it changes to. Sorting is the
  * table's own (jquery.tablesorter) in both looks: in cards, the heading row is a sort bar.
  * In the table look the picture and name columns stay in view while the rest scrolls sideways
  * (gt-stick, each with its left edge set here from the widths of the pinned columns before it).
@@ -108,7 +108,10 @@
 		var toggle = document.createElement( 'button' );
 		toggle.type = 'button';
 		toggle.className = 'gt-swap-toggle';
-		toggle.addEventListener( 'click', function () {
+		toggle.addEventListener( 'click', function ( event ) {
+			// Inside the section's bar, which is itself the [Collapse] toggle: switch, do not fold.
+			event.preventDefault();
+			event.stopPropagation();
 			var look = table.classList.contains( 'gt-as-cards' ) ? 'table' : 'cards';
 			remember( look );
 			document.querySelectorAll( 'table.gt-swap' ).forEach( function ( other ) {
@@ -121,7 +124,8 @@
 		var collapse = ( caption && caption.querySelector( '.mw-collapsible-toggle' ) ) ||
 			( section && section.querySelector( '.mw-collapsible-toggle' ) );
 		if ( collapse ) {
-			collapse.parentNode.insertBefore( toggle, collapse );
+			collapse.appendChild( toggle );
+			collapse.classList.add( 'gt-has-swap' );
 		} else if ( caption ) {
 			caption.appendChild( toggle );
 		} else {
