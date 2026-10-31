@@ -69,31 +69,39 @@ class Row[S: BaseModel = BaseModel](BaseModel):
 
         return cls.model_validate(RowParts(one, cls.model_fields, made, given), from_attributes=True)
 
+    @classmethod
+    def columns(cls) -> frozenset[str]:
+        """The page's columns the row writes, by their keys."""
+        return frozenset(info.alias or to_camel(name) for name, info in cls.model_fields.items())
+
     def published(self, item_name: Callable[[str], str]) -> dict[str, Json]:
         """The row as the data page carries it (:func:`published_model`)."""
         return published_model(self, item_name)
 
 
-class Shown(Row[BaseModel]):
-    """Columns derived for display over a repository's row: the row is published as it stands, then
-    these fields after it. Its ``of`` derives them from the row (narrowed by :func:`row_as`); it
-    repeats none of the row's."""
+class Shown[S: BaseModel = BaseModel](Row[S]):
+    """Columns derived for display over a repository's or a view's row ``S``: the row is published as it
+    stands, then these fields after it. Its ``of`` derives them from the typed row; it repeats none of the row's."""
 
     shown: ClassVar[bool] = True
 
 
-def row_as[M: BaseModel](one: BaseModel, model: type[M]) -> M:
-    """A `Shown` row's source row as the model its repository holds.
 
-    Raises:
-        TypeError: The row is another model's: the `Shown` row is declared over the wrong repository.
-    """
-    if not isinstance(one, model):
-        raise TypeError(f"{model.__name__} expected, {type(one).__name__} given")
-    return one
+class Published(Protocol):
+    """A row model's row as a table publishes it (`Row`)."""
+
+    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]: ...
 
 
-def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:
+class ShownOf[R](Protocol):
+    """A `Shown` row model over rows ``R``: the page's columns it owns, and its row over each of ``R``."""
+
+    def columns(self) -> frozenset[str]: ...
+
+    def of(self, one: R, source: Source, /) -> Published: ...
+
+
+def published[R: BaseModel](one: R, shown: ShownOf[R] | None, source: Source) -> dict[str, Json]:
     """A source row as the page carries it: as it stands, then a `Shown` row's display columns. A
     column the `Shown` row declares is its own: the source row's of that name is not carried, even
     where the `Shown` row leaves it out at its default."""
@@ -101,7 +109,7 @@ def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict
     row = published_model(one, source.item_name)
     if shown is None:
         return row
-    owned = {info.alias or to_camel(name) for name, info in shown.model_fields.items()}
+    owned = shown.columns()
     return {name: value for name, value in row.items() if name not in owned} | shown.of(one, source).published(source.item_name)
 
 

@@ -23,12 +23,12 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.wiki import shared_names
+from idleonwikibot.core.wiki import asset_files, shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.views import picture_index
+from idleonwikibot.views import picture_index, picture_index_build
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -61,7 +61,7 @@ def rows_of(source: Source, problems: list[str]) -> dict[str, dict[str, dict[str
 def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
-        game = picture_index.game_hashes(args.exported_root / resolved.label / "images")
+        game = asset_files.game_hashes(resolved.label, args.exported_root)
         wiki = picture_index.WikiFiles(*Wiki(api_for(args.api)).held_files())
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
@@ -69,9 +69,9 @@ def run(args: argparse.Namespace) -> int:
     source = Source.for_version(Version(resolved.label, args.sections_root))
     rows = rows_of(source, unbuilt)
     unbuilt += shared_names.problems(source)
-    built = picture_index.build(rows, game, wiki, titles=source.titles())
+    built = picture_index_build.build(rows, game, wiki, titles=source.titles())
     built.problems[:0] = unbuilt
-    path = picture_index.write(built, resolved.label, args.exported_root)
+    path = picture_index_build.write(built, resolved.label, args.exported_root)
     kinds: Counter[str] = Counter()
     for entries in built.rows.values():
         for entry in entries.values():

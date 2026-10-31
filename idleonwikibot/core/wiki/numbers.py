@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
@@ -195,6 +196,11 @@ def whole_or_float(value: object) -> int | float:
     number = float(value)  # type: ignore[arg-type]
     return int(number) if number.is_integer() else number
 
+
+
+def signed_amounts(amounts: Sequence[tuple[str, float]]) -> str:
+    """Amounts with their labels, each signed: ``+5 STR, -1 AGI``."""
+    return ", ".join(f"{'+' if amount > 0 else ''}{whole_or_float(amount)} {label}" for label, amount in amounts)
 
 def wrapped(repository: str, label: str, text: str) -> str:
     """One side of a changelog line, through the template its field takes.

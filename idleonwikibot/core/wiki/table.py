@@ -22,7 +22,8 @@ from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.models._core.base import Model
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.core.wiki.row import Published
+from idleonwikibot.core.wiki.source import Source
 
 
 class RowSource[R](Protocol):
@@ -31,17 +32,13 @@ class RowSource[R](Protocol):
     def items(self) -> Sequence[tuple[str, R]]: ...
 
 
-class Published(Protocol):
-    """A row model's row as a table publishes it (``core/wiki/row.py``'s ``Row``)."""
-
-    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]: ...
-
-
 class RowOf[R](Protocol):
     """A row model a table's rows are made into (``core/wiki/row.py``): ``Row.of`` over each source row."""
 
     #: Whether its rows add display columns over the source's row (`Shown`).
     shown: bool
+
+    def columns(self) -> frozenset[str]: ...
 
     def of(self, one: R, source: Source, /) -> Published: ...
 

@@ -26,6 +26,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
 - `whole_or_float` (`core.wiki.numbers`): A number as an int where it is whole, else as the float it is
+- `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
@@ -111,12 +112,11 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `rules` (`views.picture_index`): Each repository's rule, by class name
 - `loose` (`views.picture_index`): A file name with case and everything but letters and digits dropped
 - class `WikiFiles` (`views.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
-- `game_hashes` (`views.picture_index`): Each internal asset path the images export wrote, to its file's SHA-1
-- class `Built` (`views.picture_index`): The index of one build: each repository's rows, and what the build contradicted
-- `build` (`views.picture_index`): The index of every row
 - class `RowPicture` (`views.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
 - class `PictureIndex` (`views.picture_index`): A build's index, as ``wiki-pictures`` wrote it
-- `write` (`views.picture_index`): Write a build's index beside its export
+- `forget_loaded` (`views.picture_index`): Drop the indexes read so far: a build's index was written anew
+- class `RowPictureFile` (`views.picture_index`): A row's picture as the index holds it: a file the wiki holds, or an item ``{{ItemDisplay}}`` draws
+- class `RowPictures` (`views.picture_index`): Every row's picture, keyed ``Repository|key``, for a view to join (``Join(RowPictures, on="{repository}|{key}")``)
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
 - `render` (`core.wiki.asset_files`)

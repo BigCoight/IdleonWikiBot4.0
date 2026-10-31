@@ -16,34 +16,46 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import KW_ONLY, dataclass
 from operator import attrgetter
+from typing import overload
 
 from pydantic import BaseModel
 from pydantic.alias_generators import to_camel
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.row import Shown, published
+from idleonwikibot.core.wiki.row import ShownOf, published
 from idleonwikibot.core.wiki.sampled import Sample, Sampled, Series
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import published_value
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
-from idleonwikibot.repos._core.base import AnyRepository
+from idleonwikibot.repos._core.base import AnyRepository, Repository
 
 #: A block's source: a repository class, or a `Sampled` range over stepped rules.
 type Rows = type[AnyRepository] | Sampled
 
 
+@overload
+def rows_from[R: Model](source: Source, rows: type[Repository[R]], where: str | None = None,
+                            order: str | tuple[str, ...] | None = None) -> Sequence[R]: ...
+@overload
+def rows_from(source: Source, rows: Sampled, where: str | None = None,
+              order: str | tuple[str, ...] | None = None) -> Sequence[Sample | Series]: ...
+@overload
 def rows_from(source: Source, rows: Rows, where: str | None = None,
-              order: str | tuple[str, ...] | None = None) -> Sequence[Model]:
-    """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order; only
-    those whose field ``where`` holds, sorted by ``order`` where one is declared (``"-<field>"``: largest
-    first, rows that tie keeping their order)."""
-    found: list[Model]
+              order: str | tuple[str, ...] | None = None) -> Sequence[Model]: ...
+def rows_from[R: Model](source: Source, rows: type[Repository[R]] | Rows, where: str | None = None,
+                            order: str | tuple[str, ...] | None = None) -> Sequence[R] | Sequence[Model]:
+    """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order, typed as
+    it holds them; only those whose field ``where`` holds, sorted by ``order`` where one is declared
+    (``"-<field>"``: largest first, rows that tie keeping their order)."""
     if isinstance(rows, Sampled):
         sampled: list[Sample] | list[Series] = rows.rows(source)
-        found = [*sampled]
-    else:
-        found = [one for _key, one in source.repo(rows).items()]
+        steps: list[Sample | Series] = [*sampled]
+        return _kept(steps, where, order)
+    return _kept([one for _key, one in source.repo(rows).items()], where, order)
+
+
+def _kept[M: BaseModel](found: Sequence[M], where: str | None, order: str | tuple[str, ...] | None) -> Sequence[M]:
     if where is not None:
         found = [one for one in found if field_value(one, where)]
     if order is None:
@@ -54,12 +66,12 @@ def rows_from(source: Source, rows: Rows, where: str | None = None,
 
 
 @dataclass(frozen=True)
-class Keyed:
+class Keyed[R: Model = Model]:
     """A map of rows by key a page publishes at its top level, where its modules read a row by its
     key rather than draw a table.
 
     Args:
-        rows: The repository (or `Sampled`) whose rows it holds.
+        rows: The repository or View whose rows it holds.
         key: The row field each is keyed by; the row holds it no more. None for a repository of
             one row, published as that row's fields (the two pictures a vial is drawn between).
         row: A row model adding a display column (`Shown`).
@@ -68,10 +80,10 @@ class Keyed:
             and no module reads (the row a bonus is read from).
     """
 
-    rows: Rows
+    rows: type[Repository[R]]
     _: KW_ONLY
     key: str | None
-    row: type[Shown] | None = None
+    row: ShownOf[R] | None = None
     order: str | tuple[str, ...] | None = None
     hidden: tuple[str, ...] = ()
 
@@ -105,7 +117,7 @@ class Values:
     key: str | None = None
     group: str | None = None
     under: str | None = None
-    row: type[Shown] | None = None
+    row: ShownOf[Model] | None = None
     where: str | None = None
     order: str | tuple[str, ...] | None = None
     one: bool = False
@@ -143,7 +155,7 @@ def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
     return {"key": "key", "values": out, "rows": [], "fields": []}
 
 
-def _page_row(one: BaseModel, row: type[Shown] | None, source: Source) -> dict[str, Json]:
+def _page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> dict[str, Json]:
     """A row as the page carries it: published, each value as the page writes it (whole numbers whole)."""
     return {name: _page_value(value) for name, value in published(one, row, source).items()}
 

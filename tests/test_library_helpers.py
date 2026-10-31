@@ -6,13 +6,14 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cargo_fields import item_field, nested, nested_entries
 from idleonwikibot.core.wiki.curves import scaling
 from idleonwikibot.core.wiki.files import index_number
-from idleonwikibot.core.wiki.numbers import chance_text, multiplier
+from idleonwikibot.core.wiki.numbers import chance_text, multiplier, signed_amounts
 from idleonwikibot.core.wiki.readouts import says, without_phrases
 from idleonwikibot.core.wiki.table_heads import first_row_values
 from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.field_reads import is_list
+from idleonwikibot.repos._core.row_paths import number_at
 
 
 def test_a_multiplier_is_written_as_the_game_writes_it() -> None:
@@ -72,3 +73,16 @@ def test_a_table_value_is_the_first_rows_list_and_empty_without_rows() -> None:
     heads = first_row_values("heads")
     assert heads([{"heads": ["a", "b"]}, {"heads": ["c"]}]) == ["a", "b"]
     assert heads([]) == []
+
+
+def test_a_number_in_a_row_is_read_and_anything_else_is_none() -> None:
+    row: Json = {"specific": {"strength": 5, "name": "Hat", "worn": True}}
+    assert number_at(row, "specific.strength") == 5
+    assert number_at(row, "specific.name") is None
+    assert number_at(row, "specific.worn") is None
+    assert number_at(row, "specific.missing") is None
+
+
+def test_amounts_are_signed_and_written_whole_where_whole() -> None:
+    assert signed_amounts([("STR", 5.0), ("AGI", -1.5)]) == "+5 STR, -1.5 AGI"
+    assert signed_amounts([]) == ""

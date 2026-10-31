@@ -53,7 +53,7 @@ from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
-from idleonwikibot.core.wiki.row import Shown, published
+from idleonwikibot.core.wiki.row import published
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
@@ -237,8 +237,7 @@ class Subject(_Checks):
         found = rows_from(self.source, _loaded(source), table.where, table.order)
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
-        row: object = table.row
-        shown = next((one for one in _shown_rows() if one is row), None)
+        shown = table.row if table.row is not None and table.row.shown else None
         return [table.renamed(published(one, shown, self.source)) for one in found]
 
 
@@ -312,14 +311,3 @@ def _drawn(one: object, method: str) -> Drawn:
     if isinstance(one, Mapping):
         return one
     raise TypeError(f"{method} makes a {type(one).__name__}, not a row")
-
-
-def _shown_rows() -> list[type[Shown]]:
-    """Every row model adding display columns over a source's row."""
-    found: list[type[Shown]] = []
-    stack = [*Shown.__subclasses__()]
-    while stack:
-        one = stack.pop()
-        found.append(one)
-        stack += one.__subclasses__()
-    return found

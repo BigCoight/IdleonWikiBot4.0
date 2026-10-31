@@ -9,8 +9,14 @@ import pytest
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
-from idleonwikibot.views import picture_index as pi
-from idleonwikibot.views.picture_index import PictureIndex, Rule, WikiFiles
+from idleonwikibot.views import picture_index_build as pi
+from idleonwikibot.views.picture_index import (
+    MissingIndex,
+    PictureIndex,
+    Rule,
+    WikiFiles,
+)
+from idleonwikibot.views.picture_index import rules as row_rules
 
 WIKI = WikiFiles(
     {"a1": ("Gold Ball Shop 1.png",), "b2": ("Menagerie Mission 1.png", "Twin Copy.png"),
@@ -116,7 +122,7 @@ def test_the_index_reads_back_and_names_its_command_when_absent(tmp_path: Path) 
     assert index.unpictured() == {"R": ["0"]}
     assert index.named("StatueFlairRepo", "power statue").file == "Power Statue.png"
     assert not index.named("ItemRepo", "Power Statue")
-    with pytest.raises(pi.MissingIndex, match="wiki-pictures --version 1.00"):
+    with pytest.raises(MissingIndex, match="wiki-pictures --version 1.00"):
         PictureIndex.load("1.00", tmp_path)
 
 
@@ -146,8 +152,8 @@ def test_every_rule_names_a_repository_and_fields_a_rule_takes() -> None:
     from idleonwikibot.repos._core.registry import all_repositories
 
     known = {one.__name__ for one in all_repositories()}
-    assert set(pi.rules()) <= known
-    assert all(rule.item or rule.none or rule.owner or rule.asset or rule.picture for rule in pi.rules().values())
+    assert set(row_rules()) <= known
+    assert all(rule.item or rule.none or rule.owner or rule.asset or rule.picture for rule in row_rules().values())
 
 
 def _builds() -> list[str]:
@@ -166,7 +172,7 @@ def test_every_sprite_rule_finds_its_sprite_on_every_row(label: str) -> None:
     source = Source.for_version(Version(label))
     by_name = {one.__name__: one for one in all_repositories()}
     lacking = []
-    for repository, rule in pi.rules().items():
+    for repository, rule in row_rules().items():
         if not (rule.asset or rule.rows):
             continue
         try:

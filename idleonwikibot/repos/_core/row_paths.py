@@ -33,6 +33,12 @@ def field_at(row: Json, path: str, slot: int | None = None) -> Json:
     return value
 
 
+
+def number_at(row: Json, path: str) -> float | None:
+    """The number at ``path`` in an exported row (:func:`field_at`); None where it holds no number."""
+    value = field_at(row, path)
+    return value if isinstance(value, int | float) and not isinstance(value, bool) else None
+
 def cased(text: str) -> str:
     """The game's capitals and underscores as the wiki writes a name."""
     return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word

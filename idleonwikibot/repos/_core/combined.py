@@ -59,6 +59,7 @@ from idleonwikibot.models._core.field_reads import (
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.override_joins import JoinOverride, named_in
+from idleonwikibot.repos._core.repository_rows import row_key
 from idleonwikibot.repos._core.rule_joins import RuleDeclaration, is_rule, rule_repository
 from idleonwikibot.repos._core.version import Version
 
@@ -85,8 +86,8 @@ class Join:
     into: str | None = None
     #: Whether every primary row has a source row: one without is a problem.
     required: bool = False
-    #: The primary row's field naming the source row's key (or, with ``to="position"``, its position in the
-    #: source's rows), where several primary rows share one source row.
+    #: The primary row's field naming the source row's key, or a pattern over its fields (``"{repository}|{key}"``),
+    #: or with ``to="position"`` a field naming its position in the source's rows; several primary rows may share one.
     on: str | None = None
 
     @property
@@ -208,7 +209,7 @@ class AnyCombined(AnyRepository):
         keys = list(source.by_key)
         found: dict[str, str] = {}
         for key, row in self.built_sources()[self.primary].items():
-            value = field_value(row, on)
+            value = row_key(on, key, row) if "{" in on else field_value(row, on)
             at = _position(value) if one.to == "position" else None
             named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
             if named is not None and named in source.by_key:
@@ -326,7 +327,6 @@ class Combined[R: Model](Repository[R], AnyCombined):
         for key in (key for key in order if one.required and key is not None and key not in rows):
             self.version.problem(f"{name}: {self.primary.__name__} row {key!r} has no {one.repo.__name__} row")
         return rows
-
 
     def _joined_on(self, one: Join, on: str, source: AnyRepository) -> dict[str, str]:
         """:meth:`_named_on`, a source row no primary row names reported where the join is by position."""
