@@ -117,6 +117,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `forget_loaded` (`views.picture_index`): Drop the indexes read so far: a build's index was written anew
 - class `RowPictureFile` (`views.picture_index`): A row's picture as the index holds it: a file the wiki holds, or an item ``{{ItemDisplay}}`` draws
 - class `RowPictures` (`views.picture_index`): Every row's picture, keyed ``Repository|key``, for a view to join (``Join(RowPictures, on="{repository}|{key}")``)
+- `asset_files_held` (`views.picture_index`): Each game picture, by its internal path, to the wiki file holding the same bytes (``overrides/wiki/asset_files.toml``, written by ``core/wiki/asset_files.py``)
+- class `AssetFile` (`views.picture_index`): The wiki file holding a game picture's bytes
+- class `AssetFiles` (`views.picture_index`): Each game picture the wiki holds, keyed by its internal path, for a view to join by a sprite field
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
 - `render` (`core.wiki.asset_files`)

@@ -154,9 +154,6 @@
 "rounding" = 8
 "untyped read" = 2
 
-["subjects"."subjects/all_systems/bonuses.py"]
-"lookup" = 1
-
 ["subjects"."subjects/all_systems/royal_guardian.py"]
 "formula" = 11
 "lambda" = 1

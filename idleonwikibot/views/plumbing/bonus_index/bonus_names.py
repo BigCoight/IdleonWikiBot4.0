@@ -23,6 +23,8 @@ from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import Feeds, feeds_of
 from idleonwikibot.models.plumbing.bonus_index.bonus_vial import BonusVial
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
+from idleonwikibot.repos._core.combined import Join
+from idleonwikibot.repos._core.joined_view import JoinedView
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -39,6 +41,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_place_r
     GamingSuperbitPlaceRepo,
 )
 from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
+from idleonwikibot.views.picture_index import AssetFiles
 
 
 class BonusName(Model):
@@ -241,3 +244,18 @@ class BonusVials(View[BonusVial]):
     def build(self) -> None:
         vial = override_file(BonusSystemsFile).vial
         self.add("vial", BonusVial(bottle_sprite=vial.bottle, overlay_sprite=vial.overlay))
+
+
+class VialPicturesRow(BonusVial):
+    """A vial's two sprites with the wiki files holding them."""
+
+    bottle: str | None = None
+    overlay: str | None = None
+
+
+class VialPictures(JoinedView[VialPicturesRow]):
+    """The vial's sprites joined with the wiki's files of them (`AssetFiles`)."""
+
+    primary = BonusVials
+    joins = (Join(AssetFiles, on="bottle_sprite", rename={"file": "bottle"}),
+             Join(AssetFiles, on="overlay_sprite", rename={"file": "overlay"}))

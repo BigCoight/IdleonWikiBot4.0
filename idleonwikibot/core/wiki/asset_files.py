@@ -19,12 +19,12 @@ import argparse
 import hashlib
 import json
 from collections.abc import Iterable
-from functools import cache
 from pathlib import Path
 
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos._core.overrides import load, path_of
+from idleonwikibot.repos._core.overrides import path_of
+from idleonwikibot.views.picture_index import asset_files_held
 
 NAME = "asset_files"
 
@@ -73,9 +73,8 @@ def render(version: str, held: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-@cache
 def _files() -> dict[str, str]:
-    return dict(load(NAME).get("files", {}))
+    return asset_files_held()
 
 
 def asset_file(asset: str) -> str | None:

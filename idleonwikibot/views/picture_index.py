@@ -33,6 +33,7 @@ from pathlib import Path
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.overrides.wiki.asset_files import AssetFilesFile
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -285,6 +286,31 @@ class RowPictures(View[RowPictureFile]):
     def _pictured(self, repository: str, entries: Mapping[str, Mapping[str, str]]) -> None:
         for key, entry in entries.items():
             self.add(f"{repository}|{key}", RowPictureFile(file=entry.get("file"), item=entry.get("item")))
+
+
+@cache
+def asset_files_held() -> dict[str, str]:
+    """Each game picture, by its internal path, to the wiki file holding the same bytes
+    (``overrides/wiki/asset_files.toml``, written by ``core/wiki/asset_files.py``)."""
+    return dict(override_file(AssetFilesFile).files)
+
+
+class AssetFile(Model):
+    """The wiki file holding a game picture's bytes."""
+
+    file: str
+
+
+class AssetFiles(View[AssetFile]):
+    """Each game picture the wiki holds, keyed by its internal path, for a view to join by a sprite field."""
+
+    sections = ()
+    place = Place("Pictures")
+    source = "derived"
+
+    def build(self) -> None:
+        for asset, name in asset_files_held().items():
+            self.add(asset, AssetFile(file=name))
 
 
 @cache
