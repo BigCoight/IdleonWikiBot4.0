@@ -18,7 +18,7 @@ means.
 **A term this file does not know is reported, not dropped.** It is either a
 source nobody has written down yet or something that is not a bonus at all --
 a logarithm, the player's level -- and ``bonus_terms.toml`` lists the second
-kind under ``[[working]]`` so the two can be told apart.
+kind in ``vocabulary.WORKING`` so the two can be told apart.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
 from idleonwikibot.repos._core.overrides import load
 
 #: How a key is compared with the field it indexes. Numbers are compared as the
@@ -208,23 +209,6 @@ class Source:
 
 
 @dataclass(frozen=True, slots=True)
-class Working:
-    """A kind of term that is not a bonus: arithmetic, a state, a progress count."""
-
-    call: str = ""
-    table: str = ""
-    save: str = ""
-    dispatch: str = ""
-    reason: str = ""
-
-    def reads(self, term: Term) -> bool:
-        name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
-        if not name or term.name != name:
-            return False
-        return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
-
-
-@dataclass(frozen=True, slots=True)
 class Total:
     """A total the game builds before a stat's rule runs, from the rows that carry
     a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
@@ -248,11 +232,10 @@ class Total:
 
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
 _TOTAL_FIELDS = frozenset(Total.__dataclass_fields__)
-_WORKING_FIELDS = frozenset(Working.__dataclass_fields__)
 
 
 def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
-    """The sources and the working terms in ``overrides/names/bonus_terms.toml``.
+    """The sources in ``overrides/names/bonus_terms.toml``, and the working terms (:data:`vocabulary.WORKING`).
 
     Raises:
         ValueError: If an entry names a field the file does not define, has no
@@ -272,16 +255,7 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
         if source.normalise not in NORMALISE:
             raise ValueError(f"bonus_terms source {entry}: normalise must be one of {sorted(NORMALISE)}")
         sources.append(source)
-    working: list[Working] = []
-    for entry in raw.get("working", []):
-        unknown = set(entry) - _WORKING_FIELDS
-        if unknown:
-            raise ValueError(f"bonus_terms working {entry}: unknown field(s) {sorted(unknown)}")
-        one = Working(**entry)
-        if not (one.call or one.table or one.save) or not one.reason:
-            raise ValueError(f"bonus_terms working {entry}: needs call, table or save, and a reason")
-        working.append(one)
-    return tuple(sources), tuple(working)
+    return tuple(sources), WORKING
 
 
 def equipment_totals() -> tuple[Total, ...]:

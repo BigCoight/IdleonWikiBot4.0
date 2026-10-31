@@ -14,8 +14,8 @@ from idleonwikibot.repos.plumbing.bonus_index.bonus_term_repo import BonusTermRe
 def test_every_term_is_a_row_of_its_kind_and_names_a_repository_the_bot_builds(newest: Callable[[], Version]) -> None:
     terms = Loader.for_version(newest()).get(BonusTermRepo)
     kinds = {one.kind for one in terms.as_list}
-    assert kinds == {"source", "total", "working"}
+    assert kinds == {"source", "total"}
     names = {one.__name__ for one in all_repositories()}
-    reading = [one for one in terms.as_list if one.kind != "working"]
+    reading = terms.as_list
     assert reading and all(one.repository in names for one in reading)
-    assert all(one.evidence for one in reading) and all(one.reason for one in terms.as_list if one.kind == "working")
+    assert all(one.evidence for one in reading)

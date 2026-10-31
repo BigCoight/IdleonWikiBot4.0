@@ -13,8 +13,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.bonuses.places import Place, rule_places
-from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_terms
+from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
+from idleonwikibot.core.bonuses.vocabulary import Working
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
@@ -24,6 +25,7 @@ from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
 )
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world_1.star_signs.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.models.world_6.sneaking.sneaking_item import SneakingGemstone
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
@@ -499,7 +501,7 @@ def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> 
     assert prayer.bonus_curve is not None and prayer.curse_curve is not None
     assert abs(prayer.bonus_curve.at(11) - prayer.base_quantity * 2) < 1e-9
     gem = loader.get(SneakingItemRepo).by_key["NjGem0"]
-    assert gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
+    assert isinstance(gem, SneakingGemstone) and gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
     assert all(one.bonus_curve is not None for one in loader.get(CompassUpgradeRepo).as_list)
 
 

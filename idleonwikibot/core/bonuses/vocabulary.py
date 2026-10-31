@@ -7,12 +7,109 @@ bonus flow depends on: one place for all of them, so a renamed call is one edit.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from idleonwikibot.core.bonuses.terms import Term
+
 # The game's code.
 
 #: The two names the game reads its totals table by. They are one object.
 DNSM_NAMES = frozenset({"DNSM", "DummyNumbersStatManager"})
 #: Calls a guard reads to name a place; they are not bonuses of the stat.
 GUARD_CALLS = frozenset({"Dungon"})
+
+
+@dataclass(frozen=True, slots=True)
+class Working:
+    """A kind of term that is not a bonus: arithmetic, a state, a progress count."""
+
+    call: str = ""
+    table: str = ""
+    save: str = ""
+    dispatch: str = ""
+    reason: str = ""
+
+    def reads(self, term: Term) -> bool:
+        name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
+        if not name or term.name != name:
+            return False
+        return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
+
+
+#: The terms of the stat formulas that are no bonus, each with what it is: told apart from a
+#: source nobody has written down yet, which is reported.
+WORKING: tuple[Working, ...] = (
+    Working(call="getLOG",
+            reason="the base-10 logarithm of a value the formula computes"),
+    Working(call="Log2",
+            reason="the base-2 logarithm of a value the formula computes"),
+    Working(call="Dungon",
+            reason="which dungeon the player is in, -1 outside one"),
+    Working(call="ArbitraryCode5Inputs",
+            reason="an arithmetic helper over its inputs (decay curves)"),
+    Working(call="DistanceEqn",
+            reason="the distance between two points"),
+    Working(call="ReturnClasses",
+            reason="the class chain of a character's class"),
+    Working(call="Language",
+            reason="a translated string"),
+    Working(call="AddBuffType",
+            reason="applies an active talent's buff; its bonus is read by GetBuffBonuses"),
+    Working(call="Teleport",
+            reason="moves the player"),
+    Working(call="CreateMonster",
+            reason="spawns a monster"),
+    Working(call="AddStatusToMonster",
+            reason="applies a status to a monster"),
+    Working(call="CastAttack2",
+            reason="performs an attack"),
+    Working(call="Hitscanning",
+            reason="finds what an attack hits"),
+    Working(call="Player",
+            reason="the player's actor"),
+    Working(call="ProgressStarsign",
+            reason="advances a star sign's unlock"),
+    Working(call="UnlockHint",
+            reason="shows a hint"),
+    Working(call="ActionBlock",
+            reason="performs an action"),
+    Working(call="TaskProgress",
+            reason="advances a task"),
+    Working(call="Reg_ach_add_status",
+            reason="advances an achievement"),
+    Working(call="GenerateMonsterDrops",
+            reason="rolls a monster's drops"),
+    Working(call="StampDetails",
+            reason="a stamp's cost and level details, not its bonus"),
+    Working(call="AFKcode",
+            reason="runs an away-time computation; its rate is a stat of its own"),
+    Working(call="AFKfoodsTimeRedux",
+            reason="the away-time food reduction, a stat of its own"),
+    Working(table="TotStatSkMAP",
+            reason="the game's cache of the skill stat being computed"),
+    Working(table="TotStatMAP",
+            reason="the game's cache of the total stat being computed"),
+    Working(table="TotalStatsDN",
+            reason="a running total TotalStats builds from equipment and the gallery"),
+    Working(table="SkillStatsDN",
+            reason="a running total SkillStats builds before applying it"),
+    Working(table="AFKgainzzALL",
+            reason="the all-skills away gain, computed by AFKgainrates"),
+    Working(table="AFKgainzzALLmulti",
+            reason="the all-skills away multiplier, computed by AFKgainrates"),
+    Working(table="WaitTimeSPD",
+            reason="a running total of action speed"),
+    Working(table="DungDMGlist",
+            reason="the dungeon damage list being built"),
+    Working(table="ItemzzSellPricesz",
+            reason="item sell prices"),
+    Working(table="BminorDivQdl",
+            reason="the gods' minor-bonus kinds, a lookup list"),
+    Working(table="blokcritretDUNG",
+            reason="a dungeon combat roll"),
+)
 
 # JavaScript, as the parse tree names it.
 

@@ -37,16 +37,6 @@ class BonusTermsSource(OverrideRow):
     evidence: str = ""
 
 
-class BonusTermsWorking(OverrideRow):
-    """A row of ``[[working]]``: a term of a formula that is no bonus, and why."""
-
-    call: str = ""
-    table: str = ""
-    save: str = ""
-    dispatch: str = ""
-    reason: str = ""
-
-
 class BonusTermsTotal(OverrideRow):
     """A row of ``[[total]]``: a total the game sums over what is worn before a stat's rule reads it."""
 
@@ -73,6 +63,5 @@ class BonusTermsFile(OverrideFile):
     stem: ClassVar[str] = "bonus_terms"
 
     source: list[BonusTermsSource] = []
-    working: list[BonusTermsWorking] = []
     total: list[BonusTermsTotal] = []
     cavern: list[BonusTermsCavern] = []

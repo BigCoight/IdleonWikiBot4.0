@@ -32,3 +32,18 @@ Proof at each step: `dump_repos.py`, every repository's rows identical; the ten 
 
 - Is the fact over called blocks a new shape (`/capture`), or an extension of the rules facts' reader?
 - Should `[[working]]` stay data (an override) or become code beside `GUARD_CALLS`?
+
+## Survey (1.24 scratch build; signed off the same day)
+
+The `stat_formulas` fact's branches, with each list a branch indexes mapped to the repositories whose sections read that list:
+
+| Sources | What the chain finds |
+| --- | --- |
+| 52 | the list leads to the toml's own repository: readable now |
+| 7 | the list is read by several repositories, and the toml names a Combined over one of them (`CompassUpgrade` over `CompassUpgradeRepo`): readable once a Combined's primary counts |
+| 25 | the called block is not in the fact (it keeps only the blocks where sources meet): extend the fact to every block a term calls |
+| 28 | the branch indexes a save or calls another block: follow the call one level, or keep the source in the file |
+| 9 | the branch is chosen by an argument the survey did not pick out of the evidence |
+| 22 | DNSM tables and save reads: no called code, so they stay in the file, checked against each build |
+
+So 59 sources can be read from the game now; the file's residue is about 84 before the fact is extended.

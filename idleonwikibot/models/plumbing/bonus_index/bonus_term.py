@@ -1,5 +1,5 @@
 """What a stat's formula reads, by the game code it reads it with: a term that reads a repository's rows
-(``source``), a total summed over what is worn (``total``), or a term that is no bonus (``working``)."""
+(``source``), a total summed over what is worn (``total``); the terms that are no bonus are `core/bonuses/vocabulary.WORKING`."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from idleonwikibot.models._core.field_reads import RowParts
 from idleonwikibot.models.overrides.names.bonus_terms import (
     BonusTermsSource,
     BonusTermsTotal,
-    BonusTermsWorking,
 )
 
 
@@ -48,10 +47,9 @@ class BonusTerm(Model):
     label: str = ""
     total: str = ""
     evidence: str = ""
-    reason: str = ""
 
     @classmethod
-    def entered(cls, kind: str, entry: BonusTermsSource | BonusTermsTotal | BonusTermsWorking) -> BonusTerm:
+    def entered(cls, kind: str, entry: BonusTermsSource | BonusTermsTotal) -> BonusTerm:
         """The term an entry of the file names, of ``kind``."""
         return cls.model_validate(RowParts(entry, {*type(entry).model_fields, "kind"}, _kept, {"kind": kind}),
                                   from_attributes=True)
