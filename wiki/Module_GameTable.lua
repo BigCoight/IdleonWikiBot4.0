@@ -751,6 +751,8 @@ local function drawTable(frame, spec, role, title, filled, cards)
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title) .. hook(spec, column.id)
                 if cards and not filled[column.id] then class = class .. ' gt-none' end
+                -- A field this row has no value for: no chip in the card look (gt-empty).
+                if cards and column.id ~= title and role[column.id] ~= 'image' and plain(cell) == '' then class = class .. ' gt-empty' end
                 if class ~= '' and not (attr and attr:find('class=', 1, true)) then
                     attr = 'class="' .. mw.text.trim(class) .. '"' .. (attr and (' ' .. attr) or '')
                 end
@@ -1006,11 +1008,11 @@ function p.draw(frame, spec)
     local form = formOf(frame, spec, role, title)
     spec.levels, spec.anyLevel = levelNames(frame, spec)
     local drawn
-    if form == 'upgrade' then
-        drawn = drawUpgrades(frame, spec, role, title, filled)
-    else
-        drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
-    end
+    -- Every list is one table a reader can show as cards (gt-swap, the GameTableLayout
+    -- gadget): the number and upgrade forms start as cards on a narrow screen, the table
+    -- form starts as a table (gt-as-table) at every width.
+    drawn = drawTable(frame, spec, role, title, filled, true)
+    drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-swap' .. (form == 'table' and ' gt-as-table' or ''), 1))
     -- A table's box is as wide as the table; cards fill the width.
     if box then
         if form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
@@ -1029,6 +1031,8 @@ function p.draw(frame, spec)
         end
     end
     if fields then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
+    -- A swappable list loads the GameTableLayout gadget (its Table / Cards switch).
+    if drawn:find('gt-swap', 1, true) then out[#out + 1] = '[[Category:Pages with swappable GameTable lists]]' end
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
