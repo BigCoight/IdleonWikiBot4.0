@@ -72,7 +72,7 @@ raised to the depth past the object's first, and nothing else. Where the 5/3
 came from is not recorded anywhere this could check, so the column shows the
 requirement itself. Somebody who knows what the percentages mean can add them
 back here, in the row template, without the bot changing.
-</noinclude><includeonly>{| class="wikitable mw-collapsible mw-collapsed"
+</noinclude><includeonly>{| class="wikitable mw-collapsible mw-collapsed gtc-container"
 |+{{{caption|{{{tunnel|}}} objects}}}
 !Image
 !Name

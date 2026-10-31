@@ -27,9 +27,19 @@ when it is an unused field; those rows show an em dash, as the hand-written
 tables did.
 
 === The POW shares ===
-Six lines, as the hand-written tables had. [[Template:SpelunkingPOW]] works each
-one out and says where the arithmetic comes from -- it is the old page's own,
-reproduced, and '''not something the game states'''.
+Six lines, as the hand-written tables had: the requirement at a share of full
+power, <code>PowRequirement x share^(5/3)</code>. The 5/3 is the old page's own
+arithmetic, '''not something the game states''' ([[Template:SpelunkingPOW]]).
+
+On an object that '''scales infinitely''' the game multiplies its requirement by
+<code>PowMulti</code> for each depth past its first, so each line is a per-level
+fill ([[Module:PerLevel]], kind <code>power</code>): <code>{619 x 1.15^(depth - 12)}</code>.
+The row carries a depth box (<code>data-gt-level</code>, counter <code>depth</code>, '''
+starting at the object's first depth''', so each line reads its value there, with the
+formula on hover. Typing a depth computes every line for it (the GameCalculator
+gadget); a depth below the first reads ''Can't appear at this depth'' (the fill's
+<code>from</code> and <code>below</code>), and an emptied box shows the formulas. Other objects keep the fixed lines of
+[[Template:SpelunkingPOW]].
 
 === It emits HTML rows, not wiki table syntax ===
 '''<code>{{!}}-</code> does not work here.''' Cargo joins
@@ -42,10 +52,10 @@ and <code><nowiki><td></nowiki></code> do not care where they sit.
 * <code>more results text=</code> — otherwise Cargo appends a '''More...''' link to the value.
 * <code>AND &lt;Field&gt; LIKE '_%'</code> — a row that exists with an empty field is not the same as no row.
 * Joins on <code>NameKey</code>. An apostrophe cannot be carried into a Cargo query.
-</noinclude><includeonly><tr>
+</noinclude><includeonly><tr {{#ifeq:{{{InfinitePowScaling|0}}}|1|data-gt-level="depth{{{Tunnel|0}}}_{{{Ordering|0}}}" data-gt-counter="depth"}}>
 <td>[[File:SpelunkingTunnel{{#expr:{{{Tunnel|0}}}+1}}Object{{{Ordering|}}}.png]]</td>
 <td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|'''{{{Name|}}}'''}}</td>
-<td>'''100%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|1}}<br>'''75%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.75}}<br>'''50%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.5}}<br>'''25%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.25}}<br>'''10%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.1}}<br>'''5%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.05}}</td>
+<td>{{#ifeq:{{{InfinitePowScaling|0}}}|1|'''Depth''' <span class="gtc-field" id="gtc-field-depth{{{Tunnel|0}}}_{{{Ordering|0}}}" data-calculator-type="number" data-calculator-placeholder="{{{MinimumDepth|0}}}" style="width:calc(4ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4">{{{MinimumDepth|0}}}</span><br>'''100%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 1^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}<br>'''75%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 0.75^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}<br>'''50%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 0.5^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}<br>'''25%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 0.25^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}<br>'''10%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 0.1^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}<br>'''5%:''' {{#invoke:PerLevel|fill|kind=power|per={{{PowMulti|1}}}|base={{#expr:{{{PowRequirement|0}}} * 0.05^(5/3)}}|offset=-{{{MinimumDepth|0}}}|counter=depth|from={{{MinimumDepth|0}}}|below=Can't appear at this depth}}|'''100%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|1}}<br>'''75%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.75}}<br>'''50%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.5}}<br>'''25%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.25}}<br>'''10%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.1}}<br>'''5%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.05}}}}</td>
 <td>{{#ifeq:{{{InfinitePowScaling|0}}}|1|{{{PowMulti|}}}x|&mdash;}}</td>
 <td>{{{Health|}}}</td>
 <td>{{{AmberMultiplier|}}}</td>

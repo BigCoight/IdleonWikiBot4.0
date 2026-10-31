@@ -24,6 +24,9 @@
 -- `counter` names what the value grows with where it is not the level
 -- (`tier`, `rarity`), and `offset` is added to it first, for every kind:
 -- {20 × (level − 1) ÷ (350 + level − 1)}.
+-- `from` is the least counter the value exists at, and `below` the text the fill
+-- reads when its row's box holds less (an object below its first depth); the
+-- notation does not change.
 --
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
@@ -156,7 +159,7 @@ end
 
 -- The curve's fields as the span's data- attributes, in a fixed order; a number
 -- to 15 significant figures, so the gadget computes from the game's value.
-local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter', 'formula' }
+local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter', 'formula', 'from', 'below' }
 
 function p.text(curve, form)
     local notation = p.plain(curve, form)
@@ -181,7 +184,7 @@ function p.perLevel(per, base)
 end
 
 -- The fields a template passes as numbers; an empty argument is no field.
-local NUMBERS = { per = true, base = true, x1 = true, x2 = true, every = true, offset = true }
+local NUMBERS = { per = true, base = true, x1 = true, x2 = true, every = true, offset = true, from = true }
 
 function p.fill(frame)
     local curve, form = {}, nil
