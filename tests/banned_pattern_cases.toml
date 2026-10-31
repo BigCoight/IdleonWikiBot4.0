@@ -916,7 +916,6 @@
 "repos/general/skills/skilling_node_repo.py" = 1
 "repos/items/drops.py" = 1
 "repos/npcs/npc_repo.py" = 1
-"repos/plumbing/bonus_index/stat_bonus_repo.py" = 4
 "repos/plumbing/text/text_mark_cells.py" = 1
 "repos/world_1/dungeons/flurbo_shop/dungeon_flurbo_shop_repo.py" = 1
 "repos/world_3/equinox/equinox_upgrade_repo.py" = 1

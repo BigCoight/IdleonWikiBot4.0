@@ -100,6 +100,36 @@ class StatBonusGrant(Model):
     def render(self) -> str:
         return f"{self.name} ({self.repository})"
 
+    def through(self, via: str, argument: str, inside: bool, where: str, target: str) -> StatBonusGrant:
+        """The grant as a stat reads it through the unnamed rule ``via`` of its formula (with ``argument``):
+        a percentage where either reads it inside one, in ``where`` and against ``target`` where the
+        stat says, else where the rule does."""
+        changed: dict[str, object] = {"via": via, "via_argument": argument, "percent": self.percent or inside,
+                                       "where": where or self.where, "target": target or self.target}
+        return self.model_copy(update=changed)
+
+    def placed(self, where: str, target: str, stacks: list[str], group: str, divides: bool) -> StatBonusGrant:
+        """The grant where its term counts, the monsters it counts against, and how it stacks there."""
+        changed: dict[str, object] = {"where": where, "target": target, "stacks": stacks, "group": group,
+                                       "divides": divides}
+        return self.model_copy(update=changed)
+
+    def stored_in(self, into: str) -> StatBonusGrant:
+        """The grant as a value the rule stores into ``into`` rather than returns."""
+        changed: dict[str, object] = {"into": into, "stacks": ["stored"]}
+        return self.model_copy(update=changed)
+
+    def named_into(self, name: str) -> StatBonusGrant:
+        """The grant with the game's name for what its ``into`` names."""
+        changed: dict[str, object] = {"into_name": name}
+        return self.model_copy(update=changed)
+
+    def stored_index(self, store: str) -> str | None:
+        """The index the grant stores into within ``store`` (``SkillLevelsMAX[10]`` gives ``10``); None for
+        another store's."""
+        prefix = f"{store}["
+        return self.into[len(prefix):-1] if self.into.startswith(prefix) and self.into.endswith("]") else None
+
 
 class StatBonusTerm(Model):
     """A term of a stat's formula that reaches no row, and why."""

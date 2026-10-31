@@ -30,6 +30,7 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
 from idleonwikibot.repos._core.overrides import load
 
 #: How a key is compared with the field it indexes. Numbers are compared as the
@@ -277,18 +278,6 @@ def equipment_totals() -> tuple[Total, ...]:
     return tuple(found)
 
 
-@dataclass(frozen=True, slots=True)
-class Row:
-    """One game row a term reads, and the game's words for what it gives."""
-
-    repository: str
-    #: The row's key in its repository.
-    key: str
-    #: Which of the row's effects, where it holds several; None where one.
-    slot: int | None = None
-    text: str = ""
-
-
 def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any) -> str:
     """The row's words for the effect ``source`` reads, or "" where none is named."""
     paths = [one.strip() for one in source.text.split(",") if one.strip()]
@@ -393,7 +382,7 @@ class Resolver:
             self._indexes[wanted] = index
         return self._indexes[wanted]
 
-    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[Row]]:
+    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[BonusKey]]:
         """The first source that describes ``term`` and the rows every
         describing source reads.
 
@@ -401,7 +390,7 @@ class Resolver:
         row that can be named, and adds none.
         """
         sources = self.sources_of(term, rule)
-        found: list[Row] = []
+        found: list[BonusKey] = []
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
@@ -419,7 +408,7 @@ class Resolver:
                 found.append((key, float(amount)))
         return found
 
-    def _rows_of(self, source: Source, term: Term) -> list[Row]:
+    def _rows_of(self, source: Source, term: Term) -> list[BonusKey]:
         key = "*" if source.match == "#all" else source.key_of(term)
         if key is None:
             return []
@@ -436,12 +425,12 @@ class Resolver:
                 keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
         index = self._index(source.repository, source.match, source.normalise, source)
         rows = self.repositories.get(source.repository, {})
-        found_rows: list[Row] = []
+        found_rows: list[BonusKey] = []
         for one in keys:
             for row_key, row_slot, matched in index.get(one, []):
                 chosen = row_slot if row_slot is not None else (
                     int(slot) if isinstance(slot, int | float) else None
                 )
                 text = _text(source, rows[row_key], chosen, matched)
-                found_rows.append(Row(source.repository, row_key, chosen, text))
+                found_rows.append(BonusKey(source.repository, row_key, chosen, text))
         return found_rows

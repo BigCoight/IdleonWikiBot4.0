@@ -1305,9 +1305,6 @@
 ["repository text"."repos/plumbing/assets/asset_naming.py"]
 "text by hand" = 3
 
-["repository text"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"text by hand" = 1
-
 ["repository text"."repos/plumbing/text/text_mark_readout_repo.py"]
 "text by hand" = 1
 

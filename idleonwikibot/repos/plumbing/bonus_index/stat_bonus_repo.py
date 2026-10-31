@@ -14,7 +14,6 @@ from idleonwikibot.core.bonuses.places import (
 from idleonwikibot.core.bonuses.resolve import (
     POSITION,
     Resolver,
-    Row,
     Rows,
     Total,
     bonus_terms,
@@ -26,6 +25,7 @@ from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
+    BonusKey,
     StatBonus,
     StatBonusGrant,
     StatBonusPlace,
@@ -156,13 +156,8 @@ class StatBonusRepo(Repository[StatBonus]):
 
     def _add_store(self, store: StatStore, stored: list[StatBonusGrant], labels: Mapping[str, str]) -> None:
         """The stat that lists what ``store.rule`` writes into ``store.into``."""
-        prefix = f"{store.into}["
-        grants: list[StatBonusGrant] = []
-        for one in stored:
-            if not one.into.startswith(prefix):
-                continue
-            index = one.into[len(prefix):].rstrip("]")
-            grants.append(one.model_copy(update={"into_name": labels.get(index, "")}))
+        grants = [one.named_into(labels.get(index, "")) for one in stored
+                  if (index := one.stored_index(store.into)) is not None]
         if grants:
             self.add(store.id, StatBonus(id=store.id, name=store.name, grants=grants, includes=[],
                                          unresolved=[], places=[], targets=[]))
@@ -210,11 +205,7 @@ class StatBonusRepo(Repository[StatBonus]):
                     kept.append(target)
                 continue
             theirs = own(target)
-            grants.extend(one.model_copy(update={"via": target, "via_argument": argument,
-                                                 "percent": one.percent or inside,
-                                                 "where": where or one.where,
-                                                 "target": against or one.target})
-                          for one in theirs.grants)
+            grants.extend(one.through(target, argument, inside, where, against) for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
             queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against,
                           deeper_argument)
@@ -290,8 +281,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking_of(str(term)) if one.kind == "stored"}):
-                    stored.extend(self._grant(term, row, resolver, False)
-                                  .model_copy(update={"into": into, "stacks": ["stored"]})
+                    stored.extend(self._grant(term, row, resolver, False).stored_in(into)
                                   for row in resolver.rows(term, rule)[1])
                 continue
             found_source, rows = resolver.rows(term, rule)
@@ -305,8 +295,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 aimed = found.targets.get(term, "")
                 stacks = _stacks(stacking.get(str(term), set()), rule)
                 for where in wheres(term):
-                    grants.extend(self._grant(term, row, resolver, term in percent)
-                                  .model_copy(update={"where": where, "target": aimed, **stacks})
+                    grants.extend(self._grant(term, row, resolver, term in percent).placed(where, aimed, **stacks)
                                   for row in rows)
         for total in totals:
             if total.rule == rule:
@@ -330,7 +319,7 @@ class StatBonusRepo(Repository[StatBonus]):
         return out
 
     @staticmethod
-    def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:
+    def _grant(term: Term, row: BonusKey, resolver: Resolver, percent: bool) -> StatBonusGrant:
         held = resolver.repositories[row.repository][row.key]
         shown = held.get("displayName") or held.get("name") or row.key
         return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
