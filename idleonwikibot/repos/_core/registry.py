@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib
 import inspect
 import pkgutil
+from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
 
@@ -28,6 +29,27 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 REPOSITORY: type[AnyRepository] = Repository
 
 
+#: The modules of ``repos/`` that hold the machinery, no repository.
+SKIPPED = (".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared", ".levelled",
+           ".grouped", ".override_joins", ".index", ".field_history", ".rule_joins", ".across", ".combined_captures")
+
+
+def classes_in[C](paths: Iterable[str], prefix: str, base: type[C], skipped: tuple[str, ...] = ()) -> list[type[C]]:
+    """Every subclass of ``base`` defined in a module under ``paths`` (the package ``prefix`` names), but
+    those ``skipped`` (by the module name's end), in the order of the walk and of each module's names.
+
+    Raises:
+        ImportError: If a module cannot be imported: what it defines would go missing, so it is not swallowed.
+    """
+    found: list[type[C]] = []
+    for info in pkgutil.walk_packages(paths, prefix=prefix):
+        if info.name.endswith(skipped):
+            continue
+        classes: list[tuple[str, type[object]]] = inspect.getmembers(importlib.import_module(info.name), inspect.isclass)
+        found += [obj for _, obj in classes if issubclass(obj, base) and obj is not base and obj.__module__ == info.name]
+    return found
+
+
 @cache
 def all_repositories() -> tuple[type[AnyRepository], ...]:
     """Every concrete repository, sorted by its export folder then name.
@@ -38,22 +60,9 @@ def all_repositories() -> tuple[type[AnyRepository], ...]:
             this is not swallowed.
     """
     found: dict[str, type[AnyRepository]] = {}
-
-    for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared", ".levelled", ".grouped", ".override_joins", ".index", ".field_history", ".rule_joins", ".across", ".combined_captures")):
-            continue
-        module = importlib.import_module(info.name)
-        classes: list[tuple[str, type[object]]] = inspect.getmembers(module, inspect.isclass)
-        for _, obj in classes:
-            if (
-                issubclass(obj, REPOSITORY)
-                and obj is not REPOSITORY
-                and not inspect.isabstract(obj)
-                and builds_rows(obj)
-                and not issubclass(obj, View)
-                and obj.__module__ == info.name
-            ):
-                found[obj.__name__] = obj
+    for obj in classes_in(repos.__path__, f"{repos.__name__}.", REPOSITORY, SKIPPED):
+        if not inspect.isabstract(obj) and builds_rows(obj) and not issubclass(obj, View):
+            found[obj.__name__] = obj
 
     return tuple(
         sorted(found.values(), key=lambda r: (_folder(r), r.__name__))

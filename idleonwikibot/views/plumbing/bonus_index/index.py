@@ -1,0 +1,27 @@
+"""Every view at Bonus Index and its row model, for a subject's one import. Written by ``library``; a test fails when it is out of date."""
+
+from __future__ import annotations
+
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import StatGroup as StatGroup
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import (
+    StatListed as StatListed,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import (
+    StatListing as StatListing,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import StatPlace as StatPlace
+from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
+    BonusListing as BonusListing,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
+    BonusListingRow as BonusListingRow,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusName as BonusName
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusRows as BonusRows
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusVials as BonusVials
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import (
+    VialPictures as VialPictures,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import (
+    VialPicturesRow as VialPicturesRow,
+)

@@ -26,7 +26,7 @@ MACHINERY = "core/"
 
 
 def _views() -> list[Path]:
-    return sorted(one for one in VIEWS.rglob("*.py") if one.name != "__init__.py")
+    return sorted(one for one in VIEWS.rglob("*.py") if one.name not in {"__init__.py", "index.py"})
 
 
 def _module(path: Path) -> str:
