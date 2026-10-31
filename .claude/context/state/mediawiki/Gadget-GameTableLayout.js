@@ -4,7 +4,8 @@
  * Module:GameTable writes every list as one table; cards are that table's other look
  * (Template:GameTable/styles.css, gt-as-cards / gt-as-table). The switch only changes a class,
  * so it is instant and the page holds one copy of the list. The reader's choice is kept in
- * localStorage for every list; without one, a list starts as its page wrote it. Sorting is the
+ * localStorage for every list; without one, a list starts as its page wrote it. The switch is one
+ * text button beside the list's [Collapse] toggle, naming the look it changes to. Sorting is the
  * table's own (jquery.tablesorter) in both looks: in cards, the heading row is a sort bar.
  * In the table look the picture and name columns stay in view while the rest scrolls sideways
  * (gt-stick, each with its left edge set here from the widths of the pinned columns before it).
@@ -54,6 +55,9 @@
 				if ( cell ) {
 					cell.classList.add( 'gt-stick' );
 					cell.style.left = left + 'px';
+					if ( !cell.style.backgroundColor ) {
+						cell.style.backgroundColor = backgroundOf( cell );
+					}
 					widest = Math.max( widest, cell.getBoundingClientRect().width );
 				}
 			} );
@@ -61,15 +65,27 @@
 		} );
 	}
 
-	function show( table, look, buttons ) {
+	/** The first colour behind ``element`` that is not see-through: a pinned cell keeps the look it had. */
+	function backgroundOf( element ) {
+		for ( var at = element; at && at.nodeType === 1; at = at.parentElement ) {
+			var colour = window.getComputedStyle( at ).backgroundColor;
+			if ( colour && colour !== 'transparent' && colour !== 'rgba(0, 0, 0, 0)' ) {
+				return colour;
+			}
+		}
+		return '';
+	}
+
+	function show( table, look ) {
 		table.classList.toggle( 'gt-as-cards', look === 'cards' );
 		table.classList.toggle( 'gt-as-table', look === 'table' );
+		if ( table.gtSwapToggle ) {
+			// The switch names the look it changes to.
+			table.gtSwapToggle.textContent = look === 'table' ? 'Cards' : 'Table';
+		}
 		if ( look === 'table' ) {
 			pin( table );
 		}
-		buttons.forEach( function ( button ) {
-			button.setAttribute( 'aria-pressed', String( button.getAttribute( 'data-look' ) === look ) );
-		} );
 	}
 
 	function startingLook( table ) {
@@ -83,31 +99,34 @@
 		return window.matchMedia( '(max-width: 850px)' ).matches ? 'cards' : 'table';
 	}
 
+	/** One text switch beside the list's [Collapse] toggle, in its caption; above the list without one. */
 	function addSwitch( table ) {
 		if ( table.getAttribute( 'data-gt-switch' ) ) {
 			return;
 		}
 		table.setAttribute( 'data-gt-switch', '1' );
-		var bar = document.createElement( 'div' );
-		bar.className = 'gt-swap-switch';
-		var buttons = [ [ 'table', 'Table' ], [ 'cards', 'Cards' ] ].map( function ( pair ) {
-			var button = document.createElement( 'button' );
-			button.type = 'button';
-			button.setAttribute( 'data-look', pair[ 0 ] );
-			button.textContent = pair[ 1 ];
-			bar.appendChild( button );
-			return button;
-		} );
-		buttons.forEach( function ( button ) {
-			button.addEventListener( 'click', function () {
-				var look = button.getAttribute( 'data-look' );
-				remember( look );
-				document.querySelectorAll( 'table.gt-swap' ).forEach( function ( other ) {
-					show( other, look, other.gtSwapButtons || [] );
-				} );
+		var toggle = document.createElement( 'button' );
+		toggle.type = 'button';
+		toggle.className = 'gt-swap-toggle';
+		toggle.addEventListener( 'click', function () {
+			var look = table.classList.contains( 'gt-as-cards' ) ? 'table' : 'cards';
+			remember( look );
+			document.querySelectorAll( 'table.gt-swap' ).forEach( function ( other ) {
+				show( other, look );
 			} );
 		} );
-		table.gtSwapButtons = buttons;
+		table.gtSwapToggle = toggle;
+		var caption = table.querySelector( 'caption' );
+		var section = table.closest( '.mw-collapsible' );
+		var collapse = ( caption && caption.querySelector( '.mw-collapsible-toggle' ) ) ||
+			( section && section.querySelector( '.mw-collapsible-toggle' ) );
+		if ( collapse ) {
+			collapse.parentNode.insertBefore( toggle, collapse );
+		} else if ( caption ) {
+			caption.appendChild( toggle );
+		} else {
+			table.parentNode.insertBefore( toggle, table );
+		}
 		// A folded section draws its table at no width: pin again whenever the table's size changes.
 		if ( window.ResizeObserver ) {
 			new ResizeObserver( function () {
@@ -116,12 +135,13 @@
 				}
 			} ).observe( table );
 		}
-		table.parentNode.insertBefore( bar, table );
-		show( table, startingLook( table ), buttons );
+		show( table, startingLook( table ) );
 	}
 
 	mw.hook( 'wikipage.content' ).add( function ( $content ) {
-		$content[ 0 ].querySelectorAll( 'table.gt-swap' ).forEach( addSwitch );
+		window.setTimeout( function () {
+			$content[ 0 ].querySelectorAll( 'table.gt-swap' ).forEach( addSwitch );
+		} );
 	} );
 
 	window.addEventListener( 'resize', function () {
