@@ -160,14 +160,14 @@
 
 /* A caption or group heading over cards, as a table's caption. */
 .gt-caption,
-.gt-group {
+div.gt-group {
 	grid-column: 1 / -1;
 	font-weight: bold;
 	text-align: center;
 	margin: 0.3em 0;
 }
 
-.gt-group {
+div.gt-group {
 	padding: 4px 10px;
 	text-align: left;
 	background-color: var(--base-1);
@@ -467,20 +467,20 @@
 
 	/* Form numbers, narrow: each row a card, each cell a label and value
 	   line; the heading row is hidden. */
-	.gt-ncards,
-	.gt-ncards > tbody,
-	.gt-ncards tr,
-	.gt-ncards td {
+	.gt-ncards:not(.gt-as-table),
+	.gt-ncards:not(.gt-as-table) > tbody,
+	.gt-ncards:not(.gt-as-table) tr,
+	.gt-ncards:not(.gt-as-table) td {
 		display: block;
 	}
 
-	table.gt-ncards {
+	table.gt-ncards:not(.gt-as-table) {
 		border: 0;
 		background: transparent;
 		box-shadow: none;
 	}
 
-	table.gt-ncards > caption {
+	table.gt-ncards:not(.gt-as-table) > caption {
 		display: block;
 		max-width: none;
 		position: static;
@@ -488,26 +488,26 @@
 		white-space: normal;
 	}
 
-	.gt-ncards > tbody {
+	.gt-ncards:not(.gt-as-table) > tbody {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 		align-items: stretch;
 		gap: 8px;
 	}
 
-	.gt-ncards tr.gt-headrow {
+	.gt-ncards:not(.gt-as-table) tr.gt-headrow {
 		display: none;
 	}
 
-	.gt-ncards tr {
+	.gt-ncards:not(.gt-as-table) tr {
 		padding: 8px 10px;
 		border: 1px solid var(--accent-1);
 		border-radius: 3px;
 		background-color: var(--base-2);
 	}
 
-	.gt-ncards td,
-	.gt-ncards td.gt-num {
+	.gt-ncards:not(.gt-as-table) td,
+	.gt-ncards:not(.gt-as-table) td.gt-num {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -519,7 +519,7 @@
 		white-space: normal;
 	}
 
-	.gt-ncards td.gt-title {
+	.gt-ncards:not(.gt-as-table) td.gt-title {
 		position: static;
 		justify-content: flex-start;
 		margin-bottom: 6px;
@@ -529,12 +529,12 @@
 		background: transparent;
 	}
 
-	.gt-ncards td.gt-none {
+	.gt-ncards:not(.gt-as-table) td.gt-none {
 		display: none;
 	}
 
 	/* A group's heading row (|- class="gt-group") spans the cards' grid. */
-	.gt-ncards tr.gt-group {
+	.gt-ncards:not(.gt-as-table) tr.gt-group {
 		grid-column: 1 / -1;
 		padding: 0;
 		border: 0;
@@ -542,8 +542,8 @@
 		box-shadow: none;
 	}
 
-	.gt-ncards tr.gt-group > td,
-	.gt-ncards tr.gt-group > th {
+	.gt-ncards:not(.gt-as-table) tr.gt-group > td,
+	.gt-ncards:not(.gt-as-table) tr.gt-group > th {
 		display: block;
 		padding: 6px 10px;
 		border: 0;
@@ -552,15 +552,142 @@
 		text-align: center;
 	}
 
-	.gt-ncards .gt-cell-label {
+	.gt-ncards:not(.gt-as-table) .gt-cell-label {
 		display: inline;
 		text-align: left;
 	}
 
-	.gt-ncards .gt-cell-value {
+	.gt-ncards:not(.gt-as-table) .gt-cell-value {
 		font-variant-numeric: tabular-nums;
 	}
 }
+
+/* A reader's choice (the GameTableLayout gadget): cards at any width. */
+.gt-ncards.gt-as-cards,
+	.gt-ncards.gt-as-cards > tbody,
+	.gt-ncards.gt-as-cards tr,
+	.gt-ncards.gt-as-cards td {
+		display: block;
+	}
+table.gt-ncards.gt-as-cards {
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+table.gt-ncards.gt-as-cards > caption {
+		display: block;
+		max-width: none;
+		position: static;
+		text-align: center;
+		white-space: normal;
+	}
+.gt-ncards.gt-as-cards > tbody {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		align-items: stretch;
+		gap: 8px;
+	}
+.gt-ncards.gt-as-cards tr.gt-headrow {
+		display: none;
+	}
+.gt-ncards.gt-as-cards tr {
+		padding: 8px 10px;
+		border: 1px solid var(--accent-1);
+		border-radius: 3px;
+		background-color: var(--base-2);
+	}
+.gt-ncards.gt-as-cards td,
+	.gt-ncards.gt-as-cards td.gt-num {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
+		padding: 1px 0;
+		border: 0;
+		font-size: 0.9em;
+		text-align: right;
+		white-space: normal;
+	}
+.gt-ncards.gt-as-cards td.gt-title {
+		position: static;
+		justify-content: flex-start;
+		margin-bottom: 6px;
+		font-size: 1em;
+		font-weight: bold;
+		text-align: left;
+		background: transparent;
+	}
+.gt-ncards.gt-as-cards td.gt-none {
+		display: none;
+	}
+.gt-ncards.gt-as-cards tr.gt-group {
+		grid-column: 1 / -1;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+.gt-ncards.gt-as-cards tr.gt-group > td,
+	.gt-ncards.gt-as-cards tr.gt-group > th {
+		display: block;
+		padding: 6px 10px;
+		border: 0;
+		border-radius: 6px;
+		font-size: 1em;
+		text-align: center;
+	}
+.gt-ncards.gt-as-cards .gt-cell-label {
+		display: inline;
+		text-align: left;
+	}
+.gt-ncards.gt-as-cards .gt-cell-value {
+		font-variant-numeric: tabular-nums;
+	}
+
+/* In cards, the heading row is a sort bar: the table's own sorter, its headings as buttons. */
+table.gt-ncards.gt-as-cards tr.gt-headrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 6px;
+}
+table.gt-ncards.gt-as-cards tr.gt-headrow > th {
+	display: inline-block;
+	border: 1px solid #a2a9b1;
+	border-radius: 3px;
+	padding: 2px 20px 2px 6px;
+	cursor: pointer;
+}
+
+/* The layout switch: one quiet word beside the [Collapse] toggle, naming the look it changes to. */
+.gt-swap-toggle {
+	float: right;
+	margin: 0 0.6em;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85em;
+	opacity: 0.7;
+	cursor: pointer;
+}
+/* Inside the [Collapse] bar, on its right just before the arrow: the bar is a flex row
+   whose arrow (::after) takes the free space, so the switch takes it instead. */
+.mw-collapsible-toggle.gt-has-swap .gt-swap-toggle {
+	margin-left: auto;
+	margin-right: 0.8em;
+	float: none;
+	font-weight: normal;
+}
+.mw-collapsible-toggle.gt-has-swap::after {
+	margin-left: 0;
+}
+.gt-swap-toggle:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
 /* Sections (p.sections, {{Section Box}}, {{Section Picker}}): a picker of
    cards, each a link to its section, and one collapsible section per group.
    The section's head is its toggle; MediaWiki floats a toggle right, so it is
@@ -823,4 +950,182 @@
    under the head, its text within the border. */
 .gt-at-inside {
 	padding: 4px 12px 0;
+}
+/* Cards in the upgrade look: picture and name on top, each field a chip, the
+   text below. The same rules for a chosen card view (gt-as-cards) and for the
+   narrow screen's default. */
+table.gt-ncards.gt-as-cards tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	align-items: center;
+	gap: 6px;
+}
+table.gt-ncards.gt-as-cards tr > td,
+table.gt-ncards.gt-as-cards tr > td.gt-num {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	order: 2;
+	max-width: 100%;
+	padding: 2px 10px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
+	font-size: 0.85em;
+	font-weight: bold;
+	line-height: 1.4;
+	text-align: left;
+}
+table.gt-ncards.gt-as-cards tr > td .gt-cell-label {
+	display: inline;
+	font-weight: normal;
+	white-space: nowrap;
+}
+table.gt-ncards.gt-as-cards tr > td.gt-img,
+table.gt-ncards.gt-as-cards tr > td.gt-title {
+	order: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 1em;
+}
+table.gt-ncards.gt-as-cards tr > td.gt-title {
+	flex: 1 1 60%;
+}
+table.gt-ncards.gt-as-cards tr > td.gt-img .gt-cell-label,
+table.gt-ncards.gt-as-cards tr > td.gt-title .gt-cell-label,
+table.gt-ncards.gt-as-cards tr > td.gt-long .gt-cell-label,
+table.gt-ncards.gt-as-cards tr.gt-subhead {
+	display: none;
+}
+table.gt-ncards.gt-as-cards tr > td.gt-long {
+	order: 3;
+	flex: 1 0 100%;
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 1em;
+	font-weight: normal;
+}
+table.gt-ncards.gt-as-cards tr > td.gt-none {
+	display: none;
+}
+
+@media screen and (max-width: 850px) {
+table.gt-ncards:not(.gt-as-table) tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	align-items: center;
+	gap: 6px;
+}
+table.gt-ncards:not(.gt-as-table) tr > td,
+	table.gt-ncards:not(.gt-as-table) tr > td.gt-num {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	order: 2;
+	max-width: 100%;
+	padding: 2px 10px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
+	font-size: 0.85em;
+	font-weight: bold;
+	line-height: 1.4;
+	text-align: left;
+}
+table.gt-ncards:not(.gt-as-table) tr > td .gt-cell-label {
+	display: inline;
+	font-weight: normal;
+	white-space: nowrap;
+}
+table.gt-ncards:not(.gt-as-table) tr > td.gt-img,
+table.gt-ncards:not(.gt-as-table) tr > td.gt-title {
+	order: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 1em;
+}
+table.gt-ncards:not(.gt-as-table) tr > td.gt-title {
+	flex: 1 1 60%;
+}
+table.gt-ncards:not(.gt-as-table) tr > td.gt-img .gt-cell-label,
+table.gt-ncards:not(.gt-as-table) tr > td.gt-title .gt-cell-label,
+table.gt-ncards:not(.gt-as-table) tr > td.gt-long .gt-cell-label,
+table.gt-ncards:not(.gt-as-table) tr.gt-subhead {
+	display: none;
+}
+table.gt-ncards:not(.gt-as-table) tr > td.gt-long {
+	order: 3;
+	flex: 1 0 100%;
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 1em;
+	font-weight: normal;
+}
+table.gt-ncards:not(.gt-as-table) tr > td.gt-none {
+	display: none;
+}
+}
+
+/* The sort bar spans the cards; the picture leads its card; a field with no value has no chip. */
+table.gt-ncards.gt-as-cards tr.gt-headrow { grid-column: 1 / -1; }
+table.gt-ncards.gt-as-cards tr > td.gt-img { order: -1; }
+table.gt-ncards.gt-as-cards tr > td.gt-empty { display: none; }
+@media screen and (max-width: 850px) {
+	table.gt-ncards:not(.gt-as-table) tr > td.gt-img { order: -1; }
+	table.gt-ncards:not(.gt-as-table) tr > td.gt-empty { display: none; }
+}
+
+/* In the table look, the picture and name columns stay in view while the rest scrolls
+   (the GameTableLayout gadget marks them gt-stick and sets each one's left edge). */
+table.gt-swap.gt-as-table .gt-stick {
+	position: sticky;
+	z-index: 1;
+}
+table.gt-swap.gt-as-table th.gt-stick {
+	z-index: 2;
+}
+
+/* The sort bar's headings: the sorter's arrow after the text, never over it; the picture
+   column has no heading to sort by in cards. */
+table.gt-ncards.gt-as-cards tr.gt-headrow > th {
+	padding: 2px 22px 2px 8px;
+	background-position: right 6px center;
+	text-align: left;
+}
+table.gt-ncards.gt-as-cards tr.gt-headrow > th.gt-img-head {
+	display: none;
+}
+/* The switch sits on the bar's middle line, as the arrow does. */
+.mw-collapsible-toggle.gt-has-swap .gt-swap-toggle {
+	align-self: center;
+	line-height: 1;
+}
+/* The skin draws the sort mark as the heading's ::after at its left edge: in the sort bar,
+   at its right edge instead, clear of the text. */
+table.gt-ncards.gt-as-cards tr.gt-headrow > th {
+	position: relative;
+}
+table.gt-ncards.gt-as-cards tr.gt-headrow > th::after {
+	left: auto;
+	right: 4px;
+	width: 14px;
+}
+
+/* A sortable heading: its text and the skin's sort mark (::after, in the heading's left
+   padding) on one middle line, however tall the heading row is. */
+table.gt-table th.headerSort {
+	vertical-align: middle;
+}
+table.gt-table th.headerSort::after {
+	top: 50%;
+	bottom: auto;
+	transform: translateY(-50%);
 }

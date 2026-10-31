@@ -253,7 +253,8 @@ def _expression(one: PerLevel, scale: float = 1, lead: float = 0) -> str:
             return f"{n(base)} {'−' if x1 < 0 else '+'} {decay}"
         return f"−{decay}" if x1 < 0 else decay
     if kind == "power":
-        return f"{n(one.number('per'))}^{counter}"
+        power, base = f"{n(one.number('per'))}^{counter}", one.base * scale
+        return f"{n(base)} × {power}" if base else power
     if kind == "charm":
         x1, x2 = one.number("x1") * scale, one.number("x2") * scale
         return (f"min({n(x1)} + {n(x2)} × {counter} ÷ (50 + {term}), {n(x2)}) + "

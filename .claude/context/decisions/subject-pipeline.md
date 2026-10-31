@@ -9,8 +9,6 @@ The maintainer's rulings, current only. How they were reached: [subject-pipeline
 | **Repositories** (`repos/<area>/<system>/`, rows in `models/<area>/<system>/`, a Combined's row beside it as `<Combined>Row`) | Game data: what the build holds, and game data joined with its own rules or parameters (a Combined repository named for the thing: a measurement with its cost, a jar with its price, a foe with the name its rule gives it). A rule's step bindings (`Stepped`) and its calculator formula are declared here. | Yes |
 | **Subjects** (`subjects/<area>/<system>/<subject>.py`) | One page: declarations over repositories, and nothing else. | No |
 
-There is no third layer. `views/` is gone.
-
 **No folder for one module** (the maintainer, 2026-10-31): a place's folder holding a single module (beside `__init__.py`, with no sub-folders) is folded into its parent, in every layer (`models/`, `repos/`, `subjects/`, `facts/`). `move-places` and the module-at-its-place check apply the rule, so a place's folder exists only when it holds two modules or more.
 
 **No wiki below subjects** (the maintainer, 2026-10-31): models, repositories and facts hold the game only. A wiki name, picture number, template, page or the wiki's reading of a value belongs to the subject (or a wiki override a subject reads), never to a model, repository or fact, in code or in docstrings. The banned pattern "wiki below subjects" holds today's cases per file, only falling.
@@ -22,6 +20,14 @@ There is no third layer. `views/` is gone.
 - **Never** game data or a game join (a repository's: `Combined`, sections, rules), page rows, or one page's assembly (its subject's: the Bonuses page's `BonusRows`/`BonusVials` stay with it unless a second page reads them).
 - **Several readers**: a view read by one page only moves into that subject; one reader is enough where it is the machinery under `core/` (`tests/test_views.py`).
 - Wiki words are allowed in `views/` and `subjects/` only; the shortcut scan holds views to a repository's rules, per file and per kind; the layer order is `test_package_habits`'.
+
+**core/wiki reads and writes the wiki; subjects/_core builds pages** (the maintainer, 2026-10-31):
+
+- `core/wiki` is the bot's traffic with the wiki only: the client, sandbox writes, handover, files and uploads, purges and wiki checks.
+- `subjects/_core` is the page machinery: `Subject`, `Table` and the declarations, `Shown` rows, the data-page writer, the number writer and the per-level notation. The changelog builds wiki pages and sits on the subjects side too.
+- **A view holds data; a subject writes.** A view gives typed rows and never formats a number; a page's words with numbers in them (a worn item's amounts, a group's label) are display columns on the subject's `Shown` rows, through the number writer. A piece several pages write the same way is one shared `Shown` row, not a module of helpers.
+- Game-value tidying is not writing: `whole_or_float` (an int where the value is whole) belongs to the model layer, and repositories and stores read it there.
+- The move of the page machinery out of `core/wiki` is W106's; until it lands, new code follows the rule against today's paths.
 
 ## A subject
 

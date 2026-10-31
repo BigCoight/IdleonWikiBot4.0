@@ -162,8 +162,8 @@ local function draw(frame, rows, columns, caption, collapsed)
         end
         drawn[#drawn + 1] = { key = row.name or at, cells = cells }
     end
-    -- A card per item at every width; an item with no description is its fields alone.
-    return T.draw(frame, { name = 'items', form = 'upgrade', title = 'name', caption = caption, rows = drawn, columns = spec,
+    -- A table
+    return T.draw(frame, { name = 'items', form = 'table', title = 'name', caption = caption, rows = drawn, columns = spec,
         class = 'wikitable sortable mw-collapsible' .. (collapsed and ' mw-collapsed' or '') })
 end
 
