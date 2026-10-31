@@ -7,7 +7,8 @@ from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_2.post_office.post_office_box import (
     PostOfficeBox as PostOfficeBoxModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_2.post_office.post_office_box_cap_repo import (
     PostOfficeBoxCapRepo,
 )

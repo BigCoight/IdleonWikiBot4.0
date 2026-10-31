@@ -23,7 +23,7 @@ from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import Feeds, feeds_of
 from idleonwikibot.models.plumbing.bonus_index.bonus_vial import BonusVial
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
-from idleonwikibot.repos._core.combined import Join
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.joined_view import JoinedView
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource

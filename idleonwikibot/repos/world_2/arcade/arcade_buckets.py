@@ -22,10 +22,10 @@ from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
 )
 from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.fact_groups import FactGroups
 from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
-from idleonwikibot.repos._core.override_joins import JoinOverride
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.world_2.arcade.arcade_reward_repo import ArcadeRewardRepo
@@ -148,4 +148,4 @@ class ArcadeBucketRepo(GroupedRepo[ArcadeBucketRow]):
 
     place = Place("Arcade")
     grouped = Grouped(ArcadeBucketRewardRepo, by="tier", into="rewards")
-    overrides = (JoinOverride(ArcadeBucketsFile, "bucket", by="tier", fields=("name",)),)
+    joins = (Join(ArcadeBucketsFile, table="bucket", by="tier", take=("name",)),)

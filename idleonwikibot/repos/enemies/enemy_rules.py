@@ -5,7 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.enemies.enemy_rules import EnemyRules as EnemyRulesModel
 from idleonwikibot.models.enemies.tempest_drops import DustTypes, GearRule
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 

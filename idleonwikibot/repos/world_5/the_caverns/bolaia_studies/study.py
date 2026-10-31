@@ -6,8 +6,9 @@ from idleonwikibot.facts.world_5.the_caverns.cavern_rules import STUDY_RULES
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.bolaia_study import BolaiaStudy
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     BolaiaStudyRepo,

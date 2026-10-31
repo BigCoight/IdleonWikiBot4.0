@@ -44,11 +44,10 @@ build of every extracted build.
 from __future__ import annotations
 
 import typing
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field, replace
-from typing import ClassVar, Literal
+from collections.abc import Callable, Sequence
+from dataclasses import replace
+from typing import ClassVar
 
-from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import (
     JoinedParts,
@@ -57,100 +56,12 @@ from idleonwikibot.models._core.field_reads import (
     field_value,
 )
 from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.join import Join, file_joins, position_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.override_joins import JoinOverride, named_in
 from idleonwikibot.repos._core.repository_rows import row_key
-from idleonwikibot.repos._core.rule_joins import RuleDeclaration, is_rule, rule_repository
+from idleonwikibot.repos._core.rule_joins import is_rule, rule_repository
 from idleonwikibot.repos._core.version import Version
-
-
-@dataclass(frozen=True)
-class Join:
-    """A source with one row per thing, joined onto the primary's rows."""
-
-    #: The source repository, or a rule run on each primary row (its repository made with the combined one).
-    source: type[AnyRepository] | RuleDeclaration
-    #: The primary's key for a source row's value, ``{}`` standing for the value.
-    key: str = "{}"
-    #: The source field holding the value; the source's own key when unset.
-    by: str | None = None
-    #: What the value names: the primary's key, or its position in the ordered rows.
-    to: Literal["key", "position"] = "key"
-    #: Field values a source row must hold to join (``{"page": 0}``).
-    where: Mapping[str, Json] = field(default_factory=dict)
-    #: The source's fields left out: those that only repeat the key.
-    drop: tuple[str, ...] = ()
-    #: Source field -> its name in the combined row, for a name another source holds.
-    rename: Mapping[str, str] = field(default_factory=dict)
-    #: The field the source's row is held under whole, in place of its fields one by one.
-    into: str | None = None
-    #: Whether every primary row has a source row: one without is a problem.
-    required: bool = False
-    #: The primary row's field naming the source row's key, or a pattern over its fields (``"{repository}|{key}"``),
-    #: or with ``to="position"`` a field naming its position in the source's rows; several primary rows may share one.
-    on: str | None = None
-
-    @property
-    def repo(self) -> type[AnyRepository]:
-        """The joined repository: the source, or the one made for its rule (:mod:`rule_joins`).
-
-        Raises:
-            TypeError: If read before the combined repository made it.
-        """
-        if is_rule(self.source):
-            raise TypeError(f"{self.source.rule} is read before its combined repository made its repository")
-        return self.source
-
-    def field(self) -> str:
-        """The field a rule's join fills: ``into``, else the one name it renames to."""
-        named = self.into or next(iter(self.rename.values()), None)
-        if named is None:
-            raise TypeError(f"a joined {self.source!r} names no field (into= or rename=)")
-        return named
-
-    def fields(self) -> tuple[str, ...]:
-        """The source model's fields the combined row takes, under their source names; none where it is held whole."""
-        if self.into is not None:
-            return ()
-        model = self.repo.model_class()
-        return tuple(name for name in model.model_fields if name not in self.drop)
-
-    def named(self, name: str) -> str:
-        """``name``'s field in the combined row."""
-        return named_in(self.rename, name)
-
-    def matched[T](self, rows: Mapping[str, T], read: Callable[[T, str], object], primary: list[str | None]) -> dict[str, str]:
-        """The source key of each of ``rows``, under the primary's key it joins.
-
-        ``primary`` is the primary's keys in its order (``None`` for a
-        placeholder). A row whose value names no primary row is returned under
-        ``"?<source key>"``, for the caller to report.
-        """
-        keys = set(filter(None, primary))
-        found: dict[str, str] = {}
-        for key, row in rows.items():
-            if any(read(row, name) != value for name, value in self.where.items()):
-                continue
-            value = key if self.by is None else read(row, self.by)
-            target: str | None = None
-            if self.to == "position":
-                at = _position(value)
-                target = primary[at] if at is not None and 0 <= at < len(primary) else None
-            elif value is not None:
-                target = self.key.format(value)
-                target = target if target in keys else None
-            found[target if target is not None else f"?{key}"] = key
-        return found
-
-
-def _position(value: object) -> int | None:
-    """``value`` as a position, or ``None`` for one that is not a whole number."""
-    if not isinstance(value, (int, float, str)):
-        return None
-    try:
-        return int(value) if float(value) == int(value) else None
-    except ValueError:
-        return None
 
 
 def _model_field(row: object, name: str) -> object:
@@ -210,7 +121,7 @@ class AnyCombined(AnyRepository):
         found: dict[str, str] = {}
         for key, row in self.built_sources()[self.primary].items():
             value = row_key(on, key, row) if "{" in on else field_value(row, on)
-            at = _position(value) if one.to == "position" else None
+            at = position_of(value) if one.to == "position" else None
             named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
             if named is not None and named in source.by_key:
                 found[key] = named
@@ -252,6 +163,7 @@ class Combined[R: Model](Repository[R], AnyCombined):
             return  # a kind of combined repository, declaring no join of its own
         if cls.place is None:
             cls.place = primary.place
+        cls.joins, cls.overrides = file_joins(cls.joins, cls.overrides)
         cls.joins = tuple(replace(one, source=rule_repository(cls, one.field(), one.source)) if is_rule(one.source) else one
                           for one in cls.joins)
         cls.names_from = cls.names_from or primary.names_from

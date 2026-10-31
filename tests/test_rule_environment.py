@@ -35,8 +35,9 @@ from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRule
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.version import Version

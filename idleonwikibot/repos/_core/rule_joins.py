@@ -45,7 +45,7 @@ _KINDS: dict[type, tuple[type[AnyRepository], str]] = {
 _MADE: set[type[AnyRepository]] = set()
 
 
-def is_rule(source: type[AnyRepository] | RuleDeclaration) -> TypeIs[RuleDeclaration]:
+def is_rule(source: object) -> TypeIs[RuleDeclaration]:
     """Whether a join's source is a rule declaration, its repository still to be made."""
     return isinstance(source, (Priced, Stepped, Summed, At, Tested, Answered))
 

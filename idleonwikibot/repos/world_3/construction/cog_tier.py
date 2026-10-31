@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_3.construction.boost_cog_tier import BoostCogTier
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_3.construction.basic_cog_repo import BasicCogTierRepo
 from idleonwikibot.repos.world_3.construction.boost_cog_tier_repo import BoostCogTierRepo
 

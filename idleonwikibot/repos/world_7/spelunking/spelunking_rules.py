@@ -7,7 +7,8 @@ from idleonwikibot.models.world_7.spelunking.auto_mode import SpelunkingAutoElix
 from idleonwikibot.models.world_7.spelunking.spelunking_rules import (
     SpelunkingRules as SpelunkingRulesModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_7.spelunking.spelunking_auto_mode_repo import (
     SpelunkingAutoModeRepo,
 )

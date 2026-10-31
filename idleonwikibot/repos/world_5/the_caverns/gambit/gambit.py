@@ -7,8 +7,9 @@ from idleonwikibot.facts.world_5.the_caverns.gambit_rules import GAMBIT_RULES
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.gambit_bonus import GambitBonus
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import At, AtRepo
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (

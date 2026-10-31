@@ -5,7 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_7.sushi import Sushi as SushiModel
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_7.sushi_station.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
 )

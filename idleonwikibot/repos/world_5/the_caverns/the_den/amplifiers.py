@@ -7,8 +7,9 @@ from idleonwikibot.facts.world_5.the_caverns.cavern_rules import DEN_RULES
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import DenAmplifier
 from idleonwikibot.overrides.constants import pending
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.the_den.amp_debuff_facts import (

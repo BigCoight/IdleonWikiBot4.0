@@ -7,8 +7,9 @@ import pytest
 from idleonwikibot.models.account.guild_bonuses.guild_bonus import (
     GuildBonus as GuildBonusModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.combined_captures import combined_repositories
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_repo import GuildBonusRepo
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
     GuildBonusScreenRepo,

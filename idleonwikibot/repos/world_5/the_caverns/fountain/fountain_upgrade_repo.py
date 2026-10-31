@@ -14,9 +14,10 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
 )
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.declared_sections import Reads, entry_of
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.membership import Always, Lacking, Membership
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place

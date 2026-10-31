@@ -17,6 +17,7 @@ from idleonwikibot.models._core.group import group_row
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.combined import with_overrides
 from idleonwikibot.repos._core.declared import Declared
+from idleonwikibot.repos._core.join import Join, file_joins
 from idleonwikibot.repos._core.override_joins import JoinOverride
 
 
@@ -33,13 +34,17 @@ class GroupedRepo[G: Model](Repository[G]):
     """A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order."""
 
     grouped: ClassVar[Grouped]
-    #: Override tables joined onto each group (:class:`~idleonwikibot.repos._core.override_joins.JoinOverride`).
+    #: Override files' tables joined onto each group (`Join` with ``table=``), each checked against the build.
+    joins: ClassVar[tuple[Join, ...]] = ()
     overrides: ClassVar[tuple[JoinOverride, ...]] = ()
     over: AnyRepository
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
         Declared.wire(cls, cls.grouped.over)
+        kept, cls.overrides = file_joins(cls.joins, cls.overrides)
+        if kept:
+            raise TypeError(f"{cls.__name__}: a grouping joins override files only; a repository is joined in a Combined")
 
     def build(self) -> None:
         declared = self.grouped

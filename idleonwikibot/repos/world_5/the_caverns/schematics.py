@@ -12,8 +12,9 @@ from idleonwikibot.models.world_5.the_caverns.building import (
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo

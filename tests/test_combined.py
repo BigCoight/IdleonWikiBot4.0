@@ -8,12 +8,13 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.combined_captures import (
     combined_repositories,
     recompose,
     source_names,
 )
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import key_of
 from idleonwikibot.repos._core.registry import all_repositories

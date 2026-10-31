@@ -17,7 +17,8 @@ from idleonwikibot.models.world_5.the_caverns.monuments.justice_rule import (
 )
 from idleonwikibot.repos._core.across import Across, Split
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.monuments.justice_rule_facts import (
     ONLY,

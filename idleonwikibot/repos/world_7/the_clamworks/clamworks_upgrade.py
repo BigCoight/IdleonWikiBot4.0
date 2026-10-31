@@ -6,7 +6,8 @@ from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.world_7.the_clamworks.clamworks_upgrade import (
     ClamworksUpgrade as ClamworksUpgradeModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo import (
     ClamworksFillRepo,
 )

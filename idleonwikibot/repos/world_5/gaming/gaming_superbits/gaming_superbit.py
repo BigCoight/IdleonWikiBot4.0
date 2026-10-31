@@ -6,7 +6,8 @@ from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.gaming.gaming_superbits.gaming_superbits import (
     GamingSuperbit as GamingSuperbitModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_place_repo import (
     GamingSuperbitPlaceRepo,
 )

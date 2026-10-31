@@ -6,7 +6,8 @@ from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_3.worship.worship_rules import (
     WorshipRules as WorshipRulesModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_3.worship.worship_enemy_repo import WorshipScreenFacts
 from idleonwikibot.repos.world_3.worship.worship_rules_repo import WorshipRulesRepo
 

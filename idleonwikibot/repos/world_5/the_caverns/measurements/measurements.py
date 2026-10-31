@@ -8,8 +8,9 @@ from idleonwikibot.facts.world_5.the_caverns.measurements.measurement_cost_rule 
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.world_5.the_caverns.hole_measurement import HoleMeasurement
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
     HoleMeasurementRepo,
     MeasurementStatRepo,

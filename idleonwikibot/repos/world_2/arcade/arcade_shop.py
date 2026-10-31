@@ -16,9 +16,10 @@ from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.field_history import FieldHistory
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import At, Summed
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo

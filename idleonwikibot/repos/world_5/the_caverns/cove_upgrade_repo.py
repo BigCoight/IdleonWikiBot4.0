@@ -11,8 +11,9 @@ from idleonwikibot.models.world_5.the_caverns.cove_upgrade import CoveUpgrade
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo

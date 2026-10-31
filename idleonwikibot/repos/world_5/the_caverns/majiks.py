@@ -5,8 +5,9 @@ from __future__ import annotations
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import MAJIK_RULES
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import CosmoUpgrade
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Priced
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import CosmoUpgradeRepo
 
 

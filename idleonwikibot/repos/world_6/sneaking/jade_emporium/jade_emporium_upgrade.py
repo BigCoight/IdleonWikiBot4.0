@@ -6,7 +6,8 @@ from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
     JadeEmporiumUpgrade as JadeEmporiumUpgradeModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_order_repo import (
     JadeEmporiumOrderRepo,
 )

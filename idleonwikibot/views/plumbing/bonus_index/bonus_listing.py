@@ -12,7 +12,7 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.exported_data import exported_dump
 from idleonwikibot.models.items.item import Item
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
-from idleonwikibot.repos._core.combined import Join
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.joined_view import JoinedView
 from idleonwikibot.repos._core.row_paths import number_at
 from idleonwikibot.repos.items.item_repo import ItemRepo

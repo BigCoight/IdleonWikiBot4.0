@@ -5,7 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
 from idleonwikibot.models.world_4.laboratory.lab_board import LabRing
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_4.laboratory.jewel_rules_facts import JewelRulesFacts
 from idleonwikibot.repos.world_4.laboratory.lab_board_facts import LabBoardFacts
 from idleonwikibot.repos.world_4.laboratory.lab_bubble_levels_record_facts import (

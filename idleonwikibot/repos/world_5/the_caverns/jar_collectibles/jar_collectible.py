@@ -6,7 +6,8 @@ from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible import (
     JarCollectible as JarCollectibleModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_page_repo import (
     JarCollectiblePageRepo,
 )

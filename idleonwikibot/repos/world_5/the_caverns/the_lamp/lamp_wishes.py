@@ -7,8 +7,9 @@ from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish import LampWish
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.declared import Answered
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.section import Section
 

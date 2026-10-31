@@ -16,9 +16,9 @@ from idleonwikibot.models.overrides.names.arcade_currencies import ArcadeCurrenc
 from idleonwikibot.models.world_2.arcade.arcade_level_step import ArcadeLevelCounter
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.levelled import Tested, TestedRepo
-from idleonwikibot.repos._core.override_joins import JoinOverride
 from idleonwikibot.repos._core.places import Place
 
 #: The bonus the shared levels are read on: the rules test the level alone, alike for every bonus.
@@ -74,5 +74,5 @@ class ArcadeLevelStepRepo(Combined[ArcadeLevelStepRepoRow]):
         Join(Tested(ARCADE_COST, "ArcadeCost", arguments=(FIRST,), offset=1), drop=("level",), rename={"value": "price"},
              required=True),
         Join(ArcadeLevelCounterRepo, drop=("level",), required=True),
+        Join(ArcadeCurrenciesFile, table="currency", by="counter", on="counter", take=("currency",)),
     )
-    overrides = (JoinOverride(ArcadeCurrenciesFile, "currency", by="counter", on="counter", fields=("currency",)),)

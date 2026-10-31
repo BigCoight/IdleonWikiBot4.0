@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.repos._core.combined import Join
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.joined_view import JoinedView
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
