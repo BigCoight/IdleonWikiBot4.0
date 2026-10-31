@@ -125,3 +125,10 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 
 - **A section is read by one `Section`, its shape an option**: by position (none), `keyed=True`, `grouped=True` (with `group=`), `one=True` (with `optional=True` for a later patch), `entries=(...)`. Overloads give each option its typed rows; the classes behind it are the machinery. Every declaration is converted in this task by a scripted rewrite, proved by identical exports. `FactGroups`/`FactEntries` stay a pair: their input is a fact record, not a section.
 - **A join is one `Join`, of a repository, a rule or an override file**: an override file's table with its per-build claim sits in `joins` beside the rest, the Combined telling it by its type; `JoinOverride` and `overrides=` go once their two uses are converted.
+
+## What the stat formulas read (the maintainer, 2026-10-31)
+
+- `bonus_terms.toml` goes. `BonusTermRepo` (`repos/plumbing/bonus_index/`) holds what the formulas' code reads. Its rows come from a code fact that reads which list each called block's branch indexes by its key argument; the registry's declared sections give the repository for that list. The file keeps only what the code cannot show, checked against each build, and only shrinks.
+- No field names in any file: how a row is read is a `TermRow` protocol on its model, with position and key defaults.
+- The terms that are no bonus are code: a declared tuple in `core/bonuses/vocabulary.py` beside `GUARD_CALLS`.
+- Design note: `.claude/context/drafts-W115/bonus-terms-design.md`.
