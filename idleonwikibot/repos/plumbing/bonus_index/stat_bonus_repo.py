@@ -6,10 +6,9 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import TypedDict
 
-from pydantic import BaseModel
-
 from idleonwikibot.core.bonuses.code_keys import keyed_from_code
 from idleonwikibot.core.bonuses.formulas import Formulas
+from idleonwikibot.core.bonuses.listed_places import listed_place, place_order
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
     cavern_names,
@@ -21,12 +20,15 @@ from idleonwikibot.core.bonuses.resolve import (
     Source,
     bonus_terms,
 )
-from idleonwikibot.core.bonuses.row_reads import Rows
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
-from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
+    STAT_FORMULAS,
+    StatFormulasRecord,
+)
+from idleonwikibot.models._core.exported_data import exported_dump
 from idleonwikibot.models.items.worn_stat import WORN_TOTAL, WornStat
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     BonusKey,
@@ -58,7 +60,7 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
 LEAST_SOURCES = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
-def worn_mismatch(record: BaseModel) -> list[str]:
+def worn_mismatch(record: StatFormulasRecord) -> list[str]:
     """The ``TotalStats`` rules of the stat formulas' ``record`` that read `WORN_TOTAL` and are no `WornStat`'s,
     and the `WornStat` rules that are no such rule."""
     formulas = Formulas.read(record)
@@ -166,7 +168,7 @@ class StatBonusRepo(Repository[StatBonus]):
             self.version.problem(f"stat_names.toml: store labels {store.labels} cannot be built")
             return {}
         loaded = Loader.for_version(self.version).get(repo_cls)
-        return {key: str(row.model_dump(by_alias=True).get("name", key)) for key, row in loaded.items()}
+        return {key: str(exported_dump(row).get("name", key)) for key, row in loaded.items()}
 
     def _add_store(self, store: StatStore, stored: list[StatBonusGrant], labels: Mapping[str, str]) -> None:
         """The stat that lists what ``store.rule`` writes into ``store.into``."""
@@ -238,15 +240,12 @@ class StatBonusRepo(Repository[StatBonus]):
         stat."""
         used = {one.where for one in grants} | set(held)
         out: list[StatBonusPlace] = []
-        for place in sorted(found.replaces, key=lambda one: (one.kind, one.start or 0, one.end or 0)):
+        for place in sorted(found.replaces, key=place_order):
             replaces = found.replaces[place]
             if str(place) not in used and not replaces:
                 continue
             name = place_names.get((place.kind, place.start), "") if place.start is not None else ""
-            out.append(StatBonusPlace(
-                id=str(place), kind=place.kind, start=place.start, end=place.end, name=name,
-                replaces=replaces, fixed=found.fixed.get(place),
-                includes=list(held.get(str(place), []))))
+            out.append(listed_place(place, name, replaces, found.fixed.get(place), list(held.get(str(place), []))))
         return out
 
     def _place_names(self) -> dict[tuple[str, int], str]:
@@ -315,7 +314,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 grants.extend(self._worn(stat, formulas))
         return _Direct(grants, includes, unresolved, found, stored)
 
-    def _check_worn(self, record: BaseModel) -> None:
+    def _check_worn(self, record: StatFormulasRecord) -> None:
         """A problem for each rule `worn_mismatch` finds."""
         for rule in worn_mismatch(record):
             self.version.problem(f"WornStat: {rule} is not both a WornStat and a TotalStats rule reading {WORN_TOTAL}")
@@ -329,16 +328,13 @@ class StatBonusRepo(Repository[StatBonus]):
 
     @staticmethod
     def _grant(term: Term, row: BonusKey, resolver: Resolver, percent: bool) -> StatBonusGrant:
-        held = resolver.repositories[row.repository][row.key]
-        shown = held.get("displayName") or held.get("name") or row.key
-        return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
-                              slot=row.slot, term=str(term), text=row.text, percent=percent)
+        return resolver.grant(term, row, percent)
 
     def resolver(self, names: set[str], sources: Iterable[Source], working: Iterable[Working]) -> Resolver:
         """A resolver over each named repository this build can build: its rows as exported, each with its
         place, and as its models, which answer for their keys and words."""
         rows, places, models = exported_rows(self.version, names)
-        found: dict[str, Rows] = {name: {key: {**row, POSITION: places[name][key]}
+        found = {name: {key: {**row, POSITION: places[name][key]}
                                          for key, row in held.items()} for name, held in rows.items()}
         missing = sorted(names - set(found) - {""})
         if missing:

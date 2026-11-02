@@ -1440,9 +1440,6 @@
 ["hand rebuilds"."repos/npcs/npc_repo.py"]
 "copied fields" = 2
 
-["hand rebuilds"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"copied fields" = 2
-
 ["hand rebuilds"."repos/plumbing/game_lists/behaviour_repo.py"]
 "copied fields" = 4
 

@@ -32,9 +32,8 @@ That is :mod:`core.bonuses.resolve`'s, from ``overrides/names/bonus_terms.toml``
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any
 
 from tree_sitter import Node
 
@@ -321,10 +320,3 @@ def code_percent(code: str) -> frozenset[Term]:
         places.setdefault(term, set()).add(_in_percent(found[1], source))
     return frozenset(term for term, where in places.items() if where == {True})
 
-
-def rule_code(rule: Mapping[str, Any]) -> str:
-    """A stored rule's statements and expression, joined as the bundle runs them."""
-    parts = [*rule.get("statements", [])]
-    if rule.get("expression") is not None:
-        parts.append(f"return {rule['expression']}")
-    return "function _(){" + ";".join(parts) + "}"

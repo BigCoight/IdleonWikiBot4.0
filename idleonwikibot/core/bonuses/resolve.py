@@ -38,7 +38,7 @@ from idleonwikibot.core.bonuses.row_reads import (
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
 from idleonwikibot.models._core.term_row import KeyedTerm, WordedTerm, at_slot, read_of
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusGrant
 from idleonwikibot.repos._core.overrides import load
 
 
@@ -313,6 +313,13 @@ class Resolver:
                     index.setdefault(compare(value), []).append((key, slot, value))
             self._indexes[wanted] = index
         return self._indexes[wanted]
+
+    def grant(self, term: Term, row: BonusKey, percent: bool) -> StatBonusGrant:
+        """The grant of ``row`` by ``term``, named as a player sees the row."""
+        held = self.repositories[row.repository][row.key]
+        shown = held.get("displayName") or held.get("name") or row.key
+        return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
+                              slot=row.slot, term=str(term), text=row.text, percent=percent)
 
     def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[BonusKey]]:
         """The first source that describes ``term`` and the rows every

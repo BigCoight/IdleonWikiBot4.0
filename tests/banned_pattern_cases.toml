@@ -554,8 +554,6 @@
 "core/app/work_routes.py" = 6
 "core/bonuses/resolve.py" = 7
 "core/bonuses/row_reads.py" = 8
-"core/bonuses/formulas.py" = 4
-"core/bonuses/terms.py" = 2
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
 "core/cli/wiki_history_calls.py" = 2

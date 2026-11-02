@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
 
-from pydantic import BaseModel
-
-from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms, rule_code
-from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import rule_of
+from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
+    StatFormulasRecord,
+    StatRule,
+    rule_of,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,25 +29,22 @@ class Formulas:
     Built from the ``stat_formulas`` fact's record.
     """
 
-    rules: dict[str, Mapping[str, Any]]
+    rules: dict[str, StatRule]
     refused: dict[str, str] = field(default_factory=dict)
     #: Each block that hands a key it has no branch for on to another block (``Holes`` to ``Holes2``).
     hands_on: dict[str, str] = field(default_factory=dict)
     _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
 
     @classmethod
-    def from_record(cls, record: Mapping[str, Any]) -> Formulas:
-        rules: dict[str, Mapping[str, Any]] = {}
-        for block, branches in record["blocks"].items():
-            for key, rule in branches.items():
-                rules[f"{block}.{key}"] = rule
-        return cls(rules=rules, refused=dict(record.get("refused", {})), hands_on=dict(record.get("hands_on", {})))
+    def from_record(cls, record: StatFormulasRecord) -> Formulas:
+        rules = {f"{block}.{key}": rule for block, branches in record.blocks.items() for key, rule in branches.items()}
+        return cls(rules=rules, refused=dict(record.refused), hands_on=dict(record.hands_on))
 
     @classmethod
-    def read(cls, *records: BaseModel | None) -> Formulas:
+    def read(cls, *records: StatFormulasRecord | None) -> Formulas:
         """The formulas of a formulas fact's records (`STAT_FORMULAS`, `SCREEN_FORMULAS`), joined in order;
         a build without one reads the rest."""
-        return cls.joined(*(cls.from_record(one.model_dump()) for one in records if one is not None))
+        return cls.joined(*(cls.from_record(one) for one in records if one is not None))
 
     @classmethod
     def joined(cls, *parts: Formulas) -> Formulas:
@@ -70,8 +68,8 @@ class Formulas:
         return [rule for rule in self.rules if rule.partition(".")[0] == name]
 
     def code(self, rule: str) -> str:
-        """The rule's code, as one function body (`rule_code`)."""
-        return rule_code(self.rules[rule])
+        """The rule's code, as one function body (`StatRule.code`)."""
+        return self.rules[rule].code
 
     def percent(self, stat: str) -> frozenset[Term]:
         """The stat's terms that only multiply it by a percentage."""

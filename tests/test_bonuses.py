@@ -15,12 +15,14 @@ import pytest
 from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import Place, rule_places
 from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
-from idleonwikibot.core.bonuses.terms import Term, code_terms, rule_code
+from idleonwikibot.core.bonuses.terms import Term, code_terms
 from idleonwikibot.core.bonuses.vocabulary import Working
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     STAT_FORMULAS,
+    StatFormulasRecord,
+    StatRule,
     block_rules,
     function_bodies,
 )
@@ -83,15 +85,14 @@ def test_a_save_read_keeps_its_literal_indexes() -> None:
 
 
 def _formulas() -> Formulas:
-    return Formulas.from_record({"blocks": {
+    return Formulas.from_record(StatFormulasRecord(blocks={
         "SkillStats": {
-            "MiningEfficiency": {"inputs": [], "statements": [], "expression":
-                'x._customBlock_SkillStats("AllEfficiencies")*k._customBlock_GetTalentNumber(1,85)'},
-            "AllEfficiencies": {"inputs": [], "statements": [], "expression":
-                'w._customBlock_EtcBonuses("48")'},
+            "MiningEfficiency": StatRule(inputs=[], statements=[], expression=
+                'x._customBlock_SkillStats("AllEfficiencies")*k._customBlock_GetTalentNumber(1,85)'),
+            "AllEfficiencies": StatRule(inputs=[], statements=[], expression='w._customBlock_EtcBonuses("48")'),
         },
-        "Holes": {"B_UPG": {"inputs": ["t", "i"], "statements": [], "expression": "t"}},
-    }, "refused": {}})
+        "Holes": {"B_UPG": StatRule(inputs=["t", "i"], statements=[], expression="t")},
+    }, refused={}))
 
 
 def test_a_stat_reads_another_stat_as_a_reference_and_the_chain_is_kept() -> None:
@@ -116,9 +117,8 @@ def test_a_dispatch_the_resolver_knows_is_not_followed_as_a_stat() -> None:
 
 
 def test_a_stored_rule_reads_back_as_the_code_it_was_stored_from() -> None:
-    rule = {"inputs": [], "statements": ["a=1"], "expression": "a"}
-    assert rule_code(rule) == "function _(){a=1;return a}"
-    assert rule_code({"statements": ["a=1"], "expression": None}) == "function _(){a=1}"
+    assert StatRule(inputs=[], statements=["a=1"], expression="a").code == "function _(){a=1;return a}"
+    assert StatRule(inputs=[], statements=["a=1"], expression=None).code == "function _(){a=1}"
 
 
 # ----------------------------------------------------------------------
@@ -558,7 +558,7 @@ def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
 
 def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
 
-    formulas = Formulas(rules={"ExpMulti.5": {"statements": [], "expression": "1"}})
+    formulas = Formulas(rules={"ExpMulti.5": StatRule(inputs=[], statements=[], expression="1")})
     assert formulas.reference(Term("call", "ExpMulti", (5.0,))) == "ExpMulti.5"
     assert formulas.reference(Term("call", "ExpMulti", (None,))) is None
 
