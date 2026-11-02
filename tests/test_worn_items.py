@@ -27,3 +27,4 @@ def test_each_worn_item_counts_once_for_a_power_and_each_switch_has_words(newest
     assert all(sum(stat in one.amounts for stat in powers) <= 1 for one in rows.as_list)
     assert {one.switch for one in worn.gated} <= set(GATE_WORDS)
     assert not any(WornStat.WEAPON_POWER in one.amounts for one in rows.as_list if one.in_dungeon)
+    assert not any("Replica" in key for key, _ in rows.items())

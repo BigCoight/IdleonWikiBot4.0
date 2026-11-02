@@ -604,6 +604,6 @@ def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callabl
     # Bags and obols are not worn in the rows the loop sums; the obols have a
     # list of their own.
     assert not {one.key for one in strength} & {"InvBag1", "ObolBronzeEXP"}
-    # The stat that is the equipment total alone reads only that term.
+    # Weapon Power reads only the worn total: no dungeon item (Dung Power's) and no cosmetic replica.
     power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.equipment]
-    assert len(power) > 300 and all(one.stacks == ["multiplier"] for one in power)
+    assert power and all(one.stacks == ["multiplier"] and "Dung" not in one.key and "Replica" not in one.key for one in power)

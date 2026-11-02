@@ -112,11 +112,11 @@ class BonusRows(View[BonusName]):
 
     def _apart(self, wiki: BonusSystemsFile, loader: Loader, entry: BonusEntry) -> tuple[str, str, str]:
         """What tells a bonus from another of its name, in turn: an item's type (``Ring``), its system's words,
-        its row's own words (`label_of`)."""
+        its row's own words (`label_of`), title-cased."""
         item = self.item_rows.get(entry.key) if entry.repository == ItemRepo.__name__ else None
         kind = str(item.specific.type) if item is not None and item.specific is not None else ""
         system = wiki.entry_for(entry.repository).system or place_of(by_name(entry.repository)).name
-        return kind, system, label_of(loader.get(by_name(entry.repository)).get(entry.key))
+        return kind, system, cased(label_of(loader.get(by_name(entry.repository)).get(entry.key)))
 
     def _base(self, wiki: BonusSystemsFile, entry: BonusEntry) -> str:
         """The name the page lists the bonus by before it is told apart: an item's title, else the file's pattern."""

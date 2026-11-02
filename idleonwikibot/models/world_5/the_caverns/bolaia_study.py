@@ -34,6 +34,10 @@ class BolaiaStudy(Model, KeyedByIndex):
     def render(self) -> str:
         return str(self.cavern)
 
+    def row_label(self) -> str:
+        """The cavern studied: two studies of one name are told apart by it."""
+        return str(self.cavern)
+
     def term_text(self, slot: int | None) -> str:
         """The words a stat formula's term reads of the row: its ``description``."""
         return "" if self.description is None else str(self.description)
