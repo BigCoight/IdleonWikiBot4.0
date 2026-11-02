@@ -3,7 +3,7 @@
     "source": "Dungeon",
     "passives": [
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "effect": "Max HP",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "unit": "",
@@ -11,7 +11,7 @@
         "position": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "effect": "Max MP",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "unit": "",
@@ -19,7 +19,16 @@
         "position": 1
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 100,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Base Damage",
         "scaling": {"func": "decay", "x1": 100, "x2": 100},
         "unit": "",
@@ -27,7 +36,16 @@
         "position": 2
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Total Dmg",
         "scaling": {"func": "decay", "x1": 250, "x2": 100},
         "unit": "%",
@@ -35,7 +53,16 @@
         "position": 3
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Crit Chance",
         "scaling": {"func": "decay", "x1": 50, "x2": 100},
         "unit": "%",
@@ -43,7 +70,16 @@
         "position": 4
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 70,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Move Speed",
         "scaling": {"func": "decay", "x1": 70, "x2": 100},
         "unit": "%",
@@ -51,7 +87,16 @@
         "position": 5
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Block Chance",
         "scaling": {"func": "decay", "x1": 50, "x2": 100},
         "unit": "%",
@@ -59,7 +104,16 @@
         "position": 6
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 150, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 150,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Drop Rarity",
         "scaling": {"func": "decay", "x1": 150, "x2": 100},
         "unit": "%",
@@ -73,7 +127,16 @@
     "source": "Flurbo",
     "passives": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 80, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 80,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Weapon Power",
         "scaling": {"func": "decay", "x1": 50, "x2": 80},
         "unit": "",
@@ -81,7 +144,7 @@
         "position": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "effect": "Talent Pts",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "unit": "",
@@ -89,7 +152,16 @@
         "position": 1
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 45, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 45,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Class Exp",
         "scaling": {"func": "decay", "x1": 45, "x2": 100},
         "unit": "%",
@@ -97,7 +169,16 @@
         "position": 2
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 90, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 90,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Skilling Exp",
         "scaling": {"func": "decay", "x1": 90, "x2": 100},
         "unit": "%",
@@ -105,7 +186,16 @@
         "position": 3
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 75,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "effect": "Monster Cash",
         "scaling": {"func": "decay", "x1": 75, "x2": 100},
         "unit": "%",
@@ -113,7 +203,7 @@
         "position": 4
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "effect": "Accuracy",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "unit": "%",
@@ -121,7 +211,7 @@
         "position": 5
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "effect": "Defence",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "unit": "%",
@@ -129,7 +219,16 @@
         "position": 6
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 10,
+          "x2": 50,
+          "round": "",
+          "formula": ""
+        },
         "effect": "AFK Gains",
         "scaling": {"func": "decay", "x1": 10, "x2": 50},
         "unit": "%",

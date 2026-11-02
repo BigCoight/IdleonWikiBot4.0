@@ -19,7 +19,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Max HP"),
                     "scaling": {
@@ -39,7 +40,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Max MP"),
                     "scaling": {
@@ -59,7 +61,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 100,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Base Damage"),
                     "scaling": {
@@ -79,7 +82,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 250,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Total Dmg"),
                     "scaling": {
@@ -99,7 +103,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Crit Chance"),
                     "scaling": {
@@ -119,7 +124,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 70,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Move Speed"),
                     "scaling": {
@@ -139,7 +145,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Block Chance"),
                     "scaling": {
@@ -159,7 +166,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 150,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Drop Rarity"),
                     "scaling": {
@@ -185,7 +193,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 80,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Weapon Power"),
                     "scaling": {
@@ -205,7 +214,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Talent Pts"),
                     "scaling": {
@@ -225,7 +235,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 45,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Class Exp"),
                     "scaling": {
@@ -245,7 +256,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 90,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Skilling Exp"),
                     "scaling": {
@@ -265,7 +277,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 75,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Monster Cash"),
                     "scaling": {
@@ -285,7 +298,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Accuracy"),
                     "scaling": {
@@ -305,7 +319,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("Defence"),
                     "scaling": {
@@ -325,7 +340,8 @@ export const initDungeonPassiveRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 50,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": new GameText("AFK Gains"),
                     "scaling": {

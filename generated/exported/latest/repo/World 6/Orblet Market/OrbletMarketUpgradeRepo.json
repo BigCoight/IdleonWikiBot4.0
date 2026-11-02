@@ -1,0 +1,102 @@
+{
+  "EMULSION": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "EMULSION",
+    "baseCost": 2,
+    "costScaling": 50,
+    "maxLevel": 5,
+    "bonusPerLevel": 1,
+    "filler": 1,
+    "description": "{% chance to get 1M statues worth of Statue EXP when a Zenith Cluster is formed!"
+  },
+  "HYDRATION": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "HYDRATION",
+    "baseCost": 3,
+    "costScaling": 1.08,
+    "maxLevel": 200,
+    "bonusPerLevel": 5,
+    "filler": 1,
+    "description": "+{% Resource Collection for all Outposts"
+  },
+  "TALENTED": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "TALENTED",
+    "baseCost": 5,
+    "costScaling": 1.12,
+    "maxLevel": 100,
+    "bonusPerLevel": 1,
+    "filler": 1,
+    "description": "+{ Talent Points for Royal Guardians"
+  },
+  "FULL CLEAR": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "FULL CLEAR",
+    "baseCost": 10,
+    "costScaling": 1.25,
+    "maxLevel": 50,
+    "bonusPerLevel": 1,
+    "filler": 4,
+    "description": "+{% extra kills for Clearing Mobs in order to build new outposts!"
+  },
+  "GLORIFICATION": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "GLORIFICATION",
+    "baseCost": 25,
+    "costScaling": 1.25,
+    "maxLevel": 50,
+    "bonusPerLevel": 4,
+    "filler": 1,
+    "description": "$"
+  },
+  "INTERVENE": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "INTERVENE",
+    "baseCost": 20,
+    "costScaling": 1.125,
+    "maxLevel": 100,
+    "bonusPerLevel": 1,
+    "filler": 1,
+    "description": "}x higher chance for Regal Intervention to trigger!"
+  },
+  "STRONK RANK": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "STRONK RANK",
+    "baseCost": 50,
+    "costScaling": 1.2,
+    "maxLevel": 50,
+    "bonusPerLevel": 5,
+    "filler": 1,
+    "description": "All kingdom units generate Rank EXP +{% faster"
+  },
+  "BARGAIN": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "BARGAIN",
+    "baseCost": 100,
+    "costScaling": 1.5,
+    "maxLevel": 25,
+    "bonusPerLevel": 10,
+    "filler": 1,
+    "description": "All Masterclass upgrades cost +{% less than before"
+  },
+  "LONG RANGE": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "LONG RANGE",
+    "baseCost": 200,
+    "costScaling": 1.105,
+    "maxLevel": 20,
+    "bonusPerLevel": 1,
+    "filler": 1,
+    "description": "All Outposts get +{px longer connection range"
+  },
+  "PARCHMORE": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "PARCHMORE",
+    "baseCost": 500,
+    "costScaling": 1.15,
+    "maxLevel": 100,
+    "bonusPerLevel": 1,
+    "filler": 1,
+    "description": "+{% Parchment of Enchantment Drop Rate from Verminous Rats"
+  }
+}

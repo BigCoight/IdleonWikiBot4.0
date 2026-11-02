@@ -1129,3 +1129,21 @@ table.gt-table th.headerSort::after {
 	bottom: auto;
 	transform: translateY(-50%);
 }
+
+/* Module:Bonuses: a stacking mark with its tooltip, and a group's coloured chip. */
+.gt-help {
+	cursor: help;
+	white-space: nowrap;
+}
+.gt-chip {
+	white-space: nowrap;
+	padding: 0 4px;
+	border-radius: 8px;
+	text-decoration: none;
+}
+.gt-chip-1 { background-color: rgba(31, 159, 176, 0.35); }
+.gt-chip-2 { background-color: rgba(230, 140, 40, 0.35); }
+.gt-chip-3 { background-color: rgba(150, 90, 210, 0.35); }
+.gt-chip-4 { background-color: rgba(70, 170, 80, 0.35); }
+.gt-chip-5 { background-color: rgba(220, 80, 140, 0.35); }
+.gt-chip-6 { background-color: rgba(60, 110, 220, 0.35); }

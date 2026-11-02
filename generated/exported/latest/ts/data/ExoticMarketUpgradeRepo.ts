@@ -16,7 +16,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 500,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SPROUTLUCK_I"),
             "bonus": new GameText("}x_crop_evolution_chance"),
@@ -33,7 +34,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 600,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SPROUTLUCK_II"),
             "bonus": new GameText("}x_crop_evolution_chance"),
@@ -50,7 +52,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 700,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SPROUTLUCK_III"),
             "bonus": new GameText("}x_crop_evolution_chance"),
@@ -67,7 +70,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 800,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SPROUTLUCK_IV"),
             "bonus": new GameText("}x_crop_evolution_chance"),
@@ -84,7 +88,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GENEOLOGY_I"),
             "bonus": new GameText("+{%_crop_evolution_chance_per_Farming_LV_above_50"),
@@ -101,7 +106,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GENEOLOGY_II"),
             "bonus": new GameText("+{%_crop_evolution_chance_per_Farming_LV_above_100"),
@@ -118,7 +124,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GENEOLOGY_III"),
             "bonus": new GameText("+{%_crop_evolution_chance_per_Farming_LV_above_150"),
@@ -135,7 +142,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 28,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GENEOLOGY_IV"),
             "bonus": new GameText("+{%_crop_evolution_chance_per_Farming_LV_above_200"),
@@ -152,7 +160,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GENEOLOGY_V"),
             "bonus": new GameText("+{%_crop_evolution_chance_per_Farming_LV_above_250"),
@@ -169,7 +178,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 350,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STABLEROOT_I"),
             "bonus": new GameText("+{%_Land_Rank_EXP_gain_for_all_plots"),
@@ -186,7 +196,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STABLEROOT_II"),
             "bonus": new GameText("+{%_Land_Rank_EXP_gain_for_all_plots"),
@@ -203,7 +214,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 400,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STABLEROOT_III"),
             "bonus": new GameText("+{%_Land_Rank_EXP_gain_for_all_plots"),
@@ -220,7 +232,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("VIGOUROOT_I"),
             "bonus": new GameText("}x_Land_Rank_EXP_gain_for_all_plots"),
@@ -237,7 +250,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 130,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("VIGOUROOT_II"),
             "bonus": new GameText("}x_Land_Rank_EXP_gain_for_all_plots"),
@@ -254,7 +268,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("PLUMP_DATABASE"),
             "bonus": new GameText("+{%_higher_bonuses_from_the_Land_Rank_Database"),
@@ -271,7 +286,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("DATADIGGING"),
             "bonus": new GameText("+$_higher_max_LV_for_5th_column_of_Land_Rank_Database"),
@@ -288,7 +304,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LEGUMIOSO_I"),
             "bonus": new GameText("+{%_Extra_Beans_from_Legumulyte"),
@@ -305,7 +322,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 350,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LEGUMIOSO_II"),
             "bonus": new GameText("+{%_Extra_Beans_from_Legumulyte"),
@@ -322,7 +340,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 420,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LEGUMIOSO_III"),
             "bonus": new GameText("+{%_Extra_Beans_from_Legumulyte"),
@@ -339,7 +358,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 90,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LARGUMES_I"),
             "bonus": new GameText("}x_more_Beans_from_Lugumulyte"),
@@ -356,7 +376,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 130,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LARGUMES_II"),
             "bonus": new GameText("}x_more_Beans_from_Lugumulyte"),
@@ -373,7 +394,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("FARMER_BRAIN"),
             "bonus": new GameText("+{%_Farming_EXP_gain_on_all_characters"),
@@ -390,7 +412,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("FARMER_KNOWHOW"),
             "bonus": new GameText("}x_Farming_EXP_gain_on_all_characters"),
@@ -407,7 +430,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STALK_VALUE_I"),
             "bonus": new GameText("+{%_higher_Crop_Value_max_cap"),
@@ -424,7 +448,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STALK_VALUE_II"),
             "bonus": new GameText("+{%_higher_Crop_Value_max_cap"),
@@ -441,7 +466,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STALK_VALUE_III"),
             "bonus": new GameText("+{%_higher_Crop_Value_max_cap"),
@@ -458,7 +484,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("EVERGROW_I"),
             "bonus": new GameText("}x_Overgrowth_Chance_for_all_crops"),
@@ -475,7 +502,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("EVERGROW_II"),
             "bonus": new GameText("}x_Overgrowth_Chance_for_all_crops"),
@@ -492,7 +520,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("DOUBLE_PETAL_I"),
             "bonus": new GameText("+{%_chance_for_crops_to_be_worth_2x_when_harvested"),
@@ -509,7 +538,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("DOUBLE_PETAL_II"),
             "bonus": new GameText("+{%_chance_for_crops_to_be_worth_2x_when_harvested"),
@@ -526,7 +556,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GOGOGROW"),
             "bonus": new GameText("+{%_Growth_Speed_for_all_land_plots"),
@@ -543,7 +574,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BOUNTIFUL_I"),
             "bonus": new GameText("+{%_chance_for_+1_crop_when_fully_grown"),
@@ -560,7 +592,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BOUNTIFUL_II"),
             "bonus": new GameText("+{%_chance_for_+1_crop_when_fully_grown"),
@@ -577,7 +610,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BOUNTIFUL_III"),
             "bonus": new GameText("+{%_chance_for_+1_crop_when_fully_grown"),
@@ -594,7 +628,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BETTER_DAY_I"),
             "bonus": new GameText("+{%_cheaper_Day_Market_upgrades"),
@@ -611,7 +646,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 55,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BETTER_DAY_II"),
             "bonus": new GameText("+{%_cheaper_Day_Market_upgrades"),
@@ -628,7 +664,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BETTER_NIGHT_I"),
             "bonus": new GameText("+{%_cheaper_Night_Market_upgrades"),
@@ -645,7 +682,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 55,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BETTER_NIGHT_II"),
             "bonus": new GameText("+{%_cheaper_Night_Market_upgrades"),
@@ -662,7 +700,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BETTER_EXOTIC"),
             "bonus": new GameText("+{%_extra_LVs_when_buying_Exotic_Upgrades"),
@@ -679,7 +718,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("FREEXOTIC"),
             "bonus": new GameText("+{%_chance_to_save_a_purchase_when_buying_Exotic"),
@@ -696,7 +736,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SCIENTERRIFIC"),
             "bonus": new GameText("+{%_higher_bonuses_from_Crop_Scientist"),
@@ -713,7 +754,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BRIAR_PATCH"),
             "bonus": new GameText("+{%_Total_Damage_@_(Not_Farming_Related)"),
@@ -730,7 +772,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GRAVEL_POUND"),
             "bonus": new GameText("}x_Total_Spelunking_POW_@_(Not_Farming_Related)"),
@@ -747,7 +790,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 500,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SAP_SURGE"),
             "bonus": new GameText("}x_Amber_found_in_Spelunking_@_(Not_Farming_Related)"),
@@ -764,7 +808,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("4_LEAF_CLOVER"),
             "bonus": new GameText("+{%_Palette_Luck_in_Gaming_@_(Not_Farming_Related)"),
@@ -781,7 +826,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("5_LEAF_CLOVER"),
             "bonus": new GameText("}x_Artifact_Find_Chance_@_(Not_Farming_Related)"),
@@ -798,7 +844,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BUD_COURIER"),
             "bonus": new GameText("+{%_chance_for_2x_Snail_Mail_@_(Not_Farming_Related)"),
@@ -815,7 +862,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STUDIOUS_SPORE"),
             "bonus": new GameText("+{%_Spelunking_EXP_Gain_@_(Not_Farming_Related)"),
@@ -832,7 +880,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("PRISMA_PETAL"),
             "bonus": new GameText("+{%_Prisma_Bubble_Bonus_@_(Not_Farming_Related)"),
@@ -849,7 +898,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("EXALTED_ELDOU"),
             "bonus": new GameText("+{%_Exalted_Stamp_Bonus_@_(Not_Farming_Related)"),
@@ -866,7 +916,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("INTELLEAF"),
             "bonus": new GameText("+{%_Class_EXP_@_(Not_Farming_Related)"),
@@ -883,7 +934,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GRAPEVINE"),
             "bonus": new GameText("}x_Villager_EXP_gain_@_(Not_Farming_Related)"),
@@ -900,7 +952,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("HOLLOW_TRUNK"),
             "bonus": new GameText("}x_Jar_Collectibles_Chance_@_(Not_Farming_Related)"),
@@ -917,7 +970,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 160,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BONEMEAL_SOIL"),
             "bonus": new GameText("+{%_Deathbringer_Bones_@_(Not_Farming_Related)"),
@@ -934,7 +988,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 160,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("FORCE_OF_NAUTRE"),
             "bonus": new GameText("+{%_Windwalker_Dust_@_(Not_Farming_Related)"),
@@ -951,7 +1006,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 160,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("PURPLE_GRASS"),
             "bonus": new GameText("+{%_Arcane_Cultist_Tachyons_@_(Not_Farming_Related)"),
@@ -968,7 +1024,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("POTENT_HEMLOCK"),
             "bonus": new GameText("+{%_Kill_per_Kill_@_(Not_Farming_Related)"),
@@ -985,7 +1042,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GOLD_FIGLEAF"),
             "bonus": new GameText("+{%_Gold_Balls_gained_in_Arcade_@_(Not_Farming_Related)"),
@@ -1002,7 +1060,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 1500,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SNAPEGRASS"),
             "bonus": new GameText("}x_Jade_Gain_in_Sneaking_@_(Not_Farming_Related)"),
@@ -1019,7 +1078,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("POMMELION_SEED"),
             "bonus": new GameText("+{%_Drop_Rate_@_(Not_Farming_Related)"),
@@ -1036,7 +1096,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1053,7 +1114,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1070,7 +1132,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1087,7 +1150,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1104,7 +1168,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1121,7 +1186,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1138,7 +1204,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1155,7 +1222,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1172,7 +1240,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1189,7 +1258,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1206,7 +1276,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1223,7 +1294,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1240,7 +1312,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1257,7 +1330,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1274,7 +1348,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1291,7 +1366,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1308,7 +1384,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1325,7 +1402,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1342,7 +1420,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),
@@ -1359,7 +1438,8 @@ export const initExoticMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("NAME_MAGNI"),
             "bonus": new GameText("+{%_everything_is_awesome_evrythn_is_cool_when_u_r_tem"),

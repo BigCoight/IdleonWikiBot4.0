@@ -216,7 +216,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 1,
                     "x2": 300,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",
@@ -280,7 +281,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 9,
                     "x2": 300,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",
@@ -331,7 +333,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 2,
                     "x2": 300,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",
@@ -382,7 +385,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 10,
                     "x2": 200,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "}",
                 "unit": "x",
@@ -441,7 +445,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 1.3,
                     "x2": 200,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",
@@ -455,14 +460,14 @@ export const initKillroySkullShopRepo = () => {
                 "readers": [
                     {
                         "place": "Summoning.AllMasterclassDropz",
-                        "term": "1 + v / 100",
+                        "term": "max(1, v)",
                         "sum": "none",
-                        "reading": BonusReadingEnum.Disagrees,
-                        "exampleApplied": 1.0143333333333333,
-                        "capApplied": 1.023
+                        "reading": BonusReadingEnum.Agrees,
+                        "exampleApplied": 1.4333333333333333,
+                        "capApplied": 2.3
                     }
                 ],
-                "disagrees": true,
+                "disagrees": false,
                 "examplePurchases": 100,
                 "exampleShown": 1.44
             }
@@ -492,7 +497,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 0.8,
                     "x2": 150,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",
@@ -551,7 +557,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 25,
                     "x2": 250,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "%",
@@ -602,7 +609,8 @@ export const initKillroySkullShopRepo = () => {
                     "every": 0,
                     "x1": 2,
                     "x2": 200,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "mark": "{",
                 "unit": "x",

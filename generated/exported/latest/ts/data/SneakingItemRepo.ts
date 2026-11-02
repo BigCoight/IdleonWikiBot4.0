@@ -231,7 +231,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 13,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr0",
             "kind": NinjaItemKindEnum.Charm,
@@ -249,7 +250,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr1",
             "kind": NinjaItemKindEnum.Charm,
@@ -267,7 +269,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr2",
             "kind": NinjaItemKindEnum.Charm,
@@ -285,7 +288,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr3",
             "kind": NinjaItemKindEnum.Charm,
@@ -303,7 +307,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr4",
             "kind": NinjaItemKindEnum.Charm,
@@ -321,7 +326,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr5",
             "kind": NinjaItemKindEnum.Charm,
@@ -339,7 +345,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr6",
             "kind": NinjaItemKindEnum.Charm,
@@ -357,7 +364,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr7",
             "kind": NinjaItemKindEnum.Charm,
@@ -375,7 +383,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr8",
             "kind": NinjaItemKindEnum.Charm,
@@ -393,7 +402,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr9",
             "kind": NinjaItemKindEnum.Charm,
@@ -411,7 +421,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr10",
             "kind": NinjaItemKindEnum.Charm,
@@ -429,7 +440,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr11",
             "kind": NinjaItemKindEnum.Charm,
@@ -447,7 +459,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 125,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr12",
             "kind": NinjaItemKindEnum.Charm,
@@ -465,7 +478,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr13",
             "kind": NinjaItemKindEnum.Charm,
@@ -483,7 +497,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr14",
             "kind": NinjaItemKindEnum.Charm,
@@ -501,7 +516,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr15",
             "kind": NinjaItemKindEnum.Charm,
@@ -519,7 +535,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 700,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr16",
             "kind": NinjaItemKindEnum.Charm,
@@ -537,7 +554,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 1700,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr17",
             "kind": NinjaItemKindEnum.Charm,
@@ -555,7 +573,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr18",
             "kind": NinjaItemKindEnum.Charm,
@@ -573,7 +592,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr19",
             "kind": NinjaItemKindEnum.Charm,
@@ -591,7 +611,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr20",
             "kind": NinjaItemKindEnum.Charm,
@@ -609,7 +630,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr21",
             "kind": NinjaItemKindEnum.Charm,
@@ -627,7 +649,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr22",
             "kind": NinjaItemKindEnum.Charm,
@@ -645,7 +668,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr23",
             "kind": NinjaItemKindEnum.Charm,
@@ -663,7 +687,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjTr24",
             "kind": NinjaItemKindEnum.Charm,
@@ -681,7 +706,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 10000,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem0",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -700,7 +726,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 5000,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem1",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -719,7 +746,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 2500,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem2",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -738,7 +766,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem3",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -757,7 +786,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 1000,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem4",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -776,7 +806,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem5",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -795,7 +826,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 2500,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem6",
             "kind": NinjaItemKindEnum.Gemstone,
@@ -814,7 +846,8 @@ export const initSneakingItemRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 1000,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "internalName": "NjGem7",
             "kind": NinjaItemKindEnum.Gemstone,

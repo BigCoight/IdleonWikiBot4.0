@@ -16,7 +16,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("EMULSION"),
             "baseCost": 2,
@@ -42,7 +43,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("HYDRATION"),
             "baseCost": 3,
@@ -263,7 +265,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("TALENTED"),
             "baseCost": 5,
@@ -384,7 +387,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("FULL CLEAR"),
             "baseCost": 10,
@@ -455,7 +459,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GLORIFICATION"),
             "baseCost": 25,
@@ -526,7 +531,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("INTERVENE"),
             "baseCost": 20,
@@ -647,7 +653,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("STRONK RANK"),
             "baseCost": 50,
@@ -718,7 +725,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BARGAIN"),
             "baseCost": 100,
@@ -764,7 +772,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LONG RANGE"),
             "baseCost": 200,
@@ -805,7 +814,8 @@ export const initOrbletMarketUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("PARCHMORE"),
             "baseCost": 500,

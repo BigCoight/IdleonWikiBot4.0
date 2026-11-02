@@ -3,21 +3,39 @@
     "name": "Civil War Memory Box",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "Base Damage",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
         "bonusKey": "basedmg",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 13, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 13,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Fight AFK Gains",
         "scaling": {"func": "decay", "x1": 13, "x2": 200},
         "bonusKey": "fightAFK",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 10,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Critical Chance",
         "scaling": {"func": "decay", "x1": 10, "x2": 200},
         "bonusKey": "critchance",
@@ -30,21 +48,39 @@
     "name": "Locally Sourced Organs",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 2, "round": ""},
+        "bonusCurve": {
+          "kind": "intervalAdd",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 1,
+          "x2": 2,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base Max HP",
         "scaling": {"func": "intervalAdd", "x1": 1, "x2": 2},
         "bonusKey": "baseHP",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "% Max HP",
         "scaling": {"func": "add", "x1": 0.1, "x2": 0},
         "bonusKey": "pctHP",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Faster Respawns",
         "scaling": {"func": "decay", "x1": 30, "x2": 200},
         "bonusKey": "SelfHeal",
@@ -57,21 +93,39 @@
     "name": "Magician Starterpack",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 3, "round": ""},
+        "bonusCurve": {
+          "kind": "intervalAdd",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 1,
+          "x2": 3,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base Max MP",
         "scaling": {"func": "intervalAdd", "x1": 1, "x2": 3},
         "bonusKey": "baseMP",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "% Max MP",
         "scaling": {"func": "add", "x1": 0.1, "x2": 0},
         "bonusKey": "pctMP",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 17, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 17,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Faster Cooldowns",
         "scaling": {"func": "decay", "x1": 17, "x2": 200},
         "bonusKey": "cooldown",
@@ -84,21 +138,39 @@
     "name": "Box of Unwanted Stats",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 0.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {
+          "kind": "add",
+          "per": 0.25,
+          "base": 0,
+          "every": 0,
+          "x1": 0,
+          "x2": 0,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base Accuracy",
         "scaling": {"func": "add", "x1": 0.25, "x2": 0},
         "bonusKey": "acc",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "Base Defence",
         "scaling": {"func": "add", "x1": 0.3, "x2": 0},
         "bonusKey": "def",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 29, "x2": 170, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 29,
+          "x2": 170,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Monster EXP",
         "scaling": {"func": "decay", "x1": 29, "x2": 170},
         "bonusKey": "monsterExp",
@@ -111,21 +183,48 @@
     "name": "Dwarven Supplies",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Mining Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "MinEffPct",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 40,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Prowess Effect",
         "scaling": {"func": "decay", "x1": 40, "x2": 150},
         "bonusKey": "MinProw",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 175, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 175,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Mining AFK Gain",
         "scaling": {"func": "decay", "x1": 15, "x2": 175},
         "bonusKey": "MinAFK",
@@ -138,21 +237,48 @@
     "name": "Blacksmith Box",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Smithing EXP",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "SmithExp",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 75,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Production Speed",
         "scaling": {"func": "decay", "x1": 75, "x2": 200},
         "bonusKey": "ProdSpd",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% to Craft +1 Slot",
         "scaling": {"func": "decay", "x1": 30, "x2": 150},
         "bonusKey": "OneSlot",
@@ -165,21 +291,48 @@
     "name": "Taped Up Timber",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Choppin Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "ChopEffPct",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 40,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Prowess Effect",
         "scaling": {"func": "decay", "x1": 40, "x2": 150},
         "bonusKey": "ChopProw",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 175, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 175,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Choppin AFK Gain",
         "scaling": {"func": "decay", "x1": 15, "x2": 175},
         "bonusKey": "ChopAFK",
@@ -192,21 +345,48 @@
     "name": "Carepack From Mum",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 23, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 23,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Not Consume Food",
         "scaling": {"func": "decay", "x1": 23, "x2": 200},
         "bonusKey": "NonConsume",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Health Food Effect",
         "scaling": {"func": "decay", "x1": 30, "x2": 200},
         "bonusKey": "HealthFoodEffect",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Boost Food Effect",
         "scaling": {"func": "decay", "x1": 30, "x2": 200},
         "bonusKey": "PowerFoodEffect",
@@ -219,21 +399,48 @@
     "name": "Sealed Fishheads",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Fishin Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "FishEffPct",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 40,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Prowess Effect",
         "scaling": {"func": "decay", "x1": 40, "x2": 150},
         "bonusKey": "FishProw",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 175, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 175,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Fishin AFK Gain",
         "scaling": {"func": "decay", "x1": 15, "x2": 175},
         "bonusKey": "FishAFK",
@@ -246,21 +453,39 @@
     "name": "Potion Package",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 70,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Brewing Speed",
         "scaling": {"func": "decay", "x1": 70, "x2": 200},
         "bonusKey": "BrewSpeed",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 60,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Alchemy EXP",
         "scaling": {"func": "decay", "x1": 60, "x2": 150},
         "bonusKey": "AlchEXP",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "Cranium Cook Time",
         "scaling": {"func": "add", "x1": 0.1, "x2": 0},
         "bonusKey": "CookTime",
@@ -273,21 +498,48 @@
     "name": "Bug Hunting Supplies",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Catchin Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "CatchEffPct",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 40,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Prowess Effect",
         "scaling": {"func": "decay", "x1": 40, "x2": 150},
         "bonusKey": "CatchProw",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 175, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 175,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Catchin AFK Gain",
         "scaling": {"func": "decay", "x1": 15, "x2": 175},
         "bonusKey": "CatchAFK",
@@ -300,21 +552,48 @@
     "name": "Non Predatory Loot Box",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Drop Rate",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "DropRate",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {
+          "kind": "add",
+          "per": 0.25,
+          "base": 0,
+          "every": 0,
+          "x1": 0,
+          "x2": 0,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "LUK",
         "scaling": {"func": "add", "x1": 0.25, "x2": 0},
         "bonusKey": "LUK",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 65, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 65,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Crystal Mob Spawn",
         "scaling": {"func": "decay", "x1": 65, "x2": 200},
         "bonusKey": "CrystalSpawn",
@@ -327,21 +606,48 @@
     "name": "Deaths Storage Unit",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 22, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 22,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Weapon Power",
         "scaling": {"func": "decay", "x1": 22, "x2": 200},
         "bonusKey": "12a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Basic Atk Speed",
         "scaling": {"func": "decay", "x1": 15, "x2": 150},
         "bonusKey": "12b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Total Damage",
         "scaling": {"func": "decay", "x1": 15, "x2": 200},
         "bonusKey": "12c",
@@ -354,21 +660,48 @@
     "name": "Utilitarian Capsule",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 5,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Printer Sample Size",
         "scaling": {"func": "decay", "x1": 5, "x2": 200},
         "bonusKey": "13a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 15,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Multikill per Tier",
         "scaling": {"func": "decay", "x1": 15, "x2": 200},
         "bonusKey": "13b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 39, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 39,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Cash from Mobs",
         "scaling": {"func": "decay", "x1": 39, "x2": 200},
         "bonusKey": "13c",
@@ -381,21 +714,48 @@
     "name": "Lazzzy Lootcrate",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% 2X AFK XP chance",
         "scaling": {"func": "decay", "x1": 30, "x2": 200},
         "bonusKey": "14a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 35,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% AFK exp if 36hr+",
         "scaling": {"func": "decay", "x1": 35, "x2": 200},
         "bonusKey": "14b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 35,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% AFK Cash if 36hr+",
         "scaling": {"func": "decay", "x1": 35, "x2": 200},
         "bonusKey": "14c",
@@ -408,21 +768,39 @@
     "name": "Science Spare Parts",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "Lab Efficiency",
         "scaling": {"func": "add", "x1": 4, "x2": 0},
         "bonusKey": "15a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 40,
+          "x2": 150,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Lab EXP gain",
         "scaling": {"func": "decay", "x1": 40, "x2": 150},
         "bonusKey": "15b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base LUK",
         "scaling": {"func": "decay", "x1": 30, "x2": 200},
         "bonusKey": "15c",
@@ -435,21 +813,48 @@
     "name": "Trapping Lockbox",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Trapping Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "16a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Trapping EXP",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "16b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 45, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 45,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Critters Trapped",
         "scaling": {"func": "decay", "x1": 45, "x2": 200},
         "bonusKey": "16c",
@@ -462,21 +867,39 @@
     "name": "Construction Container",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 0.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {
+          "kind": "add",
+          "per": 0.25,
+          "base": 0,
+          "every": 0,
+          "x1": 0,
+          "x2": 0,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Base Build Rate",
         "scaling": {"func": "add", "x1": 0.25, "x2": 0},
         "bonusKey": "17a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 75,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Shrine Charge Rate",
         "scaling": {"func": "decay", "x1": 75, "x2": 200},
         "bonusKey": "17b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "% Construction EXP",
         "scaling": {"func": "add", "x1": 0.5, "x2": 0},
         "bonusKey": "17c",
@@ -489,21 +912,48 @@
     "name": "Crate of the Creator",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Worship Efficiency",
         "scaling": {"func": "decay", "x1": 50, "x2": 200},
         "bonusKey": "18a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 200,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Max Charge",
         "scaling": {"func": "decay", "x1": 200, "x2": 200},
         "bonusKey": "18b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 90, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 90,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Starting Worship Pts",
         "scaling": {"func": "decay", "x1": 90, "x2": 200},
         "bonusKey": "18c",
@@ -516,21 +966,39 @@
     "name": "Chefs Essentials",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "Cooking Efficiency",
         "scaling": {"func": "add", "x1": 4, "x2": 0},
         "bonusKey": "19a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 60,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Cooking EXP gain",
         "scaling": {"func": "decay", "x1": 60, "x2": 200},
         "bonusKey": "19b",
         "investmentReq": 24.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 88, "x2": 200, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 88,
+          "x2": 200,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% for 2x Ladle Drop",
         "scaling": {"func": "decay", "x1": 88, "x2": 200},
         "bonusKey": "19c",
@@ -543,21 +1011,48 @@
     "name": "Myriad Crate",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 400, "x2": 20000, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 400,
+          "x2": 20000,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base All Stat",
         "scaling": {"func": "decay", "x1": 400, "x2": 20000},
         "bonusKey": "20a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 1000, "x2": 20000, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 1000,
+          "x2": 20000,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "Base All Efficiency",
         "scaling": {"func": "decay", "x1": 1000, "x2": 20000},
         "bonusKey": "20b",
         "investmentReq": 99.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 20000, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 100,
+          "x2": 20000,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% All Skills exp",
         "scaling": {"func": "decay", "x1": 100, "x2": 20000},
         "bonusKey": "20c",
@@ -570,21 +1065,39 @@
     "name": "Scurvy C'arr'ate",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 8, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 8,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% afk counts for sailing",
         "scaling": {"func": "decay", "x1": 8, "x2": 400},
         "bonusKey": "21a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "AGI",
         "scaling": {"func": "add", "x1": 0.2, "x2": 0},
         "bonusKey": "21b",
         "investmentReq": 49.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 25,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Total Damage",
         "scaling": {"func": "decay", "x1": 25, "x2": 400},
         "bonusKey": "21c",
@@ -597,21 +1110,39 @@
     "name": "Box of Gosh",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 75,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Divinity EXP",
         "scaling": {"func": "decay", "x1": 75, "x2": 400},
         "bonusKey": "22a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "WIS",
         "scaling": {"func": "add", "x1": 0.2, "x2": 0},
         "bonusKey": "22b",
         "investmentReq": 49.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 30,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Divinity Gain",
         "scaling": {"func": "decay", "x1": 30, "x2": 400},
         "bonusKey": "22c",
@@ -624,21 +1155,39 @@
     "name": "Gaming Lootcrate",
     "bonuses": [
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 14, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 14,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% afk counts for gaming",
         "scaling": {"func": "decay", "x1": 14, "x2": 400},
         "bonusKey": "23a",
         "investmentReq": 0
       },
       {
-        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "bonus": "STR",
         "scaling": {"func": "add", "x1": 0.2, "x2": 0},
         "bonusKey": "23b",
         "investmentReq": 49.9
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 400, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 25,
+          "x2": 400,
+          "round": "",
+          "formula": ""
+        },
         "bonus": "% Total Damage",
         "scaling": {"func": "decay", "x1": 25, "x2": 400},
         "bonusKey": "23c",

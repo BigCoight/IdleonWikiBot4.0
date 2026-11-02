@@ -16,7 +16,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "name": new GameText("ABNORMAL_RUPIE"),
@@ -32,7 +33,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "name": new GameText("SAPPHIRE_DROPLET"),
@@ -48,7 +50,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "name": new GameText("EFFERVESCENT_DIAMOND"),
@@ -64,7 +67,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "name": new GameText("TORTOLE_ROCK"),
@@ -80,7 +84,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "name": new GameText("NATURAL_PEARL"),
@@ -96,7 +101,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "name": new GameText("AMETHYST_HEARTSTONE"),
@@ -112,7 +118,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "name": new GameText("AMBER_SQUARE"),
@@ -128,7 +135,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "name": new GameText("VERDANT_THORNS"),
@@ -144,7 +152,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "name": new GameText("VIOLENT_VIOLETS"),
@@ -160,7 +169,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "name": new GameText("BLUE_FABERGE_EGG"),
@@ -176,7 +186,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "name": new GameText("SHADOW_PRISM"),
@@ -192,7 +203,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 11,
             "name": new GameText("BIG_BEEF_ROCK"),
@@ -208,7 +220,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 12,
             "name": new GameText("EMERALD_ORE"),
@@ -224,7 +237,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 13,
             "name": new GameText("DAWN_PRISM"),
@@ -240,7 +254,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 14,
             "name": new GameText("SWAMPSTONE"),
@@ -256,7 +271,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 15,
             "name": new GameText("FROST_SPIRESTONE"),
@@ -272,7 +288,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 16,
             "name": new GameText("ROSEMERALD"),
@@ -288,7 +305,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 17,
             "name": new GameText("BLOOD_GLASS"),
@@ -304,7 +322,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 18,
             "name": new GameText("SUNRISE_DIAMOND"),
@@ -320,7 +339,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 19,
             "name": new GameText("MINCERAFT_GEM"),
@@ -336,7 +356,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 20,
             "name": new GameText("CRIMSON_SPADE"),
@@ -352,7 +373,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 21,
             "name": new GameText("STAINED_GLASSDROP"),
@@ -368,7 +390,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 22,
             "name": new GameText("TABULA_RASASTONE"),
@@ -384,7 +407,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 23,
             "name": new GameText("DEEP_BLUE_SQUARE"),
@@ -400,7 +424,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 24,
             "name": new GameText("EARTHBOUND_GEODE"),
@@ -416,7 +441,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 25,
             "name": new GameText("INFERNO_DROPLET"),
@@ -432,7 +458,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 26,
             "name": new GameText("OCTOGONAL_GEM"),
@@ -448,7 +475,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 27,
             "name": new GameText("SOLARFANG"),
@@ -464,7 +492,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 28,
             "name": new GameText("MYSTIC_ORE"),
@@ -480,7 +509,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 29,
             "name": new GameText("ARCANE_PRISM"),
@@ -496,7 +526,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 30,
             "name": new GameText("MURKY_FABREGE_EGG"),
@@ -512,7 +543,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 31,
             "name": new GameText("CORPORE_ROCK"),
@@ -528,7 +560,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 32,
             "name": new GameText("TWILIGHT_PRISM"),
@@ -544,7 +577,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 33,
             "name": new GameText("TEWBALL_ORBSTONE"),
@@ -560,7 +594,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 34,
             "name": new GameText("MAD_MUSCLE_ROCK"),
@@ -576,7 +611,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 35,
             "name": new GameText("SUNROOT_SPLINTERS"),
@@ -592,7 +628,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 36,
             "name": new GameText("TWISTED_RUPIE"),
@@ -608,7 +645,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 37,
             "name": new GameText("OVERLOADED_RELIC"),
@@ -624,7 +662,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 38,
             "name": new GameText("SUNBURST_PEARL"),
@@ -640,7 +679,8 @@ export const initJarCollectibleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 39,
             "name": new GameText("BLOODFANG_SPIRES"),

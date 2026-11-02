@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -824,6 +824,49 @@
       }
      ],
      "icon": "Spelunking Skill Icon.png"
+    },
+    {
+     "name": "Spelunking",
+     "skill": 19,
+     "word": null,
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+10% RESEARCH EXP"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+1 MINIMUM ROLL FOR OBSERVATIONS"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+1 RESEARCH PTS"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+15% RESEARCH EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+1 RESEARCH PTS"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "1.10X RESEARCH EXP"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+1 MAX ROLL FOR OBSERVATIONS"
+      }
+     ],
+     "icon": ""
     }
    ],
    "fields": [

@@ -95,7 +95,8 @@ export const initMineheadUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Minehead Upgrade Doublers",
@@ -142,7 +143,8 @@ export const initMineheadUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Minehead Upgrade Doublers",
@@ -159,7 +161,8 @@ export const initMineheadUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Minehead Upgrade Doublers",

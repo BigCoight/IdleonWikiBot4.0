@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -5307,6 +5307,12 @@
        "bonus": 1,
        "least": 1
       }
+     ],
+     "feeds": [
+      {
+       "stat": "Marble Drop Rate",
+       "bonus": 1
+      }
      ]
     },
     {
@@ -5413,7 +5419,6 @@
      "actionTime": null,
      "manaCost": null,
      "enhancement": "",
-     "enhancementNote": "The game's text says it works on all characters; its code reads only the playing character's own level of it, so only a character with the talent gets it.",
      "picture": "Pit O' Pages.png",
      "bounds": [
       {

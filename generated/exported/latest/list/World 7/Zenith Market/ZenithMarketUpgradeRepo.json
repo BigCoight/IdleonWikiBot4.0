@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "TRUE ZEN",
     "unlockCost": 1,
     "costExponent": 1.14,
@@ -10,7 +10,7 @@
     "description": "}x higher bonuses from Zenith Statues"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "KRUK BUBBLES",
     "unlockCost": 2,
     "costExponent": 6,
@@ -20,7 +20,7 @@
     "description": "Adds a new bubble for Kattlekruk to boost!"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "LAMP BOOST",
     "unlockCost": 5,
     "costExponent": 1.09,
@@ -30,7 +30,7 @@
     "description": "}x higher bonuses from The Lamp in Caverns"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "DOUBLE CLUSTER",
     "unlockCost": 8,
     "costExponent": 1.17,
@@ -40,7 +40,7 @@
     "description": "+{% chance for a Double Zenith Cluster drop"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "BUBBLE BOOST",
     "unlockCost": 15,
     "costExponent": 1.5,
@@ -50,7 +50,7 @@
     "description": "+{ daily LVs for all Kattlekruk bubbles"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "SUPER DUPERS",
     "unlockCost": 50,
     "costExponent": 1.7,
@@ -60,7 +60,7 @@
     "description": "Super Talents get +{ more LVs"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "MOST GRANDIOSE",
     "unlockCost": 250,
     "costExponent": 1.25,
@@ -70,7 +70,7 @@
     "description": "}x Grand Discovery Chance in Spelunking"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "GIGA SYMBOLS",
     "unlockCost": 1000,
     "costExponent": 1.15,
@@ -80,7 +80,7 @@
     "description": "}x Sneaking Symbol success chance"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "WOOZLE WUZZLE",
     "unlockCost": 5000,
     "costExponent": 1.125,
@@ -90,7 +90,7 @@
     "description": "+{% EXP Gain for the Research skill!"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "CLASSY GOGO",
     "unlockCost": 10000,
     "costExponent": 1.115,
@@ -100,7 +100,7 @@
     "description": "}x Class EXP gain"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "KINGDOMERCIAL",
     "unlockCost": 25000,
     "costExponent": 1.41,
@@ -110,7 +110,7 @@
     "description": "}x Resource gains for Royal Guardian"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "LUMILICIOUS",
     "unlockCost": 10000000,
     "costExponent": 1.25,

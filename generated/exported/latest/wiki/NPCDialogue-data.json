@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "lines": 1883,
   "npcs": 152
@@ -2759,127 +2759,127 @@
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 1,
    "text": "OOoooooOOOOooOOOooO! Have yoooOOoouuu checked oooOoout ooOOOoour latest exhibit?",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 2,
    "text": "YoooOooou doOOoon't have a key toooOOOOooO get in? Well I can help yooOoou with that, as loooOOoong as you doooOOoo soOOOoomething fooOOOor me first!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 3,
    "text": "I dooOOoont knoOOoOow hoOoooww I died, and I am cursed toOOOoo make this 'ooOOooooo' nOoooOOise until I find oOOoout...",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 4,
    "text": "DoOoo this and I will give yOooo a boOOooss Key!!<br>QUEST:Defeat Wooden Boards below and collect 3 Bones, then return here!",
    "quest": "Why he Die???"
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 5,
    "text": "Clear up ooOOooone InventooOooory Space foooOOor yoOOOoooOur key!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 6,
    "text": "OoooOOOooh, that's how I died... that wolf guy thought I was a bone and buried me here. What a way to go out. Oh well. So, about those Boss Keys:",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 7,
    "text": "Come talk to me every day, and I'll give you another key! I'll keep track up to 3 days, so if you're gone for 3 days, I'll give you 3 keys!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 8,
    "text": "Also, for every character you make that makes it this far, I'll give you an additional key per day! You don't have to talk to me on every character either, I'll give you all the keys the first time you tap me!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 9,
    "text": "FREE GEMS!!! FREE GEMS!!!<br>Ok, now that I have your attention, please READ what I'm about to say and DONT SKIP MY TEXT!!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 10,
    "text": "You can talk to me every day, and I'll give you more keys! I'll keep track up to 3 days, so if you're gone for 5 days, I'll give you 3 keys!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 11,
    "text": "Also, for every character you make that makes it this far, I'll give you an additional key per day! You don't have to talk to me on every character either, I'll give you all the keys the first time you tap me!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 12,
    "text": "In short... talk to me for more keys, and complete my quests on your other players for MORE keys!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 13,
    "text": "AND THATS THE END OF THE TOUR, I HOOooOOOPE YOU ENJooOOoooOY YOUR STAY!<br>...<br>... psst, while the chieftain isn't watching, can I ask you for some help?",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 14,
    "text": "Look, I'm not actually over the whole 'dying' thing, and it's been terribly annoying to continually help promote that darn boss monster, especially since they were the one who ate me!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 15,
    "text": "I know they're just a pile of rocks somehow bound together by mystic world 8 energy, but... could you just rough 'em up a bit?<br>QUEST:Bring back 25 amarok stones from defeating amarok.",
    "quest": "Bow Wow going Dow..n!"
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 16,
    "text": "You need 2 inventory spaces!",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 17,
    "text": "Ah, are those from the boss?<br>I mean they're cool and all but to be honest I'm still sad I got eaten, those rocks don't really help anything. Well, thanks for helping anyway.",
    "quest": ""
   },
   {
-   "npc": "Dog Bone (NPC)",
-   "npcKey": "Dog Bone (NPC)",
+   "npc": "Dog Bone",
+   "npcKey": "Dog Bone",
    "position": 18,
    "text": "Keys... I think I gooOOooot some oooOOooon me, somewhere, lemme check.",
    "quest": ""

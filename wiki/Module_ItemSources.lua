@@ -387,8 +387,12 @@ end
 --- Whether an editor removed this read source: a `Remove=yes` row whose
 -- words match it, as an overwrite's do.
 local function removed_by(row, removed)
+    -- A source named only by its kind (a Gem Shop grant) is matched by the
+    -- label it is drawn with.
+    local name = row.SourceName or ''
+    if name == '' then name = KIND[row.Kind] or row.Kind or '' end
     for _, said in ipairs(removed) do
-        if same_source(row.SourceName or '',
+        if same_source(name,
                        (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
             return true
         end

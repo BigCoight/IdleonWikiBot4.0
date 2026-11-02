@@ -16,7 +16,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bigger_Damage"),
             "baseCost": 8,
@@ -57,7 +58,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Natural_Talent"),
             "baseCost": 14,
@@ -87,7 +89,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Monster_Tax"),
             "baseCost": 10,
@@ -115,7 +118,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wicked_Smart"),
             "baseCost": 15,
@@ -143,7 +147,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bullseye"),
             "baseCost": 25,
@@ -176,7 +181,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Steel_Guard"),
             "baseCost": 40,
@@ -204,7 +210,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Evolving_Talent"),
             "baseCost": 90,
@@ -234,7 +241,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Massive_Whirl"),
             "baseCost": 777,
@@ -262,7 +270,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rapid_Arrows"),
             "baseCost": 777,
@@ -290,7 +299,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Dual_Fireballs"),
             "baseCost": 777,
@@ -318,7 +328,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Weapon_Craft"),
             "baseCost": 170,
@@ -348,7 +359,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Carry_Capacity"),
             "baseCost": 200,
@@ -378,7 +390,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Baby_on_Board"),
             "baseCost": 250,
@@ -408,7 +421,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Major_Discount"),
             "baseCost": 300,
@@ -436,7 +450,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bored_to_Death"),
             "baseCost": 300,
@@ -466,7 +481,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Knockout!"),
             "baseCost": 1000,
@@ -496,7 +512,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stamp_Bonanza"),
             "baseCost": 500,
@@ -524,7 +541,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mining_Payday$"),
             "baseCost": 650,
@@ -554,7 +572,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Drops_for_Days"),
             "baseCost": 700,
@@ -582,7 +601,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Happy_Doggy"),
             "baseCost": 800,
@@ -612,7 +632,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Slice_N_Dice"),
             "baseCost": 900,
@@ -642,7 +663,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Go_Go_Secret_Owl"),
             "baseCost": 400,
@@ -672,7 +694,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boss_Decimation"),
             "baseCost": 1150,
@@ -700,7 +723,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sleepy_Time"),
             "baseCost": 1200,
@@ -728,7 +752,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Production_Revolution"),
             "baseCost": 1300,
@@ -758,7 +783,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Statue_Bonanza"),
             "baseCost": 1500,
@@ -786,7 +812,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Beeg_Forge"),
             "baseCost": 1600,
@@ -814,7 +841,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stick_Snapping"),
             "baseCost": 1800,
@@ -844,7 +872,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Liquid_Knowledge"),
             "baseCost": 2000,
@@ -872,7 +901,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bug_Knowledge"),
             "baseCost": 2100,
@@ -900,7 +930,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fish_Knowledge"),
             "baseCost": 2200,
@@ -928,7 +959,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Dirty_Money"),
             "baseCost": 3000,
@@ -958,7 +990,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vault_Mastery"),
             "baseCost": 10000,
@@ -986,7 +1019,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Storage Slots"),
             "baseCost": 5000,
@@ -1014,7 +1048,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Recipe_for_Profit"),
             "baseCost": 8000,
@@ -1044,7 +1079,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Schoolin'_the_Fish$"),
             "baseCost": 15000,
@@ -1074,7 +1110,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Straight_to_Storage"),
             "baseCost": 3000000,
@@ -1102,7 +1139,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bubble_Money"),
             "baseCost": 36000,
@@ -1132,7 +1170,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Drip_Drip_Drip"),
             "baseCost": 55000,
@@ -1160,7 +1199,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Active_Learning"),
             "baseCost": 85000,
@@ -1188,7 +1228,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stunning_Talent"),
             "baseCost": 120000,
@@ -1216,7 +1257,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bug_Power_En_Masse$"),
             "baseCost": 170000,
@@ -1244,7 +1286,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vial_Overtune"),
             "baseCost": 245000,
@@ -1274,7 +1317,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Active_Murdering"),
             "baseCost": 400000,
@@ -1302,7 +1346,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Card_Retirement"),
             "baseCost": 50000000,
@@ -1332,7 +1377,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Go_Go_Secret_Kangaroo_Mouse"),
             "baseCost": 580000,
@@ -1362,7 +1408,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("All_Armoured_Up"),
             "baseCost": 700000,
@@ -1390,7 +1437,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Daily_Mailbox"),
             "baseCost": 1100000,
@@ -1418,7 +1466,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Buildie_Sheepie"),
             "baseCost": 1500000,
@@ -1448,7 +1497,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Quest_KAPOW!"),
             "baseCost": 2200000,
@@ -1478,7 +1528,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Critters_'n_Souls"),
             "baseCost": 3500000,
@@ -1508,7 +1559,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Slight_Do-Over"),
             "baseCost": 5500000,
@@ -1536,7 +1588,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Duplicate_Entries"),
             "baseCost": 100000000,
@@ -1564,7 +1617,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Special_Talent"),
             "baseCost": 15000000,
@@ -1592,7 +1646,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kitchen_Dream-mare"),
             "baseCost": 25000000,
@@ -1620,7 +1675,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lab_Knowledge"),
             "baseCost": 40000000,
@@ -1648,7 +1704,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Foraging_Forever"),
             "baseCost": 70000000,
@@ -1676,7 +1733,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Teh_TOM"),
             "baseCost": 112000000,
@@ -1704,7 +1762,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pet_Punchies"),
             "baseCost": 175000000,
@@ -1732,7 +1791,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Breeding_Knowledge"),
             "baseCost": 300000000,
@@ -1760,7 +1820,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cooking_Knowledge"),
             "baseCost": 600000000,
@@ -1820,7 +1881,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vault_Mastery_II"),
             "baseCost": 1500000000,
@@ -1848,7 +1910,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Speedy_Sailing"),
             "baseCost": 10000000000,
@@ -1876,7 +1939,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Artifact_Find_Chance"),
             "baseCost": 25000000000,
@@ -1904,7 +1968,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skulltrick"),
             "baseCost": 45000000000,
@@ -1932,7 +1997,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Go_Go_Bubba_the_Seal"),
             "baseCost": 90000000000,
@@ -1960,7 +2026,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ocean_Knowledge"),
             "baseCost": 150000000000,
@@ -1988,7 +2055,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sailing_Loot"),
             "baseCost": 300000000000,
@@ -2016,7 +2084,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mega_Bits"),
             "baseCost": 550000000000,
@@ -2044,7 +2113,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Gamer_Knowledge"),
             "baseCost": 850000000000,
@@ -2072,7 +2142,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Collection_Cashout"),
             "baseCost": 1200000000000,
@@ -2100,7 +2171,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Divinity_Points"),
             "baseCost": 4600000000000,
@@ -2128,7 +2200,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Divine_Knowledge"),
             "baseCost": 7500000000000,
@@ -2156,7 +2229,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Smarter_Villagers"),
             "baseCost": 9000000000000,
@@ -2184,7 +2258,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Slab"),
             "baseCost": 15000000000000,
@@ -2212,7 +2287,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Better_Captains"),
             "baseCost": 25000000000000,
@@ -2242,7 +2318,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Blessings"),
             "baseCost": 45000000000000,
@@ -2272,7 +2349,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Farming_Knowledge"),
             "baseCost": 100000000000000,
@@ -2300,7 +2378,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Croppius_Evolvius"),
             "baseCost": 220000000000000,
@@ -2330,7 +2409,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Properly_Funded_Research"),
             "baseCost": 450000000000000,
@@ -2360,7 +2440,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Raw_Damage"),
             "baseCost": 2000000000000000,
@@ -2388,7 +2469,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Finders_Keepers"),
             "baseCost": 6500000000000000,
@@ -2416,7 +2498,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sneaking_Knowledge"),
             "baseCost": 1.5e+16,
@@ -2444,7 +2527,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("White_Essentials"),
             "baseCost": 6.5e+16,
@@ -2474,7 +2558,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Summoning_Knowledge"),
             "baseCost": 3e+17,
@@ -2502,7 +2587,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bigger_Better_Beans"),
             "baseCost": 2.5e+18,
@@ -2532,7 +2618,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("24_Karat_Foods"),
             "baseCost": 4e+19,
@@ -2560,7 +2647,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rest_of_the_Essentials"),
             "baseCost": 2e+20,
@@ -2588,7 +2676,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Topheavy_Charms"),
             "baseCost": 5e+21,
@@ -2616,7 +2705,8 @@ export const initVaultUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vault_Mastery_III"),
             "baseCost": 1.5e+22,

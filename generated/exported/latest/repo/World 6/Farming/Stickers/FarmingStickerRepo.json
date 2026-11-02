@@ -1,6 +1,6 @@
 {
   "Mega Mongo Sticker": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 0,
     "name": "Mega Mongo Sticker",
     "description": "Multiplies Class EXP gain for all of your players by a staggering }x",
@@ -8,7 +8,7 @@
     "seed": "BASIC"
   },
   "Laissez Maize Sticker": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 1,
     "name": "Laissez Maize Sticker",
     "description": "Boosts your Research EXP gain rate by approximately +{%",
@@ -16,7 +16,7 @@
     "seed": "EARTHY"
   },
   "Chocotastic Muffin Sticker": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 2,
     "name": "Chocotastic Muffin Sticker",
     "description": "Increases Artifact Find Chance by a measly, almost imperceivable +{%",
@@ -24,7 +24,7 @@
     "seed": "BULBO"
   },
   "UWU Kawaii Rice Sticker": {
-    "bonusCurve": {"kind": "add", "per": 250, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 250, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 3,
     "name": "UWU Kawaii Rice Sticker",
     "description": "Multiplies your Bits Gained in Gaming by a whopping }x",
@@ -32,7 +32,7 @@
     "seed": "SUSHI"
   },
   "Sporrious Stalk Sticker": {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 4,
     "name": "Sporrious Stalk Sticker",
     "description": "Boost Crop Evolution chance by what some consider a lot, that being }x",
@@ -40,7 +40,7 @@
     "seed": "MUSHIE"
   },
   "Glassical Bananical Sticker": {
-    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 5,
     "name": "Glassical Bananical Sticker",
     "description": "Multiplies Megacrop growth chance, AKA your Sticker Find chance, by }x",
@@ -48,7 +48,7 @@
     "seed": "GLASSY"
   },
   "Threepeat Champ Sticker": {
-    "bonusCurve": {"kind": "add", "per": 60, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 60, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 6,
     "name": "Threepeat Champ Sticker",
     "description": "Multiplies Spelunking POW by }x in an effort to help you defeat Lore bosses!",

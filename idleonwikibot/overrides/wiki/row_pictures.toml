@@ -93,7 +93,10 @@ picture = "Sushi Station Sushi {index+1}.png"
 picture = "GrimoireUpg{#i}.png"
 
 [repository.ArmoryUpgradeRepo]
-picture = "Royal Armory Upgrade {#n}.png"
+# The wiki numbers these files by the shelf the game shows the upgrade on, from 1;
+# an upgrade on no shelf is not drawn by the game.
+asset = "RAupg{#i}"
+picture = "Royal Armory Upgrade {shelf+1}.png"
 
 [repository.EventShopUpgradeRepo]
 picture = "{name}.png"

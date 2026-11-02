@@ -1,1211 +1,1238 @@
 [
   {
     "index": 0,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 1,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 2,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": null
   },
   {
     "index": 3,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's chance to find a Tempest weapon"
   },
   {
     "index": 4,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's chance to find a Tempest stone"
   },
   {
     "index": 5,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's chance to find a Tempest medallion"
   },
   {
     "index": 6,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 7,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 8,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 9,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 10,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 11,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 12,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's chance to find a Tempest ring"
   },
   {
     "index": 13,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 14,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 15,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 16,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 17,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 18,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 19,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 20,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 21,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 22,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 23,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 24,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 25,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 26,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 27,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 28,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 29,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 30,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 31,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 32,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 33,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 34,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 35,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 36,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-    "dollar": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "dollar": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 37,
-    "bonus": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 38,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 39,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 40,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 41,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 42,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 43,
-    "bonus": {"kind": "add", "per": 0.02, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {
+      "kind": "add",
+      "per": 0.02,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 44,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 45,
-    "bonus": {"kind": "double", "per": 1, "base": 0, "every": 50, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {
+      "kind": "double",
+      "per": 1,
+      "base": 0,
+      "every": 50,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 46,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 47,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 48,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 49,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 50,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 51,
-    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 52,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 53,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 54,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 55,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 56,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 57,
-    "bonus": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 58,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 59,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 60,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 61,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 62,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 63,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 64,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 65,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 66,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 67,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 68,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 69,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 70,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 71,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 72,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 73,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 74,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 75,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 76,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 77,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 78,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 79,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 80,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 81,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 82,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 83,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 84,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 85,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 86,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 87,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 88,
-    "bonus": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 89,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 90,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 91,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 92,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 93,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 94,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 95,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 96,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 97,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 98,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 99,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 100,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 101,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 102,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 103,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 104,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 105,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 106,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 107,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 108,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 109,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 110,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 111,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 112,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 113,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 114,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 115,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 116,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 117,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 118,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 119,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 120,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 121,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": true,
     "shows": "the player's own stats and counters"
   },
   {
     "index": 122,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 123,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 124,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 125,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 126,
-    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 127,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 128,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 129,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 130,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 131,
-    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 132,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 133,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 134,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 135,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 136,
-    "bonus": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 137,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 138,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 139,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 140,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 141,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 142,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 143,
-    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 144,
-    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 145,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 146,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 147,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 148,
-    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 149,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 150,
-    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 151,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 152,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 153,
-    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 154,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 155,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 156,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 157,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 158,
-    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 159,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 160,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 161,
-    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 162,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 163,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 164,
-    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 165,
-    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 166,
-    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 167,
-    "bonus": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 168,
-    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 169,
-    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 170,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 171,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null
   },
   {
     "index": 172,
-    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonus": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "dollar": null,
     "dollarReadsSave": false,
     "shows": null

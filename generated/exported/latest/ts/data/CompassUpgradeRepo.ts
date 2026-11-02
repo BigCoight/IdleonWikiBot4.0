@@ -16,7 +16,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pathfinder"),
             "baseCost": 2,
@@ -41,7 +42,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elemental_Path"),
             "baseCost": 30,
@@ -66,7 +68,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elemental_Vision"),
             "baseCost": 8,
@@ -91,7 +94,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Weapon_Drop"),
             "baseCost": 14,
@@ -116,7 +120,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stone_Drop"),
             "baseCost": 20,
@@ -141,7 +146,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Medallion_Collection"),
             "baseCost": 50,
@@ -166,7 +172,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Medallion_Magnate"),
             "baseCost": 8,
@@ -191,7 +198,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Luck_Factor"),
             "baseCost": 8,
@@ -216,7 +224,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elemental_Destruction"),
             "baseCost": 8,
@@ -241,7 +250,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Top_of_the_Mornin'"),
             "baseCost": 8,
@@ -266,7 +276,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Weapon_Improvement"),
             "baseCost": 8,
@@ -291,7 +302,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stone_Failsafe"),
             "baseCost": 8,
@@ -316,7 +328,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ring_Drop"),
             "baseCost": 40,
@@ -341,7 +354,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fighter_Path"),
             "baseCost": 2,
@@ -366,7 +380,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage"),
             "baseCost": 4,
@@ -391,7 +406,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Mega_Damage"),
             "baseCost": 8,
@@ -416,7 +432,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Crits"),
             "baseCost": 8,
@@ -441,7 +458,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy"),
             "baseCost": 5,
@@ -466,7 +484,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Multishot"),
             "baseCost": 8,
@@ -491,7 +510,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Bullseye"),
             "baseCost": 8,
@@ -516,7 +536,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Maxhit"),
             "baseCost": 8,
@@ -541,7 +562,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Rapidshot"),
             "baseCost": 8,
@@ -566,7 +588,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stardust_Hoarding"),
             "baseCost": 8,
@@ -591,7 +614,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cooldust_Hoarding"),
             "baseCost": 8,
@@ -616,7 +640,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Ultra_Damage"),
             "baseCost": 8,
@@ -641,7 +666,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_One_Huuuundred_and_Eighty"),
             "baseCost": 8,
@@ -666,7 +692,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mastery_Destruction"),
             "baseCost": 8,
@@ -691,7 +718,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Survival_Path"),
             "baseCost": 4,
@@ -716,7 +744,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Heartbeat"),
             "baseCost": 8,
@@ -741,7 +770,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence"),
             "baseCost": 8,
@@ -766,7 +796,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moondust_Hoarding"),
             "baseCost": 8,
@@ -791,7 +822,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mountains_of_Dust"),
             "baseCost": 8,
@@ -816,7 +848,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Reach"),
             "baseCost": 8,
@@ -841,7 +874,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Novadust_Discovery"),
             "baseCost": 8,
@@ -866,7 +900,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Solardust_Hoarding"),
             "baseCost": 8,
@@ -891,7 +926,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("5_Minute_Mile"),
             "baseCost": 8,
@@ -916,7 +952,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Knockoff_Compass"),
             "baseCost": 8,
@@ -938,7 +975,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CompassUpgradeBase(37, <CompassUpgradeModel>{
@@ -949,7 +987,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Can't_Touch_This"),
             "baseCost": 8,
@@ -974,7 +1013,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spire_of_Dust"),
             "baseCost": 8,
@@ -999,7 +1039,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Circle_Supremacy"),
             "baseCost": 8,
@@ -1024,7 +1065,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Nomadic_Path"),
             "baseCost": 8,
@@ -1049,7 +1091,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jade_Coinage"),
             "baseCost": 8,
@@ -1074,7 +1117,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Critter_Culture"),
             "baseCost": 8,
@@ -1099,7 +1143,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moon_of_Print"),
             "baseCost": 8,
@@ -1124,7 +1169,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Exalted_Stamps"),
             "baseCost": 95,
@@ -1149,7 +1195,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 50,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moon_of_Sneak"),
             "baseCost": 8,
@@ -1174,7 +1221,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Talented_Masters"),
             "baseCost": 8,
@@ -1199,7 +1247,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Magnesium_Atom"),
             "baseCost": 80,
@@ -1224,7 +1273,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moon_of_Damage"),
             "baseCost": 8,
@@ -1249,7 +1299,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("All_Knowing_Eye"),
             "baseCost": 8,
@@ -1274,7 +1325,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Atomic_Cost_Crash"),
             "baseCost": 8,
@@ -1299,7 +1351,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moon_of_Experience"),
             "baseCost": 8,
@@ -1324,7 +1377,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Opa_Opa_Opa!"),
             "baseCost": 8,
@@ -1349,7 +1403,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Atomic_Potential"),
             "baseCost": 8,
@@ -1374,7 +1429,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pristine_Collector"),
             "baseCost": 8,
@@ -1399,7 +1455,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Monument_Homage"),
             "baseCost": 8,
@@ -1424,7 +1481,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("My_Talent_is_Best_Talent"),
             "baseCost": 8,
@@ -1449,7 +1507,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moon_of_Sleep"),
             "baseCost": 8,
@@ -1474,7 +1533,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Aluminium_Atom"),
             "baseCost": 2800,
@@ -1499,7 +1559,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Villagerz_Learnz"),
             "baseCost": 8,
@@ -1524,7 +1585,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_I"),
             "baseCost": 8,
@@ -1549,7 +1611,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_II"),
             "baseCost": 8,
@@ -1574,7 +1637,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_III"),
             "baseCost": 8,
@@ -1599,7 +1663,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_IV"),
             "baseCost": 8,
@@ -1624,7 +1689,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_V"),
             "baseCost": 8,
@@ -1649,7 +1715,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_VI"),
             "baseCost": 8,
@@ -1674,7 +1741,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_VII"),
             "baseCost": 8,
@@ -1699,7 +1767,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_VIII"),
             "baseCost": 8,
@@ -1724,7 +1793,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_IX"),
             "baseCost": 8,
@@ -1749,7 +1819,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_X"),
             "baseCost": 8,
@@ -1774,7 +1845,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XI"),
             "baseCost": 8,
@@ -1799,7 +1871,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XII"),
             "baseCost": 8,
@@ -1824,7 +1897,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XIII"),
             "baseCost": 8,
@@ -1849,7 +1923,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XIV"),
             "baseCost": 8,
@@ -1874,7 +1949,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XV"),
             "baseCost": 8,
@@ -1899,7 +1975,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XVI"),
             "baseCost": 8,
@@ -1924,7 +2001,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XVII"),
             "baseCost": 8,
@@ -1949,7 +2027,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XVIII"),
             "baseCost": 8,
@@ -1974,7 +2053,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XIX"),
             "baseCost": 8,
@@ -1999,7 +2079,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XX"),
             "baseCost": 8,
@@ -2024,7 +2105,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXI"),
             "baseCost": 8,
@@ -2049,7 +2131,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXII"),
             "baseCost": 8,
@@ -2074,7 +2157,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXIII"),
             "baseCost": 8,
@@ -2099,7 +2183,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXIV"),
             "baseCost": 8,
@@ -2124,7 +2209,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXV"),
             "baseCost": 8,
@@ -2149,7 +2235,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXVI"),
             "baseCost": 8,
@@ -2174,7 +2261,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXVII"),
             "baseCost": 8,
@@ -2199,7 +2287,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXVIII"),
             "baseCost": 8,
@@ -2224,7 +2313,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXIX"),
             "baseCost": 8,
@@ -2249,7 +2339,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXX"),
             "baseCost": 8,
@@ -2274,7 +2365,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXI"),
             "baseCost": 8,
@@ -2299,7 +2391,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXII"),
             "baseCost": 8,
@@ -2324,7 +2417,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXIII"),
             "baseCost": 8,
@@ -2349,7 +2443,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXIV"),
             "baseCost": 8,
@@ -2374,7 +2469,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXV"),
             "baseCost": 8,
@@ -2399,7 +2495,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXVI"),
             "baseCost": 8,
@@ -2424,7 +2521,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXVII"),
             "baseCost": 8,
@@ -2449,7 +2547,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXVIII"),
             "baseCost": 8,
@@ -2474,7 +2573,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XXXIX"),
             "baseCost": 8,
@@ -2499,7 +2599,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XL"),
             "baseCost": 8,
@@ -2524,7 +2625,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLI"),
             "baseCost": 8,
@@ -2549,7 +2651,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLII"),
             "baseCost": 8,
@@ -2574,7 +2677,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLIII"),
             "baseCost": 8,
@@ -2599,7 +2703,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLIV"),
             "baseCost": 8,
@@ -2624,7 +2729,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLV"),
             "baseCost": 8,
@@ -2649,7 +2755,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Abomination_Slayer_XLVI"),
             "baseCost": 8,
@@ -2674,7 +2781,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Weapon_Drops"),
             "baseCost": 8,
@@ -2699,7 +2807,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Medallion_Drops"),
             "baseCost": 8,
@@ -2724,7 +2833,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grass_Weapon_Drops"),
             "baseCost": 8,
@@ -2749,7 +2859,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fire_Weapon_Drops"),
             "baseCost": 8,
@@ -2774,7 +2885,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stone_Drops_I"),
             "baseCost": 8,
@@ -2799,7 +2911,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lucky_Drops_I"),
             "baseCost": 8,
@@ -2824,7 +2937,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ring_Drops_I"),
             "baseCost": 8,
@@ -2849,7 +2963,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stone_Drops_II"),
             "baseCost": 8,
@@ -2874,7 +2989,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wind_Weapon_Drops"),
             "baseCost": 8,
@@ -2899,7 +3015,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lucky_Drops_II"),
             "baseCost": 8,
@@ -2924,7 +3041,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lucky_Drops_III"),
             "baseCost": 8,
@@ -2949,7 +3067,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ice_Weapon_Drops"),
             "baseCost": 8,
@@ -2974,7 +3093,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ring_Drops_II"),
             "baseCost": 8,
@@ -2999,7 +3119,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_I"),
             "baseCost": 8,
@@ -3024,7 +3145,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_I"),
             "baseCost": 8,
@@ -3049,7 +3171,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_IV"),
             "baseCost": 8,
@@ -3074,7 +3197,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_II"),
             "baseCost": 8,
@@ -3099,7 +3223,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_III"),
             "baseCost": 8,
@@ -3124,7 +3249,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_II"),
             "baseCost": 8,
@@ -3149,7 +3275,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_III"),
             "baseCost": 8,
@@ -3174,7 +3301,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_X"),
             "baseCost": 1,
@@ -3199,7 +3327,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_VII"),
             "baseCost": 8,
@@ -3224,7 +3353,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_V"),
             "baseCost": 8,
@@ -3249,7 +3379,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_V"),
             "baseCost": 8,
@@ -3274,7 +3405,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_VI"),
             "baseCost": 8,
@@ -3299,7 +3431,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_VII"),
             "baseCost": 8,
@@ -3324,7 +3457,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_VIII"),
             "baseCost": 8,
@@ -3349,7 +3483,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_VI"),
             "baseCost": 8,
@@ -3374,7 +3509,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_IV"),
             "baseCost": 8,
@@ -3399,7 +3535,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Damage_IX"),
             "baseCost": 8,
@@ -3424,7 +3561,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy_VIII"),
             "baseCost": 8,
@@ -3449,7 +3587,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_I"),
             "baseCost": 8,
@@ -3474,7 +3613,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_III"),
             "baseCost": 8,
@@ -3499,7 +3639,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("De_Dust_I"),
             "baseCost": 8,
@@ -3524,7 +3665,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Health_I"),
             "baseCost": 8,
@@ -3549,7 +3691,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_II"),
             "baseCost": 8,
@@ -3574,7 +3717,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("De_Dust_II"),
             "baseCost": 8,
@@ -3599,7 +3743,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_VI"),
             "baseCost": 8,
@@ -3624,7 +3769,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_IV"),
             "baseCost": 8,
@@ -3649,7 +3795,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("De_Dust_III"),
             "baseCost": 8,
@@ -3674,7 +3821,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Health_II"),
             "baseCost": 8,
@@ -3699,7 +3847,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Accuracy..?"),
             "baseCost": 8,
@@ -3724,7 +3873,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("De_Dust_IV"),
             "baseCost": 8,
@@ -3749,7 +3899,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempest_Defence_V"),
             "baseCost": 8,
@@ -3774,7 +3925,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("De_Dust_V"),
             "baseCost": 8,
@@ -3799,7 +3951,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sneaky_Sale_I"),
             "baseCost": 8,
@@ -3824,7 +3977,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sneaky_Sale_II"),
             "baseCost": 8,
@@ -3849,7 +4003,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sneaky_Sale_III"),
             "baseCost": 8,
@@ -3874,7 +4029,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Printer_Sale_I"),
             "baseCost": 8,
@@ -3899,7 +4055,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Damage_Sale_I"),
             "baseCost": 8,
@@ -3924,7 +4081,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Printer_Sale_II"),
             "baseCost": 8,
@@ -3949,7 +4107,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Damage_Sale_II"),
             "baseCost": 8,
@@ -3974,7 +4133,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Damage_Sale_III"),
             "baseCost": 8,
@@ -3999,7 +4159,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Snoozer_Sale_I"),
             "baseCost": 8,
@@ -4024,7 +4185,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Snoozer_Sale_II"),
             "baseCost": 8,
@@ -4049,7 +4211,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Snoozer_Sale_III"),
             "baseCost": 8,
@@ -4074,7 +4237,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experience_Sale_I"),
             "baseCost": 8,
@@ -4099,7 +4263,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experience_Sale_II"),
             "baseCost": 8,
@@ -4124,7 +4289,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experience_Sale_III"),
             "baseCost": 8,
@@ -4149,7 +4315,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pristine_Sale_I"),
             "baseCost": 8,
@@ -4174,7 +4341,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experience_Sale_IV"),
             "baseCost": 8,
@@ -4199,7 +4367,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experience_Sale_V"),
             "baseCost": 8,
@@ -4224,7 +4393,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Snoozer_Sale_IV"),
             "baseCost": 8,
@@ -4249,7 +4419,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pristine_Sale_II"),
             "baseCost": 8,
@@ -4274,7 +4445,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Worldfinder"),
             "baseCost": 2,
@@ -4299,7 +4471,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stop_Drop_and_Roll"),
             "baseCost": 5000,
@@ -4324,7 +4497,8 @@ export const initCompassUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grumblo's_Guarantee"),
             "baseCost": 20000,

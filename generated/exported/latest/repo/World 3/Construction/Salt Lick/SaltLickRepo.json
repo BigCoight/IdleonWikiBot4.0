@@ -1,6 +1,6 @@
 {
   "0": {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery1",
     "desc": "Samples taken for the 3D printer are +{% bigger!",
     "baseCost": 5,
@@ -10,7 +10,7 @@
     "displayName": "Redox Salts"
   },
   "1": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery1",
     "desc": "+4 Obol storage slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order.",
     "baseCost": 10,
@@ -20,7 +20,7 @@
     "displayName": "Redox Salts"
   },
   "2": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery2",
     "desc": "+{% Refinery Speed for all cycle types. In other words, cycles take less time.",
     "baseCost": 5,
@@ -30,7 +30,7 @@
     "displayName": "Explosive Salts"
   },
   "3": {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery2",
     "desc": "+{% Class EXP and Skill EXP. Not really sure what those blobulytes do with these souls...",
     "baseCost": 10,
@@ -40,7 +40,7 @@
     "displayName": "Explosive Salts"
   },
   "4": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery3",
     "desc": "+{ Max level for talent books from the library. RNG be with you!",
     "baseCost": 5,
@@ -50,7 +50,7 @@
     "displayName": "Spontaneity Salts"
   },
   "5": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery3",
     "desc": "+{% Liquid rate and Capacity for all liquids in Alchemy.",
     "baseCost": 10,
@@ -60,7 +60,7 @@
     "displayName": "Spontaneity Salts"
   },
   "6": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery4",
     "desc": "+{% Points Earned during Worship Tower Defense from killing monsters.",
     "baseCost": 5,
@@ -70,7 +70,7 @@
     "displayName": "Dioxide Synthesis"
   },
   "7": {
-    "bonusCurve": {"kind": "add", "per": 0.4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery4",
     "desc": "+{% Movement Speed. Doesn't work if you're above 170% move speed already.",
     "baseCost": 10,
@@ -80,7 +80,7 @@
     "displayName": "Dioxide Synthesis"
   },
   "8": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery5",
     "desc": "+{% Multikill Rate for all worlds. All of them!",
     "baseCost": 5,
@@ -90,7 +90,7 @@
     "displayName": "Purple Salt"
   },
   "9": {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery5",
     "desc": "+{% Total Damage dealt.",
     "baseCost": 10,
@@ -100,7 +100,7 @@
     "displayName": "Purple Salt"
   },
   "10": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "item": "Refinery6",
     "desc": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
     "baseCost": 100,

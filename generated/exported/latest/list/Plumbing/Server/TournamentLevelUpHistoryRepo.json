@@ -448,5 +448,455 @@
     "discounted": false,
     "taken": "2026-10-21T21:43:38Z",
     "updated": "2026-10-21T20:27:33Z"
+  },
+  {
+    "shopDay": 247,
+    "companion": 39,
+    "companionId": "w7a8",
+    "basePrice": 3500,
+    "price": 3500,
+    "discounted": false,
+    "taken": "2026-10-22T21:36:28Z",
+    "updated": "2026-10-22T21:13:14Z"
+  },
+  {
+    "shopDay": 247,
+    "companion": 32,
+    "companionId": "Pet4",
+    "basePrice": 2800,
+    "price": 2800,
+    "discounted": false,
+    "taken": "2026-10-22T21:36:28Z",
+    "updated": "2026-10-22T21:13:14Z"
+  },
+  {
+    "shopDay": 247,
+    "companion": 15,
+    "companionId": "w6b4",
+    "basePrice": 2900,
+    "price": 2900,
+    "discounted": false,
+    "taken": "2026-10-22T21:36:28Z",
+    "updated": "2026-10-22T21:13:14Z"
+  },
+  {
+    "shopDay": 247,
+    "companion": 8,
+    "companionId": "jarSand",
+    "basePrice": 800,
+    "price": 800,
+    "discounted": false,
+    "taken": "2026-10-22T21:36:28Z",
+    "updated": "2026-10-22T21:13:14Z"
+  },
+  {
+    "shopDay": 247,
+    "companion": 2,
+    "companionId": "ram",
+    "basePrice": 2100,
+    "price": 1470,
+    "discounted": true,
+    "taken": "2026-10-22T21:36:28Z",
+    "updated": "2026-10-22T21:13:14Z"
+  },
+  {
+    "shopDay": 248,
+    "companion": 143,
+    "companionId": "w7b2",
+    "basePrice": 3700,
+    "price": 3700,
+    "discounted": false,
+    "taken": "2026-10-23T20:39:13Z",
+    "updated": "2026-10-23T20:27:34Z"
+  },
+  {
+    "shopDay": 248,
+    "companion": 170,
+    "companionId": "r0a",
+    "basePrice": 2500,
+    "price": 2500,
+    "discounted": false,
+    "taken": "2026-10-23T20:39:13Z",
+    "updated": "2026-10-23T20:27:34Z"
+  },
+  {
+    "shopDay": 248,
+    "companion": 6,
+    "companionId": "beanG",
+    "basePrice": 1200,
+    "price": 1200,
+    "discounted": false,
+    "taken": "2026-10-23T20:39:13Z",
+    "updated": "2026-10-23T20:27:34Z"
+  },
+  {
+    "shopDay": 248,
+    "companion": 9,
+    "companionId": "bloque",
+    "basePrice": 700,
+    "price": 630,
+    "discounted": true,
+    "taken": "2026-10-23T20:39:13Z",
+    "updated": "2026-10-23T20:27:34Z"
+  },
+  {
+    "shopDay": 248,
+    "companion": 3,
+    "companionId": "Crystal3",
+    "basePrice": 1750,
+    "price": 1750,
+    "discounted": false,
+    "taken": "2026-10-23T20:39:13Z",
+    "updated": "2026-10-23T20:27:34Z"
+  },
+  {
+    "shopDay": 249,
+    "companion": 30,
+    "companionId": "Pet1",
+    "basePrice": 3500,
+    "price": 2975,
+    "discounted": true,
+    "taken": "2026-10-24T20:49:52Z",
+    "updated": "2026-10-24T20:27:23Z"
+  },
+  {
+    "shopDay": 249,
+    "companion": 111,
+    "companionId": "w4c1",
+    "basePrice": 1200,
+    "price": 1200,
+    "discounted": false,
+    "taken": "2026-10-24T20:49:52Z",
+    "updated": "2026-10-24T20:27:23Z"
+  },
+  {
+    "shopDay": 249,
+    "companion": 167,
+    "companionId": "fm_frog",
+    "basePrice": 1000,
+    "price": 1000,
+    "discounted": false,
+    "taken": "2026-10-24T20:49:52Z",
+    "updated": "2026-10-24T20:27:23Z"
+  },
+  {
+    "shopDay": 249,
+    "companion": 109,
+    "companionId": "w4b3",
+    "basePrice": 2500,
+    "price": 2500,
+    "discounted": false,
+    "taken": "2026-10-24T20:49:52Z",
+    "updated": "2026-10-24T20:27:23Z"
+  },
+  {
+    "shopDay": 249,
+    "companion": 29,
+    "companionId": "Pet0",
+    "basePrice": 2700,
+    "price": 2700,
+    "discounted": false,
+    "taken": "2026-10-24T20:49:52Z",
+    "updated": "2026-10-24T20:27:23Z"
+  },
+  {
+    "shopDay": 250,
+    "companion": 39,
+    "companionId": "w7a8",
+    "basePrice": 3500,
+    "price": 3500,
+    "discounted": false,
+    "taken": "2026-10-25T20:51:26Z",
+    "updated": "2026-10-25T20:27:24Z"
+  },
+  {
+    "shopDay": 250,
+    "companion": 32,
+    "companionId": "Pet4",
+    "basePrice": 2800,
+    "price": 2800,
+    "discounted": false,
+    "taken": "2026-10-25T20:51:26Z",
+    "updated": "2026-10-25T20:27:24Z"
+  },
+  {
+    "shopDay": 250,
+    "companion": 21,
+    "companionId": "frogP",
+    "basePrice": 1500,
+    "price": 1500,
+    "discounted": false,
+    "taken": "2026-10-25T20:51:26Z",
+    "updated": "2026-10-25T20:27:24Z"
+  },
+  {
+    "shopDay": 250,
+    "companion": 2,
+    "companionId": "ram",
+    "basePrice": 2100,
+    "price": 1785,
+    "discounted": true,
+    "taken": "2026-10-25T20:51:26Z",
+    "updated": "2026-10-25T20:27:24Z"
+  },
+  {
+    "shopDay": 250,
+    "companion": 22,
+    "companionId": "glass",
+    "basePrice": 1400,
+    "price": 1400,
+    "discounted": false,
+    "taken": "2026-10-25T20:51:26Z",
+    "updated": "2026-10-25T20:27:24Z"
+  },
+  {
+    "shopDay": 251,
+    "companion": 135,
+    "companionId": "w6d1",
+    "basePrice": 4300,
+    "price": 4300,
+    "discounted": false,
+    "taken": "2026-10-26T22:40:20Z",
+    "updated": "2026-10-26T20:27:24Z"
+  },
+  {
+    "shopDay": 251,
+    "companion": 29,
+    "companionId": "Pet0",
+    "basePrice": 2700,
+    "price": 2700,
+    "discounted": false,
+    "taken": "2026-10-26T22:40:20Z",
+    "updated": "2026-10-26T20:27:24Z"
+  },
+  {
+    "shopDay": 251,
+    "companion": 4,
+    "companionId": "sheep",
+    "basePrice": 1500,
+    "price": 1350,
+    "discounted": true,
+    "taken": "2026-10-26T22:40:20Z",
+    "updated": "2026-10-26T20:27:24Z"
+  },
+  {
+    "shopDay": 251,
+    "companion": 3,
+    "companionId": "Crystal3",
+    "basePrice": 1750,
+    "price": 875,
+    "discounted": true,
+    "taken": "2026-10-26T22:40:20Z",
+    "updated": "2026-10-26T20:27:24Z"
+  },
+  {
+    "shopDay": 251,
+    "companion": 8,
+    "companionId": "jarSand",
+    "basePrice": 800,
+    "price": 800,
+    "discounted": false,
+    "taken": "2026-10-26T22:40:20Z",
+    "updated": "2026-10-26T20:27:24Z"
+  },
+  {
+    "shopDay": 252,
+    "companion": 172,
+    "companionId": "r0c",
+    "basePrice": 5500,
+    "price": 4400,
+    "discounted": true,
+    "taken": "2026-10-27T22:14:32Z",
+    "updated": "2026-10-27T20:27:58Z"
+  },
+  {
+    "shopDay": 252,
+    "companion": 10,
+    "companionId": "frogG",
+    "basePrice": 600,
+    "price": 480,
+    "discounted": true,
+    "taken": "2026-10-27T22:14:32Z",
+    "updated": "2026-10-27T20:27:58Z"
+  },
+  {
+    "shopDay": 252,
+    "companion": 24,
+    "companionId": "Pet10",
+    "basePrice": 2500,
+    "price": 2500,
+    "discounted": false,
+    "taken": "2026-10-27T22:14:32Z",
+    "updated": "2026-10-27T20:27:58Z"
+  },
+  {
+    "shopDay": 252,
+    "companion": 48,
+    "companionId": "mushP",
+    "basePrice": 600,
+    "price": 600,
+    "discounted": false,
+    "taken": "2026-10-27T22:14:32Z",
+    "updated": "2026-10-27T20:27:58Z"
+  },
+  {
+    "shopDay": 252,
+    "companion": 111,
+    "companionId": "w4c1",
+    "basePrice": 1200,
+    "price": 1200,
+    "discounted": false,
+    "taken": "2026-10-27T22:14:32Z",
+    "updated": "2026-10-27T20:27:58Z"
+  },
+  {
+    "shopDay": 253,
+    "companion": 143,
+    "companionId": "w7b2",
+    "basePrice": 3700,
+    "price": 3700,
+    "discounted": false,
+    "taken": "2026-10-28T22:41:20Z",
+    "updated": "2026-10-28T20:27:23Z"
+  },
+  {
+    "shopDay": 253,
+    "companion": 21,
+    "companionId": "frogP",
+    "basePrice": 1500,
+    "price": 1350,
+    "discounted": true,
+    "taken": "2026-10-28T22:41:20Z",
+    "updated": "2026-10-28T20:27:23Z"
+  },
+  {
+    "shopDay": 253,
+    "companion": 9,
+    "companionId": "bloque",
+    "basePrice": 700,
+    "price": 700,
+    "discounted": false,
+    "taken": "2026-10-28T22:41:20Z",
+    "updated": "2026-10-28T20:27:23Z"
+  },
+  {
+    "shopDay": 253,
+    "companion": 167,
+    "companionId": "fm_frog",
+    "basePrice": 1000,
+    "price": 1000,
+    "discounted": false,
+    "taken": "2026-10-28T22:41:20Z",
+    "updated": "2026-10-28T20:27:23Z"
+  },
+  {
+    "shopDay": 253,
+    "companion": 5,
+    "companionId": "w5b1",
+    "basePrice": 1400,
+    "price": 1260,
+    "discounted": true,
+    "taken": "2026-10-28T22:41:20Z",
+    "updated": "2026-10-28T20:27:23Z"
+  },
+  {
+    "shopDay": 254,
+    "companion": 0,
+    "companionId": "babaMummy",
+    "basePrice": 3000,
+    "price": 3000,
+    "discounted": false,
+    "taken": "2026-10-29T22:45:30Z",
+    "updated": "2026-10-29T20:27:23Z"
+  },
+  {
+    "shopDay": 254,
+    "companion": 22,
+    "companionId": "glass",
+    "basePrice": 1400,
+    "price": 1400,
+    "discounted": false,
+    "taken": "2026-10-29T22:45:30Z",
+    "updated": "2026-10-29T20:27:23Z"
+  },
+  {
+    "shopDay": 254,
+    "companion": 6,
+    "companionId": "beanG",
+    "basePrice": 1200,
+    "price": 1020,
+    "discounted": true,
+    "taken": "2026-10-29T22:45:30Z",
+    "updated": "2026-10-29T20:27:23Z"
+  },
+  {
+    "shopDay": 254,
+    "companion": 29,
+    "companionId": "Pet0",
+    "basePrice": 2700,
+    "price": 2700,
+    "discounted": false,
+    "taken": "2026-10-29T22:45:30Z",
+    "updated": "2026-10-29T20:27:23Z"
+  },
+  {
+    "shopDay": 254,
+    "companion": 8,
+    "companionId": "jarSand",
+    "basePrice": 800,
+    "price": 800,
+    "discounted": false,
+    "taken": "2026-10-29T22:45:30Z",
+    "updated": "2026-10-29T20:27:23Z"
+  },
+  {
+    "shopDay": 255,
+    "companion": 168,
+    "companionId": "caveD",
+    "basePrice": 4000,
+    "price": 4000,
+    "discounted": false,
+    "taken": "2026-10-30T22:20:14Z",
+    "updated": "2026-10-30T20:27:22Z"
+  },
+  {
+    "shopDay": 255,
+    "companion": 15,
+    "companionId": "w6b4",
+    "basePrice": 2900,
+    "price": 2465,
+    "discounted": true,
+    "taken": "2026-10-30T22:20:14Z",
+    "updated": "2026-10-30T20:27:22Z"
+  },
+  {
+    "shopDay": 255,
+    "companion": 4,
+    "companionId": "sheep",
+    "basePrice": 1500,
+    "price": 1500,
+    "discounted": false,
+    "taken": "2026-10-30T22:20:14Z",
+    "updated": "2026-10-30T20:27:22Z"
+  },
+  {
+    "shopDay": 255,
+    "companion": 24,
+    "companionId": "Pet10",
+    "basePrice": 2500,
+    "price": 2500,
+    "discounted": false,
+    "taken": "2026-10-30T22:20:14Z",
+    "updated": "2026-10-30T20:27:22Z"
+  },
+  {
+    "shopDay": 255,
+    "companion": 10,
+    "companionId": "frogG",
+    "basePrice": 600,
+    "price": 600,
+    "discounted": false,
+    "taken": "2026-10-30T22:20:14Z",
+    "updated": "2026-10-30T20:27:22Z"
   }
 ]

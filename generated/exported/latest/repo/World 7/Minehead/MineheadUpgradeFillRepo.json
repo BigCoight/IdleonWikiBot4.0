@@ -80,7 +80,16 @@
   },
   "14": {
     "row": 14,
-    "curve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": "Minehead Upgrade Doublers",
     "words": null,
@@ -119,7 +128,7 @@
   },
   "24": {
     "row": 24,
-    "curve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Minehead Upgrade Doublers",
     "words": null,
@@ -128,7 +137,16 @@
   },
   "26": {
     "row": 26,
-    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": "Minehead Upgrade Doublers",
     "words": null,

@@ -19,7 +19,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_Damage"),
                     "scaling": {
@@ -38,7 +39,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 13,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Fight_AFK_Gains"),
                     "scaling": {
@@ -57,7 +59,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Critical_Chance"),
                     "scaling": {
@@ -88,7 +91,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 1,
                         "x2": 2,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_Max_HP"),
                     "scaling": {
@@ -107,7 +111,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Max_HP"),
                     "scaling": {
@@ -126,7 +131,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Faster_Respawns"),
                     "scaling": {
@@ -157,7 +163,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 1,
                         "x2": 3,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_Max_MP"),
                     "scaling": {
@@ -176,7 +183,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Max_MP"),
                     "scaling": {
@@ -195,7 +203,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 17,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Faster_Cooldowns"),
                     "scaling": {
@@ -226,7 +235,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_Accuracy"),
                     "scaling": {
@@ -245,7 +255,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_Defence"),
                     "scaling": {
@@ -264,7 +275,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 29,
                         "x2": 170,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Monster_EXP"),
                     "scaling": {
@@ -295,7 +307,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Mining_Efficiency"),
                     "scaling": {
@@ -314,7 +327,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
@@ -333,7 +347,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 175,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Mining_AFK_Gain"),
                     "scaling": {
@@ -364,7 +379,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Smithing_EXP"),
                     "scaling": {
@@ -383,7 +399,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 75,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Production_Speed"),
                     "scaling": {
@@ -402,7 +419,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_to_Craft_+1_Slot"),
                     "scaling": {
@@ -433,7 +451,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Choppin_Efficiency"),
                     "scaling": {
@@ -452,7 +471,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
@@ -471,7 +491,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 175,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Choppin_AFK_Gain"),
                     "scaling": {
@@ -502,7 +523,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 23,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Not_Consume_Food"),
                     "scaling": {
@@ -521,7 +543,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Health_Food_Effect"),
                     "scaling": {
@@ -540,7 +563,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Boost_Food_Effect"),
                     "scaling": {
@@ -571,7 +595,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Fishin_Efficiency"),
                     "scaling": {
@@ -590,7 +615,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
@@ -609,7 +635,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 175,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Fishin_AFK_Gain"),
                     "scaling": {
@@ -640,7 +667,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 70,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Brewing_Speed"),
                     "scaling": {
@@ -659,7 +687,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 60,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Alchemy_EXP"),
                     "scaling": {
@@ -678,7 +707,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Cranium_Cook_Time"),
                     "scaling": {
@@ -709,7 +739,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Catchin_Efficiency"),
                     "scaling": {
@@ -728,7 +759,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
@@ -747,7 +779,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 175,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Catchin_AFK_Gain"),
                     "scaling": {
@@ -778,7 +811,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Drop_Rate"),
                     "scaling": {
@@ -797,7 +831,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_LUK"),
                     "scaling": {
@@ -816,7 +851,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 65,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Crystal_Mob_Spawn"),
                     "scaling": {
@@ -847,7 +883,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 22,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Weapon_Power"),
                     "scaling": {
@@ -866,7 +903,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Basic_Atk_Speed"),
                     "scaling": {
@@ -885,7 +923,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {
@@ -916,7 +955,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 5,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Printer_Sample_Size"),
                     "scaling": {
@@ -935,7 +975,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Multikill_per_Tier"),
                     "scaling": {
@@ -954,7 +995,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 39,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Cash_from_Mobs"),
                     "scaling": {
@@ -985,7 +1027,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_2X_AFK_XP_chance"),
                     "scaling": {
@@ -1004,7 +1047,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 35,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_AFK_exp_if_36hr+"),
                     "scaling": {
@@ -1023,7 +1067,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 35,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_AFK_Cash_if_36hr+"),
                     "scaling": {
@@ -1054,7 +1099,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Lab_Efficiency"),
                     "scaling": {
@@ -1073,7 +1119,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Lab_EXP_gain"),
                     "scaling": {
@@ -1092,7 +1139,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_LUK"),
                     "scaling": {
@@ -1123,7 +1171,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Trapping_Efficiency"),
                     "scaling": {
@@ -1142,7 +1191,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Trapping_EXP"),
                     "scaling": {
@@ -1161,7 +1211,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 45,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Critters_Trapped"),
                     "scaling": {
@@ -1192,7 +1243,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Base_Build_Rate"),
                     "scaling": {
@@ -1211,7 +1263,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 75,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Shrine_Charge_Rate"),
                     "scaling": {
@@ -1230,7 +1283,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Construction_EXP"),
                     "scaling": {
@@ -1261,7 +1315,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Worship_Efficiency"),
                     "scaling": {
@@ -1280,7 +1335,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 200,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Max_Charge"),
                     "scaling": {
@@ -1299,7 +1355,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 90,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Starting_Worship_Pts"),
                     "scaling": {
@@ -1330,7 +1387,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Cooking_Efficiency"),
                     "scaling": {
@@ -1349,7 +1407,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 60,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Cooking_EXP_gain"),
                     "scaling": {
@@ -1368,7 +1427,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 88,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_for_2x_Ladle_Drop"),
                     "scaling": {
@@ -1399,7 +1459,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 400,
                         "x2": 20000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_All_Stat"),
                     "scaling": {
@@ -1418,7 +1479,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 1000,
                         "x2": 20000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_Base_All_Efficiency"),
                     "scaling": {
@@ -1437,7 +1499,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 100,
                         "x2": 20000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_All_Skills_exp"),
                     "scaling": {
@@ -1468,7 +1531,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 8,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_afk_counts_for_sailing"),
                     "scaling": {
@@ -1487,7 +1551,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_AGI"),
                     "scaling": {
@@ -1506,7 +1571,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 25,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {
@@ -1537,7 +1603,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 75,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Divinity_EXP"),
                     "scaling": {
@@ -1556,7 +1623,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_WIS"),
                     "scaling": {
@@ -1575,7 +1643,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Divinity_Gain"),
                     "scaling": {
@@ -1606,7 +1675,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 14,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_afk_counts_for_gaming"),
                     "scaling": {
@@ -1625,7 +1695,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("_STR"),
                     "scaling": {
@@ -1644,7 +1715,8 @@ export const initPostOfficeBox = () => {
                         "every": 0,
                         "x1": 25,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {

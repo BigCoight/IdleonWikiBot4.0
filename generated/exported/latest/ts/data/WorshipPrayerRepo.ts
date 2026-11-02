@@ -16,7 +16,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Brain_Time"),
             "id": 1,
@@ -36,7 +37,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(1, <WorshipPrayerModel>{
@@ -47,7 +49,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skilled_Dimwit"),
             "id": 1,
@@ -67,7 +70,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(2, <WorshipPrayerModel>{
@@ -78,7 +82,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Unending_Energy"),
             "id": 1,
@@ -98,7 +103,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(3, <WorshipPrayerModel>{
@@ -109,7 +115,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shiny_Snitch"),
             "id": 1,
@@ -129,7 +136,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(4, <WorshipPrayerModel>{
@@ -140,7 +148,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Zerg_Rushogen"),
             "id": 1,
@@ -160,7 +169,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(5, <WorshipPrayerModel>{
@@ -171,7 +181,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tachion_of_the_Titans"),
             "id": 2,
@@ -191,7 +202,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(6, <WorshipPrayerModel>{
@@ -202,7 +214,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Balance_of_Precision"),
             "id": 2,
@@ -222,7 +235,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(7, <WorshipPrayerModel>{
@@ -233,7 +247,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Midas_Minded"),
             "id": 2,
@@ -253,7 +268,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(8, <WorshipPrayerModel>{
@@ -264,7 +280,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jawbreaker"),
             "id": 2,
@@ -284,7 +301,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(9, <WorshipPrayerModel>{
@@ -295,7 +313,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Royal_Sampler"),
             "id": 3,
@@ -315,7 +334,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(10, <WorshipPrayerModel>{
@@ -326,7 +346,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Antifun_Spirit"),
             "id": 3,
@@ -346,7 +367,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(11, <WorshipPrayerModel>{
@@ -357,7 +379,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Circular_Criticals"),
             "id": 3,
@@ -377,7 +400,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(12, <WorshipPrayerModel>{
@@ -388,7 +412,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ruck_Sack"),
             "id": 3,
@@ -408,7 +433,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(13, <WorshipPrayerModel>{
@@ -419,7 +445,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fibers_of_Absence"),
             "id": 4,
@@ -439,7 +466,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(14, <WorshipPrayerModel>{
@@ -450,7 +478,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vacuous_Tissue"),
             "id": 4,
@@ -470,7 +499,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(15, <WorshipPrayerModel>{
@@ -481,7 +511,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Beefy_For_Real"),
             "id": 4,
@@ -501,7 +532,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(16, <WorshipPrayerModel>{
@@ -512,7 +544,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Balance_of_Pain"),
             "id": 5,
@@ -532,7 +565,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(17, <WorshipPrayerModel>{
@@ -543,7 +577,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Balance_of_Proficiency"),
             "id": 5,
@@ -563,7 +598,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(18, <WorshipPrayerModel>{
@@ -574,7 +610,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Glitterbug"),
             "id": 5,
@@ -594,7 +631,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(19, <WorshipPrayerModel>{
@@ -605,7 +643,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -625,7 +664,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(20, <WorshipPrayerModel>{
@@ -636,7 +676,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -656,7 +697,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(21, <WorshipPrayerModel>{
@@ -667,7 +709,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -687,7 +730,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(22, <WorshipPrayerModel>{
@@ -698,7 +742,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -718,7 +763,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(23, <WorshipPrayerModel>{
@@ -729,7 +775,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -749,7 +796,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new WorshipPrayerBase(24, <WorshipPrayerModel>{
@@ -760,7 +808,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
@@ -780,7 +829,8 @@ export const initWorshipPrayerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         })    
 ]

@@ -16,7 +16,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 425,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "name": new GameText("Evolution_Boost"),
@@ -34,7 +35,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 8.5,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "name": new GameText("Production_Boost"),
@@ -52,7 +54,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 42.5,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "name": new GameText("Soil_Exp_Boost"),
@@ -70,7 +73,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 1020,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "name": new GameText("Evolution_Megaboost"),
@@ -88,7 +92,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "name": new GameText("Seed_of_Stealth"),
@@ -106,7 +111,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 153,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "name": new GameText("Farmtastic_Boost"),
@@ -124,7 +130,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 340,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "name": new GameText("Soil_Exp_Megaboost"),
@@ -142,7 +149,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 204,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "name": new GameText("Overgrowth_Boost"),
@@ -160,7 +168,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 170,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "name": new GameText("Production_Megaboost"),
@@ -178,7 +187,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "name": new GameText("Seed_of_Loot"),
@@ -196,7 +206,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 5100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "name": new GameText("Evolution_Superboost"),
@@ -214,7 +225,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 578,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 11,
             "name": new GameText("Overgrowth_Megaboost"),
@@ -232,7 +244,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 187,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 12,
             "name": new GameText("Farmtastic_Megaboost"),
@@ -250,7 +263,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 884,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 13,
             "name": new GameText("Soil_Exp_Superboost"),
@@ -268,7 +282,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 14,
             "name": new GameText("Seed_of_Damage"),
@@ -286,7 +301,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 68000,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 15,
             "name": new GameText("Evolution_Ultraboost"),
@@ -304,7 +320,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 374,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 16,
             "name": new GameText("Farmtastic_Superboost"),
@@ -322,7 +339,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 1020,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 17,
             "name": new GameText("Production_Superboost"),
@@ -340,7 +358,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 2550,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 18,
             "name": new GameText("Overgrowth_Superboost"),
@@ -358,7 +377,8 @@ export const initFarmingLandRankUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 19,
             "name": new GameText("Seed_of_Stats"),

@@ -43811,9 +43811,9 @@ export const initBehaviourRepo = () => {
                 {
                     "id": 36,
                     "name": "event-mouse-enter-exit-region",
-                    "displayName": "Library",
+                    "displayName": "Cape Vine",
                     "order": 33,
-                    "enabled": false,
+                    "enabled": true,
                     "repeats": false
                 },
                 {

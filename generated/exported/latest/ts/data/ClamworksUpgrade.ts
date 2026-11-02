@@ -21,7 +21,8 @@ export const initClamworksUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "formula": undefined
@@ -49,7 +50,8 @@ export const initClamworksUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "formula": undefined
@@ -77,7 +79,8 @@ export const initClamworksUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "formula": undefined
@@ -95,7 +98,8 @@ export const initClamworksUpgrade = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "formula": undefined

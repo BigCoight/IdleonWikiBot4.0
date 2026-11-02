@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 0,
     "name": "Little Sprinkler",
@@ -18,7 +18,7 @@
     "costFormula": "3 * pow(10, 6) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 2,
     "name": "Autumn Squirrel",
@@ -27,7 +27,7 @@
     "costFormula": "5 * pow(10, 8) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 3,
     "name": "Elegant Seashell",
@@ -36,7 +36,7 @@
     "costFormula": "1 * pow(10, 12) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 4,
     "name": "Kitsune Roxie",
@@ -54,7 +54,7 @@
     "costFormula": "80 * pow(10, 17) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 6,
     "name": "POiNG Controller",
@@ -63,7 +63,7 @@
     "costFormula": "375 * pow(10, 21) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 7,
     "name": "Immortal Snail",
@@ -72,7 +72,7 @@
     "costFormula": "611 * pow(10, 27) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "import",
     "index": 8,
     "name": "King Rat of Olde",
@@ -81,7 +81,16 @@
     "costFormula": "1 * pow(10, 50) / 4 * pow(1.4, L)"
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 1, "every": 0, "x1": 8, "x2": 250, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 1,
+      "every": 0,
+      "x1": 8,
+      "x2": 250,
+      "round": "",
+      "formula": ""
+    },
     "shop": "acorn",
     "index": 0,
     "name": "Autumn Squirrel (Upgrade 1)",
@@ -90,7 +99,7 @@
     "costFormula": "1 + L + 2 * max(0, L - 5)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "rat",
     "index": 0,
     "name": "King Rat of Olde (Upgrade 1)",
@@ -108,7 +117,7 @@
     "costFormula": "1 + L + 2 * max(0, L - 5)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "rat",
     "index": 1,
     "name": "King Rat of Olde (Upgrade 2)",
@@ -126,7 +135,7 @@
     "costFormula": "4 + L + 3 * max(0, L - 5)"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shop": "rat",
     "index": 2,
     "name": "King Rat of Olde (Upgrade 3)",

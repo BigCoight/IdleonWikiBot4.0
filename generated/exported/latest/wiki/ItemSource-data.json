@@ -1,10 +1,10 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
-  "items": 2110,
-  "sources": 7190
+  "items": 2111,
+  "sources": 7191
  },
  "sources": [
   {
@@ -147,6 +147,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -167,6 +168,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -7905,6 +7907,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 5000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -8401,6 +8404,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 10,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -9756,6 +9760,14 @@
   },
   {
    "item": "EquipmentCape22",
+   "ordering": 1,
+   "kind": "GemShop",
+   "quantity": 1,
+   "namedBy": "Kind",
+   "origin": "ItemCodeGrantRepo"
+  },
+  {
+   "item": "EquipmentCape23",
    "ordering": 1,
    "kind": "GemShop",
    "quantity": 1,
@@ -14144,6 +14156,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 10,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -14552,6 +14565,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -15186,6 +15200,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -16300,6 +16315,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 3,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -26845,6 +26861,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 750,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -26983,6 +27000,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -26993,6 +27011,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27003,6 +27022,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 5000000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27013,6 +27033,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 5000000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27023,6 +27044,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 7500000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27033,6 +27055,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 7500000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27043,6 +27066,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 7500000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27064,6 +27088,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 7500000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27074,6 +27099,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 9000000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27084,6 +27110,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 9000000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27115,6 +27142,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 750,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27125,6 +27153,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27157,6 +27186,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 750,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27167,6 +27197,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27177,6 +27208,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27187,6 +27219,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27288,6 +27321,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27415,6 +27449,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27436,6 +27471,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 25000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27799,6 +27835,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 400,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27900,6 +27937,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27941,6 +27979,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -27982,6 +28021,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 300000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28057,6 +28097,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 500,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28399,6 +28440,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 400,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28527,6 +28569,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 500,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28537,6 +28580,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28638,6 +28682,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28648,6 +28693,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 300000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28723,6 +28769,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 400,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28744,6 +28791,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28881,6 +28929,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 20000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28891,6 +28940,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 300000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -28911,6 +28961,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 500,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -29155,6 +29206,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 300000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31833,6 +31885,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31843,6 +31896,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 2,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31853,6 +31907,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31863,6 +31918,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31873,6 +31929,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31921,6 +31978,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31931,6 +31989,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -31941,6 +32000,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32131,6 +32191,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32151,6 +32212,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32161,6 +32223,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32288,6 +32351,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32298,6 +32362,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32308,6 +32373,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32318,6 +32384,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32328,6 +32395,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32338,6 +32406,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32348,6 +32417,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32358,6 +32428,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32650,6 +32721,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32660,6 +32732,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32670,6 +32743,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32680,6 +32754,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32700,6 +32775,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32739,6 +32815,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32749,6 +32826,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32759,6 +32837,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -32769,6 +32848,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -33130,7 +33210,7 @@
    "item": "Key1",
    "ordering": 7,
    "kind": "Quest",
-   "reference": "Dog Bone (NPC)",
+   "reference": "Dog Bone",
    "name": "Why he Die???",
    "quantity": 6,
    "namedBy": "Row",
@@ -33140,7 +33220,7 @@
    "item": "Key1",
    "ordering": 8,
    "kind": "Quest",
-   "reference": "Dog Bone (NPC)",
+   "reference": "Dog Bone",
    "name": "Bow Wow going Dow..n!",
    "quantity": 5,
    "namedBy": "Row",
@@ -34368,6 +34448,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -34378,6 +34459,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -34594,6 +34676,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -35879,7 +35962,7 @@
    "item": "NPCtoken13",
    "ordering": 1,
    "kind": "Quest",
-   "reference": "Dog Bone (NPC)",
+   "reference": "Dog Bone",
    "name": "Bow Wow going Dow..n!",
    "quantity": 1,
    "namedBy": "Row",
@@ -36019,6 +36102,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -45331,6 +45415,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -45410,6 +45495,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 200000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -45420,6 +45506,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 200000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -48290,6 +48377,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -48300,6 +48388,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -48320,6 +48409,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -48499,7 +48589,7 @@
    "chance": 0.3,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo",
-   "condition": "([[Dog Bone (NPC)#Why he Die???|Dog Bone (NPC)]])"
+   "condition": "([[Dog Bone#Why he Die???|Dog Bone]])"
   },
   {
    "item": "Quest120",
@@ -48671,6 +48761,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 10000,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -54499,6 +54590,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -54866,6 +54958,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -54971,6 +55064,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -54981,6 +55075,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -54991,6 +55086,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -55603,6 +55699,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -55737,6 +55834,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -55747,6 +55845,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -55757,6 +55856,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -55777,6 +55877,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -59176,6 +59277,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -59186,6 +59288,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -59196,6 +59299,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 2,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -59206,6 +59310,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -59216,6 +59321,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 3,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -62610,6 +62716,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 4,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -62620,6 +62727,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -63466,6 +63574,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -63821,6 +63930,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -64319,6 +64429,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -64972,6 +65083,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -64982,6 +65094,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67100,6 +67213,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67140,6 +67254,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67677,6 +67792,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67794,6 +67910,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67804,6 +67921,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -67814,6 +67932,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -68012,6 +68131,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -68411,6 +68531,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -68963,6 +69084,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 24,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69097,6 +69219,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 6,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69107,6 +69230,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 24,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69327,6 +69451,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 30,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69444,6 +69569,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 30,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69486,6 +69612,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 30,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69529,6 +69656,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 30,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -69539,6 +69667,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 4,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70429,6 +70558,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 16,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70439,6 +70569,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 2,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70754,6 +70885,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 16,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70764,6 +70896,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70834,6 +70967,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 21,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70864,6 +70998,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 21,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70884,6 +71019,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 21,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70905,6 +71041,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 21,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -70915,6 +71052,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 4,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71089,6 +71227,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71220,6 +71359,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71303,6 +71443,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71375,6 +71516,7 @@
    "kind": "Vendor",
    "reference": "150",
    "name": "Outer World Town",
+   "page": "Vendors#Outer_World_Town",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71417,6 +71559,7 @@
    "kind": "Vendor",
    "reference": "200",
    "name": "Magma Rivertown",
+   "page": "Vendors#Magma_Rivertown",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71501,6 +71644,7 @@
    "kind": "Vendor",
    "reference": "250",
    "name": "Spirit Village",
+   "page": "Vendors#Spirit_Village",
    "quantity": 12,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -71511,6 +71655,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 4,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -78210,6 +78355,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 99,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82251,6 +82397,7 @@
    "kind": "Vendor",
    "reference": "300",
    "name": "Shimmerfin Grove",
+   "page": "Vendors#Shimmerfin_Grove",
    "quantity": 10,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82311,6 +82458,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82331,6 +82479,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82341,6 +82490,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82570,6 +82720,7 @@
    "kind": "Vendor",
    "reference": "55",
    "name": "Faraway Piers",
+   "page": "Vendors#Faraway_Piers",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82795,6 +82946,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 1,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -82805,6 +82957,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 99,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -83191,6 +83344,7 @@
    "kind": "Vendor",
    "reference": "0",
    "name": "Blunder Hills",
+   "page": "Vendors#Blunder_Hills",
    "quantity": 50,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -83201,6 +83355,7 @@
    "kind": "Vendor",
    "reference": "27",
    "name": "Encroaching Forest Villas",
+   "page": "Vendors#Encroaching_Forest_Villas",
    "quantity": 30,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -83211,6 +83366,7 @@
    "kind": "Vendor",
    "reference": "50",
    "name": "YumYum Grotto",
+   "page": "Vendors#YumYum_Grotto",
    "quantity": 40,
    "namedBy": "Map",
    "origin": "VendorRepo"
@@ -83221,6 +83377,7 @@
    "kind": "Vendor",
    "reference": "100",
    "name": "Frostbite Towndra",
+   "page": "Vendors#Frostbite_Towndra",
    "quantity": 60,
    "namedBy": "Map",
    "origin": "VendorRepo"

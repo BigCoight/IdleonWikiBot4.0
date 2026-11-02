@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 0,
     "name": "ABNORMAL RUPIE",
     "bonusPerLevel": 20,
@@ -9,7 +9,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 1,
     "name": "SAPPHIRE DROPLET",
     "bonusPerLevel": 10,
@@ -18,7 +18,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 2,
     "name": "EFFERVESCENT DIAMOND",
     "bonusPerLevel": 20,
@@ -27,7 +27,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 3,
     "name": "TORTOLE ROCK",
     "bonusPerLevel": 25,
@@ -36,7 +36,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 4,
     "name": "NATURAL PEARL",
     "bonusPerLevel": 15,
@@ -45,7 +45,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 5,
     "name": "AMETHYST HEARTSTONE",
     "bonusPerLevel": 10,
@@ -54,7 +54,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 6,
     "name": "AMBER SQUARE",
     "bonusPerLevel": 25,
@@ -63,7 +63,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 7,
     "name": "VERDANT THORNS",
     "bonusPerLevel": 25,
@@ -72,7 +72,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 8,
     "name": "VIOLENT VIOLETS",
     "bonusPerLevel": 20,
@@ -81,7 +81,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 9,
     "name": "BLUE FABERGE EGG",
     "bonusPerLevel": 15,
@@ -90,7 +90,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 10,
     "name": "SHADOW PRISM",
     "bonusPerLevel": 20,
@@ -99,7 +99,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 11,
     "name": "BIG BEEF ROCK",
     "bonusPerLevel": 25,
@@ -108,7 +108,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 12,
     "name": "EMERALD ORE",
     "bonusPerLevel": 30,
@@ -117,7 +117,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 13,
     "name": "DAWN PRISM",
     "bonusPerLevel": 30,
@@ -126,7 +126,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 14,
     "name": "SWAMPSTONE",
     "bonusPerLevel": 25,
@@ -135,7 +135,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 15,
     "name": "FROST SPIRESTONE",
     "bonusPerLevel": 12,
@@ -144,7 +144,7 @@
     "page": 1
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 16,
     "name": "ROSEMERALD",
     "bonusPerLevel": 10,
@@ -153,7 +153,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 17,
     "name": "BLOOD GLASS",
     "bonusPerLevel": 40,
@@ -162,7 +162,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 18,
     "name": "SUNRISE DIAMOND",
     "bonusPerLevel": 25,
@@ -171,7 +171,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 19,
     "name": "MINCERAFT GEM",
     "bonusPerLevel": 20,
@@ -180,7 +180,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 20,
     "name": "CRIMSON SPADE",
     "bonusPerLevel": 20,
@@ -189,7 +189,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 21,
     "name": "STAINED GLASSDROP",
     "bonusPerLevel": 35,
@@ -198,7 +198,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 22,
     "name": "TABULA RASASTONE",
     "bonusPerLevel": 32,
@@ -207,7 +207,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 23,
     "name": "DEEP BLUE SQUARE",
     "bonusPerLevel": 1,
@@ -216,7 +216,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 24,
     "name": "EARTHBOUND GEODE",
     "bonusPerLevel": 15,
@@ -225,7 +225,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 25,
     "name": "INFERNO DROPLET",
     "bonusPerLevel": 40,
@@ -234,7 +234,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 26,
     "name": "OCTOGONAL GEM",
     "bonusPerLevel": 30,
@@ -243,7 +243,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 27,
     "name": "SOLARFANG",
     "bonusPerLevel": 32,
@@ -252,7 +252,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 28,
     "name": "MYSTIC ORE",
     "bonusPerLevel": 50,
@@ -261,7 +261,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 38, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 38, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 29,
     "name": "ARCANE PRISM",
     "bonusPerLevel": 38,
@@ -270,7 +270,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 30,
     "name": "MURKY FABREGE EGG",
     "bonusPerLevel": 1,
@@ -279,7 +279,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 31,
     "name": "CORPORE ROCK",
     "bonusPerLevel": 1,
@@ -288,7 +288,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 32,
     "name": "TWILIGHT PRISM",
     "bonusPerLevel": 1,
@@ -297,7 +297,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 33,
     "name": "TEWBALL ORBSTONE",
     "bonusPerLevel": 40,
@@ -306,7 +306,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 34,
     "name": "MAD MUSCLE ROCK",
     "bonusPerLevel": 40,
@@ -315,7 +315,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 35,
     "name": "SUNROOT SPLINTERS",
     "bonusPerLevel": 40,
@@ -324,7 +324,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 36,
     "name": "TWISTED RUPIE",
     "bonusPerLevel": 75,
@@ -333,7 +333,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 37,
     "name": "OVERLOADED RELIC",
     "bonusPerLevel": 1,
@@ -342,7 +342,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 38,
     "name": "SUNBURST PEARL",
     "bonusPerLevel": 1,
@@ -351,7 +351,7 @@
     "page": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 39,
     "name": "BLOODFANG SPIRES",
     "bonusPerLevel": 1,

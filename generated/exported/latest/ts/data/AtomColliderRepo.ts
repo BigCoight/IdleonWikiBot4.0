@@ -16,7 +16,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hydrogen_-_Stamp_Decreaser"),
             "growthFactor": 1,
@@ -33,7 +34,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Helium_-_Talent_Power_Stacker"),
             "growthFactor": 0,
@@ -50,7 +52,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lithium_-_Bubble_Insta_Expander"),
             "growthFactor": 10,
@@ -67,7 +70,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Beryllium_-_Post_Office_Penner"),
             "growthFactor": 20,
@@ -84,7 +88,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boron_-_Particle_Upgrader"),
             "growthFactor": 70,
@@ -101,7 +106,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Carbon_-_Wizard_Maximizer"),
             "growthFactor": 250,
@@ -118,7 +124,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Nitrogen_-_Construction_Trimmer"),
             "growthFactor": 500,
@@ -135,7 +142,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Oxygen_-_Library_Booker"),
             "growthFactor": 1000,
@@ -152,7 +160,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fluoride_-_Void_Plate_Chef"),
             "growthFactor": 2500,
@@ -169,7 +178,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Neon_-_Damage_N'_Cheapener"),
             "growthFactor": 5000,
@@ -186,7 +196,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sodium_-_Snail_Kryptonite"),
             "growthFactor": 12000,
@@ -203,7 +214,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Magnesium_-_Trap_Compounder"),
             "growthFactor": 30000,
@@ -220,7 +232,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Aluminium_-_Stamp_Supercharger"),
             "growthFactor": 200000,
@@ -237,7 +250,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Silicon_-_Minehead_Currency_Printer"),
             "growthFactor": 50000,
@@ -254,7 +268,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Phosphorus_-_Sushi_Bucks_Generator"),
             "growthFactor": 100000,
@@ -271,7 +286,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sulfur_-_Jelly_Bloodcell_Juicer"),
             "growthFactor": 500000,
@@ -288,7 +304,8 @@ export const initAtomColliderRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Chlorine_-_Lumi_Gainer"),
             "growthFactor": 5000000,

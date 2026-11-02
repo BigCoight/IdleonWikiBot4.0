@@ -16,7 +16,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Learning_the_POW"),
             "costBase": 0.07,
@@ -41,7 +42,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Discovering_the_POW"),
             "costBase": 10,
@@ -66,7 +68,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Depthing_the_POW"),
             "costBase": 600,
@@ -91,7 +94,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hauling_the_POW"),
             "costBase": 15000,
@@ -116,7 +120,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Time_Stamina"),
             "costBase": 0.3,
@@ -141,7 +146,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stamina_Resurgence"),
             "costBase": 0.4,
@@ -166,7 +172,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Overstim_Meter"),
             "costBase": 5,
@@ -191,7 +198,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_on_the_Rocks"),
             "costBase": 0.034,
@@ -216,7 +224,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_on_the_Brain"),
             "costBase": 1,
@@ -241,7 +250,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_from_the_Depths"),
             "costBase": 1000,
@@ -266,7 +276,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_from_'Em_All"),
             "costBase": 150000,
@@ -291,7 +302,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Biggest_Haul"),
             "costBase": 0.5,
@@ -316,7 +328,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Auto_Button"),
             "costBase": 0.08,
@@ -341,7 +354,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Unexplainable_daily_Amber_Gains_to_satiate_the_playerbase"),
             "costBase": 0.05,
@@ -366,7 +380,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Reliable_Mace"),
             "costBase": 0.14,
@@ -391,7 +406,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Sturdy_Mallet"),
             "costBase": 50,
@@ -416,7 +432,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Risque_Flail"),
             "costBase": 5000,
@@ -441,7 +458,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Unaffiliated_Warhammer"),
             "costBase": 1000000,
@@ -466,7 +484,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Uncanny_Ability_to_Find_Narrow_Passages"),
             "costBase": 0.3,
@@ -491,7 +510,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Less_Taxes"),
             "costBase": 0.4,
@@ -516,7 +536,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blue_Amber_Exclusivity_Agreement"),
             "costBase": 0.2,
@@ -541,7 +562,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Deep_Pockets"),
             "costBase": 2,
@@ -566,7 +588,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rope_Subsidy"),
             "costBase": 1,
@@ -591,7 +614,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("New_Brand_of_Elixir"),
             "costBase": 0.2,
@@ -616,7 +640,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elixir_Slot"),
             "costBase": 1,
@@ -641,7 +666,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Duplicate_Elixirs"),
             "costBase": 1,
@@ -666,7 +692,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Free_Refills"),
             "costBase": 1,
@@ -691,7 +718,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("A_Truly_Exalted_Find"),
             "costBase": 0.8,
@@ -716,7 +744,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("A_Scintillatingly_Prismatic_Find"),
             "costBase": 1,
@@ -741,7 +770,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("A_Bunch-of-Random-Junk-ly_Find"),
             "costBase": 1,
@@ -766,7 +796,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("由[申由?-由申~[申"),
             "costBase": 1,
@@ -791,7 +822,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shadow_Strike"),
             "costBase": 1,
@@ -816,7 +848,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("More_Shadow_Strikes"),
             "costBase": 1,
@@ -841,7 +874,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Critical_Impact"),
             "costBase": 1,
@@ -866,7 +900,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Overpow_Technique"),
             "costBase": 1,
@@ -891,7 +926,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jobs_All_Done"),
             "costBase": 1,
@@ -916,7 +952,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hidden_Elixirs"),
             "costBase": 1,
@@ -941,7 +978,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Partaking_in_Skull_Fluid"),
             "costBase": 1,
@@ -966,7 +1004,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Nova_Blast"),
             "costBase": 1,
@@ -991,7 +1030,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Nova_X_Elixir_Crossover_Events"),
             "costBase": 1,
@@ -1016,7 +1056,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Min-Maxed_Nova_Blasts"),
             "costBase": 1,
@@ -1041,7 +1082,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Green_Amber_Clause_of_the_Contract"),
             "costBase": 1,
@@ -1066,7 +1108,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_Mitosis"),
             "costBase": 1,
@@ -1091,7 +1134,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grand_Discoveries"),
             "costBase": 50,
@@ -1116,7 +1160,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grandiose_Amber"),
             "costBase": 200,
@@ -1141,7 +1186,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grandiose_EXP"),
             "costBase": 4000,
@@ -1166,7 +1212,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grandiose_POW"),
             "costBase": 80000,
@@ -1191,7 +1238,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mirage_Hardhat"),
             "costBase": 1000,
@@ -1216,7 +1264,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grey_Hardhat"),
             "costBase": 6000,
@@ -1241,7 +1290,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Turquoise_Hardhat"),
             "costBase": 30000,
@@ -1266,7 +1316,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Golden_Hardhat"),
             "costBase": 400000,
@@ -1291,7 +1342,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Red_Amber_Fine_Print_of_the_Contract"),
             "costBase": 3000000,
@@ -1316,7 +1368,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_Be_Here"),
             "costBase": 1,
@@ -1341,7 +1394,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Manic_Mode"),
             "costBase": 1,
@@ -1366,7 +1420,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Manic_POW"),
             "costBase": 10,
@@ -1391,7 +1446,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Manic_Discoveries"),
             "costBase": 25,
@@ -1416,7 +1472,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Manic_Efficiency"),
             "costBase": 200,
@@ -1441,7 +1498,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elixir_Memorization"),
             "costBase": 1200,
@@ -1466,7 +1524,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Doublethink_Memory"),
             "costBase": 4000,
@@ -1491,7 +1550,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stamina_Trackometer"),
             "costBase": 20000,
@@ -1516,7 +1576,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber-Track"),
             "costBase": 75000,
@@ -1541,7 +1602,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Maxima-Track"),
             "costBase": 200000,
@@ -1566,7 +1628,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Hardhat"),
             "costBase": 1000000,
@@ -1591,7 +1654,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Paper_Hardhat"),
             "costBase": 5000000,
@@ -1616,7 +1680,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fire_Hardhat"),
             "costBase": 60000000,
@@ -1641,7 +1706,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Striped_Hardhat"),
             "costBase": 125000000,
@@ -1666,7 +1732,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Pink_Amber_Purposefully-Misleading-Part_of_the_Contract"),
             "costBase": 1,
@@ -1691,7 +1758,8 @@ export const initSpelunkingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amber_Supply_Swap"),
             "costBase": 2,

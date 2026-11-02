@@ -1,7 +1,7 @@
 [
   {
     "index": 2,
-    "curve": {"kind": "add", "per": 1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null
   },
   {"index": 33, "curve": null, "shows": "the player's own totals"},

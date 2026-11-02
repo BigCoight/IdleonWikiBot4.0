@@ -1,42 +1,42 @@
 [
   {
-    "companion": 13,
-    "basePrice": 3300,
-    "price": 3300,
-    "companionId": "w6d3",
-    "shopDay": 246,
-    "taken": "2026-10-22T04:26:51Z"
-  },
-  {
-    "companion": 43,
-    "basePrice": 600,
-    "price": 600,
-    "companionId": "w7a7",
-    "shopDay": 246,
-    "taken": "2026-10-22T04:26:51Z"
-  },
-  {
-    "companion": 21,
-    "basePrice": 150,
-    "price": 150,
-    "companionId": "frogP",
-    "shopDay": 246,
-    "taken": "2026-10-22T04:26:51Z"
-  },
-  {
-    "companion": 5,
-    "basePrice": 350,
-    "price": 315,
-    "companionId": "w5b1",
-    "shopDay": 246,
-    "taken": "2026-10-22T04:26:51Z"
+    "companion": 38,
+    "basePrice": 3100,
+    "price": 3100,
+    "companionId": "w7a5",
+    "shopDay": 257,
+    "taken": "2026-11-02T03:02:51Z"
   },
   {
     "companion": 19,
     "basePrice": 550,
     "price": 550,
     "companionId": "potato",
-    "shopDay": 246,
-    "taken": "2026-10-22T04:26:51Z"
+    "shopDay": 257,
+    "taken": "2026-11-02T03:02:51Z"
+  },
+  {
+    "companion": 16,
+    "basePrice": 1200,
+    "price": 1080,
+    "companionId": "Crystal4",
+    "shopDay": 257,
+    "taken": "2026-11-02T03:02:51Z"
+  },
+  {
+    "companion": 21,
+    "basePrice": 150,
+    "price": 150,
+    "companionId": "frogP",
+    "shopDay": 257,
+    "taken": "2026-11-02T03:02:51Z"
+  },
+  {
+    "companion": 44,
+    "basePrice": 550,
+    "price": 550,
+    "companionId": "w7a10",
+    "shopDay": 257,
+    "taken": "2026-11-02T03:02:51Z"
   }
 ]

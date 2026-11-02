@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base Damage",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -9,7 +9,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base Defence",
     "scaling": {"func": "add", "x1": 0.2, "x2": 0},
     "type": "",
@@ -18,7 +18,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Total Accuracy",
     "scaling": {"func": "decay", "x1": 60, "x2": 100},
     "type": "",
@@ -27,7 +36,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Mining EXP gain",
     "scaling": {"func": "decay", "x1": 60, "x2": 100},
     "type": "%",
@@ -36,7 +54,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Fishing EXP gain",
     "scaling": {"func": "decay", "x1": 60, "x2": 100},
     "type": "%",
@@ -45,7 +72,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Sample Size",
     "scaling": {"func": "decay", "x1": 4, "x2": 100},
     "type": "%",
@@ -54,7 +90,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% AFK Gains Rate",
     "scaling": {"func": "decay", "x1": 4, "x2": 100},
     "type": "%",
@@ -63,7 +108,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{ Cap for all Liquids",
     "scaling": {"func": "decay", "x1": 25, "x2": 100},
     "type": "%",
@@ -72,7 +126,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Multikill per Tier",
     "scaling": {"func": "decay", "x1": 10, "x2": 100},
     "type": "%",
@@ -81,7 +144,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Catching EXP gain",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -90,7 +162,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Cash from Mobs",
     "scaling": {"func": "decay", "x1": 20, "x2": 100},
     "type": "%",
@@ -99,7 +180,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Cash from Mobs",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -108,7 +198,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Class EXP gain",
     "scaling": {"func": "decay", "x1": 20, "x2": 100},
     "type": "%",
@@ -117,7 +216,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Shiny Chance",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -126,7 +234,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Trapping EXP",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -135,7 +252,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Starting TD Pts",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -144,7 +261,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 10, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 10,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{ Tab 1 Talent Pt",
     "scaling": {"func": "intervalAdd", "x1": 1, "x2": 10},
     "type": "",
@@ -153,7 +279,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.07, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.07,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{ Weapon Power",
     "scaling": {"func": "add", "x1": 0.07, "x2": 0},
     "type": "",
@@ -162,7 +297,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Skill EXP gain",
     "scaling": {"func": "decay", "x1": 20, "x2": 100},
     "type": "%",
@@ -171,7 +315,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base STR",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -180,7 +324,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base AGI",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -189,7 +333,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base WIS",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -198,7 +342,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{ Base LUK",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "",
@@ -207,7 +351,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Trapping Critters",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -216,7 +369,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Worship Souls",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -225,7 +387,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Refinery Speed",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -234,7 +405,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Forge Capacity",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -243,7 +423,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Drop Rate",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -252,7 +441,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Cooking Speed",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -261,7 +459,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Lab EXP gain",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -270,7 +477,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Breed Mob DMG",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -279,7 +495,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Nugget Regen",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -288,7 +513,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Artifact Find",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -297,7 +531,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Sailing Loot",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -306,7 +549,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% W Ess gain",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -315,7 +567,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Jade gain",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -324,7 +585,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Farming EXP",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -333,7 +603,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Divinity EXP",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -342,7 +621,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Villager XP multi",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -351,7 +639,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Gold Ball Gain",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -360,7 +648,7 @@
     "costToMaxReduced": 9210
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Deathbringer Bones",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -369,7 +657,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.75,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Equinox Fill Rate",
     "scaling": {"func": "add", "x1": 0.75, "x2": 0},
     "type": "%",
@@ -378,7 +675,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Monument AFK",
     "scaling": {"func": "add", "x1": 0.5, "x2": 0},
     "type": "%",
@@ -387,7 +684,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "}x Sigil EXP gains",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -396,7 +693,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Construction Build",
     "scaling": {"func": "add", "x1": 2, "x2": 0},
     "type": "%",
@@ -405,7 +702,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Burger",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -414,7 +711,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Total Damage",
     "scaling": {"func": "add", "x1": 2, "x2": 0},
     "type": "%",
@@ -423,7 +720,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Windwalker Dust",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -432,7 +729,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "}x Medallion Chance",
     "scaling": {"func": "add", "x1": 0.5, "x2": 0},
     "type": "%",
@@ -441,7 +738,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Breedability Rate",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -450,7 +756,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Arcane Tachyons",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
@@ -459,7 +765,7 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "effect": "+{% Emperor Bonuses",
     "scaling": {"func": "add", "x1": 0.2, "x2": 0},
     "type": "%",
@@ -468,7 +774,16 @@
     "costToMaxReduced": 33121
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Sneaking XP multi",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -477,7 +792,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Summon XP multi",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -486,7 +810,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Prisma Bonuses",
     "scaling": {"func": "decay", "x1": 10, "x2": 100},
     "type": "%",
@@ -495,7 +828,16 @@
     "costToMaxReduced": 33121
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Spelunking Amber",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -504,7 +846,16 @@
     "costToMaxReduced": 126443
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Spelunk XP multi",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -513,7 +864,16 @@
     "costToMaxReduced": 126443
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Daily Coral",
     "scaling": {"func": "decay", "x1": 10, "x2": 100},
     "type": "%",
@@ -522,7 +882,16 @@
     "costToMaxReduced": 126443
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Palette Luck",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -531,7 +900,16 @@
     "costToMaxReduced": 126443
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Meritocracy Bonus",
     "scaling": {"func": "decay", "x1": 10, "x2": 100},
     "type": "%",
@@ -540,7 +918,16 @@
     "costToMaxReduced": 126443
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Class XP multi",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -549,7 +936,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Kruk Bubble LVs",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
@@ -558,7 +954,16 @@
     "costToMaxReduced": 19472
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Minehead Currency",
     "scaling": {"func": "decay", "x1": 25, "x2": 100},
     "type": "%",
@@ -567,7 +972,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Research XP",
     "scaling": {"func": "decay", "x1": 20, "x2": 100},
     "type": "%",
@@ -576,7 +990,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Megacrop Chance",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
@@ -585,7 +1008,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 15,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% New Crown Chance",
     "scaling": {"func": "decay", "x1": 15, "x2": 100},
     "type": "%",
@@ -594,7 +1026,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Artifact Find",
     "scaling": {"func": "decay", "x1": 60, "x2": 100},
     "type": "%",
@@ -603,7 +1044,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Sushi Bucks",
     "scaling": {"func": "decay", "x1": 25, "x2": 100},
     "type": "%",
@@ -612,7 +1062,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Fountain Speed",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
@@ -621,7 +1080,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Cook Mastery EXP",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
@@ -630,7 +1098,16 @@
     "costToMaxReduced": 83683
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 6,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Kingdom Resources",
     "scaling": {"func": "decay", "x1": 6, "x2": 100},
     "type": "%",
@@ -639,7 +1116,16 @@
     "costToMaxReduced": 170991
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "+{% Marble Drop Rate",
     "scaling": {"func": "decay", "x1": 3, "x2": 100},
     "type": "%",
@@ -648,7 +1134,16 @@
     "costToMaxReduced": 170991
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x Jelly Bloodcells",
     "scaling": {"func": "decay", "x1": 5, "x2": 100},
     "type": "%",
@@ -657,7 +1152,16 @@
     "costToMaxReduced": 170991
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "effect": "}x hourly Lumi Gain",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",

@@ -16,7 +16,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Helping_Heart"),
             "bonus": "maxHp",
@@ -37,7 +38,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rusty_Blade"),
             "bonus": "baseDmg2",
@@ -58,7 +60,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mana_Crystal"),
             "bonus": "maxMp",
@@ -79,7 +82,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sandulls"),
             "bonus": "MoveSpeed",
@@ -100,7 +104,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pan_Lid"),
             "bonus": "BlockChance",
@@ -121,7 +126,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rabbit_Paw"),
             "bonus": "DropRarity",
@@ -142,7 +148,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tax_Ledger"),
             "bonus": "monsterCash",
@@ -163,7 +170,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Ol_Belly"),
             "bonus": "foodEff",
@@ -184,7 +192,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Decaf_Latte"),
             "bonus": "skillSpd",
@@ -205,7 +214,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sharp_Eye"),
             "bonus": "critChance",
@@ -226,7 +236,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Unbalanced_Scale"),
             "bonus": "sellPrice",
@@ -247,7 +258,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sugar_Rush"),
             "bonus": "attackSpd",
@@ -268,7 +280,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Handy_Icepick"),
             "bonus": "multiHit",
@@ -289,7 +302,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stardew_Drop"),
             "bonus": "fullMpDmg",
@@ -310,7 +324,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grey_Grumblo"),
             "bonus": "allGreyDmg",
@@ -331,7 +346,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Muscle_Memory"),
             "bonus": "skillingDmg",
@@ -352,7 +368,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boss_Skull"),
             "bonus": "bossDmg",
@@ -373,7 +390,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Golden_Dice"),
             "bonus": "diceMoney",
@@ -394,7 +412,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Plump_Dice"),
             "bonus": "diceHP",
@@ -415,7 +434,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Recycler"),
             "bonus": "nothing",
@@ -436,7 +456,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sucker_Punch"),
             "bonus": "critDmg",
@@ -457,7 +478,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Thorny_Rose"),
             "bonus": "maxHp",
@@ -478,7 +500,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Battery"),
             "bonus": "abilityCD",
@@ -499,7 +522,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Liars_Craps"),
             "bonus": "DRandHP",
@@ -520,7 +544,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blood_Vial"),
             "bonus": "hpMissingDmg",
@@ -541,7 +566,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fashion_Sense"),
             "bonus": "rareEquips",
@@ -562,7 +588,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Can_of_Varnish"),
             "bonus": "baseDmgPLUS",
@@ -583,7 +610,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spare_Change"),
             "bonus": "cashFloor",
@@ -604,7 +632,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sneaky_Cap"),
             "bonus": "sneakCR",
@@ -625,7 +654,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ninja_Smoke"),
             "bonus": "invuln",
@@ -646,7 +676,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tortoise_Shell"),
             "bonus": "blockStack",
@@ -667,7 +698,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vampire_Fangs"),
             "bonus": "healKill",
@@ -688,7 +720,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Dead_Book"),
             "bonus": "dmgCritSpdU",
@@ -709,7 +742,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Armadillo"),
             "bonus": "hpDmgArma",
@@ -730,7 +764,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spiky_Spine"),
             "bonus": "retaliate",
@@ -751,7 +786,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Single_Cut"),
             "bonus": "dmgTakenU",
@@ -772,7 +808,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("RNG_Voucher"),
             "bonus": "enhanceSellRNG",
@@ -793,7 +830,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Prepaid_Debit_Card"),
             "bonus": "_",
@@ -814,7 +852,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Soda"),
             "bonus": "atkManaRegen",
@@ -835,7 +874,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("3_of_a_Kind"),
             "bonus": "_",
@@ -856,7 +896,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Angelite"),
             "bonus": "reviveU",
@@ -877,7 +918,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Genesis_Sphere"),
             "bonus": "greyGenesisU",
@@ -898,7 +940,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shattered_Mirror"),
             "bonus": "doubleAbility",
@@ -919,7 +962,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Transmogrifier_Box"),
             "bonus": "Nothing",
@@ -940,7 +984,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Coin_Flip"),
             "bonus": "_",
@@ -961,7 +1006,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Horn_of_the_Foal"),
             "bonus": "critGodU",
@@ -982,7 +1028,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stone_of_the_Bulwark"),
             "bonus": "defGodU",
@@ -1003,7 +1050,8 @@ export const initDungeonItemRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Triad_of_Manafine"),
             "bonus": "manaGodU",

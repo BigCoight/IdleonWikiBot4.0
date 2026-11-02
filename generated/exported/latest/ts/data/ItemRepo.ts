@@ -49070,6 +49070,70 @@ export const initItemRepo = () => {
             "slabOrder": 659
         }),
         new ItemBase(485, <ItemModel>{
+            "internalName": "EquipmentCape23",
+            "displayName": "Lovely Balloon",
+            "specific": {
+                "internalName": "EquipmentCape23",
+                "displayName": "Lovely Balloon",
+                "sellPrice": 1,
+                "typeGen": TypeGenEnum.aCape,
+                "Type": "Cape",
+                "kind": "Equip",
+                "craftCategory": undefined,
+                "levelReqToCraft": 55,
+                "levelReqToEquip": 1,
+                "itemClass": ClassTypeEnum.All,
+                "weaponPower": 20,
+                "strength": 0,
+                "agility": 0,
+                "wisdom": 0,
+                "luck": 0,
+                "defence": 0,
+                "misc1": "250% Drop Rate",
+                "misc2": "",
+                "upgradeSlotsLeft": 0,
+                "skill": "",
+                "skillPower": 0
+            },
+            "recipe": undefined,
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "ItemCodeGrantRepo",
+                    "namedBy": SourceNamedByEnum.Unnamed,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.GemShop,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "ItemCodeGrantRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
+            "itemSet": undefined,
+            "slabOrder": 660
+        }),
+        new ItemBase(486, <ItemModel>{
             "internalName": "StampA1",
             "displayName": "Sword Stamp",
             "specific": {
@@ -49091,7 +49155,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -49117,9 +49182,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1500
+            "slabOrder": 1503
         }),
-        new ItemBase(486, <ItemModel>{
+        new ItemBase(487, <ItemModel>{
             "internalName": "StampA2",
             "displayName": "Heart Stamp",
             "specific": {
@@ -49141,7 +49206,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseHP",
                     "scaling": {
@@ -49167,9 +49233,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1501
+            "slabOrder": 1504
         }),
-        new ItemBase(487, <ItemModel>{
+        new ItemBase(488, <ItemModel>{
             "internalName": "StampA3",
             "displayName": "Mana Stamp",
             "specific": {
@@ -49191,7 +49257,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseMP",
                     "scaling": {
@@ -49234,9 +49301,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1502
+            "slabOrder": 1505
         }),
-        new ItemBase(488, <ItemModel>{
+        new ItemBase(489, <ItemModel>{
             "internalName": "StampA4",
             "displayName": "Tomahawk Stamp",
             "specific": {
@@ -49258,7 +49325,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 6,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -49301,9 +49369,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1503
+            "slabOrder": 1506
         }),
-        new ItemBase(489, <ItemModel>{
+        new ItemBase(490, <ItemModel>{
             "internalName": "StampA5",
             "displayName": "Target Stamp",
             "specific": {
@@ -49325,7 +49393,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAcc",
                     "scaling": {
@@ -49368,9 +49437,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1504
+            "slabOrder": 1507
         }),
-        new ItemBase(490, <ItemModel>{
+        new ItemBase(491, <ItemModel>{
             "internalName": "StampA6",
             "displayName": "Shield Stamp",
             "specific": {
@@ -49392,7 +49461,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDef",
                     "scaling": {
@@ -49435,9 +49505,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1505
+            "slabOrder": 1508
         }),
-        new ItemBase(491, <ItemModel>{
+        new ItemBase(492, <ItemModel>{
             "internalName": "StampA7",
             "displayName": "Longsword Stamp",
             "specific": {
@@ -49459,7 +49529,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -49502,9 +49573,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1506
+            "slabOrder": 1509
         }),
-        new ItemBase(492, <ItemModel>{
+        new ItemBase(493, <ItemModel>{
             "internalName": "StampA8",
             "displayName": "Kapow Stamp",
             "specific": {
@@ -49526,7 +49597,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 8,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CritDmg",
                     "scaling": {
@@ -49569,9 +49641,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1507
+            "slabOrder": 1510
         }),
-        new ItemBase(493, <ItemModel>{
+        new ItemBase(494, <ItemModel>{
             "internalName": "StampA9",
             "displayName": "Fist Stamp",
             "specific": {
@@ -49593,7 +49665,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseSTR",
                     "scaling": {
@@ -49636,9 +49709,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1508
+            "slabOrder": 1511
         }),
-        new ItemBase(494, <ItemModel>{
+        new ItemBase(495, <ItemModel>{
             "internalName": "StampA10",
             "displayName": "Battleaxe Stamp",
             "specific": {
@@ -49660,7 +49733,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -49703,9 +49777,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1509
+            "slabOrder": 1512
         }),
-        new ItemBase(495, <ItemModel>{
+        new ItemBase(496, <ItemModel>{
             "internalName": "StampA11",
             "displayName": "Agile Stamp",
             "specific": {
@@ -49727,7 +49801,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAGI",
                     "scaling": {
@@ -49818,9 +49893,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1510
+            "slabOrder": 1513
         }),
-        new ItemBase(496, <ItemModel>{
+        new ItemBase(497, <ItemModel>{
             "internalName": "StampA12",
             "displayName": "Vitality Stamp",
             "specific": {
@@ -49842,7 +49917,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseHP",
                     "scaling": {
@@ -49885,9 +49961,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1511
+            "slabOrder": 1514
         }),
-        new ItemBase(497, <ItemModel>{
+        new ItemBase(498, <ItemModel>{
             "internalName": "StampA13",
             "displayName": "Book Stamp",
             "specific": {
@@ -49909,7 +49985,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseWIS",
                     "scaling": {
@@ -50320,9 +50397,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1512
+            "slabOrder": 1515
         }),
-        new ItemBase(498, <ItemModel>{
+        new ItemBase(499, <ItemModel>{
             "internalName": "StampA14",
             "displayName": "Manamoar Stamp",
             "specific": {
@@ -50344,7 +50421,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseMP",
                     "scaling": {
@@ -50387,9 +50465,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1513
+            "slabOrder": 1516
         }),
-        new ItemBase(499, <ItemModel>{
+        new ItemBase(500, <ItemModel>{
             "internalName": "StampA15",
             "displayName": "Clover Stamp",
             "specific": {
@@ -50411,7 +50489,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseLUK",
                     "scaling": {
@@ -50454,9 +50533,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1514
+            "slabOrder": 1517
         }),
-        new ItemBase(500, <ItemModel>{
+        new ItemBase(501, <ItemModel>{
             "internalName": "StampA16",
             "displayName": "Scimitar Stamp",
             "specific": {
@@ -50478,7 +50557,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -50521,9 +50601,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1515
+            "slabOrder": 1518
         }),
-        new ItemBase(501, <ItemModel>{
+        new ItemBase(502, <ItemModel>{
             "internalName": "StampA17",
             "displayName": "Bullseye Stamp",
             "specific": {
@@ -50545,7 +50625,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAcc",
                     "scaling": {
@@ -50716,9 +50797,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1516
+            "slabOrder": 1519
         }),
-        new ItemBase(502, <ItemModel>{
+        new ItemBase(503, <ItemModel>{
             "internalName": "StampA18",
             "displayName": "Feather Stamp",
             "specific": {
@@ -50740,7 +50821,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 5,
                         "x2": 50,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctMoveSpd",
                     "scaling": {
@@ -50783,9 +50865,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1517
+            "slabOrder": 1520
         }),
-        new ItemBase(503, <ItemModel>{
+        new ItemBase(504, <ItemModel>{
             "internalName": "StampA19",
             "displayName": "Polearm Stamp",
             "specific": {
@@ -50807,7 +50889,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 16,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -50850,9 +50933,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1518
+            "slabOrder": 1521
         }),
-        new ItemBase(504, <ItemModel>{
+        new ItemBase(505, <ItemModel>{
             "internalName": "StampA20",
             "displayName": "Violence Stamp",
             "specific": {
@@ -50874,7 +50957,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseSTR",
                     "scaling": {
@@ -51045,9 +51129,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1519
+            "slabOrder": 1522
         }),
-        new ItemBase(505, <ItemModel>{
+        new ItemBase(506, <ItemModel>{
             "internalName": "StampA21",
             "displayName": "Buckler Stamp",
             "specific": {
@@ -51069,7 +51153,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDef",
                     "scaling": {
@@ -51112,9 +51197,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1520
+            "slabOrder": 1523
         }),
-        new ItemBase(506, <ItemModel>{
+        new ItemBase(507, <ItemModel>{
             "internalName": "StampA22",
             "displayName": "Hermes Stamp",
             "specific": {
@@ -51136,7 +51221,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAGI",
                     "scaling": {
@@ -51179,9 +51265,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1521
+            "slabOrder": 1524
         }),
-        new ItemBase(507, <ItemModel>{
+        new ItemBase(508, <ItemModel>{
             "internalName": "StampA23",
             "displayName": "Sukka Foo",
             "specific": {
@@ -51203,7 +51289,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 60,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BossDmg",
                     "scaling": {
@@ -51246,9 +51333,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1522
+            "slabOrder": 1525
         }),
-        new ItemBase(508, <ItemModel>{
+        new ItemBase(509, <ItemModel>{
             "internalName": "StampA24",
             "displayName": "Arcane Stamp",
             "specific": {
@@ -51270,7 +51357,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseWIS",
                     "scaling": {
@@ -51313,9 +51401,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1523
+            "slabOrder": 1526
         }),
-        new ItemBase(509, <ItemModel>{
+        new ItemBase(510, <ItemModel>{
             "internalName": "StampA25",
             "displayName": "Avast Yar Stamp",
             "specific": {
@@ -51337,7 +51425,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -51380,9 +51469,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1524
+            "slabOrder": 1527
         }),
-        new ItemBase(510, <ItemModel>{
+        new ItemBase(511, <ItemModel>{
             "internalName": "StampA26",
             "displayName": "Steve Sword",
             "specific": {
@@ -51404,7 +51493,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 60,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -51447,9 +51537,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1525
+            "slabOrder": 1528
         }),
-        new ItemBase(511, <ItemModel>{
+        new ItemBase(512, <ItemModel>{
             "internalName": "StampA27",
             "displayName": "Blover Stamp",
             "specific": {
@@ -51471,7 +51561,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseLUK",
                     "scaling": {
@@ -51674,9 +51765,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1526
+            "slabOrder": 1529
         }),
-        new ItemBase(512, <ItemModel>{
+        new ItemBase(513, <ItemModel>{
             "internalName": "StampA28",
             "displayName": "Stat Graph Stamp",
             "specific": {
@@ -51698,7 +51789,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAllStat",
                     "scaling": {
@@ -51741,9 +51833,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1527
+            "slabOrder": 1530
         }),
-        new ItemBase(513, <ItemModel>{
+        new ItemBase(514, <ItemModel>{
             "internalName": "StampA29",
             "displayName": "Gilded Axe Stamp",
             "specific": {
@@ -51765,7 +51857,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -51808,9 +51901,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1528
+            "slabOrder": 1531
         }),
-        new ItemBase(514, <ItemModel>{
+        new ItemBase(515, <ItemModel>{
             "internalName": "StampA30",
             "displayName": "Diamond Axe Stamp",
             "specific": {
@@ -51832,7 +51925,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 60,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -51875,9 +51969,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1529
+            "slabOrder": 1532
         }),
-        new ItemBase(515, <ItemModel>{
+        new ItemBase(516, <ItemModel>{
             "internalName": "StampA31",
             "displayName": "Tripleshot Stamp",
             "specific": {
@@ -51899,7 +51993,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAcc",
                     "scaling": {
@@ -52070,9 +52165,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1530
+            "slabOrder": 1533
         }),
-        new ItemBase(516, <ItemModel>{
+        new ItemBase(517, <ItemModel>{
             "internalName": "StampA32",
             "displayName": "Blackheart Stamp",
             "specific": {
@@ -52094,7 +52189,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseHP",
                     "scaling": {
@@ -52265,9 +52361,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1531
+            "slabOrder": 1534
         }),
-        new ItemBase(517, <ItemModel>{
+        new ItemBase(518, <ItemModel>{
             "internalName": "StampA33",
             "displayName": "Maxo Slappo Stamp",
             "specific": {
@@ -52289,7 +52385,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseSTR",
                     "scaling": {
@@ -52476,9 +52573,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1532
+            "slabOrder": 1535
         }),
-        new ItemBase(518, <ItemModel>{
+        new ItemBase(519, <ItemModel>{
             "internalName": "StampA34",
             "displayName": "Sashe Sidestamp",
             "specific": {
@@ -52500,7 +52597,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAGI",
                     "scaling": {
@@ -52543,9 +52641,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1533
+            "slabOrder": 1536
         }),
-        new ItemBase(519, <ItemModel>{
+        new ItemBase(520, <ItemModel>{
             "internalName": "StampA35",
             "displayName": "Intellectostampo",
             "specific": {
@@ -52567,7 +52665,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseWIS",
                     "scaling": {
@@ -52754,9 +52853,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1534
+            "slabOrder": 1537
         }),
-        new ItemBase(520, <ItemModel>{
+        new ItemBase(521, <ItemModel>{
             "internalName": "StampA36",
             "displayName": "Conjocharmo Stamp",
             "specific": {
@@ -52778,7 +52877,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseLUK",
                     "scaling": {
@@ -52821,9 +52921,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1535
+            "slabOrder": 1538
         }),
-        new ItemBase(521, <ItemModel>{
+        new ItemBase(522, <ItemModel>{
             "internalName": "StampA37",
             "displayName": "Dementia Sword Stamp",
             "specific": {
@@ -52845,7 +52945,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 25,
                         "x2": 80,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -52888,9 +52989,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1536
+            "slabOrder": 1539
         }),
-        new ItemBase(522, <ItemModel>{
+        new ItemBase(523, <ItemModel>{
             "internalName": "StampA38",
             "displayName": "Golden Sixes Stamp",
             "specific": {
@@ -52912,7 +53013,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 80,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DropRate",
                     "scaling": {
@@ -52955,9 +53057,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1537
+            "slabOrder": 1540
         }),
-        new ItemBase(523, <ItemModel>{
+        new ItemBase(524, <ItemModel>{
             "internalName": "StampA39",
             "displayName": "Stat Wallstreet Stamp",
             "specific": {
@@ -52979,7 +53081,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAllStat",
                     "scaling": {
@@ -53022,9 +53125,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1538
+            "slabOrder": 1541
         }),
-        new ItemBase(524, <ItemModel>{
+        new ItemBase(525, <ItemModel>{
             "internalName": "StampA40",
             "displayName": "Void Sword Stamp",
             "specific": {
@@ -53046,7 +53149,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseDmg",
                     "scaling": {
@@ -53089,9 +53193,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1539
+            "slabOrder": 1542
         }),
-        new ItemBase(525, <ItemModel>{
+        new ItemBase(526, <ItemModel>{
             "internalName": "StampA41",
             "displayName": "Void Axe Stamp",
             "specific": {
@@ -53113,7 +53217,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 35,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -53156,9 +53261,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1540
+            "slabOrder": 1543
         }),
-        new ItemBase(526, <ItemModel>{
+        new ItemBase(527, <ItemModel>{
             "internalName": "StampA42",
             "displayName": "Captalist Stats Stamp",
             "specific": {
@@ -53180,7 +53285,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 5,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AllStatPct",
                     "scaling": {
@@ -53271,9 +53377,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1541
+            "slabOrder": 1544
         }),
-        new ItemBase(527, <ItemModel>{
+        new ItemBase(528, <ItemModel>{
             "internalName": "StampA43",
             "displayName": "Splosion Stamp",
             "specific": {
@@ -53295,7 +53401,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "PctDmg",
                     "scaling": {
@@ -53321,9 +53428,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1542
+            "slabOrder": 1545
         }),
-        new ItemBase(528, <ItemModel>{
+        new ItemBase(529, <ItemModel>{
             "internalName": "StampA44",
             "displayName": "Gud EXP Stamp",
             "specific": {
@@ -53345,7 +53452,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 4,
                         "x2": 200,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "classxp",
                     "scaling": {
@@ -53388,9 +53496,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1543
+            "slabOrder": 1546
         }),
-        new ItemBase(529, <ItemModel>{
+        new ItemBase(530, <ItemModel>{
             "internalName": "StampB1",
             "displayName": "Pickaxe Stamp",
             "specific": {
@@ -53412,7 +53520,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseMinEff",
                     "scaling": {
@@ -53438,9 +53547,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1544
+            "slabOrder": 1547
         }),
-        new ItemBase(530, <ItemModel>{
+        new ItemBase(531, <ItemModel>{
             "internalName": "StampB2",
             "displayName": "Hatchet Stamp",
             "specific": {
@@ -53462,7 +53571,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseChopEff",
                     "scaling": {
@@ -53488,9 +53598,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1545
+            "slabOrder": 1548
         }),
-        new ItemBase(531, <ItemModel>{
+        new ItemBase(532, <ItemModel>{
             "internalName": "StampB3",
             "displayName": "Anvil Zoomer Stamp",
             "specific": {
@@ -53512,7 +53622,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AnvilPAspd",
                     "scaling": {
@@ -53699,9 +53810,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1546
+            "slabOrder": 1549
         }),
-        new ItemBase(532, <ItemModel>{
+        new ItemBase(533, <ItemModel>{
             "internalName": "StampB4",
             "displayName": "Lil' Mining Baggy Stamp",
             "specific": {
@@ -53723,7 +53834,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "MinCap",
                     "scaling": {
@@ -53766,9 +53878,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1547
+            "slabOrder": 1550
         }),
-        new ItemBase(533, <ItemModel>{
+        new ItemBase(534, <ItemModel>{
             "internalName": "StampB5",
             "displayName": "Twin Ores Stamp",
             "specific": {
@@ -53790,7 +53902,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DoubleMin",
                     "scaling": {
@@ -53833,9 +53946,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1548
+            "slabOrder": 1551
         }),
-        new ItemBase(534, <ItemModel>{
+        new ItemBase(535, <ItemModel>{
             "internalName": "StampB6",
             "displayName": "Choppin' Bag Stamp",
             "specific": {
@@ -53857,7 +53970,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ChopCap",
                     "scaling": {
@@ -53900,9 +54014,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1549
+            "slabOrder": 1552
         }),
-        new ItemBase(535, <ItemModel>{
+        new ItemBase(536, <ItemModel>{
             "internalName": "StampB7",
             "displayName": "Duplogs Stamp",
             "specific": {
@@ -53924,7 +54038,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 15,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DoubleChop",
                     "scaling": {
@@ -53967,9 +54082,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1550
+            "slabOrder": 1553
         }),
-        new ItemBase(536, <ItemModel>{
+        new ItemBase(537, <ItemModel>{
             "internalName": "StampB8",
             "displayName": "Matty Bag Stamp",
             "specific": {
@@ -53991,7 +54106,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "MatCap",
                     "scaling": {
@@ -54034,9 +54150,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1551
+            "slabOrder": 1554
         }),
-        new ItemBase(537, <ItemModel>{
+        new ItemBase(538, <ItemModel>{
             "internalName": "StampB9",
             "displayName": "Smart Dirt Stamp",
             "specific": {
@@ -54058,7 +54174,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "MinExp",
                     "scaling": {
@@ -54197,9 +54314,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1552
+            "slabOrder": 1555
         }),
-        new ItemBase(538, <ItemModel>{
+        new ItemBase(539, <ItemModel>{
             "internalName": "StampB10",
             "displayName": "Cool Diggy Tool Stamp",
             "specific": {
@@ -54221,7 +54338,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseMinEff",
                     "scaling": {
@@ -54264,9 +54382,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1553
+            "slabOrder": 1556
         }),
-        new ItemBase(539, <ItemModel>{
+        new ItemBase(540, <ItemModel>{
             "internalName": "StampB11",
             "displayName": "High IQ Lumber Stamp",
             "specific": {
@@ -54288,7 +54406,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ChopExp",
                     "scaling": {
@@ -54699,9 +54818,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1554
+            "slabOrder": 1557
         }),
-        new ItemBase(540, <ItemModel>{
+        new ItemBase(541, <ItemModel>{
             "internalName": "StampB12",
             "displayName": "Swag Swingy Tool Stamp",
             "specific": {
@@ -54723,7 +54842,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseChopEff",
                     "scaling": {
@@ -54766,9 +54886,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1555
+            "slabOrder": 1558
         }),
-        new ItemBase(541, <ItemModel>{
+        new ItemBase(542, <ItemModel>{
             "internalName": "StampB13",
             "displayName": "Alch Go Brrr Stamp",
             "specific": {
@@ -54790,7 +54910,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AlchSpd",
                     "scaling": {
@@ -54849,9 +54970,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1556
+            "slabOrder": 1559
         }),
-        new ItemBase(542, <ItemModel>{
+        new ItemBase(543, <ItemModel>{
             "internalName": "StampB14",
             "displayName": "Brainstew Stamps",
             "specific": {
@@ -54873,7 +54994,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AlchExp",
                     "scaling": {
@@ -54916,9 +55038,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1557
+            "slabOrder": 1560
         }),
-        new ItemBase(543, <ItemModel>{
+        new ItemBase(544, <ItemModel>{
             "internalName": "StampB15",
             "displayName": "Drippy Drop Stamp",
             "specific": {
@@ -54940,7 +55062,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "LiquidSpd",
                     "scaling": {
@@ -55079,9 +55202,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1558
+            "slabOrder": 1561
         }),
-        new ItemBase(544, <ItemModel>{
+        new ItemBase(545, <ItemModel>{
             "internalName": "StampB16",
             "displayName": "Droplots Stamp",
             "specific": {
@@ -55103,7 +55226,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "LiquidCap",
                     "scaling": {
@@ -55274,9 +55398,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1559
+            "slabOrder": 1562
         }),
-        new ItemBase(545, <ItemModel>{
+        new ItemBase(546, <ItemModel>{
             "internalName": "StampB17",
             "displayName": "Fishing Rod Stamp",
             "specific": {
@@ -55298,7 +55422,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseFishEff",
                     "scaling": {
@@ -55341,9 +55466,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1560
+            "slabOrder": 1563
         }),
-        new ItemBase(546, <ItemModel>{
+        new ItemBase(547, <ItemModel>{
             "internalName": "StampB18",
             "displayName": "Fishhead Stamp",
             "specific": {
@@ -55365,7 +55490,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "FishExp",
                     "scaling": {
@@ -55408,9 +55534,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1561
+            "slabOrder": 1564
         }),
-        new ItemBase(547, <ItemModel>{
+        new ItemBase(548, <ItemModel>{
             "internalName": "StampB19",
             "displayName": "Catch Net Stamp",
             "specific": {
@@ -55432,7 +55558,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseCatchEff",
                     "scaling": {
@@ -55475,9 +55602,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1562
+            "slabOrder": 1565
         }),
-        new ItemBase(548, <ItemModel>{
+        new ItemBase(549, <ItemModel>{
             "internalName": "StampB20",
             "displayName": "Fly Intel Stamp",
             "specific": {
@@ -55499,7 +55626,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CatchExp",
                     "scaling": {
@@ -55542,9 +55670,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1563
+            "slabOrder": 1566
         }),
-        new ItemBase(549, <ItemModel>{
+        new ItemBase(550, <ItemModel>{
             "internalName": "StampB21",
             "displayName": "Bag o Heads Stamp",
             "specific": {
@@ -55566,7 +55694,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "FishCap",
                     "scaling": {
@@ -55657,9 +55786,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1564
+            "slabOrder": 1567
         }),
-        new ItemBase(550, <ItemModel>{
+        new ItemBase(551, <ItemModel>{
             "internalName": "StampB22",
             "displayName": "Holy Mackerel Stamp",
             "specific": {
@@ -55681,7 +55810,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DoubleFish",
                     "scaling": {
@@ -55724,9 +55854,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1565
+            "slabOrder": 1568
         }),
-        new ItemBase(551, <ItemModel>{
+        new ItemBase(552, <ItemModel>{
             "internalName": "StampB23",
             "displayName": "Bugsack Stamp",
             "specific": {
@@ -55748,7 +55878,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CatchCap",
                     "scaling": {
@@ -56079,9 +56210,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1566
+            "slabOrder": 1569
         }),
-        new ItemBase(552, <ItemModel>{
+        new ItemBase(553, <ItemModel>{
             "internalName": "StampB24",
             "displayName": "Buzz Buzz Stamp",
             "specific": {
@@ -56103,7 +56234,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 40,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DoubleCatch",
                     "scaling": {
@@ -56274,9 +56406,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1567
+            "slabOrder": 1570
         }),
-        new ItemBase(553, <ItemModel>{
+        new ItemBase(554, <ItemModel>{
             "internalName": "StampB25",
             "displayName": "Hidey Box Stamp",
             "specific": {
@@ -56298,7 +56430,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "TrappingEff",
                     "scaling": {
@@ -56373,9 +56506,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1568
+            "slabOrder": 1571
         }),
-        new ItemBase(554, <ItemModel>{
+        new ItemBase(555, <ItemModel>{
             "internalName": "StampB26",
             "displayName": "Purp Froge Stamp",
             "specific": {
@@ -56397,7 +56530,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ShinyChance",
                     "scaling": {
@@ -56440,9 +56574,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1569
+            "slabOrder": 1572
         }),
-        new ItemBase(555, <ItemModel>{
+        new ItemBase(556, <ItemModel>{
             "internalName": "StampB27",
             "displayName": "Spikemouth Stamp",
             "specific": {
@@ -56464,7 +56598,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "TrappingExp",
                     "scaling": {
@@ -56539,9 +56674,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1570
+            "slabOrder": 1573
         }),
-        new ItemBase(556, <ItemModel>{
+        new ItemBase(557, <ItemModel>{
             "internalName": "StampB28",
             "displayName": "Shiny Crab Stamp",
             "specific": {
@@ -56563,7 +56698,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ShinyChance",
                     "scaling": {
@@ -56589,9 +56725,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1571
+            "slabOrder": 1574
         }),
-        new ItemBase(557, <ItemModel>{
+        new ItemBase(558, <ItemModel>{
             "internalName": "StampB29",
             "displayName": "Gear Stamp",
             "specific": {
@@ -56613,7 +56749,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BuildProd",
                     "scaling": {
@@ -56639,9 +56776,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1572
+            "slabOrder": 1575
         }),
-        new ItemBase(558, <ItemModel>{
+        new ItemBase(559, <ItemModel>{
             "internalName": "StampB30",
             "displayName": "Stample Stamp",
             "specific": {
@@ -56663,7 +56800,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 4,
                         "x2": 30,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SampleRate",
                     "scaling": {
@@ -56802,9 +56940,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1573
+            "slabOrder": 1576
         }),
-        new ItemBase(559, <ItemModel>{
+        new ItemBase(560, <ItemModel>{
             "internalName": "StampB31",
             "displayName": "Saw Stamp",
             "specific": {
@@ -56826,7 +56964,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ConstructionExp",
                     "scaling": {
@@ -57381,9 +57520,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1574
+            "slabOrder": 1577
         }),
-        new ItemBase(560, <ItemModel>{
+        new ItemBase(561, <ItemModel>{
             "internalName": "StampB32",
             "displayName": "Amplestample Stamp",
             "specific": {
@@ -57405,7 +57544,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 5,
                         "x2": 30,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SampleRate",
                     "scaling": {
@@ -57448,9 +57588,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1575
+            "slabOrder": 1578
         }),
-        new ItemBase(561, <ItemModel>{
+        new ItemBase(562, <ItemModel>{
             "internalName": "StampB33",
             "displayName": "SpoOoky Stamp",
             "specific": {
@@ -57472,7 +57612,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "WorshipEff",
                     "scaling": {
@@ -57498,9 +57639,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1576
+            "slabOrder": 1579
         }),
-        new ItemBase(562, <ItemModel>{
+        new ItemBase(563, <ItemModel>{
             "internalName": "StampB34",
             "displayName": "Flowin Stamp",
             "specific": {
@@ -57522,7 +57663,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "WorshipCharge",
                     "scaling": {
@@ -57725,9 +57867,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1577
+            "slabOrder": 1580
         }),
-        new ItemBase(563, <ItemModel>{
+        new ItemBase(564, <ItemModel>{
             "internalName": "StampB35",
             "displayName": "Prayday Stamp",
             "specific": {
@@ -57749,7 +57891,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "WorshipMax",
                     "scaling": {
@@ -57775,9 +57918,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1578
+            "slabOrder": 1581
         }),
-        new ItemBase(564, <ItemModel>{
+        new ItemBase(565, <ItemModel>{
             "internalName": "StampB36",
             "displayName": "Banked Pts Stamp",
             "specific": {
@@ -57799,7 +57942,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "WorshipPTS",
                     "scaling": {
@@ -57938,9 +58082,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1579
+            "slabOrder": 1582
         }),
-        new ItemBase(565, <ItemModel>{
+        new ItemBase(566, <ItemModel>{
             "internalName": "StampB37",
             "displayName": "Cooked Meal Stamp",
             "specific": {
@@ -57962,7 +58106,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "MealCook",
                     "scaling": {
@@ -58005,9 +58150,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1580
+            "slabOrder": 1583
         }),
-        new ItemBase(566, <ItemModel>{
+        new ItemBase(567, <ItemModel>{
             "internalName": "StampB38",
             "displayName": "Spice Stamp",
             "specific": {
@@ -58029,7 +58174,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "RecipeCook",
                     "scaling": {
@@ -58072,9 +58218,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1581
+            "slabOrder": 1584
         }),
-        new ItemBase(567, <ItemModel>{
+        new ItemBase(568, <ItemModel>{
             "internalName": "StampB39",
             "displayName": "Ladle Stamp",
             "specific": {
@@ -58096,7 +58242,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CookingEff",
                     "scaling": {
@@ -58139,9 +58286,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1582
+            "slabOrder": 1585
         }),
-        new ItemBase(568, <ItemModel>{
+        new ItemBase(569, <ItemModel>{
             "internalName": "StampB40",
             "displayName": "Nest Eggs Stamp",
             "specific": {
@@ -58163,7 +58310,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BreedExp",
                     "scaling": {
@@ -58206,9 +58354,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1583
+            "slabOrder": 1586
         }),
-        new ItemBase(569, <ItemModel>{
+        new ItemBase(570, <ItemModel>{
             "internalName": "StampB41",
             "displayName": "Egg Stamp",
             "specific": {
@@ -58230,7 +58378,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "NewPet",
                     "scaling": {
@@ -58273,9 +58422,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1584
+            "slabOrder": 1587
         }),
-        new ItemBase(570, <ItemModel>{
+        new ItemBase(571, <ItemModel>{
             "internalName": "StampB42",
             "displayName": "Lab Tube Stamp",
             "specific": {
@@ -58297,7 +58446,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "LabExp",
                     "scaling": {
@@ -58340,9 +58490,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1585
+            "slabOrder": 1588
         }),
-        new ItemBase(571, <ItemModel>{
+        new ItemBase(572, <ItemModel>{
             "internalName": "StampB43",
             "displayName": "Sailboat Stamp",
             "specific": {
@@ -58364,7 +58514,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SailSpd",
                     "scaling": {
@@ -58407,9 +58558,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1586
+            "slabOrder": 1589
         }),
-        new ItemBase(572, <ItemModel>{
+        new ItemBase(573, <ItemModel>{
             "internalName": "StampB44",
             "displayName": "Gamejoy Stamp",
             "specific": {
@@ -58431,7 +58582,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "GamingExp",
                     "scaling": {
@@ -58474,9 +58626,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1587
+            "slabOrder": 1590
         }),
-        new ItemBase(573, <ItemModel>{
+        new ItemBase(574, <ItemModel>{
             "internalName": "StampB45",
             "displayName": "Divine Stamp",
             "specific": {
@@ -58498,7 +58650,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DivineExp",
                     "scaling": {
@@ -58541,9 +58694,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1588
+            "slabOrder": 1591
         }),
-        new ItemBase(574, <ItemModel>{
+        new ItemBase(575, <ItemModel>{
             "internalName": "StampB46",
             "displayName": "Multitool Stamp",
             "specific": {
@@ -58565,7 +58718,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BaseAllEff",
                     "scaling": {
@@ -58608,9 +58762,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1589
+            "slabOrder": 1592
         }),
-        new ItemBase(575, <ItemModel>{
+        new ItemBase(576, <ItemModel>{
             "internalName": "StampB47",
             "displayName": "Skelefish Stamp",
             "specific": {
@@ -58632,7 +58786,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0.2,
                         "x2": 20,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "FishEffPerLv",
                     "scaling": {
@@ -58675,9 +58830,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1590
+            "slabOrder": 1593
         }),
-        new ItemBase(576, <ItemModel>{
+        new ItemBase(577, <ItemModel>{
             "internalName": "StampB48",
             "displayName": "Crop Evo Stamp",
             "specific": {
@@ -58699,7 +58854,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CropEvo",
                     "scaling": {
@@ -58742,9 +58898,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1591
+            "slabOrder": 1594
         }),
-        new ItemBase(577, <ItemModel>{
+        new ItemBase(578, <ItemModel>{
             "internalName": "StampB49",
             "displayName": "Sneaky Peeky Stamp",
             "specific": {
@@ -58766,7 +58922,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SneakExp",
                     "scaling": {
@@ -58889,9 +59046,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1592
+            "slabOrder": 1595
         }),
-        new ItemBase(578, <ItemModel>{
+        new ItemBase(579, <ItemModel>{
             "internalName": "StampB50",
             "displayName": "Jade Mint Stamp",
             "specific": {
@@ -58913,7 +59070,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "JadeCoin",
                     "scaling": {
@@ -59084,9 +59242,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1593
+            "slabOrder": 1596
         }),
-        new ItemBase(579, <ItemModel>{
+        new ItemBase(580, <ItemModel>{
             "internalName": "StampB51",
             "displayName": "Summoner Stone Stamp",
             "specific": {
@@ -59108,7 +59266,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SummonExp",
                     "scaling": {
@@ -59151,9 +59310,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1594
+            "slabOrder": 1597
         }),
-        new ItemBase(580, <ItemModel>{
+        new ItemBase(581, <ItemModel>{
             "internalName": "StampB52",
             "displayName": "White Essence Stamp",
             "specific": {
@@ -59175,7 +59334,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "WhiteEss",
                     "scaling": {
@@ -59346,9 +59506,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1595
+            "slabOrder": 1598
         }),
-        new ItemBase(581, <ItemModel>{
+        new ItemBase(582, <ItemModel>{
             "internalName": "StampB53",
             "displayName": "Triad Essence Stamp",
             "specific": {
@@ -59370,7 +59530,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "123Ess",
                     "scaling": {
@@ -59413,9 +59574,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1596
+            "slabOrder": 1599
         }),
-        new ItemBase(582, <ItemModel>{
+        new ItemBase(583, <ItemModel>{
             "internalName": "StampB54",
             "displayName": "Dark Triad Essence Stamp",
             "specific": {
@@ -59437,7 +59598,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "456Ess",
                     "scaling": {
@@ -59544,9 +59706,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1597
+            "slabOrder": 1600
         }),
-        new ItemBase(583, <ItemModel>{
+        new ItemBase(584, <ItemModel>{
             "internalName": "StampB55",
             "displayName": "Amber Stamp",
             "specific": {
@@ -59568,7 +59730,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "spelunkamb",
                     "scaling": {
@@ -59611,9 +59774,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1598
+            "slabOrder": 1601
         }),
-        new ItemBase(584, <ItemModel>{
+        new ItemBase(585, <ItemModel>{
             "internalName": "StampB56",
             "displayName": "Little Rock Stamp",
             "specific": {
@@ -59635,7 +59798,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 200,
                         "x2": 220,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "spelunkeff",
                     "scaling": {
@@ -59678,9 +59842,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1599
+            "slabOrder": 1602
         }),
-        new ItemBase(585, <ItemModel>{
+        new ItemBase(586, <ItemModel>{
             "internalName": "StampB57",
             "displayName": "Hardhat Stamp",
             "specific": {
@@ -59702,7 +59866,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "spelunkxp",
                     "scaling": {
@@ -59745,9 +59910,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1600
+            "slabOrder": 1603
         }),
-        new ItemBase(586, <ItemModel>{
+        new ItemBase(587, <ItemModel>{
             "internalName": "StampC1",
             "displayName": "Questin Stamp",
             "specific": {
@@ -59769,7 +59934,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 70,
                         "x2": 50,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "QuestExp",
                     "scaling": {
@@ -59812,9 +59978,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1601
+            "slabOrder": 1604
         }),
-        new ItemBase(587, <ItemModel>{
+        new ItemBase(588, <ItemModel>{
             "internalName": "StampC2",
             "displayName": "Mason Jar Stamp",
             "specific": {
@@ -59836,7 +60002,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AllCarryCap",
                     "scaling": {
@@ -59879,9 +60046,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1602
+            "slabOrder": 1605
         }),
-        new ItemBase(588, <ItemModel>{
+        new ItemBase(589, <ItemModel>{
             "internalName": "StampC3",
             "displayName": "Crystallin",
             "specific": {
@@ -59903,7 +60070,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 110,
                         "x2": 50,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CrySpawn",
                     "scaling": {
@@ -60042,9 +60210,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1603
+            "slabOrder": 1606
         }),
-        new ItemBase(589, <ItemModel>{
+        new ItemBase(590, <ItemModel>{
             "internalName": "StampC4",
             "displayName": "Arcade Ball Stamp",
             "specific": {
@@ -60066,7 +60234,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ArcadeBallz",
                     "scaling": {
@@ -60109,9 +60278,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1604
+            "slabOrder": 1607
         }),
-        new ItemBase(590, <ItemModel>{
+        new ItemBase(591, <ItemModel>{
             "internalName": "StampC5",
             "displayName": "Gold Ball Stamp",
             "specific": {
@@ -60133,7 +60302,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "GoldBallz",
                     "scaling": {
@@ -60176,9 +60346,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1605
+            "slabOrder": 1608
         }),
-        new ItemBase(591, <ItemModel>{
+        new ItemBase(592, <ItemModel>{
             "internalName": "StampC6",
             "displayName": "Potion Stamp",
             "specific": {
@@ -60200,7 +60370,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BFood",
                     "scaling": {
@@ -60243,9 +60414,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1606
+            "slabOrder": 1609
         }),
-        new ItemBase(592, <ItemModel>{
+        new ItemBase(593, <ItemModel>{
             "internalName": "StampC7",
             "displayName": "Golden Apple Stamp",
             "specific": {
@@ -60267,7 +60438,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "GFood",
                     "scaling": {
@@ -60310,9 +60482,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1607
+            "slabOrder": 1610
         }),
-        new ItemBase(593, <ItemModel>{
+        new ItemBase(594, <ItemModel>{
             "internalName": "StampC8",
             "displayName": "Ball Timer Stamp",
             "specific": {
@@ -60334,7 +60506,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 12,
                         "x2": 30,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ArcadeTimeMax",
                     "scaling": {
@@ -60377,9 +60550,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1608
+            "slabOrder": 1611
         }),
-        new ItemBase(594, <ItemModel>{
+        new ItemBase(595, <ItemModel>{
             "internalName": "StampC9",
             "displayName": "Card Stamp",
             "specific": {
@@ -60401,7 +60574,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CardDrop",
                     "scaling": {
@@ -60444,9 +60618,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1609
+            "slabOrder": 1612
         }),
-        new ItemBase(595, <ItemModel>{
+        new ItemBase(596, <ItemModel>{
             "internalName": "StampC10",
             "displayName": "Forge Stamp",
             "specific": {
@@ -60468,7 +60642,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 120,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ForgeCap",
                     "scaling": {
@@ -60511,9 +60686,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1610
+            "slabOrder": 1613
         }),
-        new ItemBase(596, <ItemModel>{
+        new ItemBase(597, <ItemModel>{
             "internalName": "StampC11",
             "displayName": "Vendor Stamp",
             "specific": {
@@ -60535,7 +60710,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 35,
                         "x2": 100,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "ShopQty",
                     "scaling": {
@@ -60578,9 +60754,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1611
+            "slabOrder": 1614
         }),
-        new ItemBase(597, <ItemModel>{
+        new ItemBase(598, <ItemModel>{
             "internalName": "StampC12",
             "displayName": "Sigil Stamp",
             "specific": {
@@ -60602,7 +60778,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 40,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "SigilCharge",
                     "scaling": {
@@ -60645,9 +60822,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1612
+            "slabOrder": 1615
         }),
-        new ItemBase(598, <ItemModel>{
+        new ItemBase(599, <ItemModel>{
             "internalName": "StampC13",
             "displayName": "Talent I Stamp",
             "specific": {
@@ -60669,7 +60846,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Talent1",
                     "scaling": {
@@ -60695,9 +60873,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1613
+            "slabOrder": 1616
         }),
-        new ItemBase(599, <ItemModel>{
+        new ItemBase(600, <ItemModel>{
             "internalName": "StampC14",
             "displayName": "Talent II Stamp",
             "specific": {
@@ -60719,7 +60897,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Talent2",
                     "scaling": {
@@ -60762,9 +60941,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1614
+            "slabOrder": 1617
         }),
-        new ItemBase(600, <ItemModel>{
+        new ItemBase(601, <ItemModel>{
             "internalName": "StampC15",
             "displayName": "Talent III Stamp",
             "specific": {
@@ -60786,7 +60965,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Talent3",
                     "scaling": {
@@ -60829,9 +61009,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1615
+            "slabOrder": 1618
         }),
-        new ItemBase(601, <ItemModel>{
+        new ItemBase(602, <ItemModel>{
             "internalName": "StampC16",
             "displayName": "Talent IV Stamp",
             "specific": {
@@ -60853,7 +61033,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Talent4",
                     "scaling": {
@@ -60896,9 +61077,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1616
+            "slabOrder": 1619
         }),
-        new ItemBase(602, <ItemModel>{
+        new ItemBase(603, <ItemModel>{
             "internalName": "StampC17",
             "displayName": "Talent V Stamp",
             "specific": {
@@ -60920,7 +61101,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Talent5",
                     "scaling": {
@@ -60946,9 +61128,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1617
+            "slabOrder": 1620
         }),
-        new ItemBase(603, <ItemModel>{
+        new ItemBase(604, <ItemModel>{
             "internalName": "StampC18",
             "displayName": "Talent S Stamp",
             "specific": {
@@ -60970,7 +61152,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "TalentS",
                     "scaling": {
@@ -61013,9 +61196,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1618
+            "slabOrder": 1621
         }),
-        new ItemBase(604, <ItemModel>{
+        new ItemBase(605, <ItemModel>{
             "internalName": "StampC19",
             "displayName": "Multikill Stamp",
             "specific": {
@@ -61037,7 +61220,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "Overkill",
                     "scaling": {
@@ -61208,9 +61392,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1619
+            "slabOrder": 1622
         }),
-        new ItemBase(605, <ItemModel>{
+        new ItemBase(606, <ItemModel>{
             "internalName": "StampC20",
             "displayName": "Biblio Stamp",
             "specific": {
@@ -61232,7 +61416,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "BookSpd",
                     "scaling": {
@@ -61275,9 +61460,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1620
+            "slabOrder": 1623
         }),
-        new ItemBase(606, <ItemModel>{
+        new ItemBase(607, <ItemModel>{
             "internalName": "StampC21",
             "displayName": "DNA Stamp",
             "specific": {
@@ -61299,7 +61484,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "DNAsplice",
                     "scaling": {
@@ -61342,9 +61528,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1621
+            "slabOrder": 1624
         }),
-        new ItemBase(607, <ItemModel>{
+        new ItemBase(608, <ItemModel>{
             "internalName": "StampC22",
             "displayName": "Refinery Stamp",
             "specific": {
@@ -61366,7 +61552,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "RefinerySpd",
                     "scaling": {
@@ -61409,9 +61596,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1622
+            "slabOrder": 1625
         }),
-        new ItemBase(608, <ItemModel>{
+        new ItemBase(609, <ItemModel>{
             "internalName": "StampC23",
             "displayName": "Atomic Stamp",
             "specific": {
@@ -61433,7 +61620,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 20,
                         "x2": 80,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "AtomCost",
                     "scaling": {
@@ -61908,9 +62096,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1623
+            "slabOrder": 1626
         }),
-        new ItemBase(609, <ItemModel>{
+        new ItemBase(610, <ItemModel>{
             "internalName": "StampC24",
             "displayName": "Cavern Resource Stamp",
             "specific": {
@@ -61932,7 +62120,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 100,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "CavernRes",
                     "scaling": {
@@ -61975,9 +62164,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1624
+            "slabOrder": 1627
         }),
-        new ItemBase(610, <ItemModel>{
+        new ItemBase(611, <ItemModel>{
             "internalName": "StampC25",
             "displayName": "Study Hall Stamp",
             "specific": {
@@ -61999,7 +62188,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 160,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "VillageStudy",
                     "scaling": {
@@ -62042,9 +62232,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1625
+            "slabOrder": 1628
         }),
-        new ItemBase(611, <ItemModel>{
+        new ItemBase(612, <ItemModel>{
             "internalName": "StampC26",
             "displayName": "Kruker Stamp",
             "specific": {
@@ -62066,7 +62256,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "krukd",
                     "scaling": {
@@ -62109,9 +62300,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1626
+            "slabOrder": 1629
         }),
-        new ItemBase(612, <ItemModel>{
+        new ItemBase(613, <ItemModel>{
             "internalName": "StampC27",
             "displayName": "Corale Stamp",
             "specific": {
@@ -62133,7 +62324,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 150,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "effect": "corale",
                     "scaling": {
@@ -62176,9 +62368,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1627
+            "slabOrder": 1630
         }),
-        new ItemBase(613, <ItemModel>{
+        new ItemBase(614, <ItemModel>{
             "internalName": "StoneWe",
             "displayName": "Easter Weapon Stone",
             "specific": {
@@ -62278,9 +62470,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1021
+            "slabOrder": 1024
         }),
-        new ItemBase(614, <ItemModel>{
+        new ItemBase(615, <ItemModel>{
             "internalName": "StoneWeb",
             "displayName": "Summer Weapon Stone",
             "specific": {
@@ -62369,9 +62561,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1022
+            "slabOrder": 1025
         }),
-        new ItemBase(615, <ItemModel>{
+        new ItemBase(616, <ItemModel>{
             "internalName": "StoneW1",
             "displayName": "Weapon Upgrade Stone I",
             "specific": {
@@ -62613,9 +62805,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1023
+            "slabOrder": 1026
         }),
-        new ItemBase(616, <ItemModel>{
+        new ItemBase(617, <ItemModel>{
             "internalName": "StoneW2",
             "displayName": "Weapon Upgrade Stone II",
             "specific": {
@@ -62809,9 +63001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1024
+            "slabOrder": 1027
         }),
-        new ItemBase(617, <ItemModel>{
+        new ItemBase(618, <ItemModel>{
             "internalName": "StoneW3",
             "displayName": "Weapon Upgrade Stone III",
             "specific": {
@@ -62941,9 +63133,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1025
+            "slabOrder": 1028
         }),
-        new ItemBase(618, <ItemModel>{
+        new ItemBase(619, <ItemModel>{
             "internalName": "StoneW3b",
             "displayName": "Weapon Upgrade Stone C",
             "specific": {
@@ -62977,9 +63169,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1026
+            "slabOrder": 1029
         }),
-        new ItemBase(619, <ItemModel>{
+        new ItemBase(620, <ItemModel>{
             "internalName": "StoneW6",
             "displayName": "Warped Weapon Upgrade Stone",
             "specific": {
@@ -63061,9 +63253,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1027
+            "slabOrder": 1030
         }),
-        new ItemBase(620, <ItemModel>{
+        new ItemBase(621, <ItemModel>{
             "internalName": "StoneW4",
             "displayName": "Weapon Upgrade Stone IV",
             "specific": {
@@ -63145,9 +63337,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1028
+            "slabOrder": 1031
         }),
-        new ItemBase(621, <ItemModel>{
+        new ItemBase(622, <ItemModel>{
             "internalName": "StoneW5",
             "displayName": "Weapon Upgrade Stone V",
             "specific": {
@@ -63213,9 +63405,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1029
+            "slabOrder": 1032
         }),
-        new ItemBase(622, <ItemModel>{
+        new ItemBase(623, <ItemModel>{
             "internalName": "StoneW7",
             "displayName": "Weapon Upgrade Stone SK",
             "specific": {
@@ -63249,9 +63441,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1030
+            "slabOrder": 1033
         }),
-        new ItemBase(623, <ItemModel>{
+        new ItemBase(624, <ItemModel>{
             "internalName": "StoneW8",
             "displayName": "Weapon Upgrade Stone VI",
             "specific": {
@@ -63317,9 +63509,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1031
+            "slabOrder": 1034
         }),
-        new ItemBase(624, <ItemModel>{
+        new ItemBase(625, <ItemModel>{
             "internalName": "StoneW9",
             "displayName": "Weapon Upgrade Stone VII",
             "specific": {
@@ -63353,9 +63545,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1032
+            "slabOrder": 1035
         }),
-        new ItemBase(625, <ItemModel>{
+        new ItemBase(626, <ItemModel>{
             "internalName": "StoneAe",
             "displayName": "Easter Armor Stone",
             "specific": {
@@ -63455,9 +63647,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1033
+            "slabOrder": 1036
         }),
-        new ItemBase(626, <ItemModel>{
+        new ItemBase(627, <ItemModel>{
             "internalName": "StoneAeB",
             "displayName": "Summer Armor Stone",
             "specific": {
@@ -63547,9 +63739,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1034
+            "slabOrder": 1037
         }),
-        new ItemBase(627, <ItemModel>{
+        new ItemBase(628, <ItemModel>{
             "internalName": "StoneA1",
             "displayName": "Armor Upgrade Stone I",
             "specific": {
@@ -64079,9 +64271,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1035
+            "slabOrder": 1038
         }),
-        new ItemBase(628, <ItemModel>{
+        new ItemBase(629, <ItemModel>{
             "internalName": "StoneA1b",
             "displayName": "Armor Upgrade Stone G",
             "specific": {
@@ -64131,9 +64323,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1036
+            "slabOrder": 1039
         }),
-        new ItemBase(629, <ItemModel>{
+        new ItemBase(630, <ItemModel>{
             "internalName": "StoneA2",
             "displayName": "Armor Upgrade Stone II",
             "specific": {
@@ -64343,9 +64535,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1037
+            "slabOrder": 1040
         }),
-        new ItemBase(630, <ItemModel>{
+        new ItemBase(631, <ItemModel>{
             "internalName": "StoneA2b",
             "displayName": "Armor Upgrade Stone B",
             "specific": {
@@ -64507,9 +64699,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1038
+            "slabOrder": 1041
         }),
-        new ItemBase(631, <ItemModel>{
+        new ItemBase(632, <ItemModel>{
             "internalName": "StoneA3",
             "displayName": "Armor Upgrade Stone III",
             "specific": {
@@ -64607,9 +64799,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1039
+            "slabOrder": 1042
         }),
-        new ItemBase(632, <ItemModel>{
+        new ItemBase(633, <ItemModel>{
             "internalName": "StoneA3b",
             "displayName": "Armor Upgrade Stone C",
             "specific": {
@@ -64739,9 +64931,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1040
+            "slabOrder": 1043
         }),
-        new ItemBase(633, <ItemModel>{
+        new ItemBase(634, <ItemModel>{
             "internalName": "StoneA4",
             "displayName": "Armor Upgrade Stone IV",
             "specific": {
@@ -64823,9 +65015,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1041
+            "slabOrder": 1044
         }),
-        new ItemBase(634, <ItemModel>{
+        new ItemBase(635, <ItemModel>{
             "internalName": "StoneA5",
             "displayName": "Armor Upgrade Stone V",
             "specific": {
@@ -64891,9 +65083,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1042
+            "slabOrder": 1045
         }),
-        new ItemBase(635, <ItemModel>{
+        new ItemBase(636, <ItemModel>{
             "internalName": "StoneA6",
             "displayName": "Armor Upgrade Stone SK",
             "specific": {
@@ -64927,9 +65119,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1043
+            "slabOrder": 1046
         }),
-        new ItemBase(636, <ItemModel>{
+        new ItemBase(637, <ItemModel>{
             "internalName": "StoneA7",
             "displayName": "Armor Upgrade Stone VI",
             "specific": {
@@ -64995,9 +65187,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1044
+            "slabOrder": 1047
         }),
-        new ItemBase(637, <ItemModel>{
+        new ItemBase(638, <ItemModel>{
             "internalName": "StoneA8",
             "displayName": "Armor Upgrade Stone VII",
             "specific": {
@@ -65031,9 +65223,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1045
+            "slabOrder": 1048
         }),
-        new ItemBase(638, <ItemModel>{
+        new ItemBase(639, <ItemModel>{
             "internalName": "StoneTe",
             "displayName": "Easter Tool Upgrade Stone",
             "specific": {
@@ -65133,9 +65325,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1046
+            "slabOrder": 1049
         }),
-        new ItemBase(639, <ItemModel>{
+        new ItemBase(640, <ItemModel>{
             "internalName": "StoneT1",
             "displayName": "Tool Upgrade Stone I",
             "specific": {
@@ -65809,9 +66001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1047
+            "slabOrder": 1050
         }),
-        new ItemBase(640, <ItemModel>{
+        new ItemBase(641, <ItemModel>{
             "internalName": "StoneT1e",
             "displayName": "Giftmas Tool Upgrade Stone",
             "specific": {
@@ -65865,9 +66057,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1048
+            "slabOrder": 1051
         }),
-        new ItemBase(641, <ItemModel>{
+        new ItemBase(642, <ItemModel>{
             "internalName": "StoneT1eb",
             "displayName": "Summer Tool Upgrade Stone",
             "specific": {
@@ -65956,9 +66148,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1049
+            "slabOrder": 1052
         }),
-        new ItemBase(642, <ItemModel>{
+        new ItemBase(643, <ItemModel>{
             "internalName": "StoneT2",
             "displayName": "Tool Upgrade Stone II",
             "specific": {
@@ -66360,9 +66552,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1050
+            "slabOrder": 1053
         }),
-        new ItemBase(643, <ItemModel>{
+        new ItemBase(644, <ItemModel>{
             "internalName": "StoneT3",
             "displayName": "Tool Upgrade Stone III",
             "specific": {
@@ -66428,9 +66620,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1051
+            "slabOrder": 1054
         }),
-        new ItemBase(644, <ItemModel>{
+        new ItemBase(645, <ItemModel>{
             "internalName": "StoneT4",
             "displayName": "Tool Upgrade Stone IV",
             "specific": {
@@ -66480,9 +66672,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1052
+            "slabOrder": 1055
         }),
-        new ItemBase(645, <ItemModel>{
+        new ItemBase(646, <ItemModel>{
             "internalName": "StoneT5",
             "displayName": "Tool Upgrade Stone V",
             "specific": {
@@ -66516,9 +66708,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1053
+            "slabOrder": 1056
         }),
-        new ItemBase(646, <ItemModel>{
+        new ItemBase(647, <ItemModel>{
             "internalName": "StoneT6",
             "displayName": "Tool Upgrade Stone SK",
             "specific": {
@@ -66552,9 +66744,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1054
+            "slabOrder": 1057
         }),
-        new ItemBase(647, <ItemModel>{
+        new ItemBase(648, <ItemModel>{
             "internalName": "StoneT7",
             "displayName": "Tool Upgrade Stone VI",
             "specific": {
@@ -66588,9 +66780,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1055
+            "slabOrder": 1058
         }),
-        new ItemBase(648, <ItemModel>{
+        new ItemBase(649, <ItemModel>{
             "internalName": "StoneT8",
             "displayName": "Tool Upgrade Stone VII",
             "specific": {
@@ -66624,9 +66816,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1056
+            "slabOrder": 1059
         }),
-        new ItemBase(649, <ItemModel>{
+        new ItemBase(650, <ItemModel>{
             "internalName": "StoneHelm1",
             "displayName": "Helmet Upgrade Stone I",
             "specific": {
@@ -66740,9 +66932,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1057
+            "slabOrder": 1060
         }),
-        new ItemBase(650, <ItemModel>{
+        new ItemBase(651, <ItemModel>{
             "internalName": "StoneHelm6",
             "displayName": "Warped Helmet Upgrade Stone",
             "specific": {
@@ -66856,9 +67048,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1058
+            "slabOrder": 1061
         }),
-        new ItemBase(651, <ItemModel>{
+        new ItemBase(652, <ItemModel>{
             "internalName": "StoneHelm1b",
             "displayName": "Giftmas Helmet Upgrade Stone",
             "specific": {
@@ -66912,9 +67104,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1059
+            "slabOrder": 1062
         }),
-        new ItemBase(652, <ItemModel>{
+        new ItemBase(653, <ItemModel>{
             "internalName": "StoneHelm7",
             "displayName": "Helmet Upgrade Stone SK",
             "specific": {
@@ -66948,9 +67140,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1060
+            "slabOrder": 1063
         }),
-        new ItemBase(653, <ItemModel>{
+        new ItemBase(654, <ItemModel>{
             "internalName": "StoneZ1",
             "displayName": "Mystery Upgrade Stone I",
             "specific": {
@@ -69032,9 +69224,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1061
+            "slabOrder": 1064
         }),
-        new ItemBase(654, <ItemModel>{
+        new ItemBase(655, <ItemModel>{
             "internalName": "StoneZ2",
             "displayName": "Mystery Upgrade Stone II",
             "specific": {
@@ -70252,9 +70444,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1062
+            "slabOrder": 1065
         }),
-        new ItemBase(655, <ItemModel>{
+        new ItemBase(656, <ItemModel>{
             "internalName": "StoneZ3",
             "displayName": "Mystery Upgrade Stone III",
             "specific": {
@@ -70736,9 +70928,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1063
+            "slabOrder": 1066
         }),
-        new ItemBase(656, <ItemModel>{
+        new ItemBase(657, <ItemModel>{
             "internalName": "StoneZ4",
             "displayName": "Mystery Upgrade Stone IV",
             "specific": {
@@ -71222,9 +71414,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1064
+            "slabOrder": 1067
         }),
-        new ItemBase(657, <ItemModel>{
+        new ItemBase(658, <ItemModel>{
             "internalName": "StonePremSTR",
             "displayName": "Premium STR Stone",
             "specific": {
@@ -71276,7 +71468,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(658, <ItemModel>{
+        new ItemBase(659, <ItemModel>{
             "internalName": "StonePremAGI",
             "displayName": "Premium AGI Stone",
             "specific": {
@@ -71328,7 +71520,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(659, <ItemModel>{
+        new ItemBase(660, <ItemModel>{
             "internalName": "StonePremWIS",
             "displayName": "Premium WIS Stone",
             "specific": {
@@ -71380,7 +71572,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(660, <ItemModel>{
+        new ItemBase(661, <ItemModel>{
             "internalName": "StonePremLUK",
             "displayName": "Premium LUK Stone",
             "specific": {
@@ -71448,7 +71640,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(661, <ItemModel>{
+        new ItemBase(662, <ItemModel>{
             "internalName": "IceMountains2",
             "displayName": "Ice A La Crem",
             "specific": {
@@ -71466,7 +71658,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(662, <ItemModel>{
+        new ItemBase(663, <ItemModel>{
             "internalName": "Hgg",
             "displayName": "Minuteglass",
             "specific": {
@@ -71501,7 +71693,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 270
         }),
-        new ItemBase(663, <ItemModel>{
+        new ItemBase(664, <ItemModel>{
             "internalName": "Starlight",
             "displayName": "Starlight Ore",
             "specific": {
@@ -71519,7 +71711,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(664, <ItemModel>{
+        new ItemBase(665, <ItemModel>{
             "internalName": "AlienTreetutorial",
             "displayName": "Alien Logs",
             "specific": {
@@ -71536,7 +71728,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(665, <ItemModel>{
+        new ItemBase(666, <ItemModel>{
             "internalName": "EquipmentWeapons2",
             "displayName": "Flesh Reaper",
             "specific": {
@@ -71567,7 +71759,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(666, <ItemModel>{
+        new ItemBase(667, <ItemModel>{
             "internalName": "Secretstone",
             "displayName": "Secretstone",
             "specific": {
@@ -71585,7 +71777,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(667, <ItemModel>{
+        new ItemBase(668, <ItemModel>{
             "internalName": "Timecandy1",
             "displayName": "1 HR Time Candy",
             "specific": {
@@ -72338,9 +72530,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1011
+            "slabOrder": 1014
         }),
-        new ItemBase(668, <ItemModel>{
+        new ItemBase(669, <ItemModel>{
             "internalName": "Timecandy2",
             "displayName": "2 HR Time Candy",
             "specific": {
@@ -73153,9 +73345,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1012
+            "slabOrder": 1015
         }),
-        new ItemBase(669, <ItemModel>{
+        new ItemBase(670, <ItemModel>{
             "internalName": "Timecandy3",
             "displayName": "4 HR Time Candy",
             "specific": {
@@ -74018,9 +74210,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1013
+            "slabOrder": 1016
         }),
-        new ItemBase(670, <ItemModel>{
+        new ItemBase(671, <ItemModel>{
             "internalName": "Timecandy4",
             "displayName": "12 HR Time Candy",
             "specific": {
@@ -74726,9 +74918,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1014
+            "slabOrder": 1017
         }),
-        new ItemBase(671, <ItemModel>{
+        new ItemBase(672, <ItemModel>{
             "internalName": "Timecandy5",
             "displayName": "24 HR Time Candy",
             "specific": {
@@ -75413,9 +75605,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1015
+            "slabOrder": 1018
         }),
-        new ItemBase(672, <ItemModel>{
+        new ItemBase(673, <ItemModel>{
             "internalName": "Timecandy6",
             "displayName": "72 HR Time Candy",
             "specific": {
@@ -75703,9 +75895,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1016
+            "slabOrder": 1019
         }),
-        new ItemBase(673, <ItemModel>{
+        new ItemBase(674, <ItemModel>{
             "internalName": "Timecandy7",
             "displayName": "Steamy Time Candy",
             "specific": {
@@ -75770,9 +75962,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1017
+            "slabOrder": 1020
         }),
-        new ItemBase(674, <ItemModel>{
+        new ItemBase(675, <ItemModel>{
             "internalName": "Timecandy8",
             "displayName": "Spooky Time Candy",
             "specific": {
@@ -75885,9 +76077,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1018
+            "slabOrder": 1021
         }),
-        new ItemBase(675, <ItemModel>{
+        new ItemBase(676, <ItemModel>{
             "internalName": "Timecandy9",
             "displayName": "Cosmic Time Candy",
             "specific": {
@@ -76075,9 +76267,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1019
+            "slabOrder": 1022
         }),
-        new ItemBase(676, <ItemModel>{
+        new ItemBase(677, <ItemModel>{
             "internalName": "Timecandy10",
             "displayName": "Spirit Time Candy",
             "specific": {
@@ -76093,9 +76285,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1020
+            "slabOrder": 1023
         }),
-        new ItemBase(677, <ItemModel>{
+        new ItemBase(678, <ItemModel>{
             "internalName": "InvBag1",
             "displayName": "Inventory Bag A",
             "specific": {
@@ -76130,9 +76322,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1628
+            "slabOrder": 1631
         }),
-        new ItemBase(678, <ItemModel>{
+        new ItemBase(679, <ItemModel>{
             "internalName": "InvBag2",
             "displayName": "Inventory Bag B",
             "specific": {
@@ -76167,9 +76359,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1629
+            "slabOrder": 1632
         }),
-        new ItemBase(679, <ItemModel>{
+        new ItemBase(680, <ItemModel>{
             "internalName": "InvBag3",
             "displayName": "Inventory Bag C",
             "specific": {
@@ -76220,9 +76412,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1630
+            "slabOrder": 1633
         }),
-        new ItemBase(680, <ItemModel>{
+        new ItemBase(681, <ItemModel>{
             "internalName": "InvBag4",
             "displayName": "Inventory Bag D",
             "specific": {
@@ -76257,9 +76449,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1631
+            "slabOrder": 1634
         }),
-        new ItemBase(681, <ItemModel>{
+        new ItemBase(682, <ItemModel>{
             "internalName": "InvBag5",
             "displayName": "Inventory Bag E",
             "specific": {
@@ -76294,9 +76486,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1632
+            "slabOrder": 1635
         }),
-        new ItemBase(682, <ItemModel>{
+        new ItemBase(683, <ItemModel>{
             "internalName": "InvBag6",
             "displayName": "Inventory Bag F",
             "specific": {
@@ -76331,9 +76523,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1633
+            "slabOrder": 1636
         }),
-        new ItemBase(683, <ItemModel>{
+        new ItemBase(684, <ItemModel>{
             "internalName": "InvBag7",
             "displayName": "Inventory Bag G",
             "specific": {
@@ -76464,9 +76656,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1634
+            "slabOrder": 1637
         }),
-        new ItemBase(684, <ItemModel>{
+        new ItemBase(685, <ItemModel>{
             "internalName": "InvBag8",
             "displayName": "Inventory Bag H",
             "specific": {
@@ -76501,9 +76693,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1635
+            "slabOrder": 1638
         }),
-        new ItemBase(685, <ItemModel>{
+        new ItemBase(686, <ItemModel>{
             "internalName": "InvBag9",
             "displayName": "Inventory Bag I",
             "specific": {
@@ -76523,7 +76715,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(686, <ItemModel>{
+        new ItemBase(687, <ItemModel>{
             "internalName": "InvBag21",
             "displayName": "Inventory Bag U",
             "specific": {
@@ -76560,7 +76752,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(687, <ItemModel>{
+        new ItemBase(688, <ItemModel>{
             "internalName": "InvBag22",
             "displayName": "Inventory Bag V",
             "specific": {
@@ -76580,7 +76772,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(688, <ItemModel>{
+        new ItemBase(689, <ItemModel>{
             "internalName": "InvBag23",
             "displayName": "Inventory Bag W",
             "specific": {
@@ -76600,7 +76792,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(689, <ItemModel>{
+        new ItemBase(690, <ItemModel>{
             "internalName": "InvBag24",
             "displayName": "Inventory Bag X",
             "specific": {
@@ -76620,7 +76812,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(690, <ItemModel>{
+        new ItemBase(691, <ItemModel>{
             "internalName": "InvBag25",
             "displayName": "Inventory Bag Y",
             "specific": {
@@ -76640,7 +76832,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(691, <ItemModel>{
+        new ItemBase(692, <ItemModel>{
             "internalName": "InvBag26",
             "displayName": "Inventory Bag Z",
             "specific": {
@@ -76660,7 +76852,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(692, <ItemModel>{
+        new ItemBase(693, <ItemModel>{
             "internalName": "InvBag100",
             "displayName": "Snakeskinventory Bag",
             "specific": {
@@ -76695,9 +76887,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1636
+            "slabOrder": 1639
         }),
-        new ItemBase(693, <ItemModel>{
+        new ItemBase(694, <ItemModel>{
             "internalName": "InvBag101",
             "displayName": "Totally Normal and not fake Bag",
             "specific": {
@@ -76732,9 +76924,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1637
+            "slabOrder": 1640
         }),
-        new ItemBase(694, <ItemModel>{
+        new ItemBase(695, <ItemModel>{
             "internalName": "InvBag102",
             "displayName": "Blunderbag",
             "specific": {
@@ -76830,9 +77022,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1638
+            "slabOrder": 1641
         }),
-        new ItemBase(695, <ItemModel>{
+        new ItemBase(696, <ItemModel>{
             "internalName": "InvBag103",
             "displayName": "Sandy Satchel",
             "specific": {
@@ -76928,9 +77120,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1639
+            "slabOrder": 1642
         }),
-        new ItemBase(696, <ItemModel>{
+        new ItemBase(697, <ItemModel>{
             "internalName": "InvBag104",
             "displayName": "Bummo Bag",
             "specific": {
@@ -76965,9 +77157,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1640
+            "slabOrder": 1643
         }),
-        new ItemBase(697, <ItemModel>{
+        new ItemBase(698, <ItemModel>{
             "internalName": "InvBag105",
             "displayName": "Capitalist Case",
             "specific": {
@@ -77002,9 +77194,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1641
+            "slabOrder": 1644
         }),
-        new ItemBase(698, <ItemModel>{
+        new ItemBase(699, <ItemModel>{
             "internalName": "InvBag106",
             "displayName": "Wealthy Wallet",
             "specific": {
@@ -77039,9 +77231,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1642
+            "slabOrder": 1645
         }),
-        new ItemBase(699, <ItemModel>{
+        new ItemBase(700, <ItemModel>{
             "internalName": "InvBag107",
             "displayName": "Prosperous Pouch",
             "specific": {
@@ -77076,9 +77268,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1643
+            "slabOrder": 1646
         }),
-        new ItemBase(700, <ItemModel>{
+        new ItemBase(701, <ItemModel>{
             "internalName": "InvBag108",
             "displayName": "Sack of Success",
             "specific": {
@@ -77113,9 +77305,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1644
+            "slabOrder": 1647
         }),
-        new ItemBase(701, <ItemModel>{
+        new ItemBase(702, <ItemModel>{
             "internalName": "InvBag109",
             "displayName": "Shivering Sack",
             "specific": {
@@ -77211,9 +77403,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1648
+            "slabOrder": 1651
         }),
-        new ItemBase(702, <ItemModel>{
+        new ItemBase(703, <ItemModel>{
             "internalName": "InvBag110",
             "displayName": "Mamooth Hide Bag",
             "specific": {
@@ -77248,9 +77440,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1649
+            "slabOrder": 1652
         }),
-        new ItemBase(703, <ItemModel>{
+        new ItemBase(704, <ItemModel>{
             "internalName": "InvBag111",
             "displayName": "Peeper Pouch",
             "specific": {
@@ -77361,9 +77553,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1650
+            "slabOrder": 1653
         }),
-        new ItemBase(704, <ItemModel>{
+        new ItemBase(705, <ItemModel>{
             "internalName": "InvBag112",
             "displayName": "4th Anniversary Bag",
             "specific": {
@@ -77400,9 +77592,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1651
+            "slabOrder": 1654
         }),
-        new ItemBase(705, <ItemModel>{
+        new ItemBase(706, <ItemModel>{
             "internalName": "InvBag113",
             "displayName": "Treasure Totebag",
             "specific": {
@@ -77437,9 +77629,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1645
+            "slabOrder": 1648
         }),
-        new ItemBase(706, <ItemModel>{
+        new ItemBase(707, <ItemModel>{
             "internalName": "InvBag114",
             "displayName": "Rucksack of Riches",
             "specific": {
@@ -77474,9 +77666,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1646
+            "slabOrder": 1649
         }),
-        new ItemBase(707, <ItemModel>{
+        new ItemBase(708, <ItemModel>{
             "internalName": "InvBag115",
             "displayName": "Loot Luggage",
             "specific": {
@@ -77511,9 +77703,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1647
+            "slabOrder": 1650
         }),
-        new ItemBase(708, <ItemModel>{
+        new ItemBase(709, <ItemModel>{
             "internalName": "InvStorage1",
             "displayName": "Storage Chest 1",
             "specific": {
@@ -77548,9 +77740,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1652
+            "slabOrder": 1655
         }),
-        new ItemBase(709, <ItemModel>{
+        new ItemBase(710, <ItemModel>{
             "internalName": "InvStorage2",
             "displayName": "Storage Chest 2",
             "specific": {
@@ -77585,9 +77777,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1653
+            "slabOrder": 1656
         }),
-        new ItemBase(710, <ItemModel>{
+        new ItemBase(711, <ItemModel>{
             "internalName": "InvStorage3",
             "displayName": "Storage Chest 3",
             "specific": {
@@ -77622,9 +77814,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1654
+            "slabOrder": 1657
         }),
-        new ItemBase(711, <ItemModel>{
+        new ItemBase(712, <ItemModel>{
             "internalName": "InvStorage4",
             "displayName": "Storage Chest 4",
             "specific": {
@@ -77659,9 +77851,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1655
+            "slabOrder": 1658
         }),
-        new ItemBase(712, <ItemModel>{
+        new ItemBase(713, <ItemModel>{
             "internalName": "InvStorage5",
             "displayName": "Storage Chest 5",
             "specific": {
@@ -77712,9 +77904,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1656
+            "slabOrder": 1659
         }),
-        new ItemBase(713, <ItemModel>{
+        new ItemBase(714, <ItemModel>{
             "internalName": "InvStorage6",
             "displayName": "Storage Chest 6",
             "specific": {
@@ -77749,9 +77941,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1657
+            "slabOrder": 1660
         }),
-        new ItemBase(714, <ItemModel>{
+        new ItemBase(715, <ItemModel>{
             "internalName": "InvStorage7",
             "displayName": "Storage Chest 7",
             "specific": {
@@ -77786,9 +77978,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1658
+            "slabOrder": 1661
         }),
-        new ItemBase(715, <ItemModel>{
+        new ItemBase(716, <ItemModel>{
             "internalName": "InvStorage8",
             "displayName": "Storage Chest 8",
             "specific": {
@@ -77823,9 +78015,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1659
+            "slabOrder": 1662
         }),
-        new ItemBase(716, <ItemModel>{
+        new ItemBase(717, <ItemModel>{
             "internalName": "InvStorage9",
             "displayName": "Storage Chest 9",
             "specific": {
@@ -77860,9 +78052,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1660
+            "slabOrder": 1663
         }),
-        new ItemBase(717, <ItemModel>{
+        new ItemBase(718, <ItemModel>{
             "internalName": "InvStorage10",
             "displayName": "Storage Chest 10",
             "specific": {
@@ -77897,9 +78089,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1661
+            "slabOrder": 1664
         }),
-        new ItemBase(718, <ItemModel>{
+        new ItemBase(719, <ItemModel>{
             "internalName": "InvStorage11",
             "displayName": "Storage Chest 11",
             "specific": {
@@ -77934,9 +78126,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1662
+            "slabOrder": 1665
         }),
-        new ItemBase(719, <ItemModel>{
+        new ItemBase(720, <ItemModel>{
             "internalName": "InvStorage12",
             "displayName": "Storage Chest 12",
             "specific": {
@@ -77971,9 +78163,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1663
+            "slabOrder": 1666
         }),
-        new ItemBase(720, <ItemModel>{
+        new ItemBase(721, <ItemModel>{
             "internalName": "InvStorage13",
             "displayName": "Storage Chest 13",
             "specific": {
@@ -78008,9 +78200,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1664
+            "slabOrder": 1667
         }),
-        new ItemBase(721, <ItemModel>{
+        new ItemBase(722, <ItemModel>{
             "internalName": "InvStorage14",
             "displayName": "Storage Chest 14",
             "specific": {
@@ -78173,9 +78365,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1665
+            "slabOrder": 1668
         }),
-        new ItemBase(722, <ItemModel>{
+        new ItemBase(723, <ItemModel>{
             "internalName": "InvStorage15",
             "displayName": "Storage Chest 15",
             "specific": {
@@ -78210,9 +78402,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1666
+            "slabOrder": 1669
         }),
-        new ItemBase(723, <ItemModel>{
+        new ItemBase(724, <ItemModel>{
             "internalName": "InvStorage16",
             "displayName": "Storage Chest 16",
             "specific": {
@@ -78247,9 +78439,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1667
+            "slabOrder": 1670
         }),
-        new ItemBase(724, <ItemModel>{
+        new ItemBase(725, <ItemModel>{
             "internalName": "InvStorage17",
             "displayName": "Storage Chest 17",
             "specific": {
@@ -78284,9 +78476,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1668
+            "slabOrder": 1671
         }),
-        new ItemBase(725, <ItemModel>{
+        new ItemBase(726, <ItemModel>{
             "internalName": "InvStorage18",
             "displayName": "Storage Chest 18",
             "specific": {
@@ -78321,9 +78513,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1669
+            "slabOrder": 1672
         }),
-        new ItemBase(726, <ItemModel>{
+        new ItemBase(727, <ItemModel>{
             "internalName": "InvStorage19",
             "displayName": "Storage Chest 19",
             "specific": {
@@ -78358,9 +78550,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1670
+            "slabOrder": 1673
         }),
-        new ItemBase(727, <ItemModel>{
+        new ItemBase(728, <ItemModel>{
             "internalName": "InvStorage20",
             "displayName": "Storage Chest 20",
             "specific": {
@@ -78395,9 +78587,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1671
+            "slabOrder": 1674
         }),
-        new ItemBase(728, <ItemModel>{
+        new ItemBase(729, <ItemModel>{
             "internalName": "InvStorage21",
             "displayName": "Storage Chest 21",
             "specific": {
@@ -78432,9 +78624,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1672
+            "slabOrder": 1675
         }),
-        new ItemBase(729, <ItemModel>{
+        new ItemBase(730, <ItemModel>{
             "internalName": "InvStorage22",
             "displayName": "Storage Chest 22",
             "specific": {
@@ -78469,9 +78661,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1673
+            "slabOrder": 1676
         }),
-        new ItemBase(730, <ItemModel>{
+        new ItemBase(731, <ItemModel>{
             "internalName": "InvStorage23",
             "displayName": "Storage Chest 23",
             "specific": {
@@ -78506,9 +78698,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1674
+            "slabOrder": 1677
         }),
-        new ItemBase(731, <ItemModel>{
+        new ItemBase(732, <ItemModel>{
             "internalName": "InvStorage24",
             "displayName": "Storage Chest 24",
             "specific": {
@@ -78687,9 +78879,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1675
+            "slabOrder": 1678
         }),
-        new ItemBase(732, <ItemModel>{
+        new ItemBase(733, <ItemModel>{
             "internalName": "InvStorage25",
             "displayName": "Storage Chest 25",
             "specific": {
@@ -78868,9 +79060,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1676
+            "slabOrder": 1679
         }),
-        new ItemBase(733, <ItemModel>{
+        new ItemBase(734, <ItemModel>{
             "internalName": "InvStorage26",
             "displayName": "Storage Chest 26",
             "specific": {
@@ -78905,9 +79097,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1677
+            "slabOrder": 1680
         }),
-        new ItemBase(734, <ItemModel>{
+        new ItemBase(735, <ItemModel>{
             "internalName": "InvStorage27",
             "displayName": "Storage Chest 27",
             "specific": {
@@ -78942,9 +79134,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1678
+            "slabOrder": 1681
         }),
-        new ItemBase(735, <ItemModel>{
+        new ItemBase(736, <ItemModel>{
             "internalName": "InvStorage28",
             "displayName": "Storage Chest 28",
             "specific": {
@@ -78979,9 +79171,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1679
+            "slabOrder": 1682
         }),
-        new ItemBase(736, <ItemModel>{
+        new ItemBase(737, <ItemModel>{
             "internalName": "InvStorage29",
             "displayName": "Storage Chest 29",
             "specific": {
@@ -79016,9 +79208,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1680
+            "slabOrder": 1683
         }),
-        new ItemBase(737, <ItemModel>{
+        new ItemBase(738, <ItemModel>{
             "internalName": "InvStorage30",
             "displayName": "Storage Chest 30",
             "specific": {
@@ -79053,9 +79245,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1681
+            "slabOrder": 1684
         }),
-        new ItemBase(738, <ItemModel>{
+        new ItemBase(739, <ItemModel>{
             "internalName": "InvStorage31",
             "displayName": "Storage Chest 31",
             "specific": {
@@ -79092,7 +79284,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(739, <ItemModel>{
+        new ItemBase(740, <ItemModel>{
             "internalName": "InvStorage32",
             "displayName": "Storage Chest 32",
             "specific": {
@@ -79112,7 +79304,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(740, <ItemModel>{
+        new ItemBase(741, <ItemModel>{
             "internalName": "InvStorage33",
             "displayName": "Storage Chest 33",
             "specific": {
@@ -79132,7 +79324,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(741, <ItemModel>{
+        new ItemBase(742, <ItemModel>{
             "internalName": "InvStorage34",
             "displayName": "Storage Chest 34",
             "specific": {
@@ -79152,7 +79344,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(742, <ItemModel>{
+        new ItemBase(743, <ItemModel>{
             "internalName": "InvStorage35",
             "displayName": "Storage Chest 35",
             "specific": {
@@ -79172,7 +79364,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(743, <ItemModel>{
+        new ItemBase(744, <ItemModel>{
             "internalName": "InvStorage36",
             "displayName": "Storage Chest 36",
             "specific": {
@@ -79192,7 +79384,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(744, <ItemModel>{
+        new ItemBase(745, <ItemModel>{
             "internalName": "InvStorage37",
             "displayName": "Storage Chest 37",
             "specific": {
@@ -79212,7 +79404,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(745, <ItemModel>{
+        new ItemBase(746, <ItemModel>{
             "internalName": "InvStorage38",
             "displayName": "Storage Chest 38",
             "specific": {
@@ -79232,7 +79424,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(746, <ItemModel>{
+        new ItemBase(747, <ItemModel>{
             "internalName": "InvStorage39",
             "displayName": "Storage Chest 39",
             "specific": {
@@ -79252,7 +79444,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(747, <ItemModel>{
+        new ItemBase(748, <ItemModel>{
             "internalName": "InvStorage40",
             "displayName": "Storage Chest 40",
             "specific": {
@@ -79272,7 +79464,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(748, <ItemModel>{
+        new ItemBase(749, <ItemModel>{
             "internalName": "InvStorage41",
             "displayName": "Storage Chest 41",
             "specific": {
@@ -79292,7 +79484,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(749, <ItemModel>{
+        new ItemBase(750, <ItemModel>{
             "internalName": "InvStorage42",
             "displayName": "Storage Chest 42",
             "specific": {
@@ -79312,7 +79504,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(750, <ItemModel>{
+        new ItemBase(751, <ItemModel>{
             "internalName": "InvStorageF",
             "displayName": "Dank Paypay Chest",
             "specific": {
@@ -79347,9 +79539,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1682
+            "slabOrder": 1685
         }),
-        new ItemBase(751, <ItemModel>{
+        new ItemBase(752, <ItemModel>{
             "internalName": "InvStorageS",
             "displayName": "Gelatinous Chest",
             "specific": {
@@ -79384,9 +79576,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1683
+            "slabOrder": 1686
         }),
-        new ItemBase(752, <ItemModel>{
+        new ItemBase(753, <ItemModel>{
             "internalName": "InvStorageC",
             "displayName": "Cheesy Chest",
             "specific": {
@@ -79421,9 +79613,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1684
+            "slabOrder": 1687
         }),
-        new ItemBase(753, <ItemModel>{
+        new ItemBase(754, <ItemModel>{
             "internalName": "InvStorageD",
             "displayName": "Woodlin Chest",
             "specific": {
@@ -79458,9 +79650,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1685
+            "slabOrder": 1688
         }),
-        new ItemBase(754, <ItemModel>{
+        new ItemBase(755, <ItemModel>{
             "internalName": "InvStorageN",
             "displayName": "Ninja Chest",
             "specific": {
@@ -79495,9 +79687,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1686
+            "slabOrder": 1689
         }),
-        new ItemBase(755, <ItemModel>{
+        new ItemBase(756, <ItemModel>{
             "internalName": "InvStorageH",
             "displayName": "Holiday Chest",
             "specific": {
@@ -79534,9 +79726,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1687
+            "slabOrder": 1690
         }),
-        new ItemBase(756, <ItemModel>{
+        new ItemBase(757, <ItemModel>{
             "internalName": "InvStorageL",
             "displayName": "Valenslime Chest",
             "specific": {
@@ -79573,9 +79765,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1688
+            "slabOrder": 1691
         }),
-        new ItemBase(757, <ItemModel>{
+        new ItemBase(758, <ItemModel>{
             "internalName": "InvStorageZ",
             "displayName": "Buried Treasure Chest",
             "specific": {
@@ -79630,9 +79822,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1689
+            "slabOrder": 1692
         }),
-        new ItemBase(758, <ItemModel>{
+        new ItemBase(759, <ItemModel>{
             "internalName": "Line1",
             "displayName": "Copper Twine",
             "specific": {
@@ -79676,9 +79868,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1704
+            "slabOrder": 1707
         }),
-        new ItemBase(759, <ItemModel>{
+        new ItemBase(760, <ItemModel>{
             "internalName": "Line2",
             "displayName": "Silver Twine",
             "specific": {
@@ -79722,9 +79914,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1705
+            "slabOrder": 1708
         }),
-        new ItemBase(760, <ItemModel>{
+        new ItemBase(761, <ItemModel>{
             "internalName": "Line3",
             "displayName": "Gold Twine",
             "specific": {
@@ -79768,9 +79960,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1706
+            "slabOrder": 1709
         }),
-        new ItemBase(761, <ItemModel>{
+        new ItemBase(762, <ItemModel>{
             "internalName": "Line4",
             "displayName": "Platinum Twine",
             "specific": {
@@ -79846,9 +80038,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1707
+            "slabOrder": 1710
         }),
-        new ItemBase(762, <ItemModel>{
+        new ItemBase(763, <ItemModel>{
             "internalName": "Line5",
             "displayName": "Leafy Vines",
             "specific": {
@@ -79892,9 +80084,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1708
+            "slabOrder": 1711
         }),
-        new ItemBase(763, <ItemModel>{
+        new ItemBase(764, <ItemModel>{
             "internalName": "Line6",
             "displayName": "Fun Flags",
             "specific": {
@@ -79938,9 +80130,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1709
+            "slabOrder": 1712
         }),
-        new ItemBase(764, <ItemModel>{
+        new ItemBase(765, <ItemModel>{
             "internalName": "Line7",
             "displayName": "Electrical Wiring",
             "specific": {
@@ -79984,9 +80176,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1710
+            "slabOrder": 1713
         }),
-        new ItemBase(765, <ItemModel>{
+        new ItemBase(766, <ItemModel>{
             "internalName": "Line8",
             "displayName": "Wiener Links",
             "specific": {
@@ -80174,9 +80366,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1711
+            "slabOrder": 1714
         }),
-        new ItemBase(766, <ItemModel>{
+        new ItemBase(767, <ItemModel>{
             "internalName": "Line9",
             "displayName": "Zeus Gon Fishin",
             "specific": {
@@ -80220,9 +80412,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1712
+            "slabOrder": 1715
         }),
-        new ItemBase(767, <ItemModel>{
+        new ItemBase(768, <ItemModel>{
             "internalName": "Line10",
             "displayName": "Needledrop",
             "specific": {
@@ -80266,9 +80458,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1713
+            "slabOrder": 1716
         }),
-        new ItemBase(768, <ItemModel>{
+        new ItemBase(769, <ItemModel>{
             "internalName": "Line11",
             "displayName": "Scripticus Spoons",
             "specific": {
@@ -80312,9 +80504,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1714
+            "slabOrder": 1717
         }),
-        new ItemBase(769, <ItemModel>{
+        new ItemBase(770, <ItemModel>{
             "internalName": "Line12",
             "displayName": "Its a Boy Celebration",
             "specific": {
@@ -80358,9 +80550,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1715
+            "slabOrder": 1718
         }),
-        new ItemBase(770, <ItemModel>{
+        new ItemBase(771, <ItemModel>{
             "internalName": "Line13",
             "displayName": "Its a Girl Celebration",
             "specific": {
@@ -80516,9 +80708,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1716
+            "slabOrder": 1719
         }),
-        new ItemBase(771, <ItemModel>{
+        new ItemBase(772, <ItemModel>{
             "internalName": "Line14",
             "displayName": "Its Alright Celebration",
             "specific": {
@@ -80562,9 +80754,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1717
+            "slabOrder": 1720
         }),
-        new ItemBase(772, <ItemModel>{
+        new ItemBase(773, <ItemModel>{
             "internalName": "Weight1",
             "displayName": "Wormie Weight",
             "specific": {
@@ -80624,9 +80816,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1690
+            "slabOrder": 1693
         }),
-        new ItemBase(773, <ItemModel>{
+        new ItemBase(774, <ItemModel>{
             "internalName": "Weight2",
             "displayName": "Iron Hook",
             "specific": {
@@ -80686,9 +80878,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1691
+            "slabOrder": 1694
         }),
-        new ItemBase(774, <ItemModel>{
+        new ItemBase(775, <ItemModel>{
             "internalName": "Weight3",
             "displayName": "Basic Bobber",
             "specific": {
@@ -80748,9 +80940,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1692
+            "slabOrder": 1695
         }),
-        new ItemBase(775, <ItemModel>{
+        new ItemBase(776, <ItemModel>{
             "internalName": "Weight4",
             "displayName": "Dualhook Prongs",
             "specific": {
@@ -80826,9 +81018,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1693
+            "slabOrder": 1696
         }),
-        new ItemBase(776, <ItemModel>{
+        new ItemBase(777, <ItemModel>{
             "internalName": "Weight5",
             "displayName": "One Pound of Steel",
             "specific": {
@@ -80872,9 +81064,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1694
+            "slabOrder": 1697
         }),
-        new ItemBase(777, <ItemModel>{
+        new ItemBase(778, <ItemModel>{
             "internalName": "Weight6",
             "displayName": "One Pound of Feathers",
             "specific": {
@@ -80918,9 +81110,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1695
+            "slabOrder": 1698
         }),
-        new ItemBase(778, <ItemModel>{
+        new ItemBase(779, <ItemModel>{
             "internalName": "Weight7",
             "displayName": "Massless Unit for Physics Questions",
             "specific": {
@@ -81092,9 +81284,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1696
+            "slabOrder": 1699
         }),
-        new ItemBase(779, <ItemModel>{
+        new ItemBase(780, <ItemModel>{
             "internalName": "Weight8",
             "displayName": "Literal Elephant",
             "specific": {
@@ -81138,9 +81330,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1697
+            "slabOrder": 1700
         }),
-        new ItemBase(780, <ItemModel>{
+        new ItemBase(781, <ItemModel>{
             "internalName": "Weight9",
             "displayName": "Valve Patented Circle Thingies",
             "specific": {
@@ -81264,9 +81456,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1698
+            "slabOrder": 1701
         }),
-        new ItemBase(781, <ItemModel>{
+        new ItemBase(782, <ItemModel>{
             "internalName": "Weight10",
             "displayName": "Dynamite",
             "specific": {
@@ -81310,9 +81502,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1699
+            "slabOrder": 1702
         }),
-        new ItemBase(782, <ItemModel>{
+        new ItemBase(783, <ItemModel>{
             "internalName": "Weight11",
             "displayName": "Not Dynamite",
             "specific": {
@@ -81356,9 +81548,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1700
+            "slabOrder": 1703
         }),
-        new ItemBase(783, <ItemModel>{
+        new ItemBase(784, <ItemModel>{
             "internalName": "Weight12",
             "displayName": "Triple Threat",
             "specific": {
@@ -81402,9 +81594,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1701
+            "slabOrder": 1704
         }),
-        new ItemBase(784, <ItemModel>{
+        new ItemBase(785, <ItemModel>{
             "internalName": "Weight13",
             "displayName": "Crash Box",
             "specific": {
@@ -81576,9 +81768,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1702
+            "slabOrder": 1705
         }),
-        new ItemBase(785, <ItemModel>{
+        new ItemBase(786, <ItemModel>{
             "internalName": "Weight14",
             "displayName": "Fat Albert",
             "specific": {
@@ -81622,9 +81814,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1703
+            "slabOrder": 1706
         }),
-        new ItemBase(786, <ItemModel>{
+        new ItemBase(787, <ItemModel>{
             "internalName": "InvStorage99",
             "displayName": "Cosmic Storage Chest",
             "specific": {
@@ -81659,7 +81851,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(787, <ItemModel>{
+        new ItemBase(788, <ItemModel>{
             "internalName": "Spice0",
             "displayName": "Spice",
             "specific": {
@@ -81677,7 +81869,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(788, <ItemModel>{
+        new ItemBase(789, <ItemModel>{
             "internalName": "Spice6",
             "displayName": "Spice",
             "specific": {
@@ -81695,7 +81887,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(789, <ItemModel>{
+        new ItemBase(790, <ItemModel>{
             "internalName": "Spice9",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81713,7 +81905,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(790, <ItemModel>{
+        new ItemBase(791, <ItemModel>{
             "internalName": "SailTr1",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81731,7 +81923,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(791, <ItemModel>{
+        new ItemBase(792, <ItemModel>{
             "internalName": "SailTr9",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81749,7 +81941,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(792, <ItemModel>{
+        new ItemBase(793, <ItemModel>{
             "internalName": "SailTr11",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81767,7 +81959,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(793, <ItemModel>{
+        new ItemBase(794, <ItemModel>{
             "internalName": "SailTr13",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81785,7 +81977,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(794, <ItemModel>{
+        new ItemBase(795, <ItemModel>{
             "internalName": "SailTr20",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81803,7 +81995,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(795, <ItemModel>{
+        new ItemBase(796, <ItemModel>{
             "internalName": "SailTr24",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81821,7 +82013,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(796, <ItemModel>{
+        new ItemBase(797, <ItemModel>{
             "internalName": "SailTr28",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81839,7 +82031,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(797, <ItemModel>{
+        new ItemBase(798, <ItemModel>{
             "internalName": "Bits",
             "displayName": "Bits",
             "specific": {
@@ -81857,7 +82049,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(798, <ItemModel>{
+        new ItemBase(799, <ItemModel>{
             "internalName": "W6item0",
             "displayName": "Error Item",
             "specific": {
@@ -81875,7 +82067,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(799, <ItemModel>{
+        new ItemBase(800, <ItemModel>{
             "internalName": "W6item1",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81893,7 +82085,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(800, <ItemModel>{
+        new ItemBase(801, <ItemModel>{
             "internalName": "W6item2",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81911,7 +82103,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(801, <ItemModel>{
+        new ItemBase(802, <ItemModel>{
             "internalName": "W6item3",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81929,7 +82121,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(802, <ItemModel>{
+        new ItemBase(803, <ItemModel>{
             "internalName": "W6item4",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81947,7 +82139,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(803, <ItemModel>{
+        new ItemBase(804, <ItemModel>{
             "internalName": "W6item5",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81965,7 +82157,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(804, <ItemModel>{
+        new ItemBase(805, <ItemModel>{
             "internalName": "W6item6",
             "displayName": "Strung Jewels",
             "specific": {
@@ -81983,7 +82175,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(805, <ItemModel>{
+        new ItemBase(806, <ItemModel>{
             "internalName": "W6item7",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82001,7 +82193,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(806, <ItemModel>{
+        new ItemBase(807, <ItemModel>{
             "internalName": "W6item8",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82019,7 +82211,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(807, <ItemModel>{
+        new ItemBase(808, <ItemModel>{
             "internalName": "W6item9",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82037,7 +82229,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(808, <ItemModel>{
+        new ItemBase(809, <ItemModel>{
             "internalName": "W6item10",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82055,7 +82247,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(809, <ItemModel>{
+        new ItemBase(810, <ItemModel>{
             "internalName": "W7item0",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82073,7 +82265,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(810, <ItemModel>{
+        new ItemBase(811, <ItemModel>{
             "internalName": "W7item1",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82091,7 +82283,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(811, <ItemModel>{
+        new ItemBase(812, <ItemModel>{
             "internalName": "W7item2",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82109,7 +82301,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(812, <ItemModel>{
+        new ItemBase(813, <ItemModel>{
             "internalName": "W7item3",
             "displayName": "Strung Jewels",
             "specific": {
@@ -82127,7 +82319,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(813, <ItemModel>{
+        new ItemBase(814, <ItemModel>{
             "internalName": "Ladle",
             "displayName": "Cooking Ladle",
             "specific": {
@@ -82400,9 +82592,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1718
+            "slabOrder": 1721
         }),
-        new ItemBase(814, <ItemModel>{
+        new ItemBase(815, <ItemModel>{
             "internalName": "PetEgg",
             "displayName": "Mob Egg",
             "specific": {
@@ -82643,9 +82835,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1719
+            "slabOrder": 1722
         }),
-        new ItemBase(815, <ItemModel>{
+        new ItemBase(816, <ItemModel>{
             "internalName": "Genetic0",
             "displayName": "Grassy Gene Spiral",
             "specific": {
@@ -82661,9 +82853,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1720
+            "slabOrder": 1723
         }),
-        new ItemBase(816, <ItemModel>{
+        new ItemBase(817, <ItemModel>{
             "internalName": "Genetic1",
             "displayName": "YumYumy Gene Spiral",
             "specific": {
@@ -82679,9 +82871,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1721
+            "slabOrder": 1724
         }),
-        new ItemBase(817, <ItemModel>{
+        new ItemBase(818, <ItemModel>{
             "internalName": "Genetic2",
             "displayName": "Tundric Gene Spiral",
             "specific": {
@@ -82697,9 +82889,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1722
+            "slabOrder": 1725
         }),
-        new ItemBase(818, <ItemModel>{
+        new ItemBase(819, <ItemModel>{
             "internalName": "Genetic3",
             "displayName": "Nebulous Gene Spiral",
             "specific": {
@@ -82715,9 +82907,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1723
+            "slabOrder": 1726
         }),
-        new ItemBase(819, <ItemModel>{
+        new ItemBase(820, <ItemModel>{
             "internalName": "Refinery1",
             "displayName": "Redox Salts",
             "specific": {
@@ -82752,7 +82944,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 116
         }),
-        new ItemBase(820, <ItemModel>{
+        new ItemBase(821, <ItemModel>{
             "internalName": "Refinery2",
             "displayName": "Explosive Salts",
             "specific": {
@@ -82787,7 +82979,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 117
         }),
-        new ItemBase(821, <ItemModel>{
+        new ItemBase(822, <ItemModel>{
             "internalName": "Refinery3",
             "displayName": "Spontaneity Salts",
             "specific": {
@@ -82822,7 +83014,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 118
         }),
-        new ItemBase(822, <ItemModel>{
+        new ItemBase(823, <ItemModel>{
             "internalName": "Refinery4",
             "displayName": "Dioxide Synthesis",
             "specific": {
@@ -82857,7 +83049,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 119
         }),
-        new ItemBase(823, <ItemModel>{
+        new ItemBase(824, <ItemModel>{
             "internalName": "Refinery5",
             "displayName": "Purple Salt",
             "specific": {
@@ -82892,7 +83084,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 120
         }),
-        new ItemBase(824, <ItemModel>{
+        new ItemBase(825, <ItemModel>{
             "internalName": "Refinery6",
             "displayName": "Nullo Salt",
             "specific": {
@@ -82927,7 +83119,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 121
         }),
-        new ItemBase(825, <ItemModel>{
+        new ItemBase(826, <ItemModel>{
             "internalName": "Refinery7",
             "displayName": "Crosslink Salt",
             "specific": {
@@ -82962,7 +83154,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 122
         }),
-        new ItemBase(826, <ItemModel>{
+        new ItemBase(827, <ItemModel>{
             "internalName": "Refinery8",
             "displayName": "Propagated Salt",
             "specific": {
@@ -82997,7 +83189,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 123
         }),
-        new ItemBase(827, <ItemModel>{
+        new ItemBase(828, <ItemModel>{
             "internalName": "Refinery9",
             "displayName": "Anionic Salt",
             "specific": {
@@ -83032,7 +83224,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 124
         }),
-        new ItemBase(828, <ItemModel>{
+        new ItemBase(829, <ItemModel>{
             "internalName": "CraftMat1",
             "displayName": "Thread",
             "specific": {
@@ -83067,7 +83259,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 125
         }),
-        new ItemBase(829, <ItemModel>{
+        new ItemBase(830, <ItemModel>{
             "internalName": "CraftMat2",
             "displayName": "Crimson String",
             "specific": {
@@ -83102,7 +83294,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 126
         }),
-        new ItemBase(830, <ItemModel>{
+        new ItemBase(831, <ItemModel>{
             "internalName": "CraftMat3",
             "displayName": "Cue Tape",
             "specific": {
@@ -83137,7 +83329,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 127
         }),
-        new ItemBase(831, <ItemModel>{
+        new ItemBase(832, <ItemModel>{
             "internalName": "CraftMat5",
             "displayName": "Trusty Nails",
             "specific": {
@@ -83172,7 +83364,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 128
         }),
-        new ItemBase(832, <ItemModel>{
+        new ItemBase(833, <ItemModel>{
             "internalName": "CraftMat6",
             "displayName": "Boring Brick",
             "specific": {
@@ -83207,7 +83399,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 129
         }),
-        new ItemBase(833, <ItemModel>{
+        new ItemBase(834, <ItemModel>{
             "internalName": "CraftMat7",
             "displayName": "Chain Link",
             "specific": {
@@ -83242,7 +83434,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 130
         }),
-        new ItemBase(834, <ItemModel>{
+        new ItemBase(835, <ItemModel>{
             "internalName": "CraftMat9",
             "displayName": "Leather Hide",
             "specific": {
@@ -83277,7 +83469,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 131
         }),
-        new ItemBase(835, <ItemModel>{
+        new ItemBase(836, <ItemModel>{
             "internalName": "CraftMat8",
             "displayName": "Pinion Spur",
             "specific": {
@@ -83312,7 +83504,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 132
         }),
-        new ItemBase(836, <ItemModel>{
+        new ItemBase(837, <ItemModel>{
             "internalName": "CraftMat10",
             "displayName": "Lugi Bracket",
             "specific": {
@@ -83347,7 +83539,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 133
         }),
-        new ItemBase(837, <ItemModel>{
+        new ItemBase(838, <ItemModel>{
             "internalName": "CraftMat11",
             "displayName": "Purple Screw",
             "specific": {
@@ -83382,7 +83574,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 134
         }),
-        new ItemBase(838, <ItemModel>{
+        new ItemBase(839, <ItemModel>{
             "internalName": "CraftMat12",
             "displayName": "Thingymabob",
             "specific": {
@@ -83417,7 +83609,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 135
         }),
-        new ItemBase(839, <ItemModel>{
+        new ItemBase(840, <ItemModel>{
             "internalName": "CraftMat13",
             "displayName": "Tangled Cords",
             "specific": {
@@ -83452,7 +83644,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 136
         }),
-        new ItemBase(840, <ItemModel>{
+        new ItemBase(841, <ItemModel>{
             "internalName": "CraftMat14",
             "displayName": "PVC Pipe",
             "specific": {
@@ -83487,7 +83679,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 137
         }),
-        new ItemBase(841, <ItemModel>{
+        new ItemBase(842, <ItemModel>{
             "internalName": "CraftMat15",
             "displayName": "Filler",
             "specific": {
@@ -83522,7 +83714,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(842, <ItemModel>{
+        new ItemBase(843, <ItemModel>{
             "internalName": "CraftMat16",
             "displayName": "Filler",
             "specific": {
@@ -83557,7 +83749,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(843, <ItemModel>{
+        new ItemBase(844, <ItemModel>{
             "internalName": "CraftMat17",
             "displayName": "Filler",
             "specific": {
@@ -83592,7 +83784,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(844, <ItemModel>{
+        new ItemBase(845, <ItemModel>{
             "internalName": "NPCtoken8",
             "displayName": "FILLER",
             "specific": {
@@ -83610,7 +83802,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(845, <ItemModel>{
+        new ItemBase(846, <ItemModel>{
             "internalName": "BadgeG1",
             "displayName": "Blunderhills NPC Completion Token",
             "specific": {
@@ -83809,9 +84001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1195
+            "slabOrder": 1198
         }),
-        new ItemBase(846, <ItemModel>{
+        new ItemBase(847, <ItemModel>{
             "internalName": "BadgeG2",
             "displayName": "Blunder Skills Completion Token",
             "specific": {
@@ -83930,9 +84122,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1196
+            "slabOrder": 1199
         }),
-        new ItemBase(847, <ItemModel>{
+        new ItemBase(848, <ItemModel>{
             "internalName": "BadgeG3",
             "displayName": "Blunderhills Misc Completion Token",
             "specific": {
@@ -84081,9 +84273,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1197
+            "slabOrder": 1200
         }),
-        new ItemBase(848, <ItemModel>{
+        new ItemBase(849, <ItemModel>{
             "internalName": "BadgeD1",
             "displayName": "Yumyum Desert NPC Completion Token",
             "specific": {
@@ -84282,9 +84474,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1198
+            "slabOrder": 1201
         }),
-        new ItemBase(849, <ItemModel>{
+        new ItemBase(850, <ItemModel>{
             "internalName": "BadgeD2",
             "displayName": "Yumyum Skills Completion Token",
             "specific": {
@@ -84378,9 +84570,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1199
+            "slabOrder": 1202
         }),
-        new ItemBase(850, <ItemModel>{
+        new ItemBase(851, <ItemModel>{
             "internalName": "BadgeD3",
             "displayName": "Yumyum Misc Completion Token",
             "specific": {
@@ -84544,9 +84736,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1200
+            "slabOrder": 1203
         }),
-        new ItemBase(851, <ItemModel>{
+        new ItemBase(852, <ItemModel>{
             "internalName": "NPCtoken1",
             "displayName": "Easy Blunderhills NPC Token",
             "specific": {
@@ -84655,9 +84847,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1201
+            "slabOrder": 1204
         }),
-        new ItemBase(852, <ItemModel>{
+        new ItemBase(853, <ItemModel>{
             "internalName": "NPCtoken2",
             "displayName": "Med Blunderhills NPC Token",
             "specific": {
@@ -84766,9 +84958,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1202
+            "slabOrder": 1205
         }),
-        new ItemBase(853, <ItemModel>{
+        new ItemBase(854, <ItemModel>{
             "internalName": "NPCtoken3",
             "displayName": "Hard Blunderhills NPC Token",
             "specific": {
@@ -84877,9 +85069,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1203
+            "slabOrder": 1206
         }),
-        new ItemBase(854, <ItemModel>{
+        new ItemBase(855, <ItemModel>{
             "internalName": "NPCtoken5",
             "displayName": "Woodsman Token",
             "specific": {
@@ -84912,9 +85104,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1204
+            "slabOrder": 1207
         }),
-        new ItemBase(855, <ItemModel>{
+        new ItemBase(856, <ItemModel>{
             "internalName": "NPCtoken6",
             "displayName": "Glumlee Token",
             "specific": {
@@ -84947,9 +85139,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1205
+            "slabOrder": 1208
         }),
-        new ItemBase(856, <ItemModel>{
+        new ItemBase(857, <ItemModel>{
             "internalName": "NPCtoken4",
             "displayName": "Stiltzcho Token",
             "specific": {
@@ -84982,9 +85174,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1206
+            "slabOrder": 1209
         }),
-        new ItemBase(857, <ItemModel>{
+        new ItemBase(858, <ItemModel>{
             "internalName": "NPCtoken9",
             "displayName": "Funguy Token",
             "specific": {
@@ -85017,9 +85209,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1207
+            "slabOrder": 1210
         }),
-        new ItemBase(858, <ItemModel>{
+        new ItemBase(859, <ItemModel>{
             "internalName": "NPCtoken10",
             "displayName": "Krunk Token",
             "specific": {
@@ -85052,9 +85244,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1208
+            "slabOrder": 1211
         }),
-        new ItemBase(859, <ItemModel>{
+        new ItemBase(860, <ItemModel>{
             "internalName": "NPCtoken11",
             "displayName": "Tiki Chief Token",
             "specific": {
@@ -85087,9 +85279,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1209
+            "slabOrder": 1212
         }),
-        new ItemBase(860, <ItemModel>{
+        new ItemBase(861, <ItemModel>{
             "internalName": "NPCtoken13",
             "displayName": "Dog Bone Token",
             "specific": {
@@ -85122,9 +85314,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1210
+            "slabOrder": 1213
         }),
-        new ItemBase(861, <ItemModel>{
+        new ItemBase(862, <ItemModel>{
             "internalName": "NPCtoken7",
             "displayName": "Papua Piggea Token",
             "specific": {
@@ -85157,9 +85349,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1211
+            "slabOrder": 1214
         }),
-        new ItemBase(862, <ItemModel>{
+        new ItemBase(863, <ItemModel>{
             "internalName": "Quest9",
             "displayName": "Picnic Token",
             "specific": {
@@ -85192,9 +85384,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1212
+            "slabOrder": 1215
         }),
-        new ItemBase(863, <ItemModel>{
+        new ItemBase(864, <ItemModel>{
             "internalName": "NPCtoken15",
             "displayName": "TP Pete Token",
             "specific": {
@@ -85227,9 +85419,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1213
+            "slabOrder": 1216
         }),
-        new ItemBase(864, <ItemModel>{
+        new ItemBase(865, <ItemModel>{
             "internalName": "NPCtoken12",
             "displayName": "Sproutinald Token",
             "specific": {
@@ -85262,9 +85454,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1214
+            "slabOrder": 1217
         }),
-        new ItemBase(865, <ItemModel>{
+        new ItemBase(866, <ItemModel>{
             "internalName": "NPCtoken14",
             "displayName": "Dazey Token",
             "specific": {
@@ -85297,9 +85489,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1215
+            "slabOrder": 1218
         }),
-        new ItemBase(866, <ItemModel>{
+        new ItemBase(867, <ItemModel>{
             "internalName": "NPCtoken16",
             "displayName": "Bandit Bob Token",
             "specific": {
@@ -85332,9 +85524,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1216
+            "slabOrder": 1219
         }),
-        new ItemBase(867, <ItemModel>{
+        new ItemBase(868, <ItemModel>{
             "internalName": "NPCtoken17",
             "displayName": "Snake Jar Token",
             "specific": {
@@ -85367,9 +85559,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1217
+            "slabOrder": 1220
         }),
-        new ItemBase(868, <ItemModel>{
+        new ItemBase(869, <ItemModel>{
             "internalName": "NPCtoken18",
             "displayName": "Whattso Token",
             "specific": {
@@ -85402,9 +85594,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1218
+            "slabOrder": 1221
         }),
-        new ItemBase(869, <ItemModel>{
+        new ItemBase(870, <ItemModel>{
             "internalName": "NPCtoken19",
             "displayName": "Cowbo Jones Token",
             "specific": {
@@ -85437,9 +85629,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1219
+            "slabOrder": 1222
         }),
-        new ItemBase(870, <ItemModel>{
+        new ItemBase(871, <ItemModel>{
             "internalName": "NPCtoken20",
             "displayName": "Carpetiem Token",
             "specific": {
@@ -85472,9 +85664,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1220
+            "slabOrder": 1223
         }),
-        new ItemBase(871, <ItemModel>{
+        new ItemBase(872, <ItemModel>{
             "internalName": "NPCtoken21",
             "displayName": "Goldric Token",
             "specific": {
@@ -85507,9 +85699,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1221
+            "slabOrder": 1224
         }),
-        new ItemBase(872, <ItemModel>{
+        new ItemBase(873, <ItemModel>{
             "internalName": "NPCtoken27",
             "displayName": "Cattleprod Token",
             "specific": {
@@ -85542,9 +85734,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1222
+            "slabOrder": 1225
         }),
-        new ItemBase(873, <ItemModel>{
+        new ItemBase(874, <ItemModel>{
             "internalName": "NPCtoken22",
             "displayName": "Fishpaste Token",
             "specific": {
@@ -85577,9 +85769,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1223
+            "slabOrder": 1226
         }),
-        new ItemBase(874, <ItemModel>{
+        new ItemBase(875, <ItemModel>{
             "internalName": "NPCtoken24",
             "displayName": "Loominadi Token",
             "specific": {
@@ -85612,9 +85804,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1224
+            "slabOrder": 1227
         }),
-        new ItemBase(875, <ItemModel>{
+        new ItemBase(876, <ItemModel>{
             "internalName": "NPCtoken25",
             "displayName": "Djonnut Token",
             "specific": {
@@ -85647,9 +85839,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1225
+            "slabOrder": 1228
         }),
-        new ItemBase(876, <ItemModel>{
+        new ItemBase(877, <ItemModel>{
             "internalName": "NPCtoken26",
             "displayName": "Scubidew Token",
             "specific": {
@@ -85682,9 +85874,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1226
+            "slabOrder": 1229
         }),
-        new ItemBase(877, <ItemModel>{
+        new ItemBase(878, <ItemModel>{
             "internalName": "NPCtoken23",
             "displayName": "Wellington Token",
             "specific": {
@@ -85717,9 +85909,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1227
+            "slabOrder": 1230
         }),
-        new ItemBase(878, <ItemModel>{
+        new ItemBase(879, <ItemModel>{
             "internalName": "NPCtoken28",
             "displayName": "Easy Yumyum Dez NPC Token",
             "specific": {
@@ -85828,9 +86020,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1228
+            "slabOrder": 1231
         }),
-        new ItemBase(879, <ItemModel>{
+        new ItemBase(880, <ItemModel>{
             "internalName": "NPCtoken29",
             "displayName": "Med Yumyum Dez NPC Token",
             "specific": {
@@ -85939,9 +86131,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1229
+            "slabOrder": 1232
         }),
-        new ItemBase(880, <ItemModel>{
+        new ItemBase(881, <ItemModel>{
             "internalName": "NPCtoken30",
             "displayName": "Hard Yumyum Dez NPC Token",
             "specific": {
@@ -86050,9 +86242,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1230
+            "slabOrder": 1233
         }),
-        new ItemBase(881, <ItemModel>{
+        new ItemBase(882, <ItemModel>{
             "internalName": "NPCtoken31",
             "displayName": "Lonely Hunter Token",
             "specific": {
@@ -86085,9 +86277,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1231
+            "slabOrder": 1234
         }),
-        new ItemBase(882, <ItemModel>{
+        new ItemBase(883, <ItemModel>{
             "internalName": "NPCtoken32",
             "displayName": "Hoggi Token",
             "specific": {
@@ -86120,9 +86312,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1232
+            "slabOrder": 1235
         }),
-        new ItemBase(883, <ItemModel>{
+        new ItemBase(884, <ItemModel>{
             "internalName": "NPCtoken33",
             "displayName": "Bellows Token",
             "specific": {
@@ -86155,9 +86347,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1233
+            "slabOrder": 1236
         }),
-        new ItemBase(884, <ItemModel>{
+        new ItemBase(885, <ItemModel>{
             "internalName": "NPCtoken34",
             "displayName": "Snouts Token",
             "specific": {
@@ -86190,9 +86382,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1234
+            "slabOrder": 1237
         }),
-        new ItemBase(885, <ItemModel>{
+        new ItemBase(886, <ItemModel>{
             "internalName": "NPCtoken35",
             "displayName": "Shuvelle Token",
             "specific": {
@@ -86225,9 +86417,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1235
+            "slabOrder": 1238
         }),
-        new ItemBase(886, <ItemModel>{
+        new ItemBase(887, <ItemModel>{
             "internalName": "NPCtoken36",
             "displayName": "Yondergreen Token",
             "specific": {
@@ -86260,9 +86452,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1236
+            "slabOrder": 1239
         }),
-        new ItemBase(887, <ItemModel>{
+        new ItemBase(888, <ItemModel>{
             "internalName": "NPCtoken37",
             "displayName": "Bill Brr Token",
             "specific": {
@@ -86295,9 +86487,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1237
+            "slabOrder": 1240
         }),
-        new ItemBase(888, <ItemModel>{
+        new ItemBase(889, <ItemModel>{
             "internalName": "NPCtoken38",
             "displayName": "Crystalswine Token",
             "specific": {
@@ -86330,9 +86522,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1238
+            "slabOrder": 1241
         }),
-        new ItemBase(889, <ItemModel>{
+        new ItemBase(890, <ItemModel>{
             "internalName": "NPCtoken39",
             "displayName": "Easy FB Tundra NPC Token",
             "specific": {
@@ -86426,9 +86618,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1239
+            "slabOrder": 1242
         }),
-        new ItemBase(890, <ItemModel>{
+        new ItemBase(891, <ItemModel>{
             "internalName": "NPCtoken40",
             "displayName": "Med FB Tundra NPC Token",
             "specific": {
@@ -86522,9 +86714,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1240
+            "slabOrder": 1243
         }),
-        new ItemBase(891, <ItemModel>{
+        new ItemBase(892, <ItemModel>{
             "internalName": "NPCtoken41",
             "displayName": "Hard FB Tundra NPC Token",
             "specific": {
@@ -86603,9 +86795,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1241
+            "slabOrder": 1244
         }),
-        new ItemBase(892, <ItemModel>{
+        new ItemBase(893, <ItemModel>{
             "internalName": "BadgeI1",
             "displayName": "Tundra NPC Completion Token",
             "specific": {
@@ -86764,9 +86956,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1242
+            "slabOrder": 1245
         }),
-        new ItemBase(893, <ItemModel>{
+        new ItemBase(894, <ItemModel>{
             "internalName": "BadgeI2",
             "displayName": "Tundra Skills Completion Token",
             "specific": {
@@ -86860,9 +87052,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1243
+            "slabOrder": 1246
         }),
-        new ItemBase(894, <ItemModel>{
+        new ItemBase(895, <ItemModel>{
             "internalName": "BadgeI3",
             "displayName": "Tundra Misc Completion Token",
             "specific": {
@@ -87056,9 +87248,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1244
+            "slabOrder": 1247
         }),
-        new ItemBase(895, <ItemModel>{
+        new ItemBase(896, <ItemModel>{
             "internalName": "CardPack1",
             "displayName": "Newbie Card Pack",
             "specific": {
@@ -87139,9 +87331,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1724
+            "slabOrder": 1727
         }),
-        new ItemBase(896, <ItemModel>{
+        new ItemBase(897, <ItemModel>{
             "internalName": "CardPack2",
             "displayName": "Ancient Card Pack",
             "specific": {
@@ -87190,9 +87382,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1725
+            "slabOrder": 1728
         }),
-        new ItemBase(897, <ItemModel>{
+        new ItemBase(898, <ItemModel>{
             "internalName": "CardPack3",
             "displayName": "Eternal Card Pack",
             "specific": {
@@ -87289,9 +87481,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1726
+            "slabOrder": 1729
         }),
-        new ItemBase(898, <ItemModel>{
+        new ItemBase(899, <ItemModel>{
             "internalName": "CardPack4",
             "displayName": "Dungeon Card Pack",
             "specific": {
@@ -87374,9 +87566,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1727
+            "slabOrder": 1730
         }),
-        new ItemBase(899, <ItemModel>{
+        new ItemBase(900, <ItemModel>{
             "internalName": "CardPack5",
             "displayName": "Galaxy Card Pack",
             "specific": {
@@ -87457,9 +87649,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1728
+            "slabOrder": 1731
         }),
-        new ItemBase(900, <ItemModel>{
+        new ItemBase(901, <ItemModel>{
             "internalName": "CardPack6",
             "displayName": "Smolderin Card Pack",
             "specific": {
@@ -87572,9 +87764,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1729
+            "slabOrder": 1732
         }),
-        new ItemBase(901, <ItemModel>{
+        new ItemBase(902, <ItemModel>{
             "internalName": "CardPack7",
             "displayName": "Spirit Card Pack",
             "specific": {
@@ -87623,9 +87815,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1730
+            "slabOrder": 1733
         }),
-        new ItemBase(902, <ItemModel>{
+        new ItemBase(903, <ItemModel>{
             "internalName": "DungCredits2",
             "displayName": "Dungeon Credits Flurbo Edition",
             "specific": {
@@ -88058,9 +88250,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1754
+            "slabOrder": 1757
         }),
-        new ItemBase(903, <ItemModel>{
+        new ItemBase(904, <ItemModel>{
             "internalName": "Cash",
             "displayName": "Cash",
             "specific": {
@@ -88093,9 +88285,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1755
+            "slabOrder": 1758
         }),
-        new ItemBase(904, <ItemModel>{
+        new ItemBase(905, <ItemModel>{
             "internalName": "XP",
             "displayName": "Experience",
             "specific": {
@@ -88128,9 +88320,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1756
+            "slabOrder": 1759
         }),
-        new ItemBase(905, <ItemModel>{
+        new ItemBase(906, <ItemModel>{
             "internalName": "XPskill",
             "displayName": "Skill Experience",
             "specific": {
@@ -88146,9 +88338,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1757
+            "slabOrder": 1760
         }),
-        new ItemBase(906, <ItemModel>{
+        new ItemBase(907, <ItemModel>{
             "internalName": "DungEnhancer0",
             "displayName": "Weapon Enhancer",
             "specific": {
@@ -88181,9 +88373,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1758
+            "slabOrder": 1761
         }),
-        new ItemBase(907, <ItemModel>{
+        new ItemBase(908, <ItemModel>{
             "internalName": "DungEnhancer1",
             "displayName": "Armor Enhancer",
             "specific": {
@@ -88216,9 +88408,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1759
+            "slabOrder": 1762
         }),
-        new ItemBase(908, <ItemModel>{
+        new ItemBase(909, <ItemModel>{
             "internalName": "DungEnhancer2",
             "displayName": "Jewelry Enhancer",
             "specific": {
@@ -88251,9 +88443,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1760
+            "slabOrder": 1763
         }),
-        new ItemBase(909, <ItemModel>{
+        new ItemBase(910, <ItemModel>{
             "internalName": "DungRNG0",
             "displayName": "Common RNG Item",
             "specific": {
@@ -88302,9 +88494,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1761
+            "slabOrder": 1764
         }),
-        new ItemBase(910, <ItemModel>{
+        new ItemBase(911, <ItemModel>{
             "internalName": "DungRNG1",
             "displayName": "Uncommon RNG Item",
             "specific": {
@@ -88320,9 +88512,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1762
+            "slabOrder": 1765
         }),
-        new ItemBase(911, <ItemModel>{
+        new ItemBase(912, <ItemModel>{
             "internalName": "DungRNG2",
             "displayName": "Rare RNG Item",
             "specific": {
@@ -88338,9 +88530,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1763
+            "slabOrder": 1766
         }),
-        new ItemBase(912, <ItemModel>{
+        new ItemBase(913, <ItemModel>{
             "internalName": "DungRNG3",
             "displayName": "Epic RNG Item",
             "specific": {
@@ -88356,9 +88548,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1764
+            "slabOrder": 1767
         }),
-        new ItemBase(913, <ItemModel>{
+        new ItemBase(914, <ItemModel>{
             "internalName": "DungRNG4",
             "displayName": "Legendary RNG Item",
             "specific": {
@@ -88374,9 +88566,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1765
+            "slabOrder": 1768
         }),
-        new ItemBase(914, <ItemModel>{
+        new ItemBase(915, <ItemModel>{
             "internalName": "DungeonA1",
             "displayName": "Poisoned Leg",
             "specific": {
@@ -88409,9 +88601,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1766
+            "slabOrder": 1769
         }),
-        new ItemBase(915, <ItemModel>{
+        new ItemBase(916, <ItemModel>{
             "internalName": "DungeonA2",
             "displayName": "Minced Bluebeef",
             "specific": {
@@ -88444,9 +88636,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1767
+            "slabOrder": 1770
         }),
-        new ItemBase(916, <ItemModel>{
+        new ItemBase(917, <ItemModel>{
             "internalName": "DungeonA3",
             "displayName": "Bloated Cyst",
             "specific": {
@@ -88479,9 +88671,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1768
+            "slabOrder": 1771
         }),
-        new ItemBase(917, <ItemModel>{
+        new ItemBase(918, <ItemModel>{
             "internalName": "DungeonA4",
             "displayName": "Floppy Gizard",
             "specific": {
@@ -88514,9 +88706,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1769
+            "slabOrder": 1772
         }),
-        new ItemBase(918, <ItemModel>{
+        new ItemBase(919, <ItemModel>{
             "internalName": "DungeonA5",
             "displayName": "Molted Tail",
             "specific": {
@@ -88549,9 +88741,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1770
+            "slabOrder": 1773
         }),
-        new ItemBase(919, <ItemModel>{
+        new ItemBase(920, <ItemModel>{
             "internalName": "DungeonA6",
             "displayName": "Decomposing Skull",
             "specific": {
@@ -88584,9 +88776,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1771
+            "slabOrder": 1774
         }),
-        new ItemBase(920, <ItemModel>{
+        new ItemBase(921, <ItemModel>{
             "internalName": "DungeonA7",
             "displayName": "Giant Frog Eye",
             "specific": {
@@ -88619,9 +88811,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1772
+            "slabOrder": 1775
         }),
-        new ItemBase(921, <ItemModel>{
+        new ItemBase(922, <ItemModel>{
             "internalName": "DungeonA8",
             "displayName": "Eldritch Ripcage",
             "specific": {
@@ -88654,9 +88846,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1773
+            "slabOrder": 1776
         }),
-        new ItemBase(922, <ItemModel>{
+        new ItemBase(923, <ItemModel>{
             "internalName": "Grasslands1",
             "displayName": "Spore Cap",
             "specific": {
@@ -88723,7 +88915,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 147
         }),
-        new ItemBase(923, <ItemModel>{
+        new ItemBase(924, <ItemModel>{
             "internalName": "Grasslands2",
             "displayName": "Frog Leg",
             "specific": {
@@ -89062,7 +89254,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 148
         }),
-        new ItemBase(924, <ItemModel>{
+        new ItemBase(925, <ItemModel>{
             "internalName": "Grasslands3",
             "displayName": "Bean Slices",
             "specific": {
@@ -89113,7 +89305,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 149
         }),
-        new ItemBase(925, <ItemModel>{
+        new ItemBase(926, <ItemModel>{
             "internalName": "Grasslands4",
             "displayName": "Red Spore Cap",
             "specific": {
@@ -89148,7 +89340,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 150
         }),
-        new ItemBase(926, <ItemModel>{
+        new ItemBase(927, <ItemModel>{
             "internalName": "Jungle1",
             "displayName": "Slime Sludge",
             "specific": {
@@ -89199,7 +89391,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 151
         }),
-        new ItemBase(927, <ItemModel>{
+        new ItemBase(928, <ItemModel>{
             "internalName": "Jungle2",
             "displayName": "Snake Skin",
             "specific": {
@@ -89250,7 +89442,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 152
         }),
-        new ItemBase(928, <ItemModel>{
+        new ItemBase(929, <ItemModel>{
             "internalName": "Jungle3",
             "displayName": "Carrot Cube",
             "specific": {
@@ -89301,7 +89493,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 153
         }),
-        new ItemBase(929, <ItemModel>{
+        new ItemBase(930, <ItemModel>{
             "internalName": "Forest1",
             "displayName": "Glublin Ear",
             "specific": {
@@ -89352,7 +89544,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 154
         }),
-        new ItemBase(930, <ItemModel>{
+        new ItemBase(931, <ItemModel>{
             "internalName": "Forest2",
             "displayName": "Plank",
             "specific": {
@@ -89387,7 +89579,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 155
         }),
-        new ItemBase(931, <ItemModel>{
+        new ItemBase(932, <ItemModel>{
             "internalName": "Forest3",
             "displayName": "Bullfrog Horn",
             "specific": {
@@ -89422,7 +89614,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 156
         }),
-        new ItemBase(932, <ItemModel>{
+        new ItemBase(933, <ItemModel>{
             "internalName": "Sewers1",
             "displayName": "Corn Kernels",
             "specific": {
@@ -89473,7 +89665,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 157
         }),
-        new ItemBase(933, <ItemModel>{
+        new ItemBase(934, <ItemModel>{
             "internalName": "Sewers1b",
             "displayName": "Golden Plop",
             "specific": {
@@ -89540,7 +89732,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 158
         }),
-        new ItemBase(934, <ItemModel>{
+        new ItemBase(935, <ItemModel>{
             "internalName": "Sewers2",
             "displayName": "Rats Tail",
             "specific": {
@@ -89591,7 +89783,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 159
         }),
-        new ItemBase(935, <ItemModel>{
+        new ItemBase(936, <ItemModel>{
             "internalName": "Sewers3",
             "displayName": "Bonemeal",
             "specific": {
@@ -89626,7 +89818,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 160
         }),
-        new ItemBase(936, <ItemModel>{
+        new ItemBase(937, <ItemModel>{
             "internalName": "TreeInterior1",
             "displayName": "Stick",
             "specific": {
@@ -89661,7 +89853,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 161
         }),
-        new ItemBase(937, <ItemModel>{
+        new ItemBase(938, <ItemModel>{
             "internalName": "TreeInterior1b",
             "displayName": "Woodular Circle",
             "specific": {
@@ -89728,7 +89920,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 162
         }),
-        new ItemBase(938, <ItemModel>{
+        new ItemBase(939, <ItemModel>{
             "internalName": "TreeInterior2",
             "displayName": "Acorn",
             "specific": {
@@ -89763,7 +89955,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 163
         }),
-        new ItemBase(939, <ItemModel>{
+        new ItemBase(940, <ItemModel>{
             "internalName": "BabaYagaETC",
             "displayName": "Baba Yaga Baby Eggs",
             "specific": {
@@ -89798,7 +89990,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 269
         }),
-        new ItemBase(940, <ItemModel>{
+        new ItemBase(941, <ItemModel>{
             "internalName": "DesertA1",
             "displayName": "Pocket Sand",
             "specific": {
@@ -89833,7 +90025,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 164
         }),
-        new ItemBase(941, <ItemModel>{
+        new ItemBase(942, <ItemModel>{
             "internalName": "DesertA1b",
             "displayName": "Glass Shard",
             "specific": {
@@ -89884,7 +90076,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 165
         }),
-        new ItemBase(942, <ItemModel>{
+        new ItemBase(943, <ItemModel>{
             "internalName": "DesertA2",
             "displayName": "Megalodon Tooth",
             "specific": {
@@ -89919,7 +90111,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 166
         }),
-        new ItemBase(943, <ItemModel>{
+        new ItemBase(944, <ItemModel>{
             "internalName": "DesertA3",
             "displayName": "Crabby Cakey",
             "specific": {
@@ -89954,7 +90146,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 167
         }),
-        new ItemBase(944, <ItemModel>{
+        new ItemBase(945, <ItemModel>{
             "internalName": "DesertA3b",
             "displayName": "Nuget Cake",
             "specific": {
@@ -90005,7 +90197,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 168
         }),
-        new ItemBase(945, <ItemModel>{
+        new ItemBase(946, <ItemModel>{
             "internalName": "DesertB1",
             "displayName": "Coconotnotto",
             "specific": {
@@ -90040,7 +90232,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 169
         }),
-        new ItemBase(946, <ItemModel>{
+        new ItemBase(947, <ItemModel>{
             "internalName": "DesertB2",
             "displayName": "Furled Flag",
             "specific": {
@@ -90075,7 +90267,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 170
         }),
-        new ItemBase(947, <ItemModel>{
+        new ItemBase(948, <ItemModel>{
             "internalName": "DesertB3",
             "displayName": "Pincer Arm",
             "specific": {
@@ -90110,7 +90302,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 171
         }),
-        new ItemBase(948, <ItemModel>{
+        new ItemBase(949, <ItemModel>{
             "internalName": "DesertB4",
             "displayName": "Potato Remains",
             "specific": {
@@ -90145,7 +90337,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 172
         }),
-        new ItemBase(949, <ItemModel>{
+        new ItemBase(950, <ItemModel>{
             "internalName": "DesertC1",
             "displayName": "High Steaks",
             "specific": {
@@ -90180,7 +90372,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 173
         }),
-        new ItemBase(950, <ItemModel>{
+        new ItemBase(951, <ItemModel>{
             "internalName": "DesertC2",
             "displayName": "Wakka Cherry",
             "specific": {
@@ -90215,7 +90407,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 174
         }),
-        new ItemBase(951, <ItemModel>{
+        new ItemBase(952, <ItemModel>{
             "internalName": "DesertC2b",
             "displayName": "Ghost",
             "specific": {
@@ -90250,7 +90442,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 175
         }),
-        new ItemBase(952, <ItemModel>{
+        new ItemBase(953, <ItemModel>{
             "internalName": "DesertC3",
             "displayName": "Singlecle",
             "specific": {
@@ -90285,7 +90477,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 176
         }),
-        new ItemBase(953, <ItemModel>{
+        new ItemBase(954, <ItemModel>{
             "internalName": "DesertC4",
             "displayName": "Shrapshell",
             "specific": {
@@ -90320,7 +90512,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 177
         }),
-        new ItemBase(954, <ItemModel>{
+        new ItemBase(955, <ItemModel>{
             "internalName": "SnowA1",
             "displayName": "Floof Ploof",
             "specific": {
@@ -90355,7 +90547,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 178
         }),
-        new ItemBase(955, <ItemModel>{
+        new ItemBase(956, <ItemModel>{
             "internalName": "SnowA2",
             "displayName": "Melty Cube",
             "specific": {
@@ -90390,7 +90582,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 179
         }),
-        new ItemBase(956, <ItemModel>{
+        new ItemBase(957, <ItemModel>{
             "internalName": "SnowA2a",
             "displayName": "Yellow Snowflake",
             "specific": {
@@ -90457,7 +90649,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 180
         }),
-        new ItemBase(957, <ItemModel>{
+        new ItemBase(958, <ItemModel>{
             "internalName": "SnowA3",
             "displayName": "Moustache Comb",
             "specific": {
@@ -90492,7 +90684,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 181
         }),
-        new ItemBase(958, <ItemModel>{
+        new ItemBase(959, <ItemModel>{
             "internalName": "SnowA4",
             "displayName": "Ram Wool",
             "specific": {
@@ -90527,7 +90719,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 182
         }),
-        new ItemBase(959, <ItemModel>{
+        new ItemBase(960, <ItemModel>{
             "internalName": "SnowB1",
             "displayName": "Sticky Stick",
             "specific": {
@@ -90562,7 +90754,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 183
         }),
-        new ItemBase(960, <ItemModel>{
+        new ItemBase(961, <ItemModel>{
             "internalName": "SnowB2",
             "displayName": "Mamooth Tusk",
             "specific": {
@@ -90597,7 +90789,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 184
         }),
-        new ItemBase(961, <ItemModel>{
+        new ItemBase(962, <ItemModel>{
             "internalName": "SnowB2a",
             "displayName": "Ice Age 3",
             "specific": {
@@ -90648,7 +90840,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 185
         }),
-        new ItemBase(962, <ItemModel>{
+        new ItemBase(963, <ItemModel>{
             "internalName": "SnowB5",
             "displayName": "Snow Ball",
             "specific": {
@@ -90683,7 +90875,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 186
         }),
-        new ItemBase(963, <ItemModel>{
+        new ItemBase(964, <ItemModel>{
             "internalName": "SnowB3",
             "displayName": "Pen",
             "specific": {
@@ -90718,7 +90910,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 187
         }),
-        new ItemBase(964, <ItemModel>{
+        new ItemBase(965, <ItemModel>{
             "internalName": "SnowB4",
             "displayName": "Cracked Glass",
             "specific": {
@@ -90753,7 +90945,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 188
         }),
-        new ItemBase(965, <ItemModel>{
+        new ItemBase(966, <ItemModel>{
             "internalName": "SnowC1",
             "displayName": "Sippy Straw",
             "specific": {
@@ -90788,7 +90980,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 189
         }),
-        new ItemBase(966, <ItemModel>{
+        new ItemBase(967, <ItemModel>{
             "internalName": "SnowC2",
             "displayName": "Cryosnake Skin",
             "specific": {
@@ -90823,7 +91015,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 190
         }),
-        new ItemBase(967, <ItemModel>{
+        new ItemBase(968, <ItemModel>{
             "internalName": "SnowC3",
             "displayName": "Audio Cord",
             "specific": {
@@ -90858,7 +91050,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 191
         }),
-        new ItemBase(968, <ItemModel>{
+        new ItemBase(969, <ItemModel>{
             "internalName": "SnowC4",
             "displayName": "Contact Lense",
             "specific": {
@@ -90893,7 +91085,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 192
         }),
-        new ItemBase(969, <ItemModel>{
+        new ItemBase(970, <ItemModel>{
             "internalName": "SnowC4a",
             "displayName": "Black Lense",
             "specific": {
@@ -90944,7 +91136,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 193
         }),
-        new ItemBase(970, <ItemModel>{
+        new ItemBase(971, <ItemModel>{
             "internalName": "SnowC5",
             "displayName": "Blood Bone",
             "specific": {
@@ -90979,7 +91171,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 194
         }),
-        new ItemBase(971, <ItemModel>{
+        new ItemBase(972, <ItemModel>{
             "internalName": "GalaxyA1",
             "displayName": "Purple Mush Cap",
             "specific": {
@@ -91014,7 +91206,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 195
         }),
-        new ItemBase(972, <ItemModel>{
+        new ItemBase(973, <ItemModel>{
             "internalName": "GalaxyA2",
             "displayName": "TV Remote",
             "specific": {
@@ -91049,7 +91241,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 196
         }),
-        new ItemBase(973, <ItemModel>{
+        new ItemBase(974, <ItemModel>{
             "internalName": "GalaxyA2b",
             "displayName": "Lost Batteries",
             "specific": {
@@ -91100,7 +91292,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 197
         }),
-        new ItemBase(974, <ItemModel>{
+        new ItemBase(975, <ItemModel>{
             "internalName": "GalaxyA3",
             "displayName": "Half Eaten Donut",
             "specific": {
@@ -91135,7 +91327,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 198
         }),
-        new ItemBase(975, <ItemModel>{
+        new ItemBase(976, <ItemModel>{
             "internalName": "GalaxyA4",
             "displayName": "Genie Lamp",
             "specific": {
@@ -91170,7 +91362,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 199
         }),
-        new ItemBase(976, <ItemModel>{
+        new ItemBase(977, <ItemModel>{
             "internalName": "GalaxyB1",
             "displayName": "Bottle Cap",
             "specific": {
@@ -91205,7 +91397,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 200
         }),
-        new ItemBase(977, <ItemModel>{
+        new ItemBase(978, <ItemModel>{
             "internalName": "GalaxyB2",
             "displayName": "Wurm Tail",
             "specific": {
@@ -91240,7 +91432,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 201
         }),
-        new ItemBase(978, <ItemModel>{
+        new ItemBase(979, <ItemModel>{
             "internalName": "GalaxyB3",
             "displayName": "Tongue Bone",
             "specific": {
@@ -91275,7 +91467,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 202
         }),
-        new ItemBase(979, <ItemModel>{
+        new ItemBase(980, <ItemModel>{
             "internalName": "GalaxyB4",
             "displayName": "Crumpled Wrapper",
             "specific": {
@@ -91310,7 +91502,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 203
         }),
-        new ItemBase(980, <ItemModel>{
+        new ItemBase(981, <ItemModel>{
             "internalName": "GalaxyB5",
             "displayName": "Smol Worm",
             "specific": {
@@ -91345,7 +91537,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 204
         }),
-        new ItemBase(981, <ItemModel>{
+        new ItemBase(982, <ItemModel>{
             "internalName": "GalaxyC1",
             "displayName": "Empty Oyster Shell",
             "specific": {
@@ -91380,7 +91572,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 205
         }),
-        new ItemBase(982, <ItemModel>{
+        new ItemBase(983, <ItemModel>{
             "internalName": "GalaxyC1b",
             "displayName": "Pearler Shell",
             "specific": {
@@ -91431,7 +91623,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 206
         }),
-        new ItemBase(983, <ItemModel>{
+        new ItemBase(984, <ItemModel>{
             "internalName": "GalaxyC2",
             "displayName": "Wriggly Ball",
             "specific": {
@@ -91466,7 +91658,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 207
         }),
-        new ItemBase(984, <ItemModel>{
+        new ItemBase(985, <ItemModel>{
             "internalName": "GalaxyC3",
             "displayName": "Gel Chunk",
             "specific": {
@@ -91501,7 +91693,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 208
         }),
-        new ItemBase(985, <ItemModel>{
+        new ItemBase(986, <ItemModel>{
             "internalName": "GalaxyC4",
             "displayName": "Condensed Zap",
             "specific": {
@@ -91536,7 +91728,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 209
         }),
-        new ItemBase(986, <ItemModel>{
+        new ItemBase(987, <ItemModel>{
             "internalName": "Quest17",
             "displayName": "Amarok Slab",
             "specific": {
@@ -91619,7 +91811,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 271
         }),
-        new ItemBase(987, <ItemModel>{
+        new ItemBase(988, <ItemModel>{
             "internalName": "Quest29",
             "displayName": "Chaotic Amarok Slab",
             "specific": {
@@ -91670,7 +91862,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 272
         }),
-        new ItemBase(988, <ItemModel>{
+        new ItemBase(989, <ItemModel>{
             "internalName": "EfauntDrop1",
             "displayName": "Ripped Tunic",
             "specific": {
@@ -91737,7 +91929,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 273
         }),
-        new ItemBase(989, <ItemModel>{
+        new ItemBase(990, <ItemModel>{
             "internalName": "EfauntDrop2",
             "displayName": "Ribbed Tunic",
             "specific": {
@@ -91788,7 +91980,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 274
         }),
-        new ItemBase(990, <ItemModel>{
+        new ItemBase(991, <ItemModel>{
             "internalName": "Chiz0",
             "displayName": "Chizoar Spike",
             "specific": {
@@ -91855,7 +92047,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 275
         }),
-        new ItemBase(991, <ItemModel>{
+        new ItemBase(992, <ItemModel>{
             "internalName": "Chiz1",
             "displayName": "Chizoar Stalagmite",
             "specific": {
@@ -91906,7 +92098,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 276
         }),
-        new ItemBase(992, <ItemModel>{
+        new ItemBase(993, <ItemModel>{
             "internalName": "TrollPart",
             "displayName": "Troll Scales",
             "specific": {
@@ -91973,7 +92165,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 277
         }),
-        new ItemBase(993, <ItemModel>{
+        new ItemBase(994, <ItemModel>{
             "internalName": "KrukPart",
             "displayName": "Kruk Tooth",
             "specific": {
@@ -92040,7 +92232,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 278
         }),
-        new ItemBase(994, <ItemModel>{
+        new ItemBase(995, <ItemModel>{
             "internalName": "KrukPart2",
             "displayName": "Kruk Cavity Tooth",
             "specific": {
@@ -92091,7 +92283,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 279
         }),
-        new ItemBase(995, <ItemModel>{
+        new ItemBase(996, <ItemModel>{
             "internalName": "EmpPart",
             "displayName": "Emperor Ribbon",
             "specific": {
@@ -92126,7 +92318,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 280
         }),
-        new ItemBase(996, <ItemModel>{
+        new ItemBase(997, <ItemModel>{
             "internalName": "LavaA1",
             "displayName": "Suggma Ashes",
             "specific": {
@@ -92161,7 +92353,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 210
         }),
-        new ItemBase(997, <ItemModel>{
+        new ItemBase(998, <ItemModel>{
             "internalName": "LavaA1b",
             "displayName": "Royal Suggma Urn",
             "specific": {
@@ -92212,7 +92404,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 211
         }),
-        new ItemBase(998, <ItemModel>{
+        new ItemBase(999, <ItemModel>{
             "internalName": "LavaA2",
             "displayName": "Plated Crumbs",
             "specific": {
@@ -92247,7 +92439,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 212
         }),
-        new ItemBase(999, <ItemModel>{
+        new ItemBase(1000, <ItemModel>{
             "internalName": "LavaA3",
             "displayName": "Sundried Glass",
             "specific": {
@@ -92282,7 +92474,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 213
         }),
-        new ItemBase(1000, <ItemModel>{
+        new ItemBase(1001, <ItemModel>{
             "internalName": "LavaA4",
             "displayName": "Cheesy Crumbs",
             "specific": {
@@ -92317,7 +92509,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 214
         }),
-        new ItemBase(1001, <ItemModel>{
+        new ItemBase(1002, <ItemModel>{
             "internalName": "LavaA5",
             "displayName": "Stilt Pole",
             "specific": {
@@ -92352,7 +92544,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 215
         }),
-        new ItemBase(1002, <ItemModel>{
+        new ItemBase(1003, <ItemModel>{
             "internalName": "LavaA5b",
             "displayName": "Hampter",
             "specific": {
@@ -92387,7 +92579,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 216
         }),
-        new ItemBase(1003, <ItemModel>{
+        new ItemBase(1004, <ItemModel>{
             "internalName": "LavaB1",
             "displayName": "Meteorite",
             "specific": {
@@ -92422,7 +92614,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 217
         }),
-        new ItemBase(1004, <ItemModel>{
+        new ItemBase(1005, <ItemModel>{
             "internalName": "LavaB2",
             "displayName": "Shattered Skull",
             "specific": {
@@ -92457,7 +92649,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 218
         }),
-        new ItemBase(1005, <ItemModel>{
+        new ItemBase(1006, <ItemModel>{
             "internalName": "LavaB3",
             "displayName": "Orange Slice",
             "specific": {
@@ -92492,7 +92684,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 219
         }),
-        new ItemBase(1006, <ItemModel>{
+        new ItemBase(1007, <ItemModel>{
             "internalName": "LavaB3b",
             "displayName": "OJ Juice",
             "specific": {
@@ -92527,7 +92719,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 220
         }),
-        new ItemBase(1007, <ItemModel>{
+        new ItemBase(1008, <ItemModel>{
             "internalName": "LavaB4",
             "displayName": "Molten Lamp",
             "specific": {
@@ -92562,7 +92754,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 221
         }),
-        new ItemBase(1008, <ItemModel>{
+        new ItemBase(1009, <ItemModel>{
             "internalName": "LavaB5",
             "displayName": "Spitfire",
             "specific": {
@@ -92597,7 +92789,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 222
         }),
-        new ItemBase(1009, <ItemModel>{
+        new ItemBase(1010, <ItemModel>{
             "internalName": "LavaB6",
             "displayName": "Hard Hat",
             "specific": {
@@ -92632,7 +92824,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 223
         }),
-        new ItemBase(1010, <ItemModel>{
+        new ItemBase(1011, <ItemModel>{
             "internalName": "LavaC1",
             "displayName": "Wormie Slices",
             "specific": {
@@ -92667,7 +92859,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 224
         }),
-        new ItemBase(1011, <ItemModel>{
+        new ItemBase(1012, <ItemModel>{
             "internalName": "LavaC2",
             "displayName": "Mongo Worm Slices",
             "specific": {
@@ -92702,7 +92894,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 225
         }),
-        new ItemBase(1012, <ItemModel>{
+        new ItemBase(1013, <ItemModel>{
             "internalName": "SpiA1",
             "displayName": "Leafy Droplet",
             "specific": {
@@ -92753,7 +92945,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 226
         }),
-        new ItemBase(1013, <ItemModel>{
+        new ItemBase(1014, <ItemModel>{
             "internalName": "SpiA2",
             "displayName": "Rice Cake",
             "specific": {
@@ -92788,7 +92980,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 227
         }),
-        new ItemBase(1014, <ItemModel>{
+        new ItemBase(1015, <ItemModel>{
             "internalName": "SpiA2b",
             "displayName": "Stacked Rice Cake",
             "specific": {
@@ -92855,7 +93047,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 228
         }),
-        new ItemBase(1015, <ItemModel>{
+        new ItemBase(1016, <ItemModel>{
             "internalName": "SpiA3",
             "displayName": "Bamboo",
             "specific": {
@@ -92890,7 +93082,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 229
         }),
-        new ItemBase(1016, <ItemModel>{
+        new ItemBase(1017, <ItemModel>{
             "internalName": "SpiA4",
             "displayName": "Leafy Horn",
             "specific": {
@@ -92925,7 +93117,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 230
         }),
-        new ItemBase(1017, <ItemModel>{
+        new ItemBase(1018, <ItemModel>{
             "internalName": "SpiA5",
             "displayName": "Wooden Aortic Mass",
             "specific": {
@@ -92960,7 +93152,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 231
         }),
-        new ItemBase(1018, <ItemModel>{
+        new ItemBase(1019, <ItemModel>{
             "internalName": "SpiB1",
             "displayName": "Leafy Branch",
             "specific": {
@@ -92995,7 +93187,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 232
         }),
-        new ItemBase(1019, <ItemModel>{
+        new ItemBase(1020, <ItemModel>{
             "internalName": "SpiB2",
             "displayName": "Light Lantern",
             "specific": {
@@ -93030,7 +93222,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 233
         }),
-        new ItemBase(1020, <ItemModel>{
+        new ItemBase(1021, <ItemModel>{
             "internalName": "SpiB2b",
             "displayName": "Dark Lantern",
             "specific": {
@@ -93065,7 +93257,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 234
         }),
-        new ItemBase(1021, <ItemModel>{
+        new ItemBase(1022, <ItemModel>{
             "internalName": "SpiB3",
             "displayName": "Troll Flower",
             "specific": {
@@ -93100,7 +93292,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 235
         }),
-        new ItemBase(1022, <ItemModel>{
+        new ItemBase(1023, <ItemModel>{
             "internalName": "SpiB4",
             "displayName": "Chopped Leek",
             "specific": {
@@ -93135,7 +93327,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 236
         }),
-        new ItemBase(1023, <ItemModel>{
+        new ItemBase(1024, <ItemModel>{
             "internalName": "SpiC1",
             "displayName": "Shattered Ceramic",
             "specific": {
@@ -93170,7 +93362,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 237
         }),
-        new ItemBase(1024, <ItemModel>{
+        new ItemBase(1025, <ItemModel>{
             "internalName": "SpiC2",
             "displayName": "Eviscerated Chunk",
             "specific": {
@@ -93205,7 +93397,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 238
         }),
-        new ItemBase(1025, <ItemModel>{
+        new ItemBase(1026, <ItemModel>{
             "internalName": "SpiD1",
             "displayName": "Royal Yolk",
             "specific": {
@@ -93240,7 +93432,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 239
         }),
-        new ItemBase(1026, <ItemModel>{
+        new ItemBase(1027, <ItemModel>{
             "internalName": "SpiD2",
             "displayName": "Royal Fabric",
             "specific": {
@@ -93275,7 +93467,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 240
         }),
-        new ItemBase(1027, <ItemModel>{
+        new ItemBase(1028, <ItemModel>{
             "internalName": "SpiD3",
             "displayName": "Royal Headpiece",
             "specific": {
@@ -93342,7 +93534,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 241
         }),
-        new ItemBase(1028, <ItemModel>{
+        new ItemBase(1029, <ItemModel>{
             "internalName": "w7A1",
             "displayName": "Equinox Flesh",
             "specific": {
@@ -93377,7 +93569,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 242
         }),
-        new ItemBase(1029, <ItemModel>{
+        new ItemBase(1030, <ItemModel>{
             "internalName": "w7A2",
             "displayName": "Doodlefins",
             "specific": {
@@ -93412,7 +93604,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 243
         }),
-        new ItemBase(1030, <ItemModel>{
+        new ItemBase(1031, <ItemModel>{
             "internalName": "w7A3",
             "displayName": "Earl Tail",
             "specific": {
@@ -93447,7 +93639,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 244
         }),
-        new ItemBase(1031, <ItemModel>{
+        new ItemBase(1032, <ItemModel>{
             "internalName": "w7A4",
             "displayName": "Cracked Shell",
             "specific": {
@@ -93482,7 +93674,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 245
         }),
-        new ItemBase(1032, <ItemModel>{
+        new ItemBase(1033, <ItemModel>{
             "internalName": "w7A5",
             "displayName": "Scaled Fragment",
             "specific": {
@@ -93517,7 +93709,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 246
         }),
-        new ItemBase(1033, <ItemModel>{
+        new ItemBase(1034, <ItemModel>{
             "internalName": "w7A6",
             "displayName": "Clammy Chunk",
             "specific": {
@@ -93552,7 +93744,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 247
         }),
-        new ItemBase(1034, <ItemModel>{
+        new ItemBase(1035, <ItemModel>{
             "internalName": "w7A7",
             "displayName": "Plastic Litter",
             "specific": {
@@ -93587,7 +93779,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 248
         }),
-        new ItemBase(1035, <ItemModel>{
+        new ItemBase(1036, <ItemModel>{
             "internalName": "w7A8",
             "displayName": "Pufferflesh",
             "specific": {
@@ -93622,7 +93814,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 249
         }),
-        new ItemBase(1036, <ItemModel>{
+        new ItemBase(1037, <ItemModel>{
             "internalName": "w7A9",
             "displayName": "Demonflesh",
             "specific": {
@@ -93657,7 +93849,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 250
         }),
-        new ItemBase(1037, <ItemModel>{
+        new ItemBase(1038, <ItemModel>{
             "internalName": "w7A10",
             "displayName": "Fishfork",
             "specific": {
@@ -93692,7 +93884,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 251
         }),
-        new ItemBase(1038, <ItemModel>{
+        new ItemBase(1039, <ItemModel>{
             "internalName": "w7A11",
             "displayName": "Crabclaw",
             "specific": {
@@ -93727,7 +93919,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 252
         }),
-        new ItemBase(1039, <ItemModel>{
+        new ItemBase(1040, <ItemModel>{
             "internalName": "w7A12",
             "displayName": "Guardian Mace",
             "specific": {
@@ -93762,7 +93954,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 253
         }),
-        new ItemBase(1040, <ItemModel>{
+        new ItemBase(1041, <ItemModel>{
             "internalName": "w7B1",
             "displayName": "Eye of Koi",
             "specific": {
@@ -93797,7 +93989,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 254
         }),
-        new ItemBase(1041, <ItemModel>{
+        new ItemBase(1042, <ItemModel>{
             "internalName": "w7B1b",
             "displayName": "Immaculate Eye",
             "specific": {
@@ -93832,7 +94024,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 255
         }),
-        new ItemBase(1042, <ItemModel>{
+        new ItemBase(1043, <ItemModel>{
             "internalName": "w7B2",
             "displayName": "Bubble N Chains",
             "specific": {
@@ -93867,7 +94059,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 256
         }),
-        new ItemBase(1043, <ItemModel>{
+        new ItemBase(1044, <ItemModel>{
             "internalName": "w7B3",
             "displayName": "Pirate Emblem I",
             "specific": {
@@ -93902,7 +94094,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 257
         }),
-        new ItemBase(1044, <ItemModel>{
+        new ItemBase(1045, <ItemModel>{
             "internalName": "w7B4",
             "displayName": "Caviar",
             "specific": {
@@ -93937,7 +94129,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 258
         }),
-        new ItemBase(1045, <ItemModel>{
+        new ItemBase(1046, <ItemModel>{
             "internalName": "w7B5",
             "displayName": "Jelly Cube",
             "specific": {
@@ -93972,7 +94164,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 259
         }),
-        new ItemBase(1046, <ItemModel>{
+        new ItemBase(1047, <ItemModel>{
             "internalName": "w7B6",
             "displayName": "Tuft of Kelp",
             "specific": {
@@ -94007,7 +94199,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 260
         }),
-        new ItemBase(1047, <ItemModel>{
+        new ItemBase(1048, <ItemModel>{
             "internalName": "w7B7",
             "displayName": "Mantacakes",
             "specific": {
@@ -94042,7 +94234,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 261
         }),
-        new ItemBase(1048, <ItemModel>{
+        new ItemBase(1049, <ItemModel>{
             "internalName": "w7B8",
             "displayName": "Glowfish Tail",
             "specific": {
@@ -94077,7 +94269,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 262
         }),
-        new ItemBase(1049, <ItemModel>{
+        new ItemBase(1050, <ItemModel>{
             "internalName": "w7B9",
             "displayName": "Ancient Scales",
             "specific": {
@@ -94112,7 +94304,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 263
         }),
-        new ItemBase(1050, <ItemModel>{
+        new ItemBase(1051, <ItemModel>{
             "internalName": "w7B10",
             "displayName": "Magmaspike",
             "specific": {
@@ -94147,7 +94339,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 264
         }),
-        new ItemBase(1051, <ItemModel>{
+        new ItemBase(1052, <ItemModel>{
             "internalName": "w7B11",
             "displayName": "Pirate Mark II",
             "specific": {
@@ -94182,7 +94374,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 265
         }),
-        new ItemBase(1052, <ItemModel>{
+        new ItemBase(1053, <ItemModel>{
             "internalName": "w7B11b",
             "displayName": "Pirate Anchor",
             "specific": {
@@ -94217,7 +94409,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 266
         }),
-        new ItemBase(1053, <ItemModel>{
+        new ItemBase(1054, <ItemModel>{
             "internalName": "w7B12",
             "displayName": "Pirate Mark III",
             "specific": {
@@ -94252,7 +94444,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 267
         }),
-        new ItemBase(1054, <ItemModel>{
+        new ItemBase(1055, <ItemModel>{
             "internalName": "w7B12b",
             "displayName": "Pirate Ship Figurine",
             "specific": {
@@ -94287,7 +94479,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 268
         }),
-        new ItemBase(1055, <ItemModel>{
+        new ItemBase(1056, <ItemModel>{
             "internalName": "GemP35",
             "displayName": "Hyper Obol Stack Square Edition",
             "specific": {
@@ -94331,7 +94523,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1056, <ItemModel>{
+        new ItemBase(1057, <ItemModel>{
             "internalName": "ObolHyper0",
             "displayName": "Hyper Obol of Lucky Rolls",
             "specific": {
@@ -94398,9 +94590,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1492
+            "slabOrder": 1495
         }),
-        new ItemBase(1057, <ItemModel>{
+        new ItemBase(1058, <ItemModel>{
             "internalName": "ObolHyper1",
             "displayName": "Hyper Obol of Stragiwisluk",
             "specific": {
@@ -94448,9 +94640,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1493
+            "slabOrder": 1496
         }),
-        new ItemBase(1058, <ItemModel>{
+        new ItemBase(1059, <ItemModel>{
             "internalName": "ObolHyper2",
             "displayName": "Hyper Obol of Supa Damagio",
             "specific": {
@@ -94498,9 +94690,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1494
+            "slabOrder": 1497
         }),
-        new ItemBase(1059, <ItemModel>{
+        new ItemBase(1060, <ItemModel>{
             "internalName": "ObolHyper3",
             "displayName": "Hyper Obol of Destruction",
             "specific": {
@@ -94548,9 +94740,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1495
+            "slabOrder": 1498
         }),
-        new ItemBase(1060, <ItemModel>{
+        new ItemBase(1061, <ItemModel>{
             "internalName": "ObolHyperB0",
             "displayName": "Hyper Obol of Rare Drops",
             "specific": {
@@ -94598,9 +94790,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1496
+            "slabOrder": 1499
         }),
-        new ItemBase(1061, <ItemModel>{
+        new ItemBase(1062, <ItemModel>{
             "internalName": "ObolHyperB1",
             "displayName": "Hyper Obol of All Statisticals",
             "specific": {
@@ -94648,9 +94840,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1497
+            "slabOrder": 1500
         }),
-        new ItemBase(1062, <ItemModel>{
+        new ItemBase(1063, <ItemModel>{
             "internalName": "ObolHyperB2",
             "displayName": "Hyper Obol of Mega Damagio",
             "specific": {
@@ -94698,9 +94890,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1498
+            "slabOrder": 1501
         }),
-        new ItemBase(1063, <ItemModel>{
+        new ItemBase(1064, <ItemModel>{
             "internalName": "ObolHyperB3",
             "displayName": "Hyper Obol of Decimation",
             "specific": {
@@ -94748,9 +94940,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1499
+            "slabOrder": 1502
         }),
-        new ItemBase(1064, <ItemModel>{
+        new ItemBase(1065, <ItemModel>{
             "internalName": "ObolBronze0",
             "displayName": "Bronze STR Obol",
             "specific": {
@@ -94990,9 +95182,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1391
+            "slabOrder": 1394
         }),
-        new ItemBase(1065, <ItemModel>{
+        new ItemBase(1066, <ItemModel>{
             "internalName": "ObolSilver0",
             "displayName": "Silver STR Obol",
             "specific": {
@@ -95216,9 +95408,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1392
+            "slabOrder": 1395
         }),
-        new ItemBase(1066, <ItemModel>{
+        new ItemBase(1067, <ItemModel>{
             "internalName": "ObolGold0",
             "displayName": "Gold STR Obol",
             "specific": {
@@ -95314,9 +95506,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1393
+            "slabOrder": 1396
         }),
-        new ItemBase(1067, <ItemModel>{
+        new ItemBase(1068, <ItemModel>{
             "internalName": "ObolPlatinum0",
             "displayName": "Platinum STR Obol",
             "specific": {
@@ -95380,9 +95572,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1394
+            "slabOrder": 1397
         }),
-        new ItemBase(1068, <ItemModel>{
+        new ItemBase(1069, <ItemModel>{
             "internalName": "ObolPink0",
             "displayName": "Dementia STR Obol",
             "specific": {
@@ -95446,9 +95638,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1395
+            "slabOrder": 1398
         }),
-        new ItemBase(1069, <ItemModel>{
+        new ItemBase(1070, <ItemModel>{
             "internalName": "ObolBronze1",
             "displayName": "Bronze AGI Obol",
             "specific": {
@@ -95672,9 +95864,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1396
+            "slabOrder": 1399
         }),
-        new ItemBase(1070, <ItemModel>{
+        new ItemBase(1071, <ItemModel>{
             "internalName": "ObolSilver1",
             "displayName": "Silver AGI Obol",
             "specific": {
@@ -95882,9 +96074,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1397
+            "slabOrder": 1400
         }),
-        new ItemBase(1071, <ItemModel>{
+        new ItemBase(1072, <ItemModel>{
             "internalName": "ObolGold1",
             "displayName": "Gold AGI Obol",
             "specific": {
@@ -95980,9 +96172,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1398
+            "slabOrder": 1401
         }),
-        new ItemBase(1072, <ItemModel>{
+        new ItemBase(1073, <ItemModel>{
             "internalName": "ObolPlatinum1",
             "displayName": "Platinum AGI Obol",
             "specific": {
@@ -96046,9 +96238,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1399
+            "slabOrder": 1402
         }),
-        new ItemBase(1073, <ItemModel>{
+        new ItemBase(1074, <ItemModel>{
             "internalName": "ObolPink1",
             "displayName": "Dementia AGI Obol",
             "specific": {
@@ -96112,9 +96304,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1400
+            "slabOrder": 1403
         }),
-        new ItemBase(1074, <ItemModel>{
+        new ItemBase(1075, <ItemModel>{
             "internalName": "ObolBronze2",
             "displayName": "Bronze WIS Obol",
             "specific": {
@@ -96386,9 +96578,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1401
+            "slabOrder": 1404
         }),
-        new ItemBase(1075, <ItemModel>{
+        new ItemBase(1076, <ItemModel>{
             "internalName": "ObolSilver2",
             "displayName": "Silver WIS Obol",
             "specific": {
@@ -96628,9 +96820,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1402
+            "slabOrder": 1405
         }),
-        new ItemBase(1076, <ItemModel>{
+        new ItemBase(1077, <ItemModel>{
             "internalName": "ObolGold2",
             "displayName": "Gold WIS Obol",
             "specific": {
@@ -96726,9 +96918,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1403
+            "slabOrder": 1406
         }),
-        new ItemBase(1077, <ItemModel>{
+        new ItemBase(1078, <ItemModel>{
             "internalName": "ObolPlatinum2",
             "displayName": "Platinum WIS Obol",
             "specific": {
@@ -96792,9 +96984,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1404
+            "slabOrder": 1407
         }),
-        new ItemBase(1078, <ItemModel>{
+        new ItemBase(1079, <ItemModel>{
             "internalName": "ObolPink2",
             "displayName": "Dementia WIS Obol",
             "specific": {
@@ -96858,9 +97050,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1405
+            "slabOrder": 1408
         }),
-        new ItemBase(1079, <ItemModel>{
+        new ItemBase(1080, <ItemModel>{
             "internalName": "ObolBronze3",
             "displayName": "Bronze LUK Obol",
             "specific": {
@@ -97308,9 +97500,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1406
+            "slabOrder": 1409
         }),
-        new ItemBase(1080, <ItemModel>{
+        new ItemBase(1081, <ItemModel>{
             "internalName": "ObolSilver3",
             "displayName": "Silver LUK Obol",
             "specific": {
@@ -97534,9 +97726,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1407
+            "slabOrder": 1410
         }),
-        new ItemBase(1081, <ItemModel>{
+        new ItemBase(1082, <ItemModel>{
             "internalName": "ObolGold3",
             "displayName": "Gold LUK Obol",
             "specific": {
@@ -98432,9 +98624,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1408
+            "slabOrder": 1411
         }),
-        new ItemBase(1082, <ItemModel>{
+        new ItemBase(1083, <ItemModel>{
             "internalName": "ObolPlatinum3",
             "displayName": "Platinum LUK Obol",
             "specific": {
@@ -98498,9 +98690,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1409
+            "slabOrder": 1412
         }),
-        new ItemBase(1083, <ItemModel>{
+        new ItemBase(1084, <ItemModel>{
             "internalName": "ObolPink3",
             "displayName": "Dementia LUK Obol",
             "specific": {
@@ -98564,9 +98756,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1410
+            "slabOrder": 1413
         }),
-        new ItemBase(1084, <ItemModel>{
+        new ItemBase(1085, <ItemModel>{
             "internalName": "ObolBronzeDamage",
             "displayName": "Bronze Obol of Puny Damage",
             "specific": {
@@ -98646,9 +98838,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1411
+            "slabOrder": 1414
         }),
-        new ItemBase(1085, <ItemModel>{
+        new ItemBase(1086, <ItemModel>{
             "internalName": "ObolSilverDamage",
             "displayName": "Silver Obol of Little Damage",
             "specific": {
@@ -99816,9 +100008,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1412
+            "slabOrder": 1415
         }),
-        new ItemBase(1086, <ItemModel>{
+        new ItemBase(1087, <ItemModel>{
             "internalName": "ObolGoldDamage",
             "displayName": "Golden Obol of Big Boy Damage",
             "specific": {
@@ -99898,9 +100090,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1413
+            "slabOrder": 1416
         }),
-        new ItemBase(1087, <ItemModel>{
+        new ItemBase(1088, <ItemModel>{
             "internalName": "ObolPlatinumDamage",
             "displayName": "Platinum Obol of Lethal Damage",
             "specific": {
@@ -99964,9 +100156,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1414
+            "slabOrder": 1417
         }),
-        new ItemBase(1088, <ItemModel>{
+        new ItemBase(1089, <ItemModel>{
             "internalName": "ObolPinkDamage",
             "displayName": "Dementia Obol of Infinite Damage",
             "specific": {
@@ -100030,9 +100222,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1415
+            "slabOrder": 1418
         }),
-        new ItemBase(1089, <ItemModel>{
+        new ItemBase(1090, <ItemModel>{
             "internalName": "ObolPlatinumSpeed",
             "displayName": "Platinum Obol of Blinding Speed",
             "specific": {
@@ -100065,7 +100257,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1090, <ItemModel>{
+        new ItemBase(1091, <ItemModel>{
             "internalName": "ObolSilverMoney",
             "displayName": "Silver Obol of Pocket Change",
             "specific": {
@@ -101185,9 +101377,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1416
+            "slabOrder": 1419
         }),
-        new ItemBase(1091, <ItemModel>{
+        new ItemBase(1092, <ItemModel>{
             "internalName": "ObolGoldMoney",
             "displayName": "Golden Obol of Plentiful Riches",
             "specific": {
@@ -101267,9 +101459,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1417
+            "slabOrder": 1420
         }),
-        new ItemBase(1092, <ItemModel>{
+        new ItemBase(1093, <ItemModel>{
             "internalName": "ObolBronzeMining",
             "displayName": "Bronze Obol of Small Swings",
             "specific": {
@@ -101317,9 +101509,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1418
+            "slabOrder": 1421
         }),
-        new ItemBase(1093, <ItemModel>{
+        new ItemBase(1094, <ItemModel>{
             "internalName": "ObolSilverMining",
             "displayName": "Silver Obol of Moderate Mining",
             "specific": {
@@ -101399,9 +101591,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1419
+            "slabOrder": 1422
         }),
-        new ItemBase(1094, <ItemModel>{
+        new ItemBase(1095, <ItemModel>{
             "internalName": "ObolGoldMining",
             "displayName": "Golden Obol of Diligent Digging",
             "specific": {
@@ -101481,9 +101673,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1420
+            "slabOrder": 1423
         }),
-        new ItemBase(1095, <ItemModel>{
+        new ItemBase(1096, <ItemModel>{
             "internalName": "ObolPlatinumMining",
             "displayName": "Platinum Obol of Dwarven Delving",
             "specific": {
@@ -101547,9 +101739,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1421
+            "slabOrder": 1424
         }),
-        new ItemBase(1096, <ItemModel>{
+        new ItemBase(1097, <ItemModel>{
             "internalName": "ObolPinkMining",
             "displayName": "Dementia Obol of Magisterial Metals",
             "specific": {
@@ -101613,9 +101805,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1422
+            "slabOrder": 1425
         }),
-        new ItemBase(1097, <ItemModel>{
+        new ItemBase(1098, <ItemModel>{
             "internalName": "ObolBronzeChoppin",
             "displayName": "Bronze Obol of Chippin Chops",
             "specific": {
@@ -101663,9 +101855,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1423
+            "slabOrder": 1426
         }),
-        new ItemBase(1098, <ItemModel>{
+        new ItemBase(1099, <ItemModel>{
             "internalName": "ObolSilverChoppin",
             "displayName": "Silver Obol of Big Bark",
             "specific": {
@@ -101745,9 +101937,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1424
+            "slabOrder": 1427
         }),
-        new ItemBase(1099, <ItemModel>{
+        new ItemBase(1100, <ItemModel>{
             "internalName": "ObolGoldChoppin",
             "displayName": "Golden Obol of Huge Hackin",
             "specific": {
@@ -101827,9 +102019,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1425
+            "slabOrder": 1428
         }),
-        new ItemBase(1100, <ItemModel>{
+        new ItemBase(1101, <ItemModel>{
             "internalName": "ObolPlatinumChoppin",
             "displayName": "Platinum Obol of Lumby Loggo",
             "specific": {
@@ -101893,9 +102085,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1426
+            "slabOrder": 1429
         }),
-        new ItemBase(1101, <ItemModel>{
+        new ItemBase(1102, <ItemModel>{
             "internalName": "ObolPinkChoppin",
             "displayName": "Dementia Obol of WOWOWOWWO",
             "specific": {
@@ -101943,9 +102135,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1427
+            "slabOrder": 1430
         }),
-        new ItemBase(1102, <ItemModel>{
+        new ItemBase(1103, <ItemModel>{
             "internalName": "ObolBronzeFishing",
             "displayName": "Bronze Obol of Finite Fish",
             "specific": {
@@ -101993,9 +102185,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1428
+            "slabOrder": 1431
         }),
-        new ItemBase(1103, <ItemModel>{
+        new ItemBase(1104, <ItemModel>{
             "internalName": "ObolSilverFishing",
             "displayName": "Silver Obol of Puny Pikes",
             "specific": {
@@ -102075,9 +102267,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1429
+            "slabOrder": 1432
         }),
-        new ItemBase(1104, <ItemModel>{
+        new ItemBase(1105, <ItemModel>{
             "internalName": "ObolGoldFishing",
             "displayName": "Golden Obol of Crazy Carp",
             "specific": {
@@ -102157,9 +102349,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1430
+            "slabOrder": 1433
         }),
-        new ItemBase(1105, <ItemModel>{
+        new ItemBase(1106, <ItemModel>{
             "internalName": "ObolPlatinumFishing",
             "displayName": "Platinum Obol of Tremendous Trout",
             "specific": {
@@ -102223,9 +102415,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1431
+            "slabOrder": 1434
         }),
-        new ItemBase(1106, <ItemModel>{
+        new ItemBase(1107, <ItemModel>{
             "internalName": "ObolPinkFishing",
             "displayName": "Dementia Obol of Monument Marlins",
             "specific": {
@@ -102289,9 +102481,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1432
+            "slabOrder": 1435
         }),
-        new ItemBase(1107, <ItemModel>{
+        new ItemBase(1108, <ItemModel>{
             "internalName": "ObolBronzeCatching",
             "displayName": "Bronze Obol of Few Flies",
             "specific": {
@@ -102339,9 +102531,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1433
+            "slabOrder": 1436
         }),
-        new ItemBase(1108, <ItemModel>{
+        new ItemBase(1109, <ItemModel>{
             "internalName": "ObolSilverCatching",
             "displayName": "Silver Obol of Big Bugs",
             "specific": {
@@ -102421,9 +102613,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1434
+            "slabOrder": 1437
         }),
-        new ItemBase(1109, <ItemModel>{
+        new ItemBase(1110, <ItemModel>{
             "internalName": "ObolGoldCatching",
             "displayName": "Golden Obol of Insane Insects",
             "specific": {
@@ -102503,9 +102695,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1435
+            "slabOrder": 1438
         }),
-        new ItemBase(1110, <ItemModel>{
+        new ItemBase(1111, <ItemModel>{
             "internalName": "ObolPlatinumCatching",
             "displayName": "Platinum Obol of Ample Anthropods",
             "specific": {
@@ -102569,9 +102761,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1436
+            "slabOrder": 1439
         }),
-        new ItemBase(1111, <ItemModel>{
+        new ItemBase(1112, <ItemModel>{
             "internalName": "ObolPinkCatching",
             "displayName": "Dementia Obol of Colossal Crawlies",
             "specific": {
@@ -102635,9 +102827,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1437
+            "slabOrder": 1440
         }),
-        new ItemBase(1112, <ItemModel>{
+        new ItemBase(1113, <ItemModel>{
             "internalName": "ObolSilverLuck",
             "displayName": "Silver Obol of Double Sixes",
             "specific": {
@@ -103485,9 +103677,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1438
+            "slabOrder": 1441
         }),
-        new ItemBase(1113, <ItemModel>{
+        new ItemBase(1114, <ItemModel>{
             "internalName": "ObolGoldLuck",
             "displayName": "Golden Obol of Triple Sixes",
             "specific": {
@@ -103567,9 +103759,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1439
+            "slabOrder": 1442
         }),
-        new ItemBase(1114, <ItemModel>{
+        new ItemBase(1115, <ItemModel>{
             "internalName": "ObolPlatinumLuck",
             "displayName": "Platinum Obol of Yahtzee Sixes",
             "specific": {
@@ -103633,9 +103825,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1440
+            "slabOrder": 1443
         }),
-        new ItemBase(1115, <ItemModel>{
+        new ItemBase(1116, <ItemModel>{
             "internalName": "ObolPinkLuck",
             "displayName": "Dementia Obol of Infinisixes",
             "specific": {
@@ -103699,9 +103891,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1441
+            "slabOrder": 1444
         }),
-        new ItemBase(1116, <ItemModel>{
+        new ItemBase(1117, <ItemModel>{
             "internalName": "ObolBronzePop",
             "displayName": "Bronze Obol of Pop",
             "specific": {
@@ -103749,9 +103941,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1442
+            "slabOrder": 1445
         }),
-        new ItemBase(1117, <ItemModel>{
+        new ItemBase(1118, <ItemModel>{
             "internalName": "ObolSilverPop",
             "displayName": "Silver Obol of Pop Pop",
             "specific": {
@@ -103799,9 +103991,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1443
+            "slabOrder": 1446
         }),
-        new ItemBase(1118, <ItemModel>{
+        new ItemBase(1119, <ItemModel>{
             "internalName": "ObolGoldPop",
             "displayName": "Golden Obol of Poppity Pop",
             "specific": {
@@ -103865,9 +104057,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1444
+            "slabOrder": 1447
         }),
-        new ItemBase(1119, <ItemModel>{
+        new ItemBase(1120, <ItemModel>{
             "internalName": "ObolPlatinumPop",
             "displayName": "Platinum Obol of Poppity Poppy",
             "specific": {
@@ -103931,9 +104123,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1445
+            "slabOrder": 1448
         }),
-        new ItemBase(1120, <ItemModel>{
+        new ItemBase(1121, <ItemModel>{
             "internalName": "ObolPinkPop",
             "displayName": "Dementia Obol of Pop Pop Pop Pop",
             "specific": {
@@ -103997,9 +104189,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1446
+            "slabOrder": 1449
         }),
-        new ItemBase(1121, <ItemModel>{
+        new ItemBase(1122, <ItemModel>{
             "internalName": "ObolBronzeKill",
             "displayName": "Bronze Obol of Multikill",
             "specific": {
@@ -104575,9 +104767,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1447
+            "slabOrder": 1450
         }),
-        new ItemBase(1122, <ItemModel>{
+        new ItemBase(1123, <ItemModel>{
             "internalName": "ObolSilverKill",
             "displayName": "Silver Obol of Megakill",
             "specific": {
@@ -104625,9 +104817,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1448
+            "slabOrder": 1451
         }),
-        new ItemBase(1123, <ItemModel>{
+        new ItemBase(1124, <ItemModel>{
             "internalName": "ObolGoldKill",
             "displayName": "Golden Obol of Ultrakill",
             "specific": {
@@ -104707,9 +104899,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1449
+            "slabOrder": 1452
         }),
-        new ItemBase(1124, <ItemModel>{
+        new ItemBase(1125, <ItemModel>{
             "internalName": "ObolPlatinumKill",
             "displayName": "Platinum Obol of Killimanjaro",
             "specific": {
@@ -104773,9 +104965,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1450
+            "slabOrder": 1453
         }),
-        new ItemBase(1125, <ItemModel>{
+        new ItemBase(1126, <ItemModel>{
             "internalName": "ObolPinkKill",
             "displayName": "Dementia Obol of Killionaire",
             "specific": {
@@ -104839,9 +105031,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1451
+            "slabOrder": 1454
         }),
-        new ItemBase(1126, <ItemModel>{
+        new ItemBase(1127, <ItemModel>{
             "internalName": "ObolBronzeEXP",
             "displayName": "Bronze Obol of Experience",
             "specific": {
@@ -105945,9 +106137,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1452
+            "slabOrder": 1455
         }),
-        new ItemBase(1127, <ItemModel>{
+        new ItemBase(1128, <ItemModel>{
             "internalName": "ObolSilverEXP",
             "displayName": "Silver Obol of Experience",
             "specific": {
@@ -106027,9 +106219,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1453
+            "slabOrder": 1456
         }),
-        new ItemBase(1128, <ItemModel>{
+        new ItemBase(1129, <ItemModel>{
             "internalName": "ObolGoldEXP",
             "displayName": "Golden Obol of Experience",
             "specific": {
@@ -106109,9 +106301,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1454
+            "slabOrder": 1457
         }),
-        new ItemBase(1129, <ItemModel>{
+        new ItemBase(1130, <ItemModel>{
             "internalName": "ObolPlatinumEXP",
             "displayName": "Platinum Obol of Experience",
             "specific": {
@@ -106175,9 +106367,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1455
+            "slabOrder": 1458
         }),
-        new ItemBase(1130, <ItemModel>{
+        new ItemBase(1131, <ItemModel>{
             "internalName": "ObolPinkEXP",
             "displayName": "Dementia Obol of Experience",
             "specific": {
@@ -106241,9 +106433,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1456
+            "slabOrder": 1459
         }),
-        new ItemBase(1131, <ItemModel>{
+        new ItemBase(1132, <ItemModel>{
             "internalName": "ObolBronzeCard",
             "displayName": "Bronze Obol of Cards",
             "specific": {
@@ -106291,9 +106483,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1457
+            "slabOrder": 1460
         }),
-        new ItemBase(1132, <ItemModel>{
+        new ItemBase(1133, <ItemModel>{
             "internalName": "ObolSilverCard",
             "displayName": "Silver Obol of Cards",
             "specific": {
@@ -106373,9 +106565,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1458
+            "slabOrder": 1461
         }),
-        new ItemBase(1133, <ItemModel>{
+        new ItemBase(1134, <ItemModel>{
             "internalName": "ObolGoldCard",
             "displayName": "Golden Obol of Cards",
             "specific": {
@@ -106471,9 +106663,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1459
+            "slabOrder": 1462
         }),
-        new ItemBase(1134, <ItemModel>{
+        new ItemBase(1135, <ItemModel>{
             "internalName": "ObolPlatinumCard",
             "displayName": "Platinum Obol of Cards",
             "specific": {
@@ -106537,9 +106729,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1460
+            "slabOrder": 1463
         }),
-        new ItemBase(1135, <ItemModel>{
+        new ItemBase(1136, <ItemModel>{
             "internalName": "ObolPinkCard",
             "displayName": "Dementia Obol of Cards",
             "specific": {
@@ -106603,9 +106795,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1461
+            "slabOrder": 1464
         }),
-        new ItemBase(1136, <ItemModel>{
+        new ItemBase(1137, <ItemModel>{
             "internalName": "ObolBronzeDef",
             "displayName": "Bronze Obol of Defence",
             "specific": {
@@ -107453,9 +107645,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1462
+            "slabOrder": 1465
         }),
-        new ItemBase(1137, <ItemModel>{
+        new ItemBase(1138, <ItemModel>{
             "internalName": "ObolSilverDef",
             "displayName": "Silver Obol of Defence",
             "specific": {
@@ -107519,9 +107711,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1463
+            "slabOrder": 1466
         }),
-        new ItemBase(1138, <ItemModel>{
+        new ItemBase(1139, <ItemModel>{
             "internalName": "ObolGoldDef",
             "displayName": "Golden Obol of Defence",
             "specific": {
@@ -107601,9 +107793,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1464
+            "slabOrder": 1467
         }),
-        new ItemBase(1139, <ItemModel>{
+        new ItemBase(1140, <ItemModel>{
             "internalName": "ObolPlatinumDef",
             "displayName": "Platinum Obol of Defense with an S",
             "specific": {
@@ -107667,9 +107859,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1465
+            "slabOrder": 1468
         }),
-        new ItemBase(1140, <ItemModel>{
+        new ItemBase(1141, <ItemModel>{
             "internalName": "ObolPinkDef",
             "displayName": "Dementia Obol of Defence",
             "specific": {
@@ -107733,9 +107925,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1466
+            "slabOrder": 1469
         }),
-        new ItemBase(1141, <ItemModel>{
+        new ItemBase(1142, <ItemModel>{
             "internalName": "ObolBronzeTrapping",
             "displayName": "Bronze Obol of Trapping",
             "specific": {
@@ -107927,9 +108119,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1467
+            "slabOrder": 1470
         }),
-        new ItemBase(1142, <ItemModel>{
+        new ItemBase(1143, <ItemModel>{
             "internalName": "ObolSilverTrapping",
             "displayName": "Silver Obol of Trapping",
             "specific": {
@@ -108009,9 +108201,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1468
+            "slabOrder": 1471
         }),
-        new ItemBase(1143, <ItemModel>{
+        new ItemBase(1144, <ItemModel>{
             "internalName": "ObolGoldTrapping",
             "displayName": "Golden Obol of Trapping",
             "specific": {
@@ -108075,9 +108267,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1469
+            "slabOrder": 1472
         }),
-        new ItemBase(1144, <ItemModel>{
+        new ItemBase(1145, <ItemModel>{
             "internalName": "ObolPlatinumTrapping",
             "displayName": "Platinum Obol of Trapping",
             "specific": {
@@ -108125,9 +108317,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1470
+            "slabOrder": 1473
         }),
-        new ItemBase(1145, <ItemModel>{
+        new ItemBase(1146, <ItemModel>{
             "internalName": "ObolPinkTrapping",
             "displayName": "Dementia Obol of Trapping",
             "specific": {
@@ -108175,9 +108367,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1471
+            "slabOrder": 1474
         }),
-        new ItemBase(1146, <ItemModel>{
+        new ItemBase(1147, <ItemModel>{
             "internalName": "ObolBronzeCons",
             "displayName": "Bronze Obol of Construction",
             "specific": {
@@ -108401,9 +108593,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1472
+            "slabOrder": 1475
         }),
-        new ItemBase(1147, <ItemModel>{
+        new ItemBase(1148, <ItemModel>{
             "internalName": "ObolSilverCons",
             "displayName": "Silver Obol of Construction",
             "specific": {
@@ -108483,9 +108675,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1473
+            "slabOrder": 1476
         }),
-        new ItemBase(1148, <ItemModel>{
+        new ItemBase(1149, <ItemModel>{
             "internalName": "ObolGoldCons",
             "displayName": "Golden Obol of Construction",
             "specific": {
@@ -108549,9 +108741,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1474
+            "slabOrder": 1477
         }),
-        new ItemBase(1149, <ItemModel>{
+        new ItemBase(1150, <ItemModel>{
             "internalName": "ObolPlatinumCons",
             "displayName": "Platinum Obol of Construction",
             "specific": {
@@ -108599,9 +108791,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1475
+            "slabOrder": 1478
         }),
-        new ItemBase(1150, <ItemModel>{
+        new ItemBase(1151, <ItemModel>{
             "internalName": "ObolPinkCons",
             "displayName": "Dementia Obol of Construction",
             "specific": {
@@ -108649,9 +108841,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1476
+            "slabOrder": 1479
         }),
-        new ItemBase(1151, <ItemModel>{
+        new ItemBase(1152, <ItemModel>{
             "internalName": "ObolBronzeWorship",
             "displayName": "Bronze Obol of Worship",
             "specific": {
@@ -108811,9 +109003,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1477
+            "slabOrder": 1480
         }),
-        new ItemBase(1152, <ItemModel>{
+        new ItemBase(1153, <ItemModel>{
             "internalName": "ObolSilverWorship",
             "displayName": "Silver Obol of Worship",
             "specific": {
@@ -108893,9 +109085,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1478
+            "slabOrder": 1481
         }),
-        new ItemBase(1153, <ItemModel>{
+        new ItemBase(1154, <ItemModel>{
             "internalName": "ObolGoldWorship",
             "displayName": "Golden Obol of Worship",
             "specific": {
@@ -108959,9 +109151,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1479
+            "slabOrder": 1482
         }),
-        new ItemBase(1154, <ItemModel>{
+        new ItemBase(1155, <ItemModel>{
             "internalName": "ObolPlatinumWorship",
             "displayName": "Platinum Obol of Worship",
             "specific": {
@@ -109009,9 +109201,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1480
+            "slabOrder": 1483
         }),
-        new ItemBase(1155, <ItemModel>{
+        new ItemBase(1156, <ItemModel>{
             "internalName": "ObolPinkWorship",
             "displayName": "Dementia Obol of Worship",
             "specific": {
@@ -109059,9 +109251,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1481
+            "slabOrder": 1484
         }),
-        new ItemBase(1156, <ItemModel>{
+        new ItemBase(1157, <ItemModel>{
             "internalName": "ObolAmarokA",
             "displayName": "Granite Obol of Amarok's Stare",
             "specific": {
@@ -109157,9 +109349,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1483
+            "slabOrder": 1486
         }),
-        new ItemBase(1157, <ItemModel>{
+        new ItemBase(1158, <ItemModel>{
             "internalName": "ObolEfauntA",
             "displayName": "Skeletal Obol of Efaunt's Gaze",
             "specific": {
@@ -109255,9 +109447,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1484
+            "slabOrder": 1487
         }),
-        new ItemBase(1158, <ItemModel>{
+        new ItemBase(1159, <ItemModel>{
             "internalName": "ObolChizoarA",
             "displayName": "Frozen Obol of Chizoar's Rage",
             "specific": {
@@ -109353,9 +109545,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1487
+            "slabOrder": 1490
         }),
-        new ItemBase(1159, <ItemModel>{
+        new ItemBase(1160, <ItemModel>{
             "internalName": "ObolSlush",
             "displayName": "Slushy Obol of Much Dilapidation",
             "specific": {
@@ -109419,9 +109611,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1486
+            "slabOrder": 1489
         }),
-        new ItemBase(1160, <ItemModel>{
+        new ItemBase(1161, <ItemModel>{
             "internalName": "ObolLava",
             "displayName": "Magma Obol of Big Time Domeo",
             "specific": {
@@ -109469,9 +109661,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1489
+            "slabOrder": 1492
         }),
-        new ItemBase(1161, <ItemModel>{
+        new ItemBase(1162, <ItemModel>{
             "internalName": "ObolTroll",
             "displayName": "Jagged Obol of Massive Trolling",
             "specific": {
@@ -109567,9 +109759,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1488
+            "slabOrder": 1491
         }),
-        new ItemBase(1162, <ItemModel>{
+        new ItemBase(1163, <ItemModel>{
             "internalName": "ObolFrog",
             "displayName": "Grumpy Obol of the Grandfrogger",
             "specific": {
@@ -109617,9 +109809,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1482
+            "slabOrder": 1485
         }),
-        new ItemBase(1163, <ItemModel>{
+        new ItemBase(1164, <ItemModel>{
             "internalName": "ObolKnight",
             "displayName": "Vigilant Obol of Ice Guard",
             "specific": {
@@ -109667,9 +109859,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1485
+            "slabOrder": 1488
         }),
-        new ItemBase(1164, <ItemModel>{
+        new ItemBase(1165, <ItemModel>{
             "internalName": "ObolKruk",
             "displayName": "Molten Obol of Dead Divine",
             "specific": {
@@ -109749,9 +109941,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1490
+            "slabOrder": 1493
         }),
-        new ItemBase(1165, <ItemModel>{
+        new ItemBase(1166, <ItemModel>{
             "internalName": "ObolEmp",
             "displayName": "Gilded Obol of the Emperor",
             "specific": {
@@ -109799,9 +109991,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1491
+            "slabOrder": 1494
         }),
-        new ItemBase(1166, <ItemModel>{
+        new ItemBase(1167, <ItemModel>{
             "internalName": "MaxCapBagT2",
             "displayName": "Miniature Mining Pouch",
             "specific": {
@@ -109835,9 +110027,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1295
+            "slabOrder": 1298
         }),
-        new ItemBase(1167, <ItemModel>{
+        new ItemBase(1168, <ItemModel>{
             "internalName": "MaxCapBag1",
             "displayName": "Cramped Mining Pouch",
             "specific": {
@@ -109902,9 +110094,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1296
+            "slabOrder": 1299
         }),
-        new ItemBase(1168, <ItemModel>{
+        new ItemBase(1169, <ItemModel>{
             "internalName": "MaxCapBag2",
             "displayName": "Small Mining Pouch",
             "specific": {
@@ -109969,9 +110161,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1297
+            "slabOrder": 1300
         }),
-        new ItemBase(1169, <ItemModel>{
+        new ItemBase(1170, <ItemModel>{
             "internalName": "MaxCapBag3",
             "displayName": "Average Mining Pouch",
             "specific": {
@@ -110036,9 +110228,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1298
+            "slabOrder": 1301
         }),
-        new ItemBase(1170, <ItemModel>{
+        new ItemBase(1171, <ItemModel>{
             "internalName": "MaxCapBag4",
             "displayName": "Sizable Mining Pouch",
             "specific": {
@@ -110103,9 +110295,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1299
+            "slabOrder": 1302
         }),
-        new ItemBase(1171, <ItemModel>{
+        new ItemBase(1172, <ItemModel>{
             "internalName": "MaxCapBag5",
             "displayName": "Big Mining Pouch",
             "specific": {
@@ -110170,9 +110362,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1300
+            "slabOrder": 1303
         }),
-        new ItemBase(1172, <ItemModel>{
+        new ItemBase(1173, <ItemModel>{
             "internalName": "MaxCapBagMi6",
             "displayName": "Large Mining Pouch",
             "specific": {
@@ -110237,9 +110429,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1301
+            "slabOrder": 1304
         }),
-        new ItemBase(1173, <ItemModel>{
+        new ItemBase(1174, <ItemModel>{
             "internalName": "MaxCapBagMi7",
             "displayName": "Massive Mining Pouch",
             "specific": {
@@ -110319,9 +110511,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1302
+            "slabOrder": 1305
         }),
-        new ItemBase(1174, <ItemModel>{
+        new ItemBase(1175, <ItemModel>{
             "internalName": "MaxCapBagMi8",
             "displayName": "Volumetric Mining Pouch",
             "specific": {
@@ -110416,9 +110608,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1303
+            "slabOrder": 1306
         }),
-        new ItemBase(1175, <ItemModel>{
+        new ItemBase(1176, <ItemModel>{
             "internalName": "MaxCapBagMi9",
             "displayName": "Colossal Mining Pouch",
             "specific": {
@@ -110483,9 +110675,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1304
+            "slabOrder": 1307
         }),
-        new ItemBase(1176, <ItemModel>{
+        new ItemBase(1177, <ItemModel>{
             "internalName": "MaxCapBagMi10",
             "displayName": "Gargantuan Mining Pouch",
             "specific": {
@@ -110550,9 +110742,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1305
+            "slabOrder": 1308
         }),
-        new ItemBase(1177, <ItemModel>{
+        new ItemBase(1178, <ItemModel>{
             "internalName": "MaxCapBagMi11",
             "displayName": "Herculean Mining Pouch",
             "specific": {
@@ -110617,9 +110809,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1306
+            "slabOrder": 1309
         }),
-        new ItemBase(1178, <ItemModel>{
+        new ItemBase(1179, <ItemModel>{
             "internalName": "MaxCapBagMi12",
             "displayName": "Enormous Mining Pouch",
             "specific": {
@@ -110684,9 +110876,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1307
+            "slabOrder": 1310
         }),
-        new ItemBase(1179, <ItemModel>{
+        new ItemBase(1180, <ItemModel>{
             "internalName": "MaxCapBagT1",
             "displayName": "Miniature Choppin Pouch",
             "specific": {
@@ -110720,9 +110912,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1308
+            "slabOrder": 1311
         }),
-        new ItemBase(1180, <ItemModel>{
+        new ItemBase(1181, <ItemModel>{
             "internalName": "MaxCapBag7",
             "displayName": "Cramped Choppin Pouch",
             "specific": {
@@ -110787,9 +110979,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1309
+            "slabOrder": 1312
         }),
-        new ItemBase(1181, <ItemModel>{
+        new ItemBase(1182, <ItemModel>{
             "internalName": "MaxCapBag9",
             "displayName": "Small Choppin Pouch",
             "specific": {
@@ -110854,9 +111046,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1310
+            "slabOrder": 1313
         }),
-        new ItemBase(1182, <ItemModel>{
+        new ItemBase(1183, <ItemModel>{
             "internalName": "MaxCapBagT3",
             "displayName": "Average Choppin Pouch",
             "specific": {
@@ -110921,9 +111113,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1311
+            "slabOrder": 1314
         }),
-        new ItemBase(1183, <ItemModel>{
+        new ItemBase(1184, <ItemModel>{
             "internalName": "MaxCapBagT4",
             "displayName": "Sizable Choppin Pouch",
             "specific": {
@@ -110988,9 +111180,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1312
+            "slabOrder": 1315
         }),
-        new ItemBase(1184, <ItemModel>{
+        new ItemBase(1185, <ItemModel>{
             "internalName": "MaxCapBagT5",
             "displayName": "Big Choppin Pouch",
             "specific": {
@@ -111055,9 +111247,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1313
+            "slabOrder": 1316
         }),
-        new ItemBase(1185, <ItemModel>{
+        new ItemBase(1186, <ItemModel>{
             "internalName": "MaxCapBagT6",
             "displayName": "Large Choppin Pouch",
             "specific": {
@@ -111122,9 +111314,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1314
+            "slabOrder": 1317
         }),
-        new ItemBase(1186, <ItemModel>{
+        new ItemBase(1187, <ItemModel>{
             "internalName": "MaxCapBagT7",
             "displayName": "Massive Choppin Pouch",
             "specific": {
@@ -111204,9 +111396,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1315
+            "slabOrder": 1318
         }),
-        new ItemBase(1187, <ItemModel>{
+        new ItemBase(1188, <ItemModel>{
             "internalName": "MaxCapBagT8",
             "displayName": "Volumetric Chopping Pouch",
             "specific": {
@@ -111301,9 +111493,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1316
+            "slabOrder": 1319
         }),
-        new ItemBase(1188, <ItemModel>{
+        new ItemBase(1189, <ItemModel>{
             "internalName": "MaxCapBagT9",
             "displayName": "Colossal Chopping Pouch",
             "specific": {
@@ -111368,9 +111560,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1317
+            "slabOrder": 1320
         }),
-        new ItemBase(1189, <ItemModel>{
+        new ItemBase(1190, <ItemModel>{
             "internalName": "MaxCapBagT10",
             "displayName": "Gargantuan Chopping Pouch",
             "specific": {
@@ -111435,9 +111627,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1318
+            "slabOrder": 1321
         }),
-        new ItemBase(1190, <ItemModel>{
+        new ItemBase(1191, <ItemModel>{
             "internalName": "MaxCapBagT11",
             "displayName": "Herculean Chopping Pouch",
             "specific": {
@@ -111502,9 +111694,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1319
+            "slabOrder": 1322
         }),
-        new ItemBase(1191, <ItemModel>{
+        new ItemBase(1192, <ItemModel>{
             "internalName": "MaxCapBagT12",
             "displayName": "Enormous Chopping Pouch",
             "specific": {
@@ -111569,9 +111761,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1320
+            "slabOrder": 1323
         }),
-        new ItemBase(1192, <ItemModel>{
+        new ItemBase(1193, <ItemModel>{
             "internalName": "MaxCapBag6",
             "displayName": "Miniscule Food Pouch",
             "specific": {
@@ -111605,9 +111797,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1321
+            "slabOrder": 1324
         }),
-        new ItemBase(1193, <ItemModel>{
+        new ItemBase(1194, <ItemModel>{
             "internalName": "MaxCapBag8",
             "displayName": "Cramped Food Pouch",
             "specific": {
@@ -111702,9 +111894,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1322
+            "slabOrder": 1325
         }),
-        new ItemBase(1194, <ItemModel>{
+        new ItemBase(1195, <ItemModel>{
             "internalName": "MaxCapBag10",
             "displayName": "Small Food Pouch",
             "specific": {
@@ -111738,9 +111930,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1323
+            "slabOrder": 1326
         }),
-        new ItemBase(1195, <ItemModel>{
+        new ItemBase(1196, <ItemModel>{
             "internalName": "MaxCapBagF3",
             "displayName": "Average Food Pouch",
             "specific": {
@@ -111865,9 +112057,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1324
+            "slabOrder": 1327
         }),
-        new ItemBase(1196, <ItemModel>{
+        new ItemBase(1197, <ItemModel>{
             "internalName": "MaxCapBagF4",
             "displayName": "Sizable Food Pouch",
             "specific": {
@@ -111947,9 +112139,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1325
+            "slabOrder": 1328
         }),
-        new ItemBase(1197, <ItemModel>{
+        new ItemBase(1198, <ItemModel>{
             "internalName": "MaxCapBagF5",
             "displayName": "Big Food Pouch",
             "specific": {
@@ -112074,9 +112266,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1326
+            "slabOrder": 1329
         }),
-        new ItemBase(1198, <ItemModel>{
+        new ItemBase(1199, <ItemModel>{
             "internalName": "MaxCapBagF6",
             "displayName": "Large Food Pouch",
             "specific": {
@@ -112196,9 +112388,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1327
+            "slabOrder": 1330
         }),
-        new ItemBase(1199, <ItemModel>{
+        new ItemBase(1200, <ItemModel>{
             "internalName": "MaxCapBagF7",
             "displayName": "Massive Food Pouch",
             "specific": {
@@ -112308,9 +112500,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1328
+            "slabOrder": 1331
         }),
-        new ItemBase(1200, <ItemModel>{
+        new ItemBase(1201, <ItemModel>{
             "internalName": "MaxCapBagF8",
             "displayName": "Volumetric Food Pouch",
             "specific": {
@@ -112405,9 +112597,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1329
+            "slabOrder": 1332
         }),
-        new ItemBase(1201, <ItemModel>{
+        new ItemBase(1202, <ItemModel>{
             "internalName": "MaxCapBagF9",
             "displayName": "Colossal Food Pouch",
             "specific": {
@@ -112502,9 +112694,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1330
+            "slabOrder": 1333
         }),
-        new ItemBase(1202, <ItemModel>{
+        new ItemBase(1203, <ItemModel>{
             "internalName": "MaxCapBagF10",
             "displayName": "Gargantuan Food Pouch",
             "specific": {
@@ -112584,9 +112776,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1331
+            "slabOrder": 1334
         }),
-        new ItemBase(1203, <ItemModel>{
+        new ItemBase(1204, <ItemModel>{
             "internalName": "MaxCapBagF11",
             "displayName": "Herculean Food Pouch",
             "specific": {
@@ -112666,9 +112858,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1332
+            "slabOrder": 1335
         }),
-        new ItemBase(1204, <ItemModel>{
+        new ItemBase(1205, <ItemModel>{
             "internalName": "MaxCapBagF12",
             "displayName": "Enormous Food Pouch",
             "specific": {
@@ -112748,9 +112940,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1333
+            "slabOrder": 1336
         }),
-        new ItemBase(1205, <ItemModel>{
+        new ItemBase(1206, <ItemModel>{
             "internalName": "MaxCapBagM1",
             "displayName": "Mini Materials Pouch",
             "specific": {
@@ -112800,9 +112992,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1334
+            "slabOrder": 1337
         }),
-        new ItemBase(1206, <ItemModel>{
+        new ItemBase(1207, <ItemModel>{
             "internalName": "MaxCapBagM2",
             "displayName": "Cramped Material Pouch",
             "specific": {
@@ -112882,9 +113074,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1335
+            "slabOrder": 1338
         }),
-        new ItemBase(1207, <ItemModel>{
+        new ItemBase(1208, <ItemModel>{
             "internalName": "MaxCapBagM3",
             "displayName": "Small Material Pouch",
             "specific": {
@@ -112918,9 +113110,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1336
+            "slabOrder": 1339
         }),
-        new ItemBase(1208, <ItemModel>{
+        new ItemBase(1209, <ItemModel>{
             "internalName": "MaxCapBagM4",
             "displayName": "Average Material Pouch",
             "specific": {
@@ -113000,9 +113192,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1337
+            "slabOrder": 1340
         }),
-        new ItemBase(1209, <ItemModel>{
+        new ItemBase(1210, <ItemModel>{
             "internalName": "MaxCapBagM5",
             "displayName": "Sizable Materials Pouch",
             "specific": {
@@ -113082,9 +113274,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1338
+            "slabOrder": 1341
         }),
-        new ItemBase(1210, <ItemModel>{
+        new ItemBase(1211, <ItemModel>{
             "internalName": "MaxCapBagM6",
             "displayName": "Big Materials Pouch",
             "specific": {
@@ -113164,9 +113356,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1339
+            "slabOrder": 1342
         }),
-        new ItemBase(1211, <ItemModel>{
+        new ItemBase(1212, <ItemModel>{
             "internalName": "MaxCapBagM7",
             "displayName": "Large Materials Pouch",
             "specific": {
@@ -113246,9 +113438,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1340
+            "slabOrder": 1343
         }),
-        new ItemBase(1212, <ItemModel>{
+        new ItemBase(1213, <ItemModel>{
             "internalName": "MaxCapBagM8",
             "displayName": "Massive Materials Pouch",
             "specific": {
@@ -113343,9 +113535,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1341
+            "slabOrder": 1344
         }),
-        new ItemBase(1213, <ItemModel>{
+        new ItemBase(1214, <ItemModel>{
             "internalName": "MaxCapBagM9",
             "displayName": "Volumetric Matty Pouch",
             "specific": {
@@ -113440,9 +113632,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1342
+            "slabOrder": 1345
         }),
-        new ItemBase(1214, <ItemModel>{
+        new ItemBase(1215, <ItemModel>{
             "internalName": "MaxCapBagM10",
             "displayName": "Colossal Matty Pouch",
             "specific": {
@@ -113537,9 +113729,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1343
+            "slabOrder": 1346
         }),
-        new ItemBase(1215, <ItemModel>{
+        new ItemBase(1216, <ItemModel>{
             "internalName": "MaxCapBagM11",
             "displayName": "Gargantuan Matty Pouch",
             "specific": {
@@ -113634,9 +113826,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1344
+            "slabOrder": 1347
         }),
-        new ItemBase(1216, <ItemModel>{
+        new ItemBase(1217, <ItemModel>{
             "internalName": "MaxCapBagM12",
             "displayName": "Herculean Matty Pouch",
             "specific": {
@@ -113731,9 +113923,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1345
+            "slabOrder": 1348
         }),
-        new ItemBase(1217, <ItemModel>{
+        new ItemBase(1218, <ItemModel>{
             "internalName": "MaxCapBagM13",
             "displayName": "Enormous Matty Pouch",
             "specific": {
@@ -113828,9 +114020,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1346
+            "slabOrder": 1349
         }),
-        new ItemBase(1218, <ItemModel>{
+        new ItemBase(1219, <ItemModel>{
             "internalName": "MaxCapBagFi0",
             "displayName": "Miniature Fish Pouch",
             "specific": {
@@ -113849,7 +114041,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1219, <ItemModel>{
+        new ItemBase(1220, <ItemModel>{
             "internalName": "MaxCapBagFi1",
             "displayName": "Cramped Fish Pouch",
             "specific": {
@@ -113914,9 +114106,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1347
+            "slabOrder": 1350
         }),
-        new ItemBase(1220, <ItemModel>{
+        new ItemBase(1221, <ItemModel>{
             "internalName": "MaxCapBagFi2",
             "displayName": "Small Fish Pouch",
             "specific": {
@@ -113996,9 +114188,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1348
+            "slabOrder": 1351
         }),
-        new ItemBase(1221, <ItemModel>{
+        new ItemBase(1222, <ItemModel>{
             "internalName": "MaxCapBagFi3",
             "displayName": "Average Fish Pouch",
             "specific": {
@@ -114063,9 +114255,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1349
+            "slabOrder": 1352
         }),
-        new ItemBase(1222, <ItemModel>{
+        new ItemBase(1223, <ItemModel>{
             "internalName": "MaxCapBagFi4",
             "displayName": "Sizable Fish Pouch",
             "specific": {
@@ -114145,9 +114337,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1350
+            "slabOrder": 1353
         }),
-        new ItemBase(1223, <ItemModel>{
+        new ItemBase(1224, <ItemModel>{
             "internalName": "MaxCapBagFi5",
             "displayName": "Big Fish Pouch",
             "specific": {
@@ -114227,9 +114419,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1351
+            "slabOrder": 1354
         }),
-        new ItemBase(1224, <ItemModel>{
+        new ItemBase(1225, <ItemModel>{
             "internalName": "MaxCapBagFi6",
             "displayName": "Large Fish Pouch",
             "specific": {
@@ -114294,9 +114486,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1352
+            "slabOrder": 1355
         }),
-        new ItemBase(1225, <ItemModel>{
+        new ItemBase(1226, <ItemModel>{
             "internalName": "MaxCapBagFi7",
             "displayName": "Massive Fish Pouch",
             "specific": {
@@ -114376,9 +114568,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1353
+            "slabOrder": 1356
         }),
-        new ItemBase(1226, <ItemModel>{
+        new ItemBase(1227, <ItemModel>{
             "internalName": "MaxCapBagFi8",
             "displayName": "Volumetric Fish Pouch",
             "specific": {
@@ -114458,9 +114650,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1354
+            "slabOrder": 1357
         }),
-        new ItemBase(1227, <ItemModel>{
+        new ItemBase(1228, <ItemModel>{
             "internalName": "MaxCapBagFi9",
             "displayName": "Colossal Fish Pouch",
             "specific": {
@@ -114525,9 +114717,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1355
+            "slabOrder": 1358
         }),
-        new ItemBase(1228, <ItemModel>{
+        new ItemBase(1229, <ItemModel>{
             "internalName": "MaxCapBagFi10",
             "displayName": "Gargantuan Fish Pouch",
             "specific": {
@@ -114592,9 +114784,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1356
+            "slabOrder": 1359
         }),
-        new ItemBase(1229, <ItemModel>{
+        new ItemBase(1230, <ItemModel>{
             "internalName": "MaxCapBagFi11",
             "displayName": "Herculean Fish Pouch",
             "specific": {
@@ -114659,9 +114851,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1357
+            "slabOrder": 1360
         }),
-        new ItemBase(1230, <ItemModel>{
+        new ItemBase(1231, <ItemModel>{
             "internalName": "MaxCapBagFi12",
             "displayName": "Enormous Fish Pouch",
             "specific": {
@@ -114726,9 +114918,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1358
+            "slabOrder": 1361
         }),
-        new ItemBase(1231, <ItemModel>{
+        new ItemBase(1232, <ItemModel>{
             "internalName": "MaxCapBagB0",
             "displayName": "Miniature Bug Pouch",
             "specific": {
@@ -114747,7 +114939,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1232, <ItemModel>{
+        new ItemBase(1233, <ItemModel>{
             "internalName": "MaxCapBagB1",
             "displayName": "Cramped Bug Pouch",
             "specific": {
@@ -114812,9 +115004,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1359
+            "slabOrder": 1362
         }),
-        new ItemBase(1233, <ItemModel>{
+        new ItemBase(1234, <ItemModel>{
             "internalName": "MaxCapBagB2",
             "displayName": "Small Bug Pouch",
             "specific": {
@@ -114894,9 +115086,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1360
+            "slabOrder": 1363
         }),
-        new ItemBase(1234, <ItemModel>{
+        new ItemBase(1235, <ItemModel>{
             "internalName": "MaxCapBagB3",
             "displayName": "Average Bug Pouch",
             "specific": {
@@ -114961,9 +115153,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1361
+            "slabOrder": 1364
         }),
-        new ItemBase(1235, <ItemModel>{
+        new ItemBase(1236, <ItemModel>{
             "internalName": "MaxCapBagB4",
             "displayName": "Sizable Bug Pouch",
             "specific": {
@@ -115028,9 +115220,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1362
+            "slabOrder": 1365
         }),
-        new ItemBase(1236, <ItemModel>{
+        new ItemBase(1237, <ItemModel>{
             "internalName": "MaxCapBagB5",
             "displayName": "Big Bug Pouch",
             "specific": {
@@ -115095,9 +115287,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1363
+            "slabOrder": 1366
         }),
-        new ItemBase(1237, <ItemModel>{
+        new ItemBase(1238, <ItemModel>{
             "internalName": "MaxCapBagB6",
             "displayName": "Large Bug Pouch",
             "specific": {
@@ -115162,9 +115354,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1364
+            "slabOrder": 1367
         }),
-        new ItemBase(1238, <ItemModel>{
+        new ItemBase(1239, <ItemModel>{
             "internalName": "MaxCapBagB7",
             "displayName": "Massive Bug Pouch",
             "specific": {
@@ -115244,9 +115436,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1365
+            "slabOrder": 1368
         }),
-        new ItemBase(1239, <ItemModel>{
+        new ItemBase(1240, <ItemModel>{
             "internalName": "MaxCapBagB8",
             "displayName": "Volumetric Bug Pouch",
             "specific": {
@@ -115326,9 +115518,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1366
+            "slabOrder": 1369
         }),
-        new ItemBase(1240, <ItemModel>{
+        new ItemBase(1241, <ItemModel>{
             "internalName": "MaxCapBagB9",
             "displayName": "Colossal Bug Pouch",
             "specific": {
@@ -115393,9 +115585,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1367
+            "slabOrder": 1370
         }),
-        new ItemBase(1241, <ItemModel>{
+        new ItemBase(1242, <ItemModel>{
             "internalName": "MaxCapBagB10",
             "displayName": "Gargantuan Bug Pouch",
             "specific": {
@@ -115460,9 +115652,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1368
+            "slabOrder": 1371
         }),
-        new ItemBase(1242, <ItemModel>{
+        new ItemBase(1243, <ItemModel>{
             "internalName": "MaxCapBagB11",
             "displayName": "Herculean Bug Pouch",
             "specific": {
@@ -115527,9 +115719,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1369
+            "slabOrder": 1372
         }),
-        new ItemBase(1243, <ItemModel>{
+        new ItemBase(1244, <ItemModel>{
             "internalName": "MaxCapBagB12",
             "displayName": "Enormous Bug Pouch",
             "specific": {
@@ -115594,9 +115786,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1370
+            "slabOrder": 1373
         }),
-        new ItemBase(1244, <ItemModel>{
+        new ItemBase(1245, <ItemModel>{
             "internalName": "MaxCapBagTr0",
             "displayName": "Cramped Critter Pouch",
             "specific": {
@@ -115615,7 +115807,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1245, <ItemModel>{
+        new ItemBase(1246, <ItemModel>{
             "internalName": "MaxCapBagTr1",
             "displayName": "Small Critter Pouch",
             "specific": {
@@ -115695,9 +115887,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1371
+            "slabOrder": 1374
         }),
-        new ItemBase(1246, <ItemModel>{
+        new ItemBase(1247, <ItemModel>{
             "internalName": "MaxCapBagTr2",
             "displayName": "Average Critter Pouch",
             "specific": {
@@ -115716,7 +115908,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1247, <ItemModel>{
+        new ItemBase(1248, <ItemModel>{
             "internalName": "MaxCapBagTr3",
             "displayName": "Sizable Critter Pouch",
             "specific": {
@@ -115796,9 +115988,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1372
+            "slabOrder": 1375
         }),
-        new ItemBase(1248, <ItemModel>{
+        new ItemBase(1249, <ItemModel>{
             "internalName": "MaxCapBagTr4",
             "displayName": "Big Critter Pouch",
             "specific": {
@@ -115863,9 +116055,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1373
+            "slabOrder": 1376
         }),
-        new ItemBase(1249, <ItemModel>{
+        new ItemBase(1250, <ItemModel>{
             "internalName": "MaxCapBagTr5",
             "displayName": "Large Critter Pouch",
             "specific": {
@@ -115930,9 +116122,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1374
+            "slabOrder": 1377
         }),
-        new ItemBase(1250, <ItemModel>{
+        new ItemBase(1251, <ItemModel>{
             "internalName": "MaxCapBagTr6",
             "displayName": "Massive Critter Pouch",
             "specific": {
@@ -116012,9 +116204,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1375
+            "slabOrder": 1378
         }),
-        new ItemBase(1251, <ItemModel>{
+        new ItemBase(1252, <ItemModel>{
             "internalName": "MaxCapBagTr7",
             "displayName": "Volumetric Critta Pouch",
             "specific": {
@@ -116094,9 +116286,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1376
+            "slabOrder": 1379
         }),
-        new ItemBase(1252, <ItemModel>{
+        new ItemBase(1253, <ItemModel>{
             "internalName": "MaxCapBagTr8",
             "displayName": "Colossal Critta Pouch",
             "specific": {
@@ -116176,9 +116368,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1377
+            "slabOrder": 1380
         }),
-        new ItemBase(1253, <ItemModel>{
+        new ItemBase(1254, <ItemModel>{
             "internalName": "MaxCapBagTr9",
             "displayName": "Gargantuan Critta Pouch",
             "specific": {
@@ -116258,9 +116450,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1378
+            "slabOrder": 1381
         }),
-        new ItemBase(1254, <ItemModel>{
+        new ItemBase(1255, <ItemModel>{
             "internalName": "MaxCapBagTr10",
             "displayName": "Herculean Critta Pouch",
             "specific": {
@@ -116325,9 +116517,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1379
+            "slabOrder": 1382
         }),
-        new ItemBase(1255, <ItemModel>{
+        new ItemBase(1256, <ItemModel>{
             "internalName": "MaxCapBagTr11",
             "displayName": "Enormous Critta Pouch",
             "specific": {
@@ -116407,9 +116599,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1380
+            "slabOrder": 1383
         }),
-        new ItemBase(1256, <ItemModel>{
+        new ItemBase(1257, <ItemModel>{
             "internalName": "MaxCapBagS0",
             "displayName": "Cramped Soul Pouch",
             "specific": {
@@ -116428,7 +116620,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1257, <ItemModel>{
+        new ItemBase(1258, <ItemModel>{
             "internalName": "MaxCapBagS1",
             "displayName": "Small Soul Pouch",
             "specific": {
@@ -116508,9 +116700,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1381
+            "slabOrder": 1384
         }),
-        new ItemBase(1258, <ItemModel>{
+        new ItemBase(1259, <ItemModel>{
             "internalName": "MaxCapBagS2",
             "displayName": "Average Soul Pouch",
             "specific": {
@@ -116529,7 +116721,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1259, <ItemModel>{
+        new ItemBase(1260, <ItemModel>{
             "internalName": "MaxCapBagS3",
             "displayName": "Sizable Soul Pouch",
             "specific": {
@@ -116609,9 +116801,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1382
+            "slabOrder": 1385
         }),
-        new ItemBase(1260, <ItemModel>{
+        new ItemBase(1261, <ItemModel>{
             "internalName": "MaxCapBagS4",
             "displayName": "Big Soul Pouch",
             "specific": {
@@ -116676,9 +116868,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1383
+            "slabOrder": 1386
         }),
-        new ItemBase(1261, <ItemModel>{
+        new ItemBase(1262, <ItemModel>{
             "internalName": "MaxCapBagS5",
             "displayName": "Large Soul Pouch",
             "specific": {
@@ -116743,9 +116935,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1384
+            "slabOrder": 1387
         }),
-        new ItemBase(1262, <ItemModel>{
+        new ItemBase(1263, <ItemModel>{
             "internalName": "MaxCapBagS6",
             "displayName": "Massive Soul Pouch",
             "specific": {
@@ -116825,9 +117017,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1385
+            "slabOrder": 1388
         }),
-        new ItemBase(1263, <ItemModel>{
+        new ItemBase(1264, <ItemModel>{
             "internalName": "MaxCapBagS7",
             "displayName": "Volumetric Soul Pouch",
             "specific": {
@@ -116907,9 +117099,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1386
+            "slabOrder": 1389
         }),
-        new ItemBase(1264, <ItemModel>{
+        new ItemBase(1265, <ItemModel>{
             "internalName": "MaxCapBagS8",
             "displayName": "Colossal Soul Pouch",
             "specific": {
@@ -116989,9 +117181,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1387
+            "slabOrder": 1390
         }),
-        new ItemBase(1265, <ItemModel>{
+        new ItemBase(1266, <ItemModel>{
             "internalName": "MaxCapBagS9",
             "displayName": "Gargantuan Soul Pouch",
             "specific": {
@@ -117071,9 +117263,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1388
+            "slabOrder": 1391
         }),
-        new ItemBase(1266, <ItemModel>{
+        new ItemBase(1267, <ItemModel>{
             "internalName": "MaxCapBagS10",
             "displayName": "Herculean Soul Pouch",
             "specific": {
@@ -117138,9 +117330,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1389
+            "slabOrder": 1392
         }),
-        new ItemBase(1267, <ItemModel>{
+        new ItemBase(1268, <ItemModel>{
             "internalName": "MaxCapBagS11",
             "displayName": "Enormous Soul Pouch",
             "specific": {
@@ -117220,9 +117412,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1390
+            "slabOrder": 1393
         }),
-        new ItemBase(1268, <ItemModel>{
+        new ItemBase(1269, <ItemModel>{
             "internalName": "Key1",
             "displayName": "Forest Villa Key",
             "specific": {
@@ -117447,9 +117639,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 930
+            "slabOrder": 931
         }),
-        new ItemBase(1269, <ItemModel>{
+        new ItemBase(1270, <ItemModel>{
             "internalName": "Key2",
             "displayName": "Efaunt's Tomb Key",
             "specific": {
@@ -117738,9 +117930,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 931
+            "slabOrder": 932
         }),
-        new ItemBase(1270, <ItemModel>{
+        new ItemBase(1271, <ItemModel>{
             "internalName": "Key3",
             "displayName": "Chizoar's Cavern Key",
             "specific": {
@@ -117965,9 +118157,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 932
+            "slabOrder": 933
         }),
-        new ItemBase(1271, <ItemModel>{
+        new ItemBase(1272, <ItemModel>{
             "internalName": "Key4",
             "displayName": "Troll's Enclave Key",
             "specific": {
@@ -118112,9 +118304,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 933
+            "slabOrder": 934
         }),
-        new ItemBase(1272, <ItemModel>{
+        new ItemBase(1273, <ItemModel>{
             "internalName": "Key5",
             "displayName": "Kruk's Volcano Key",
             "specific": {
@@ -118275,9 +118467,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 934
+            "slabOrder": 935
         }),
-        new ItemBase(1273, <ItemModel>{
+        new ItemBase(1274, <ItemModel>{
             "internalName": "ObolFrag",
             "displayName": "Obol Fragment",
             "specific": {
@@ -118295,7 +118487,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1274, <ItemModel>{
+        new ItemBase(1275, <ItemModel>{
             "internalName": "DoubleAFKtix",
             "displayName": "Double AFK Gain Ticket",
             "specific": {
@@ -118313,7 +118505,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1275, <ItemModel>{
+        new ItemBase(1276, <ItemModel>{
             "internalName": "TixCol",
             "displayName": "Colosseum Ticket",
             "specific": {
@@ -118490,9 +118682,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 935
+            "slabOrder": 936
         }),
-        new ItemBase(1276, <ItemModel>{
+        new ItemBase(1277, <ItemModel>{
             "internalName": "DeliveryBox",
             "displayName": "Delivery Box",
             "specific": {
@@ -118510,7 +118702,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1277, <ItemModel>{
+        new ItemBase(1278, <ItemModel>{
             "internalName": "SilverPen",
             "displayName": "Silver Pen",
             "specific": {
@@ -122463,9 +122655,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 936
+            "slabOrder": 937
         }),
-        new ItemBase(1278, <ItemModel>{
+        new ItemBase(1279, <ItemModel>{
             "internalName": "PremiumGem",
             "displayName": "Gem",
             "specific": {
@@ -124817,9 +125009,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 937
+            "slabOrder": 938
         }),
-        new ItemBase(1279, <ItemModel>{
+        new ItemBase(1280, <ItemModel>{
             "internalName": "TalentPoint1",
             "displayName": "Talent Point Tab 1",
             "specific": {
@@ -124852,9 +125044,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 938
+            "slabOrder": 939
         }),
-        new ItemBase(1280, <ItemModel>{
+        new ItemBase(1281, <ItemModel>{
             "internalName": "TalentPoint2",
             "displayName": "Talent Point Tab 2",
             "specific": {
@@ -124919,9 +125111,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 939
+            "slabOrder": 940
         }),
-        new ItemBase(1281, <ItemModel>{
+        new ItemBase(1282, <ItemModel>{
             "internalName": "TalentPoint3",
             "displayName": "Talent Point Tab 3",
             "specific": {
@@ -124986,9 +125178,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 940
+            "slabOrder": 941
         }),
-        new ItemBase(1282, <ItemModel>{
+        new ItemBase(1283, <ItemModel>{
             "internalName": "TalentPoint4",
             "displayName": "Talent Point Tab 4",
             "specific": {
@@ -125037,9 +125229,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 941
+            "slabOrder": 942
         }),
-        new ItemBase(1283, <ItemModel>{
+        new ItemBase(1284, <ItemModel>{
             "internalName": "TalentPoint5",
             "displayName": "Talent Point Tab 5",
             "specific": {
@@ -125072,9 +125264,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 942
+            "slabOrder": 943
         }),
-        new ItemBase(1284, <ItemModel>{
+        new ItemBase(1285, <ItemModel>{
             "internalName": "TalentPoint6",
             "displayName": "Talent Point Special Tab",
             "specific": {
@@ -125123,9 +125315,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 943
+            "slabOrder": 944
         }),
-        new ItemBase(1285, <ItemModel>{
+        new ItemBase(1286, <ItemModel>{
             "internalName": "Gfoodcoupon",
             "displayName": "Gold Food Coupon",
             "specific": {
@@ -125690,9 +125882,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 944
+            "slabOrder": 945
         }),
-        new ItemBase(1286, <ItemModel>{
+        new ItemBase(1287, <ItemModel>{
             "internalName": "GfoodcouponS",
             "displayName": "Statue Coupon",
             "specific": {
@@ -125765,7 +125957,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1287, <ItemModel>{
+        new ItemBase(1288, <ItemModel>{
             "internalName": "ItemsCoupon1",
             "displayName": "Resource Coupon",
             "specific": {
@@ -125798,9 +125990,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 945
+            "slabOrder": 946
         }),
-        new ItemBase(1288, <ItemModel>{
+        new ItemBase(1289, <ItemModel>{
             "internalName": "ItemsCoupon2",
             "displayName": "Really Really Resource Coupon",
             "specific": {
@@ -125833,9 +126025,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 946
+            "slabOrder": 947
         }),
-        new ItemBase(1289, <ItemModel>{
+        new ItemBase(1290, <ItemModel>{
             "internalName": "Quest14",
             "displayName": "Employment Statistics",
             "specific": {
@@ -125868,9 +126060,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1094
+            "slabOrder": 1097
         }),
-        new ItemBase(1290, <ItemModel>{
+        new ItemBase(1291, <ItemModel>{
             "internalName": "Quest15",
             "displayName": "Red Frisbee",
             "specific": {
@@ -125903,9 +126095,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1095
+            "slabOrder": 1098
         }),
-        new ItemBase(1291, <ItemModel>{
+        new ItemBase(1292, <ItemModel>{
             "internalName": "Quest16",
             "displayName": "Broken Mic",
             "specific": {
@@ -125938,9 +126130,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1096
+            "slabOrder": 1099
         }),
-        new ItemBase(1292, <ItemModel>{
+        new ItemBase(1293, <ItemModel>{
             "internalName": "Quest18",
             "displayName": "Loomi's Room Key",
             "specific": {
@@ -125973,9 +126165,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1097
+            "slabOrder": 1100
         }),
-        new ItemBase(1293, <ItemModel>{
+        new ItemBase(1294, <ItemModel>{
             "internalName": "Quest19",
             "displayName": "Golden Dubloon",
             "specific": {
@@ -126104,9 +126296,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1098
+            "slabOrder": 1101
         }),
-        new ItemBase(1294, <ItemModel>{
+        new ItemBase(1295, <ItemModel>{
             "internalName": "Quest20",
             "displayName": "Signed Arrest Warrant",
             "specific": {
@@ -126139,9 +126331,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1099
+            "slabOrder": 1102
         }),
-        new ItemBase(1295, <ItemModel>{
+        new ItemBase(1296, <ItemModel>{
             "internalName": "Quest21",
             "displayName": "Time Thingy",
             "specific": {
@@ -126302,9 +126494,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1100
+            "slabOrder": 1103
         }),
-        new ItemBase(1296, <ItemModel>{
+        new ItemBase(1297, <ItemModel>{
             "internalName": "Quest22",
             "displayName": "Corporatube Sub",
             "specific": {
@@ -128465,9 +128657,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1101
+            "slabOrder": 1104
         }),
-        new ItemBase(1297, <ItemModel>{
+        new ItemBase(1298, <ItemModel>{
             "internalName": "Quest23",
             "displayName": "Instablab Follower",
             "specific": {
@@ -129348,9 +129540,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1102
+            "slabOrder": 1105
         }),
-        new ItemBase(1298, <ItemModel>{
+        new ItemBase(1299, <ItemModel>{
             "internalName": "Quest24",
             "displayName": "Cloudsound Follower",
             "specific": {
@@ -132439,9 +132631,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1103
+            "slabOrder": 1106
         }),
-        new ItemBase(1299, <ItemModel>{
+        new ItemBase(1300, <ItemModel>{
             "internalName": "Quest25",
             "displayName": "Birthday Card",
             "specific": {
@@ -132474,9 +132666,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1104
+            "slabOrder": 1107
         }),
-        new ItemBase(1300, <ItemModel>{
+        new ItemBase(1301, <ItemModel>{
             "internalName": "Quest26",
             "displayName": "Pre Crime Box",
             "specific": {
@@ -132525,9 +132717,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1105
+            "slabOrder": 1108
         }),
-        new ItemBase(1301, <ItemModel>{
+        new ItemBase(1302, <ItemModel>{
             "internalName": "Quest27",
             "displayName": "Bag o Nuts",
             "specific": {
@@ -132560,9 +132752,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1106
+            "slabOrder": 1109
         }),
-        new ItemBase(1302, <ItemModel>{
+        new ItemBase(1303, <ItemModel>{
             "internalName": "Quest28",
             "displayName": "IOU one W7 Crystal",
             "specific": {
@@ -132578,9 +132770,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1120
+            "slabOrder": 1123
         }),
-        new ItemBase(1303, <ItemModel>{
+        new ItemBase(1304, <ItemModel>{
             "internalName": "GoldricP1",
             "displayName": "Casual Confidante",
             "specific": {
@@ -132613,9 +132805,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1107
+            "slabOrder": 1110
         }),
-        new ItemBase(1304, <ItemModel>{
+        new ItemBase(1305, <ItemModel>{
             "internalName": "KeyFrag",
             "displayName": "Keychain Fragment",
             "specific": {
@@ -132648,9 +132840,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1774
+            "slabOrder": 1777
         }),
-        new ItemBase(1305, <ItemModel>{
+        new ItemBase(1306, <ItemModel>{
             "internalName": "DungCredits1",
             "displayName": "Dungeon Credits",
             "specific": {
@@ -133179,9 +133371,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1775
+            "slabOrder": 1778
         }),
-        new ItemBase(1306, <ItemModel>{
+        new ItemBase(1307, <ItemModel>{
             "internalName": "LootDice",
             "displayName": "Loot Dice",
             "specific": {
@@ -133246,9 +133438,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1776
+            "slabOrder": 1779
         }),
-        new ItemBase(1307, <ItemModel>{
+        new ItemBase(1308, <ItemModel>{
             "internalName": "Tree7D",
             "displayName": "Wispy Tree Log",
             "specific": {
@@ -133281,9 +133473,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1777
+            "slabOrder": 1780
         }),
-        new ItemBase(1308, <ItemModel>{
+        new ItemBase(1309, <ItemModel>{
             "internalName": "PlatD",
             "displayName": "Platinum Ore",
             "specific": {
@@ -133316,9 +133508,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1778
+            "slabOrder": 1781
         }),
-        new ItemBase(1309, <ItemModel>{
+        new ItemBase(1310, <ItemModel>{
             "internalName": "Fish1D",
             "displayName": "Goldfish",
             "specific": {
@@ -133351,9 +133543,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1779
+            "slabOrder": 1782
         }),
-        new ItemBase(1310, <ItemModel>{
+        new ItemBase(1311, <ItemModel>{
             "internalName": "Fish3D",
             "displayName": "Jellyfish",
             "specific": {
@@ -133386,9 +133578,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1780
+            "slabOrder": 1783
         }),
-        new ItemBase(1311, <ItemModel>{
+        new ItemBase(1312, <ItemModel>{
             "internalName": "Cashb",
             "displayName": "Ice Dollar",
             "specific": {
@@ -133421,9 +133613,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1781
+            "slabOrder": 1784
         }),
-        new ItemBase(1312, <ItemModel>{
+        new ItemBase(1313, <ItemModel>{
             "internalName": "Dung3Ice",
             "displayName": "Basement Cube",
             "specific": {
@@ -133456,9 +133648,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1782
+            "slabOrder": 1785
         }),
-        new ItemBase(1313, <ItemModel>{
+        new ItemBase(1314, <ItemModel>{
             "internalName": "EquipmentGown0",
             "displayName": "Pyromancer Robes",
             "specific": {
@@ -133489,7 +133681,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1314, <ItemModel>{
+        new ItemBase(1315, <ItemModel>{
             "internalName": "EquipmentGown1",
             "displayName": "Cobalt Robe",
             "specific": {
@@ -133535,9 +133727,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 753
+            "slabOrder": 754
         }),
-        new ItemBase(1315, <ItemModel>{
+        new ItemBase(1316, <ItemModel>{
             "internalName": "EquipmentGown2",
             "displayName": "Abyssal Robe",
             "specific": {
@@ -133583,9 +133775,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 754
+            "slabOrder": 755
         }),
-        new ItemBase(1316, <ItemModel>{
+        new ItemBase(1317, <ItemModel>{
             "internalName": "EquipmentGown3",
             "displayName": "Evergreen Robe",
             "specific": {
@@ -133631,9 +133823,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 755
+            "slabOrder": 756
         }),
-        new ItemBase(1317, <ItemModel>{
+        new ItemBase(1318, <ItemModel>{
             "internalName": "EquipmentGown4",
             "displayName": "Silkshard Robe",
             "specific": {
@@ -133679,9 +133871,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 756
+            "slabOrder": 757
         }),
-        new ItemBase(1318, <ItemModel>{
+        new ItemBase(1319, <ItemModel>{
             "internalName": "EquipmentGown5",
             "displayName": "Corsair Uniform",
             "specific": {
@@ -133743,9 +133935,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 757
+            "slabOrder": 758
         }),
-        new ItemBase(1319, <ItemModel>{
+        new ItemBase(1320, <ItemModel>{
             "internalName": "EquipmentGown6",
             "displayName": "Bulwark Armor",
             "specific": {
@@ -133807,9 +133999,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 758
+            "slabOrder": 759
         }),
-        new ItemBase(1320, <ItemModel>{
+        new ItemBase(1321, <ItemModel>{
             "internalName": "EquipmentGown7",
             "displayName": "Time Traveler Outfit",
             "specific": {
@@ -133871,9 +134063,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 759
+            "slabOrder": 760
         }),
-        new ItemBase(1321, <ItemModel>{
+        new ItemBase(1322, <ItemModel>{
             "internalName": "EquipmentGown8",
             "displayName": "Arctic Furcoat",
             "specific": {
@@ -133935,9 +134127,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 760
+            "slabOrder": 761
         }),
-        new ItemBase(1322, <ItemModel>{
+        new ItemBase(1323, <ItemModel>{
             "internalName": "EquipmentGown9",
             "displayName": "Celebration Gown",
             "specific": {
@@ -133999,9 +134191,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 761
+            "slabOrder": 762
         }),
-        new ItemBase(1323, <ItemModel>{
+        new ItemBase(1324, <ItemModel>{
             "internalName": "EquipmentKeychain0",
             "displayName": "Simple Key Chain",
             "specific": {
@@ -134094,9 +134286,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 660
+            "slabOrder": 661
         }),
-        new ItemBase(1324, <ItemModel>{
+        new ItemBase(1325, <ItemModel>{
             "internalName": "EquipmentKeychain1",
             "displayName": "Leafy Chain",
             "specific": {
@@ -134173,9 +134365,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 661
+            "slabOrder": 662
         }),
-        new ItemBase(1325, <ItemModel>{
+        new ItemBase(1326, <ItemModel>{
             "internalName": "EquipmentKeychain2",
             "displayName": "Red Sneaker Chain",
             "specific": {
@@ -134252,9 +134444,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 662
+            "slabOrder": 663
         }),
-        new ItemBase(1326, <ItemModel>{
+        new ItemBase(1327, <ItemModel>{
             "internalName": "EquipmentKeychain3",
             "displayName": "Wartooth Chain",
             "specific": {
@@ -134331,9 +134523,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 663
+            "slabOrder": 664
         }),
-        new ItemBase(1327, <ItemModel>{
+        new ItemBase(1328, <ItemModel>{
             "internalName": "EquipmentKeychain4",
             "displayName": "8 Ball Chain",
             "specific": {
@@ -134410,9 +134602,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 664
+            "slabOrder": 665
         }),
-        new ItemBase(1328, <ItemModel>{
+        new ItemBase(1329, <ItemModel>{
             "internalName": "EquipmentKeychain5",
             "displayName": "Piggy Chain",
             "specific": {
@@ -134489,9 +134681,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 665
+            "slabOrder": 666
         }),
-        new ItemBase(1329, <ItemModel>{
+        new ItemBase(1330, <ItemModel>{
             "internalName": "EquipmentKeychain6",
             "displayName": "Dumbphone Chain",
             "specific": {
@@ -134568,9 +134760,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 666
+            "slabOrder": 667
         }),
-        new ItemBase(1330, <ItemModel>{
+        new ItemBase(1331, <ItemModel>{
             "internalName": "EquipmentKeychain7",
             "displayName": "Horn Chain",
             "specific": {
@@ -134647,9 +134839,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 667
+            "slabOrder": 668
         }),
-        new ItemBase(1331, <ItemModel>{
+        new ItemBase(1332, <ItemModel>{
             "internalName": "EquipmentKeychain8",
             "displayName": "Rustic Key Chain",
             "specific": {
@@ -134726,9 +134918,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 668
+            "slabOrder": 669
         }),
-        new ItemBase(1332, <ItemModel>{
+        new ItemBase(1333, <ItemModel>{
             "internalName": "EquipmentKeychain9",
             "displayName": "Taco Chain",
             "specific": {
@@ -134789,9 +134981,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 669
+            "slabOrder": 670
         }),
-        new ItemBase(1333, <ItemModel>{
+        new ItemBase(1334, <ItemModel>{
             "internalName": "EquipmentKeychain10",
             "displayName": "Cactus Chain",
             "specific": {
@@ -134852,9 +135044,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 670
+            "slabOrder": 671
         }),
-        new ItemBase(1334, <ItemModel>{
+        new ItemBase(1335, <ItemModel>{
             "internalName": "EquipmentKeychain11",
             "displayName": "Relic Chain",
             "specific": {
@@ -134935,9 +135127,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 671
+            "slabOrder": 672
         }),
-        new ItemBase(1335, <ItemModel>{
+        new ItemBase(1336, <ItemModel>{
             "internalName": "EquipmentKeychain12",
             "displayName": "Balloon Dog Chain",
             "specific": {
@@ -134998,9 +135190,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 672
+            "slabOrder": 673
         }),
-        new ItemBase(1336, <ItemModel>{
+        new ItemBase(1337, <ItemModel>{
             "internalName": "EquipmentKeychain13",
             "displayName": "Frozen Tart Chain",
             "specific": {
@@ -135061,9 +135253,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 673
+            "slabOrder": 674
         }),
-        new ItemBase(1337, <ItemModel>{
+        new ItemBase(1338, <ItemModel>{
             "internalName": "EquipmentKeychain14",
             "displayName": "Whatamelon Chain",
             "specific": {
@@ -135124,9 +135316,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 674
+            "slabOrder": 675
         }),
-        new ItemBase(1338, <ItemModel>{
+        new ItemBase(1339, <ItemModel>{
             "internalName": "EquipmentKeychain15",
             "displayName": "9 Ball Chain",
             "specific": {
@@ -135187,9 +135379,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 675
+            "slabOrder": 676
         }),
-        new ItemBase(1339, <ItemModel>{
+        new ItemBase(1340, <ItemModel>{
             "internalName": "EquipmentKeychain16",
             "displayName": "Pincer Hand Chain",
             "specific": {
@@ -135250,9 +135442,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 676
+            "slabOrder": 677
         }),
-        new ItemBase(1340, <ItemModel>{
+        new ItemBase(1341, <ItemModel>{
             "internalName": "EquipmentKeychain17",
             "displayName": "Gilded Key Chain",
             "specific": {
@@ -135329,9 +135521,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 677
+            "slabOrder": 678
         }),
-        new ItemBase(1341, <ItemModel>{
+        new ItemBase(1342, <ItemModel>{
             "internalName": "EquipmentKeychain18",
             "displayName": "Sushi Chain",
             "specific": {
@@ -135392,9 +135584,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 678
+            "slabOrder": 679
         }),
-        new ItemBase(1342, <ItemModel>{
+        new ItemBase(1343, <ItemModel>{
             "internalName": "EquipmentKeychain19",
             "displayName": "Time Candy Chain",
             "specific": {
@@ -135455,9 +135647,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 679
+            "slabOrder": 680
         }),
-        new ItemBase(1343, <ItemModel>{
+        new ItemBase(1344, <ItemModel>{
             "internalName": "EquipmentKeychain20",
             "displayName": "Star Blobulyte Galaxy Chain",
             "specific": {
@@ -135537,9 +135729,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 680
+            "slabOrder": 681
         }),
-        new ItemBase(1344, <ItemModel>{
+        new ItemBase(1345, <ItemModel>{
             "internalName": "EquipmentKeychain21",
             "displayName": "Mmm Donut Chain",
             "specific": {
@@ -135600,9 +135792,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 681
+            "slabOrder": 682
         }),
-        new ItemBase(1345, <ItemModel>{
+        new ItemBase(1346, <ItemModel>{
             "internalName": "EquipmentKeychain22",
             "displayName": "Negative 7 Chain",
             "specific": {
@@ -135681,9 +135873,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 682
+            "slabOrder": 683
         }),
-        new ItemBase(1346, <ItemModel>{
+        new ItemBase(1347, <ItemModel>{
             "internalName": "EquipmentKeychain23",
             "displayName": "Diamond Honker Chain",
             "specific": {
@@ -135744,9 +135936,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 683
+            "slabOrder": 684
         }),
-        new ItemBase(1347, <ItemModel>{
+        new ItemBase(1348, <ItemModel>{
             "internalName": "EquipmentKeychain24",
             "displayName": "BobGoldPickle Chain",
             "specific": {
@@ -135807,9 +135999,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 684
+            "slabOrder": 685
         }),
-        new ItemBase(1348, <ItemModel>{
+        new ItemBase(1349, <ItemModel>{
             "internalName": "EquipmentKeychain25",
             "displayName": "Eye Owe Ess Chain",
             "specific": {
@@ -135837,9 +136029,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 685
+            "slabOrder": 686
         }),
-        new ItemBase(1349, <ItemModel>{
+        new ItemBase(1350, <ItemModel>{
             "internalName": "EquipmentKeychain26",
             "displayName": "Key to Desert Chain",
             "specific": {
@@ -135887,9 +136079,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 686
+            "slabOrder": 687
         }),
-        new ItemBase(1350, <ItemModel>{
+        new ItemBase(1351, <ItemModel>{
             "internalName": "EquipmentKeychain27",
             "displayName": "Key to Mountains Chain",
             "specific": {
@@ -135917,9 +136109,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 687
+            "slabOrder": 688
         }),
-        new ItemBase(1351, <ItemModel>{
+        new ItemBase(1352, <ItemModel>{
             "internalName": "EquipmentKeychain28",
             "displayName": "Key to Purgatory Chain",
             "specific": {
@@ -135947,9 +136139,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 688
+            "slabOrder": 689
         }),
-        new ItemBase(1352, <ItemModel>{
+        new ItemBase(1353, <ItemModel>{
             "internalName": "EquipmentKeychain29",
             "displayName": "Spiritlord Horn Chain",
             "specific": {
@@ -135994,9 +136186,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 689
+            "slabOrder": 690
         }),
-        new ItemBase(1353, <ItemModel>{
+        new ItemBase(1354, <ItemModel>{
             "internalName": "EquipmentTools1",
             "displayName": "Junk Pickaxe",
             "specific": {
@@ -136059,9 +136251,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 762
+            "slabOrder": 763
         }),
-        new ItemBase(1354, <ItemModel>{
+        new ItemBase(1355, <ItemModel>{
             "internalName": "EquipmentTools2",
             "displayName": "Copper Pickaxe",
             "specific": {
@@ -136150,9 +136342,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 763
+            "slabOrder": 764
         }),
-        new ItemBase(1355, <ItemModel>{
+        new ItemBase(1356, <ItemModel>{
             "internalName": "EquipmentTools3",
             "displayName": "Iron Pickaxe",
             "specific": {
@@ -136241,9 +136433,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Class EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 764
+            "slabOrder": 765
         }),
-        new ItemBase(1356, <ItemModel>{
+        new ItemBase(1357, <ItemModel>{
             "internalName": "EquipmentTools5",
             "displayName": "Gold Pickaxe",
             "specific": {
@@ -136367,9 +136559,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Coins Dropped by Monsters"),
                 "displayName": undefined
             },
-            "slabOrder": 765
+            "slabOrder": 766
         }),
-        new ItemBase(1357, <ItemModel>{
+        new ItemBase(1358, <ItemModel>{
             "internalName": "EquipmentTools6",
             "displayName": "Platinum Pickaxe",
             "specific": {
@@ -136518,9 +136710,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 766
+            "slabOrder": 767
         }),
-        new ItemBase(1358, <ItemModel>{
+        new ItemBase(1359, <ItemModel>{
             "internalName": "EquipmentTools7",
             "displayName": "Dementia Pickaxe",
             "specific": {
@@ -136694,9 +136886,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 767
+            "slabOrder": 768
         }),
-        new ItemBase(1359, <ItemModel>{
+        new ItemBase(1360, <ItemModel>{
             "internalName": "EquipmentTools11",
             "displayName": "Void Imperium Pik",
             "specific": {
@@ -136895,9 +137087,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 768
+            "slabOrder": 769
         }),
-        new ItemBase(1360, <ItemModel>{
+        new ItemBase(1361, <ItemModel>{
             "internalName": "EquipmentTools8",
             "displayName": "Lustre Pickaxe",
             "specific": {
@@ -137121,9 +137313,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 769
+            "slabOrder": 770
         }),
-        new ItemBase(1361, <ItemModel>{
+        new ItemBase(1362, <ItemModel>{
             "internalName": "EquipmentTools12",
             "displayName": "Starfire Pickaxe",
             "specific": {
@@ -137372,9 +137564,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 770
+            "slabOrder": 771
         }),
-        new ItemBase(1362, <ItemModel>{
+        new ItemBase(1363, <ItemModel>{
             "internalName": "EquipmentTools9",
             "displayName": "Dreadlo Pickolo",
             "specific": {
@@ -137633,9 +137825,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 771
+            "slabOrder": 772
         }),
-        new ItemBase(1363, <ItemModel>{
+        new ItemBase(1364, <ItemModel>{
             "internalName": "EquipmentTools14",
             "displayName": "Marbiglass Pickaxe",
             "specific": {
@@ -137909,9 +138101,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 772
+            "slabOrder": 773
         }),
-        new ItemBase(1364, <ItemModel>{
+        new ItemBase(1365, <ItemModel>{
             "internalName": "EquipmentTools15",
             "displayName": "Destroyer of the Mollo Gomme",
             "specific": {
@@ -138215,9 +138407,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 773
+            "slabOrder": 774
         }),
-        new ItemBase(1365, <ItemModel>{
+        new ItemBase(1366, <ItemModel>{
             "internalName": "EquipmentTools16",
             "displayName": "Prehistoric Pickaxe",
             "specific": {
@@ -138531,9 +138723,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 776
+            "slabOrder": 777
         }),
-        new ItemBase(1366, <ItemModel>{
+        new ItemBase(1367, <ItemModel>{
             "internalName": "EquipmentTools10",
             "displayName": "Poopy Pickaxe",
             "specific": {
@@ -138596,9 +138788,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 774
+            "slabOrder": 775
         }),
-        new ItemBase(1367, <ItemModel>{
+        new ItemBase(1368, <ItemModel>{
             "internalName": "EquipmentTools13",
             "displayName": "Skewered Snek",
             "specific": {
@@ -138645,9 +138837,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 775
+            "slabOrder": 776
         }),
-        new ItemBase(1368, <ItemModel>{
+        new ItemBase(1369, <ItemModel>{
             "internalName": "EquipmentToolsHatchet0",
             "displayName": "Old Hatchet",
             "specific": {
@@ -138694,9 +138886,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 777
+            "slabOrder": 778
         }),
-        new ItemBase(1369, <ItemModel>{
+        new ItemBase(1370, <ItemModel>{
             "internalName": "EquipmentToolsHatchet3",
             "displayName": "Copper Chopper",
             "specific": {
@@ -138785,9 +138977,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 778
+            "slabOrder": 779
         }),
-        new ItemBase(1370, <ItemModel>{
+        new ItemBase(1371, <ItemModel>{
             "internalName": "EquipmentToolsHatchet1",
             "displayName": "Iron Hatchet",
             "specific": {
@@ -138876,9 +139068,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Class EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 779
+            "slabOrder": 780
         }),
-        new ItemBase(1371, <ItemModel>{
+        new ItemBase(1372, <ItemModel>{
             "internalName": "EquipmentToolsHatchet2b",
             "displayName": "Stinky Axe",
             "specific": {
@@ -138925,9 +139117,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 780
+            "slabOrder": 781
         }),
-        new ItemBase(1372, <ItemModel>{
+        new ItemBase(1373, <ItemModel>{
             "internalName": "EquipmentToolsHatchet2",
             "displayName": "Golden Axe",
             "specific": {
@@ -139051,9 +139243,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Coins Dropped by Monsters"),
                 "displayName": undefined
             },
-            "slabOrder": 781
+            "slabOrder": 782
         }),
-        new ItemBase(1373, <ItemModel>{
+        new ItemBase(1374, <ItemModel>{
             "internalName": "EquipmentToolsHatchet4",
             "displayName": "Plat Hatchet",
             "specific": {
@@ -139202,9 +139394,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 782
+            "slabOrder": 783
         }),
-        new ItemBase(1374, <ItemModel>{
+        new ItemBase(1375, <ItemModel>{
             "internalName": "EquipmentToolsHatchet5",
             "displayName": "Dementia Dicer",
             "specific": {
@@ -139378,9 +139570,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 783
+            "slabOrder": 784
         }),
-        new ItemBase(1375, <ItemModel>{
+        new ItemBase(1376, <ItemModel>{
             "internalName": "EquipmentToolsHatchet7",
             "displayName": "Void Imperium Axe",
             "specific": {
@@ -139579,9 +139771,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 784
+            "slabOrder": 785
         }),
-        new ItemBase(1376, <ItemModel>{
+        new ItemBase(1377, <ItemModel>{
             "internalName": "EquipmentToolsHatchet6",
             "displayName": "Lustre Logger",
             "specific": {
@@ -139805,9 +139997,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 785
+            "slabOrder": 786
         }),
-        new ItemBase(1377, <ItemModel>{
+        new ItemBase(1378, <ItemModel>{
             "internalName": "EquipmentToolsHatchet8",
             "displayName": "Starfire Hatchet",
             "specific": {
@@ -140056,9 +140248,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 786
+            "slabOrder": 787
         }),
-        new ItemBase(1378, <ItemModel>{
+        new ItemBase(1379, <ItemModel>{
             "internalName": "EquipmentToolsHatchet9",
             "displayName": "Dreadlo Hatchet",
             "specific": {
@@ -140317,9 +140509,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 787
+            "slabOrder": 788
         }),
-        new ItemBase(1379, <ItemModel>{
+        new ItemBase(1380, <ItemModel>{
             "internalName": "EquipmentToolsHatchet12",
             "displayName": "Marbiglass Hatchet",
             "specific": {
@@ -140593,9 +140785,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 788
+            "slabOrder": 789
         }),
-        new ItemBase(1380, <ItemModel>{
+        new ItemBase(1381, <ItemModel>{
             "internalName": "EquipmentToolsHatchet10",
             "displayName": "Annihilator of the Yggdrasil",
             "specific": {
@@ -140914,9 +141106,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 789
+            "slabOrder": 790
         }),
-        new ItemBase(1381, <ItemModel>{
+        new ItemBase(1382, <ItemModel>{
             "internalName": "EquipmentToolsHatchet11",
             "displayName": "Grumbie the Hatchet Hammer",
             "specific": {
@@ -140963,9 +141155,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 790
+            "slabOrder": 791
         }),
-        new ItemBase(1382, <ItemModel>{
+        new ItemBase(1383, <ItemModel>{
             "internalName": "EquipmentToolsHatchet13",
             "displayName": "Prehistoric Choppah",
             "specific": {
@@ -141289,9 +141481,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 791
+            "slabOrder": 792
         }),
-        new ItemBase(1383, <ItemModel>{
+        new ItemBase(1384, <ItemModel>{
             "internalName": "FishingRod1",
             "displayName": "Wood Fishing Rod",
             "specific": {
@@ -141323,7 +141515,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1384, <ItemModel>{
+        new ItemBase(1385, <ItemModel>{
             "internalName": "FishingRod2",
             "displayName": "Copper Fish Rod",
             "specific": {
@@ -141427,9 +141619,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 792
+            "slabOrder": 793
         }),
-        new ItemBase(1385, <ItemModel>{
+        new ItemBase(1386, <ItemModel>{
             "internalName": "FishingRod3",
             "displayName": "Iron Fishing Rod",
             "specific": {
@@ -141548,9 +141740,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Class EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 793
+            "slabOrder": 794
         }),
-        new ItemBase(1386, <ItemModel>{
+        new ItemBase(1387, <ItemModel>{
             "internalName": "FishingRod4",
             "displayName": "Gold Fishing Rod",
             "specific": {
@@ -141689,9 +141881,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Coins Dropped by Monsters"),
                 "displayName": undefined
             },
-            "slabOrder": 794
+            "slabOrder": 795
         }),
-        new ItemBase(1387, <ItemModel>{
+        new ItemBase(1388, <ItemModel>{
             "internalName": "FishingRod5",
             "displayName": "Plat Fishing Rod",
             "specific": {
@@ -141855,9 +142047,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 795
+            "slabOrder": 796
         }),
-        new ItemBase(1388, <ItemModel>{
+        new ItemBase(1389, <ItemModel>{
             "internalName": "FishingRod6",
             "displayName": "Dementia Rod for Fishing",
             "specific": {
@@ -142046,9 +142238,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 796
+            "slabOrder": 797
         }),
-        new ItemBase(1389, <ItemModel>{
+        new ItemBase(1390, <ItemModel>{
             "internalName": "FishingRod7",
             "displayName": "Void Imperium Rod",
             "specific": {
@@ -142277,9 +142469,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 797
+            "slabOrder": 798
         }),
-        new ItemBase(1390, <ItemModel>{
+        new ItemBase(1391, <ItemModel>{
             "internalName": "FishingRod8",
             "displayName": "Lustre Rod",
             "specific": {
@@ -142528,9 +142720,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 798
+            "slabOrder": 799
         }),
-        new ItemBase(1391, <ItemModel>{
+        new ItemBase(1392, <ItemModel>{
             "internalName": "FishingRod9",
             "displayName": "Starfire Rod",
             "specific": {
@@ -142804,9 +142996,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 799
+            "slabOrder": 800
         }),
-        new ItemBase(1392, <ItemModel>{
+        new ItemBase(1393, <ItemModel>{
             "internalName": "FishingRod10",
             "displayName": "Dreadlo Rod",
             "specific": {
@@ -143090,9 +143282,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 800
+            "slabOrder": 801
         }),
-        new ItemBase(1393, <ItemModel>{
+        new ItemBase(1394, <ItemModel>{
             "internalName": "FishingRod11",
             "displayName": "Marbiglass Rod",
             "specific": {
@@ -143391,9 +143583,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 801
+            "slabOrder": 802
         }),
-        new ItemBase(1394, <ItemModel>{
+        new ItemBase(1395, <ItemModel>{
             "internalName": "FishingRod12",
             "displayName": "Angler of the Iliunne",
             "specific": {
@@ -143722,9 +143914,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 802
+            "slabOrder": 803
         }),
-        new ItemBase(1395, <ItemModel>{
+        new ItemBase(1396, <ItemModel>{
             "internalName": "FishingRod13",
             "displayName": "Prehistoric Rod",
             "specific": {
@@ -144063,9 +144255,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 803
+            "slabOrder": 804
         }),
-        new ItemBase(1396, <ItemModel>{
+        new ItemBase(1397, <ItemModel>{
             "internalName": "CatchingNet1",
             "displayName": "Bug Net",
             "specific": {
@@ -144097,7 +144289,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1397, <ItemModel>{
+        new ItemBase(1398, <ItemModel>{
             "internalName": "CatchingNet2",
             "displayName": "Copper Netted Net",
             "specific": {
@@ -144201,9 +144393,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 804
+            "slabOrder": 805
         }),
-        new ItemBase(1398, <ItemModel>{
+        new ItemBase(1399, <ItemModel>{
             "internalName": "CatchingNet3",
             "displayName": "Reinforced Net",
             "specific": {
@@ -144322,9 +144514,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Class EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 805
+            "slabOrder": 806
         }),
-        new ItemBase(1399, <ItemModel>{
+        new ItemBase(1400, <ItemModel>{
             "internalName": "CatchingNet4",
             "displayName": "Golden Net",
             "specific": {
@@ -144463,9 +144655,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Coins Dropped by Monsters"),
                 "displayName": undefined
             },
-            "slabOrder": 806
+            "slabOrder": 807
         }),
-        new ItemBase(1400, <ItemModel>{
+        new ItemBase(1401, <ItemModel>{
             "internalName": "CatchingNet5",
             "displayName": "Platinet",
             "specific": {
@@ -144629,9 +144821,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 807
+            "slabOrder": 808
         }),
-        new ItemBase(1401, <ItemModel>{
+        new ItemBase(1402, <ItemModel>{
             "internalName": "CatchingNet6",
             "displayName": "Dementia Net",
             "specific": {
@@ -144836,9 +145028,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 808
+            "slabOrder": 809
         }),
-        new ItemBase(1402, <ItemModel>{
+        new ItemBase(1403, <ItemModel>{
             "internalName": "CatchingNet7",
             "displayName": "Void Imperium Net",
             "specific": {
@@ -145052,9 +145244,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 809
+            "slabOrder": 810
         }),
-        new ItemBase(1403, <ItemModel>{
+        new ItemBase(1404, <ItemModel>{
             "internalName": "CatchingNet8",
             "displayName": "Lustre Netting",
             "specific": {
@@ -145293,9 +145485,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 810
+            "slabOrder": 811
         }),
-        new ItemBase(1404, <ItemModel>{
+        new ItemBase(1405, <ItemModel>{
             "internalName": "CatchingNet9",
             "displayName": "Starfire Trim Netting",
             "specific": {
@@ -145559,9 +145751,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 811
+            "slabOrder": 812
         }),
-        new ItemBase(1405, <ItemModel>{
+        new ItemBase(1406, <ItemModel>{
             "internalName": "CatchingNet10",
             "displayName": "Dreadlo Matted Netting",
             "specific": {
@@ -145835,9 +146027,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 812
+            "slabOrder": 813
         }),
-        new ItemBase(1406, <ItemModel>{
+        new ItemBase(1407, <ItemModel>{
             "internalName": "CatchingNet11",
             "displayName": "Marbiglass Netting",
             "specific": {
@@ -146126,9 +146318,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 813
+            "slabOrder": 814
         }),
-        new ItemBase(1407, <ItemModel>{
+        new ItemBase(1408, <ItemModel>{
             "internalName": "CatchingNet12",
             "displayName": "Wrangler of the Qoxzul",
             "specific": {
@@ -146447,9 +146639,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 814
+            "slabOrder": 815
         }),
-        new ItemBase(1408, <ItemModel>{
+        new ItemBase(1409, <ItemModel>{
             "internalName": "CatchingNet13",
             "displayName": "Prehistoric Netting",
             "specific": {
@@ -146778,9 +146970,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 815
+            "slabOrder": 816
         }),
-        new ItemBase(1409, <ItemModel>{
+        new ItemBase(1410, <ItemModel>{
             "internalName": "TrapBoxSet1",
             "displayName": "Cardboard Traps",
             "specific": {
@@ -146872,9 +147064,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 816
+            "slabOrder": 817
         }),
-        new ItemBase(1410, <ItemModel>{
+        new ItemBase(1411, <ItemModel>{
             "internalName": "TrapBoxSet2",
             "displayName": "Silkskin Traps",
             "specific": {
@@ -147013,9 +147205,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 817
+            "slabOrder": 818
         }),
-        new ItemBase(1411, <ItemModel>{
+        new ItemBase(1412, <ItemModel>{
             "internalName": "TrapBoxSet3",
             "displayName": "Wooden Traps",
             "specific": {
@@ -147154,9 +147346,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 818
+            "slabOrder": 819
         }),
-        new ItemBase(1412, <ItemModel>{
+        new ItemBase(1413, <ItemModel>{
             "internalName": "TrapBoxSet4",
             "displayName": "Natural Traps",
             "specific": {
@@ -147314,9 +147506,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 819
+            "slabOrder": 820
         }),
-        new ItemBase(1413, <ItemModel>{
+        new ItemBase(1414, <ItemModel>{
             "internalName": "TrapBoxSet5",
             "displayName": "Steel Traps",
             "specific": {
@@ -147499,9 +147691,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 820
+            "slabOrder": 821
         }),
-        new ItemBase(1414, <ItemModel>{
+        new ItemBase(1415, <ItemModel>{
             "internalName": "TrapBoxSet6",
             "displayName": "Meaty Traps",
             "specific": {
@@ -147709,9 +147901,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 821
+            "slabOrder": 822
         }),
-        new ItemBase(1415, <ItemModel>{
+        new ItemBase(1416, <ItemModel>{
             "internalName": "TrapBoxSet7",
             "displayName": "Royal Traps",
             "specific": {
@@ -147941,9 +148133,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 822
+            "slabOrder": 823
         }),
-        new ItemBase(1416, <ItemModel>{
+        new ItemBase(1417, <ItemModel>{
             "internalName": "TrapBoxSet8",
             "displayName": "Egalitarian Traps",
             "specific": {
@@ -148203,9 +148395,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 823
+            "slabOrder": 824
         }),
-        new ItemBase(1417, <ItemModel>{
+        new ItemBase(1418, <ItemModel>{
             "internalName": "TrapBoxSet9",
             "displayName": "Forbidden Traps",
             "specific": {
@@ -148490,9 +148682,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 824
+            "slabOrder": 825
         }),
-        new ItemBase(1418, <ItemModel>{
+        new ItemBase(1419, <ItemModel>{
             "internalName": "TrapBoxSet10",
             "displayName": "Containment of the Zrgyios",
             "specific": {
@@ -148797,9 +148989,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 825
+            "slabOrder": 826
         }),
-        new ItemBase(1419, <ItemModel>{
+        new ItemBase(1420, <ItemModel>{
             "internalName": "TrapBoxSet11",
             "displayName": "Prehistoric Traps",
             "specific": {
@@ -149124,9 +149316,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 826
+            "slabOrder": 827
         }),
-        new ItemBase(1420, <ItemModel>{
+        new ItemBase(1421, <ItemModel>{
             "internalName": "WorshipSkull1",
             "displayName": "Wax Skull",
             "specific": {
@@ -149174,9 +149366,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 827
+            "slabOrder": 828
         }),
-        new ItemBase(1421, <ItemModel>{
+        new ItemBase(1422, <ItemModel>{
             "internalName": "WorshipSkull2",
             "displayName": "Ceramic Skull",
             "specific": {
@@ -149281,9 +149473,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Mining and Chopping Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 828
+            "slabOrder": 829
         }),
-        new ItemBase(1422, <ItemModel>{
+        new ItemBase(1423, <ItemModel>{
             "internalName": "WorshipSkull3",
             "displayName": "Horned Skull",
             "specific": {
@@ -149388,9 +149580,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Fishing and Catching Efficiency"),
                 "displayName": undefined
             },
-            "slabOrder": 829
+            "slabOrder": 830
         }),
-        new ItemBase(1423, <ItemModel>{
+        new ItemBase(1424, <ItemModel>{
             "internalName": "WorshipSkull4",
             "displayName": "Prickle Skull",
             "specific": {
@@ -149520,9 +149712,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Critters and Souls gained"),
                 "displayName": undefined
             },
-            "slabOrder": 830
+            "slabOrder": 831
         }),
-        new ItemBase(1424, <ItemModel>{
+        new ItemBase(1425, <ItemModel>{
             "internalName": "WorshipSkull5",
             "displayName": "Manifested Skull",
             "specific": {
@@ -149677,9 +149869,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% AFK Gains"),
                 "displayName": undefined
             },
-            "slabOrder": 831
+            "slabOrder": 832
         }),
-        new ItemBase(1425, <ItemModel>{
+        new ItemBase(1426, <ItemModel>{
             "internalName": "WorshipSkull6",
             "displayName": "Glauss Skull",
             "specific": {
@@ -149854,9 +150046,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Total Damage"),
                 "displayName": undefined
             },
-            "slabOrder": 832
+            "slabOrder": 833
         }),
-        new ItemBase(1426, <ItemModel>{
+        new ItemBase(1427, <ItemModel>{
             "internalName": "WorshipSkull7",
             "displayName": "Luciferian Skull",
             "specific": {
@@ -150041,9 +150233,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Faster Monster Respawning"),
                 "displayName": undefined
             },
-            "slabOrder": 833
+            "slabOrder": 834
         }),
-        new ItemBase(1427, <ItemModel>{
+        new ItemBase(1428, <ItemModel>{
             "internalName": "WorshipSkull8",
             "displayName": "Slush Skull",
             "specific": {
@@ -150091,9 +150283,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 834
+            "slabOrder": 835
         }),
-        new ItemBase(1428, <ItemModel>{
+        new ItemBase(1429, <ItemModel>{
             "internalName": "WorshipSkull9",
             "displayName": "Dreadnaught Skull",
             "specific": {
@@ -150323,9 +150515,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% Lab and Divinity EXP Gain"),
                 "displayName": undefined
             },
-            "slabOrder": 835
+            "slabOrder": 836
         }),
-        new ItemBase(1429, <ItemModel>{
+        new ItemBase(1430, <ItemModel>{
             "internalName": "WorshipSkull10",
             "displayName": "Cultist Skull",
             "specific": {
@@ -150570,9 +150762,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("+{% All Stat"),
                 "displayName": undefined
             },
-            "slabOrder": 836
+            "slabOrder": 837
         }),
-        new ItemBase(1430, <ItemModel>{
+        new ItemBase(1431, <ItemModel>{
             "internalName": "WorshipSkull11",
             "displayName": "Crystal Skull of Esquire Vnoze",
             "specific": {
@@ -150842,9 +151034,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Higher Winners Bonuses from Summoning"),
                 "displayName": undefined
             },
-            "slabOrder": 837
+            "slabOrder": 838
         }),
-        new ItemBase(1431, <ItemModel>{
+        new ItemBase(1432, <ItemModel>{
             "internalName": "WorshipSkull12",
             "displayName": "Prehistoric Skull",
             "specific": {
@@ -151134,9 +151326,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x EXP Gain in all World 7 Skills"),
                 "displayName": undefined
             },
-            "slabOrder": 838
+            "slabOrder": 839
         }),
-        new ItemBase(1432, <ItemModel>{
+        new ItemBase(1433, <ItemModel>{
             "internalName": "DNAgun0",
             "displayName": "Sappy DNA Splicer",
             "specific": {
@@ -151183,9 +151375,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 839
+            "slabOrder": 840
         }),
-        new ItemBase(1433, <ItemModel>{
+        new ItemBase(1434, <ItemModel>{
             "internalName": "DNAgun1",
             "displayName": "Bolstered DNA Splicer",
             "specific": {
@@ -151278,9 +151470,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 840
+            "slabOrder": 841
         }),
-        new ItemBase(1434, <ItemModel>{
+        new ItemBase(1435, <ItemModel>{
             "internalName": "DNAgun2",
             "displayName": "Double Barreled DNA Splicer",
             "specific": {
@@ -151388,9 +151580,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 841
+            "slabOrder": 842
         }),
-        new ItemBase(1435, <ItemModel>{
+        new ItemBase(1436, <ItemModel>{
             "internalName": "DNAgun3",
             "displayName": "Ergonomic DNA Splicer",
             "specific": {
@@ -151513,9 +151705,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 842
+            "slabOrder": 843
         }),
-        new ItemBase(1436, <ItemModel>{
+        new ItemBase(1437, <ItemModel>{
             "internalName": "FoodHealth1",
             "displayName": "Nomwich",
             "specific": {
@@ -151549,9 +151741,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 843
+            "slabOrder": 844
         }),
-        new ItemBase(1437, <ItemModel>{
+        new ItemBase(1438, <ItemModel>{
             "internalName": "FoodHealth3",
             "displayName": "Hot Dog",
             "specific": {
@@ -151633,9 +151825,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 844
+            "slabOrder": 845
         }),
-        new ItemBase(1438, <ItemModel>{
+        new ItemBase(1439, <ItemModel>{
             "internalName": "FoodHealth2",
             "displayName": "Cheezy Pizza",
             "specific": {
@@ -151701,9 +151893,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 845
+            "slabOrder": 846
         }),
-        new ItemBase(1439, <ItemModel>{
+        new ItemBase(1440, <ItemModel>{
             "internalName": "Peanut",
             "displayName": "Peanut",
             "specific": {
@@ -151814,9 +152006,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 846
+            "slabOrder": 847
         }),
-        new ItemBase(1440, <ItemModel>{
+        new ItemBase(1441, <ItemModel>{
             "internalName": "FoodHealth4",
             "displayName": "Saucy Weiner",
             "specific": {
@@ -151850,9 +152042,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 850
+            "slabOrder": 851
         }),
-        new ItemBase(1441, <ItemModel>{
+        new ItemBase(1442, <ItemModel>{
             "internalName": "FoodHealth6",
             "displayName": "Kebab Sticks",
             "specific": {
@@ -151998,9 +152190,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 851
+            "slabOrder": 852
         }),
-        new ItemBase(1442, <ItemModel>{
+        new ItemBase(1443, <ItemModel>{
             "internalName": "FoodHealth7",
             "displayName": "Meat Pie",
             "specific": {
@@ -152178,9 +152370,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 852
+            "slabOrder": 853
         }),
-        new ItemBase(1443, <ItemModel>{
+        new ItemBase(1444, <ItemModel>{
             "internalName": "FoodHealth10",
             "displayName": "Mountain Bread",
             "specific": {
@@ -152374,9 +152566,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 853
+            "slabOrder": 854
         }),
-        new ItemBase(1444, <ItemModel>{
+        new ItemBase(1445, <ItemModel>{
             "internalName": "FoodHealth9",
             "displayName": "Yeti Ham",
             "specific": {
@@ -152426,9 +152618,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 854
+            "slabOrder": 855
         }),
-        new ItemBase(1445, <ItemModel>{
+        new ItemBase(1446, <ItemModel>{
             "internalName": "FoodHealth11",
             "displayName": "Sheepie Dairy",
             "specific": {
@@ -152462,9 +152654,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 855
+            "slabOrder": 856
         }),
-        new ItemBase(1446, <ItemModel>{
+        new ItemBase(1447, <ItemModel>{
             "internalName": "FoodHealth13",
             "displayName": "Cupcake",
             "specific": {
@@ -152498,9 +152690,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 856
+            "slabOrder": 857
         }),
-        new ItemBase(1447, <ItemModel>{
+        new ItemBase(1448, <ItemModel>{
             "internalName": "FoodHealth12",
             "displayName": "Spicy Space Ribs",
             "specific": {
@@ -152534,9 +152726,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 857
+            "slabOrder": 858
         }),
-        new ItemBase(1448, <ItemModel>{
+        new ItemBase(1449, <ItemModel>{
             "internalName": "FoodHealth14",
             "displayName": "Lemon Slice",
             "specific": {
@@ -152570,9 +152762,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 858
+            "slabOrder": 859
         }),
-        new ItemBase(1449, <ItemModel>{
+        new ItemBase(1450, <ItemModel>{
             "internalName": "FoodHealth15",
             "displayName": "Grilled Cheese Nomwich",
             "specific": {
@@ -152606,9 +152798,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 859
+            "slabOrder": 860
         }),
-        new ItemBase(1450, <ItemModel>{
+        new ItemBase(1451, <ItemModel>{
             "internalName": "FoodHealth16",
             "displayName": "Raw Nigiri",
             "specific": {
@@ -152642,9 +152834,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 860
+            "slabOrder": 861
         }),
-        new ItemBase(1451, <ItemModel>{
+        new ItemBase(1452, <ItemModel>{
             "internalName": "FoodHealth17",
             "displayName": "Dumpling",
             "specific": {
@@ -152694,9 +152886,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 861
+            "slabOrder": 862
         }),
-        new ItemBase(1452, <ItemModel>{
+        new ItemBase(1453, <ItemModel>{
             "internalName": "FoodHealth18",
             "displayName": "Saltwater Taffy",
             "specific": {
@@ -152730,9 +152922,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 862
+            "slabOrder": 863
         }),
-        new ItemBase(1453, <ItemModel>{
+        new ItemBase(1454, <ItemModel>{
             "internalName": "FoodHealth19",
             "displayName": "Sugar Cookie",
             "specific": {
@@ -152766,9 +152958,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 863
+            "slabOrder": 864
         }),
-        new ItemBase(1454, <ItemModel>{
+        new ItemBase(1455, <ItemModel>{
             "internalName": "FoodHealth5",
             "displayName": "Cranberry Jam",
             "specific": {
@@ -152802,9 +152994,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 847
+            "slabOrder": 848
         }),
-        new ItemBase(1455, <ItemModel>{
+        new ItemBase(1456, <ItemModel>{
             "internalName": "FoodHealth8",
             "displayName": "Crabby Cake Supreme",
             "specific": {
@@ -152823,7 +153015,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1456, <ItemModel>{
+        new ItemBase(1457, <ItemModel>{
             "internalName": "FoodEvent8",
             "displayName": "Milk Choco",
             "specific": {
@@ -152892,9 +153084,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 848
+            "slabOrder": 849
         }),
-        new ItemBase(1457, <ItemModel>{
+        new ItemBase(1458, <ItemModel>{
             "internalName": "Meatloaf",
             "displayName": "Magic Meatloaf",
             "specific": {
@@ -152976,9 +153168,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 849
+            "slabOrder": 850
         }),
-        new ItemBase(1458, <ItemModel>{
+        new ItemBase(1459, <ItemModel>{
             "internalName": "FoodPotOr1",
             "displayName": "Small Strength Potion",
             "specific": {
@@ -153236,9 +153428,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 864
+            "slabOrder": 865
         }),
-        new ItemBase(1459, <ItemModel>{
+        new ItemBase(1460, <ItemModel>{
             "internalName": "FoodPotOr2",
             "displayName": "Average Strength Potion",
             "specific": {
@@ -153432,9 +153624,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 865
+            "slabOrder": 866
         }),
-        new ItemBase(1460, <ItemModel>{
+        new ItemBase(1461, <ItemModel>{
             "internalName": "FoodPotOr3",
             "displayName": "Decent Strength Potion",
             "specific": {
@@ -153580,9 +153772,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 866
+            "slabOrder": 867
         }),
-        new ItemBase(1461, <ItemModel>{
+        new ItemBase(1462, <ItemModel>{
             "internalName": "FoodPotOr4",
             "displayName": "Potent Strength Potion",
             "specific": {
@@ -153616,9 +153808,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 867
+            "slabOrder": 868
         }),
-        new ItemBase(1462, <ItemModel>{
+        new ItemBase(1463, <ItemModel>{
             "internalName": "FoodPotRe1",
             "displayName": "Small Life Potion",
             "specific": {
@@ -153732,9 +153924,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 868
+            "slabOrder": 869
         }),
-        new ItemBase(1463, <ItemModel>{
+        new ItemBase(1464, <ItemModel>{
             "internalName": "FoodPotRe2",
             "displayName": "Average Life Potion",
             "specific": {
@@ -153800,9 +153992,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 869
+            "slabOrder": 870
         }),
-        new ItemBase(1464, <ItemModel>{
+        new ItemBase(1465, <ItemModel>{
             "internalName": "FoodPotRe3",
             "displayName": "Decent Life Potion",
             "specific": {
@@ -153980,9 +154172,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 870
+            "slabOrder": 871
         }),
-        new ItemBase(1465, <ItemModel>{
+        new ItemBase(1466, <ItemModel>{
             "internalName": "FoodPotRe4",
             "displayName": "Potent Life Potion",
             "specific": {
@@ -154016,9 +154208,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 871
+            "slabOrder": 872
         }),
-        new ItemBase(1466, <ItemModel>{
+        new ItemBase(1467, <ItemModel>{
             "internalName": "FoodPotGr1",
             "displayName": "Small Speed Potion",
             "specific": {
@@ -154436,9 +154628,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 872
+            "slabOrder": 873
         }),
-        new ItemBase(1467, <ItemModel>{
+        new ItemBase(1468, <ItemModel>{
             "internalName": "FoodPotGr2",
             "displayName": "Average Speed Potion",
             "specific": {
@@ -154616,9 +154808,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 873
+            "slabOrder": 874
         }),
-        new ItemBase(1468, <ItemModel>{
+        new ItemBase(1469, <ItemModel>{
             "internalName": "FoodPotGr3",
             "displayName": "Decent Speed Potion",
             "specific": {
@@ -154700,9 +154892,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 874
+            "slabOrder": 875
         }),
-        new ItemBase(1469, <ItemModel>{
+        new ItemBase(1470, <ItemModel>{
             "internalName": "FoodPotGr4",
             "displayName": "Potent Speed Potion",
             "specific": {
@@ -154752,9 +154944,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 875
+            "slabOrder": 876
         }),
-        new ItemBase(1470, <ItemModel>{
+        new ItemBase(1471, <ItemModel>{
             "internalName": "FoodEvent7",
             "displayName": "Minto Choco",
             "specific": {
@@ -154823,9 +155015,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 876
+            "slabOrder": 877
         }),
-        new ItemBase(1471, <ItemModel>{
+        new ItemBase(1472, <ItemModel>{
             "internalName": "FoodPotMana1",
             "displayName": "Small Mana Potion",
             "specific": {
@@ -154939,9 +155131,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 877
+            "slabOrder": 878
         }),
-        new ItemBase(1472, <ItemModel>{
+        new ItemBase(1473, <ItemModel>{
             "internalName": "FoodPotMana2",
             "displayName": "Average Mana Potion",
             "specific": {
@@ -154958,9 +155150,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 878
+            "slabOrder": 879
         }),
-        new ItemBase(1473, <ItemModel>{
+        new ItemBase(1474, <ItemModel>{
             "internalName": "FoodPotMana3",
             "displayName": "Decent Mana Potion",
             "specific": {
@@ -154994,9 +155186,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 879
+            "slabOrder": 880
         }),
-        new ItemBase(1474, <ItemModel>{
+        new ItemBase(1475, <ItemModel>{
             "internalName": "FoodPotMana4",
             "displayName": "Potent Mana Potion",
             "specific": {
@@ -155174,9 +155366,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 880
+            "slabOrder": 881
         }),
-        new ItemBase(1475, <ItemModel>{
+        new ItemBase(1476, <ItemModel>{
             "internalName": "FoodPotYe1",
             "displayName": "Small EXP Potion",
             "specific": {
@@ -155242,9 +155434,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 881
+            "slabOrder": 882
         }),
-        new ItemBase(1476, <ItemModel>{
+        new ItemBase(1477, <ItemModel>{
             "internalName": "FoodPotYe2",
             "displayName": "Average EXP Potion",
             "specific": {
@@ -155534,9 +155726,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 882
+            "slabOrder": 883
         }),
-        new ItemBase(1477, <ItemModel>{
+        new ItemBase(1478, <ItemModel>{
             "internalName": "FoodPotYe3",
             "displayName": "Decent EXP Potion",
             "specific": {
@@ -155586,9 +155778,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 883
+            "slabOrder": 884
         }),
-        new ItemBase(1478, <ItemModel>{
+        new ItemBase(1479, <ItemModel>{
             "internalName": "FoodPotYe4",
             "displayName": "Potent EXP Potion",
             "specific": {
@@ -155622,9 +155814,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 884
+            "slabOrder": 885
         }),
-        new ItemBase(1479, <ItemModel>{
+        new ItemBase(1480, <ItemModel>{
             "internalName": "FoodPotYe5",
             "displayName": "Quotient EXP Potion",
             "specific": {
@@ -156058,9 +156250,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 885
+            "slabOrder": 886
         }),
-        new ItemBase(1480, <ItemModel>{
+        new ItemBase(1481, <ItemModel>{
             "internalName": "FoodEvent6",
             "displayName": "Lemony Choco",
             "specific": {
@@ -156129,9 +156321,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 886
+            "slabOrder": 887
         }),
-        new ItemBase(1481, <ItemModel>{
+        new ItemBase(1482, <ItemModel>{
             "internalName": "Pearl3",
             "displayName": "Shiny Pearl",
             "specific": {
@@ -156223,9 +156415,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 887
+            "slabOrder": 888
         }),
-        new ItemBase(1482, <ItemModel>{
+        new ItemBase(1483, <ItemModel>{
             "internalName": "FoodMining1",
             "displayName": "Icing Ironbite",
             "specific": {
@@ -156321,9 +156513,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 888
+            "slabOrder": 889
         }),
-        new ItemBase(1483, <ItemModel>{
+        new ItemBase(1484, <ItemModel>{
             "internalName": "FoodEvent1",
             "displayName": "Giftybread Man",
             "specific": {
@@ -156441,9 +156633,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 889
+            "slabOrder": 890
         }),
-        new ItemBase(1484, <ItemModel>{
+        new ItemBase(1485, <ItemModel>{
             "internalName": "Pearl2",
             "displayName": "Stained Pearl",
             "specific": {
@@ -156554,9 +156746,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 890
+            "slabOrder": 891
         }),
-        new ItemBase(1485, <ItemModel>{
+        new ItemBase(1486, <ItemModel>{
             "internalName": "FoodChoppin1",
             "displayName": "Saucy Logfries",
             "specific": {
@@ -156636,9 +156828,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 891
+            "slabOrder": 892
         }),
-        new ItemBase(1486, <ItemModel>{
+        new ItemBase(1487, <ItemModel>{
             "internalName": "FoodEvent2",
             "displayName": "Chogg Nog",
             "specific": {
@@ -156792,9 +156984,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 892
+            "slabOrder": 893
         }),
-        new ItemBase(1487, <ItemModel>{
+        new ItemBase(1488, <ItemModel>{
             "internalName": "FoodFish1",
             "displayName": "Slurpin Herm",
             "specific": {
@@ -156874,9 +157066,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 893
+            "slabOrder": 894
         }),
-        new ItemBase(1488, <ItemModel>{
+        new ItemBase(1489, <ItemModel>{
             "internalName": "FoodEvent3",
             "displayName": "Candy Canes",
             "specific": {
@@ -156994,9 +157186,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 894
+            "slabOrder": 895
         }),
-        new ItemBase(1489, <ItemModel>{
+        new ItemBase(1490, <ItemModel>{
             "internalName": "Pearl1",
             "displayName": "Aqua Pearl",
             "specific": {
@@ -157143,9 +157335,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 895
+            "slabOrder": 896
         }),
-        new ItemBase(1490, <ItemModel>{
+        new ItemBase(1491, <ItemModel>{
             "internalName": "FoodCatch1",
             "displayName": "Buttered Toasted Butter",
             "specific": {
@@ -157225,9 +157417,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 896
+            "slabOrder": 897
         }),
-        new ItemBase(1491, <ItemModel>{
+        new ItemBase(1492, <ItemModel>{
             "internalName": "FoodEvent4",
             "displayName": "Mistleberries",
             "specific": {
@@ -157381,9 +157573,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 897
+            "slabOrder": 898
         }),
-        new ItemBase(1492, <ItemModel>{
+        new ItemBase(1493, <ItemModel>{
             "internalName": "FoodTrapping1",
             "displayName": "Critter Numnums",
             "specific": {
@@ -157463,9 +157655,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 898
+            "slabOrder": 899
         }),
-        new ItemBase(1493, <ItemModel>{
+        new ItemBase(1494, <ItemModel>{
             "internalName": "FoodWorship1",
             "displayName": "Soulble Gum",
             "specific": {
@@ -157561,9 +157753,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 899
+            "slabOrder": 900
         }),
-        new ItemBase(1494, <ItemModel>{
+        new ItemBase(1495, <ItemModel>{
             "internalName": "Bullet",
             "displayName": "Bullet",
             "specific": {
@@ -157643,9 +157835,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 900
+            "slabOrder": 901
         }),
-        new ItemBase(1495, <ItemModel>{
+        new ItemBase(1496, <ItemModel>{
             "internalName": "BulletB",
             "displayName": "FMJ Bullet",
             "specific": {
@@ -157740,9 +157932,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 901
+            "slabOrder": 902
         }),
-        new ItemBase(1496, <ItemModel>{
+        new ItemBase(1497, <ItemModel>{
             "internalName": "Bullet3",
             "displayName": "Coldseeker Bullet",
             "specific": {
@@ -157853,9 +158045,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 902
+            "slabOrder": 903
         }),
-        new ItemBase(1497, <ItemModel>{
+        new ItemBase(1498, <ItemModel>{
             "internalName": "MidnightCookie",
             "displayName": "Midnight Cookie",
             "specific": {
@@ -158081,9 +158273,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 903
+            "slabOrder": 904
         }),
-        new ItemBase(1498, <ItemModel>{
+        new ItemBase(1499, <ItemModel>{
             "internalName": "FoodEvent5",
             "displayName": "Cherry Choco",
             "specific": {
@@ -158152,9 +158344,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 904
+            "slabOrder": 905
         }),
-        new ItemBase(1499, <ItemModel>{
+        new ItemBase(1500, <ItemModel>{
             "internalName": "PeanutG",
             "displayName": "Golden Peanut",
             "specific": {
@@ -158263,9 +158455,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 905
+            "slabOrder": 906
         }),
-        new ItemBase(1500, <ItemModel>{
+        new ItemBase(1501, <ItemModel>{
             "internalName": "FoodG1",
             "displayName": "Golden Jam",
             "specific": {
@@ -158555,9 +158747,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 906
+            "slabOrder": 907
         }),
-        new ItemBase(1501, <ItemModel>{
+        new ItemBase(1502, <ItemModel>{
             "internalName": "FoodG2",
             "displayName": "Golden Kebabs",
             "specific": {
@@ -158847,9 +159039,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 907
+            "slabOrder": 908
         }),
-        new ItemBase(1502, <ItemModel>{
+        new ItemBase(1503, <ItemModel>{
             "internalName": "FoodG3",
             "displayName": "Golden Meat Pie",
             "specific": {
@@ -159843,9 +160035,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 908
+            "slabOrder": 909
         }),
-        new ItemBase(1503, <ItemModel>{
+        new ItemBase(1504, <ItemModel>{
             "internalName": "FoodG4",
             "displayName": "Golden Nomwich",
             "specific": {
@@ -161079,9 +161271,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 909
+            "slabOrder": 910
         }),
-        new ItemBase(1504, <ItemModel>{
+        new ItemBase(1505, <ItemModel>{
             "internalName": "FoodG5",
             "displayName": "Golden Ham",
             "specific": {
@@ -161753,9 +161945,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 910
+            "slabOrder": 911
         }),
-        new ItemBase(1505, <ItemModel>{
+        new ItemBase(1506, <ItemModel>{
             "internalName": "FoodG6",
             "displayName": "Golden Bread",
             "specific": {
@@ -161898,9 +162090,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 911
+            "slabOrder": 912
         }),
-        new ItemBase(1506, <ItemModel>{
+        new ItemBase(1507, <ItemModel>{
             "internalName": "FoodG7",
             "displayName": "Golden Ribs",
             "specific": {
@@ -162610,9 +162802,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 912
+            "slabOrder": 913
         }),
-        new ItemBase(1507, <ItemModel>{
+        new ItemBase(1508, <ItemModel>{
             "internalName": "FoodG8",
             "displayName": "Golden Cheese",
             "specific": {
@@ -163178,9 +163370,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 913
+            "slabOrder": 914
         }),
-        new ItemBase(1508, <ItemModel>{
+        new ItemBase(1509, <ItemModel>{
             "internalName": "FoodG9",
             "displayName": "Golden Grilled Cheese Nomwich",
             "specific": {
@@ -163954,9 +164146,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 914
+            "slabOrder": 915
         }),
-        new ItemBase(1509, <ItemModel>{
+        new ItemBase(1510, <ItemModel>{
             "internalName": "FoodG10",
             "displayName": "Golden Hampter Gummy Candy",
             "specific": {
@@ -164250,9 +164442,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 915
+            "slabOrder": 916
         }),
-        new ItemBase(1510, <ItemModel>{
+        new ItemBase(1511, <ItemModel>{
             "internalName": "FoodG11",
             "displayName": "Golden Nigiri",
             "specific": {
@@ -164402,9 +164594,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 916
+            "slabOrder": 917
         }),
-        new ItemBase(1511, <ItemModel>{
+        new ItemBase(1512, <ItemModel>{
             "internalName": "FoodG12",
             "displayName": "Golden Dumpling",
             "specific": {
@@ -164666,9 +164858,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 917
+            "slabOrder": 918
         }),
-        new ItemBase(1512, <ItemModel>{
+        new ItemBase(1513, <ItemModel>{
             "internalName": "FoodG13",
             "displayName": "Golden Cake",
             "specific": {
@@ -164888,9 +165080,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 918
+            "slabOrder": 919
         }),
-        new ItemBase(1513, <ItemModel>{
+        new ItemBase(1514, <ItemModel>{
             "internalName": "FoodG14",
             "displayName": "Golden Saltwater Taffy",
             "specific": {
@@ -165344,9 +165536,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 919
+            "slabOrder": 920
         }),
-        new ItemBase(1514, <ItemModel>{
+        new ItemBase(1515, <ItemModel>{
             "internalName": "FoodG15",
             "displayName": "Golden Sugar Cookie",
             "specific": {
@@ -165384,9 +165576,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 920
+            "slabOrder": 921
         }),
-        new ItemBase(1515, <ItemModel>{
+        new ItemBase(1516, <ItemModel>{
             "internalName": "ButterBar",
             "displayName": "Butter Bar",
             "specific": {
@@ -165424,9 +165616,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 921
+            "slabOrder": 922
         }),
-        new ItemBase(1516, <ItemModel>{
+        new ItemBase(1517, <ItemModel>{
             "internalName": "rtt0",
             "displayName": "Bottled Town Teleport",
             "specific": {
@@ -165891,9 +166083,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 922
+            "slabOrder": 923
         }),
-        new ItemBase(1517, <ItemModel>{
+        new ItemBase(1518, <ItemModel>{
             "internalName": "ResetFrag",
             "displayName": "Talent Point Reset Fragment",
             "specific": {
@@ -169526,9 +169718,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 923
+            "slabOrder": 924
         }),
-        new ItemBase(1518, <ItemModel>{
+        new ItemBase(1519, <ItemModel>{
             "internalName": "ResetCompleted",
             "displayName": "Talent Point Reset Potion",
             "specific": {
@@ -169694,9 +169886,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 924
+            "slabOrder": 925
         }),
-        new ItemBase(1519, <ItemModel>{
+        new ItemBase(1520, <ItemModel>{
             "internalName": "ResetCompletedS",
             "displayName": "Star Talent Reset Potion",
             "specific": {
@@ -169930,9 +170122,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 925
+            "slabOrder": 926
         }),
-        new ItemBase(1520, <ItemModel>{
+        new ItemBase(1521, <ItemModel>{
             "internalName": "ClassSwap",
             "displayName": "Sub Class Swap Token",
             "specific": {
@@ -170050,9 +170242,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 926
+            "slabOrder": 927
         }),
-        new ItemBase(1521, <ItemModel>{
+        new ItemBase(1522, <ItemModel>{
             "internalName": "ClassSwapB",
             "displayName": "Elite Class Swap Token",
             "specific": {
@@ -170094,9 +170286,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 927
+            "slabOrder": 928
         }),
-        new ItemBase(1522, <ItemModel>{
+        new ItemBase(1523, <ItemModel>{
             "internalName": "ClassSwapC",
             "displayName": "Complete Class Redo Token",
             "specific": {
@@ -170129,9 +170321,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 928
+            "slabOrder": 929
         }),
-        new ItemBase(1523, <ItemModel>{
+        new ItemBase(1524, <ItemModel>{
             "internalName": "ResetBox",
             "displayName": "Post Office Box Reseto Magnifico",
             "specific": {
@@ -170265,9 +170457,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 929
+            "slabOrder": 930
         }),
-        new ItemBase(1524, <ItemModel>{
+        new ItemBase(1525, <ItemModel>{
             "internalName": "Ht",
             "displayName": "Hat Premiumifier",
             "specific": {
@@ -170358,7 +170550,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1525, <ItemModel>{
+        new ItemBase(1526, <ItemModel>{
             "internalName": "StonePremRestore",
             "displayName": "Premium Stone Refunder",
             "specific": {
@@ -170393,7 +170585,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1526, <ItemModel>{
+        new ItemBase(1527, <ItemModel>{
             "internalName": "StonePremStatswap",
             "displayName": "Premium Bonus Swapper",
             "specific": {
@@ -170428,7 +170620,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1527, <ItemModel>{
+        new ItemBase(1528, <ItemModel>{
             "internalName": "ExpBalloon1",
             "displayName": "Small Experience Balloon",
             "specific": {
@@ -171063,9 +171255,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 947
+            "slabOrder": 948
         }),
-        new ItemBase(1528, <ItemModel>{
+        new ItemBase(1529, <ItemModel>{
             "internalName": "ExpBalloon2",
             "displayName": "Medium Experience Balloon",
             "specific": {
@@ -171412,9 +171604,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 948
+            "slabOrder": 949
         }),
-        new ItemBase(1529, <ItemModel>{
+        new ItemBase(1530, <ItemModel>{
             "internalName": "ExpBalloon3",
             "displayName": "Large Experience Balloon",
             "specific": {
@@ -171669,9 +171861,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 949
+            "slabOrder": 950
         }),
-        new ItemBase(1530, <ItemModel>{
+        new ItemBase(1531, <ItemModel>{
             "internalName": "JobApplication",
             "displayName": "Job Application",
             "specific": {
@@ -171704,9 +171896,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1065
+            "slabOrder": 1068
         }),
-        new ItemBase(1531, <ItemModel>{
+        new ItemBase(1532, <ItemModel>{
             "internalName": "SmithingHammerChisel",
             "displayName": "Sculpting Tools",
             "specific": {
@@ -171739,9 +171931,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1066
+            "slabOrder": 1069
         }),
-        new ItemBase(1532, <ItemModel>{
+        new ItemBase(1533, <ItemModel>{
             "internalName": "SmithingHammerChisel2",
             "displayName": "Guilding Tools",
             "specific": {
@@ -171774,9 +171966,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1067
+            "slabOrder": 1070
         }),
-        new ItemBase(1533, <ItemModel>{
+        new ItemBase(1534, <ItemModel>{
             "internalName": "SmithingHammerChisel3",
             "displayName": "Onyx Tools",
             "specific": {
@@ -171809,9 +172001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1068
+            "slabOrder": 1071
         }),
-        new ItemBase(1534, <ItemModel>{
+        new ItemBase(1535, <ItemModel>{
             "internalName": "SmithingHammerChisel4",
             "displayName": "Zenith Tools",
             "specific": {
@@ -171844,9 +172036,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1069
+            "slabOrder": 1072
         }),
-        new ItemBase(1535, <ItemModel>{
+        new ItemBase(1536, <ItemModel>{
             "internalName": "BobJoePickle",
             "displayName": "BobJoePickle",
             "specific": {
@@ -171895,9 +172087,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1070
+            "slabOrder": 1073
         }),
-        new ItemBase(1536, <ItemModel>{
+        new ItemBase(1537, <ItemModel>{
             "internalName": "BallJoePickle",
             "displayName": "BallJoePickle",
             "specific": {
@@ -171930,9 +172122,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1071
+            "slabOrder": 1074
         }),
-        new ItemBase(1537, <ItemModel>{
+        new ItemBase(1538, <ItemModel>{
             "internalName": "BoneJoePickle",
             "displayName": "BoneJoePickle",
             "specific": {
@@ -171965,9 +172157,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1072
+            "slabOrder": 1075
         }),
-        new ItemBase(1538, <ItemModel>{
+        new ItemBase(1539, <ItemModel>{
             "internalName": "Quest1",
             "displayName": "Mining Certificate",
             "specific": {
@@ -172000,9 +172192,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1073
+            "slabOrder": 1076
         }),
-        new ItemBase(1539, <ItemModel>{
+        new ItemBase(1540, <ItemModel>{
             "internalName": "Crystal1",
             "displayName": "Desert Topaz",
             "specific": {
@@ -172067,9 +172259,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1074
+            "slabOrder": 1077
         }),
-        new ItemBase(1540, <ItemModel>{
+        new ItemBase(1541, <ItemModel>{
             "internalName": "Crystal2",
             "displayName": "Glacier Quartz",
             "specific": {
@@ -172134,9 +172326,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1075
+            "slabOrder": 1078
         }),
-        new ItemBase(1541, <ItemModel>{
+        new ItemBase(1542, <ItemModel>{
             "internalName": "Crystal3",
             "displayName": "Galaxial Amethyst",
             "specific": {
@@ -172201,9 +172393,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1076
+            "slabOrder": 1079
         }),
-        new ItemBase(1542, <ItemModel>{
+        new ItemBase(1543, <ItemModel>{
             "internalName": "Crystal4",
             "displayName": "Magma Geode",
             "specific": {
@@ -172268,9 +172460,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1077
+            "slabOrder": 1080
         }),
-        new ItemBase(1543, <ItemModel>{
+        new ItemBase(1544, <ItemModel>{
             "internalName": "Crystal5",
             "displayName": "Spirit Diamond",
             "specific": {
@@ -172335,9 +172527,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1078
+            "slabOrder": 1081
         }),
-        new ItemBase(1544, <ItemModel>{
+        new ItemBase(1545, <ItemModel>{
             "internalName": "Crystal6",
             "displayName": "Gem to W7",
             "specific": {
@@ -172370,9 +172562,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1079
+            "slabOrder": 1082
         }),
-        new ItemBase(1545, <ItemModel>{
+        new ItemBase(1546, <ItemModel>{
             "internalName": "PeanutS",
             "displayName": "Stone Peanut",
             "specific": {
@@ -172405,9 +172597,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1080
+            "slabOrder": 1083
         }),
-        new ItemBase(1546, <ItemModel>{
+        new ItemBase(1547, <ItemModel>{
             "internalName": "Quest3",
             "displayName": "Ketchup Bottle",
             "specific": {
@@ -172440,9 +172632,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1081
+            "slabOrder": 1084
         }),
-        new ItemBase(1547, <ItemModel>{
+        new ItemBase(1548, <ItemModel>{
             "internalName": "Quest4",
             "displayName": "Mustard Bottle",
             "specific": {
@@ -172475,9 +172667,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1082
+            "slabOrder": 1085
         }),
-        new ItemBase(1548, <ItemModel>{
+        new ItemBase(1549, <ItemModel>{
             "internalName": "Mayo",
             "displayName": "Mayonnaise Bottle",
             "specific": {
@@ -172510,9 +172702,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1083
+            "slabOrder": 1086
         }),
-        new ItemBase(1549, <ItemModel>{
+        new ItemBase(1550, <ItemModel>{
             "internalName": "Trash",
             "displayName": "Broken Weapon",
             "specific": {
@@ -172545,9 +172737,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1084
+            "slabOrder": 1087
         }),
-        new ItemBase(1550, <ItemModel>{
+        new ItemBase(1551, <ItemModel>{
             "internalName": "Trash2",
             "displayName": "Dried Paint Blob",
             "specific": {
@@ -172580,9 +172772,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1085
+            "slabOrder": 1088
         }),
-        new ItemBase(1551, <ItemModel>{
+        new ItemBase(1552, <ItemModel>{
             "internalName": "Trash3",
             "displayName": "Engraved Bullet",
             "specific": {
@@ -172615,9 +172807,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1086
+            "slabOrder": 1089
         }),
-        new ItemBase(1552, <ItemModel>{
+        new ItemBase(1553, <ItemModel>{
             "internalName": "Quest5",
             "displayName": "Class Certificate",
             "specific": {
@@ -172633,9 +172825,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1087
+            "slabOrder": 1090
         }),
-        new ItemBase(1553, <ItemModel>{
+        new ItemBase(1554, <ItemModel>{
             "internalName": "Quest6",
             "displayName": "Scouting Report",
             "specific": {
@@ -172668,9 +172860,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1088
+            "slabOrder": 1091
         }),
-        new ItemBase(1554, <ItemModel>{
+        new ItemBase(1555, <ItemModel>{
             "internalName": "Quest7",
             "displayName": "Strange Rock",
             "specific": {
@@ -172703,9 +172895,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1089
+            "slabOrder": 1092
         }),
-        new ItemBase(1555, <ItemModel>{
+        new ItemBase(1556, <ItemModel>{
             "internalName": "Quest8",
             "displayName": "Filler bc I messed up",
             "specific": {
@@ -172723,7 +172915,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1556, <ItemModel>{
+        new ItemBase(1557, <ItemModel>{
             "internalName": "Quest10",
             "displayName": "Green Tea",
             "specific": {
@@ -172739,9 +172931,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1090
+            "slabOrder": 1093
         }),
-        new ItemBase(1557, <ItemModel>{
+        new ItemBase(1558, <ItemModel>{
             "internalName": "Quest11",
             "displayName": "Forest Villas Flyer Thingy",
             "specific": {
@@ -172774,9 +172966,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1091
+            "slabOrder": 1094
         }),
-        new ItemBase(1558, <ItemModel>{
+        new ItemBase(1559, <ItemModel>{
             "internalName": "Quest12",
             "displayName": "Wood Board Bone",
             "specific": {
@@ -172809,9 +173001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1092
+            "slabOrder": 1095
         }),
-        new ItemBase(1559, <ItemModel>{
+        new ItemBase(1560, <ItemModel>{
             "internalName": "Quest13",
             "displayName": "Empty Box",
             "specific": {
@@ -172905,9 +173097,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1093
+            "slabOrder": 1096
         }),
-        new ItemBase(1560, <ItemModel>{
+        new ItemBase(1561, <ItemModel>{
             "internalName": "GoldricP2",
             "displayName": "Triumphant Treason",
             "specific": {
@@ -172940,9 +173132,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1108
+            "slabOrder": 1111
         }),
-        new ItemBase(1561, <ItemModel>{
+        new ItemBase(1562, <ItemModel>{
             "internalName": "GoldricP3",
             "displayName": "Claiming Cashe",
             "specific": {
@@ -172975,9 +173167,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1109
+            "slabOrder": 1112
         }),
-        new ItemBase(1562, <ItemModel>{
+        new ItemBase(1563, <ItemModel>{
             "internalName": "Quest30",
             "displayName": "Giftmas Box",
             "specific": {
@@ -173090,9 +173282,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 953
+            "slabOrder": 954
         }),
-        new ItemBase(1563, <ItemModel>{
+        new ItemBase(1564, <ItemModel>{
             "internalName": "Quest31",
             "displayName": "Gem Note",
             "specific": {
@@ -173110,7 +173302,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1564, <ItemModel>{
+        new ItemBase(1565, <ItemModel>{
             "internalName": "Cutter",
             "displayName": "Bolt Cutters",
             "specific": {
@@ -173143,9 +173335,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1110
+            "slabOrder": 1113
         }),
-        new ItemBase(1565, <ItemModel>{
+        new ItemBase(1566, <ItemModel>{
             "internalName": "Quest32",
             "displayName": "Monster Rating",
             "specific": {
@@ -173418,9 +173610,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1111
+            "slabOrder": 1114
         }),
-        new ItemBase(1566, <ItemModel>{
+        new ItemBase(1567, <ItemModel>{
             "internalName": "Quest33",
             "displayName": "Player Rating With Letter P",
             "specific": {
@@ -173453,9 +173645,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1112
+            "slabOrder": 1115
         }),
-        new ItemBase(1567, <ItemModel>{
+        new ItemBase(1568, <ItemModel>{
             "internalName": "Quest34",
             "displayName": "Player Rating With Letter S",
             "specific": {
@@ -173488,9 +173680,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1113
+            "slabOrder": 1116
         }),
-        new ItemBase(1568, <ItemModel>{
+        new ItemBase(1569, <ItemModel>{
             "internalName": "Quest35",
             "displayName": "Googley Eyes",
             "specific": {
@@ -173584,9 +173776,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 954
+            "slabOrder": 955
         }),
-        new ItemBase(1569, <ItemModel>{
+        new ItemBase(1570, <ItemModel>{
             "internalName": "Quest36",
             "displayName": "Dootjat Eye",
             "specific": {
@@ -173680,9 +173872,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 955
+            "slabOrder": 956
         }),
-        new ItemBase(1570, <ItemModel>{
+        new ItemBase(1571, <ItemModel>{
             "internalName": "Quest37",
             "displayName": "Silver Antique",
             "specific": {
@@ -173731,9 +173923,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1114
+            "slabOrder": 1117
         }),
-        new ItemBase(1571, <ItemModel>{
+        new ItemBase(1572, <ItemModel>{
             "internalName": "Quest38",
             "displayName": "Guild Giftbox",
             "specific": {
@@ -173766,9 +173958,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 956
+            "slabOrder": 957
         }),
-        new ItemBase(1572, <ItemModel>{
+        new ItemBase(1573, <ItemModel>{
             "internalName": "Quest39",
             "displayName": "Lovey Dovey Letter",
             "specific": {
@@ -173803,9 +173995,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 957
+            "slabOrder": 958
         }),
-        new ItemBase(1573, <ItemModel>{
+        new ItemBase(1574, <ItemModel>{
             "internalName": "Quest40",
             "displayName": "Choco Box",
             "specific": {
@@ -173890,9 +174082,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 958
+            "slabOrder": 959
         }),
-        new ItemBase(1574, <ItemModel>{
+        new ItemBase(1575, <ItemModel>{
             "internalName": "Quest41",
             "displayName": "Flowies",
             "specific": {
@@ -173925,9 +174117,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1115
+            "slabOrder": 1118
         }),
-        new ItemBase(1575, <ItemModel>{
+        new ItemBase(1576, <ItemModel>{
             "internalName": "Quest42",
             "displayName": "Egg Capsule",
             "specific": {
@@ -174024,9 +174216,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 959
+            "slabOrder": 960
         }),
-        new ItemBase(1576, <ItemModel>{
+        new ItemBase(1577, <ItemModel>{
             "internalName": "Quest43",
             "displayName": "Gummy Bunny",
             "specific": {
@@ -174093,9 +174285,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 960
+            "slabOrder": 961
         }),
-        new ItemBase(1577, <ItemModel>{
+        new ItemBase(1578, <ItemModel>{
             "internalName": "Quest44",
             "displayName": "Goldegg Capsule",
             "specific": {
@@ -174178,9 +174370,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 961
+            "slabOrder": 962
         }),
-        new ItemBase(1578, <ItemModel>{
+        new ItemBase(1579, <ItemModel>{
             "internalName": "Quest45",
             "displayName": "Sesame Seed",
             "specific": {
@@ -174213,9 +174405,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1116
+            "slabOrder": 1119
         }),
-        new ItemBase(1579, <ItemModel>{
+        new ItemBase(1580, <ItemModel>{
             "internalName": "Quest46",
             "displayName": "The Bobber Challenge Scroll",
             "specific": {
@@ -174248,9 +174440,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1117
+            "slabOrder": 1120
         }),
-        new ItemBase(1580, <ItemModel>{
+        new ItemBase(1581, <ItemModel>{
             "internalName": "Quest47",
             "displayName": "Elderly Peanut",
             "specific": {
@@ -174283,9 +174475,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1118
+            "slabOrder": 1121
         }),
-        new ItemBase(1581, <ItemModel>{
+        new ItemBase(1582, <ItemModel>{
             "internalName": "Quest48",
             "displayName": "Pete the Peanut",
             "specific": {
@@ -174301,9 +174493,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1119
+            "slabOrder": 1122
         }),
-        new ItemBase(1582, <ItemModel>{
+        new ItemBase(1583, <ItemModel>{
             "internalName": "Quest49",
             "displayName": "Summer Cooler",
             "specific": {
@@ -174387,9 +174579,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 962
+            "slabOrder": 963
         }),
-        new ItemBase(1583, <ItemModel>{
+        new ItemBase(1584, <ItemModel>{
             "internalName": "Quest50",
             "displayName": "Beach Oyster",
             "specific": {
@@ -174476,9 +174668,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 963
+            "slabOrder": 964
         }),
-        new ItemBase(1584, <ItemModel>{
+        new ItemBase(1585, <ItemModel>{
             "internalName": "Quest88",
             "displayName": "Golden Oyster",
             "specific": {
@@ -174532,9 +174724,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 984
+            "slabOrder": 985
         }),
-        new ItemBase(1585, <ItemModel>{
+        new ItemBase(1586, <ItemModel>{
             "internalName": "Quest51",
             "displayName": "Skull Coin",
             "specific": {
@@ -174583,9 +174775,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1132
+            "slabOrder": 1135
         }),
-        new ItemBase(1586, <ItemModel>{
+        new ItemBase(1587, <ItemModel>{
             "internalName": "Quest52",
             "displayName": "Coin",
             "specific": {
@@ -174618,9 +174810,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1133
+            "slabOrder": 1136
         }),
-        new ItemBase(1587, <ItemModel>{
+        new ItemBase(1588, <ItemModel>{
             "internalName": "PalmTreeD",
             "displayName": "Palm Tree Log",
             "specific": {
@@ -174653,9 +174845,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1134
+            "slabOrder": 1137
         }),
-        new ItemBase(1588, <ItemModel>{
+        new ItemBase(1589, <ItemModel>{
             "internalName": "Pearl4",
             "displayName": "Black Pearl",
             "specific": {
@@ -174985,9 +175177,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 950
+            "slabOrder": 951
         }),
-        new ItemBase(1589, <ItemModel>{
+        new ItemBase(1590, <ItemModel>{
             "internalName": "Pearl5",
             "displayName": "Holy Pearl",
             "specific": {
@@ -175345,9 +175537,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 952
+            "slabOrder": 953
         }),
-        new ItemBase(1590, <ItemModel>{
+        new ItemBase(1591, <ItemModel>{
             "internalName": "Pearl6",
             "displayName": "Divinity Pearl",
             "specific": {
@@ -175581,9 +175773,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 951
+            "slabOrder": 952
         }),
-        new ItemBase(1591, <ItemModel>{
+        new ItemBase(1592, <ItemModel>{
             "internalName": "Quest53",
             "displayName": "Meat Cube",
             "specific": {
@@ -175616,9 +175808,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1135
+            "slabOrder": 1138
         }),
-        new ItemBase(1592, <ItemModel>{
+        new ItemBase(1593, <ItemModel>{
             "internalName": "Quest54",
             "displayName": "Sand Pile",
             "specific": {
@@ -175651,9 +175843,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1136
+            "slabOrder": 1139
         }),
-        new ItemBase(1593, <ItemModel>{
+        new ItemBase(1594, <ItemModel>{
             "internalName": "Quest55",
             "displayName": "Buried Treasure",
             "specific": {
@@ -175686,9 +175878,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1137
+            "slabOrder": 1140
         }),
-        new ItemBase(1594, <ItemModel>{
+        new ItemBase(1595, <ItemModel>{
             "internalName": "Quest56",
             "displayName": "Dootophone",
             "specific": {
@@ -175721,9 +175913,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1138
+            "slabOrder": 1141
         }),
-        new ItemBase(1595, <ItemModel>{
+        new ItemBase(1596, <ItemModel>{
             "internalName": "Quest57",
             "displayName": "Damaged Cog",
             "specific": {
@@ -175756,9 +175948,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1139
+            "slabOrder": 1142
         }),
-        new ItemBase(1596, <ItemModel>{
+        new ItemBase(1597, <ItemModel>{
             "internalName": "Quest58",
             "displayName": "Refurbished Cog",
             "specific": {
@@ -175774,9 +175966,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1140
+            "slabOrder": 1143
         }),
-        new ItemBase(1597, <ItemModel>{
+        new ItemBase(1598, <ItemModel>{
             "internalName": "Quest59",
             "displayName": "Shuvelle's Vote",
             "specific": {
@@ -175809,9 +176001,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1141
+            "slabOrder": 1144
         }),
-        new ItemBase(1598, <ItemModel>{
+        new ItemBase(1599, <ItemModel>{
             "internalName": "Quest60",
             "displayName": "Yondergreens Vote",
             "specific": {
@@ -175844,9 +176036,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1142
+            "slabOrder": 1145
         }),
-        new ItemBase(1599, <ItemModel>{
+        new ItemBase(1600, <ItemModel>{
             "internalName": "Quest61",
             "displayName": "Bill Brr's Vote",
             "specific": {
@@ -175879,9 +176071,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1143
+            "slabOrder": 1146
         }),
-        new ItemBase(1600, <ItemModel>{
+        new ItemBase(1601, <ItemModel>{
             "internalName": "Quest62",
             "displayName": "Signed Contract",
             "specific": {
@@ -175914,9 +176106,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1144
+            "slabOrder": 1147
         }),
-        new ItemBase(1601, <ItemModel>{
+        new ItemBase(1602, <ItemModel>{
             "internalName": "Quest63",
             "displayName": "Shovel",
             "specific": {
@@ -175981,9 +176173,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1145
+            "slabOrder": 1148
         }),
-        new ItemBase(1602, <ItemModel>{
+        new ItemBase(1603, <ItemModel>{
             "internalName": "Quest64",
             "displayName": "2021 Giftmas Box",
             "specific": {
@@ -176032,9 +176224,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1146
+            "slabOrder": 1149
         }),
-        new ItemBase(1603, <ItemModel>{
+        new ItemBase(1604, <ItemModel>{
             "internalName": "Quest65",
             "displayName": "Pile of Processor Chips",
             "specific": {
@@ -176067,9 +176259,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1147
+            "slabOrder": 1150
         }),
-        new ItemBase(1604, <ItemModel>{
+        new ItemBase(1605, <ItemModel>{
             "internalName": "Quest66",
             "displayName": "Strung Jewels",
             "specific": {
@@ -176102,9 +176294,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1148
+            "slabOrder": 1151
         }),
-        new ItemBase(1605, <ItemModel>{
+        new ItemBase(1606, <ItemModel>{
             "internalName": "Quest67",
             "displayName": "Bottled World Town Teleport",
             "specific": {
@@ -176137,9 +176329,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1149
+            "slabOrder": 1152
         }),
-        new ItemBase(1606, <ItemModel>{
+        new ItemBase(1607, <ItemModel>{
             "internalName": "Whetstone",
             "displayName": "Anvil Reset Whetstone",
             "specific": {
@@ -176172,9 +176364,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1150
+            "slabOrder": 1153
         }),
-        new ItemBase(1607, <ItemModel>{
+        new ItemBase(1608, <ItemModel>{
             "internalName": "Quest68",
             "displayName": "Bucket of Slush",
             "specific": {
@@ -176268,9 +176460,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1151
+            "slabOrder": 1154
         }),
-        new ItemBase(1608, <ItemModel>{
+        new ItemBase(1609, <ItemModel>{
             "internalName": "Quest69",
             "displayName": "Skull",
             "specific": {
@@ -176319,9 +176511,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1152
+            "slabOrder": 1155
         }),
-        new ItemBase(1609, <ItemModel>{
+        new ItemBase(1610, <ItemModel>{
             "internalName": "Quest70",
             "displayName": "Phone Box",
             "specific": {
@@ -176354,9 +176546,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 964
+            "slabOrder": 965
         }),
-        new ItemBase(1610, <ItemModel>{
+        new ItemBase(1611, <ItemModel>{
             "internalName": "Quest71",
             "displayName": "Gem Envelope",
             "specific": {
@@ -176559,9 +176751,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 965
+            "slabOrder": 966
         }),
-        new ItemBase(1611, <ItemModel>{
+        new ItemBase(1612, <ItemModel>{
             "internalName": "Quest72",
             "displayName": "Bottled Wind",
             "specific": {
@@ -176754,9 +176946,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 966
+            "slabOrder": 967
         }),
-        new ItemBase(1612, <ItemModel>{
+        new ItemBase(1613, <ItemModel>{
             "internalName": "Quest73",
             "displayName": "Gaming Fertilizer",
             "specific": {
@@ -176965,9 +177157,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 967
+            "slabOrder": 968
         }),
-        new ItemBase(1613, <ItemModel>{
+        new ItemBase(1614, <ItemModel>{
             "internalName": "Quest74",
             "displayName": "Rift Tear",
             "specific": {
@@ -177096,9 +177288,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1153
+            "slabOrder": 1156
         }),
-        new ItemBase(1614, <ItemModel>{
+        new ItemBase(1615, <ItemModel>{
             "internalName": "Quest75",
             "displayName": "Spring Baggie",
             "specific": {
@@ -177114,9 +177306,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 982
+            "slabOrder": 983
         }),
-        new ItemBase(1615, <ItemModel>{
+        new ItemBase(1616, <ItemModel>{
             "internalName": "Quest76",
             "displayName": "Silver Pocketwatch",
             "specific": {
@@ -177221,9 +177413,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 992
+            "slabOrder": 993
         }),
-        new ItemBase(1616, <ItemModel>{
+        new ItemBase(1617, <ItemModel>{
             "internalName": "Quest77",
             "displayName": "Gold Pocketwatch",
             "specific": {
@@ -177293,9 +177485,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 993
+            "slabOrder": 994
         }),
-        new ItemBase(1617, <ItemModel>{
+        new ItemBase(1618, <ItemModel>{
             "internalName": "Quest78",
             "displayName": "Equinox Mirror",
             "specific": {
@@ -177328,9 +177520,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1154
+            "slabOrder": 1157
         }),
-        new ItemBase(1618, <ItemModel>{
+        new ItemBase(1619, <ItemModel>{
             "internalName": "Quest79",
             "displayName": "Halloween Treat",
             "specific": {
@@ -177509,9 +177701,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 994
+            "slabOrder": 995
         }),
-        new ItemBase(1619, <ItemModel>{
+        new ItemBase(1620, <ItemModel>{
             "internalName": "Quest80",
             "displayName": "Crop Transfer Ticket",
             "specific": {
@@ -177544,9 +177736,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 995
+            "slabOrder": 996
         }),
-        new ItemBase(1620, <ItemModel>{
+        new ItemBase(1621, <ItemModel>{
             "internalName": "Quest81",
             "displayName": "Compost Bag",
             "specific": {
@@ -177707,9 +177899,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1000
+            "slabOrder": 1003
         }),
-        new ItemBase(1621, <ItemModel>{
+        new ItemBase(1622, <ItemModel>{
             "internalName": "Quest82",
             "displayName": "Summoner Stone",
             "specific": {
@@ -177790,9 +177982,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1001
+            "slabOrder": 1004
         }),
-        new ItemBase(1622, <ItemModel>{
+        new ItemBase(1623, <ItemModel>{
             "internalName": "Quest83",
             "displayName": "Blue Tome Pages",
             "specific": {
@@ -177825,9 +178017,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1156
+            "slabOrder": 1159
         }),
-        new ItemBase(1623, <ItemModel>{
+        new ItemBase(1624, <ItemModel>{
             "internalName": "Quest84",
             "displayName": "Red Tome Pages",
             "specific": {
@@ -177860,9 +178052,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1157
+            "slabOrder": 1160
         }),
-        new ItemBase(1624, <ItemModel>{
+        new ItemBase(1625, <ItemModel>{
             "internalName": "Quest85",
             "displayName": "Anniversary Box",
             "specific": {
@@ -177878,9 +178070,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 983
+            "slabOrder": 984
         }),
-        new ItemBase(1625, <ItemModel>{
+        new ItemBase(1626, <ItemModel>{
             "internalName": "Quest86",
             "displayName": "Basketball",
             "specific": {
@@ -177929,9 +178121,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1123
+            "slabOrder": 1126
         }),
-        new ItemBase(1626, <ItemModel>{
+        new ItemBase(1627, <ItemModel>{
             "internalName": "Quest87",
             "displayName": "Secret Map",
             "specific": {
@@ -177964,9 +178156,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1125
+            "slabOrder": 1128
         }),
-        new ItemBase(1627, <ItemModel>{
+        new ItemBase(1628, <ItemModel>{
             "internalName": "Quest89",
             "displayName": "Event Point",
             "specific": {
@@ -178053,9 +178245,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 985
+            "slabOrder": 986
         }),
-        new ItemBase(1628, <ItemModel>{
+        new ItemBase(1629, <ItemModel>{
             "internalName": "Quest90",
             "displayName": "Blinding Lantern",
             "specific": {
@@ -178120,9 +178312,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 968
+            "slabOrder": 969
         }),
-        new ItemBase(1629, <ItemModel>{
+        new ItemBase(1630, <ItemModel>{
             "internalName": "Quest91",
             "displayName": "Golden Gift",
             "specific": {
@@ -178157,9 +178349,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 986
+            "slabOrder": 987
         }),
-        new ItemBase(1630, <ItemModel>{
+        new ItemBase(1631, <ItemModel>{
             "internalName": "Quest92",
             "displayName": "Giftmas Present",
             "specific": {
@@ -178175,9 +178367,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 987
+            "slabOrder": 988
         }),
-        new ItemBase(1631, <ItemModel>{
+        new ItemBase(1632, <ItemModel>{
             "internalName": "Quest93",
             "displayName": "Worship Floppy Disc",
             "specific": {
@@ -178210,9 +178402,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1126
+            "slabOrder": 1129
         }),
-        new ItemBase(1632, <ItemModel>{
+        new ItemBase(1633, <ItemModel>{
             "internalName": "Quest94",
             "displayName": "Temple Torch",
             "specific": {
@@ -178245,9 +178437,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 969
+            "slabOrder": 970
         }),
-        new ItemBase(1633, <ItemModel>{
+        new ItemBase(1634, <ItemModel>{
             "internalName": "Quest95",
             "displayName": "Winter Candle",
             "specific": {
@@ -178280,9 +178472,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1002
+            "slabOrder": 1005
         }),
-        new ItemBase(1634, <ItemModel>{
+        new ItemBase(1635, <ItemModel>{
             "internalName": "Quest111",
             "displayName": "Lucky Candle",
             "specific": {
@@ -178331,9 +178523,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1003
+            "slabOrder": 1006
         }),
-        new ItemBase(1635, <ItemModel>{
+        new ItemBase(1636, <ItemModel>{
             "internalName": "Quest96",
             "displayName": "Aethermoon",
             "specific": {
@@ -178368,9 +178560,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1006
+            "slabOrder": 1009
         }),
-        new ItemBase(1636, <ItemModel>{
+        new ItemBase(1637, <ItemModel>{
             "internalName": "Quest97",
             "displayName": "Charred Bone",
             "specific": {
@@ -178386,9 +178578,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1007
+            "slabOrder": 1010
         }),
-        new ItemBase(1637, <ItemModel>{
+        new ItemBase(1638, <ItemModel>{
             "internalName": "Quest98",
             "displayName": "Charred Fragment",
             "specific": {
@@ -178421,9 +178613,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1127
+            "slabOrder": 1130
         }),
-        new ItemBase(1638, <ItemModel>{
+        new ItemBase(1639, <ItemModel>{
             "internalName": "Quest99",
             "displayName": "Prisma Bubble",
             "specific": {
@@ -178456,9 +178648,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1175
+            "slabOrder": 1178
         }),
-        new ItemBase(1639, <ItemModel>{
+        new ItemBase(1640, <ItemModel>{
             "internalName": "Quest100",
             "displayName": "Aether Fragment",
             "specific": {
@@ -178491,9 +178683,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1128
+            "slabOrder": 1131
         }),
-        new ItemBase(1640, <ItemModel>{
+        new ItemBase(1641, <ItemModel>{
             "internalName": "Quest101",
             "displayName": "Arcane Rock",
             "specific": {
@@ -178528,9 +178720,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1008
+            "slabOrder": 1011
         }),
-        new ItemBase(1641, <ItemModel>{
+        new ItemBase(1642, <ItemModel>{
             "internalName": "Quest102",
             "displayName": "Spirit Offering",
             "specific": {
@@ -178563,9 +178755,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 996
+            "slabOrder": 997
         }),
-        new ItemBase(1642, <ItemModel>{
+        new ItemBase(1643, <ItemModel>{
             "internalName": "CaveGoldPiece",
             "displayName": "Strange Gold Piece",
             "specific": {
@@ -178598,9 +178790,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1159
+            "slabOrder": 1162
         }),
-        new ItemBase(1643, <ItemModel>{
+        new ItemBase(1644, <ItemModel>{
             "internalName": "Quest103",
             "displayName": "Fishbowl",
             "specific": {
@@ -178633,9 +178825,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 997
+            "slabOrder": 998
         }),
-        new ItemBase(1644, <ItemModel>{
+        new ItemBase(1645, <ItemModel>{
             "internalName": "Quest104",
             "displayName": "Darts",
             "specific": {
@@ -178684,9 +178876,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1124
+            "slabOrder": 1127
         }),
-        new ItemBase(1645, <ItemModel>{
+        new ItemBase(1646, <ItemModel>{
             "internalName": "Quest105",
             "displayName": "Unstable Reliquarium",
             "specific": {
@@ -178719,9 +178911,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1158
+            "slabOrder": 1161
         }),
-        new ItemBase(1646, <ItemModel>{
+        new ItemBase(1647, <ItemModel>{
             "internalName": "Quest106",
             "displayName": "Urie's Special Childhood Rock",
             "specific": {
@@ -178754,9 +178946,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1155
+            "slabOrder": 1158
         }),
-        new ItemBase(1647, <ItemModel>{
+        new ItemBase(1648, <ItemModel>{
             "internalName": "Quest107",
             "displayName": "Arcane Fragment",
             "specific": {
@@ -178789,9 +178981,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1129
+            "slabOrder": 1132
         }),
-        new ItemBase(1648, <ItemModel>{
+        new ItemBase(1649, <ItemModel>{
             "internalName": "Quest108",
             "displayName": "Stamina Battery",
             "specific": {
@@ -178888,9 +179080,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1009
+            "slabOrder": 1012
         }),
-        new ItemBase(1649, <ItemModel>{
+        new ItemBase(1650, <ItemModel>{
             "internalName": "Quest109",
             "displayName": "Cropfall Basket",
             "specific": {
@@ -178906,9 +179098,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 988
+            "slabOrder": 989
         }),
-        new ItemBase(1650, <ItemModel>{
+        new ItemBase(1651, <ItemModel>{
             "internalName": "Quest110",
             "displayName": "Zenith Cluster",
             "specific": {
@@ -178941,9 +179133,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1192
+            "slabOrder": 1195
         }),
-        new ItemBase(1651, <ItemModel>{
+        new ItemBase(1652, <ItemModel>{
             "internalName": "Quest113",
             "displayName": "Giftmas Gift",
             "specific": {
@@ -178959,9 +179151,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 989
+            "slabOrder": 990
         }),
-        new ItemBase(1652, <ItemModel>{
+        new ItemBase(1653, <ItemModel>{
             "internalName": "Quest114",
             "displayName": "Glimmerwick Candle",
             "specific": {
@@ -179010,9 +179202,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1004
+            "slabOrder": 1007
         }),
-        new ItemBase(1653, <ItemModel>{
+        new ItemBase(1654, <ItemModel>{
             "internalName": "Quest115",
             "displayName": "Half Finished Research Papers",
             "specific": {
@@ -179099,9 +179291,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1010
+            "slabOrder": 1013
         }),
-        new ItemBase(1654, <ItemModel>{
+        new ItemBase(1655, <ItemModel>{
             "internalName": "Quest117",
             "displayName": "Edible Coin",
             "specific": {
@@ -179136,9 +179328,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 990
+            "slabOrder": 991
         }),
-        new ItemBase(1655, <ItemModel>{
+        new ItemBase(1656, <ItemModel>{
             "internalName": "Quest119",
             "displayName": "Pet Bonus Token",
             "specific": {
@@ -179187,9 +179379,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1005
+            "slabOrder": 1008
         }),
-        new ItemBase(1656, <ItemModel>{
+        new ItemBase(1657, <ItemModel>{
             "internalName": "Quest120",
             "displayName": "Skeleton Key",
             "specific": {
@@ -179226,9 +179418,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 991
+            "slabOrder": 992
         }),
-        new ItemBase(1657, <ItemModel>{
+        new ItemBase(1658, <ItemModel>{
             "internalName": "Orblet",
             "displayName": "Orblet",
             "specific": {
@@ -179261,9 +179453,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1193
+            "slabOrder": 1196
         }),
-        new ItemBase(1658, <ItemModel>{
+        new ItemBase(1659, <ItemModel>{
             "internalName": "CKsing",
             "displayName": "Singularity Spiral",
             "specific": {
@@ -179296,9 +179488,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1194
+            "slabOrder": 1197
         }),
-        new ItemBase(1659, <ItemModel>{
+        new ItemBase(1660, <ItemModel>{
             "internalName": "EquipmentSmithingTabs2",
             "displayName": "Anvil Tab 2",
             "specific": {
@@ -179407,9 +179599,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1277
+            "slabOrder": 1280
         }),
-        new ItemBase(1660, <ItemModel>{
+        new ItemBase(1661, <ItemModel>{
             "internalName": "EquipmentSmithingTabs3",
             "displayName": "Anvil Tab 3",
             "specific": {
@@ -179518,9 +179710,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1278
+            "slabOrder": 1281
         }),
-        new ItemBase(1661, <ItemModel>{
+        new ItemBase(1662, <ItemModel>{
             "internalName": "EquipmentSmithingTabs4",
             "displayName": "Anvil Tab 4",
             "specific": {
@@ -179629,9 +179821,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1279
+            "slabOrder": 1282
         }),
-        new ItemBase(1662, <ItemModel>{
+        new ItemBase(1663, <ItemModel>{
             "internalName": "EquipmentSmithingTabs5",
             "displayName": "Anvil Tab 5",
             "specific": {
@@ -179740,9 +179932,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1280
+            "slabOrder": 1283
         }),
-        new ItemBase(1663, <ItemModel>{
+        new ItemBase(1664, <ItemModel>{
             "internalName": "EquipmentSmithingTabs6",
             "displayName": "Anvil Tab 6",
             "specific": {
@@ -179851,9 +180043,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1281
+            "slabOrder": 1284
         }),
-        new ItemBase(1664, <ItemModel>{
+        new ItemBase(1665, <ItemModel>{
             "internalName": "EquipmentSmithingTabs7",
             "displayName": "Anvil Tab 7",
             "specific": {
@@ -179962,9 +180154,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1282
+            "slabOrder": 1285
         }),
-        new ItemBase(1665, <ItemModel>{
+        new ItemBase(1666, <ItemModel>{
             "internalName": "EquipmentStatues1",
             "displayName": "Power Statue",
             "specific": {
@@ -180245,9 +180437,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1245
+            "slabOrder": 1248
         }),
-        new ItemBase(1666, <ItemModel>{
+        new ItemBase(1667, <ItemModel>{
             "internalName": "EquipmentStatues2",
             "displayName": "Speed Statue",
             "specific": {
@@ -180544,9 +180736,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1246
+            "slabOrder": 1249
         }),
-        new ItemBase(1667, <ItemModel>{
+        new ItemBase(1668, <ItemModel>{
             "internalName": "EquipmentStatues3",
             "displayName": "Mining Statue",
             "specific": {
@@ -180667,9 +180859,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1247
+            "slabOrder": 1250
         }),
-        new ItemBase(1668, <ItemModel>{
+        new ItemBase(1669, <ItemModel>{
             "internalName": "EquipmentStatues4",
             "displayName": "Feasty Statue",
             "specific": {
@@ -181030,9 +181222,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1248
+            "slabOrder": 1251
         }),
-        new ItemBase(1669, <ItemModel>{
+        new ItemBase(1670, <ItemModel>{
             "internalName": "EquipmentStatues5",
             "displayName": "Health Statue",
             "specific": {
@@ -181329,9 +181521,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1249
+            "slabOrder": 1252
         }),
-        new ItemBase(1670, <ItemModel>{
+        new ItemBase(1671, <ItemModel>{
             "internalName": "EquipmentStatues6",
             "displayName": "Kachow Statue",
             "specific": {
@@ -181484,9 +181676,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1250
+            "slabOrder": 1253
         }),
-        new ItemBase(1671, <ItemModel>{
+        new ItemBase(1672, <ItemModel>{
             "internalName": "EquipmentStatues7",
             "displayName": "Lumberbob Statue",
             "specific": {
@@ -181607,9 +181799,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1251
+            "slabOrder": 1254
         }),
-        new ItemBase(1672, <ItemModel>{
+        new ItemBase(1673, <ItemModel>{
             "internalName": "EquipmentStatues8",
             "displayName": "Thicc Skin Statue",
             "specific": {
@@ -181714,9 +181906,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1252
+            "slabOrder": 1255
         }),
-        new ItemBase(1673, <ItemModel>{
+        new ItemBase(1674, <ItemModel>{
             "internalName": "EquipmentStatues9",
             "displayName": "Oceanman Statue",
             "specific": {
@@ -181789,9 +181981,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1253
+            "slabOrder": 1256
         }),
-        new ItemBase(1674, <ItemModel>{
+        new ItemBase(1675, <ItemModel>{
             "internalName": "EquipmentStatues10",
             "displayName": "Ol Reliable Statue",
             "specific": {
@@ -181864,9 +182056,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1254
+            "slabOrder": 1257
         }),
-        new ItemBase(1675, <ItemModel>{
+        new ItemBase(1676, <ItemModel>{
             "internalName": "EquipmentStatues11",
             "displayName": "Exp Book Statue",
             "specific": {
@@ -182067,9 +182259,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1255
+            "slabOrder": 1258
         }),
-        new ItemBase(1676, <ItemModel>{
+        new ItemBase(1677, <ItemModel>{
             "internalName": "EquipmentStatues12",
             "displayName": "Anvil Statue",
             "specific": {
@@ -182238,9 +182430,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1256
+            "slabOrder": 1259
         }),
-        new ItemBase(1677, <ItemModel>{
+        new ItemBase(1678, <ItemModel>{
             "internalName": "EquipmentStatues13",
             "displayName": "Cauldron Statue",
             "specific": {
@@ -182457,9 +182649,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1257
+            "slabOrder": 1260
         }),
-        new ItemBase(1678, <ItemModel>{
+        new ItemBase(1679, <ItemModel>{
             "internalName": "EquipmentStatues14",
             "displayName": "Beholder Statue",
             "specific": {
@@ -182580,9 +182772,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1258
+            "slabOrder": 1261
         }),
-        new ItemBase(1679, <ItemModel>{
+        new ItemBase(1680, <ItemModel>{
             "internalName": "EquipmentStatues15",
             "displayName": "Bullseye Statue",
             "specific": {
@@ -182703,9 +182895,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1259
+            "slabOrder": 1262
         }),
-        new ItemBase(1680, <ItemModel>{
+        new ItemBase(1681, <ItemModel>{
             "internalName": "EquipmentStatues16",
             "displayName": "Box Statue",
             "specific": {
@@ -182794,9 +182986,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1260
+            "slabOrder": 1263
         }),
-        new ItemBase(1681, <ItemModel>{
+        new ItemBase(1682, <ItemModel>{
             "internalName": "EquipmentStatues17",
             "displayName": "Twosoul Statue",
             "specific": {
@@ -182901,9 +183093,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1261
+            "slabOrder": 1264
         }),
-        new ItemBase(1682, <ItemModel>{
+        new ItemBase(1683, <ItemModel>{
             "internalName": "EquipmentStatues18",
             "displayName": "EhExPee Statue",
             "specific": {
@@ -183248,9 +183440,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1262
+            "slabOrder": 1265
         }),
-        new ItemBase(1683, <ItemModel>{
+        new ItemBase(1684, <ItemModel>{
             "internalName": "EquipmentStatues19",
             "displayName": "Seesaw Statue",
             "specific": {
@@ -183339,9 +183531,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1263
+            "slabOrder": 1266
         }),
-        new ItemBase(1684, <ItemModel>{
+        new ItemBase(1685, <ItemModel>{
             "internalName": "EquipmentStatues20",
             "displayName": "Pecunia Statue",
             "specific": {
@@ -183526,9 +183718,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1264
+            "slabOrder": 1267
         }),
-        new ItemBase(1685, <ItemModel>{
+        new ItemBase(1686, <ItemModel>{
             "internalName": "EquipmentStatues21",
             "displayName": "Mutton Statue",
             "specific": {
@@ -183729,9 +183921,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1265
+            "slabOrder": 1268
         }),
-        new ItemBase(1686, <ItemModel>{
+        new ItemBase(1687, <ItemModel>{
             "internalName": "EquipmentStatues22",
             "displayName": "Egg Statue",
             "specific": {
@@ -183916,9 +184108,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1266
+            "slabOrder": 1269
         }),
-        new ItemBase(1687, <ItemModel>{
+        new ItemBase(1688, <ItemModel>{
             "internalName": "EquipmentStatues23",
             "displayName": "Battleaxe Statue",
             "specific": {
@@ -184119,9 +184311,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1267
+            "slabOrder": 1270
         }),
-        new ItemBase(1688, <ItemModel>{
+        new ItemBase(1689, <ItemModel>{
             "internalName": "EquipmentStatues24",
             "displayName": "Spiral Statue",
             "specific": {
@@ -184258,9 +184450,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1268
+            "slabOrder": 1271
         }),
-        new ItemBase(1689, <ItemModel>{
+        new ItemBase(1690, <ItemModel>{
             "internalName": "EquipmentStatues25",
             "displayName": "Boat Statue",
             "specific": {
@@ -184461,9 +184653,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1269
+            "slabOrder": 1272
         }),
-        new ItemBase(1690, <ItemModel>{
+        new ItemBase(1691, <ItemModel>{
             "internalName": "EquipmentStatues26",
             "displayName": "Compost Statue",
             "specific": {
@@ -184680,9 +184872,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1270
+            "slabOrder": 1273
         }),
-        new ItemBase(1691, <ItemModel>{
+        new ItemBase(1692, <ItemModel>{
             "internalName": "EquipmentStatues27",
             "displayName": "Stealth Statue",
             "specific": {
@@ -184851,9 +185043,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1271
+            "slabOrder": 1274
         }),
-        new ItemBase(1692, <ItemModel>{
+        new ItemBase(1693, <ItemModel>{
             "internalName": "EquipmentStatues28",
             "displayName": "Essence Statue",
             "specific": {
@@ -184990,9 +185182,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1272
+            "slabOrder": 1275
         }),
-        new ItemBase(1693, <ItemModel>{
+        new ItemBase(1694, <ItemModel>{
             "internalName": "EquipmentStatues29",
             "displayName": "Villager Statue",
             "specific": {
@@ -185049,9 +185241,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1273
+            "slabOrder": 1276
         }),
-        new ItemBase(1694, <ItemModel>{
+        new ItemBase(1695, <ItemModel>{
             "internalName": "EquipmentStatues30",
             "displayName": "Dragon Warrior Statue",
             "specific": {
@@ -185127,9 +185319,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1274
+            "slabOrder": 1277
         }),
-        new ItemBase(1695, <ItemModel>{
+        new ItemBase(1696, <ItemModel>{
             "internalName": "EquipmentStatues31",
             "displayName": "Spelunky Statue",
             "specific": {
@@ -185586,9 +185778,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1275
+            "slabOrder": 1278
         }),
-        new ItemBase(1696, <ItemModel>{
+        new ItemBase(1697, <ItemModel>{
             "internalName": "EquipmentStatues32",
             "displayName": "Reef Coral Statue",
             "specific": {
@@ -186045,9 +186237,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1276
+            "slabOrder": 1279
         }),
-        new ItemBase(1697, <ItemModel>{
+        new ItemBase(1698, <ItemModel>{
             "internalName": "SmithingRecipes1",
             "displayName": "Beginner Recipe",
             "specific": {
@@ -186127,9 +186319,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1283
+            "slabOrder": 1286
         }),
-        new ItemBase(1698, <ItemModel>{
+        new ItemBase(1699, <ItemModel>{
             "internalName": "SmithingRecipes2",
             "displayName": "Novice Recipe",
             "specific": {
@@ -186177,9 +186369,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1284
+            "slabOrder": 1287
         }),
-        new ItemBase(1699, <ItemModel>{
+        new ItemBase(1700, <ItemModel>{
             "internalName": "SmithingRecipes3",
             "displayName": "Apprentice Recipe",
             "specific": {
@@ -186227,9 +186419,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1285
+            "slabOrder": 1288
         }),
-        new ItemBase(1700, <ItemModel>{
+        new ItemBase(1701, <ItemModel>{
             "internalName": "SmithingRecipes4",
             "displayName": "Journeyman Recipe",
             "specific": {
@@ -186261,9 +186453,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1286
+            "slabOrder": 1289
         }),
-        new ItemBase(1701, <ItemModel>{
+        new ItemBase(1702, <ItemModel>{
             "internalName": "SmithingRecipes5",
             "displayName": "Adept Recipe",
             "specific": {
@@ -186295,9 +186487,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1287
+            "slabOrder": 1290
         }),
-        new ItemBase(1702, <ItemModel>{
+        new ItemBase(1703, <ItemModel>{
             "internalName": "SmithingRecipes6",
             "displayName": "Master Recipe",
             "specific": {
@@ -186329,9 +186521,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1288
+            "slabOrder": 1291
         }),
-        new ItemBase(1703, <ItemModel>{
+        new ItemBase(1704, <ItemModel>{
             "internalName": "SmithingRecipes7",
             "displayName": "Virtuoso Recipe",
             "specific": {
@@ -186363,9 +186555,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1289
+            "slabOrder": 1292
         }),
-        new ItemBase(1704, <ItemModel>{
+        new ItemBase(1705, <ItemModel>{
             "internalName": "TalentBook1",
             "displayName": "Special Talent Book",
             "specific": {
@@ -186573,9 +186765,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1290
+            "slabOrder": 1293
         }),
-        new ItemBase(1705, <ItemModel>{
+        new ItemBase(1706, <ItemModel>{
             "internalName": "TalentBook2",
             "displayName": "Beginner Talent Book",
             "specific": {
@@ -186590,9 +186782,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1291
+            "slabOrder": 1294
         }),
-        new ItemBase(1706, <ItemModel>{
+        new ItemBase(1707, <ItemModel>{
             "internalName": "TalentBook3",
             "displayName": "Warrior Talent Book",
             "specific": {
@@ -186607,9 +186799,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1292
+            "slabOrder": 1295
         }),
-        new ItemBase(1707, <ItemModel>{
+        new ItemBase(1708, <ItemModel>{
             "internalName": "TalentBook4",
             "displayName": "Archer Talent Book",
             "specific": {
@@ -186624,9 +186816,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1293
+            "slabOrder": 1296
         }),
-        new ItemBase(1708, <ItemModel>{
+        new ItemBase(1709, <ItemModel>{
             "internalName": "TalentBook5",
             "displayName": "Wizard Talent Book",
             "specific": {
@@ -186641,9 +186833,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1294
+            "slabOrder": 1297
         }),
-        new ItemBase(1709, <ItemModel>{
+        new ItemBase(1710, <ItemModel>{
             "internalName": "ExpSmith1",
             "displayName": "Smithing Exp",
             "specific": {
@@ -186660,7 +186852,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1710, <ItemModel>{
+        new ItemBase(1711, <ItemModel>{
             "internalName": "PureWater",
             "displayName": "Distilled Water",
             "specific": {
@@ -187159,7 +187351,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 145
         }),
-        new ItemBase(1711, <ItemModel>{
+        new ItemBase(1712, <ItemModel>{
             "internalName": "PureWater2",
             "displayName": "Dense Water",
             "specific": {
@@ -187210,7 +187402,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 146
         }),
-        new ItemBase(1712, <ItemModel>{
+        new ItemBase(1713, <ItemModel>{
             "internalName": "Island0",
             "displayName": "Garbage",
             "specific": {
@@ -187259,9 +187451,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1122
+            "slabOrder": 1125
         }),
-        new ItemBase(1713, <ItemModel>{
+        new ItemBase(1714, <ItemModel>{
             "internalName": "Island1",
             "displayName": "Bottle",
             "specific": {
@@ -187312,9 +187504,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1121
+            "slabOrder": 1124
         }),
-        new ItemBase(1714, <ItemModel>{
+        new ItemBase(1715, <ItemModel>{
             "internalName": "ClamPearl0",
             "displayName": "Clam Pearl",
             "specific": {
@@ -187347,9 +187539,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1130
+            "slabOrder": 1133
         }),
-        new ItemBase(1715, <ItemModel>{
+        new ItemBase(1716, <ItemModel>{
             "internalName": "ClamPearl1",
             "displayName": "Pure Pearl",
             "specific": {
@@ -187365,9 +187557,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1131
+            "slabOrder": 1134
         }),
-        new ItemBase(1716, <ItemModel>{
+        new ItemBase(1717, <ItemModel>{
             "internalName": "Coral1",
             "displayName": "Vibrant Coral",
             "specific": {
@@ -187400,9 +187592,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1184
+            "slabOrder": 1187
         }),
-        new ItemBase(1717, <ItemModel>{
+        new ItemBase(1718, <ItemModel>{
             "internalName": "Coral2",
             "displayName": "Glowing Coral",
             "specific": {
@@ -187435,9 +187627,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1185
+            "slabOrder": 1188
         }),
-        new ItemBase(1718, <ItemModel>{
+        new ItemBase(1719, <ItemModel>{
             "internalName": "Coral3",
             "displayName": "Char Coral",
             "specific": {
@@ -187470,9 +187662,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1186
+            "slabOrder": 1189
         }),
-        new ItemBase(1719, <ItemModel>{
+        new ItemBase(1720, <ItemModel>{
             "internalName": "Coral4",
             "displayName": "Neon Coral",
             "specific": {
@@ -187505,9 +187697,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1187
+            "slabOrder": 1190
         }),
-        new ItemBase(1720, <ItemModel>{
+        new ItemBase(1721, <ItemModel>{
             "internalName": "Coral5",
             "displayName": "Aegean Coral",
             "specific": {
@@ -187540,9 +187732,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1188
+            "slabOrder": 1191
         }),
-        new ItemBase(1721, <ItemModel>{
+        new ItemBase(1722, <ItemModel>{
             "internalName": "Coral6",
             "displayName": "Gilded Coral",
             "specific": {
@@ -187591,9 +187783,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1189
+            "slabOrder": 1192
         }),
-        new ItemBase(1722, <ItemModel>{
+        new ItemBase(1723, <ItemModel>{
             "internalName": "Coral7",
             "displayName": "Twisted Coral",
             "specific": {
@@ -187609,9 +187801,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1190
+            "slabOrder": 1193
         }),
-        new ItemBase(1723, <ItemModel>{
+        new ItemBase(1724, <ItemModel>{
             "internalName": "Coral8",
             "displayName": "Eternal Coral",
             "specific": {
@@ -187627,9 +187819,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1191
+            "slabOrder": 1194
         }),
-        new ItemBase(1724, <ItemModel>{
+        new ItemBase(1725, <ItemModel>{
             "internalName": "Bone0",
             "displayName": "Femur",
             "specific": {
@@ -187662,9 +187854,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1160
+            "slabOrder": 1163
         }),
-        new ItemBase(1725, <ItemModel>{
+        new ItemBase(1726, <ItemModel>{
             "internalName": "Bone1",
             "displayName": "Ribcage",
             "specific": {
@@ -187697,9 +187889,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1161
+            "slabOrder": 1164
         }),
-        new ItemBase(1726, <ItemModel>{
+        new ItemBase(1727, <ItemModel>{
             "internalName": "Bone2",
             "displayName": "Cranium",
             "specific": {
@@ -187732,9 +187924,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1162
+            "slabOrder": 1165
         }),
-        new ItemBase(1727, <ItemModel>{
+        new ItemBase(1728, <ItemModel>{
             "internalName": "Bone3",
             "displayName": "Bovinae",
             "specific": {
@@ -187767,9 +187959,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1163
+            "slabOrder": 1166
         }),
-        new ItemBase(1728, <ItemModel>{
+        new ItemBase(1729, <ItemModel>{
             "internalName": "Dust0",
             "displayName": "Stardust",
             "specific": {
@@ -187802,9 +187994,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1164
+            "slabOrder": 1167
         }),
-        new ItemBase(1729, <ItemModel>{
+        new ItemBase(1730, <ItemModel>{
             "internalName": "Dust1",
             "displayName": "Moondust",
             "specific": {
@@ -187837,9 +188029,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1165
+            "slabOrder": 1168
         }),
-        new ItemBase(1730, <ItemModel>{
+        new ItemBase(1731, <ItemModel>{
             "internalName": "Dust2",
             "displayName": "Solardust",
             "specific": {
@@ -187872,9 +188064,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1166
+            "slabOrder": 1169
         }),
-        new ItemBase(1731, <ItemModel>{
+        new ItemBase(1732, <ItemModel>{
             "internalName": "Dust3",
             "displayName": "Cooldust",
             "specific": {
@@ -187907,9 +188099,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1167
+            "slabOrder": 1170
         }),
-        new ItemBase(1732, <ItemModel>{
+        new ItemBase(1733, <ItemModel>{
             "internalName": "Dust4",
             "displayName": "Novadust",
             "specific": {
@@ -187958,9 +188150,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1168
+            "slabOrder": 1171
         }),
-        new ItemBase(1733, <ItemModel>{
+        new ItemBase(1734, <ItemModel>{
             "internalName": "WWcoin",
             "displayName": "Medallion",
             "specific": {
@@ -187976,9 +188168,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1751
+            "slabOrder": 1754
         }),
-        new ItemBase(1734, <ItemModel>{
+        new ItemBase(1735, <ItemModel>{
             "internalName": "ArcBallOmega",
             "displayName": "Omega Arcade Ball",
             "specific": {
@@ -188013,7 +188205,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1735, <ItemModel>{
+        new ItemBase(1736, <ItemModel>{
             "internalName": "Tach0",
             "displayName": "Singulon",
             "specific": {
@@ -188046,9 +188238,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1169
+            "slabOrder": 1172
         }),
-        new ItemBase(1736, <ItemModel>{
+        new ItemBase(1737, <ItemModel>{
             "internalName": "Tach1",
             "displayName": "Doubulon",
             "specific": {
@@ -188081,9 +188273,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1170
+            "slabOrder": 1173
         }),
-        new ItemBase(1737, <ItemModel>{
+        new ItemBase(1738, <ItemModel>{
             "internalName": "Tach2",
             "displayName": "Verdon",
             "specific": {
@@ -188116,9 +188308,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1171
+            "slabOrder": 1174
         }),
-        new ItemBase(1738, <ItemModel>{
+        new ItemBase(1739, <ItemModel>{
             "internalName": "Tach3",
             "displayName": "Bludon",
             "specific": {
@@ -188151,9 +188343,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1172
+            "slabOrder": 1175
         }),
-        new ItemBase(1739, <ItemModel>{
+        new ItemBase(1740, <ItemModel>{
             "internalName": "Tach4",
             "displayName": "Massivon",
             "specific": {
@@ -188186,9 +188378,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1173
+            "slabOrder": 1176
         }),
-        new ItemBase(1740, <ItemModel>{
+        new ItemBase(1741, <ItemModel>{
             "internalName": "Tach5",
             "displayName": "Aurion",
             "specific": {
@@ -188221,9 +188413,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1174
+            "slabOrder": 1177
         }),
-        new ItemBase(1741, <ItemModel>{
+        new ItemBase(1742, <ItemModel>{
             "internalName": "FoodHealth1d",
             "displayName": "Nomwich",
             "specific": {
@@ -188257,9 +188449,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1783
+            "slabOrder": 1786
         }),
-        new ItemBase(1742, <ItemModel>{
+        new ItemBase(1743, <ItemModel>{
             "internalName": "FoodHealth2d",
             "displayName": "Hotdog",
             "specific": {
@@ -188276,9 +188468,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1784
+            "slabOrder": 1787
         }),
-        new ItemBase(1743, <ItemModel>{
+        new ItemBase(1744, <ItemModel>{
             "internalName": "FoodHealth3d",
             "displayName": "Big Cake",
             "specific": {
@@ -188295,9 +188487,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1785
+            "slabOrder": 1788
         }),
-        new ItemBase(1744, <ItemModel>{
+        new ItemBase(1745, <ItemModel>{
             "internalName": "EquipmentWandsArc0",
             "displayName": "Arcanist Staff",
             "specific": {
@@ -188326,9 +188518,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1752
+            "slabOrder": 1755
         }),
-        new ItemBase(1745, <ItemModel>{
+        new ItemBase(1746, <ItemModel>{
             "internalName": "EquipmentRingsArc0",
             "displayName": "Cultist Ring",
             "specific": {
@@ -188357,9 +188549,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1753
+            "slabOrder": 1756
         }),
-        new ItemBase(1746, <ItemModel>{
+        new ItemBase(1747, <ItemModel>{
             "internalName": "EquipmentBowsTempest0",
             "displayName": "Tempest Bow of Dust",
             "specific": {
@@ -188388,9 +188580,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1731
+            "slabOrder": 1734
         }),
-        new ItemBase(1747, <ItemModel>{
+        new ItemBase(1748, <ItemModel>{
             "internalName": "EquipmentBowsTempest1",
             "displayName": "Tempest Bow of Ice",
             "specific": {
@@ -188419,9 +188611,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1732
+            "slabOrder": 1735
         }),
-        new ItemBase(1748, <ItemModel>{
+        new ItemBase(1749, <ItemModel>{
             "internalName": "EquipmentBowsTempest2",
             "displayName": "Tempest Bow of Fire",
             "specific": {
@@ -188450,9 +188642,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1733
+            "slabOrder": 1736
         }),
-        new ItemBase(1749, <ItemModel>{
+        new ItemBase(1750, <ItemModel>{
             "internalName": "EquipmentBowsTempest3",
             "displayName": "Tempest Bow of Wind",
             "specific": {
@@ -188481,9 +188673,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1734
+            "slabOrder": 1737
         }),
-        new ItemBase(1750, <ItemModel>{
+        new ItemBase(1751, <ItemModel>{
             "internalName": "EquipmentBowsTempest4",
             "displayName": "Tempest Bow of Grass",
             "specific": {
@@ -188512,9 +188704,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1735
+            "slabOrder": 1738
         }),
-        new ItemBase(1751, <ItemModel>{
+        new ItemBase(1752, <ItemModel>{
             "internalName": "EquipmentRingsTempest0",
             "displayName": "Tempest Ring of Leef",
             "specific": {
@@ -188543,9 +188735,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1736
+            "slabOrder": 1739
         }),
-        new ItemBase(1752, <ItemModel>{
+        new ItemBase(1753, <ItemModel>{
             "internalName": "EquipmentRingsTempest1",
             "displayName": "Tempest Ring of Ice",
             "specific": {
@@ -188574,9 +188766,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1737
+            "slabOrder": 1740
         }),
-        new ItemBase(1753, <ItemModel>{
+        new ItemBase(1754, <ItemModel>{
             "internalName": "EquipmentRingsTempest2",
             "displayName": "Tempest Ring of Lava",
             "specific": {
@@ -188605,9 +188797,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1738
+            "slabOrder": 1741
         }),
-        new ItemBase(1754, <ItemModel>{
+        new ItemBase(1755, <ItemModel>{
             "internalName": "EquipmentRingsTempest3",
             "displayName": "Tempest Ring of Carbon",
             "specific": {
@@ -188636,9 +188828,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1739
+            "slabOrder": 1742
         }),
-        new ItemBase(1755, <ItemModel>{
+        new ItemBase(1756, <ItemModel>{
             "internalName": "EquipmentRingsTempest4",
             "displayName": "Tempest Ring of Power",
             "specific": {
@@ -188667,9 +188859,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1740
+            "slabOrder": 1743
         }),
-        new ItemBase(1756, <ItemModel>{
+        new ItemBase(1757, <ItemModel>{
             "internalName": "EquipmentRingsTempest5",
             "displayName": "Tempest Ring of Defense",
             "specific": {
@@ -188698,9 +188890,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1741
+            "slabOrder": 1744
         }),
-        new ItemBase(1757, <ItemModel>{
+        new ItemBase(1758, <ItemModel>{
             "internalName": "EquipmentRingsTempest6",
             "displayName": "Tempest Ring of Gold",
             "specific": {
@@ -188729,9 +188921,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1742
+            "slabOrder": 1745
         }),
-        new ItemBase(1758, <ItemModel>{
+        new ItemBase(1759, <ItemModel>{
             "internalName": "EquipmentRingsTempest7",
             "displayName": "Tempest Ring of Death",
             "specific": {
@@ -188760,9 +188952,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1743
+            "slabOrder": 1746
         }),
-        new ItemBase(1759, <ItemModel>{
+        new ItemBase(1760, <ItemModel>{
             "internalName": "EquipmentRingsTempest8",
             "displayName": "Tempest Ring of Punchies",
             "specific": {
@@ -188791,9 +188983,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1744
+            "slabOrder": 1747
         }),
-        new ItemBase(1760, <ItemModel>{
+        new ItemBase(1761, <ItemModel>{
             "internalName": "StoneTempestR0",
             "displayName": "Tempest Ring Stone 60 PCT",
             "specific": {
@@ -188810,9 +189002,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1748
+            "slabOrder": 1751
         }),
-        new ItemBase(1761, <ItemModel>{
+        new ItemBase(1762, <ItemModel>{
             "internalName": "StoneTempestR1",
             "displayName": "Tempest Ring Stone 30 PCT",
             "specific": {
@@ -188829,9 +189021,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1749
+            "slabOrder": 1752
         }),
-        new ItemBase(1762, <ItemModel>{
+        new ItemBase(1763, <ItemModel>{
             "internalName": "StoneTempestR2",
             "displayName": "Tempest Ring Stone 10 PCT",
             "specific": {
@@ -188848,9 +189040,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1750
+            "slabOrder": 1753
         }),
-        new ItemBase(1763, <ItemModel>{
+        new ItemBase(1764, <ItemModel>{
             "internalName": "StoneTempestB0",
             "displayName": "Tempest Bow Stone 60 PCT",
             "specific": {
@@ -188867,9 +189059,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1745
+            "slabOrder": 1748
         }),
-        new ItemBase(1764, <ItemModel>{
+        new ItemBase(1765, <ItemModel>{
             "internalName": "StoneTempestB1",
             "displayName": "Tempest Bow Stone 30 PCT",
             "specific": {
@@ -188886,9 +189078,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1746
+            "slabOrder": 1749
         }),
-        new ItemBase(1765, <ItemModel>{
+        new ItemBase(1766, <ItemModel>{
             "internalName": "StoneTempestB2",
             "displayName": "Tempest Bow Stone 10 PCT",
             "specific": {
@@ -188905,9 +189097,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1747
+            "slabOrder": 1750
         }),
-        new ItemBase(1766, <ItemModel>{
+        new ItemBase(1767, <ItemModel>{
             "internalName": "DungWeaponPunchA1",
             "displayName": "Boxing Gloves I",
             "specific": {
@@ -188936,9 +189128,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1786
+            "slabOrder": 1789
         }),
-        new ItemBase(1767, <ItemModel>{
+        new ItemBase(1768, <ItemModel>{
             "internalName": "DungWeaponPunchA2",
             "displayName": "Boxing Gloves II",
             "specific": {
@@ -188967,9 +189159,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1787
+            "slabOrder": 1790
         }),
-        new ItemBase(1768, <ItemModel>{
+        new ItemBase(1769, <ItemModel>{
             "internalName": "DungWeaponPunchA3",
             "displayName": "Boxing Gloves III",
             "specific": {
@@ -188998,9 +189190,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1788
+            "slabOrder": 1791
         }),
-        new ItemBase(1769, <ItemModel>{
+        new ItemBase(1770, <ItemModel>{
             "internalName": "DungWeaponPunchA4",
             "displayName": "Boxing Gloves IV",
             "specific": {
@@ -189029,9 +189221,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1789
+            "slabOrder": 1792
         }),
-        new ItemBase(1770, <ItemModel>{
+        new ItemBase(1771, <ItemModel>{
             "internalName": "DungWeaponPunchA5",
             "displayName": "Boxing Gloves V",
             "specific": {
@@ -189060,9 +189252,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1790
+            "slabOrder": 1793
         }),
-        new ItemBase(1771, <ItemModel>{
+        new ItemBase(1772, <ItemModel>{
             "internalName": "DungWeaponPunchB1",
             "displayName": "The Stingers I",
             "specific": {
@@ -189091,9 +189283,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1791
+            "slabOrder": 1794
         }),
-        new ItemBase(1772, <ItemModel>{
+        new ItemBase(1773, <ItemModel>{
             "internalName": "DungWeaponPunchB2",
             "displayName": "The Stingers II",
             "specific": {
@@ -189122,9 +189314,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1792
+            "slabOrder": 1795
         }),
-        new ItemBase(1773, <ItemModel>{
+        new ItemBase(1774, <ItemModel>{
             "internalName": "DungWeaponPunchB3",
             "displayName": "The Stingers III",
             "specific": {
@@ -189153,9 +189345,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1793
+            "slabOrder": 1796
         }),
-        new ItemBase(1774, <ItemModel>{
+        new ItemBase(1775, <ItemModel>{
             "internalName": "DungWeaponPunchB4",
             "displayName": "The Stingers IV",
             "specific": {
@@ -189184,9 +189376,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1794
+            "slabOrder": 1797
         }),
-        new ItemBase(1775, <ItemModel>{
+        new ItemBase(1776, <ItemModel>{
             "internalName": "DungWeaponPunchB5",
             "displayName": "The Stingers V",
             "specific": {
@@ -189215,9 +189407,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1795
+            "slabOrder": 1798
         }),
-        new ItemBase(1776, <ItemModel>{
+        new ItemBase(1777, <ItemModel>{
             "internalName": "DungWeaponPunchC1",
             "displayName": "Bandage Wraps I",
             "specific": {
@@ -189246,9 +189438,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1796
+            "slabOrder": 1799
         }),
-        new ItemBase(1777, <ItemModel>{
+        new ItemBase(1778, <ItemModel>{
             "internalName": "DungWeaponPunchC2",
             "displayName": "Bandage Wraps II",
             "specific": {
@@ -189277,9 +189469,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1797
+            "slabOrder": 1800
         }),
-        new ItemBase(1778, <ItemModel>{
+        new ItemBase(1779, <ItemModel>{
             "internalName": "DungWeaponPunchC3",
             "displayName": "Bandage Wraps III",
             "specific": {
@@ -189308,9 +189500,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1798
+            "slabOrder": 1801
         }),
-        new ItemBase(1779, <ItemModel>{
+        new ItemBase(1780, <ItemModel>{
             "internalName": "DungWeaponPunchC4",
             "displayName": "Bandage Wraps IV",
             "specific": {
@@ -189339,9 +189531,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1799
+            "slabOrder": 1802
         }),
-        new ItemBase(1780, <ItemModel>{
+        new ItemBase(1781, <ItemModel>{
             "internalName": "DungWeaponPunchC5",
             "displayName": "Bandage Wraps V",
             "specific": {
@@ -189370,9 +189562,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1800
+            "slabOrder": 1803
         }),
-        new ItemBase(1781, <ItemModel>{
+        new ItemBase(1782, <ItemModel>{
             "internalName": "DungWeaponPunchD1",
             "displayName": "Uninflated Glove I",
             "specific": {
@@ -189401,9 +189593,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1801
+            "slabOrder": 1804
         }),
-        new ItemBase(1782, <ItemModel>{
+        new ItemBase(1783, <ItemModel>{
             "internalName": "DungWeaponPunchD2",
             "displayName": "Uninflated Glove II",
             "specific": {
@@ -189432,9 +189624,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1802
+            "slabOrder": 1805
         }),
-        new ItemBase(1783, <ItemModel>{
+        new ItemBase(1784, <ItemModel>{
             "internalName": "DungWeaponPunchD3",
             "displayName": "Uninflated Glove III",
             "specific": {
@@ -189463,9 +189655,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1803
+            "slabOrder": 1806
         }),
-        new ItemBase(1784, <ItemModel>{
+        new ItemBase(1785, <ItemModel>{
             "internalName": "DungWeaponPunchD4",
             "displayName": "Uninflated Glove IV",
             "specific": {
@@ -189494,9 +189686,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1804
+            "slabOrder": 1807
         }),
-        new ItemBase(1785, <ItemModel>{
+        new ItemBase(1786, <ItemModel>{
             "internalName": "DungWeaponPunchD5",
             "displayName": "Uninflated Glove V",
             "specific": {
@@ -189525,9 +189717,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1805
+            "slabOrder": 1808
         }),
-        new ItemBase(1786, <ItemModel>{
+        new ItemBase(1787, <ItemModel>{
             "internalName": "DungWeaponPunchE1",
             "displayName": "Eclectic Ordeal I",
             "specific": {
@@ -189556,9 +189748,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1806
+            "slabOrder": 1809
         }),
-        new ItemBase(1787, <ItemModel>{
+        new ItemBase(1788, <ItemModel>{
             "internalName": "DungWeaponPunchE2",
             "displayName": "Eclectic Ordeal II",
             "specific": {
@@ -189587,9 +189779,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1807
+            "slabOrder": 1810
         }),
-        new ItemBase(1788, <ItemModel>{
+        new ItemBase(1789, <ItemModel>{
             "internalName": "DungWeaponPunchE3",
             "displayName": "Eclectic Ordeal III",
             "specific": {
@@ -189618,9 +189810,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1808
+            "slabOrder": 1811
         }),
-        new ItemBase(1789, <ItemModel>{
+        new ItemBase(1790, <ItemModel>{
             "internalName": "DungWeaponPunchE4",
             "displayName": "Eclectic Ordeal IV",
             "specific": {
@@ -189649,9 +189841,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1809
+            "slabOrder": 1812
         }),
-        new ItemBase(1790, <ItemModel>{
+        new ItemBase(1791, <ItemModel>{
             "internalName": "DungWeaponPunchE5",
             "displayName": "Eclectic Ordeal V",
             "specific": {
@@ -189680,9 +189872,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1810
+            "slabOrder": 1813
         }),
-        new ItemBase(1791, <ItemModel>{
+        new ItemBase(1792, <ItemModel>{
             "internalName": "DungWeaponPunchF1",
             "displayName": "Eclectic Ordeal I",
             "specific": {
@@ -189711,9 +189903,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1811
+            "slabOrder": 1814
         }),
-        new ItemBase(1792, <ItemModel>{
+        new ItemBase(1793, <ItemModel>{
             "internalName": "DungWeaponPunchF2",
             "displayName": "Eclectic Ordeal II",
             "specific": {
@@ -189742,9 +189934,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1812
+            "slabOrder": 1815
         }),
-        new ItemBase(1793, <ItemModel>{
+        new ItemBase(1794, <ItemModel>{
             "internalName": "DungWeaponPunchF3",
             "displayName": "Eclectic Ordeal III",
             "specific": {
@@ -189773,9 +189965,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1813
+            "slabOrder": 1816
         }),
-        new ItemBase(1794, <ItemModel>{
+        new ItemBase(1795, <ItemModel>{
             "internalName": "DungWeaponPunchF4",
             "displayName": "Eclectic Ordeal IV",
             "specific": {
@@ -189804,9 +189996,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1814
+            "slabOrder": 1817
         }),
-        new ItemBase(1795, <ItemModel>{
+        new ItemBase(1796, <ItemModel>{
             "internalName": "DungWeaponPunchF5",
             "displayName": "Eclectic Ordeal V",
             "specific": {
@@ -189835,9 +190027,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1815
+            "slabOrder": 1818
         }),
-        new ItemBase(1796, <ItemModel>{
+        new ItemBase(1797, <ItemModel>{
             "internalName": "DungWeaponSwordA1",
             "displayName": "Wooden Spear I",
             "specific": {
@@ -189866,9 +190058,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1816
+            "slabOrder": 1819
         }),
-        new ItemBase(1797, <ItemModel>{
+        new ItemBase(1798, <ItemModel>{
             "internalName": "DungWeaponSwordA2",
             "displayName": "Wooden Spear II",
             "specific": {
@@ -189897,9 +190089,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1817
+            "slabOrder": 1820
         }),
-        new ItemBase(1798, <ItemModel>{
+        new ItemBase(1799, <ItemModel>{
             "internalName": "DungWeaponSwordA3",
             "displayName": "Wooden Spear III",
             "specific": {
@@ -189928,9 +190120,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1818
+            "slabOrder": 1821
         }),
-        new ItemBase(1799, <ItemModel>{
+        new ItemBase(1800, <ItemModel>{
             "internalName": "DungWeaponSwordA4",
             "displayName": "Wooden Spear IV",
             "specific": {
@@ -189959,9 +190151,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1819
+            "slabOrder": 1822
         }),
-        new ItemBase(1800, <ItemModel>{
+        new ItemBase(1801, <ItemModel>{
             "internalName": "DungWeaponSwordA5",
             "displayName": "Wooden Spear V",
             "specific": {
@@ -189990,9 +190182,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1820
+            "slabOrder": 1823
         }),
-        new ItemBase(1801, <ItemModel>{
+        new ItemBase(1802, <ItemModel>{
             "internalName": "DungWeaponSwordB1",
             "displayName": "Steel Axe I",
             "specific": {
@@ -190021,9 +190213,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1821
+            "slabOrder": 1824
         }),
-        new ItemBase(1802, <ItemModel>{
+        new ItemBase(1803, <ItemModel>{
             "internalName": "DungWeaponSwordB2",
             "displayName": "Steel Axe II",
             "specific": {
@@ -190052,9 +190244,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1822
+            "slabOrder": 1825
         }),
-        new ItemBase(1803, <ItemModel>{
+        new ItemBase(1804, <ItemModel>{
             "internalName": "DungWeaponSwordB3",
             "displayName": "Steel Axe III",
             "specific": {
@@ -190083,9 +190275,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1823
+            "slabOrder": 1826
         }),
-        new ItemBase(1804, <ItemModel>{
+        new ItemBase(1805, <ItemModel>{
             "internalName": "DungWeaponSwordB4",
             "displayName": "Steel Axe IV",
             "specific": {
@@ -190114,9 +190306,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1824
+            "slabOrder": 1827
         }),
-        new ItemBase(1805, <ItemModel>{
+        new ItemBase(1806, <ItemModel>{
             "internalName": "DungWeaponSwordB5",
             "displayName": "Steel Axe V",
             "specific": {
@@ -190145,9 +190337,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1825
+            "slabOrder": 1828
         }),
-        new ItemBase(1806, <ItemModel>{
+        new ItemBase(1807, <ItemModel>{
             "internalName": "DungWeaponSwordC1",
             "displayName": "Royal Bayonet I",
             "specific": {
@@ -190176,9 +190368,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1826
+            "slabOrder": 1829
         }),
-        new ItemBase(1807, <ItemModel>{
+        new ItemBase(1808, <ItemModel>{
             "internalName": "DungWeaponSwordC2",
             "displayName": "Royal Bayonet II",
             "specific": {
@@ -190207,9 +190399,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1827
+            "slabOrder": 1830
         }),
-        new ItemBase(1808, <ItemModel>{
+        new ItemBase(1809, <ItemModel>{
             "internalName": "DungWeaponSwordC3",
             "displayName": "Royal Bayonet III",
             "specific": {
@@ -190238,9 +190430,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1828
+            "slabOrder": 1831
         }),
-        new ItemBase(1809, <ItemModel>{
+        new ItemBase(1810, <ItemModel>{
             "internalName": "DungWeaponSwordC4",
             "displayName": "Royal Bayonet IV",
             "specific": {
@@ -190269,9 +190461,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1829
+            "slabOrder": 1832
         }),
-        new ItemBase(1810, <ItemModel>{
+        new ItemBase(1811, <ItemModel>{
             "internalName": "DungWeaponSwordC5",
             "displayName": "Royal Bayonet V",
             "specific": {
@@ -190300,9 +190492,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1830
+            "slabOrder": 1833
         }),
-        new ItemBase(1811, <ItemModel>{
+        new ItemBase(1812, <ItemModel>{
             "internalName": "DungWeaponSwordD1",
             "displayName": "Enforced Slasher I",
             "specific": {
@@ -190331,9 +190523,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1831
+            "slabOrder": 1834
         }),
-        new ItemBase(1812, <ItemModel>{
+        new ItemBase(1813, <ItemModel>{
             "internalName": "DungWeaponSwordD2",
             "displayName": "Enforced Slasher II",
             "specific": {
@@ -190362,9 +190554,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1832
+            "slabOrder": 1835
         }),
-        new ItemBase(1813, <ItemModel>{
+        new ItemBase(1814, <ItemModel>{
             "internalName": "DungWeaponSwordD3",
             "displayName": "Enforced Slasher III",
             "specific": {
@@ -190393,9 +190585,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1833
+            "slabOrder": 1836
         }),
-        new ItemBase(1814, <ItemModel>{
+        new ItemBase(1815, <ItemModel>{
             "internalName": "DungWeaponSwordD4",
             "displayName": "Enforced Slasher IV",
             "specific": {
@@ -190424,9 +190616,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1834
+            "slabOrder": 1837
         }),
-        new ItemBase(1815, <ItemModel>{
+        new ItemBase(1816, <ItemModel>{
             "internalName": "DungWeaponSwordD5",
             "displayName": "Enforced Slasher V",
             "specific": {
@@ -190455,9 +190647,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1835
+            "slabOrder": 1838
         }),
-        new ItemBase(1816, <ItemModel>{
+        new ItemBase(1817, <ItemModel>{
             "internalName": "DungWeaponSwordE1",
             "displayName": "The Ice Breaker I",
             "specific": {
@@ -190486,9 +190678,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1836
+            "slabOrder": 1839
         }),
-        new ItemBase(1817, <ItemModel>{
+        new ItemBase(1818, <ItemModel>{
             "internalName": "DungWeaponSwordE2",
             "displayName": "The Ice Breaker II",
             "specific": {
@@ -190517,9 +190709,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1837
+            "slabOrder": 1840
         }),
-        new ItemBase(1818, <ItemModel>{
+        new ItemBase(1819, <ItemModel>{
             "internalName": "DungWeaponSwordE3",
             "displayName": "The Ice Breaker III",
             "specific": {
@@ -190548,9 +190740,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1838
+            "slabOrder": 1841
         }),
-        new ItemBase(1819, <ItemModel>{
+        new ItemBase(1820, <ItemModel>{
             "internalName": "DungWeaponSwordE4",
             "displayName": "The Ice Breaker IV",
             "specific": {
@@ -190579,9 +190771,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1839
+            "slabOrder": 1842
         }),
-        new ItemBase(1820, <ItemModel>{
+        new ItemBase(1821, <ItemModel>{
             "internalName": "DungWeaponSwordE5",
             "displayName": "The Ice Breaker V",
             "specific": {
@@ -190610,9 +190802,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1840
+            "slabOrder": 1843
         }),
-        new ItemBase(1821, <ItemModel>{
+        new ItemBase(1822, <ItemModel>{
             "internalName": "DungWeaponSwordF1",
             "displayName": "Deuscythe I",
             "specific": {
@@ -190641,9 +190833,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1841
+            "slabOrder": 1844
         }),
-        new ItemBase(1822, <ItemModel>{
+        new ItemBase(1823, <ItemModel>{
             "internalName": "DungWeaponSwordF2",
             "displayName": "Deuscythe II",
             "specific": {
@@ -190672,9 +190864,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1842
+            "slabOrder": 1845
         }),
-        new ItemBase(1823, <ItemModel>{
+        new ItemBase(1824, <ItemModel>{
             "internalName": "DungWeaponSwordF3",
             "displayName": "Deuscythe III",
             "specific": {
@@ -190703,9 +190895,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1843
+            "slabOrder": 1846
         }),
-        new ItemBase(1824, <ItemModel>{
+        new ItemBase(1825, <ItemModel>{
             "internalName": "DungWeaponSwordF4",
             "displayName": "Deuscythe IV",
             "specific": {
@@ -190734,9 +190926,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1844
+            "slabOrder": 1847
         }),
-        new ItemBase(1825, <ItemModel>{
+        new ItemBase(1826, <ItemModel>{
             "internalName": "DungWeaponSwordF5",
             "displayName": "Deuscythe V",
             "specific": {
@@ -190765,9 +190957,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1845
+            "slabOrder": 1848
         }),
-        new ItemBase(1826, <ItemModel>{
+        new ItemBase(1827, <ItemModel>{
             "internalName": "DungWeaponBowA1",
             "displayName": "Wooden Bow I",
             "specific": {
@@ -190796,9 +190988,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1846
+            "slabOrder": 1849
         }),
-        new ItemBase(1827, <ItemModel>{
+        new ItemBase(1828, <ItemModel>{
             "internalName": "DungWeaponBowA2",
             "displayName": "Wooden Bow II",
             "specific": {
@@ -190827,9 +191019,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1847
+            "slabOrder": 1850
         }),
-        new ItemBase(1828, <ItemModel>{
+        new ItemBase(1829, <ItemModel>{
             "internalName": "DungWeaponBowA3",
             "displayName": "Wooden Bow III",
             "specific": {
@@ -190858,9 +191050,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1848
+            "slabOrder": 1851
         }),
-        new ItemBase(1829, <ItemModel>{
+        new ItemBase(1830, <ItemModel>{
             "internalName": "DungWeaponBowA4",
             "displayName": "Wooden Bow IV",
             "specific": {
@@ -190889,9 +191081,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1849
+            "slabOrder": 1852
         }),
-        new ItemBase(1830, <ItemModel>{
+        new ItemBase(1831, <ItemModel>{
             "internalName": "DungWeaponBowA5",
             "displayName": "Wooden Bow V",
             "specific": {
@@ -190920,9 +191112,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1850
+            "slabOrder": 1853
         }),
-        new ItemBase(1831, <ItemModel>{
+        new ItemBase(1832, <ItemModel>{
             "internalName": "DungWeaponBowB1",
             "displayName": "Birch Longbow I",
             "specific": {
@@ -190951,9 +191143,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1851
+            "slabOrder": 1854
         }),
-        new ItemBase(1832, <ItemModel>{
+        new ItemBase(1833, <ItemModel>{
             "internalName": "DungWeaponBowB2",
             "displayName": "Birch Longbow II",
             "specific": {
@@ -190982,9 +191174,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1852
+            "slabOrder": 1855
         }),
-        new ItemBase(1833, <ItemModel>{
+        new ItemBase(1834, <ItemModel>{
             "internalName": "DungWeaponBowB3",
             "displayName": "Birch Longbow III",
             "specific": {
@@ -191013,9 +191205,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1853
+            "slabOrder": 1856
         }),
-        new ItemBase(1834, <ItemModel>{
+        new ItemBase(1835, <ItemModel>{
             "internalName": "DungWeaponBowB4",
             "displayName": "Birch Longbow IV",
             "specific": {
@@ -191044,9 +191236,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1854
+            "slabOrder": 1857
         }),
-        new ItemBase(1835, <ItemModel>{
+        new ItemBase(1836, <ItemModel>{
             "internalName": "DungWeaponBowB5",
             "displayName": "Birch Longbow V",
             "specific": {
@@ -191075,9 +191267,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1855
+            "slabOrder": 1858
         }),
-        new ItemBase(1836, <ItemModel>{
+        new ItemBase(1837, <ItemModel>{
             "internalName": "DungWeaponBowC1",
             "displayName": "Spiked Menace I",
             "specific": {
@@ -191106,9 +191298,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1856
+            "slabOrder": 1859
         }),
-        new ItemBase(1837, <ItemModel>{
+        new ItemBase(1838, <ItemModel>{
             "internalName": "DungWeaponBowC2",
             "displayName": "Spiked Menace II",
             "specific": {
@@ -191137,9 +191329,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1857
+            "slabOrder": 1860
         }),
-        new ItemBase(1838, <ItemModel>{
+        new ItemBase(1839, <ItemModel>{
             "internalName": "DungWeaponBowC3",
             "displayName": "Spiked Menace III",
             "specific": {
@@ -191168,9 +191360,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1858
+            "slabOrder": 1861
         }),
-        new ItemBase(1839, <ItemModel>{
+        new ItemBase(1840, <ItemModel>{
             "internalName": "DungWeaponBowC4",
             "displayName": "Spiked Menace IV",
             "specific": {
@@ -191199,9 +191391,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1859
+            "slabOrder": 1862
         }),
-        new ItemBase(1840, <ItemModel>{
+        new ItemBase(1841, <ItemModel>{
             "internalName": "DungWeaponBowC5",
             "displayName": "Spiked Menace V",
             "specific": {
@@ -191230,9 +191422,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1860
+            "slabOrder": 1863
         }),
-        new ItemBase(1841, <ItemModel>{
+        new ItemBase(1842, <ItemModel>{
             "internalName": "DungWeaponBowD1",
             "displayName": "Pharoah Bow I",
             "specific": {
@@ -191261,9 +191453,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1861
+            "slabOrder": 1864
         }),
-        new ItemBase(1842, <ItemModel>{
+        new ItemBase(1843, <ItemModel>{
             "internalName": "DungWeaponBowD2",
             "displayName": "Pharoah Bow II",
             "specific": {
@@ -191292,9 +191484,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1862
+            "slabOrder": 1865
         }),
-        new ItemBase(1843, <ItemModel>{
+        new ItemBase(1844, <ItemModel>{
             "internalName": "DungWeaponBowD3",
             "displayName": "Pharoah Bow III",
             "specific": {
@@ -191323,9 +191515,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1863
+            "slabOrder": 1866
         }),
-        new ItemBase(1844, <ItemModel>{
+        new ItemBase(1845, <ItemModel>{
             "internalName": "DungWeaponBowD4",
             "displayName": "Pharoah Bow IV",
             "specific": {
@@ -191354,9 +191546,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1864
+            "slabOrder": 1867
         }),
-        new ItemBase(1845, <ItemModel>{
+        new ItemBase(1846, <ItemModel>{
             "internalName": "DungWeaponBowD5",
             "displayName": "Pharoah Bow V",
             "specific": {
@@ -191385,9 +191577,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1865
+            "slabOrder": 1868
         }),
-        new ItemBase(1846, <ItemModel>{
+        new ItemBase(1847, <ItemModel>{
             "internalName": "DungWeaponBowE1",
             "displayName": "Blizzard Bow I",
             "specific": {
@@ -191416,9 +191608,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1866
+            "slabOrder": 1869
         }),
-        new ItemBase(1847, <ItemModel>{
+        new ItemBase(1848, <ItemModel>{
             "internalName": "DungWeaponBowE2",
             "displayName": "Blizzard Bow II",
             "specific": {
@@ -191447,9 +191639,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1867
+            "slabOrder": 1870
         }),
-        new ItemBase(1848, <ItemModel>{
+        new ItemBase(1849, <ItemModel>{
             "internalName": "DungWeaponBowE3",
             "displayName": "Blizzard Bow III",
             "specific": {
@@ -191478,9 +191670,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1868
+            "slabOrder": 1871
         }),
-        new ItemBase(1849, <ItemModel>{
+        new ItemBase(1850, <ItemModel>{
             "internalName": "DungWeaponBowE4",
             "displayName": "Blizzard Bow IV",
             "specific": {
@@ -191509,9 +191701,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1869
+            "slabOrder": 1872
         }),
-        new ItemBase(1850, <ItemModel>{
+        new ItemBase(1851, <ItemModel>{
             "internalName": "DungWeaponBowE5",
             "displayName": "Blizzard Bow V",
             "specific": {
@@ -191540,9 +191732,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1870
+            "slabOrder": 1873
         }),
-        new ItemBase(1851, <ItemModel>{
+        new ItemBase(1852, <ItemModel>{
             "internalName": "DungWeaponBowF1",
             "displayName": "Blackhole Bow I",
             "specific": {
@@ -191571,9 +191763,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1871
+            "slabOrder": 1874
         }),
-        new ItemBase(1852, <ItemModel>{
+        new ItemBase(1853, <ItemModel>{
             "internalName": "DungWeaponBowF2",
             "displayName": "Blackhole Bow II",
             "specific": {
@@ -191602,9 +191794,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1872
+            "slabOrder": 1875
         }),
-        new ItemBase(1853, <ItemModel>{
+        new ItemBase(1854, <ItemModel>{
             "internalName": "DungWeaponBowF3",
             "displayName": "Blackhole Bow III",
             "specific": {
@@ -191633,9 +191825,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1873
+            "slabOrder": 1876
         }),
-        new ItemBase(1854, <ItemModel>{
+        new ItemBase(1855, <ItemModel>{
             "internalName": "DungWeaponBowF4",
             "displayName": "Blackhole Bow IV",
             "specific": {
@@ -191664,9 +191856,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1874
+            "slabOrder": 1877
         }),
-        new ItemBase(1855, <ItemModel>{
+        new ItemBase(1856, <ItemModel>{
             "internalName": "DungWeaponBowF5",
             "displayName": "Blackhole Bow V",
             "specific": {
@@ -191695,9 +191887,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1875
+            "slabOrder": 1878
         }),
-        new ItemBase(1856, <ItemModel>{
+        new ItemBase(1857, <ItemModel>{
             "internalName": "DungWeaponWandA1",
             "displayName": "Gnarled Wand I",
             "specific": {
@@ -191726,9 +191918,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1876
+            "slabOrder": 1879
         }),
-        new ItemBase(1857, <ItemModel>{
+        new ItemBase(1858, <ItemModel>{
             "internalName": "DungWeaponWandA2",
             "displayName": "Gnarled Wand II",
             "specific": {
@@ -191757,9 +191949,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1877
+            "slabOrder": 1880
         }),
-        new ItemBase(1858, <ItemModel>{
+        new ItemBase(1859, <ItemModel>{
             "internalName": "DungWeaponWandA3",
             "displayName": "Gnarled Wand III",
             "specific": {
@@ -191788,9 +191980,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1878
+            "slabOrder": 1881
         }),
-        new ItemBase(1859, <ItemModel>{
+        new ItemBase(1860, <ItemModel>{
             "internalName": "DungWeaponWandA4",
             "displayName": "Gnarled Wand IV",
             "specific": {
@@ -191819,9 +192011,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1879
+            "slabOrder": 1882
         }),
-        new ItemBase(1860, <ItemModel>{
+        new ItemBase(1861, <ItemModel>{
             "internalName": "DungWeaponWandA5",
             "displayName": "Gnarled Wand V",
             "specific": {
@@ -191850,9 +192042,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1880
+            "slabOrder": 1883
         }),
-        new ItemBase(1861, <ItemModel>{
+        new ItemBase(1862, <ItemModel>{
             "internalName": "DungWeaponWandB1",
             "displayName": "Quarterstaff I",
             "specific": {
@@ -191881,9 +192073,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1881
+            "slabOrder": 1884
         }),
-        new ItemBase(1862, <ItemModel>{
+        new ItemBase(1863, <ItemModel>{
             "internalName": "DungWeaponWandB2",
             "displayName": "Quarterstaff II",
             "specific": {
@@ -191912,9 +192104,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1882
+            "slabOrder": 1885
         }),
-        new ItemBase(1863, <ItemModel>{
+        new ItemBase(1864, <ItemModel>{
             "internalName": "DungWeaponWandB3",
             "displayName": "Quarterstaff III",
             "specific": {
@@ -191943,9 +192135,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1883
+            "slabOrder": 1886
         }),
-        new ItemBase(1864, <ItemModel>{
+        new ItemBase(1865, <ItemModel>{
             "internalName": "DungWeaponWandB4",
             "displayName": "Quarterstaff IV",
             "specific": {
@@ -191974,9 +192166,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1884
+            "slabOrder": 1887
         }),
-        new ItemBase(1865, <ItemModel>{
+        new ItemBase(1866, <ItemModel>{
             "internalName": "DungWeaponWandB5",
             "displayName": "Quarterstaff V",
             "specific": {
@@ -192005,9 +192197,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1885
+            "slabOrder": 1888
         }),
-        new ItemBase(1866, <ItemModel>{
+        new ItemBase(1867, <ItemModel>{
             "internalName": "DungWeaponWandC1",
             "displayName": "Starlight I",
             "specific": {
@@ -192036,9 +192228,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1886
+            "slabOrder": 1889
         }),
-        new ItemBase(1867, <ItemModel>{
+        new ItemBase(1868, <ItemModel>{
             "internalName": "DungWeaponWandC2",
             "displayName": "Starlight II",
             "specific": {
@@ -192067,9 +192259,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1887
+            "slabOrder": 1890
         }),
-        new ItemBase(1868, <ItemModel>{
+        new ItemBase(1869, <ItemModel>{
             "internalName": "DungWeaponWandC3",
             "displayName": "Starlight III",
             "specific": {
@@ -192098,9 +192290,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1888
+            "slabOrder": 1891
         }),
-        new ItemBase(1869, <ItemModel>{
+        new ItemBase(1870, <ItemModel>{
             "internalName": "DungWeaponWandC4",
             "displayName": "Starlight IV",
             "specific": {
@@ -192129,9 +192321,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1889
+            "slabOrder": 1892
         }),
-        new ItemBase(1870, <ItemModel>{
+        new ItemBase(1871, <ItemModel>{
             "internalName": "DungWeaponWandC5",
             "displayName": "Starlight V",
             "specific": {
@@ -192160,9 +192352,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1890
+            "slabOrder": 1893
         }),
-        new ItemBase(1871, <ItemModel>{
+        new ItemBase(1872, <ItemModel>{
             "internalName": "DungWeaponWandD1",
             "displayName": "Crows Nest I",
             "specific": {
@@ -192191,9 +192383,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1891
+            "slabOrder": 1894
         }),
-        new ItemBase(1872, <ItemModel>{
+        new ItemBase(1873, <ItemModel>{
             "internalName": "DungWeaponWandD2",
             "displayName": "Crows Nest II",
             "specific": {
@@ -192222,9 +192414,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1892
+            "slabOrder": 1895
         }),
-        new ItemBase(1873, <ItemModel>{
+        new ItemBase(1874, <ItemModel>{
             "internalName": "DungWeaponWandD3",
             "displayName": "Crows Nest III",
             "specific": {
@@ -192253,9 +192445,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1893
+            "slabOrder": 1896
         }),
-        new ItemBase(1874, <ItemModel>{
+        new ItemBase(1875, <ItemModel>{
             "internalName": "DungWeaponWandD4",
             "displayName": "Crows Nest IV",
             "specific": {
@@ -192284,9 +192476,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1894
+            "slabOrder": 1897
         }),
-        new ItemBase(1875, <ItemModel>{
+        new ItemBase(1876, <ItemModel>{
             "internalName": "DungWeaponWandD5",
             "displayName": "Crows Nest V",
             "specific": {
@@ -192315,9 +192507,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1895
+            "slabOrder": 1898
         }),
-        new ItemBase(1876, <ItemModel>{
+        new ItemBase(1877, <ItemModel>{
             "internalName": "DungWeaponWandE1",
             "displayName": "Spriggly Storm I",
             "specific": {
@@ -192346,9 +192538,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1896
+            "slabOrder": 1899
         }),
-        new ItemBase(1877, <ItemModel>{
+        new ItemBase(1878, <ItemModel>{
             "internalName": "DungWeaponWandE2",
             "displayName": "Spriggly Storm II",
             "specific": {
@@ -192377,9 +192569,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1897
+            "slabOrder": 1900
         }),
-        new ItemBase(1878, <ItemModel>{
+        new ItemBase(1879, <ItemModel>{
             "internalName": "DungWeaponWandE3",
             "displayName": "Spriggly Storm III",
             "specific": {
@@ -192408,9 +192600,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1898
+            "slabOrder": 1901
         }),
-        new ItemBase(1879, <ItemModel>{
+        new ItemBase(1880, <ItemModel>{
             "internalName": "DungWeaponWandE4",
             "displayName": "Spriggly Storm IV",
             "specific": {
@@ -192439,9 +192631,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1899
+            "slabOrder": 1902
         }),
-        new ItemBase(1880, <ItemModel>{
+        new ItemBase(1881, <ItemModel>{
             "internalName": "DungWeaponWandE5",
             "displayName": "Spriggly Storm V",
             "specific": {
@@ -192470,9 +192662,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1900
+            "slabOrder": 1903
         }),
-        new ItemBase(1881, <ItemModel>{
+        new ItemBase(1882, <ItemModel>{
             "internalName": "DungWeaponWandF1",
             "displayName": "Grey Gatsby I",
             "specific": {
@@ -192501,9 +192693,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1901
+            "slabOrder": 1904
         }),
-        new ItemBase(1882, <ItemModel>{
+        new ItemBase(1883, <ItemModel>{
             "internalName": "DungWeaponWandF2",
             "displayName": "Grey Gatsby II",
             "specific": {
@@ -192532,9 +192724,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1902
+            "slabOrder": 1905
         }),
-        new ItemBase(1883, <ItemModel>{
+        new ItemBase(1884, <ItemModel>{
             "internalName": "DungWeaponWandF3",
             "displayName": "Grey Gatsby III",
             "specific": {
@@ -192563,9 +192755,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1903
+            "slabOrder": 1906
         }),
-        new ItemBase(1884, <ItemModel>{
+        new ItemBase(1885, <ItemModel>{
             "internalName": "DungWeaponWandF4",
             "displayName": "Grey Gatsby IV",
             "specific": {
@@ -192594,9 +192786,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1904
+            "slabOrder": 1907
         }),
-        new ItemBase(1885, <ItemModel>{
+        new ItemBase(1886, <ItemModel>{
             "internalName": "DungWeaponWandF5",
             "displayName": "Grey Gatsby V",
             "specific": {
@@ -192625,9 +192817,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1905
+            "slabOrder": 1908
         }),
-        new ItemBase(1886, <ItemModel>{
+        new ItemBase(1887, <ItemModel>{
             "internalName": "DungWeaponSword1",
             "displayName": "Wooden Spear",
             "specific": {
@@ -192658,7 +192850,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1887, <ItemModel>{
+        new ItemBase(1888, <ItemModel>{
             "internalName": "DungWeaponWand1",
             "displayName": "Wooden Spear",
             "specific": {
@@ -192689,7 +192881,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1888, <ItemModel>{
+        new ItemBase(1889, <ItemModel>{
             "internalName": "DungWeaponBow1",
             "displayName": "Wooden Spear",
             "specific": {
@@ -192720,7 +192912,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1889, <ItemModel>{
+        new ItemBase(1890, <ItemModel>{
             "internalName": "DungEquipmentHats0",
             "displayName": "Field Brim",
             "specific": {
@@ -192749,9 +192941,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1906
+            "slabOrder": 1909
         }),
-        new ItemBase(1890, <ItemModel>{
+        new ItemBase(1891, <ItemModel>{
             "internalName": "DungEquipmentHats1",
             "displayName": "Grassy Brim",
             "specific": {
@@ -192780,9 +192972,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1907
+            "slabOrder": 1910
         }),
-        new ItemBase(1891, <ItemModel>{
+        new ItemBase(1892, <ItemModel>{
             "internalName": "DungEquipmentHats2",
             "displayName": "Winter Brim",
             "specific": {
@@ -192811,9 +193003,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1908
+            "slabOrder": 1911
         }),
-        new ItemBase(1892, <ItemModel>{
+        new ItemBase(1893, <ItemModel>{
             "internalName": "DungEquipmentHats3",
             "displayName": "Maize Brim",
             "specific": {
@@ -192842,9 +193034,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1909
+            "slabOrder": 1912
         }),
-        new ItemBase(1893, <ItemModel>{
+        new ItemBase(1894, <ItemModel>{
             "internalName": "DungEquipmentHats4",
             "displayName": "The Crow Perch",
             "specific": {
@@ -192873,9 +193065,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1910
+            "slabOrder": 1913
         }),
-        new ItemBase(1894, <ItemModel>{
+        new ItemBase(1895, <ItemModel>{
             "internalName": "DungEquipmentShirt0",
             "displayName": "White Tee",
             "specific": {
@@ -192904,9 +193096,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1911
+            "slabOrder": 1914
         }),
-        new ItemBase(1895, <ItemModel>{
+        new ItemBase(1896, <ItemModel>{
             "internalName": "DungEquipmentShirt1",
             "displayName": "Green Shirt",
             "specific": {
@@ -192935,9 +193127,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1912
+            "slabOrder": 1915
         }),
-        new ItemBase(1896, <ItemModel>{
+        new ItemBase(1897, <ItemModel>{
             "internalName": "DungEquipmentShirt2",
             "displayName": "Blue Stripe Tee",
             "specific": {
@@ -192966,9 +193158,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1913
+            "slabOrder": 1916
         }),
-        new ItemBase(1897, <ItemModel>{
+        new ItemBase(1898, <ItemModel>{
             "internalName": "DungEquipmentShirt3",
             "displayName": "Purple Diagonal Striped Shirt",
             "specific": {
@@ -192997,9 +193189,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1914
+            "slabOrder": 1917
         }),
-        new ItemBase(1898, <ItemModel>{
+        new ItemBase(1899, <ItemModel>{
             "internalName": "DungEquipmentShirt4",
             "displayName": "Solar Shirt",
             "specific": {
@@ -193028,9 +193220,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1915
+            "slabOrder": 1918
         }),
-        new ItemBase(1899, <ItemModel>{
+        new ItemBase(1900, <ItemModel>{
             "internalName": "DungEquipmentPants0",
             "displayName": "Boring Jeans",
             "specific": {
@@ -193059,9 +193251,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1916
+            "slabOrder": 1919
         }),
-        new ItemBase(1900, <ItemModel>{
+        new ItemBase(1901, <ItemModel>{
             "internalName": "DungEquipmentPants1",
             "displayName": "Camo Jeans",
             "specific": {
@@ -193090,9 +193282,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1917
+            "slabOrder": 1920
         }),
-        new ItemBase(1901, <ItemModel>{
+        new ItemBase(1902, <ItemModel>{
             "internalName": "DungEquipmentPants2",
             "displayName": "Sandblasted Jeans",
             "specific": {
@@ -193121,9 +193313,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1918
+            "slabOrder": 1921
         }),
-        new ItemBase(1902, <ItemModel>{
+        new ItemBase(1903, <ItemModel>{
             "internalName": "DungEquipmentPants3",
             "displayName": "Royale Jeans",
             "specific": {
@@ -193152,9 +193344,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1919
+            "slabOrder": 1922
         }),
-        new ItemBase(1903, <ItemModel>{
+        new ItemBase(1904, <ItemModel>{
             "internalName": "DungEquipmentPants4",
             "displayName": "Pop Lock and Drop Jeans",
             "specific": {
@@ -193183,9 +193375,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1920
+            "slabOrder": 1923
         }),
-        new ItemBase(1904, <ItemModel>{
+        new ItemBase(1905, <ItemModel>{
             "internalName": "DungEquipmentShoes0",
             "displayName": "Dull Flops",
             "specific": {
@@ -193214,9 +193406,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1921
+            "slabOrder": 1924
         }),
-        new ItemBase(1905, <ItemModel>{
+        new ItemBase(1906, <ItemModel>{
             "internalName": "DungEquipmentShoes1",
             "displayName": "Flap Flops",
             "specific": {
@@ -193245,9 +193437,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1922
+            "slabOrder": 1925
         }),
-        new ItemBase(1906, <ItemModel>{
+        new ItemBase(1907, <ItemModel>{
             "internalName": "DungEquipmentShoes2",
             "displayName": "Floop Floops",
             "specific": {
@@ -193276,9 +193468,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1923
+            "slabOrder": 1926
         }),
-        new ItemBase(1907, <ItemModel>{
+        new ItemBase(1908, <ItemModel>{
             "internalName": "DungEquipmentShoes3",
             "displayName": "Fluppo Wuppos",
             "specific": {
@@ -193307,9 +193499,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1924
+            "slabOrder": 1927
         }),
-        new ItemBase(1908, <ItemModel>{
+        new ItemBase(1909, <ItemModel>{
             "internalName": "DungEquipmentShoes4",
             "displayName": "Flipper Snapper Slipper Floppers",
             "specific": {
@@ -193338,9 +193530,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1925
+            "slabOrder": 1928
         }),
-        new ItemBase(1909, <ItemModel>{
+        new ItemBase(1910, <ItemModel>{
             "internalName": "DungEquipmentPendant0",
             "displayName": "Quartz Pendant",
             "specific": {
@@ -193369,9 +193561,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1926
+            "slabOrder": 1929
         }),
-        new ItemBase(1910, <ItemModel>{
+        new ItemBase(1911, <ItemModel>{
             "internalName": "DungEquipmentPendant1",
             "displayName": "Shruck Stone Pendant",
             "specific": {
@@ -193400,9 +193592,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1927
+            "slabOrder": 1930
         }),
-        new ItemBase(1911, <ItemModel>{
+        new ItemBase(1912, <ItemModel>{
             "internalName": "DungEquipmentPendant2",
             "displayName": "Skydive Pendant",
             "specific": {
@@ -193431,9 +193623,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1928
+            "slabOrder": 1931
         }),
-        new ItemBase(1912, <ItemModel>{
+        new ItemBase(1913, <ItemModel>{
             "internalName": "DungEquipmentPendant3",
             "displayName": "Maegatia Pendant",
             "specific": {
@@ -193462,9 +193654,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1929
+            "slabOrder": 1932
         }),
-        new ItemBase(1913, <ItemModel>{
+        new ItemBase(1914, <ItemModel>{
             "internalName": "DungEquipmentPendant4",
             "displayName": "Lava Diamond Double Pendant",
             "specific": {
@@ -193493,9 +193685,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1930
+            "slabOrder": 1933
         }),
-        new ItemBase(1914, <ItemModel>{
+        new ItemBase(1915, <ItemModel>{
             "internalName": "DungEquipmentRings0",
             "displayName": "Silver Ring",
             "specific": {
@@ -193524,9 +193716,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1931
+            "slabOrder": 1934
         }),
-        new ItemBase(1915, <ItemModel>{
+        new ItemBase(1916, <ItemModel>{
             "internalName": "DungEquipmentRings1",
             "displayName": "Booger Ring",
             "specific": {
@@ -193555,9 +193747,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1932
+            "slabOrder": 1935
         }),
-        new ItemBase(1916, <ItemModel>{
+        new ItemBase(1917, <ItemModel>{
             "internalName": "DungEquipmentRings2",
             "displayName": "Cold Fusion Rock Ring",
             "specific": {
@@ -193586,9 +193778,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1933
+            "slabOrder": 1936
         }),
-        new ItemBase(1917, <ItemModel>{
+        new ItemBase(1918, <ItemModel>{
             "internalName": "DungEquipmentRings3",
             "displayName": "Creeper Peeper Ring",
             "specific": {
@@ -193617,9 +193809,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1934
+            "slabOrder": 1937
         }),
-        new ItemBase(1918, <ItemModel>{
+        new ItemBase(1919, <ItemModel>{
             "internalName": "DungEquipmentRings4",
             "displayName": "Jewels of the Setting Sun",
             "specific": {
@@ -193648,9 +193840,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 1935
+            "slabOrder": 1938
         }),
-        new ItemBase(1919, <ItemModel>{
+        new ItemBase(1920, <ItemModel>{
             "internalName": "GemQ1",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193684,7 +193876,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1920, <ItemModel>{
+        new ItemBase(1921, <ItemModel>{
             "internalName": "GemQ2",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193718,7 +193910,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1921, <ItemModel>{
+        new ItemBase(1922, <ItemModel>{
             "internalName": "GemQ3",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193752,7 +193944,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1922, <ItemModel>{
+        new ItemBase(1923, <ItemModel>{
             "internalName": "GemQ4",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193786,7 +193978,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1923, <ItemModel>{
+        new ItemBase(1924, <ItemModel>{
             "internalName": "GemQ5",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193820,7 +194012,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1924, <ItemModel>{
+        new ItemBase(1925, <ItemModel>{
             "internalName": "GemQ6",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193854,7 +194046,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1925, <ItemModel>{
+        new ItemBase(1926, <ItemModel>{
             "internalName": "GemQ7",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193888,7 +194080,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1926, <ItemModel>{
+        new ItemBase(1927, <ItemModel>{
             "internalName": "GemQ8",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193922,7 +194114,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1927, <ItemModel>{
+        new ItemBase(1928, <ItemModel>{
             "internalName": "GemQ9",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193956,7 +194148,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1928, <ItemModel>{
+        new ItemBase(1929, <ItemModel>{
             "internalName": "GemQ10",
             "displayName": "Infinite Forge",
             "specific": {
@@ -193990,7 +194182,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1929, <ItemModel>{
+        new ItemBase(1930, <ItemModel>{
             "internalName": "GemQ11",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194024,7 +194216,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1930, <ItemModel>{
+        new ItemBase(1931, <ItemModel>{
             "internalName": "GemQ12",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194058,7 +194250,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1931, <ItemModel>{
+        new ItemBase(1932, <ItemModel>{
             "internalName": "GemQ13",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194092,7 +194284,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1932, <ItemModel>{
+        new ItemBase(1933, <ItemModel>{
             "internalName": "GemQ14",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194126,7 +194318,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1933, <ItemModel>{
+        new ItemBase(1934, <ItemModel>{
             "internalName": "GemQ15",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194160,7 +194352,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1934, <ItemModel>{
+        new ItemBase(1935, <ItemModel>{
             "internalName": "GemQ16",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194194,7 +194386,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1935, <ItemModel>{
+        new ItemBase(1936, <ItemModel>{
             "internalName": "GemQ17",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194228,7 +194420,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1936, <ItemModel>{
+        new ItemBase(1937, <ItemModel>{
             "internalName": "GemP1",
             "displayName": "Infinite Forge",
             "specific": {
@@ -194262,7 +194454,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1937, <ItemModel>{
+        new ItemBase(1938, <ItemModel>{
             "internalName": "GemP36",
             "displayName": "Funny 2hr Fishy",
             "specific": {
@@ -194317,9 +194509,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 998
+            "slabOrder": 1000
         }),
-        new ItemBase(1938, <ItemModel>{
+        new ItemBase(1939, <ItemModel>{
             "internalName": "GemP37",
             "displayName": "Funny 2hr Feather",
             "specific": {
@@ -194372,9 +194564,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": undefined
+            "slabOrder": 999
         }),
-        new ItemBase(1939, <ItemModel>{
+        new ItemBase(1940, <ItemModel>{
             "internalName": "Quest112",
             "displayName": "Funny 2hr Slice",
             "specific": {
@@ -194428,9 +194620,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": undefined
+            "slabOrder": 1001
         }),
-        new ItemBase(1940, <ItemModel>{
+        new ItemBase(1941, <ItemModel>{
             "internalName": "GemP9",
             "displayName": "Quality Obol Stack",
             "specific": {
@@ -194529,7 +194721,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1941, <ItemModel>{
+        new ItemBase(1942, <ItemModel>{
             "internalName": "GemP10",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194612,7 +194804,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1942, <ItemModel>{
+        new ItemBase(1943, <ItemModel>{
             "internalName": "GemP11",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194647,7 +194839,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1943, <ItemModel>{
+        new ItemBase(1944, <ItemModel>{
             "internalName": "GemP12",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194682,7 +194874,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1944, <ItemModel>{
+        new ItemBase(1945, <ItemModel>{
             "internalName": "GemP13",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194717,7 +194909,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1945, <ItemModel>{
+        new ItemBase(1946, <ItemModel>{
             "internalName": "GemP14",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194735,7 +194927,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1946, <ItemModel>{
+        new ItemBase(1947, <ItemModel>{
             "internalName": "GemP15",
             "displayName": "Marvelous Obol Stack",
             "specific": {
@@ -194770,7 +194962,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1947, <ItemModel>{
+        new ItemBase(1948, <ItemModel>{
             "internalName": "GemP16",
             "displayName": "Dungeon Loot Dice",
             "specific": {
@@ -195255,7 +195447,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1948, <ItemModel>{
+        new ItemBase(1949, <ItemModel>{
             "internalName": "GemP19",
             "displayName": "Bossius Obol Stack",
             "specific": {
@@ -195293,7 +195485,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1949, <ItemModel>{
+        new ItemBase(1950, <ItemModel>{
             "internalName": "GemP20",
             "displayName": "Infinite Forge",
             "specific": {
@@ -195327,7 +195519,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1950, <ItemModel>{
+        new ItemBase(1951, <ItemModel>{
             "internalName": "GemP21",
             "displayName": "Infinite Forge",
             "specific": {
@@ -195361,7 +195553,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1951, <ItemModel>{
+        new ItemBase(1952, <ItemModel>{
             "internalName": "GemP22",
             "displayName": "Infinite Forge",
             "specific": {
@@ -195395,7 +195587,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1952, <ItemModel>{
+        new ItemBase(1953, <ItemModel>{
             "internalName": "GemP23",
             "displayName": "Infinite Forge",
             "specific": {
@@ -195429,7 +195621,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1953, <ItemModel>{
+        new ItemBase(1954, <ItemModel>{
             "internalName": "GemP24",
             "displayName": "Infinite Forge",
             "specific": {
@@ -195463,7 +195655,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1954, <ItemModel>{
+        new ItemBase(1955, <ItemModel>{
             "internalName": "GemP25",
             "displayName": "Hyper Obol Stack",
             "specific": {
@@ -195510,7 +195702,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1955, <ItemModel>{
+        new ItemBase(1956, <ItemModel>{
             "internalName": "GemP30",
             "displayName": "Sand of Time",
             "specific": {
@@ -195687,9 +195879,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 999
+            "slabOrder": 1002
         }),
-        new ItemBase(1956, <ItemModel>{
+        new ItemBase(1957, <ItemModel>{
             "internalName": "HoleGshape0",
             "displayName": "Gooey Triangle",
             "specific": {
@@ -195722,9 +195914,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 970
+            "slabOrder": 971
         }),
-        new ItemBase(1957, <ItemModel>{
+        new ItemBase(1958, <ItemModel>{
             "internalName": "HoleGshape1",
             "displayName": "Gooey Square",
             "specific": {
@@ -195757,9 +195949,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 971
+            "slabOrder": 972
         }),
-        new ItemBase(1958, <ItemModel>{
+        new ItemBase(1959, <ItemModel>{
             "internalName": "HoleGshape2",
             "displayName": "Gooey Pentagon",
             "specific": {
@@ -195792,9 +195984,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 972
+            "slabOrder": 973
         }),
-        new ItemBase(1959, <ItemModel>{
+        new ItemBase(1960, <ItemModel>{
             "internalName": "HoleGshape3",
             "displayName": "Gooey Hexagon",
             "specific": {
@@ -195827,9 +196019,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 973
+            "slabOrder": 974
         }),
-        new ItemBase(1960, <ItemModel>{
+        new ItemBase(1961, <ItemModel>{
             "internalName": "HoleGshape4",
             "displayName": "Gooey Heptagon",
             "specific": {
@@ -195862,9 +196054,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 974
+            "slabOrder": 975
         }),
-        new ItemBase(1961, <ItemModel>{
+        new ItemBase(1962, <ItemModel>{
             "internalName": "HoleGshape5",
             "displayName": "Gooey Nonagon",
             "specific": {
@@ -195897,9 +196089,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 975
+            "slabOrder": 976
         }),
-        new ItemBase(1962, <ItemModel>{
+        new ItemBase(1963, <ItemModel>{
             "internalName": "HoleGshape6",
             "displayName": "Quartz Prismagon",
             "specific": {
@@ -195932,9 +196124,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 976
+            "slabOrder": 977
         }),
-        new ItemBase(1963, <ItemModel>{
+        new ItemBase(1964, <ItemModel>{
             "internalName": "HoleGshape7",
             "displayName": "Quartz Cubigon",
             "specific": {
@@ -195967,9 +196159,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 977
+            "slabOrder": 978
         }),
-        new ItemBase(1964, <ItemModel>{
+        new ItemBase(1965, <ItemModel>{
             "internalName": "HoleGshape8",
             "displayName": "Quartz Pointagon",
             "specific": {
@@ -196002,9 +196194,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 978
+            "slabOrder": 979
         }),
-        new ItemBase(1965, <ItemModel>{
+        new ItemBase(1966, <ItemModel>{
             "internalName": "HoleGshape9",
             "displayName": "Quartz Octergon",
             "specific": {
@@ -196037,9 +196229,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 979
+            "slabOrder": 980
         }),
-        new ItemBase(1966, <ItemModel>{
+        new ItemBase(1967, <ItemModel>{
             "internalName": "HoleGshape10",
             "displayName": "Quartz Nullagon",
             "specific": {
@@ -196072,9 +196264,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 980
+            "slabOrder": 981
         }),
-        new ItemBase(1967, <ItemModel>{
+        new ItemBase(1968, <ItemModel>{
             "internalName": "HoleGshape11",
             "displayName": "Quartz Brillagon",
             "specific": {
@@ -196107,9 +196299,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 981
+            "slabOrder": 982
         }),
-        new ItemBase(1968, <ItemModel>{
+        new ItemBase(1969, <ItemModel>{
             "internalName": "Trophy1",
             "displayName": "King of Food",
             "specific": {
@@ -196155,9 +196347,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 690
+            "slabOrder": 691
         }),
-        new ItemBase(1969, <ItemModel>{
+        new ItemBase(1970, <ItemModel>{
             "internalName": "Trophy2",
             "displayName": "Lucky Lad",
             "specific": {
@@ -200123,9 +200315,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 691
+            "slabOrder": 692
         }),
-        new ItemBase(1970, <ItemModel>{
+        new ItemBase(1971, <ItemModel>{
             "internalName": "Trophy3",
             "displayName": "Club Member",
             "specific": {
@@ -200198,9 +200390,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Gold Food effect"),
                 "displayName": undefined
             },
-            "slabOrder": 692
+            "slabOrder": 693
         }),
-        new ItemBase(1971, <ItemModel>{
+        new ItemBase(1972, <ItemModel>{
             "internalName": "Trophy4",
             "displayName": "I Made This Game",
             "specific": {
@@ -200231,7 +200423,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1972, <ItemModel>{
+        new ItemBase(1973, <ItemModel>{
             "internalName": "Trophy5",
             "displayName": "Dice Dynamo",
             "specific": {
@@ -200277,9 +200469,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 693
+            "slabOrder": 694
         }),
-        new ItemBase(1973, <ItemModel>{
+        new ItemBase(1974, <ItemModel>{
             "internalName": "Trophy6",
             "displayName": "Blunder Hero",
             "specific": {
@@ -200325,9 +200517,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 694
+            "slabOrder": 695
         }),
-        new ItemBase(1974, <ItemModel>{
+        new ItemBase(1975, <ItemModel>{
             "internalName": "Trophy7",
             "displayName": "Original Gamer",
             "specific": {
@@ -200373,9 +200565,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 695
+            "slabOrder": 696
         }),
-        new ItemBase(1975, <ItemModel>{
+        new ItemBase(1976, <ItemModel>{
             "internalName": "Trophy8",
             "displayName": "Trailblazer",
             "specific": {
@@ -200421,9 +200613,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 696
+            "slabOrder": 697
         }),
-        new ItemBase(1976, <ItemModel>{
+        new ItemBase(1977, <ItemModel>{
             "internalName": "Trophy9",
             "displayName": "Ultra Unboxer",
             "specific": {
@@ -200469,9 +200661,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 697
+            "slabOrder": 698
         }),
-        new ItemBase(1977, <ItemModel>{
+        new ItemBase(1978, <ItemModel>{
             "internalName": "Trophy10",
             "displayName": "Critter Baron",
             "specific": {
@@ -200517,9 +200709,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 698
+            "slabOrder": 699
         }),
-        new ItemBase(1978, <ItemModel>{
+        new ItemBase(1979, <ItemModel>{
             "internalName": "Trophy11",
             "displayName": "YumYum Sheriff",
             "specific": {
@@ -200565,9 +200757,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 699
+            "slabOrder": 700
         }),
-        new ItemBase(1979, <ItemModel>{
+        new ItemBase(1980, <ItemModel>{
             "internalName": "Trophy12",
             "displayName": "Megalodon",
             "specific": {
@@ -200613,9 +200805,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 700
+            "slabOrder": 701
         }),
-        new ItemBase(1980, <ItemModel>{
+        new ItemBase(1981, <ItemModel>{
             "internalName": "Trophy13",
             "displayName": "Club Maestro",
             "specific": {
@@ -200661,9 +200853,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 701
+            "slabOrder": 702
         }),
-        new ItemBase(1981, <ItemModel>{
+        new ItemBase(1982, <ItemModel>{
             "internalName": "Trophy14",
             "displayName": "Beach Bro",
             "specific": {
@@ -200709,9 +200901,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 702
+            "slabOrder": 703
         }),
-        new ItemBase(1982, <ItemModel>{
+        new ItemBase(1983, <ItemModel>{
             "internalName": "Trophy15",
             "displayName": "Frost Prince",
             "specific": {
@@ -200757,9 +200949,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 703
+            "slabOrder": 704
         }),
-        new ItemBase(1983, <ItemModel>{
+        new ItemBase(1984, <ItemModel>{
             "internalName": "Trophy16",
             "displayName": "Idle Skiller",
             "specific": {
@@ -200821,9 +201013,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 704
+            "slabOrder": 705
         }),
-        new ItemBase(1984, <ItemModel>{
+        new ItemBase(1985, <ItemModel>{
             "internalName": "Trophy17",
             "displayName": "One of the Divine",
             "specific": {
@@ -200869,9 +201061,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 705
+            "slabOrder": 706
         }),
-        new ItemBase(1985, <ItemModel>{
+        new ItemBase(1986, <ItemModel>{
             "internalName": "Trophy18",
             "displayName": "Master of Nothing",
             "specific": {
@@ -200900,9 +201092,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 706
+            "slabOrder": 707
         }),
-        new ItemBase(1986, <ItemModel>{
+        new ItemBase(1987, <ItemModel>{
             "internalName": "Trophy19",
             "displayName": "Nebula Royal",
             "specific": {
@@ -200948,9 +201140,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 707
+            "slabOrder": 708
         }),
-        new ItemBase(1987, <ItemModel>{
+        new ItemBase(1988, <ItemModel>{
             "internalName": "Trophy20",
             "displayName": "Luckier Lad",
             "specific": {
@@ -201027,9 +201219,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 708
+            "slabOrder": 709
         }),
-        new ItemBase(1988, <ItemModel>{
+        new ItemBase(1989, <ItemModel>{
             "internalName": "Trophy21",
             "displayName": "Baller",
             "specific": {
@@ -201058,9 +201250,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 709
+            "slabOrder": 710
         }),
-        new ItemBase(1989, <ItemModel>{
+        new ItemBase(1990, <ItemModel>{
             "internalName": "Trophy22",
             "displayName": "Gladiator",
             "specific": {
@@ -201106,9 +201298,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 710
+            "slabOrder": 711
         }),
-        new ItemBase(1990, <ItemModel>{
+        new ItemBase(1991, <ItemModel>{
             "internalName": "Trophy23",
             "displayName": "Heroic Spirit",
             "specific": {
@@ -201154,9 +201346,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 711
+            "slabOrder": 712
         }),
-        new ItemBase(1991, <ItemModel>{
+        new ItemBase(1992, <ItemModel>{
             "internalName": "Trophy24",
             "displayName": "Nine Dart Finish",
             "specific": {
@@ -201202,9 +201394,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 712
+            "slabOrder": 713
         }),
-        new ItemBase(1992, <ItemModel>{
+        new ItemBase(1993, <ItemModel>{
             "internalName": "Trophy25",
             "displayName": "Luckiest Lad",
             "specific": {
@@ -201650,9 +201842,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 713
+            "slabOrder": 714
         }),
-        new ItemBase(1993, <ItemModel>{
+        new ItemBase(1994, <ItemModel>{
             "internalName": "TrophyReplica0",
             "displayName": "Replica Trophy",
             "specific": {
@@ -201700,7 +201892,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1994, <ItemModel>{
+        new ItemBase(1995, <ItemModel>{
             "internalName": "TrophyReplica1",
             "displayName": "King of Food",
             "specific": {
@@ -201731,7 +201923,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1995, <ItemModel>{
+        new ItemBase(1996, <ItemModel>{
             "internalName": "TrophyReplica2",
             "displayName": "Lucky Lad",
             "specific": {
@@ -201762,7 +201954,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1996, <ItemModel>{
+        new ItemBase(1997, <ItemModel>{
             "internalName": "TrophyReplica3",
             "displayName": "Club Member",
             "specific": {
@@ -201793,7 +201985,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1997, <ItemModel>{
+        new ItemBase(1998, <ItemModel>{
             "internalName": "TrophyReplica4",
             "displayName": "I Made This Game",
             "specific": {
@@ -201824,7 +202016,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1998, <ItemModel>{
+        new ItemBase(1999, <ItemModel>{
             "internalName": "TrophyReplica5",
             "displayName": "Dice Dynamo",
             "specific": {
@@ -201855,7 +202047,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(1999, <ItemModel>{
+        new ItemBase(2000, <ItemModel>{
             "internalName": "TrophyReplica6",
             "displayName": "Blunder Hero",
             "specific": {
@@ -201886,7 +202078,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2000, <ItemModel>{
+        new ItemBase(2001, <ItemModel>{
             "internalName": "TrophyReplica7",
             "displayName": "Original Gamer",
             "specific": {
@@ -201917,7 +202109,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2001, <ItemModel>{
+        new ItemBase(2002, <ItemModel>{
             "internalName": "TrophyReplica8",
             "displayName": "Trailblazer",
             "specific": {
@@ -201948,7 +202140,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2002, <ItemModel>{
+        new ItemBase(2003, <ItemModel>{
             "internalName": "TrophyReplica9",
             "displayName": "Ultra Unboxer",
             "specific": {
@@ -201979,7 +202171,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2003, <ItemModel>{
+        new ItemBase(2004, <ItemModel>{
             "internalName": "TrophyReplica10",
             "displayName": "Critter Baron",
             "specific": {
@@ -202010,7 +202202,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2004, <ItemModel>{
+        new ItemBase(2005, <ItemModel>{
             "internalName": "TrophyReplica11",
             "displayName": "YumYum Sheriff",
             "specific": {
@@ -202041,7 +202233,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2005, <ItemModel>{
+        new ItemBase(2006, <ItemModel>{
             "internalName": "TrophyReplica12",
             "displayName": "Megalodon",
             "specific": {
@@ -202072,7 +202264,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2006, <ItemModel>{
+        new ItemBase(2007, <ItemModel>{
             "internalName": "TrophyReplica13",
             "displayName": "Club Maestro",
             "specific": {
@@ -202103,7 +202295,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2007, <ItemModel>{
+        new ItemBase(2008, <ItemModel>{
             "internalName": "TrophyReplica14",
             "displayName": "Beach Bro",
             "specific": {
@@ -202134,7 +202326,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2008, <ItemModel>{
+        new ItemBase(2009, <ItemModel>{
             "internalName": "TrophyReplica15",
             "displayName": "Frost Prince",
             "specific": {
@@ -202165,7 +202357,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2009, <ItemModel>{
+        new ItemBase(2010, <ItemModel>{
             "internalName": "TrophyReplica16",
             "displayName": "Idle Skiller",
             "specific": {
@@ -202196,7 +202388,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2010, <ItemModel>{
+        new ItemBase(2011, <ItemModel>{
             "internalName": "TrophyReplica17",
             "displayName": "One of the Divine",
             "specific": {
@@ -202227,7 +202419,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2011, <ItemModel>{
+        new ItemBase(2012, <ItemModel>{
             "internalName": "TrophyReplica18",
             "displayName": "Master of Nothing",
             "specific": {
@@ -202258,7 +202450,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2012, <ItemModel>{
+        new ItemBase(2013, <ItemModel>{
             "internalName": "TrophyReplica19",
             "displayName": "Nebula Royal",
             "specific": {
@@ -202289,7 +202481,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2013, <ItemModel>{
+        new ItemBase(2014, <ItemModel>{
             "internalName": "TrophyReplica20",
             "displayName": "Luckier Lad",
             "specific": {
@@ -202320,7 +202512,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2014, <ItemModel>{
+        new ItemBase(2015, <ItemModel>{
             "internalName": "TrophyReplica21",
             "displayName": "Baller",
             "specific": {
@@ -202351,7 +202543,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2015, <ItemModel>{
+        new ItemBase(2016, <ItemModel>{
             "internalName": "TrophyReplica22",
             "displayName": "Gladiator",
             "specific": {
@@ -202382,7 +202574,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2016, <ItemModel>{
+        new ItemBase(2017, <ItemModel>{
             "internalName": "TrophyReplica23",
             "displayName": "Heroic Spirit",
             "specific": {
@@ -202413,7 +202605,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2017, <ItemModel>{
+        new ItemBase(2018, <ItemModel>{
             "internalName": "TrophyReplica24",
             "displayName": "Nine Dart Finish",
             "specific": {
@@ -202444,7 +202636,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2018, <ItemModel>{
+        new ItemBase(2019, <ItemModel>{
             "internalName": "TrophyReplica25",
             "displayName": "Nine Dart Finish",
             "specific": {
@@ -202475,7 +202667,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2019, <ItemModel>{
+        new ItemBase(2020, <ItemModel>{
             "internalName": "EquipmentNametag1",
             "displayName": "Riftwalker Nametag",
             "specific": {
@@ -202521,9 +202713,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 714
+            "slabOrder": 715
         }),
-        new ItemBase(2020, <ItemModel>{
+        new ItemBase(2021, <ItemModel>{
             "internalName": "EquipmentNametag2",
             "displayName": "Lava's Awesome Nametag",
             "specific": {
@@ -202554,7 +202746,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2021, <ItemModel>{
+        new ItemBase(2022, <ItemModel>{
             "internalName": "EquipmentNametag3",
             "displayName": "Balling Nametag",
             "specific": {
@@ -202607,9 +202799,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 715
+            "slabOrder": 716
         }),
-        new ItemBase(2022, <ItemModel>{
+        new ItemBase(2023, <ItemModel>{
             "internalName": "EquipmentNametag4",
             "displayName": "Vman Nametag",
             "specific": {
@@ -202666,9 +202858,9 @@ export const initItemRepo = () => {
                 "effect": new GameText("}x Gold Food effect"),
                 "displayName": undefined
             },
-            "slabOrder": 716
+            "slabOrder": 717
         }),
-        new ItemBase(2023, <ItemModel>{
+        new ItemBase(2024, <ItemModel>{
             "internalName": "EquipmentNametag5",
             "displayName": "Spring Flowers Nametag",
             "specific": {
@@ -202750,9 +202942,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 717
+            "slabOrder": 718
         }),
-        new ItemBase(2024, <ItemModel>{
+        new ItemBase(2025, <ItemModel>{
             "internalName": "EquipmentNametag6b",
             "displayName": "Trash Tuna Nametag",
             "specific": {
@@ -202798,9 +202990,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 718
+            "slabOrder": 719
         }),
-        new ItemBase(2025, <ItemModel>{
+        new ItemBase(2026, <ItemModel>{
             "internalName": "EquipmentNametag7",
             "displayName": "Island Adventurer Nametag",
             "specific": {
@@ -202846,9 +203038,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 719
+            "slabOrder": 720
         }),
-        new ItemBase(2026, <ItemModel>{
+        new ItemBase(2027, <ItemModel>{
             "internalName": "EquipmentNametag8",
             "displayName": "Summer Shovel Nametag",
             "specific": {
@@ -202933,9 +203125,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 720
+            "slabOrder": 721
         }),
-        new ItemBase(2027, <ItemModel>{
+        new ItemBase(2028, <ItemModel>{
             "internalName": "EquipmentNametag9",
             "displayName": "Falloween Nametag",
             "specific": {
@@ -203020,9 +203212,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 721
+            "slabOrder": 722
         }),
-        new ItemBase(2028, <ItemModel>{
+        new ItemBase(2029, <ItemModel>{
             "internalName": "EquipmentNametag10",
             "displayName": "3rd Anniversary IdleOn Nametag",
             "specific": {
@@ -203106,9 +203298,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 722
+            "slabOrder": 723
         }),
-        new ItemBase(2029, <ItemModel>{
+        new ItemBase(2030, <ItemModel>{
             "internalName": "EquipmentNametag11",
             "displayName": "Nightshade Nametag",
             "specific": {
@@ -203224,9 +203416,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 723
+            "slabOrder": 724
         }),
-        new ItemBase(2030, <ItemModel>{
+        new ItemBase(2031, <ItemModel>{
             "internalName": "EquipmentNametag12",
             "displayName": "Megafeather Nametag",
             "specific": {
@@ -203330,9 +203522,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 724
+            "slabOrder": 725
         }),
-        new ItemBase(2031, <ItemModel>{
+        new ItemBase(2032, <ItemModel>{
             "internalName": "EquipmentNametag13",
             "displayName": "Timeless Nametag",
             "specific": {
@@ -203396,9 +203588,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 725
+            "slabOrder": 726
         }),
-        new ItemBase(2032, <ItemModel>{
+        new ItemBase(2033, <ItemModel>{
             "internalName": "EquipmentNametag14",
             "displayName": "Snowflake Nametag",
             "specific": {
@@ -203480,9 +203672,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 726
+            "slabOrder": 727
         }),
-        new ItemBase(2033, <ItemModel>{
+        new ItemBase(2034, <ItemModel>{
             "internalName": "EquipmentNametag15",
             "displayName": "Frostyman Nametag",
             "specific": {
@@ -203580,9 +203772,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 727
+            "slabOrder": 728
         }),
-        new ItemBase(2034, <ItemModel>{
+        new ItemBase(2035, <ItemModel>{
             "internalName": "EquipmentNametag16",
             "displayName": "Lovely Day Nametag",
             "specific": {
@@ -203663,9 +203855,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 728
+            "slabOrder": 729
         }),
-        new ItemBase(2035, <ItemModel>{
+        new ItemBase(2036, <ItemModel>{
             "internalName": "EquipmentNametag17",
             "displayName": "Spectacular 4th Year Nametag",
             "specific": {
@@ -203745,9 +203937,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 729
+            "slabOrder": 730
         }),
-        new ItemBase(2036, <ItemModel>{
+        new ItemBase(2037, <ItemModel>{
             "internalName": "EquipmentNametag18",
             "displayName": "4th Anniversary IdleOn Nametag",
             "specific": {
@@ -203813,9 +204005,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 730
+            "slabOrder": 731
         }),
-        new ItemBase(2037, <ItemModel>{
+        new ItemBase(2038, <ItemModel>{
             "internalName": "EquipmentNametag19",
             "displayName": "Aethermoon Nametag",
             "specific": {
@@ -203879,9 +204071,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 731
+            "slabOrder": 732
         }),
-        new ItemBase(2038, <ItemModel>{
+        new ItemBase(2039, <ItemModel>{
             "internalName": "EquipmentNametag20",
             "displayName": "Deadbones Nametag",
             "specific": {
@@ -203961,9 +204153,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 732
+            "slabOrder": 733
         }),
-        new ItemBase(2039, <ItemModel>{
+        new ItemBase(2040, <ItemModel>{
             "internalName": "EquipmentNametag21",
             "displayName": "Treasure Nametag",
             "specific": {
@@ -204030,9 +204222,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 733
+            "slabOrder": 734
         }),
-        new ItemBase(2040, <ItemModel>{
+        new ItemBase(2041, <ItemModel>{
             "internalName": "EquipmentNametag22",
             "displayName": "Tome Apprentice Nametag",
             "specific": {
@@ -204061,9 +204253,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 734
+            "slabOrder": 735
         }),
-        new ItemBase(2041, <ItemModel>{
+        new ItemBase(2042, <ItemModel>{
             "internalName": "EquipmentNametag23",
             "displayName": "Tome Journeyman Nametag",
             "specific": {
@@ -204092,9 +204284,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 735
+            "slabOrder": 736
         }),
-        new ItemBase(2042, <ItemModel>{
+        new ItemBase(2043, <ItemModel>{
             "internalName": "EquipmentNametag24",
             "displayName": "Tome Expert Nametag",
             "specific": {
@@ -204123,9 +204315,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 736
+            "slabOrder": 737
         }),
-        new ItemBase(2043, <ItemModel>{
+        new ItemBase(2044, <ItemModel>{
             "internalName": "EquipmentNametag25",
             "displayName": "Tome Elite Nametag",
             "specific": {
@@ -204154,9 +204346,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 737
+            "slabOrder": 738
         }),
-        new ItemBase(2044, <ItemModel>{
+        new ItemBase(2045, <ItemModel>{
             "internalName": "EquipmentNametag26",
             "displayName": "Tome Pro Nametag",
             "specific": {
@@ -204185,9 +204377,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 738
+            "slabOrder": 739
         }),
-        new ItemBase(2045, <ItemModel>{
+        new ItemBase(2046, <ItemModel>{
             "internalName": "EquipmentNametag27",
             "displayName": "Tome Master Nametag",
             "specific": {
@@ -204216,9 +204408,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 739
+            "slabOrder": 740
         }),
-        new ItemBase(2046, <ItemModel>{
+        new ItemBase(2047, <ItemModel>{
             "internalName": "EquipmentNametag28",
             "displayName": "Tome Legend Nametag",
             "specific": {
@@ -204247,9 +204439,9 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [],
             "itemSet": undefined,
-            "slabOrder": 740
+            "slabOrder": 741
         }),
-        new ItemBase(2047, <ItemModel>{
+        new ItemBase(2048, <ItemModel>{
             "internalName": "EquipmentNametag29",
             "displayName": "Reliquarium Nametag",
             "specific": {
@@ -204295,9 +204487,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 741
+            "slabOrder": 742
         }),
-        new ItemBase(2048, <ItemModel>{
+        new ItemBase(2049, <ItemModel>{
             "internalName": "EquipmentNametag30",
             "displayName": "Cropfall Nametag",
             "specific": {
@@ -204345,9 +204537,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 742
+            "slabOrder": 743
         }),
-        new ItemBase(2049, <ItemModel>{
+        new ItemBase(2050, <ItemModel>{
             "internalName": "EquipmentNametag31",
             "displayName": "Gingerbread Nametag",
             "specific": {
@@ -204427,9 +204619,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 743
+            "slabOrder": 744
         }),
-        new ItemBase(2050, <ItemModel>{
+        new ItemBase(2051, <ItemModel>{
             "internalName": "EquipmentNametag32",
             "displayName": "Sweet Chocolate Nametag",
             "specific": {
@@ -204495,9 +204687,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 744
+            "slabOrder": 745
         }),
-        new ItemBase(2051, <ItemModel>{
+        new ItemBase(2052, <ItemModel>{
             "internalName": "EquipmentNametag33",
             "displayName": "Pot of Gold Nametag",
             "specific": {
@@ -204561,9 +204753,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 745
+            "slabOrder": 746
         }),
-        new ItemBase(2052, <ItemModel>{
+        new ItemBase(2053, <ItemModel>{
             "internalName": "EquipmentNametag34",
             "displayName": "Emerald Nametag",
             "specific": {
@@ -204645,9 +204837,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 746
+            "slabOrder": 747
         }),
-        new ItemBase(2053, <ItemModel>{
+        new ItemBase(2054, <ItemModel>{
             "internalName": "EquipmentNametag35",
             "displayName": "5th Anniversary IdleOn Nametag",
             "specific": {
@@ -204713,9 +204905,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 747
+            "slabOrder": 748
         }),
-        new ItemBase(2054, <ItemModel>{
+        new ItemBase(2055, <ItemModel>{
             "internalName": "EquipmentNametag36",
             "displayName": "Wonderful 5th Year Nametag",
             "specific": {
@@ -204763,9 +204955,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 748
+            "slabOrder": 749
         }),
-        new ItemBase(2055, <ItemModel>{
+        new ItemBase(2056, <ItemModel>{
             "internalName": "EquipmentNametag37",
             "displayName": "Grand Egg Nametag",
             "specific": {
@@ -204827,9 +205019,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 749
+            "slabOrder": 750
         }),
-        new ItemBase(2056, <ItemModel>{
+        new ItemBase(2057, <ItemModel>{
             "internalName": "EquipmentNametag41",
             "displayName": "All That Glitters Nametag",
             "specific": {
@@ -204877,9 +205069,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 750
+            "slabOrder": 751
         }),
-        new ItemBase(2057, <ItemModel>{
+        new ItemBase(2058, <ItemModel>{
             "internalName": "EquipmentNametag42",
             "displayName": "Singed Nametag",
             "specific": {
@@ -204927,9 +205119,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 751
+            "slabOrder": 752
         }),
-        new ItemBase(2058, <ItemModel>{
+        new ItemBase(2059, <ItemModel>{
             "internalName": "EquipmentNametag44",
             "displayName": "Spooky Scary Nametag",
             "specific": {
@@ -204977,9 +205169,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 752
+            "slabOrder": 753
         }),
-        new ItemBase(2059, <ItemModel>{
+        new ItemBase(2060, <ItemModel>{
             "internalName": "EquipmentNametagReplica0",
             "displayName": "Replica Nametag",
             "specific": {
@@ -205027,7 +205219,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2060, <ItemModel>{
+        new ItemBase(2061, <ItemModel>{
             "internalName": "EquipmentNametagReplica1",
             "displayName": "Riftwalker Nametag",
             "specific": {
@@ -205058,7 +205250,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2061, <ItemModel>{
+        new ItemBase(2062, <ItemModel>{
             "internalName": "EquipmentNametagReplica2",
             "displayName": "Lava's Awesome Nametag",
             "specific": {
@@ -205089,7 +205281,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2062, <ItemModel>{
+        new ItemBase(2063, <ItemModel>{
             "internalName": "EquipmentNametagReplica3",
             "displayName": "Balling Nametag",
             "specific": {
@@ -205120,7 +205312,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2063, <ItemModel>{
+        new ItemBase(2064, <ItemModel>{
             "internalName": "EquipmentNametagReplica4",
             "displayName": "Vman Nametag",
             "specific": {
@@ -205151,7 +205343,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2064, <ItemModel>{
+        new ItemBase(2065, <ItemModel>{
             "internalName": "EquipmentNametagReplica5",
             "displayName": "Spring Flowers Nametag",
             "specific": {
@@ -205182,7 +205374,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2065, <ItemModel>{
+        new ItemBase(2066, <ItemModel>{
             "internalName": "EquipmentNametagReplica6",
             "displayName": "Trash Tuna Nametag",
             "specific": {
@@ -205213,7 +205405,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2066, <ItemModel>{
+        new ItemBase(2067, <ItemModel>{
             "internalName": "EquipmentNametagReplica7",
             "displayName": "Island Adventurer Nametag",
             "specific": {
@@ -205244,7 +205436,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2067, <ItemModel>{
+        new ItemBase(2068, <ItemModel>{
             "internalName": "EquipmentNametagReplica8",
             "displayName": "Summer Shovel Nametag",
             "specific": {
@@ -205275,7 +205467,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2068, <ItemModel>{
+        new ItemBase(2069, <ItemModel>{
             "internalName": "EquipmentNametagReplica9",
             "displayName": "Falloween Nametag",
             "specific": {
@@ -205306,7 +205498,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2069, <ItemModel>{
+        new ItemBase(2070, <ItemModel>{
             "internalName": "EquipmentNametagReplica10",
             "displayName": "3rd Anniversary IdleOn Nametag",
             "specific": {
@@ -205337,7 +205529,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2070, <ItemModel>{
+        new ItemBase(2071, <ItemModel>{
             "internalName": "EquipmentNametagReplica11",
             "displayName": "Nightshade Nametag",
             "specific": {
@@ -205368,7 +205560,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2071, <ItemModel>{
+        new ItemBase(2072, <ItemModel>{
             "internalName": "EquipmentNametagReplica12",
             "displayName": "Megafeather Nametag",
             "specific": {
@@ -205399,7 +205591,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2072, <ItemModel>{
+        new ItemBase(2073, <ItemModel>{
             "internalName": "EquipmentNametagReplica13",
             "displayName": "Timeless Nametag",
             "specific": {
@@ -205430,7 +205622,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2073, <ItemModel>{
+        new ItemBase(2074, <ItemModel>{
             "internalName": "EquipmentNametagReplica14",
             "displayName": "Snowflake Nametag",
             "specific": {
@@ -205461,7 +205653,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2074, <ItemModel>{
+        new ItemBase(2075, <ItemModel>{
             "internalName": "EquipmentNametagReplica15",
             "displayName": "Frostyman Nametag",
             "specific": {
@@ -205492,7 +205684,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2075, <ItemModel>{
+        new ItemBase(2076, <ItemModel>{
             "internalName": "EquipmentNametagReplica16",
             "displayName": "Lovely Day Nametag",
             "specific": {
@@ -205523,7 +205715,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2076, <ItemModel>{
+        new ItemBase(2077, <ItemModel>{
             "internalName": "EquipmentNametagReplica17",
             "displayName": "Spectacular 4th Year Nametag",
             "specific": {
@@ -205554,7 +205746,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2077, <ItemModel>{
+        new ItemBase(2078, <ItemModel>{
             "internalName": "EquipmentNametagReplica18",
             "displayName": "4th Anniversary IdleOn Nametag",
             "specific": {
@@ -205585,7 +205777,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2078, <ItemModel>{
+        new ItemBase(2079, <ItemModel>{
             "internalName": "EquipmentNametagReplica19",
             "displayName": "Aethermoon Nametag",
             "specific": {
@@ -205616,7 +205808,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2079, <ItemModel>{
+        new ItemBase(2080, <ItemModel>{
             "internalName": "EquipmentNametagReplica20",
             "displayName": "Deadbones Nametag",
             "specific": {
@@ -205647,7 +205839,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2080, <ItemModel>{
+        new ItemBase(2081, <ItemModel>{
             "internalName": "EquipmentNametagReplica21",
             "displayName": "Treasure Nametag",
             "specific": {
@@ -205678,7 +205870,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2081, <ItemModel>{
+        new ItemBase(2082, <ItemModel>{
             "internalName": "EquipmentNametagReplica22",
             "displayName": "Tome Apprentice Nametag",
             "specific": {
@@ -205709,7 +205901,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2082, <ItemModel>{
+        new ItemBase(2083, <ItemModel>{
             "internalName": "EquipmentNametagReplica23",
             "displayName": "Tome Journeyman Nametag",
             "specific": {
@@ -205740,7 +205932,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2083, <ItemModel>{
+        new ItemBase(2084, <ItemModel>{
             "internalName": "EquipmentNametagReplica24",
             "displayName": "Tome Expert Nametag",
             "specific": {
@@ -205771,7 +205963,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2084, <ItemModel>{
+        new ItemBase(2085, <ItemModel>{
             "internalName": "EquipmentNametagReplica25",
             "displayName": "Tome Elite Nametag",
             "specific": {
@@ -205802,7 +205994,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2085, <ItemModel>{
+        new ItemBase(2086, <ItemModel>{
             "internalName": "EquipmentNametagReplica26",
             "displayName": "Tome Pro Nametag",
             "specific": {
@@ -205833,7 +206025,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2086, <ItemModel>{
+        new ItemBase(2087, <ItemModel>{
             "internalName": "EquipmentNametagReplica27",
             "displayName": "Tome Master Nametag",
             "specific": {
@@ -205864,7 +206056,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2087, <ItemModel>{
+        new ItemBase(2088, <ItemModel>{
             "internalName": "EquipmentNametagReplica28",
             "displayName": "Tome Legend Nametag",
             "specific": {
@@ -205895,7 +206087,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2088, <ItemModel>{
+        new ItemBase(2089, <ItemModel>{
             "internalName": "EquipmentNametagReplica29",
             "displayName": "Reliquarium Nametag",
             "specific": {
@@ -205926,7 +206118,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2089, <ItemModel>{
+        new ItemBase(2090, <ItemModel>{
             "internalName": "EquipmentNametagReplica30",
             "displayName": "Cropfall Nametag",
             "specific": {
@@ -205957,7 +206149,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2090, <ItemModel>{
+        new ItemBase(2091, <ItemModel>{
             "internalName": "EquipmentNametagReplica31",
             "displayName": "Gingerbread Nametag",
             "specific": {
@@ -205988,7 +206180,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2091, <ItemModel>{
+        new ItemBase(2092, <ItemModel>{
             "internalName": "EquipmentNametagReplica32",
             "displayName": "Sweet Chocolate Nametag",
             "specific": {
@@ -206019,7 +206211,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2092, <ItemModel>{
+        new ItemBase(2093, <ItemModel>{
             "internalName": "EquipmentNametagReplica33",
             "displayName": "Pot of Gold Nametag",
             "specific": {
@@ -206050,7 +206242,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2093, <ItemModel>{
+        new ItemBase(2094, <ItemModel>{
             "internalName": "EquipmentNametagReplica34",
             "displayName": "Emerald Nametag",
             "specific": {
@@ -206081,7 +206273,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2094, <ItemModel>{
+        new ItemBase(2095, <ItemModel>{
             "internalName": "EquipmentNametagReplica35",
             "displayName": "5th Anniversary IdleOn Nametag",
             "specific": {
@@ -206112,7 +206304,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2095, <ItemModel>{
+        new ItemBase(2096, <ItemModel>{
             "internalName": "EquipmentNametagReplica36",
             "displayName": "Wonderful 5th Year Nametag",
             "specific": {
@@ -206143,7 +206335,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2096, <ItemModel>{
+        new ItemBase(2097, <ItemModel>{
             "internalName": "EquipmentNametagReplica37",
             "displayName": "Grand Egg Nametag",
             "specific": {
@@ -206174,7 +206366,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2097, <ItemModel>{
+        new ItemBase(2098, <ItemModel>{
             "internalName": "EquipmentNametagReplica38",
             "displayName": "Bronze Tournament Border Nametag",
             "specific": {
@@ -206205,7 +206397,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2098, <ItemModel>{
+        new ItemBase(2099, <ItemModel>{
             "internalName": "EquipmentNametagReplica39",
             "displayName": "Silver Tournament Border Nametag",
             "specific": {
@@ -206236,7 +206428,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2099, <ItemModel>{
+        new ItemBase(2100, <ItemModel>{
             "internalName": "EquipmentNametagReplica40",
             "displayName": "Gold Tournament Border Nametag",
             "specific": {
@@ -206267,7 +206459,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2100, <ItemModel>{
+        new ItemBase(2101, <ItemModel>{
             "internalName": "EquipmentNametagReplica41",
             "displayName": "All That Glitters Nametag",
             "specific": {
@@ -206298,7 +206490,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2101, <ItemModel>{
+        new ItemBase(2102, <ItemModel>{
             "internalName": "EquipmentNametagReplica42",
             "displayName": "Singed Nametag",
             "specific": {
@@ -206329,7 +206521,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2102, <ItemModel>{
+        new ItemBase(2103, <ItemModel>{
             "internalName": "EquipmentNametagReplica43",
             "displayName": "Tome Immortal Nametag",
             "specific": {
@@ -206377,7 +206569,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2103, <ItemModel>{
+        new ItemBase(2104, <ItemModel>{
             "internalName": "EquipmentNametagReplica44",
             "displayName": "Spooky Scary Nametag",
             "specific": {
@@ -206408,7 +206600,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2104, <ItemModel>{
+        new ItemBase(2105, <ItemModel>{
             "internalName": "EquipmentHats31",
             "displayName": "Smitty's Bubble Blowing Hat",
             "specific": {
@@ -206474,7 +206666,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 381
         }),
-        new ItemBase(2105, <ItemModel>{
+        new ItemBase(2106, <ItemModel>{
             "internalName": "EquipmentHats32",
             "displayName": "Bandit Bob Mask",
             "specific": {
@@ -206572,7 +206764,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 375
         }),
-        new ItemBase(2106, <ItemModel>{
+        new ItemBase(2107, <ItemModel>{
             "internalName": "EquipmentHats33",
             "displayName": "Paper Bag",
             "specific": {
@@ -206641,7 +206833,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 362
         }),
-        new ItemBase(2107, <ItemModel>{
+        new ItemBase(2108, <ItemModel>{
             "internalName": "EquipmentHats34",
             "displayName": "Parasite",
             "specific": {
@@ -206728,7 +206920,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 378
         }),
-        new ItemBase(2108, <ItemModel>{
+        new ItemBase(2109, <ItemModel>{
             "internalName": "EquipmentHats35",
             "displayName": "Diamond Horns",
             "specific": {
@@ -206780,7 +206972,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 356
         }),
-        new ItemBase(2109, <ItemModel>{
+        new ItemBase(2110, <ItemModel>{
             "internalName": "EquipmentHats36",
             "displayName": "Halloween Pumpkin",
             "specific": {
@@ -206846,7 +207038,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2110, <ItemModel>{
+        new ItemBase(2111, <ItemModel>{
             "internalName": "EquipmentHats40",
             "displayName": "Pardoned Turkey",
             "specific": {
@@ -206896,7 +207088,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2111, <ItemModel>{
+        new ItemBase(2112, <ItemModel>{
             "internalName": "EquipmentHats37",
             "displayName": "Hotdog Hero",
             "specific": {
@@ -206982,7 +207174,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 376
         }),
-        new ItemBase(2112, <ItemModel>{
+        new ItemBase(2113, <ItemModel>{
             "internalName": "EquipmentHats38",
             "displayName": "Invisible Hat",
             "specific": {
@@ -207046,7 +207238,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 357
         }),
-        new ItemBase(2113, <ItemModel>{
+        new ItemBase(2114, <ItemModel>{
             "internalName": "EquipmentHats46",
             "displayName": "Strawbiggy",
             "specific": {
@@ -207183,7 +207375,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 360
         }),
-        new ItemBase(2114, <ItemModel>{
+        new ItemBase(2115, <ItemModel>{
             "internalName": "EquipmentHats47",
             "displayName": "Pop Cat",
             "specific": {
@@ -207302,7 +207494,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 358
         }),
-        new ItemBase(2115, <ItemModel>{
+        new ItemBase(2116, <ItemModel>{
             "internalName": "EquipmentHats48",
             "displayName": "Dairy Dunk",
             "specific": {
@@ -207386,7 +207578,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 359
         }),
-        new ItemBase(2116, <ItemModel>{
+        new ItemBase(2117, <ItemModel>{
             "internalName": "EquipmentHats49",
             "displayName": "The Classic",
             "specific": {
@@ -207454,7 +207646,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 363
         }),
-        new ItemBase(2117, <ItemModel>{
+        new ItemBase(2118, <ItemModel>{
             "internalName": "EquipmentHats50",
             "displayName": "Green Beanie",
             "specific": {
@@ -207520,7 +207712,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 364
         }),
-        new ItemBase(2118, <ItemModel>{
+        new ItemBase(2119, <ItemModel>{
             "internalName": "EquipmentHats43",
             "displayName": "Snowman",
             "specific": {
@@ -207551,7 +207743,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2119, <ItemModel>{
+        new ItemBase(2120, <ItemModel>{
             "internalName": "EquipmentHats45",
             "displayName": "Giftmas Tree",
             "specific": {
@@ -207599,7 +207791,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 373
         }),
-        new ItemBase(2120, <ItemModel>{
+        new ItemBase(2121, <ItemModel>{
             "internalName": "EquipmentHats57",
             "displayName": "Big Bunny",
             "specific": {
@@ -207647,7 +207839,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 372
         }),
-        new ItemBase(2121, <ItemModel>{
+        new ItemBase(2122, <ItemModel>{
             "internalName": "EquipmentHats62",
             "displayName": "Fluffy Ramsy",
             "specific": {
@@ -207695,7 +207887,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 374
         }),
-        new ItemBase(2122, <ItemModel>{
+        new ItemBase(2123, <ItemModel>{
             "internalName": "EquipmentHats65",
             "displayName": "The Red Boaty",
             "specific": {
@@ -207743,7 +207935,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 351
         }),
-        new ItemBase(2123, <ItemModel>{
+        new ItemBase(2124, <ItemModel>{
             "internalName": "EquipmentHats69",
             "displayName": "Giftmas Snoozy Cap",
             "specific": {
@@ -207791,7 +207983,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 345
         }),
-        new ItemBase(2124, <ItemModel>{
+        new ItemBase(2125, <ItemModel>{
             "internalName": "EquipmentHats80",
             "displayName": "Corgi Topper",
             "specific": {
@@ -207892,7 +208084,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 352
         }),
-        new ItemBase(2125, <ItemModel>{
+        new ItemBase(2126, <ItemModel>{
             "internalName": "EquipmentHats109",
             "displayName": "Husky Hat",
             "specific": {
@@ -207992,7 +208184,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 379
         }),
-        new ItemBase(2126, <ItemModel>{
+        new ItemBase(2127, <ItemModel>{
             "internalName": "EquipmentHats81",
             "displayName": "Siege Captain Cap",
             "specific": {
@@ -208045,7 +208237,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 353
         }),
-        new ItemBase(2127, <ItemModel>{
+        new ItemBase(2128, <ItemModel>{
             "internalName": "EquipmentHats82",
             "displayName": "Ele Sorcerer Pointed Hat",
             "specific": {
@@ -208099,7 +208291,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 354
         }),
-        new ItemBase(2128, <ItemModel>{
+        new ItemBase(2129, <ItemModel>{
             "internalName": "EquipmentHats85",
             "displayName": "Bedsheet with Holes",
             "specific": {
@@ -208234,7 +208426,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 340
         }),
-        new ItemBase(2129, <ItemModel>{
+        new ItemBase(2130, <ItemModel>{
             "internalName": "EquipmentHats86",
             "displayName": "Carrotman Mask",
             "specific": {
@@ -208335,7 +208527,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 341
         }),
-        new ItemBase(2130, <ItemModel>{
+        new ItemBase(2131, <ItemModel>{
             "internalName": "EquipmentHats87",
             "displayName": "Glublin Mask",
             "specific": {
@@ -208452,7 +208644,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 342
         }),
-        new ItemBase(2131, <ItemModel>{
+        new ItemBase(2132, <ItemModel>{
             "internalName": "EquipmentHats88",
             "displayName": "Bloque Mask",
             "specific": {
@@ -208569,7 +208761,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 343
         }),
-        new ItemBase(2132, <ItemModel>{
+        new ItemBase(2133, <ItemModel>{
             "internalName": "EquipmentHats89",
             "displayName": "Borzoi Topper",
             "specific": {
@@ -208635,7 +208827,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 377
         }),
-        new ItemBase(2133, <ItemModel>{
+        new ItemBase(2134, <ItemModel>{
             "internalName": "EquipmentHats90",
             "displayName": "Straw Hat",
             "specific": {
@@ -208683,7 +208875,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 404
         }),
-        new ItemBase(2134, <ItemModel>{
+        new ItemBase(2135, <ItemModel>{
             "internalName": "EquipmentHats91",
             "displayName": "Wig Bandana",
             "specific": {
@@ -208731,7 +208923,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 405
         }),
-        new ItemBase(2135, <ItemModel>{
+        new ItemBase(2136, <ItemModel>{
             "internalName": "EquipmentHats92",
             "displayName": "Funky Hat",
             "specific": {
@@ -208779,7 +208971,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 406
         }),
-        new ItemBase(2136, <ItemModel>{
+        new ItemBase(2137, <ItemModel>{
             "internalName": "EquipmentHats93",
             "displayName": "Reinforced Headband",
             "specific": {
@@ -208827,7 +209019,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 407
         }),
-        new ItemBase(2137, <ItemModel>{
+        new ItemBase(2138, <ItemModel>{
             "internalName": "EquipmentHats94",
             "displayName": "Shogun Helmet",
             "specific": {
@@ -208875,7 +209067,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 408
         }),
-        new ItemBase(2138, <ItemModel>{
+        new ItemBase(2139, <ItemModel>{
             "internalName": "EquipmentHats95",
             "displayName": "Gilded Headband",
             "specific": {
@@ -208923,7 +209115,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 409
         }),
-        new ItemBase(2139, <ItemModel>{
+        new ItemBase(2140, <ItemModel>{
             "internalName": "EquipmentHats96",
             "displayName": "Bamboo Hat",
             "specific": {
@@ -209005,7 +209197,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 410
         }),
-        new ItemBase(2140, <ItemModel>{
+        new ItemBase(2141, <ItemModel>{
             "internalName": "EquipmentHats97",
             "displayName": "Festive Beast Mask",
             "specific": {
@@ -209053,7 +209245,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 411
         }),
-        new ItemBase(2141, <ItemModel>{
+        new ItemBase(2142, <ItemModel>{
             "internalName": "EquipmentHats98",
             "displayName": "Heiress Headdress",
             "specific": {
@@ -209101,7 +209293,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 412
         }),
-        new ItemBase(2142, <ItemModel>{
+        new ItemBase(2143, <ItemModel>{
             "internalName": "EquipmentHats99",
             "displayName": "Spirited Mane",
             "specific": {
@@ -209149,7 +209341,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 413
         }),
-        new ItemBase(2143, <ItemModel>{
+        new ItemBase(2144, <ItemModel>{
             "internalName": "EquipmentHats100",
             "displayName": "Fiery Mane",
             "specific": {
@@ -209197,7 +209389,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 414
         }),
-        new ItemBase(2144, <ItemModel>{
+        new ItemBase(2145, <ItemModel>{
             "internalName": "EquipmentHats101",
             "displayName": "Guardian Mane",
             "specific": {
@@ -209245,7 +209437,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 415
         }),
-        new ItemBase(2145, <ItemModel>{
+        new ItemBase(2146, <ItemModel>{
             "internalName": "EquipmentHats102",
             "displayName": "Fanned Blossomage",
             "specific": {
@@ -209293,7 +209485,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 416
         }),
-        new ItemBase(2146, <ItemModel>{
+        new ItemBase(2147, <ItemModel>{
             "internalName": "EquipmentHats103",
             "displayName": "Dainty Brim",
             "specific": {
@@ -209359,7 +209551,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 417
         }),
-        new ItemBase(2147, <ItemModel>{
+        new ItemBase(2148, <ItemModel>{
             "internalName": "EquipmentHats104",
             "displayName": "Charcoal Hat",
             "specific": {
@@ -209407,7 +209599,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 418
         }),
-        new ItemBase(2148, <ItemModel>{
+        new ItemBase(2149, <ItemModel>{
             "internalName": "EquipmentHats110",
             "displayName": "Yellow Beanie",
             "specific": {
@@ -209475,7 +209667,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 365
         }),
-        new ItemBase(2149, <ItemModel>{
+        new ItemBase(2150, <ItemModel>{
             "internalName": "EquipmentHats112",
             "displayName": "Deathbringer Hood of Death",
             "specific": {
@@ -209527,7 +209719,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 397
         }),
-        new ItemBase(2150, <ItemModel>{
+        new ItemBase(2151, <ItemModel>{
             "internalName": "EquipmentHats113",
             "displayName": "Pink Beanie",
             "specific": {
@@ -209577,7 +209769,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 366
         }),
-        new ItemBase(2151, <ItemModel>{
+        new ItemBase(2152, <ItemModel>{
             "internalName": "EquipmentHats114",
             "displayName": "True Crown",
             "specific": {
@@ -209625,7 +209817,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 369
         }),
-        new ItemBase(2152, <ItemModel>{
+        new ItemBase(2153, <ItemModel>{
             "internalName": "EquipmentHats115",
             "displayName": "Celebration Mane",
             "specific": {
@@ -209726,7 +209918,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 370
         }),
-        new ItemBase(2153, <ItemModel>{
+        new ItemBase(2154, <ItemModel>{
             "internalName": "EquipmentHats116",
             "displayName": "Goldberry",
             "specific": {
@@ -209793,7 +209985,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 361
         }),
-        new ItemBase(2154, <ItemModel>{
+        new ItemBase(2155, <ItemModel>{
             "internalName": "EquipmentHats117",
             "displayName": "Orange Beanie",
             "specific": {
@@ -209911,7 +210103,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 367
         }),
-        new ItemBase(2155, <ItemModel>{
+        new ItemBase(2156, <ItemModel>{
             "internalName": "EquipmentHats118",
             "displayName": "Windwalker Hood",
             "specific": {
@@ -209964,7 +210156,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 398
         }),
-        new ItemBase(2156, <ItemModel>{
+        new ItemBase(2157, <ItemModel>{
             "internalName": "EquipmentHats120",
             "displayName": "Umbrella Brim",
             "specific": {
@@ -210031,7 +210223,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 371
         }),
-        new ItemBase(2157, <ItemModel>{
+        new ItemBase(2158, <ItemModel>{
             "internalName": "EquipmentHats121",
             "displayName": "Bloo Creamer",
             "specific": {
@@ -210098,7 +210290,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 347
         }),
-        new ItemBase(2158, <ItemModel>{
+        new ItemBase(2159, <ItemModel>{
             "internalName": "EquipmentHats122",
             "displayName": "Arcanist Crown",
             "specific": {
@@ -210151,7 +210343,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 399
         }),
-        new ItemBase(2159, <ItemModel>{
+        new ItemBase(2160, <ItemModel>{
             "internalName": "EquipmentHats124",
             "displayName": "Alpine Beanie",
             "specific": {
@@ -210201,7 +210393,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 383
         }),
-        new ItemBase(2160, <ItemModel>{
+        new ItemBase(2161, <ItemModel>{
             "internalName": "EquipmentHats125",
             "displayName": "Rudolph Antlers",
             "specific": {
@@ -210267,7 +210459,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 384
         }),
-        new ItemBase(2161, <ItemModel>{
+        new ItemBase(2162, <ItemModel>{
             "internalName": "EquipmentHats126",
             "displayName": "Helper Elf Hat",
             "specific": {
@@ -210333,7 +210525,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 385
         }),
-        new ItemBase(2162, <ItemModel>{
+        new ItemBase(2163, <ItemModel>{
             "internalName": "EquipmentHats127",
             "displayName": "Seal Team Skipper Hat",
             "specific": {
@@ -210397,7 +210589,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 400
         }),
-        new ItemBase(2163, <ItemModel>{
+        new ItemBase(2164, <ItemModel>{
             "internalName": "EquipmentHats128",
             "displayName": "Lovely Top Hat",
             "specific": {
@@ -210463,7 +210655,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 387
         }),
-        new ItemBase(2164, <ItemModel>{
+        new ItemBase(2165, <ItemModel>{
             "internalName": "EquipmentHats129",
             "displayName": "Polkadot Beanie",
             "specific": {
@@ -210529,7 +210721,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 386
         }),
-        new ItemBase(2165, <ItemModel>{
+        new ItemBase(2166, <ItemModel>{
             "internalName": "EquipmentHats130",
             "displayName": "Leprechaun Hat",
             "specific": {
@@ -210595,7 +210787,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 388
         }),
-        new ItemBase(2166, <ItemModel>{
+        new ItemBase(2167, <ItemModel>{
             "internalName": "EquipmentHats131",
             "displayName": "Lucky Ducky Brim",
             "specific": {
@@ -210661,7 +210853,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 389
         }),
-        new ItemBase(2167, <ItemModel>{
+        new ItemBase(2168, <ItemModel>{
             "internalName": "EquipmentHats132",
             "displayName": "Time Traveler Top Hat",
             "specific": {
@@ -210725,7 +210917,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 401
         }),
-        new ItemBase(2168, <ItemModel>{
+        new ItemBase(2169, <ItemModel>{
             "internalName": "EquipmentHats133",
             "displayName": "Native Headdress",
             "specific": {
@@ -210791,7 +210983,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 390
         }),
-        new ItemBase(2169, <ItemModel>{
+        new ItemBase(2170, <ItemModel>{
             "internalName": "EquipmentHats134",
             "displayName": "Starry Hairpins",
             "specific": {
@@ -210857,7 +211049,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 391
         }),
-        new ItemBase(2170, <ItemModel>{
+        new ItemBase(2171, <ItemModel>{
             "internalName": "EquipmentHats135",
             "displayName": "Blonde Hairpiece",
             "specific": {
@@ -210923,7 +211115,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 392
         }),
-        new ItemBase(2171, <ItemModel>{
+        new ItemBase(2172, <ItemModel>{
             "internalName": "EquipmentHats139",
             "displayName": "Sun Hat",
             "specific": {
@@ -210989,7 +211181,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 393
         }),
-        new ItemBase(2172, <ItemModel>{
+        new ItemBase(2173, <ItemModel>{
             "internalName": "EquipmentHats140",
             "displayName": "Legion Commander Bicorne",
             "specific": {
@@ -211039,7 +211231,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 402
         }),
-        new ItemBase(2173, <ItemModel>{
+        new ItemBase(2174, <ItemModel>{
             "internalName": "EquipmentHats141",
             "displayName": "Fudd Hat",
             "specific": {
@@ -211105,7 +211297,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 394
         }),
-        new ItemBase(2174, <ItemModel>{
+        new ItemBase(2175, <ItemModel>{
             "internalName": "EquipmentHats145",
             "displayName": "Witch Hat",
             "specific": {
@@ -211171,7 +211363,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 395
         }),
-        new ItemBase(2175, <ItemModel>{
+        new ItemBase(2176, <ItemModel>{
             "internalName": "EquipmentHats146",
             "displayName": "Stiltmole Mask",
             "specific": {
@@ -211237,7 +211429,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 396
         }),
-        new ItemBase(2176, <ItemModel>{
+        new ItemBase(2177, <ItemModel>{
             "internalName": "EquipmentHats147",
             "displayName": "Warlock Hat",
             "specific": {
@@ -211301,7 +211493,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": 403
         }),
-        new ItemBase(2177, <ItemModel>{
+        new ItemBase(2178, <ItemModel>{
             "internalName": "EquipmentHats136",
             "displayName": "Bronze Tournament Spike Hat",
             "specific": {
@@ -211332,7 +211524,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2178, <ItemModel>{
+        new ItemBase(2179, <ItemModel>{
             "internalName": "EquipmentHats137",
             "displayName": "Silver Tournament Spike Hat",
             "specific": {
@@ -211363,7 +211555,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2179, <ItemModel>{
+        new ItemBase(2180, <ItemModel>{
             "internalName": "EquipmentHats138",
             "displayName": "Gold Tournament Spike Hat",
             "specific": {
@@ -211394,7 +211586,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2180, <ItemModel>{
+        new ItemBase(2181, <ItemModel>{
             "internalName": "EquipmentHats142",
             "displayName": "Bronze Tournament Wrapped Hat",
             "specific": {
@@ -211425,7 +211617,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2181, <ItemModel>{
+        new ItemBase(2182, <ItemModel>{
             "internalName": "EquipmentHats143",
             "displayName": "Silver Tournament Wrapped Hat",
             "specific": {
@@ -211456,7 +211648,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2182, <ItemModel>{
+        new ItemBase(2183, <ItemModel>{
             "internalName": "EquipmentHats144",
             "displayName": "Gold Tournament Wrapped Hat",
             "specific": {
@@ -211487,7 +211679,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2183, <ItemModel>{
+        new ItemBase(2184, <ItemModel>{
             "internalName": "EquipmentHats148",
             "displayName": "Bronze Tournament Conehead",
             "specific": {
@@ -211518,7 +211710,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2184, <ItemModel>{
+        new ItemBase(2185, <ItemModel>{
             "internalName": "EquipmentHats149",
             "displayName": "Silver Tournament Conehead",
             "specific": {
@@ -211549,7 +211741,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2185, <ItemModel>{
+        new ItemBase(2186, <ItemModel>{
             "internalName": "EquipmentHats150",
             "displayName": "Gold Tournament Conehead",
             "specific": {
@@ -211580,7 +211772,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2186, <ItemModel>{
+        new ItemBase(2187, <ItemModel>{
             "internalName": "RGenh",
             "displayName": "Parchment of Enchantment",
             "specific": {
@@ -211629,9 +211821,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1182
+            "slabOrder": 1185
         }),
-        new ItemBase(2187, <ItemModel>{
+        new ItemBase(2188, <ItemModel>{
             "internalName": "RGenhB",
             "displayName": "Parchment of Cease and Desist",
             "specific": {
@@ -211680,9 +211872,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1183
+            "slabOrder": 1186
         }),
-        new ItemBase(2188, <ItemModel>{
+        new ItemBase(2189, <ItemModel>{
             "internalName": "RGshard0",
             "displayName": "Leafy Marble",
             "specific": {
@@ -211715,9 +211907,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1176
+            "slabOrder": 1179
         }),
-        new ItemBase(2189, <ItemModel>{
+        new ItemBase(2190, <ItemModel>{
             "internalName": "RGshard1",
             "displayName": "Sandy Marble",
             "specific": {
@@ -211750,9 +211942,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1177
+            "slabOrder": 1180
         }),
-        new ItemBase(2190, <ItemModel>{
+        new ItemBase(2191, <ItemModel>{
             "internalName": "RGshard2",
             "displayName": "Frosty Marble",
             "specific": {
@@ -211785,9 +211977,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1178
+            "slabOrder": 1181
         }),
-        new ItemBase(2191, <ItemModel>{
+        new ItemBase(2192, <ItemModel>{
             "internalName": "RGshard3",
             "displayName": "Sparkly Marble",
             "specific": {
@@ -211820,9 +212012,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1179
+            "slabOrder": 1182
         }),
-        new ItemBase(2192, <ItemModel>{
+        new ItemBase(2193, <ItemModel>{
             "internalName": "RGshard4",
             "displayName": "Toasty Marble",
             "specific": {
@@ -211855,9 +212047,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1180
+            "slabOrder": 1183
         }),
-        new ItemBase(2193, <ItemModel>{
+        new ItemBase(2194, <ItemModel>{
             "internalName": "RGshard5",
             "displayName": "Wispy Marble",
             "specific": {
@@ -211890,9 +212082,9 @@ export const initItemRepo = () => {
                 }
             ],
             "itemSet": undefined,
-            "slabOrder": 1181
+            "slabOrder": 1184
         }),
-        new ItemBase(2194, <ItemModel>{
+        new ItemBase(2195, <ItemModel>{
             "internalName": "RGshard6",
             "displayName": "Briny Marble",
             "specific": {
@@ -211927,7 +212119,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2195, <ItemModel>{
+        new ItemBase(2196, <ItemModel>{
             "internalName": "RGshard7",
             "displayName": "NoNotYety Marble",
             "specific": {
@@ -211962,7 +212154,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2196, <ItemModel>{
+        new ItemBase(2197, <ItemModel>{
             "internalName": "CardsA0",
             "displayName": "Green Mushroom Card",
             "specific": {
@@ -211981,7 +212173,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mushG",
                     "id": "A0",
@@ -212034,7 +212227,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2197, <ItemModel>{
+        new ItemBase(2198, <ItemModel>{
             "internalName": "CardsA1",
             "displayName": "Red Mushroom Card",
             "specific": {
@@ -212053,7 +212246,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mushR",
                     "id": "A1",
@@ -212106,7 +212300,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2198, <ItemModel>{
+        new ItemBase(2199, <ItemModel>{
             "internalName": "CardsA2",
             "displayName": "Frog Card",
             "specific": {
@@ -212125,7 +212319,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogG",
                     "id": "A2",
@@ -212194,7 +212389,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2199, <ItemModel>{
+        new ItemBase(2200, <ItemModel>{
             "internalName": "CardsA3",
             "displayName": "Bored Bean Card",
             "specific": {
@@ -212213,7 +212408,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "beanG",
                     "id": "A3",
@@ -212266,7 +212462,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2200, <ItemModel>{
+        new ItemBase(2201, <ItemModel>{
             "internalName": "CardsA4",
             "displayName": "Slime Card",
             "specific": {
@@ -212285,7 +212481,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "slimeG",
                     "id": "A4",
@@ -212338,7 +212535,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2201, <ItemModel>{
+        new ItemBase(2202, <ItemModel>{
             "internalName": "CardsA5",
             "displayName": "Baby Boa Card",
             "specific": {
@@ -212357,7 +212554,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeG",
                     "id": "A5",
@@ -212410,7 +212608,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2202, <ItemModel>{
+        new ItemBase(2203, <ItemModel>{
             "internalName": "CardsA6",
             "displayName": "Carrotman Card",
             "specific": {
@@ -212429,7 +212627,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "carrotO",
                     "id": "A6",
@@ -212482,7 +212681,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2203, <ItemModel>{
+        new ItemBase(2204, <ItemModel>{
             "internalName": "CardsA7",
             "displayName": "Glublin Card",
             "specific": {
@@ -212501,7 +212700,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "goblinG",
                     "id": "A7",
@@ -212554,7 +212754,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2204, <ItemModel>{
+        new ItemBase(2205, <ItemModel>{
             "internalName": "CardsA8",
             "displayName": "Wode Board Card",
             "specific": {
@@ -212573,7 +212773,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "plank",
                     "id": "A8",
@@ -212626,7 +212827,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2205, <ItemModel>{
+        new ItemBase(2206, <ItemModel>{
             "internalName": "CardsA9",
             "displayName": "Gigafrog Card",
             "specific": {
@@ -212645,7 +212846,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogBIG",
                     "id": "A9",
@@ -212714,7 +212916,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2206, <ItemModel>{
+        new ItemBase(2207, <ItemModel>{
             "internalName": "CardsA10",
             "displayName": "Poop Card",
             "specific": {
@@ -212733,7 +212935,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "poopSmall",
                     "id": "A10",
@@ -212786,7 +212989,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2207, <ItemModel>{
+        new ItemBase(2208, <ItemModel>{
             "internalName": "CardsA11",
             "displayName": "Rat Card",
             "specific": {
@@ -212805,7 +213008,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ratB",
                     "id": "A11",
@@ -212858,7 +213062,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2208, <ItemModel>{
+        new ItemBase(2209, <ItemModel>{
             "internalName": "CardsA12",
             "displayName": "Walking Stick Card",
             "specific": {
@@ -212877,7 +213081,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "branch",
                     "id": "A12",
@@ -212930,7 +213135,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2209, <ItemModel>{
+        new ItemBase(2210, <ItemModel>{
             "internalName": "CardsA13",
             "displayName": "Nutto Card",
             "specific": {
@@ -212949,7 +213154,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "acorn",
                     "id": "A13",
@@ -213002,7 +213208,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2210, <ItemModel>{
+        new ItemBase(2211, <ItemModel>{
             "internalName": "CardsA14",
             "displayName": "Crystal Carrot Card",
             "specific": {
@@ -213021,7 +213227,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal0",
                     "id": "A14",
@@ -213074,7 +213281,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2211, <ItemModel>{
+        new ItemBase(2212, <ItemModel>{
             "internalName": "CardsA15",
             "displayName": "Boop Card",
             "specific": {
@@ -213093,7 +213300,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "poopD",
                     "id": "A15",
@@ -213194,7 +213402,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2212, <ItemModel>{
+        new ItemBase(2213, <ItemModel>{
             "internalName": "CardsA16",
             "displayName": "Wood Mushroom Card",
             "specific": {
@@ -213213,7 +213421,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mushW",
                     "id": "A16",
@@ -213266,7 +213475,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2213, <ItemModel>{
+        new ItemBase(2214, <ItemModel>{
             "internalName": "CardsB1",
             "displayName": "Sandy Pot Card",
             "specific": {
@@ -213285,7 +213494,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "jarSand",
                     "id": "B1",
@@ -213354,7 +213564,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2214, <ItemModel>{
+        new ItemBase(2215, <ItemModel>{
             "internalName": "CardsB2",
             "displayName": "Mimic Card",
             "specific": {
@@ -213373,7 +213583,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mimicA",
                     "id": "B2",
@@ -213442,7 +213653,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2215, <ItemModel>{
+        new ItemBase(2216, <ItemModel>{
             "internalName": "CardsB3",
             "displayName": "Crabcake Card",
             "specific": {
@@ -213461,7 +213672,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "crabcake",
                     "id": "B3",
@@ -213530,7 +213742,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2216, <ItemModel>{
+        new ItemBase(2217, <ItemModel>{
             "internalName": "CardsB4",
             "displayName": "Mafioso Card",
             "specific": {
@@ -213549,7 +213761,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "coconut",
                     "id": "B4",
@@ -213618,7 +213831,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2217, <ItemModel>{
+        new ItemBase(2218, <ItemModel>{
             "internalName": "CardsB5",
             "displayName": "Sand Castle Card",
             "specific": {
@@ -213637,7 +213850,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "sandcastle",
                     "id": "B5",
@@ -213690,7 +213904,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2218, <ItemModel>{
+        new ItemBase(2219, <ItemModel>{
             "internalName": "CardsB6",
             "displayName": "Pincermin Card",
             "specific": {
@@ -213709,7 +213923,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "pincermin",
                     "id": "B6",
@@ -213762,7 +213977,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2219, <ItemModel>{
+        new ItemBase(2220, <ItemModel>{
             "internalName": "CardsB7",
             "displayName": "Mashed Potato Card",
             "specific": {
@@ -213781,7 +213996,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "potato",
                     "id": "B7",
@@ -213834,7 +214050,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2220, <ItemModel>{
+        new ItemBase(2221, <ItemModel>{
             "internalName": "CardsB8",
             "displayName": "Tyson Card",
             "specific": {
@@ -213853,7 +214069,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "steak",
                     "id": "B8",
@@ -213922,7 +214139,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2221, <ItemModel>{
+        new ItemBase(2222, <ItemModel>{
             "internalName": "CardsB9",
             "displayName": "Moonmoon Card",
             "specific": {
@@ -213941,7 +214158,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "moonman",
                     "id": "B9",
@@ -213994,7 +214212,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2222, <ItemModel>{
+        new ItemBase(2223, <ItemModel>{
             "internalName": "CardsB10",
             "displayName": "Sand Giant Card",
             "specific": {
@@ -214013,7 +214231,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "sandgiant",
                     "id": "B10",
@@ -214066,7 +214285,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2223, <ItemModel>{
+        new ItemBase(2224, <ItemModel>{
             "internalName": "CardsB11",
             "displayName": "Snelbie Card",
             "specific": {
@@ -214085,7 +214304,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snailZ",
                     "id": "B11",
@@ -214138,7 +214358,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2224, <ItemModel>{
+        new ItemBase(2225, <ItemModel>{
             "internalName": "CardsB12",
             "displayName": "Dig Doug Card",
             "specific": {
@@ -214157,7 +214377,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "shovelR",
                     "id": "B12",
@@ -214210,7 +214431,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2225, <ItemModel>{
+        new ItemBase(2226, <ItemModel>{
             "internalName": "CardsB13",
             "displayName": "Crystal Crabal Card",
             "specific": {
@@ -214229,7 +214450,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal1",
                     "id": "B13",
@@ -214282,7 +214504,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2226, <ItemModel>{
+        new ItemBase(2227, <ItemModel>{
             "internalName": "CardsB14",
             "displayName": "Bandit Bob Card",
             "specific": {
@@ -214301,7 +214523,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bandit_Bob",
                     "id": "B14",
@@ -214338,7 +214561,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2227, <ItemModel>{
+        new ItemBase(2228, <ItemModel>{
             "internalName": "CardsC1",
             "displayName": "Copper Ore Card",
             "specific": {
@@ -214357,7 +214580,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Copper",
                     "id": "C1",
@@ -214410,7 +214634,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2228, <ItemModel>{
+        new ItemBase(2229, <ItemModel>{
             "internalName": "CardsC2",
             "displayName": "Iron Ore Card",
             "specific": {
@@ -214429,7 +214653,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Iron",
                     "id": "C2",
@@ -214482,7 +214707,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2229, <ItemModel>{
+        new ItemBase(2230, <ItemModel>{
             "internalName": "CardsC3",
             "displayName": "Gold Ore Card",
             "specific": {
@@ -214501,7 +214726,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Gold",
                     "id": "C3",
@@ -214554,7 +214780,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2230, <ItemModel>{
+        new ItemBase(2231, <ItemModel>{
             "internalName": "CardsC4",
             "displayName": "Oak Logs Card",
             "specific": {
@@ -214573,7 +214799,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "OakTree",
                     "id": "C4",
@@ -214626,7 +214853,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2231, <ItemModel>{
+        new ItemBase(2232, <ItemModel>{
             "internalName": "CardsC5",
             "displayName": "Bleach Logs Card",
             "specific": {
@@ -214645,7 +214872,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "BirchTree",
                     "id": "C5",
@@ -214698,7 +214926,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2232, <ItemModel>{
+        new ItemBase(2233, <ItemModel>{
             "internalName": "CardsC6",
             "displayName": "Jungle Logs Card",
             "specific": {
@@ -214717,7 +214945,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "JungleTree",
                     "id": "C6",
@@ -214770,7 +214999,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2233, <ItemModel>{
+        new ItemBase(2234, <ItemModel>{
             "internalName": "CardsC7",
             "displayName": "Forest Fibres Card",
             "specific": {
@@ -214789,7 +215018,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ForestTree",
                     "id": "C7",
@@ -214842,7 +215072,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2234, <ItemModel>{
+        new ItemBase(2235, <ItemModel>{
             "internalName": "CardsC8",
             "displayName": "Goldfish Card",
             "specific": {
@@ -214861,7 +215091,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish1",
                     "id": "C8",
@@ -214946,7 +215177,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2235, <ItemModel>{
+        new ItemBase(2236, <ItemModel>{
             "internalName": "CardsC9",
             "displayName": "Hermit Can Card",
             "specific": {
@@ -214965,7 +215196,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish2",
                     "id": "C9",
@@ -215018,7 +215250,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2236, <ItemModel>{
+        new ItemBase(2237, <ItemModel>{
             "internalName": "CardsC10",
             "displayName": "Jellyfish Card",
             "specific": {
@@ -215037,7 +215269,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish3",
                     "id": "C10",
@@ -215090,7 +215323,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2237, <ItemModel>{
+        new ItemBase(2238, <ItemModel>{
             "internalName": "CardsC11",
             "displayName": "Fly Card",
             "specific": {
@@ -215109,7 +215342,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug1",
                     "id": "C11",
@@ -215194,7 +215428,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2238, <ItemModel>{
+        new ItemBase(2239, <ItemModel>{
             "internalName": "CardsC12",
             "displayName": "Butterfly Card",
             "specific": {
@@ -215213,7 +215447,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug2",
                     "id": "C12",
@@ -215298,7 +215533,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2239, <ItemModel>{
+        new ItemBase(2240, <ItemModel>{
             "internalName": "CardsC13",
             "displayName": undefined,
             "specific": {
@@ -215319,7 +215554,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2240, <ItemModel>{
+        new ItemBase(2241, <ItemModel>{
             "internalName": "CardsC14",
             "displayName": undefined,
             "specific": {
@@ -215340,7 +215575,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2241, <ItemModel>{
+        new ItemBase(2242, <ItemModel>{
             "internalName": "CardsC15",
             "displayName": undefined,
             "specific": {
@@ -215361,7 +215596,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2242, <ItemModel>{
+        new ItemBase(2243, <ItemModel>{
             "internalName": "CardsC16",
             "displayName": "Fire Forge Card",
             "specific": {
@@ -215380,7 +215615,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ForgeA",
                     "id": "C16",
@@ -215417,7 +215653,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2243, <ItemModel>{
+        new ItemBase(2244, <ItemModel>{
             "internalName": "CardsD1",
             "displayName": "Dementia Ore Card",
             "specific": {
@@ -215436,7 +215672,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Dementia",
                     "id": "D1",
@@ -215489,7 +215726,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2244, <ItemModel>{
+        new ItemBase(2245, <ItemModel>{
             "internalName": "CardsD2",
             "displayName": "Platinum Ore Card",
             "specific": {
@@ -215508,7 +215745,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Plat",
                     "id": "D2",
@@ -215561,7 +215799,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2245, <ItemModel>{
+        new ItemBase(2246, <ItemModel>{
             "internalName": "CardsD3",
             "displayName": "Void Ore Card",
             "specific": {
@@ -215580,7 +215818,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Void",
                     "id": "D3",
@@ -215633,7 +215872,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2246, <ItemModel>{
+        new ItemBase(2247, <ItemModel>{
             "internalName": "CardsD4",
             "displayName": "Lustre Ore Card",
             "specific": {
@@ -215652,7 +215891,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Lustre",
                     "id": "D4",
@@ -215721,7 +215961,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2247, <ItemModel>{
+        new ItemBase(2248, <ItemModel>{
             "internalName": "CardsD5",
             "displayName": "Potty Rolls Card",
             "specific": {
@@ -215740,7 +215980,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ToiletTree",
                     "id": "D5",
@@ -215793,7 +216034,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2248, <ItemModel>{
+        new ItemBase(2249, <ItemModel>{
             "internalName": "CardsD6",
             "displayName": "Veiny Logs Card",
             "specific": {
@@ -215812,7 +216053,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "StumpTree",
                     "id": "D6",
@@ -215865,7 +216107,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2249, <ItemModel>{
+        new ItemBase(2250, <ItemModel>{
             "internalName": "CardsD7",
             "displayName": "Tropilogs Card",
             "specific": {
@@ -215884,7 +216126,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "PalmTree",
                     "id": "D7",
@@ -215937,7 +216180,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2250, <ItemModel>{
+        new ItemBase(2251, <ItemModel>{
             "internalName": "CardsD8",
             "displayName": "Tundra Logs Card",
             "specific": {
@@ -215956,7 +216199,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SaharanFoal",
                     "id": "D8",
@@ -216025,7 +216269,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2251, <ItemModel>{
+        new ItemBase(2252, <ItemModel>{
             "internalName": "CardsD9",
             "displayName": "Fruitfly Card",
             "specific": {
@@ -216044,7 +216288,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug4",
                     "id": "D9",
@@ -216273,7 +216518,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2252, <ItemModel>{
+        new ItemBase(2253, <ItemModel>{
             "internalName": "CardsD10",
             "displayName": "Sentient Cereal Card",
             "specific": {
@@ -216292,7 +216537,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug3",
                     "id": "D10",
@@ -216521,7 +216767,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2253, <ItemModel>{
+        new ItemBase(2254, <ItemModel>{
             "internalName": "CardsD11",
             "displayName": "Bloach Card",
             "specific": {
@@ -216540,7 +216786,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish4",
                     "id": "D11",
@@ -216593,7 +216840,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2254, <ItemModel>{
+        new ItemBase(2255, <ItemModel>{
             "internalName": "CardsD12",
             "displayName": undefined,
             "specific": {
@@ -216614,7 +216861,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2255, <ItemModel>{
+        new ItemBase(2256, <ItemModel>{
             "internalName": "CardsD13",
             "displayName": undefined,
             "specific": {
@@ -216635,7 +216882,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2256, <ItemModel>{
+        new ItemBase(2257, <ItemModel>{
             "internalName": "CardsD16",
             "displayName": "Cinder Forge Card",
             "specific": {
@@ -216654,7 +216901,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ForgeB",
                     "id": "D16",
@@ -216691,7 +216939,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2257, <ItemModel>{
+        new ItemBase(2258, <ItemModel>{
             "internalName": "CardsD17",
             "displayName": "Forest Soul Card",
             "specific": {
@@ -216710,7 +216958,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard1",
                     "id": "D17",
@@ -216747,7 +216996,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2258, <ItemModel>{
+        new ItemBase(2259, <ItemModel>{
             "internalName": "CardsD18",
             "displayName": "Dune Soul Card",
             "specific": {
@@ -216766,7 +217015,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard2",
                     "id": "D18",
@@ -216803,7 +217053,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2259, <ItemModel>{
+        new ItemBase(2260, <ItemModel>{
             "internalName": "CardsD19",
             "displayName": "Froge Card",
             "specific": {
@@ -216822,7 +217072,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard1",
                     "id": "D19",
@@ -216859,7 +217110,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2260, <ItemModel>{
+        new ItemBase(2261, <ItemModel>{
             "internalName": "CardsD20",
             "displayName": "Crabbo Card",
             "specific": {
@@ -216878,7 +217129,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard2",
                     "id": "D20",
@@ -216915,7 +217167,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2261, <ItemModel>{
+        new ItemBase(2262, <ItemModel>{
             "internalName": "CardsD21",
             "displayName": "Scorpie Card",
             "specific": {
@@ -216934,7 +217186,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard3",
                     "id": "D21",
@@ -216971,7 +217224,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2262, <ItemModel>{
+        new ItemBase(2263, <ItemModel>{
             "internalName": "CardsE0",
             "displayName": "Sheepie Card",
             "specific": {
@@ -216990,7 +217243,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "sheep",
                     "id": "E0",
@@ -217043,7 +217297,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2263, <ItemModel>{
+        new ItemBase(2264, <ItemModel>{
             "internalName": "CardsE1",
             "displayName": "Frost Flake Card",
             "specific": {
@@ -217062,7 +217316,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "flake",
                     "id": "E1",
@@ -217131,7 +217386,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2264, <ItemModel>{
+        new ItemBase(2265, <ItemModel>{
             "internalName": "CardsE2",
             "displayName": "Sir Stache Card",
             "specific": {
@@ -217150,7 +217405,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "stache",
                     "id": "E2",
@@ -217203,7 +217459,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2265, <ItemModel>{
+        new ItemBase(2266, <ItemModel>{
             "internalName": "CardsE3",
             "displayName": "Bloque Card",
             "specific": {
@@ -217222,7 +217478,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "bloque",
                     "id": "E3",
@@ -217275,7 +217532,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2266, <ItemModel>{
+        new ItemBase(2267, <ItemModel>{
             "internalName": "CardsE4",
             "displayName": "Mamooth Card",
             "specific": {
@@ -217294,7 +217551,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mamoth",
                     "id": "E4",
@@ -217363,7 +217621,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2267, <ItemModel>{
+        new ItemBase(2268, <ItemModel>{
             "internalName": "CardsE5",
             "displayName": "Snowman Card",
             "specific": {
@@ -217382,7 +217640,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snowball",
                     "id": "E5",
@@ -217451,7 +217710,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2268, <ItemModel>{
+        new ItemBase(2269, <ItemModel>{
             "internalName": "CardsE6",
             "displayName": "Penguin Card",
             "specific": {
@@ -217470,7 +217729,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "penguin",
                     "id": "E6",
@@ -217523,7 +217783,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2269, <ItemModel>{
+        new ItemBase(2270, <ItemModel>{
             "internalName": "CardsE7",
             "displayName": "Thermister Card",
             "specific": {
@@ -217542,7 +217802,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "thermostat",
                     "id": "E7",
@@ -217611,7 +217872,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2270, <ItemModel>{
+        new ItemBase(2271, <ItemModel>{
             "internalName": "CardsE8",
             "displayName": "Quenchie Card",
             "specific": {
@@ -217630,7 +217891,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "glass",
                     "id": "E8",
@@ -217683,7 +217945,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2271, <ItemModel>{
+        new ItemBase(2272, <ItemModel>{
             "internalName": "CardsE9",
             "displayName": "Cryosnake Card",
             "specific": {
@@ -217702,7 +217964,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeB",
                     "id": "E9",
@@ -217755,7 +218018,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2272, <ItemModel>{
+        new ItemBase(2273, <ItemModel>{
             "internalName": "CardsE10",
             "displayName": "Bop Box Card",
             "specific": {
@@ -217774,7 +218037,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "speaker",
                     "id": "E10",
@@ -217827,7 +218091,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2273, <ItemModel>{
+        new ItemBase(2274, <ItemModel>{
             "internalName": "CardsE11",
             "displayName": "Neyeptune Card",
             "specific": {
@@ -217846,7 +218110,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "eye",
                     "id": "E11",
@@ -217915,7 +218180,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2274, <ItemModel>{
+        new ItemBase(2275, <ItemModel>{
             "internalName": "CardsE12",
             "displayName": "Xylobone Card",
             "specific": {
@@ -217934,7 +218199,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "skele",
                     "id": "E12",
@@ -217987,7 +218253,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2275, <ItemModel>{
+        new ItemBase(2276, <ItemModel>{
             "internalName": "CardsE13",
             "displayName": "Bloodbone Card",
             "specific": {
@@ -218006,7 +218272,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "skele2",
                     "id": "E13",
@@ -218059,7 +218326,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2276, <ItemModel>{
+        new ItemBase(2277, <ItemModel>{
             "internalName": "CardsE14",
             "displayName": "Dedotated Ram Card",
             "specific": {
@@ -218078,7 +218345,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ram",
                     "id": "E14",
@@ -218131,7 +218399,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2277, <ItemModel>{
+        new ItemBase(2278, <ItemModel>{
             "internalName": "CardsE15",
             "displayName": "Crystal Cattle Card",
             "specific": {
@@ -218150,7 +218418,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal2",
                     "id": "E15",
@@ -218203,7 +218472,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2278, <ItemModel>{
+        new ItemBase(2279, <ItemModel>{
             "internalName": "CardsF1",
             "displayName": undefined,
             "specific": {
@@ -218224,7 +218493,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2279, <ItemModel>{
+        new ItemBase(2280, <ItemModel>{
             "internalName": "CardsF2",
             "displayName": "Wispy Lumber Card",
             "specific": {
@@ -218243,7 +218512,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree7",
                     "id": "F2",
@@ -218296,7 +218566,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2280, <ItemModel>{
+        new ItemBase(2281, <ItemModel>{
             "internalName": "CardsF3",
             "displayName": "Rooted Soul Card",
             "specific": {
@@ -218315,7 +218585,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard3",
                     "id": "F3",
@@ -218352,7 +218623,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2281, <ItemModel>{
+        new ItemBase(2282, <ItemModel>{
             "internalName": "CardsF4",
             "displayName": "Mousey Card",
             "specific": {
@@ -218371,7 +218642,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard4",
                     "id": "F4",
@@ -218408,7 +218680,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2282, <ItemModel>{
+        new ItemBase(2283, <ItemModel>{
             "internalName": "CardsF5",
             "displayName": "Owlio Card",
             "specific": {
@@ -218427,7 +218699,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard5",
                     "id": "F5",
@@ -218464,7 +218737,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2283, <ItemModel>{
+        new ItemBase(2284, <ItemModel>{
             "internalName": "CardsF6",
             "displayName": "Pingy Card",
             "specific": {
@@ -218483,7 +218756,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard6",
                     "id": "F6",
@@ -218520,7 +218794,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2284, <ItemModel>{
+        new ItemBase(2285, <ItemModel>{
             "internalName": "CardsF7",
             "displayName": "Bunny Card",
             "specific": {
@@ -218539,7 +218813,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard7",
                     "id": "F7",
@@ -218576,7 +218851,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2285, <ItemModel>{
+        new ItemBase(2286, <ItemModel>{
             "internalName": "CardsF8",
             "displayName": "Mosquisnow Card",
             "specific": {
@@ -218595,7 +218870,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug5",
                     "id": "F8",
@@ -218648,7 +218924,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2286, <ItemModel>{
+        new ItemBase(2287, <ItemModel>{
             "internalName": "CardsF9",
             "displayName": "Flycicle Card",
             "specific": {
@@ -218667,7 +218943,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug6",
                     "id": "F9",
@@ -218720,7 +218997,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2287, <ItemModel>{
+        new ItemBase(2288, <ItemModel>{
             "internalName": "CardsF10",
             "displayName": "Frigid Soul Card",
             "specific": {
@@ -218739,7 +219016,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard4",
                     "id": "F10",
@@ -218776,7 +219054,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2288, <ItemModel>{
+        new ItemBase(2289, <ItemModel>{
             "internalName": "CardsF11",
             "displayName": "Squishy Soul Card",
             "specific": {
@@ -218795,7 +219073,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard5",
                     "id": "F11",
@@ -218832,7 +219111,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2289, <ItemModel>{
+        new ItemBase(2290, <ItemModel>{
             "internalName": "CardsF12",
             "displayName": "Cubed Logs Card",
             "specific": {
@@ -218851,7 +219130,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree8",
                     "id": "F12",
@@ -218904,7 +219184,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2290, <ItemModel>{
+        new ItemBase(2291, <ItemModel>{
             "internalName": "CardsF13",
             "displayName": "Alien Hive Chunk Card",
             "specific": {
@@ -218923,7 +219203,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "AlienTree",
                     "id": "F13",
@@ -218976,7 +219257,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2291, <ItemModel>{
+        new ItemBase(2292, <ItemModel>{
             "internalName": "CardsF14",
             "displayName": "Worker Bee Card",
             "specific": {
@@ -218995,7 +219276,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug7",
                     "id": "F14",
@@ -219048,7 +219330,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2292, <ItemModel>{
+        new ItemBase(2293, <ItemModel>{
             "internalName": "CardsF15",
             "displayName": "Fairy Card",
             "specific": {
@@ -219067,7 +219349,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug8",
                     "id": "F15",
@@ -219120,7 +219403,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2293, <ItemModel>{
+        new ItemBase(2294, <ItemModel>{
             "internalName": "CardsF16",
             "displayName": "Starfire Ore Card",
             "specific": {
@@ -219139,7 +219422,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Starfire",
                     "id": "F16",
@@ -219192,7 +219476,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2294, <ItemModel>{
+        new ItemBase(2295, <ItemModel>{
             "internalName": "CardsF17",
             "displayName": "Dung Beat Card",
             "specific": {
@@ -219211,7 +219495,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard8",
                     "id": "F17",
@@ -219248,7 +219533,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2295, <ItemModel>{
+        new ItemBase(2296, <ItemModel>{
             "internalName": "CardsF18",
             "displayName": "Honker Card",
             "specific": {
@@ -219267,7 +219552,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard9",
                     "id": "F18",
@@ -219304,7 +219590,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2296, <ItemModel>{
+        new ItemBase(2297, <ItemModel>{
             "internalName": "CardsF19",
             "displayName": "Blobfish Card",
             "specific": {
@@ -219323,7 +219609,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard10",
                     "id": "F19",
@@ -219360,7 +219647,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2297, <ItemModel>{
+        new ItemBase(2298, <ItemModel>{
             "internalName": "CardsF20",
             "displayName": "Skelefish Card",
             "specific": {
@@ -219379,7 +219666,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish5",
                     "id": "F20",
@@ -219432,7 +219720,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2298, <ItemModel>{
+        new ItemBase(2299, <ItemModel>{
             "internalName": "CardsF21",
             "displayName": "Sand Shark Card",
             "specific": {
@@ -219451,7 +219739,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish6",
                     "id": "F21",
@@ -219504,7 +219793,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2299, <ItemModel>{
+        new ItemBase(2300, <ItemModel>{
             "internalName": "CardsF22",
             "displayName": "Manta Ray Card",
             "specific": {
@@ -219523,7 +219812,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish7",
                     "id": "F22",
@@ -219576,7 +219866,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2300, <ItemModel>{
+        new ItemBase(2301, <ItemModel>{
             "internalName": "CardsF23",
             "displayName": "Kraken Card",
             "specific": {
@@ -219595,7 +219885,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish8",
                     "id": "F23",
@@ -219648,7 +219939,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2301, <ItemModel>{
+        new ItemBase(2302, <ItemModel>{
             "internalName": "CardsF24",
             "displayName": "Maple Logs Card",
             "specific": {
@@ -219667,7 +219958,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree9",
                     "id": "F24",
@@ -219720,7 +220012,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2302, <ItemModel>{
+        new ItemBase(2303, <ItemModel>{
             "internalName": "CardsF25",
             "displayName": "Dandielogs Card",
             "specific": {
@@ -219739,7 +220031,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree10",
                     "id": "F25",
@@ -219808,7 +220101,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2303, <ItemModel>{
+        new ItemBase(2304, <ItemModel>{
             "internalName": "CardsF26",
             "displayName": "Scarab Card",
             "specific": {
@@ -219827,7 +220120,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug9",
                     "id": "F26",
@@ -219880,7 +220174,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2304, <ItemModel>{
+        new ItemBase(2305, <ItemModel>{
             "internalName": "CardsF27",
             "displayName": "Dust Mote Card",
             "specific": {
@@ -219899,7 +220193,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug10",
                     "id": "F27",
@@ -219968,7 +220263,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2305, <ItemModel>{
+        new ItemBase(2306, <ItemModel>{
             "internalName": "CardsF28",
             "displayName": "Oozie Soul Card",
             "specific": {
@@ -219987,7 +220282,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard6",
                     "id": "F28",
@@ -220024,7 +220320,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2306, <ItemModel>{
+        new ItemBase(2307, <ItemModel>{
             "internalName": "CardsF29",
             "displayName": "Dreadlo Ore Card",
             "specific": {
@@ -220043,7 +220339,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Dreadlo",
                     "id": "F29",
@@ -220112,7 +220409,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2307, <ItemModel>{
+        new ItemBase(2308, <ItemModel>{
             "internalName": "CardsF30",
             "displayName": "Icefish Card",
             "specific": {
@@ -220131,7 +220428,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish9",
                     "id": "F30",
@@ -220200,7 +220498,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2308, <ItemModel>{
+        new ItemBase(2309, <ItemModel>{
             "internalName": "CardsF31",
             "displayName": "Shellfish Card",
             "specific": {
@@ -220219,7 +220517,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish10",
                     "id": "F31",
@@ -220288,7 +220587,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2309, <ItemModel>{
+        new ItemBase(2310, <ItemModel>{
             "internalName": "CardsF32",
             "displayName": "Jumbo Shrimp Card",
             "specific": {
@@ -220307,7 +220606,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish11",
                     "id": "F32",
@@ -220376,7 +220676,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2310, <ItemModel>{
+        new ItemBase(2311, <ItemModel>{
             "internalName": "CardsF33",
             "displayName": "Caulifish Card",
             "specific": {
@@ -220395,7 +220695,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Fish12",
                     "id": "F33",
@@ -220464,7 +220765,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2311, <ItemModel>{
+        new ItemBase(2312, <ItemModel>{
             "internalName": "CardsF34",
             "displayName": "Bamboo Logs Card",
             "specific": {
@@ -220483,7 +220784,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree12",
                     "id": "F34",
@@ -220536,7 +220838,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2312, <ItemModel>{
+        new ItemBase(2313, <ItemModel>{
             "internalName": "CardsF35",
             "displayName": "Effervescent Logs Card",
             "specific": {
@@ -220555,7 +220857,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree13",
                     "id": "F35",
@@ -220608,7 +220911,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2313, <ItemModel>{
+        new ItemBase(2314, <ItemModel>{
             "internalName": "CardsF36",
             "displayName": "Breezy Soul Card",
             "specific": {
@@ -220627,7 +220930,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard7",
                     "id": "F36",
@@ -220664,7 +220968,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2314, <ItemModel>{
+        new ItemBase(2315, <ItemModel>{
             "internalName": "CardsF37",
             "displayName": "Ladybug Card",
             "specific": {
@@ -220683,7 +220987,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug12",
                     "id": "F37",
@@ -220736,7 +221041,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2315, <ItemModel>{
+        new ItemBase(2316, <ItemModel>{
             "internalName": "CardsF38",
             "displayName": "Firefly Card",
             "specific": {
@@ -220755,7 +221060,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug13",
                     "id": "F38",
@@ -220808,7 +221114,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2316, <ItemModel>{
+        new ItemBase(2317, <ItemModel>{
             "internalName": "CardsF39",
             "displayName": "Godshard Ore Card",
             "specific": {
@@ -220827,7 +221133,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Godshard",
                     "id": "F39",
@@ -220944,7 +221251,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2317, <ItemModel>{
+        new ItemBase(2318, <ItemModel>{
             "internalName": "CardsF40",
             "displayName": "Seaweed Logs Card",
             "specific": {
@@ -220963,7 +221270,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Tree14",
                     "id": "F40",
@@ -221000,7 +221308,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2318, <ItemModel>{
+        new ItemBase(2319, <ItemModel>{
             "internalName": "CardsF41",
             "displayName": "Fearful Tunnel Card",
             "specific": {
@@ -221019,7 +221327,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard0",
                     "id": "F41",
@@ -221056,7 +221365,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2319, <ItemModel>{
+        new ItemBase(2320, <ItemModel>{
             "internalName": "CardsF42",
             "displayName": "Decaying Crevasse Card",
             "specific": {
@@ -221075,7 +221384,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard1",
                     "id": "F42",
@@ -221112,7 +221422,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2320, <ItemModel>{
+        new ItemBase(2321, <ItemModel>{
             "internalName": "CardsF43",
             "displayName": "Buried Church Card",
             "specific": {
@@ -221131,7 +221441,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard2",
                     "id": "F43",
@@ -221168,7 +221479,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2321, <ItemModel>{
+        new ItemBase(2322, <ItemModel>{
             "internalName": "CardsF44",
             "displayName": "Prehistrium Ore Card",
             "specific": {
@@ -221187,7 +221498,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Prehistrium",
                     "id": "F44",
@@ -221224,7 +221536,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2322, <ItemModel>{
+        new ItemBase(2323, <ItemModel>{
             "internalName": "CardsF45",
             "displayName": "Deepsea Soul Card",
             "specific": {
@@ -221243,7 +221555,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SoulCard8",
                     "id": "F45",
@@ -221263,7 +221576,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2323, <ItemModel>{
+        new ItemBase(2324, <ItemModel>{
             "internalName": "CardsF46",
             "displayName": "Fractal Fly Card",
             "specific": {
@@ -221282,7 +221595,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Bug14",
                     "id": "F46",
@@ -221319,7 +221633,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2324, <ItemModel>{
+        new ItemBase(2325, <ItemModel>{
             "internalName": "CardsF47",
             "displayName": "Tuttle Card",
             "specific": {
@@ -221338,7 +221652,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "CritterCard11",
                     "id": "F47",
@@ -221358,7 +221673,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2325, <ItemModel>{
+        new ItemBase(2326, <ItemModel>{
             "internalName": "CardsF48",
             "displayName": "One Way Opening Card",
             "specific": {
@@ -221377,7 +221692,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard3",
                     "id": "F48",
@@ -221414,7 +221730,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2326, <ItemModel>{
+        new ItemBase(2327, <ItemModel>{
             "internalName": "CardsF49",
             "displayName": "Plunder Cranny Card",
             "specific": {
@@ -221433,7 +221749,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard4",
                     "id": "F49",
@@ -221470,7 +221787,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2327, <ItemModel>{
+        new ItemBase(2328, <ItemModel>{
             "internalName": "CardsF50",
             "displayName": "Kelp Forest Card",
             "specific": {
@@ -221489,7 +221806,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard5",
                     "id": "F50",
@@ -221526,7 +221844,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2328, <ItemModel>{
+        new ItemBase(2329, <ItemModel>{
             "internalName": "CardsF51",
             "displayName": "Burned Tunnel Card",
             "specific": {
@@ -221545,7 +221863,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SpelunkingCard6",
                     "id": "F51",
@@ -221582,7 +221901,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2329, <ItemModel>{
+        new ItemBase(2330, <ItemModel>{
             "internalName": "CardsG1",
             "displayName": "Purp Mushroom Card",
             "specific": {
@@ -221601,7 +221920,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mushP",
                     "id": "G1",
@@ -221654,7 +221974,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2330, <ItemModel>{
+        new ItemBase(2331, <ItemModel>{
             "internalName": "CardsG2",
             "displayName": "TV Card",
             "specific": {
@@ -221673,7 +221993,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4a2",
                     "id": "G2",
@@ -221726,7 +222047,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2331, <ItemModel>{
+        new ItemBase(2332, <ItemModel>{
             "internalName": "CardsG3",
             "displayName": "Donut Card",
             "specific": {
@@ -221745,7 +222066,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4a3",
                     "id": "G3",
@@ -221798,7 +222120,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2332, <ItemModel>{
+        new ItemBase(2333, <ItemModel>{
             "internalName": "CardsG4",
             "displayName": "Demon Genie Card",
             "specific": {
@@ -221817,7 +222139,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "demonP",
                     "id": "G4",
@@ -221870,7 +222193,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2333, <ItemModel>{
+        new ItemBase(2334, <ItemModel>{
             "internalName": "CardsG5",
             "displayName": "Flying Worm Card",
             "specific": {
@@ -221889,7 +222212,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4b1",
                     "id": "G5",
@@ -221942,7 +222266,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2334, <ItemModel>{
+        new ItemBase(2335, <ItemModel>{
             "internalName": "CardsG6",
             "displayName": "Soda Can Card",
             "specific": {
@@ -221961,7 +222285,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4b2",
                     "id": "G6",
@@ -222014,7 +222339,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2335, <ItemModel>{
+        new ItemBase(2336, <ItemModel>{
             "internalName": "CardsG7",
             "displayName": "Gelatinous Cuboid Card",
             "specific": {
@@ -222033,7 +222358,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4b3",
                     "id": "G7",
@@ -222086,7 +222412,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2336, <ItemModel>{
+        new ItemBase(2337, <ItemModel>{
             "internalName": "CardsG8",
             "displayName": "Choccie Card",
             "specific": {
@@ -222105,7 +222431,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4b4",
                     "id": "G8",
@@ -222158,7 +222485,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2337, <ItemModel>{
+        new ItemBase(2338, <ItemModel>{
             "internalName": "CardsG9",
             "displayName": "Biggole Wurm Card",
             "specific": {
@@ -222177,7 +222504,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4b5",
                     "id": "G9",
@@ -222230,7 +222558,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2338, <ItemModel>{
+        new ItemBase(2339, <ItemModel>{
             "internalName": "CardsG10",
             "displayName": "Clammie Card",
             "specific": {
@@ -222249,7 +222577,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4c1",
                     "id": "G10",
@@ -222302,7 +222631,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2339, <ItemModel>{
+        new ItemBase(2340, <ItemModel>{
             "internalName": "CardsG11",
             "displayName": "Octodar Card",
             "specific": {
@@ -222321,7 +222650,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4c2",
                     "id": "G11",
@@ -222374,7 +222704,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2340, <ItemModel>{
+        new ItemBase(2341, <ItemModel>{
             "internalName": "CardsG12",
             "displayName": "Flombeige Card",
             "specific": {
@@ -222393,7 +222723,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4c3",
                     "id": "G12",
@@ -222446,7 +222777,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2341, <ItemModel>{
+        new ItemBase(2342, <ItemModel>{
             "internalName": "CardsG13",
             "displayName": "Stilted Seeker Card",
             "specific": {
@@ -222465,7 +222796,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w4c4",
                     "id": "G13",
@@ -222518,7 +222850,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2342, <ItemModel>{
+        new ItemBase(2343, <ItemModel>{
             "internalName": "CardsG14",
             "displayName": "Crystal Custard Card",
             "specific": {
@@ -222537,7 +222869,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal3",
                     "id": "G14",
@@ -222590,7 +222923,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2343, <ItemModel>{
+        new ItemBase(2344, <ItemModel>{
             "internalName": "CardsH1",
             "displayName": "Suggma Card",
             "specific": {
@@ -222609,7 +222942,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5a1",
                     "id": "H1",
@@ -222662,7 +222996,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2344, <ItemModel>{
+        new ItemBase(2345, <ItemModel>{
             "internalName": "CardsH2",
             "displayName": "Maccie Card",
             "specific": {
@@ -222681,7 +223015,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5a2",
                     "id": "H2",
@@ -222734,7 +223069,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2345, <ItemModel>{
+        new ItemBase(2346, <ItemModel>{
             "internalName": "CardsH3",
             "displayName": "Mister Brightside Card",
             "specific": {
@@ -222753,7 +223088,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5a3",
                     "id": "H3",
@@ -222806,7 +223142,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2346, <ItemModel>{
+        new ItemBase(2347, <ItemModel>{
             "internalName": "CardsH4",
             "displayName": "Cheese Nub Card",
             "specific": {
@@ -222825,7 +223161,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5a4",
                     "id": "H4",
@@ -222878,7 +223215,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2347, <ItemModel>{
+        new ItemBase(2348, <ItemModel>{
             "internalName": "CardsH5",
             "displayName": "Stiltmole Card",
             "specific": {
@@ -222897,7 +223234,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5a5",
                     "id": "H5",
@@ -222950,7 +223288,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2348, <ItemModel>{
+        new ItemBase(2349, <ItemModel>{
             "internalName": "CardsH6",
             "displayName": "Molti Card",
             "specific": {
@@ -222969,7 +223307,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b1",
                     "id": "H6",
@@ -223022,7 +223361,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2349, <ItemModel>{
+        new ItemBase(2350, <ItemModel>{
             "internalName": "CardsH7",
             "displayName": "Purgatory Stalker Card",
             "specific": {
@@ -223041,7 +223380,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b2",
                     "id": "H7",
@@ -223094,7 +223434,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2350, <ItemModel>{
+        new ItemBase(2351, <ItemModel>{
             "internalName": "CardsH8",
             "displayName": "Citringe Card",
             "specific": {
@@ -223113,7 +223453,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b3",
                     "id": "H8",
@@ -223166,7 +223507,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2351, <ItemModel>{
+        new ItemBase(2352, <ItemModel>{
             "internalName": "CardsH9",
             "displayName": "Lampar Card",
             "specific": {
@@ -223185,7 +223526,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b4",
                     "id": "H9",
@@ -223238,7 +223580,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2352, <ItemModel>{
+        new ItemBase(2353, <ItemModel>{
             "internalName": "CardsH10",
             "displayName": "Fire Spirit Card",
             "specific": {
@@ -223257,7 +223599,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b5",
                     "id": "H10",
@@ -223310,7 +223653,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2353, <ItemModel>{
+        new ItemBase(2354, <ItemModel>{
             "internalName": "CardsH11",
             "displayName": "Biggole Mole Card",
             "specific": {
@@ -223329,7 +223672,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5b6",
                     "id": "H11",
@@ -223382,7 +223726,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2354, <ItemModel>{
+        new ItemBase(2355, <ItemModel>{
             "internalName": "CardsH12",
             "displayName": "Crawler Card",
             "specific": {
@@ -223401,7 +223745,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5c1",
                     "id": "H12",
@@ -223454,7 +223799,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2355, <ItemModel>{
+        new ItemBase(2356, <ItemModel>{
             "internalName": "CardsH13",
             "displayName": "Tremor Wurm Card",
             "specific": {
@@ -223473,7 +223818,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w5c2",
                     "id": "H13",
@@ -223526,7 +223872,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2356, <ItemModel>{
+        new ItemBase(2357, <ItemModel>{
             "internalName": "CardsH14",
             "displayName": "Crystal Capybara Card",
             "specific": {
@@ -223545,7 +223891,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal4",
                     "id": "H14",
@@ -223598,7 +223945,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2357, <ItemModel>{
+        new ItemBase(2358, <ItemModel>{
             "internalName": "CardsH15",
             "displayName": "Gloomie Mushroom Card",
             "specific": {
@@ -223617,7 +223964,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "caveB",
                     "id": "H15",
@@ -223670,7 +224018,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2358, <ItemModel>{
+        new ItemBase(2359, <ItemModel>{
             "internalName": "CardsH16",
             "displayName": "Ancient Golem Card",
             "specific": {
@@ -223689,7 +224037,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "caveC",
                     "id": "H16",
@@ -223742,7 +224091,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2359, <ItemModel>{
+        new ItemBase(2360, <ItemModel>{
             "internalName": "CardsH17",
             "displayName": "Crystal Glunko Card",
             "specific": {
@@ -223761,7 +224110,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "caveD",
                     "id": "H17",
@@ -223798,7 +224148,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2360, <ItemModel>{
+        new ItemBase(2361, <ItemModel>{
             "internalName": "CardsI1",
             "displayName": "Sprout Spirit Card",
             "specific": {
@@ -223817,7 +224167,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6a1",
                     "id": "I1",
@@ -223886,7 +224237,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2361, <ItemModel>{
+        new ItemBase(2362, <ItemModel>{
             "internalName": "CardsI2",
             "displayName": "Ricecake Card",
             "specific": {
@@ -223905,7 +224256,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6a2",
                     "id": "I2",
@@ -223958,7 +224310,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2362, <ItemModel>{
+        new ItemBase(2363, <ItemModel>{
             "internalName": "CardsI3",
             "displayName": "River Spirit Card",
             "specific": {
@@ -223977,7 +224329,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6a3",
                     "id": "I3",
@@ -224030,7 +224383,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2363, <ItemModel>{
+        new ItemBase(2364, <ItemModel>{
             "internalName": "CardsI4",
             "displayName": "Baby Troll Card",
             "specific": {
@@ -224049,7 +224402,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6a4",
                     "id": "I4",
@@ -224102,7 +224456,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2364, <ItemModel>{
+        new ItemBase(2365, <ItemModel>{
             "internalName": "CardsI5",
             "displayName": "Woodlin Spirit Card",
             "specific": {
@@ -224121,7 +224475,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6a5",
                     "id": "I5",
@@ -224174,7 +224529,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2365, <ItemModel>{
+        new ItemBase(2366, <ItemModel>{
             "internalName": "CardsI6",
             "displayName": "Bamboo Spirit Card",
             "specific": {
@@ -224193,7 +224548,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6b1",
                     "id": "I6",
@@ -224246,7 +224602,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2366, <ItemModel>{
+        new ItemBase(2367, <ItemModel>{
             "internalName": "CardsI7",
             "displayName": "Lantern Spirit Card",
             "specific": {
@@ -224265,7 +224621,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6b2",
                     "id": "I7",
@@ -224318,7 +224675,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2367, <ItemModel>{
+        new ItemBase(2368, <ItemModel>{
             "internalName": "CardsI8",
             "displayName": "Mama Troll Card",
             "specific": {
@@ -224337,7 +224694,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6b3",
                     "id": "I8",
@@ -224390,7 +224748,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2368, <ItemModel>{
+        new ItemBase(2369, <ItemModel>{
             "internalName": "CardsI9",
             "displayName": "Leek Spirit Card",
             "specific": {
@@ -224409,7 +224767,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6b4",
                     "id": "I9",
@@ -224462,7 +224821,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2369, <ItemModel>{
+        new ItemBase(2370, <ItemModel>{
             "internalName": "CardsI10",
             "displayName": "Ceramic Spirit Card",
             "specific": {
@@ -224481,7 +224840,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6c1",
                     "id": "I10",
@@ -224534,7 +224894,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2370, <ItemModel>{
+        new ItemBase(2371, <ItemModel>{
             "internalName": "CardsI11",
             "displayName": "Skydoggie Spirit Card",
             "specific": {
@@ -224553,7 +224913,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6c2",
                     "id": "I11",
@@ -224606,7 +224967,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2371, <ItemModel>{
+        new ItemBase(2372, <ItemModel>{
             "internalName": "CardsI12",
             "displayName": "Royal Egg Card",
             "specific": {
@@ -224625,7 +224986,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6d1",
                     "id": "I12",
@@ -224678,7 +225040,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2372, <ItemModel>{
+        new ItemBase(2373, <ItemModel>{
             "internalName": "CardsI13",
             "displayName": "Minichief Spirit Card",
             "specific": {
@@ -224697,7 +225059,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6d2",
                     "id": "I13",
@@ -224750,7 +225113,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2373, <ItemModel>{
+        new ItemBase(2374, <ItemModel>{
             "internalName": "CardsI14",
             "displayName": "Samurai Guardian Card",
             "specific": {
@@ -224769,7 +225132,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w6d3",
                     "id": "I14",
@@ -224822,7 +225186,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2374, <ItemModel>{
+        new ItemBase(2375, <ItemModel>{
             "internalName": "CardsI15",
             "displayName": "Crystal Candalight Card",
             "specific": {
@@ -224841,7 +225205,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal5",
                     "id": "I15",
@@ -224894,7 +225259,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2375, <ItemModel>{
+        new ItemBase(2376, <ItemModel>{
             "internalName": "CardsJ1",
             "displayName": "Equinox Broadbass Card",
             "specific": {
@@ -224913,7 +225278,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a1",
                     "id": "J1",
@@ -224950,7 +225316,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2376, <ItemModel>{
+        new ItemBase(2377, <ItemModel>{
             "internalName": "CardsJ2",
             "displayName": "Doodlefish Card",
             "specific": {
@@ -224969,7 +225335,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a2",
                     "id": "J2",
@@ -225006,7 +225373,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2377, <ItemModel>{
+        new ItemBase(2378, <ItemModel>{
             "internalName": "CardsJ3",
             "displayName": "Eamsy Earl Card",
             "specific": {
@@ -225025,7 +225392,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a3",
                     "id": "J3",
@@ -225062,7 +225430,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2378, <ItemModel>{
+        new ItemBase(2379, <ItemModel>{
             "internalName": "CardsJ4",
             "displayName": "Shellslug Card",
             "specific": {
@@ -225081,7 +225449,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a4",
                     "id": "J4",
@@ -225118,7 +225487,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2379, <ItemModel>{
+        new ItemBase(2380, <ItemModel>{
             "internalName": "CardsJ5",
             "displayName": "Balloonfish Card",
             "specific": {
@@ -225137,7 +225506,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a5",
                     "id": "J5",
@@ -225174,7 +225544,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2380, <ItemModel>{
+        new ItemBase(2381, <ItemModel>{
             "internalName": "CardsJ6",
             "displayName": "Noble Clam Card",
             "specific": {
@@ -225193,7 +225563,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a6",
                     "id": "J6",
@@ -225230,7 +225601,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2381, <ItemModel>{
+        new ItemBase(2382, <ItemModel>{
             "internalName": "CardsJ7",
             "displayName": "Litterfish Card",
             "specific": {
@@ -225249,7 +225620,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a7",
                     "id": "J7",
@@ -225286,7 +225658,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2382, <ItemModel>{
+        new ItemBase(2383, <ItemModel>{
             "internalName": "CardsJ8",
             "displayName": "Pufferblob Card",
             "specific": {
@@ -225305,7 +225677,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a8",
                     "id": "J8",
@@ -225342,7 +225715,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2383, <ItemModel>{
+        new ItemBase(2384, <ItemModel>{
             "internalName": "CardsJ9",
             "displayName": "Demonblub Card",
             "specific": {
@@ -225361,7 +225734,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a9",
                     "id": "J9",
@@ -225398,7 +225772,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2384, <ItemModel>{
+        new ItemBase(2385, <ItemModel>{
             "internalName": "CardsJ10",
             "displayName": "Spearfish Card",
             "specific": {
@@ -225417,7 +225791,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a10",
                     "id": "J10",
@@ -225454,7 +225829,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2385, <ItemModel>{
+        new ItemBase(2386, <ItemModel>{
             "internalName": "CardsJ11",
             "displayName": "Coralcave Crab Card",
             "specific": {
@@ -225473,7 +225848,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a11",
                     "id": "J11",
@@ -225510,7 +225886,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2386, <ItemModel>{
+        new ItemBase(2387, <ItemModel>{
             "internalName": "CardsJ12",
             "displayName": "Coralcave Guardian Card",
             "specific": {
@@ -225529,7 +225905,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7a12",
                     "id": "J12",
@@ -225566,7 +225943,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2387, <ItemModel>{
+        new ItemBase(2388, <ItemModel>{
             "internalName": "CardsJ13",
             "displayName": "Trench Fish Card",
             "specific": {
@@ -225585,7 +225962,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b1",
                     "id": "J13",
@@ -225622,7 +226000,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2388, <ItemModel>{
+        new ItemBase(2389, <ItemModel>{
             "internalName": "CardsJ14",
             "displayName": "Boomy Mine Card",
             "specific": {
@@ -225641,7 +226019,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b2",
                     "id": "J14",
@@ -225678,7 +226057,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2389, <ItemModel>{
+        new ItemBase(2390, <ItemModel>{
             "internalName": "CardsJ15",
             "displayName": "Pirate Underling Card",
             "specific": {
@@ -225697,7 +226076,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b3",
                     "id": "J15",
@@ -225734,7 +226114,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2390, <ItemModel>{
+        new ItemBase(2391, <ItemModel>{
             "internalName": "CardsJ16",
             "displayName": "Eggroll Card",
             "specific": {
@@ -225753,7 +226133,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b4",
                     "id": "J16",
@@ -225790,7 +226171,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2391, <ItemModel>{
+        new ItemBase(2392, <ItemModel>{
             "internalName": "CardsJ17",
             "displayName": "Jellofish Card",
             "specific": {
@@ -225809,7 +226190,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b5",
                     "id": "J17",
@@ -225846,7 +226228,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2392, <ItemModel>{
+        new ItemBase(2393, <ItemModel>{
             "internalName": "CardsJ18",
             "displayName": "Kelpfish Card",
             "specific": {
@@ -225865,7 +226247,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b6",
                     "id": "J18",
@@ -225902,7 +226285,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2393, <ItemModel>{
+        new ItemBase(2394, <ItemModel>{
             "internalName": "CardsJ19",
             "displayName": "Mantaray Card",
             "specific": {
@@ -225921,7 +226304,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b7",
                     "id": "J19",
@@ -225958,7 +226342,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2394, <ItemModel>{
+        new ItemBase(2395, <ItemModel>{
             "internalName": "CardsJ20",
             "displayName": "Glowfish Card",
             "specific": {
@@ -225977,7 +226361,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b8",
                     "id": "J20",
@@ -226014,7 +226399,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2395, <ItemModel>{
+        new ItemBase(2396, <ItemModel>{
             "internalName": "CardsJ21",
             "displayName": "Ancientfish Card",
             "specific": {
@@ -226033,7 +226418,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b9",
                     "id": "J21",
@@ -226070,7 +226456,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2396, <ItemModel>{
+        new ItemBase(2397, <ItemModel>{
             "internalName": "CardsJ22",
             "displayName": "Magni Pufferfin Card",
             "specific": {
@@ -226089,7 +226475,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b10",
                     "id": "J22",
@@ -226142,7 +226529,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2397, <ItemModel>{
+        new ItemBase(2398, <ItemModel>{
             "internalName": "CardsJ23",
             "displayName": "Pirate Deckhand Card",
             "specific": {
@@ -226161,7 +226548,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b11",
                     "id": "J23",
@@ -226198,7 +226586,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2398, <ItemModel>{
+        new ItemBase(2399, <ItemModel>{
             "internalName": "CardsJ24",
             "displayName": "Dreadnaught Captain Card",
             "specific": {
@@ -226217,7 +226605,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "w7b12",
                     "id": "J24",
@@ -226254,7 +226643,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2399, <ItemModel>{
+        new ItemBase(2400, <ItemModel>{
             "internalName": "CardsJ99",
             "displayName": "Crystal Cuttlefish Card",
             "specific": {
@@ -226273,7 +226662,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Crystal6",
                     "id": "J99",
@@ -226310,7 +226700,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2400, <ItemModel>{
+        new ItemBase(2401, <ItemModel>{
             "internalName": "CardsX0",
             "displayName": "Poisonic Frog Card",
             "specific": {
@@ -226329,7 +226719,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogP",
                     "id": "X0",
@@ -226382,7 +226773,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2401, <ItemModel>{
+        new ItemBase(2402, <ItemModel>{
             "internalName": "CardsX1",
             "displayName": "Globohopper Card",
             "specific": {
@@ -226401,7 +226792,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogD",
                     "id": "X1",
@@ -226454,7 +226846,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2402, <ItemModel>{
+        new ItemBase(2403, <ItemModel>{
             "internalName": "CardsX2",
             "displayName": "King Frog Card",
             "specific": {
@@ -226473,7 +226865,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogY",
                     "id": "X2",
@@ -226526,7 +226919,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2403, <ItemModel>{
+        new ItemBase(2404, <ItemModel>{
             "internalName": "CardsX3",
             "displayName": "Grandfrogger Card",
             "specific": {
@@ -226545,7 +226938,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogGR",
                     "id": "X3",
@@ -226598,7 +226992,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2404, <ItemModel>{
+        new ItemBase(2405, <ItemModel>{
             "internalName": "CardsX4",
             "displayName": "Rotting Grandfrogger Card",
             "specific": {
@@ -226617,7 +227011,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogGR2",
                     "id": "X4",
@@ -226670,7 +227065,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2405, <ItemModel>{
+        new ItemBase(2406, <ItemModel>{
             "internalName": "CardsX5",
             "displayName": "Forlorn Grandfrogger Card",
             "specific": {
@@ -226689,7 +227084,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogGR3",
                     "id": "X5",
@@ -226742,7 +227138,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2406, <ItemModel>{
+        new ItemBase(2407, <ItemModel>{
             "internalName": "CardsX21",
             "displayName": "Vengeful Grandfrogger Card",
             "specific": {
@@ -226761,7 +227157,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogGR4",
                     "id": "X21",
@@ -226814,7 +227211,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2407, <ItemModel>{
+        new ItemBase(2408, <ItemModel>{
             "internalName": "CardsX22",
             "displayName": "Eldritch Croaker Card",
             "specific": {
@@ -226833,7 +227230,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogGG",
                     "id": "X22",
@@ -226886,7 +227284,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2408, <ItemModel>{
+        new ItemBase(2409, <ItemModel>{
             "internalName": "CardsX6",
             "displayName": "Target Card",
             "specific": {
@@ -226905,7 +227303,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "target",
                     "id": "X6",
@@ -226958,7 +227357,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2409, <ItemModel>{
+        new ItemBase(2410, <ItemModel>{
             "internalName": "CardsX7",
             "displayName": "Grumblo Card",
             "specific": {
@@ -226977,7 +227376,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "rocky",
                     "id": "X7",
@@ -227030,7 +227430,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2410, <ItemModel>{
+        new ItemBase(2411, <ItemModel>{
             "internalName": "CardsX8",
             "displayName": "Cactopunk Card",
             "specific": {
@@ -227049,7 +227449,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "cactus",
                     "id": "X8",
@@ -227102,7 +227503,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2411, <ItemModel>{
+        new ItemBase(2412, <ItemModel>{
             "internalName": "CardsX9",
             "displayName": "Beefie Card",
             "specific": {
@@ -227121,7 +227522,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "steakR",
                     "id": "X9",
@@ -227174,7 +227576,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2412, <ItemModel>{
+        new ItemBase(2413, <ItemModel>{
             "internalName": "CardsX10",
             "displayName": "Crescent Spud Card",
             "specific": {
@@ -227193,7 +227595,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "potatoB",
                     "id": "X10",
@@ -227246,7 +227649,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2413, <ItemModel>{
+        new ItemBase(2414, <ItemModel>{
             "internalName": "CardsX11",
             "displayName": "Snakenhotep Card",
             "specific": {
@@ -227265,7 +227668,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeZ",
                     "id": "X11",
@@ -227318,7 +227722,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2414, <ItemModel>{
+        new ItemBase(2415, <ItemModel>{
             "internalName": "CardsX12",
             "displayName": "Enraged Snakenhotep Card",
             "specific": {
@@ -227337,7 +227741,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeZ2",
                     "id": "X12",
@@ -227390,7 +227795,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2415, <ItemModel>{
+        new ItemBase(2416, <ItemModel>{
             "internalName": "CardsX13",
             "displayName": "Inevitable Snakenhotep Card",
             "specific": {
@@ -227409,7 +227814,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeZ3",
                     "id": "X13",
@@ -227462,7 +227868,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2416, <ItemModel>{
+        new ItemBase(2417, <ItemModel>{
             "internalName": "CardsX14",
             "displayName": "Lava Slimer Card",
             "specific": {
@@ -227481,7 +227887,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogR",
                     "id": "X14",
@@ -227534,7 +227941,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2417, <ItemModel>{
+        new ItemBase(2418, <ItemModel>{
             "internalName": "CardsX15",
             "displayName": "Chromatium Frog Card",
             "specific": {
@@ -227553,7 +227960,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "frogW",
                     "id": "X15",
@@ -227606,7 +228014,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2418, <ItemModel>{
+        new ItemBase(2419, <ItemModel>{
             "internalName": "CardsX16",
             "displayName": "Lazlo Card",
             "specific": {
@@ -227625,7 +228033,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "totem",
                     "id": "X16",
@@ -227678,7 +228087,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2419, <ItemModel>{
+        new ItemBase(2420, <ItemModel>{
             "internalName": "CardsX17",
             "displayName": "Ice Guard Card",
             "specific": {
@@ -227697,7 +228106,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "iceknight",
                     "id": "X17",
@@ -227750,7 +228160,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2420, <ItemModel>{
+        new ItemBase(2421, <ItemModel>{
             "internalName": "CardsX18",
             "displayName": "Glaciaxus Card",
             "specific": {
@@ -227769,7 +228179,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "iceBossZ",
                     "id": "X18",
@@ -227822,7 +228233,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2421, <ItemModel>{
+        new ItemBase(2422, <ItemModel>{
             "internalName": "CardsX19",
             "displayName": "Golden Glaciaxus Card",
             "specific": {
@@ -227841,7 +228252,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "iceBossZ2",
                     "id": "X19",
@@ -227894,7 +228306,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2422, <ItemModel>{
+        new ItemBase(2423, <ItemModel>{
             "internalName": "CardsX20",
             "displayName": "Caustic Glaciaxus Card",
             "specific": {
@@ -227913,7 +228325,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "iceBossZ3",
                     "id": "X20",
@@ -227966,7 +228379,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2423, <ItemModel>{
+        new ItemBase(2424, <ItemModel>{
             "internalName": "CardsY0",
             "displayName": "Ghost Card",
             "specific": {
@@ -227985,7 +228398,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "ghost",
                     "id": "Y0",
@@ -228195,7 +228609,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2424, <ItemModel>{
+        new ItemBase(2425, <ItemModel>{
             "internalName": "CardsY1",
             "displayName": "Giftmas Blobulyte Card",
             "specific": {
@@ -228214,7 +228628,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "xmasEvent",
                     "id": "Y1",
@@ -228360,7 +228775,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2425, <ItemModel>{
+        new ItemBase(2426, <ItemModel>{
             "internalName": "CardsY2",
             "displayName": "Meaning of Giftmas Card",
             "specific": {
@@ -228379,7 +228794,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "xmasEvent2",
                     "id": "Y2",
@@ -228685,7 +229101,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2426, <ItemModel>{
+        new ItemBase(2427, <ItemModel>{
             "internalName": "CardsY3",
             "displayName": "Valenslime Card",
             "specific": {
@@ -228704,7 +229120,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "slimeR",
                     "id": "Y3",
@@ -228860,7 +229277,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2427, <ItemModel>{
+        new ItemBase(2428, <ItemModel>{
             "internalName": "CardsY4",
             "displayName": "Loveulyte Card",
             "specific": {
@@ -228879,7 +229296,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "loveEvent",
                     "id": "Y4",
@@ -228990,7 +229408,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2428, <ItemModel>{
+        new ItemBase(2429, <ItemModel>{
             "internalName": "CardsY5",
             "displayName": "Chocco Box Card",
             "specific": {
@@ -229009,7 +229427,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "loveEvent2",
                     "id": "Y5",
@@ -229120,7 +229539,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2429, <ItemModel>{
+        new ItemBase(2430, <ItemModel>{
             "internalName": "CardsY6",
             "displayName": "Floofie Card",
             "specific": {
@@ -229139,7 +229558,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "sheepB",
                     "id": "Y6",
@@ -229283,7 +229703,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2430, <ItemModel>{
+        new ItemBase(2431, <ItemModel>{
             "internalName": "CardsY7",
             "displayName": "Shell Snake Card",
             "specific": {
@@ -229302,7 +229722,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "snakeY",
                     "id": "Y7",
@@ -229395,7 +229816,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2431, <ItemModel>{
+        new ItemBase(2432, <ItemModel>{
             "internalName": "CardsY8",
             "displayName": "Egggulyte Card",
             "specific": {
@@ -229414,7 +229835,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "EasterEvent1",
                     "id": "Y8",
@@ -229509,7 +229931,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2432, <ItemModel>{
+        new ItemBase(2433, <ItemModel>{
             "internalName": "CardsY9",
             "displayName": "Egg Capsule Card",
             "specific": {
@@ -229528,7 +229950,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "EasterEvent2",
                     "id": "Y9",
@@ -229623,7 +230046,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2433, <ItemModel>{
+        new ItemBase(2434, <ItemModel>{
             "internalName": "CardsY10",
             "displayName": "Mr Blueberry Card",
             "specific": {
@@ -229642,7 +230065,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "crabcakeB",
                     "id": "Y10",
@@ -229698,7 +230122,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2434, <ItemModel>{
+        new ItemBase(2435, <ItemModel>{
             "internalName": "CardsY11",
             "displayName": "Coastiolyte Card",
             "specific": {
@@ -229717,7 +230141,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SummerEvent1",
                     "id": "Y11",
@@ -229794,7 +230219,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2435, <ItemModel>{
+        new ItemBase(2436, <ItemModel>{
             "internalName": "CardsY12",
             "displayName": "Summer Spirit Card",
             "specific": {
@@ -229813,7 +230238,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "SummerEvent2",
                     "id": "Y12",
@@ -229874,7 +230300,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2436, <ItemModel>{
+        new ItemBase(2437, <ItemModel>{
             "internalName": "CardsY13",
             "displayName": "Plasti Doug Card",
             "specific": {
@@ -229893,7 +230319,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "shovelY",
                     "id": "Y13",
@@ -229949,7 +230376,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2437, <ItemModel>{
+        new ItemBase(2438, <ItemModel>{
             "internalName": "CardsY14",
             "displayName": "Golden Giftmas Box Card",
             "specific": {
@@ -229968,7 +230395,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "xmasEvent3",
                     "id": "Y14",
@@ -230025,7 +230453,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2438, <ItemModel>{
+        new ItemBase(2439, <ItemModel>{
             "internalName": "CardsY15",
             "displayName": "Giant Rose Card",
             "specific": {
@@ -230044,7 +230472,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "loveEvent3",
                     "id": "Y15",
@@ -230084,7 +230513,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2439, <ItemModel>{
+        new ItemBase(2440, <ItemModel>{
             "internalName": "CardsY16",
             "displayName": "Bubbulyte Card",
             "specific": {
@@ -230103,7 +230532,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "springEvent1",
                     "id": "Y16",
@@ -230158,7 +230588,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2440, <ItemModel>{
+        new ItemBase(2441, <ItemModel>{
             "internalName": "CardsY17",
             "displayName": "Spring Splendor Card",
             "specific": {
@@ -230177,7 +230607,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "springEvent2",
                     "id": "Y17",
@@ -230232,7 +230663,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2441, <ItemModel>{
+        new ItemBase(2442, <ItemModel>{
             "internalName": "CardsY18",
             "displayName": "Halloween Pumpkin Card",
             "specific": {
@@ -230251,7 +230682,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "fallEvent1",
                     "id": "Y18",
@@ -230310,7 +230742,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2442, <ItemModel>{
+        new ItemBase(2443, <ItemModel>{
             "internalName": "CardsY19",
             "displayName": "IdleOn 4th Anniversary Card",
             "specific": {
@@ -230329,7 +230761,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "anni4Event1",
                     "id": "Y19",
@@ -230369,7 +230802,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2443, <ItemModel>{
+        new ItemBase(2444, <ItemModel>{
             "internalName": "CardsY20",
             "displayName": "Bort The Cornhusk Card",
             "specific": {
@@ -230388,7 +230821,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "cropfallEvent1",
                     "id": "Y20",
@@ -230428,7 +230862,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2444, <ItemModel>{
+        new ItemBase(2445, <ItemModel>{
             "internalName": "CardsY21",
             "displayName": "Big Ol Giftmas Box Card",
             "specific": {
@@ -230447,7 +230881,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "xmasEvent4",
                     "id": "Y21",
@@ -230502,7 +230937,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2445, <ItemModel>{
+        new ItemBase(2446, <ItemModel>{
             "internalName": "CardsY22",
             "displayName": "Luckulyte Card",
             "specific": {
@@ -230521,7 +230956,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "luckEvent1",
                     "id": "Y22",
@@ -230560,7 +230996,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2446, <ItemModel>{
+        new ItemBase(2447, <ItemModel>{
             "internalName": "CardsY23",
             "displayName": "Potluck Card",
             "specific": {
@@ -230579,7 +231015,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "luckEvent2",
                     "id": "Y23",
@@ -230618,7 +231055,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2447, <ItemModel>{
+        new ItemBase(2448, <ItemModel>{
             "internalName": "CardsY24",
             "displayName": "IdleOn 5th Anniversary Card",
             "specific": {
@@ -230637,7 +231074,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "anni5Event1",
                     "id": "Y24",
@@ -230676,7 +231114,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2448, <ItemModel>{
+        new ItemBase(2449, <ItemModel>{
             "internalName": "CardsY25",
             "displayName": "Halloween Grave Card",
             "specific": {
@@ -230695,7 +231133,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "fallEvent2",
                     "id": "Y25",
@@ -230734,7 +231173,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2449, <ItemModel>{
+        new ItemBase(2450, <ItemModel>{
             "internalName": "CardsZ0",
             "displayName": "Baba Yaga Card",
             "specific": {
@@ -230753,7 +231192,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "babayaga",
                     "id": "Z0",
@@ -230838,7 +231278,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2450, <ItemModel>{
+        new ItemBase(2451, <ItemModel>{
             "internalName": "CardsZ1",
             "displayName": "Dr Defecaus Card",
             "specific": {
@@ -230857,7 +231297,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "poopBig",
                     "id": "Z1",
@@ -230942,7 +231383,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2451, <ItemModel>{
+        new ItemBase(2452, <ItemModel>{
             "internalName": "CardsZ2",
             "displayName": "Amarok Card",
             "specific": {
@@ -230961,7 +231402,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "wolfA",
                     "id": "Z2",
@@ -231062,7 +231504,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2452, <ItemModel>{
+        new ItemBase(2453, <ItemModel>{
             "internalName": "CardsZ3",
             "displayName": "Efaunt Card",
             "specific": {
@@ -231081,7 +231523,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss2A",
                     "id": "Z3",
@@ -231166,7 +231609,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2453, <ItemModel>{
+        new ItemBase(2454, <ItemModel>{
             "internalName": "CardsZ4",
             "displayName": "Chaotic Amarok Card",
             "specific": {
@@ -231185,7 +231628,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "wolfB",
                     "id": "Z4",
@@ -231254,7 +231698,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2454, <ItemModel>{
+        new ItemBase(2455, <ItemModel>{
             "internalName": "CardsZ5",
             "displayName": "Biggie Hours Card",
             "specific": {
@@ -231273,7 +231717,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "babaHour",
                     "id": "Z5",
@@ -231358,7 +231803,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2455, <ItemModel>{
+        new ItemBase(2456, <ItemModel>{
             "internalName": "CardsZ6",
             "displayName": "King Doot Card",
             "specific": {
@@ -231377,7 +231822,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "babaMummy",
                     "id": "Z6",
@@ -231478,7 +231924,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2456, <ItemModel>{
+        new ItemBase(2457, <ItemModel>{
             "internalName": "CardsZ7",
             "displayName": "Chaotic Efaunt Card",
             "specific": {
@@ -231497,7 +231943,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss2B",
                     "id": "Z7",
@@ -231582,7 +232029,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2457, <ItemModel>{
+        new ItemBase(2458, <ItemModel>{
             "internalName": "CardsZ8",
             "displayName": "Chizoar Card",
             "specific": {
@@ -231601,7 +232048,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss3A",
                     "id": "Z8",
@@ -231670,7 +232118,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2458, <ItemModel>{
+        new ItemBase(2459, <ItemModel>{
             "internalName": "CardsZ9",
             "displayName": "Chaotic Chizoar Card",
             "specific": {
@@ -231689,7 +232137,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss3B",
                     "id": "Z9",
@@ -231774,7 +232223,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2459, <ItemModel>{
+        new ItemBase(2460, <ItemModel>{
             "internalName": "CardsZ10",
             "displayName": "Massive Troll Card",
             "specific": {
@@ -231793,7 +232242,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss4A",
                     "id": "Z10",
@@ -231862,7 +232312,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2460, <ItemModel>{
+        new ItemBase(2461, <ItemModel>{
             "internalName": "CardsZ11",
             "displayName": "Chaotic Troll Card",
             "specific": {
@@ -231881,7 +232331,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss4B",
                     "id": "Z11",
@@ -231950,7 +232401,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2461, <ItemModel>{
+        new ItemBase(2462, <ItemModel>{
             "internalName": "CardsZ12",
             "displayName": "Dilapidated Slush Card",
             "specific": {
@@ -231969,7 +232420,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mini3a",
                     "id": "Z12",
@@ -232054,7 +232506,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2462, <ItemModel>{
+        new ItemBase(2463, <ItemModel>{
             "internalName": "CardsZ13",
             "displayName": "Mutated Mush Card",
             "specific": {
@@ -232073,7 +232525,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mini4a",
                     "id": "Z13",
@@ -232158,7 +232611,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2463, <ItemModel>{
+        new ItemBase(2464, <ItemModel>{
             "internalName": "CardsZ14",
             "displayName": "Radiant Amarok Card",
             "specific": {
@@ -232177,7 +232630,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "wolfC",
                     "id": "Z14",
@@ -232230,7 +232684,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2464, <ItemModel>{
+        new ItemBase(2465, <ItemModel>{
             "internalName": "CardsZ15",
             "displayName": "Gilded Efaunt Card",
             "specific": {
@@ -232249,7 +232703,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss2C",
                     "id": "Z15",
@@ -232318,7 +232773,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2465, <ItemModel>{
+        new ItemBase(2466, <ItemModel>{
             "internalName": "CardsZ16",
             "displayName": "Blighted Chizoar Card",
             "specific": {
@@ -232337,7 +232792,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss3C",
                     "id": "Z16",
@@ -232422,7 +232878,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2466, <ItemModel>{
+        new ItemBase(2467, <ItemModel>{
             "internalName": "CardsZ17",
             "displayName": "Blitzkrieg Troll Card",
             "specific": {
@@ -232441,7 +232897,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss4C",
                     "id": "Z17",
@@ -232526,7 +232983,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2467, <ItemModel>{
+        new ItemBase(2468, <ItemModel>{
             "internalName": "CardsZ18",
             "displayName": "Kattlekruk Card",
             "specific": {
@@ -232545,7 +233002,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss5A",
                     "id": "Z18",
@@ -232614,7 +233072,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2468, <ItemModel>{
+        new ItemBase(2469, <ItemModel>{
             "internalName": "CardsZ19",
             "displayName": "Chaotic Kattlekruk Card",
             "specific": {
@@ -232633,7 +233091,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss5B",
                     "id": "Z19",
@@ -232702,7 +233161,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2469, <ItemModel>{
+        new ItemBase(2470, <ItemModel>{
             "internalName": "CardsZ20",
             "displayName": "Sacrilegious Kattlekruk Card",
             "specific": {
@@ -232721,7 +233180,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss5C",
                     "id": "Z20",
@@ -232774,7 +233234,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2470, <ItemModel>{
+        new ItemBase(2471, <ItemModel>{
             "internalName": "CardsZ21",
             "displayName": "Emperor Card",
             "specific": {
@@ -232793,7 +233253,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss6A",
                     "id": "Z21",
@@ -232846,7 +233307,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2471, <ItemModel>{
+        new ItemBase(2472, <ItemModel>{
             "internalName": "CardsZ22",
             "displayName": "Chaotic Emperor Card",
             "specific": {
@@ -232865,7 +233326,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss6B",
                     "id": "Z22",
@@ -232918,7 +233380,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2472, <ItemModel>{
+        new ItemBase(2473, <ItemModel>{
             "internalName": "CardsZ23",
             "displayName": "Sovereign Emperor Card",
             "specific": {
@@ -232937,7 +233399,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "Boss6C",
                     "id": "Z23",
@@ -232990,7 +233453,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2473, <ItemModel>{
+        new ItemBase(2474, <ItemModel>{
             "internalName": "CardsZ24",
             "displayName": "Domeo Magmus Card",
             "specific": {
@@ -233009,7 +233472,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mini5a",
                     "id": "Z24",
@@ -233046,7 +233510,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2474, <ItemModel>{
+        new ItemBase(2475, <ItemModel>{
             "internalName": "CardsZ25",
             "displayName": "Demented Spiritlord Card",
             "specific": {
@@ -233065,7 +233529,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "mini6a",
                     "id": "Z25",
@@ -233102,7 +233567,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2475, <ItemModel>{
+        new ItemBase(2476, <ItemModel>{
             "internalName": "CardsZ26",
             "displayName": "Glunko The Massive Card",
             "specific": {
@@ -233121,7 +233586,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "slimeB",
                     "id": "Z26",
@@ -233158,7 +233624,7 @@ export const initItemRepo = () => {
             "itemSet": undefined,
             "slabOrder": undefined
         }),
-        new ItemBase(2476, <ItemModel>{
+        new ItemBase(2477, <ItemModel>{
             "internalName": "CardsZ27",
             "displayName": "Verminous Card",
             "specific": {
@@ -233177,7 +233643,8 @@ export const initItemRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monster": "fm_rat",
                     "id": "Z27",

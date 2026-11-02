@@ -16,7 +16,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "description": new GameText("}千_TOTAL_DAMAGE"),
@@ -39,7 +40,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "description": new GameText("}千_DROP_RATE"),
@@ -62,7 +64,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "description": new GameText("}千_EXTRA_KILLS"),
@@ -85,7 +88,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "description": new GameText("}千_CLASS_EXP"),
@@ -108,7 +112,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "description": new GameText("4"),
@@ -131,7 +136,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "description": new GameText("5"),
@@ -154,7 +160,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "description": new GameText("6"),
@@ -177,7 +184,8 @@ export const initRoyalStatueRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "description": new GameText("7"),

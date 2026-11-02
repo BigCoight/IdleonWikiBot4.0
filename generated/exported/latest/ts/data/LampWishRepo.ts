@@ -54,7 +54,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "}": {
                     "kind": "add",
@@ -63,7 +64,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "~": {
                     "kind": "add",
@@ -72,7 +74,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 }
             }
         }),
@@ -98,7 +101,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "}": {
                     "kind": "add",
@@ -107,7 +111,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "~": {
                     "kind": "add",
@@ -116,7 +121,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 }
             }
         }),
@@ -134,7 +140,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "$": {
                     "kind": "add",
@@ -143,7 +150,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 }
             }
         }),
@@ -161,7 +169,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "}": {
                     "kind": "add",
@@ -170,7 +179,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "~": {
                     "kind": "add",
@@ -179,7 +189,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 }
             }
         }),
@@ -205,7 +216,8 @@ export const initLampWishRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 }
             }
         }),

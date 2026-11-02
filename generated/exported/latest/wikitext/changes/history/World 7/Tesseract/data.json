@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.24"
+  "from": "1.25"
  },
  "area": "World 7",
  "system": "Tesseract",
@@ -21,6 +21,36 @@
          "label": "Prisma mult cap",
          "before": "{{Numdisplay|4}}",
          "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Rules",
+     "place": [
+      "World 7",
+      "Tesseract"
+     ],
+     "repository": "TesseractRulesRepo"
+    }
+   ],
+   "size": 1515
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "tesseract",
+       "key": "tesseract",
+       "picture": "Tesseract.png",
+       "fields": [
+        {
+         "label": "Prisma mult cap",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|4}}"
         }
        ]
       }

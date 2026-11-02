@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -19,12 +19,24 @@
      "second": null,
      "per_level": 1,
      "extras": "+1 more per level past level 25, +1 more per level past level 50, +1 more per level past level 100",
-     "max_level": 510,
+     "max_level": 535,
      "own_max_level": 500,
      "cost_formula": "L + (8 + L) * pow(1.025, L)",
      "base_cost": 8,
      "cost_scaling": 1.025,
-     "total_cost": 5620304580.324073,
+     "total_cost": 10965726321.493355,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": null,
      "mastery": 32,
      "hints": null,
@@ -37,12 +49,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 210,
+     "max_level": 235,
      "own_max_level": 200,
      "cost_formula": "L + (14 + L) * pow(1.15, L)",
      "base_cost": 14,
      "cost_scaling": 1.15,
-     "total_cost": 8045974600987395,
+     "total_cost": 2.9547349927354157e+17,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 7,
      "mastery": null,
      "hints": [
@@ -63,6 +87,34 @@
      "base_cost": 10,
      "cost_scaling": 1.05,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 13,
      "mastery": 32,
      "hints": null,
@@ -81,6 +133,34 @@
      "base_cost": 15,
      "cost_scaling": 1.2,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 42,
      "mastery": 32,
      "hints": null,
@@ -93,12 +173,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 510,
+     "max_level": 535,
      "own_max_level": 500,
      "cost_formula": "L + (25 + L) * pow(1.15, L)",
      "base_cost": 25,
      "cost_scaling": 1.15,
-     "total_cost": 3.17608813742652e+34,
+     "total_cost": 1.095102029516736e+36,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 49,
      "mastery": 32,
      "hints": [
@@ -116,12 +208,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (40 + L) * pow(1.3, L)",
      "base_cost": 40,
      "cost_scaling": 1.3,
-     "total_cost": 1659616260498108.5,
+     "total_cost": 1.3720818293599826e+18,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 80,
      "mastery": 32,
      "hints": null,
@@ -134,12 +238,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 210,
+     "max_level": 235,
      "own_max_level": 200,
      "cost_formula": "L + (90 + L) * pow(1.18, L)",
      "base_cost": 90,
      "cost_scaling": 1.18,
-     "total_cost": 2.0299012964850486e+18,
+     "total_cost": 1.3804888029542734e+20,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 75,
      "mastery": null,
      "hints": [
@@ -160,6 +276,7 @@
      "base_cost": 777,
      "cost_scaling": 1.1,
      "total_cost": 777,
+     "raised_by": null,
      "requires": 95,
      "mastery": null,
      "hints": null,
@@ -178,6 +295,7 @@
      "base_cost": 777,
      "cost_scaling": 1.1,
      "total_cost": 777,
+     "raised_by": null,
      "requires": 97,
      "mastery": null,
      "hints": null,
@@ -196,6 +314,7 @@
      "base_cost": 777,
      "cost_scaling": 1.1,
      "total_cost": 777,
+     "raised_by": null,
      "requires": 99,
      "mastery": null,
      "hints": null,
@@ -214,6 +333,13 @@
      "base_cost": 170,
      "cost_scaling": 7.5,
      "total_cost": 377972447506324.8,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 115,
      "mastery": 32,
      "hints": [
@@ -234,6 +360,13 @@
      "base_cost": 200,
      "cost_scaling": 1.35,
      "total_cost": 1.89919964804432e+17,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 130,
      "mastery": 32,
      "hints": [
@@ -248,12 +381,24 @@
      "second": null,
      "per_level": 2,
      "extras": null,
-     "max_level": 60,
+     "max_level": 85,
      "own_max_level": 50,
      "cost_formula": "L + (250 + L) * pow(1.08, L)",
      "base_cost": 250,
      "cost_scaling": 1.08,
-     "total_cost": 374097.742216624,
+     "total_cost": 2787442.0150358845,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 180,
      "mastery": 32,
      "hints": [
@@ -274,6 +419,25 @@
      "base_cost": 300,
      "cost_scaling": 1.3,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 240,
      "mastery": null,
      "hints": null,
@@ -292,6 +456,13 @@
      "base_cost": 300,
      "cost_scaling": 4.5,
      "total_cost": 1055805114401941.8,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 280,
      "mastery": 32,
      "hints": [
@@ -312,6 +483,13 @@
      "base_cost": 1000,
      "cost_scaling": 6,
      "total_cost": 95334707472535,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 330,
      "mastery": 32,
      "hints": [
@@ -332,6 +510,13 @@
      "base_cost": 500,
      "cost_scaling": 1.2,
      "total_cost": 1548616952742.599,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 370,
      "mastery": 32,
      "hints": null,
@@ -350,6 +535,13 @@
      "base_cost": 650,
      "cost_scaling": 1.28,
      "total_cost": 1675452177980458.8,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 410,
      "mastery": 32,
      "hints": [
@@ -364,12 +556,24 @@
      "second": "IdleOn community as DR",
      "per_level": 1,
      "extras": null,
-     "max_level": 60,
+     "max_level": 85,
      "own_max_level": 50,
      "cost_formula": "L + (700 + L) * pow(1.17, L)",
      "base_cost": 700,
      "cost_scaling": 1.17,
-     "total_cost": 54644602.53910641,
+     "total_cost": 2860187569.8202953,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 450,
      "mastery": 32,
      "hints": null,
@@ -382,12 +586,24 @@
      "second": "Happiness",
      "per_level": 2,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (800 + L) * pow(1.25, L)",
      "base_cost": 800,
      "cost_scaling": 1.25,
-     "total_cost": 165504574260488.4,
+     "total_cost": 4.501888101012918e+16,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 480,
      "mastery": 32,
      "hints": [
@@ -408,6 +624,13 @@
      "base_cost": 900,
      "cost_scaling": 1.1,
      "total_cost": 357073264.9262335,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 550,
      "mastery": 32,
      "hints": [
@@ -428,6 +651,34 @@
      "base_cost": 400,
      "cost_scaling": 1.1,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 600,
      "mastery": 32,
      "hints": [
@@ -442,12 +693,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 35,
+     "max_level": 60,
      "own_max_level": 25,
      "cost_formula": "L + (1150 + L) * pow(1.12, L)",
      "base_cost": 1150,
      "cost_scaling": 1.12,
-     "total_cost": 508379.0507097556,
+     "total_cost": 8973220.42898556,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 630,
      "mastery": 32,
      "hints": null,
@@ -466,6 +729,13 @@
      "base_cost": 1200,
      "cost_scaling": 1.55,
      "total_cost": 1144185676.4108284,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 680,
      "mastery": 32,
      "hints": null,
@@ -478,12 +748,24 @@
      "second": null,
      "per_level": 5,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (1300 + L) * pow(1.15, L)",
      "base_cost": 1300,
      "cost_scaling": 1.15,
-     "total_cost": 44414258049.40692,
+     "total_cost": 1488135911143.4187,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 750,
      "mastery": 32,
      "hints": [
@@ -504,6 +786,13 @@
      "base_cost": 1500,
      "cost_scaling": 1.28,
      "total_cost": 15041464277.152557,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 810,
      "mastery": 32,
      "hints": null,
@@ -522,6 +811,13 @@
      "base_cost": 1600,
      "cost_scaling": 1.15,
      "total_cost": 53915761778.65966,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 860,
      "mastery": 32,
      "hints": null,
@@ -540,6 +836,13 @@
      "base_cost": 1800,
      "cost_scaling": 1.13,
      "total_cost": 21777219.665628124,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 900,
      "mastery": 32,
      "hints": [
@@ -554,12 +857,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (2000 + L) * pow(1.06, L)",
      "base_cost": 2000,
      "cost_scaling": 1.06,
-     "total_cost": 21162655.8467496,
+     "total_cost": 92006085.15944794,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 930,
      "mastery": 32,
      "hints": null,
@@ -572,12 +887,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (2100 + L) * pow(1.06, L)",
      "base_cost": 2100,
      "cost_scaling": 1.06,
-     "total_cost": 22173719.77123979,
+     "total_cost": 96350927.26395589,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 950,
      "mastery": 32,
      "hints": null,
@@ -590,12 +917,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (2200 + L) * pow(1.06, L)",
      "base_cost": 2200,
      "cost_scaling": 1.06,
-     "total_cost": 23184783.69572998,
+     "total_cost": 100695769.36846381,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 980,
      "mastery": 32,
      "hints": null,
@@ -614,6 +953,13 @@
      "base_cost": 3000,
      "cost_scaling": 1.1,
      "total_cost": 820522.6902854645,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1000,
      "mastery": 32,
      "hints": [
@@ -634,6 +980,20 @@
      "base_cost": 10000,
      "cost_scaling": 1.65,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1050,
      "mastery": null,
      "hints": null,
@@ -652,6 +1012,13 @@
      "base_cost": 5000,
      "cost_scaling": 4,
      "total_cost": 4.951270080442077e+23,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1100,
      "mastery": null,
      "hints": null,
@@ -664,12 +1031,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 60,
+     "max_level": 85,
      "own_max_level": 50,
      "cost_formula": "L + (8000 + L) * pow(1.35, L)",
      "base_cost": 8000,
      "cost_scaling": 1.35,
-     "total_cost": 1520845923976.3567,
+     "total_cost": 2765508909448522,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 1140,
      "mastery": 61,
      "hints": [
@@ -690,6 +1069,13 @@
      "base_cost": 15000,
      "cost_scaling": 1.5,
      "total_cost": 5762856775.185099,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1210,
      "mastery": 61,
      "hints": [
@@ -710,6 +1096,7 @@
      "base_cost": 3000000,
      "cost_scaling": 1.85,
      "total_cost": 3000000,
+     "raised_by": null,
      "requires": 1260,
      "mastery": null,
      "hints": null,
@@ -728,6 +1115,13 @@
      "base_cost": 36000,
      "cost_scaling": 1.7,
      "total_cost": 2091145121.9147048,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1320,
      "mastery": 61,
      "hints": [
@@ -748,6 +1142,13 @@
      "base_cost": 55000,
      "cost_scaling": 1.35,
      "total_cost": 1277793949.1186342,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1400,
      "mastery": 61,
      "hints": null,
@@ -760,12 +1161,24 @@
      "second": "while the game is open.",
      "per_level": 2,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (85000 + L) * pow(1.1, L)",
      "base_cost": 85000,
      "cost_scaling": 1.1,
-     "total_cost": 30416397479.93748,
+     "total_cost": 329657842258.51624,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 1470,
      "mastery": 61,
      "hints": null,
@@ -778,12 +1191,24 @@
      "second": "Specius in World 2 Map 3 to get your subclass!!!",
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (120000 + L) * pow(1.14, L)",
      "base_cost": 120000,
      "cost_scaling": 1.14,
-     "total_cost": 1559391265396.433,
+     "total_cost": 41273091537442.61,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 1540,
      "mastery": null,
      "hints": null,
@@ -802,6 +1227,13 @@
      "base_cost": 170000,
      "cost_scaling": 1.5,
      "total_cost": 65205375137.379166,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1620,
      "mastery": 61,
      "hints": null,
@@ -820,6 +1252,13 @@
      "base_cost": 245000,
      "cost_scaling": 25,
      "total_cost": 1.5212344523105356e+22,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 1700,
      "mastery": null,
      "hints": [
@@ -840,6 +1279,25 @@
      "base_cost": 400000,
      "cost_scaling": 1.35,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 1780,
      "mastery": null,
      "hints": null,
@@ -858,6 +1316,7 @@
      "base_cost": 50000000,
      "cost_scaling": 1,
      "total_cost": 50000000,
+     "raised_by": null,
      "requires": 1850,
      "mastery": null,
      "hints": [
@@ -878,6 +1337,34 @@
      "base_cost": 580000,
      "cost_scaling": 1.1,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 1920,
      "mastery": 61,
      "hints": [
@@ -892,12 +1379,24 @@
      "second": "You'll need this to not die from monsters!",
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (700000 + L) * pow(1.15, L)",
      "base_cost": 700000,
      "cost_scaling": 1.15,
-     "total_cost": 22173416443479.01,
+     "total_cost": 729951859055002.8,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2000,
      "mastery": 61,
      "hints": null,
@@ -916,6 +1415,13 @@
      "base_cost": 1100000,
      "cost_scaling": 2.5,
      "total_cost": 66697389001508.016,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 2080,
      "mastery": 61,
      "hints": null,
@@ -934,6 +1440,13 @@
      "base_cost": 1500000,
      "cost_scaling": 1.65,
      "total_cost": 7721542210834.367,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 2160,
      "mastery": 61,
      "hints": [
@@ -948,12 +1461,24 @@
      "second": "You'll see this star talent on Page 1.",
      "per_level": 1,
      "extras": null,
-     "max_level": 210,
+     "max_level": 235,
      "own_max_level": 200,
      "cost_formula": "L + (2200000 + L) * pow(1.08, L)",
      "base_cost": 2200000,
      "cost_scaling": 1.08,
-     "total_cost": 287316186325066.94,
+     "total_cost": 1967700294208723.8,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2240,
      "mastery": null,
      "hints": [
@@ -974,6 +1499,34 @@
      "base_cost": 3500000,
      "cost_scaling": 1.06,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2320,
      "mastery": 61,
      "hints": [
@@ -994,6 +1547,13 @@
      "base_cost": 5500000,
      "cost_scaling": 2.1,
      "total_cost": 2.3203369949754828e+16,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 2400,
      "mastery": null,
      "hints": null,
@@ -1012,6 +1572,7 @@
      "base_cost": 100000000,
      "cost_scaling": 1,
      "total_cost": 100000000,
+     "raised_by": null,
      "requires": 2470,
      "mastery": null,
      "hints": null,
@@ -1024,12 +1585,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 160,
+     "max_level": 185,
      "own_max_level": 150,
      "cost_formula": "L + (15000000 + L) * pow(1.08, L)",
      "base_cost": 15000000,
      "cost_scaling": 1.08,
-     "total_cost": 41764226455394.89,
+     "total_cost": 286022842186677.9,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2530,
      "mastery": null,
      "hints": null,
@@ -1048,6 +1621,34 @@
      "base_cost": 25000000,
      "cost_scaling": 1.2,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2600,
      "mastery": 61,
      "hints": null,
@@ -1060,12 +1661,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (40000000 + L) * pow(1.1, L)",
      "base_cost": 40000000,
      "cost_scaling": 1.1,
-     "total_cost": 14296979132820.885,
+     "total_cost": 154907595425457.78,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2700,
      "mastery": 61,
      "hints": null,
@@ -1084,6 +1697,34 @@
      "base_cost": 70000000,
      "cost_scaling": 1.15,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 2850,
      "mastery": 61,
      "hints": null,
@@ -1102,6 +1743,25 @@
      "base_cost": 112000000,
      "cost_scaling": 1.25,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3000,
      "mastery": null,
      "hints": null,
@@ -1120,6 +1780,34 @@
      "base_cost": 175000000,
      "cost_scaling": 1.13,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3100,
      "mastery": 61,
      "hints": null,
@@ -1132,12 +1820,24 @@
      "second": "Also, rare eggs now have a HUGE exp multi!",
      "per_level": 2,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "L + (300000000 + L) * pow(1.1, L)",
      "base_cost": 300000000,
      "cost_scaling": 1.1,
-     "total_cost": 107227113447956.72,
+     "total_cost": 1161803844244994.5,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3200,
      "mastery": 61,
      "hints": null,
@@ -1150,12 +1850,24 @@
      "second": "actually goes up faster the more you level it!",
      "per_level": 2,
      "extras": "+1 more per level past level 25, +1 more per level past level 50, +2 more per level past level 100, +3 more per level past level 200, +5 more per level past level 300, +7 more per level past level 400, +10 more per level past level 450, times (1 + 0.2 for every 25 levels)",
-     "max_level": 510,
+     "max_level": 535,
      "own_max_level": 500,
      "cost_formula": "L + (600000000 + L) * pow(1.14, L)",
      "base_cost": 600000000,
      "cost_scaling": 1.14,
-     "total_cost": 4.502956582978342e+38,
+     "total_cost": 1.1915686297024311e+40,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3300,
      "mastery": 61,
      "hints": null,
@@ -1174,6 +1886,20 @@
      "base_cost": 1500000000,
      "cost_scaling": 2,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 3400,
      "mastery": null,
      "hints": null,
@@ -1186,12 +1912,24 @@
      "second": "Faster trips mean more CHESTS!",
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (10000000000 + L) * pow(1.33, L)) * 1.1",
      "base_cost": 10000000000,
      "cost_scaling": 1.33,
-     "total_cost": 1.4013907812775196e+24,
+     "total_cost": 1.749243551270027e+27,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3800,
      "mastery": 89,
      "hints": null,
@@ -1210,6 +1948,34 @@
      "base_cost": 25000000000,
      "cost_scaling": 1.2,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 3900,
      "mastery": 89,
      "hints": null,
@@ -1228,6 +1994,13 @@
      "base_cost": 45000000000,
      "cost_scaling": 1.33,
      "total_cost": 7.630572741164247e+24,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 4050,
      "mastery": null,
      "hints": null,
@@ -1246,6 +2019,34 @@
      "base_cost": 90000000000,
      "cost_scaling": 1.23,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4100,
      "mastery": 89,
      "hints": null,
@@ -1258,12 +2059,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (150000000000 + L) * pow(1.33, L)) * 1.6105100000000006",
      "base_cost": 150000000000,
      "cost_scaling": 1.33,
-     "total_cost": 3.077664333862971e+25,
+     "total_cost": 3.841601178162559e+28,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4300,
      "mastery": 89,
      "hints": null,
@@ -1276,12 +2089,24 @@
      "second": "This loot is spent upgrading Sailing Boats.",
      "per_level": 2,
      "extras": null,
-     "max_level": 210,
+     "max_level": 235,
      "own_max_level": 200,
      "cost_formula": "(L + (300000000000 + L) * pow(1.25, L)) * 1.7715610000000008",
      "base_cost": 300000000000,
      "cost_scaling": 1.25,
-     "total_cost": 4.771336967936421e+32,
+     "total_cost": 1.2629623795723041e+35,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4400,
      "mastery": 89,
      "hints": null,
@@ -1300,6 +2125,34 @@
      "base_cost": 550000000000,
      "cost_scaling": 1.22,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4500,
      "mastery": 89,
      "hints": null,
@@ -1312,12 +2165,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (850000000000 + L) * pow(1.33, L)) * 2.1435888100000016",
      "base_cost": 850000000000,
      "cost_scaling": 1.33,
-     "total_cost": 2.3212770280600765e+26,
+     "total_cost": 2.8974636598593888e+29,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4650,
      "mastery": 89,
      "hints": null,
@@ -1336,6 +2201,13 @@
      "base_cost": 1200000000000,
      "cost_scaling": 4,
      "total_cost": 1.0874114399027622e+30,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 4750,
      "mastery": null,
      "hints": null,
@@ -1354,6 +2226,34 @@
      "base_cost": 4600000000000,
      "cost_scaling": 1.33,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4800,
      "mastery": 89,
      "hints": null,
@@ -1366,12 +2266,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (7500000000000 + L) * pow(1.35, L)) * 2.8531167061100025",
      "base_cost": 7500000000000,
      "cost_scaling": 1.35,
-     "total_cost": 1.3274778712919954e+28,
+     "total_cost": 2.4064204112709903e+31,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 4900,
      "mastery": 89,
      "hints": null,
@@ -1390,6 +2302,13 @@
      "base_cost": 9000000000000,
      "cost_scaling": 3.15,
      "total_cost": 1.0402782030278332e+43,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 5000,
      "mastery": null,
      "hints": null,
@@ -1408,6 +2327,13 @@
      "base_cost": 15000000000000,
      "cost_scaling": 15,
      "total_cost": 7.0926070941466e+47,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 5100,
      "mastery": null,
      "hints": null,
@@ -1426,6 +2352,34 @@
      "base_cost": 25000000000000,
      "cost_scaling": 1.35,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 5200,
      "mastery": 89,
      "hints": [
@@ -1446,6 +2400,13 @@
      "base_cost": 45000000000000,
      "cost_scaling": 3.5,
      "total_cost": 4.353961219535376e+35,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 5300,
      "mastery": null,
      "hints": [
@@ -1460,12 +2421,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (100000000000000 + L) * pow(1.33, L)) * 4.594972986357222",
      "base_cost": 100000000000000,
      "cost_scaling": 1.33,
-     "total_cost": 5.8539570136994935e+28,
+     "total_cost": 7.307024326714555e+31,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 5700,
      "mastery": 89,
      "hints": null,
@@ -1478,12 +2451,24 @@
      "second": null,
      "per_level": 8,
      "extras": null,
-     "max_level": 260,
+     "max_level": 285,
      "own_max_level": 250,
      "cost_formula": "(L + (220000000000000 + L) * pow(1.23, L)) * 5.054470284992945",
      "base_cost": 220000000000000,
      "cost_scaling": 1.23,
-     "total_cost": 1.1473593701218066e+39,
+     "total_cost": 2.029211209496771e+41,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 5800,
      "mastery": 89,
      "hints": [
@@ -1504,6 +2489,13 @@
      "base_cost": 450000000000000,
      "cost_scaling": 40,
      "total_cost": 7.053685079605473e+45,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 5900,
      "mastery": null,
      "hints": [
@@ -1518,12 +2510,24 @@
      "second": "This is indeed additive, don't get too excited.",
      "per_level": 2,
      "extras": null,
-     "max_level": 510,
+     "max_level": 535,
      "own_max_level": 500,
      "cost_formula": "(L + (2000000000000000 + L) * pow(1.5, L)) * 6.115909044841464",
      "base_cost": 2000000000000000,
      "cost_scaling": 1.5,
-     "total_cost": 1.566978824855426e+106,
+     "total_cost": 3.9568046019625576e+110,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6000,
      "mastery": 89,
      "hints": null,
@@ -1542,6 +2546,34 @@
      "base_cost": 6500000000000000,
      "cost_scaling": 1.22,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6200,
      "mastery": 89,
      "hints": null,
@@ -1554,12 +2586,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (15000000000000000 + L) * pow(1.3, L)) * 7.400249944258173",
      "base_cost": 1.5e+16,
      "cost_scaling": 1.3,
-     "total_cost": 1.2646930921366915e+30,
+     "total_cost": 8.924193001088862e+32,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6400,
      "mastery": 89,
      "hints": null,
@@ -1572,12 +2616,24 @@
      "second": "to spend on Summoning upgrades!",
      "per_level": 1,
      "extras": null,
-     "max_level": 210,
+     "max_level": 235,
      "own_max_level": 200,
      "cost_formula": "(L + (65000000000000000 + L) * pow(1.2, L)) * 8.14027493868399",
      "base_cost": 6.5e+16,
      "cost_scaling": 1.2,
-     "total_cost": 1.1235285285339452e+35,
+     "total_cost": 1.0718037091381624e+37,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6500,
      "mastery": 89,
      "hints": [
@@ -1592,12 +2648,24 @@
      "second": null,
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (300000000000000000 + L) * pow(1.3, L)) * 8.95430243255239",
      "base_cost": 3e+17,
      "cost_scaling": 1.3,
-     "total_cost": 3.0605572829707733e+31,
+     "total_cost": 2.159654706263487e+34,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6750,
      "mastery": 89,
      "hints": null,
@@ -1616,6 +2684,34 @@
      "base_cost": 2.5e+18,
      "cost_scaling": 2.5,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 6900,
      "mastery": null,
      "hints": [
@@ -1630,12 +2726,24 @@
      "second": "extra powerful thanks to the Beanstalk!",
      "per_level": 1,
      "extras": null,
-     "max_level": 60,
+     "max_level": 85,
      "own_max_level": 50,
      "cost_formula": "(L + (40000000000000000000 + L) * pow(4, L)) * 10.834705943388395",
      "base_cost": 4e+19,
      "cost_scaling": 4,
-     "total_cost": 1.9202392621398762e+56,
+     "total_cost": 2.1619972063588357e+71,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 7000,
      "mastery": null,
      "hints": null,
@@ -1654,6 +2762,34 @@
      "base_cost": 2e+20,
      "cost_scaling": 1.2,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": [
+        {
+         "name": "Glimbo BOGO Offer",
+         "page": "Research"
+        },
+        {
+         "name": "Glimbo VIP Pass",
+         "page": "Event Shop"
+        }
+       ]
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 7100,
      "mastery": 89,
      "hints": null,
@@ -1666,12 +2802,24 @@
      "second": "Sneaking Charms you find!",
      "per_level": 1,
      "extras": null,
-     "max_level": 110,
+     "max_level": 135,
      "own_max_level": 100,
      "cost_formula": "(L + (5000000000000000000000 + L) * pow(1.3, L)) * 13.10999419149996",
      "base_cost": 5e+21,
      "cost_scaling": 1.3,
-     "total_cost": 7.468269863329182e+35,
+     "total_cost": 5.269917425733951e+38,
+     "raised_by": [
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      },
+      {
+       "name": "Gilded Awnings",
+       "page": "Event Shop",
+       "adds": 25
+      }
+     ],
      "requires": 7300,
      "mastery": null,
      "hints": null,
@@ -1690,6 +2838,20 @@
      "base_cost": 1.5e+22,
      "cost_scaling": 3.25,
      "total_cost": null,
+     "raised_by": [
+      {
+       "name": "Glimbo's trades",
+       "page": "Glimbo's Swap Meet",
+       "adds": 1,
+       "per": "trade",
+       "with": null
+      },
+      {
+       "name": "Potluck bundle",
+       "page": "Gem Shop",
+       "adds": 10
+      }
+     ],
      "requires": 7500,
      "mastery": null,
      "hints": null,
@@ -1707,6 +2869,7 @@
     "name",
     "own_max_level",
     "per_level",
+    "raised_by",
     "requires",
     "second",
     "shown",
@@ -1725,116 +2888,162 @@
     {
      "item": "Char Coral",
      "vault": "Monster Tax",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.06,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.06, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.06, L))), (1 + L + 1.5 * L) * pow(1.06, L))"
     },
     {
      "item": "Divinity Pearl",
      "vault": "Wicked Smart",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.005,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.005, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.005, L))), (1 + L + 1.5 * L) * pow(1.005, L))"
     },
     {
      "item": "Spontaneity Salts",
      "vault": "Major Discount",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.2,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.2, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.2, L))), (1 + L + 1.5 * L) * pow(1.2, L))"
     },
     {
      "item": "Dioxide Synthesis",
      "vault": "Go Go Secret Owl",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.1,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.1, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.1, L))), (1 + L + 1.5 * L) * pow(1.1, L))"
     },
     {
      "item": "Immaculate Eye",
      "vault": "Vault Mastery",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.4,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.4, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.4, L))), (1 + L + 1.5 * L) * pow(1.4, L))"
     },
     {
      "item": "Purbunni",
      "vault": "Active Murdering",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.06,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.06, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.06, L))), (1 + L + 1.5 * L) * pow(1.06, L))"
     },
     {
      "item": "Purple Salt",
      "vault": "Go Go Secret Kangaroo Mouse",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.1,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.1, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.1, L))), (1 + L + 1.5 * L) * pow(1.1, L))"
     },
     {
      "item": "Neon Coral",
      "vault": "Critters 'n Souls",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.06,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.06, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.06, L))), (1 + L + 1.5 * L) * pow(1.06, L))"
     },
     {
      "item": "Nullo Salt",
      "vault": "Kitchen Dream-mare",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.1,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.1, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.1, L))), (1 + L + 1.5 * L) * pow(1.1, L))"
     },
     {
      "item": "Diamond Duck",
      "vault": "Foraging Forever",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.05,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.05, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.05, L))), (1 + L + 1.5 * L) * pow(1.05, L))"
     },
     {
      "item": "24 HR Time Candy",
      "vault": "Teh TOM",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.01,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.01, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.01, L))), (1 + L + 1.5 * L) * pow(1.01, L))"
     },
     {
      "item": "Crosslink Salt",
      "vault": "Pet Punchies",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.1,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.1, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.1, L))), (1 + L + 1.5 * L) * pow(1.1, L))"
     },
     {
      "item": "Propagated Salt",
      "vault": "Vault Mastery II",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.3,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.3, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.3, L))), (1 + L + 1.5 * L) * pow(1.3, L))"
     },
     {
      "item": "Deepsea Soul",
      "vault": "Artifact Find Chance",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.35,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.35, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.35, L))), (1 + L + 1.5 * L) * pow(1.35, L))"
     },
     {
      "item": "Zenith Cluster",
      "vault": "Go Go Bubba the Seal",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.35,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.35, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.35, L))), (1 + L + 1.5 * L) * pow(1.35, L))"
     },
     {
      "item": "Pirate Anchor",
      "vault": "Mega Bits",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.25,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.25, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.25, L))), (1 + L + 1.5 * L) * pow(1.25, L))"
     },
     {
      "item": "Voodofish",
      "vault": "Divinity Points",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.07,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.07, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.07, L))), (1 + L + 1.5 * L) * pow(1.07, L))"
     },
     {
      "item": "Cooking Ladle",
      "vault": "Better Captains",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.25,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.25, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.25, L))), (1 + L + 1.5 * L) * pow(1.25, L))"
     },
     {
      "item": "Tuttle",
      "vault": "Finders Keepers",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.2,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.2, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.2, L))), (1 + L + 1.5 * L) * pow(1.2, L))"
     },
     {
      "item": "Chapter Five 'Sunken Plunder'",
      "vault": "Bigger Better Beans",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.25,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.25, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.25, L))), (1 + L + 1.5 * L) * pow(1.25, L))"
     },
     {
      "item": "Silver Pen",
      "vault": "Rest of the Essentials",
-     "bogo": "Yes"
+     "bogo": "Yes",
+     "cost_growth": 1.5,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.5, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.5, L))), (1 + L + 1.5 * L) * pow(1.5, L))"
     },
     {
      "item": "Anionic Salt",
      "vault": "Vault Mastery III",
-     "bogo": "No"
+     "bogo": "No",
+     "cost_growth": 1.5,
+     "cost_formula": "ifless((1 + L + 1.5 * L) * pow(1.5, L), 1000000000, floor(max(1, (1 + L + 1.5 * L) * pow(1.5, L))), (1 + L + 1.5 * L) * pow(1.5, L))"
     }
    ],
    "fields": [
     "bogo",
+    "cost_formula",
+    "cost_growth",
     "item",
     "vault"
    ]
@@ -1887,9 +3096,8 @@
        "page": "Event Shop",
        "text": "+25 Max LV for most of the Upgrade Vault",
        "picture": "Gilded Awnings.png",
-       "perLevel": 1,
-       "per": "boosted trade",
-       "most": null
+       "fixed": 25,
+       "most": 25
       }
      ],
      "exemptNames": [

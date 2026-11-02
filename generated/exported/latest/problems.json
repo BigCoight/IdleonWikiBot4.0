@@ -46,6 +46,9 @@
  "BreedingPetStatRepo": [
   "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
  ],
+ "ClamworksClassExpFacts": [
+  "ClamworksClassExpFacts: _customblocks holds no clamworks_class_exp record on this build"
+ ],
  "ClamworksUpgradeRepo": [
   "Spelunky[27], [28] and [29] hold 18, 18 and 9 values; only the first 9 are read together"
  ],
@@ -150,7 +153,7 @@
  ],
  "StatBonusRepo": [
   "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
-  "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"PremHatBonusesSystemON\",0,0)&&1==m._customBlock_Ga...",
+  "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"CapevineBonusesSystemON\",0,0)&&1==m._customBlock_G...",
   "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")"
  ],
  "SummoningStoneRepo": [

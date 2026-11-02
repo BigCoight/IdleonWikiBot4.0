@@ -32,84 +32,111 @@
     ],
     "kidBonuses": [
       {
-        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 10,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 2,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 25, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 20,
+          "x2": 25,
+          "round": "",
+          "formula": ""
+        },
         "kind": "curve",
         "per": null,
         "most": 20,
         "half": 25
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 1,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 2,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 40, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 100,
+          "x2": 40,
+          "round": "",
+          "formula": ""
+        },
         "kind": "curve",
         "per": null,
         "most": 100,
         "half": 40
       },
       {
-        "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 100,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 10,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 50,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 125, "x2": 100, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 125,
+          "x2": 100,
+          "round": "",
+          "formula": ""
+        },
         "kind": "curve",
         "per": null,
         "most": 125,
         "half": 100
       },
       {
-        "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 5,
         "most": null,
         "half": null
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "kind": "linear",
         "per": 1,
         "most": null,

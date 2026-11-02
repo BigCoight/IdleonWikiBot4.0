@@ -1,0 +1,69 @@
+# Task W123 — Server tests pin their snapshot, and the event box prize rule checked
+
+**Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:** `tests/test_server_data.py`,
+`tests/test_friend_bonuses.py`, `tests/test_export.py`, `core/extract/server_pass.py`,
+`repos/server/`, `facts/misc/event_boxes.py`, the box rules repository
+
+Two findings filed by Task 36, one brief. Part 1 first: it turns main's tests green.
+
+## Five server-snapshot tests fail on main
+
+**Touches:** `tests/test_server_data.py`, `tests/test_friend_bonuses.py`, `tests/test_export.py`, the server pass
+
+### Measured
+
+On main `78400fe5` (2026-10-15), run in the main checkout with `-m "not slow"`:
+
+- `test_server_data.py::test_the_pass_writes_each_document_read_and_nothing_refused`:
+  the pass writes `_server_tournament_history` (1), `_server_leaderboard_history`
+  (6) and two more sections before `_server_vars` (78); the test expects only
+  `_server_vars`.
+- `test_server_data.py::test_a_bundle_no_snapshot_was_taken_against_gets_no_section`:
+  a bundle with no snapshot still gets `_server_tournament_history`.
+- `test_server_data.py::test_server_variables_are_a_repository_keyed_by_name`:
+  `GameVERSION` was taken `2026-10-14T06:11:46Z`; the test expects
+  `2026-09-28T23:20:33Z`.
+- `test_friend_bonuses.py::test_each_bonus_is_dated_by_the_builds_that_offered_it`:
+  `KeyError: 'from'` on Total Damage.
+- `test_export.py::TestRegistry::test_every_registered_repository_builds[1.22]`:
+  `TournamentSeasonRepo` built empty on 1.22 and recorded no problem naming
+  `_server_tournament_history`.
+
+The tournament sections arrived with the Pet Mart and Tournament pages; the
+snapshot time follows the newest snapshot in the server archive.
+
+### What to build
+
+The server tests pin what they read (a fixed snapshot, not the archive's
+newest), the pass's expected sections include the tournament ones or a bundle
+with no snapshot gets none, and `TournamentSeasonRepo` names its missing
+section when it builds empty.
+
+## The event box's replacing prize is read on no build
+
+**Touches:** `facts/misc/event_boxes.py`, `repos/` (the box rules), the Events tables
+
+### Measured
+
+The `event_boxes` fact's `rare` rule (a prize replacing the roll on every Nth
+box below a count, or on 1 in M others, at K-1 in max(A - B x opened, F)) is
+`null` for every box on all 53 archived builds, and the old reader's pattern
+matched nothing in the 171 pre-1.00 bundles either. It was written for the
+Easter egg's Bunny Ears, the 2021 Summer Cooler's Summer Shell and the Phone
+Box's Apple Launch Hat.
+
+On 1.22 the counted roll is still compiled into two boxes' branches, with no
+prize after it:
+
+    (0 == OptionsListAccount[25] % 5 && 1e3 > OptionsListAccount[25] || 1 == randomInt(1, 3e3))
+      && randomInt(1, 0 | Math.max(500 - 3 * OptionsListAccount[25], 1))
+
+(the other: `400 - 2 x opened`, at least 30, 1 in 1e3). Its result is
+discarded: the box gives its rolled item whatever the draw.
+
+### What to build
+
+Find on which builds, if any, a box's code awards the replacing prize, from
+the bundles. Where none does, the rule is not the game's: drop `rare` from the
+fact and every table line drawn from it. Where some do, read it on those
+builds and check the tables state the builds it applies to.

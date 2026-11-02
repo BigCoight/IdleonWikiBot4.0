@@ -17,6 +17,18 @@ export const initTournamentSeasonRepo = () => {
                 15,
                 87
             ]
+        }),
+        new TournamentSeasonBase(1, <TournamentSeasonModel>{
+            "season": 6,
+            "end": "2026-11-22T20:00:00Z",
+            "start": "2026-10-18T20:00:00Z",
+            "firstDay": 247,
+            "lastDay": 255,
+            "divisionPoints": [
+                0,
+                7,
+                29
+            ]
         })    
 ]
 }

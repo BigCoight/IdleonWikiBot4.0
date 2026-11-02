@@ -4,7 +4,7 @@
     "description": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, }x Divinity EXP gain for all!",
     "costGrowth": 1.1,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 10,
       "most": null,
@@ -17,7 +17,7 @@
     "description": "The Max Level of the ''Blessing'' upgrade for each @ Divinity is +{ levels higher!",
     "costGrowth": 1.25,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 2,
       "most": null,
@@ -30,7 +30,16 @@
     "description": "God Rank now also gives }x Class EXP to all players! @ Total Bonus:$x Class EXP",
     "costGrowth": 1.1,
     "bonus": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 25, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 25,
+        "round": "",
+        "formula": ""
+      },
       "kind": "curve",
       "per": null,
       "most": 20,
@@ -43,7 +52,7 @@
     "description": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)",
     "costGrowth": 1.1,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 1,
       "most": null,
@@ -56,7 +65,7 @@
     "description": "Boosts Divinity PTS gain by +{% per Coral Reef upgrade! Total Bonus:+$% Divinity PTS",
     "costGrowth": 1.1,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 2,
       "most": null,
@@ -69,7 +78,16 @@
     "description": "You now generate {% more Daily Coral for the Coral Reef back in W7 town!",
     "costGrowth": 1.1,
     "bonus": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 100,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "kind": "curve",
       "per": null,
       "most": 100,
@@ -82,7 +100,7 @@
     "description": "You can Transmute Divinity PTS into Singularity Spirals! Get Time Elapse by claiming Divinity AFK. Also, }x Div PTS",
     "costGrowth": 1.13,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 100,
       "most": null,
@@ -95,7 +113,7 @@
     "description": "The base value of the Transmute, which is based on how many Divinity PTS you have, is now }x higher!",
     "costGrowth": 1.13,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 10,
       "most": null,
@@ -108,7 +126,7 @@
     "description": "Your Divinity EXP gain for all characters is boosted by a staggering }x",
     "costGrowth": 1.13,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 50,
       "most": null,
@@ -121,7 +139,16 @@
     "description": "You now get Time Elapsed when claiming any AFK Gains, not just from Divinity skill! However, you only get $% as many hours.",
     "costGrowth": 1.13,
     "bonus": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 125, "x2": 100, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 125,
+        "x2": 100,
+        "round": "",
+        "formula": ""
+      },
       "kind": "curve",
       "per": null,
       "most": 125,
@@ -134,7 +161,7 @@
     "description": "Boosts your Lumi hourly gain over at the Luminous Menagerie by a massive }x",
     "costGrowth": 1.85,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 5,
       "most": null,
@@ -147,7 +174,7 @@
     "description": "Each God Rank above 25 now also gives }x DMG to all players! Total Bonus:$x DMG Multi",
     "costGrowth": 1.85,
     "bonus": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "kind": "linear",
       "per": 1,
       "most": null,

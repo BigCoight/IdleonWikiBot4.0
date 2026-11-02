@@ -1,6 +1,15 @@
 [
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 0,
     "name": "ROID RAGIN",
@@ -15,7 +24,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 1,
     "name": "WARRIORS RULE",
@@ -30,7 +48,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 2,
     "name": "HEARTY DIGGY",
@@ -45,7 +72,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 23.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 23.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 3,
     "name": "WYOMING BLOOD",
@@ -60,7 +96,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 80, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 80,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 4,
     "name": "REELY SMART",
@@ -75,7 +120,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 4,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 5,
     "name": "BIG MEATY CLAWS",
@@ -90,7 +144,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 23.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 23.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 6,
     "name": "SPLOOSH SPLOOSH",
@@ -105,7 +168,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 65, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 65,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 7,
     "name": "STRONK TOOLS",
@@ -120,7 +192,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 0.5,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 8,
     "name": "FMJ",
@@ -135,7 +216,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 35,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 9,
     "name": "BAPPITY BOOPITY",
@@ -150,7 +240,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 10,
     "name": "BRITTLEY SPEARS",
@@ -165,7 +264,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2.5, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 2.5,
+      "base": 25,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 11,
     "name": "CALL ME BOB",
@@ -180,7 +288,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 12,
     "name": "CARPENTER",
@@ -195,7 +312,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Power Cauldron",
     "index": 13,
     "name": "BUFF BOI TALENT",
@@ -210,7 +327,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 12, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 12,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 14,
     "name": "ORANGE BARGAIN",
@@ -225,7 +351,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 18, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 18,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 15,
     "name": "PENNY OF STRENGTH",
@@ -240,7 +375,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.4, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1.4,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 16,
     "name": "MULTORANGE",
@@ -255,7 +399,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 17,
     "name": "DREAM OF IRONFISH",
@@ -270,7 +423,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 80, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 80,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 18,
     "name": "SHIMMERON",
@@ -285,7 +447,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 19,
     "name": "BITE BUT NOT CHEW",
@@ -300,7 +471,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 20,
     "name": "SPEAR POWAH",
@@ -315,7 +495,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 21,
     "name": "SLABI OREFISH",
@@ -330,7 +519,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 22,
     "name": "GAMER AT HEART",
@@ -345,7 +543,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 23,
     "name": "SLABI STRENGTH",
@@ -360,7 +567,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 23, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 23,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 24,
     "name": "POWER TRIONE",
@@ -375,7 +591,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 25,
     "name": "FARQUAD FORCE",
@@ -390,7 +615,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 26,
     "name": "ENDGAME EFF I",
@@ -405,7 +639,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2.5, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2.5,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 27,
     "name": "TOME STRENGTH",
@@ -420,7 +663,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 28,
     "name": "ESSENCE BOOST",
@@ -435,7 +687,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 29,
     "name": "CROP CHAPTER",
@@ -450,7 +711,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 130, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 130,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 30,
     "name": "DOUBLE PAGEY",
@@ -465,7 +735,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4000, "x2": 300, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4000,
+      "x2": 300,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 31,
     "name": "DMG OF THE SUN",
@@ -480,7 +759,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 500, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 200,
+      "x2": 500,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 32,
     "name": "BONE BUBBLE",
@@ -495,7 +783,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 33,
     "name": "ROYAL RICHES",
@@ -510,7 +807,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Power Cauldron",
     "index": 34,
     "name": "BUBBLE",
@@ -525,7 +831,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 0,
     "name": "SWIFT STEPPIN",
@@ -540,7 +855,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 1,
     "name": "ARCHER OR BUST",
@@ -555,7 +879,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 23, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 23, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Quicc Cauldron",
     "index": 2,
     "name": "HAMMER HAMMER",
@@ -570,7 +894,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 3,
     "name": "LIL BIG DAMAGE",
@@ -585,7 +918,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 4,
     "name": "ANVILNOMICS",
@@ -600,7 +942,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 4,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 5,
     "name": "QUICK SLAP",
@@ -615,7 +966,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 65, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 65,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 6,
     "name": "SANIC TOOLS",
@@ -630,7 +990,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 23.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 23.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 7,
     "name": "BUG]",
@@ -645,7 +1014,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 8,
     "name": "SHAQURACY",
@@ -660,7 +1038,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 7, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 7,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 9,
     "name": "CHEAP SHOT",
@@ -675,7 +1062,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 10,
     "name": "BOW JACK",
@@ -690,7 +1086,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Quicc Cauldron",
     "index": 11,
     "name": "CALL ME ASH",
@@ -705,7 +1101,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 12,
     "name": "CUZ I CATCH EM ALL",
@@ -720,7 +1125,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Quicc Cauldron",
     "index": 13,
     "name": "FAST BOI TALENT",
@@ -735,7 +1140,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 12, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 12,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 14,
     "name": "GREEN BARGAIN",
@@ -750,7 +1164,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 18, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 18,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 15,
     "name": "DOLLAR OF AGILITY",
@@ -765,7 +1188,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.4, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1.4,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 16,
     "name": "PREMIGREEN",
@@ -780,7 +1212,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 17,
     "name": "FLY IN MIND",
@@ -795,7 +1236,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 70,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 18,
     "name": "KILL PER KILL",
@@ -810,7 +1260,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 19,
     "name": "AFK EXPEXP",
@@ -825,7 +1284,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 20,
     "name": "BOW POWER",
@@ -840,7 +1308,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 21,
     "name": "SLABO CRITTERBUG",
@@ -855,7 +1332,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 16, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 16,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 22,
     "name": "SAILOR AT HEART",
@@ -870,7 +1356,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 23,
     "name": "SLABO AGILITY",
@@ -885,7 +1380,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 23, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 23,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 24,
     "name": "POWER TRITWO",
@@ -900,7 +1404,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 25,
     "name": "QUICKDRAW QUIVER",
@@ -915,7 +1428,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 26,
     "name": "ESSENCE BOOST",
@@ -930,7 +1452,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 27,
     "name": "ENDGAME EFF II",
@@ -945,7 +1476,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2.5, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2.5,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 28,
     "name": "TOME AGILITY",
@@ -960,7 +1500,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 29,
     "name": "STEALTH CHAPTER",
@@ -975,7 +1524,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 400, "x2": 150, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 400,
+      "x2": 150,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 30,
     "name": "SPAPUNKIE",
@@ -990,7 +1548,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4000, "x2": 300, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4000,
+      "x2": 300,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 31,
     "name": "DMG OF THE MOON",
@@ -1005,7 +1572,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 500, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 200,
+      "x2": 500,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 32,
     "name": "DUST BUBBLE",
@@ -1020,7 +1596,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 33,
     "name": "BUBBLE",
@@ -1035,7 +1620,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Quicc Cauldron",
     "index": 34,
     "name": "BUBBLE",
@@ -1050,7 +1644,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 0,
     "name": "STABLE JENIUS",
@@ -1065,7 +1668,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 1,
     "name": "MAGE IS BEST",
@@ -1080,7 +1692,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 2,
     "name": "HOCUS CHOPPUS",
@@ -1095,7 +1716,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 23.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 23.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 3,
     "name": "MOLTO LOGGO",
@@ -1110,7 +1740,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 4,
     "name": "NOODUBBLE",
@@ -1125,7 +1764,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 4,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 5,
     "name": "NAME I GUESS",
@@ -1140,7 +1788,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 65, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 65,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 6,
     "name": "LE BRAIN TOOLS",
@@ -1155,7 +1812,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 120,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 7,
     "name": "COOKIN ROADKILL",
@@ -1170,7 +1836,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 8,
     "name": "BREWSTACHIO",
@@ -1185,7 +1860,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 9,
     "name": "ALL FOR KILL",
@@ -1200,7 +1884,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 10,
     "name": "MATTY STAFFORD",
@@ -1215,7 +1908,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 2.4, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2.4,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 11,
     "name": "CALL ME POPE",
@@ -1230,7 +1932,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 12,
     "name": "GOSPEL LEADER",
@@ -1245,7 +1956,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "High-IQ Cauldron",
     "index": 13,
     "name": "SMART BOI TALENT",
@@ -1260,7 +1971,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 12, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 12,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 14,
     "name": "PURPLE BARGAIN",
@@ -1275,7 +1995,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 18, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 18,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 15,
     "name": "NICKEL OF WISDOM",
@@ -1290,7 +2019,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.4, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1.4,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 16,
     "name": "SEVERAPURPLE",
@@ -1305,7 +2043,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 17,
     "name": "TREE SLEEPER",
@@ -1320,7 +2067,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 18,
     "name": "HYPERSWIFT",
@@ -1335,7 +2091,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 19,
     "name": "MATRIX EVOLVED",
@@ -1350,7 +2115,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 20,
     "name": "WAND PAWUR",
@@ -1365,7 +2139,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 21,
     "name": "SLABE LOGSOUL",
@@ -1380,7 +2163,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 300,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 22,
     "name": "PIOUS AT HEART",
@@ -1395,7 +2187,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 23,
     "name": "SLABE WISDOM",
@@ -1410,7 +2211,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 23, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 23,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 24,
     "name": "POWER TRITHREE",
@@ -1425,7 +2235,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 25,
     "name": "SMARTER SPELLS",
@@ -1440,7 +2259,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 26,
     "name": "ENDGAME EFF III",
@@ -1455,7 +2283,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 27,
     "name": "ESSENCE BOOST",
@@ -1470,7 +2307,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2.5, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 2.5,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 28,
     "name": "TOME WISDOM",
@@ -1485,7 +2331,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 15,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 29,
     "name": "ESSENCE CHAPTER",
@@ -1500,7 +2355,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 8, "x2": 200, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 8,
+      "x2": 200,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 30,
     "name": "DEEP DEPTH",
@@ -1515,7 +2379,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4000, "x2": 300, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4000,
+      "x2": 300,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 31,
     "name": "DMG OF THE SOUL",
@@ -1530,7 +2403,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 500, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 250,
+      "x2": 500,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 32,
     "name": "TACHYON BUBBLE",
@@ -1545,7 +2427,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 33,
     "name": "BUBBLE",
@@ -1560,7 +2451,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "High-IQ Cauldron",
     "index": 34,
     "name": "BUBBLE",
@@ -1575,7 +2475,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 0,
     "name": "LOTTO SKILLS",
@@ -1590,7 +2499,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 1,
     "name": "DROPPIN LOADS",
@@ -1605,7 +2523,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 2,
     "name": "STARTUE EXP",
@@ -1620,7 +2547,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 3,
     "name": "LEVEL UP GIFT",
@@ -1635,7 +2571,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.5, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1.5,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 4,
     "name": "PROWESESSARY",
@@ -1650,7 +2595,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 5,
     "name": "STAMP TRAMP",
@@ -1665,7 +2619,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 6,
     "name": "UNDEVELOPED COSTS",
@@ -1680,7 +2643,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 7,
     "name": "DA DAILY DRIP",
@@ -1695,7 +2667,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.3, "base": 9.7, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.3,
+      "base": 9.7,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 8,
     "name": "GRIND TIME",
@@ -1710,7 +2691,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 120,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 9,
     "name": "LAAARRRRYYYY",
@@ -1725,7 +2715,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "addDecay", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "addDecay",
+      "per": 4,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 10,
     "name": "COGS FOR HANDS",
@@ -1740,7 +2739,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 11,
     "name": "SAMPLE IT",
@@ -1755,7 +2763,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 30, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 30,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 12,
     "name": "BIG GAME HUNTER",
@@ -1770,7 +2787,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 13,
     "name": "IGNORE OVERDUES",
@@ -1785,7 +2811,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 12, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 12,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 14,
     "name": "YELLOW BARGAIN",
@@ -1800,7 +2835,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 90, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 90,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 15,
     "name": "MR MASSACRE",
@@ -1815,7 +2859,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 16,
     "name": "EGG INK",
@@ -1830,7 +2883,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 0.3, "x2": 13, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0.3,
+      "x2": 13,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 17,
     "name": "DIAMOND CHEF",
@@ -1845,7 +2907,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 18,
     "name": "CARD CHAMP",
@@ -1860,7 +2931,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 15,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 19,
     "name": "PETTING THE RIFT",
@@ -1875,7 +2955,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 135, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 135,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 20,
     "name": "BOATY BUBBLE",
@@ -1890,7 +2979,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 0.5, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0.5,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 21,
     "name": "BIG P",
@@ -1905,7 +3003,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 22,
     "name": "BIT BY BIT",
@@ -1920,7 +3027,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 23,
     "name": "GIFTS ABOUND",
@@ -1935,7 +3051,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 14, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 14,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 24,
     "name": "ATOM SPLIT",
@@ -1950,7 +3075,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 25,
     "name": "CROPIUS MAPPER",
@@ -1965,7 +3099,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 26,
     "name": "ESSENCE BOOST",
@@ -1980,7 +3123,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 70, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 70,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 27,
     "name": "HINGE BUSTER",
@@ -1995,7 +3147,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 0.3, "x2": 60, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0.3,
+      "x2": 60,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 28,
     "name": "NINJA LOOTER",
@@ -2010,7 +3171,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 29,
     "name": "LO COST MO JADE",
@@ -2025,7 +3195,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 30,
     "name": "FASTER NRG",
@@ -2040,7 +3219,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 300, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 300,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 31,
     "name": "KATTLE DA GOAT",
@@ -2055,7 +3243,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 500, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 500,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 32,
     "name": "CODFREY RULZ OK",
@@ -2070,7 +3267,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 33,
     "name": "BUBBLE",
@@ -2085,7 +3291,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 99, "x2": 40, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 99,
+      "x2": 40,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Kazam Cauldron",
     "index": 34,
     "name": "BUBBLE",
@@ -2100,7 +3315,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 0,
     "name": "COPPER CORONA",
@@ -2115,7 +3330,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 1,
     "name": "SIPPY SPLINTERS",
@@ -2130,7 +3345,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 2,
     "name": "MUSHROOM SOUP",
@@ -2145,7 +3360,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 3,
     "name": "SPOOL SPRITE",
@@ -2160,7 +3375,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 4,
     "name": "BARIUM MIXTURE",
@@ -2175,7 +3390,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 5,
     "name": "DIETER DRINK",
@@ -2190,7 +3405,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 6,
     "name": "SKINNY 0 CAL",
@@ -2205,7 +3420,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 7,
     "name": "THUMB POW",
@@ -2220,7 +3435,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 8,
     "name": "JUNGLE JUICE",
@@ -2235,7 +3450,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 9,
     "name": "BARLEY BREW",
@@ -2250,7 +3465,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 10,
     "name": "ANEARFUL",
@@ -2265,7 +3480,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 11,
     "name": "TEA WITH PEA",
@@ -2280,7 +3495,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 12,
     "name": "GOLD GUZZLE",
@@ -2295,7 +3510,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 13,
     "name": "RAMIFICOCTION",
@@ -2310,7 +3525,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 14,
     "name": "SEAWATER",
@@ -2325,7 +3540,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 15,
     "name": "TAIL TIME",
@@ -2340,7 +3555,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 16,
     "name": "FLY IN MY DRINK",
@@ -2355,7 +3570,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 17,
     "name": "MIMICRAUGHT",
@@ -2370,7 +3585,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 7, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 7,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Vials",
     "index": 18,
     "name": "BLUE FLAV",
@@ -2385,7 +3609,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 19,
     "name": "SLUG SLURP",
@@ -2400,7 +3624,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 20,
     "name": "PICKLE JAR",
@@ -2415,7 +3639,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 21,
     "name": "FUR REFRESHER",
@@ -2430,7 +3654,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 22,
     "name": "SIPPY SOUL",
@@ -2445,7 +3669,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 23,
     "name": "CRAB JUICE",
@@ -2460,7 +3684,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 24,
     "name": "VOID VIAL",
@@ -2475,7 +3699,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 25,
     "name": "RED MALT",
@@ -2490,7 +3714,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 26,
     "name": "EW GROSS GROSS",
@@ -2505,7 +3729,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 27,
     "name": "THE SPANISH SAHARA",
@@ -2520,7 +3744,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 28,
     "name": "POISON TINCTURE",
@@ -2535,7 +3759,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 29,
     "name": "ETRUSCAN LAGER",
@@ -2550,7 +3774,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 30,
     "name": "CHONKER CHUG",
@@ -2565,7 +3789,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 31,
     "name": "BUBONIC BURP",
@@ -2580,7 +3804,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 32,
     "name": "VISIBLE INK",
@@ -2595,7 +3819,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 33,
     "name": "ORANGE MALT",
@@ -2610,7 +3834,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 34,
     "name": "SNOW SLURRY",
@@ -2625,7 +3849,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 35,
     "name": "SLOWERGY DRINK",
@@ -2640,7 +3864,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 36,
     "name": "SIPPY CUP",
@@ -2655,7 +3879,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 37,
     "name": "BUNNY BREW",
@@ -2670,7 +3894,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 38,
     "name": "40-40 PURITY",
@@ -2685,7 +3909,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 39,
     "name": "SHAVED ICE",
@@ -2700,7 +3924,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 40,
     "name": "GOOSEY GLUG",
@@ -2715,7 +3939,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 41,
     "name": "BALL PICKLE JAR",
@@ -2730,7 +3954,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 42,
     "name": "CAPACHINO",
@@ -2745,7 +3969,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 43,
     "name": "DONUT DRINK",
@@ -2760,7 +3984,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 44,
     "name": "LONG ISLAND TEA",
@@ -2775,7 +3999,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 45,
     "name": "SPOOK PINT",
@@ -2790,7 +4014,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 11, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 11, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 46,
     "name": "CALCIUM CARBONATE",
@@ -2805,7 +4029,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 47,
     "name": "BLOAT DRAFT",
@@ -2820,7 +4044,16 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 7, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 7,
+      "round": "",
+      "formula": ""
+    },
     "cauldron": "Vials",
     "index": 48,
     "name": "CHOCO MILKSHAKE",
@@ -2835,7 +4068,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 49,
     "name": "PEARL SELTZER",
@@ -2850,7 +4083,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 50,
     "name": "KRAKENADE",
@@ -2865,7 +4098,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 51,
     "name": "ELECTROLYTE",
@@ -2880,7 +4113,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 52,
     "name": "ASH AGUA",
@@ -2895,7 +4128,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 53,
     "name": "MAPLE SYRUP",
@@ -2910,7 +4143,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 54,
     "name": "HAMPTER DRIPPY",
@@ -2925,7 +4158,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 55,
     "name": "DREADNOG",
@@ -2940,7 +4173,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 56,
     "name": "DUSTED DRINK",
@@ -2955,7 +4188,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 57,
     "name": "OJ JOOCE",
@@ -2970,7 +4203,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 58,
     "name": "OOZIE OOBLEK",
@@ -2985,7 +4218,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 59,
     "name": "VENISON MALT",
@@ -3000,7 +4233,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 60,
     "name": "MARBLE MOCHA",
@@ -3015,7 +4248,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 61,
     "name": "WILLOW SIPPY",
@@ -3030,7 +4263,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 62,
     "name": "SHINYFIN STEW",
@@ -3045,7 +4278,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 63,
     "name": "DREAMY DRINK",
@@ -3060,7 +4293,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 64,
     "name": "RICECAKORADE",
@@ -3075,7 +4308,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 65,
     "name": "LADYBUG SERUM",
@@ -3090,7 +4323,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 66,
     "name": "FLAVORGIL",
@@ -3105,7 +4338,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 67,
     "name": "GREENLEAF TEA",
@@ -3120,7 +4353,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 68,
     "name": "FIREFLY GROG",
@@ -3135,7 +4368,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 69,
     "name": "DABAR SPECIAL",
@@ -3150,7 +4383,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 70,
     "name": "REFRESHMENT",
@@ -3165,7 +4398,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 71,
     "name": "GIBBED DRINK",
@@ -3180,7 +4413,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 72,
     "name": "DED SAP",
@@ -3195,7 +4428,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 73,
     "name": "ROYALE COLA",
@@ -3210,7 +4443,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 74,
     "name": "TURTLE TISANE",
@@ -3225,7 +4458,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 75,
     "name": "CHAPTER CHUG",
@@ -3240,7 +4473,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 76,
     "name": "SIPPY SEAWEED",
@@ -3255,7 +4488,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 77,
     "name": "WRIGGLE WATER",
@@ -3270,7 +4503,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 78,
     "name": "ROCKY BOBA",
@@ -3285,7 +4518,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 79,
     "name": "OCTOSODA",
@@ -3300,7 +4533,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 80,
     "name": "PAPER PINT",
@@ -3315,7 +4548,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 81,
     "name": "SCALE ON ICE",
@@ -3330,7 +4563,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 82,
     "name": "TRASH DRANK",
@@ -3345,7 +4578,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 83,
     "name": "CRABOMAYSE",
@@ -3360,7 +4593,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 84,
     "name": "SHIPINABOTTLE",
@@ -3375,7 +4608,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 85,
     "name": "CANTEEN READ",
@@ -3390,7 +4623,7 @@
     "costGrowth": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "cauldron": "Vials",
     "index": 86,
     "name": "SPIKED DRINK",

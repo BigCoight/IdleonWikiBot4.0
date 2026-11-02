@@ -163,10 +163,10 @@ export const initMenagerieMissionRepo = () => {
         }),
         new MenagerieMissionBase(22, <MenagerieMissionModel>{
             "position": 22,
-            "text": new GameText("Reach_Showdown_{_in_the_Emperors_Castle"),
+            "text": new GameText("Beat_Showdown_{_in_the_Emperors_Castle"),
             "base": 100,
             "step": 25,
-            "unit": new GameText("Emperor_Showdown")
+            "unit": new GameText("Emperor_Showdown_beaten")
         }),
         new MenagerieMissionBase(23, <MenagerieMissionModel>{
             "position": 23,

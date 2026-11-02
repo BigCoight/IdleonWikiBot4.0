@@ -1,0 +1,116 @@
+{
+  "0": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [0],
+    "input": "gambitPoints"
+  },
+  "1": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [1],
+    "input": "gambitPoints"
+  },
+  "2": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [2],
+    "input": "gambitPoints"
+  },
+  "3": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [3],
+    "input": "gambitPoints"
+  },
+  "4": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [4],
+    "input": "gambitPoints"
+  },
+  "5": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [5],
+    "input": "gambitPoints"
+  },
+  "6": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [6],
+    "input": "gambitPoints"
+  },
+  "7": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [7],
+    "input": "gambitPoints"
+  },
+  "8": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [8],
+    "input": "gambitPoints"
+  },
+  "9": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [9],
+    "input": "gambitPoints"
+  },
+  "10": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [10],
+    "input": "gambitPoints"
+  },
+  "11": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [11],
+    "input": "gambitPoints"
+  },
+  "12": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [12],
+    "input": "gambitPoints"
+  },
+  "13": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [13],
+    "input": "gambitPoints"
+  },
+  "14": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [14],
+    "input": "gambitPoints"
+  },
+  "15": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [15],
+    "input": "gambitPoints"
+  },
+  "16": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [16],
+    "input": "gambitPoints"
+  },
+  "17": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [17],
+    "input": "gambitPoints"
+  },
+  "18": {
+    "fact": "gambit_rules",
+    "rule": "GambitBonuses",
+    "arguments": [18],
+    "input": "gambitPoints"
+  }
+}

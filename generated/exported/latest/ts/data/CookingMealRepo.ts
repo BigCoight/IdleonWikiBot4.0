@@ -16,7 +16,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Turkey_of_Thank"),
             "cookingReq": 10,
@@ -33,7 +34,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Egg"),
             "cookingReq": 15,
@@ -50,7 +52,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Salad"),
             "cookingReq": 25,
@@ -67,7 +70,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pie"),
             "cookingReq": 40,
@@ -84,7 +88,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Frenk_Fries"),
             "cookingReq": 60,
@@ -101,7 +106,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spaghetti"),
             "cookingReq": 90,
@@ -118,7 +124,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Corn"),
             "cookingReq": 125,
@@ -135,7 +142,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Garlic_Bread"),
             "cookingReq": 175,
@@ -152,7 +160,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Garlicles_Bread"),
             "cookingReq": 250,
@@ -169,7 +178,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pizza"),
             "cookingReq": 350,
@@ -186,7 +196,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Apple"),
             "cookingReq": 500,
@@ -203,7 +214,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pancakes"),
             "cookingReq": 700,
@@ -220,7 +232,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Corndog"),
             "cookingReq": 1000,
@@ -237,7 +250,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cabbage"),
             "cookingReq": 1400,
@@ -254,7 +268,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Potato_P_Pastry"),
             "cookingReq": 2000,
@@ -271,7 +286,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Dango"),
             "cookingReq": 3000,
@@ -288,7 +304,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sourish_Fish"),
             "cookingReq": 4000,
@@ -305,7 +322,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Octoplop"),
             "cookingReq": 5000,
@@ -322,7 +340,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Croissant"),
             "cookingReq": 8000,
@@ -339,7 +358,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Canopy"),
             "cookingReq": 12500,
@@ -356,7 +376,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cannoli"),
             "cookingReq": 20000,
@@ -373,7 +394,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cheese"),
             "cookingReq": 35000,
@@ -390,7 +412,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sawdust"),
             "cookingReq": 50000,
@@ -407,7 +430,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Eggplant"),
             "cookingReq": 75000,
@@ -424,7 +448,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cheesy_Bread"),
             "cookingReq": 110000,
@@ -441,7 +466,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wild_Boar"),
             "cookingReq": 200000,
@@ -458,7 +484,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Donut"),
             "cookingReq": 300000,
@@ -475,7 +502,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Riceball"),
             "cookingReq": 500000,
@@ -492,7 +520,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cauliflower"),
             "cookingReq": 750000,
@@ -509,7 +538,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Durian_Fruit"),
             "cookingReq": 1000000,
@@ -526,7 +556,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Orange"),
             "cookingReq": 1500000,
@@ -543,7 +574,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bunt_Cake"),
             "cookingReq": 3000000,
@@ -560,7 +592,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Chocala_Truffle"),
             "cookingReq": 5000000,
@@ -577,7 +610,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Leek"),
             "cookingReq": 8000000,
@@ -594,7 +628,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fortune_Cookie"),
             "cookingReq": 12000000,
@@ -611,7 +646,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pretzel"),
             "cookingReq": 20000000,
@@ -628,7 +664,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sea_Urchin"),
             "cookingReq": 30000000,
@@ -645,7 +682,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mashed_Potato"),
             "cookingReq": 40000000,
@@ -662,7 +700,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mutton"),
             "cookingReq": 90000000,
@@ -679,7 +718,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wedding_Cake"),
             "cookingReq": 135000000,
@@ -696,7 +736,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Eel"),
             "cookingReq": 200000000,
@@ -713,7 +754,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Whipped_Cocoa"),
             "cookingReq": 300000000,
@@ -730,7 +772,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Onion"),
             "cookingReq": 500000000,
@@ -747,7 +790,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Soda"),
             "cookingReq": 700000000,
@@ -764,7 +808,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sushi_Roll"),
             "cookingReq": 900000000,
@@ -781,7 +826,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Buncha_Banana"),
             "cookingReq": 1250000000,
@@ -798,7 +844,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pumpkin"),
             "cookingReq": 1700000000,
@@ -815,7 +862,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cotton_Candy"),
             "cookingReq": 4000000000,
@@ -832,7 +880,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Massive_Fig"),
             "cookingReq": 7000000000,
@@ -849,7 +898,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Chef_Geustloaf"),
             "cookingReq": 10000000000,
@@ -866,7 +916,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kiwi_Fruit"),
             "cookingReq": 14000000000,
@@ -883,7 +934,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Popped_Corn"),
             "cookingReq": 20000000000,
@@ -900,7 +952,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Double_Cherry"),
             "cookingReq": 32000000000,
@@ -917,7 +970,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ratatouey"),
             "cookingReq": 52000000000,
@@ -934,7 +988,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Giant_Tomato"),
             "cookingReq": 90000000000,
@@ -951,7 +1006,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wrath_Grapes"),
             "cookingReq": 130000000000,
@@ -968,7 +1024,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sausy_Sausage"),
             "cookingReq": 225000000000,
@@ -985,7 +1042,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Seasoned_Marrow"),
             "cookingReq": 350000000000,
@@ -1002,7 +1060,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sticky_Bun"),
             "cookingReq": 700000000000,
@@ -1019,7 +1078,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Frazzleberry"),
             "cookingReq": 1000000000000,
@@ -1036,7 +1096,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("MrLoin_Steak"),
             "cookingReq": 1700000000000,
@@ -1053,7 +1114,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Large_Pohayoh"),
             "cookingReq": 6000000000000,
@@ -1070,7 +1132,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bill_Jack_Pep"),
             "cookingReq": 35000000000000,
@@ -1087,7 +1150,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Burned_Mello"),
             "cookingReq": 90000000000000,
@@ -1104,7 +1168,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Yumi_Peachring"),
             "cookingReq": 800000000000000,
@@ -1121,7 +1186,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Plumpcakes"),
             "cookingReq": 6000000000000000,
@@ -1138,7 +1204,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Nyanborgir"),
             "cookingReq": 5e+16,
@@ -1155,7 +1222,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tempura_Shrimp"),
             "cookingReq": 2.5e+43,
@@ -1172,7 +1240,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Woahtermelon"),
             "cookingReq": 5e+48,
@@ -1189,7 +1258,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cookies"),
             "cookingReq": 8.8888e+53,
@@ -1206,7 +1276,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Singing_Seed"),
             "cookingReq": 1e+59,
@@ -1223,7 +1294,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tasty_Treat"),
             "cookingReq": 1e+61,
@@ -1240,7 +1312,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Giga_Chip"),
             "cookingReq": 1e+64,
@@ -1257,7 +1330,8 @@ export const initCookingMealRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Divorce_Cake"),
             "cookingReq": 1e+66,

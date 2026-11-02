@@ -18182,6 +18182,44 @@
       }
     ]
   },
+  "EquipmentCape23": {
+    "item": "EquipmentCape23",
+    "displayName": "Lovely Balloon",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
   "EquipmentCape3": {
     "item": "EquipmentCape3",
     "displayName": "Radiant Amarok Backstabber",

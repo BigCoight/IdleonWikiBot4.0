@@ -16,7 +16,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 427,
             "screenY": 171,
@@ -39,7 +40,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 374,
             "screenY": 158,
@@ -62,7 +64,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 479,
             "screenY": 145,
@@ -85,7 +88,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 391,
             "screenY": 113,
@@ -108,7 +112,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 389,
             "screenY": 59,
@@ -131,7 +136,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 449,
             "screenY": 80,
@@ -154,7 +160,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 536,
             "screenY": 126,
@@ -177,7 +184,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 499,
             "screenY": 58,
@@ -200,7 +208,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 554,
             "screenY": 66,
@@ -223,7 +232,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 356,
             "screenY": 226,
@@ -246,7 +256,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 301,
             "screenY": 209,
@@ -269,7 +280,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 306,
             "screenY": 154,
@@ -292,7 +304,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 252,
             "screenY": 137,
@@ -315,7 +328,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 274,
             "screenY": 86,
@@ -338,7 +352,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 200,
             "screenY": 152,
@@ -361,7 +376,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 215,
             "screenY": 94,
@@ -384,7 +400,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 169,
             "screenY": 62,
@@ -407,7 +424,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 509,
             "screenY": 201,
@@ -430,7 +448,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 566,
             "screenY": 188,
@@ -453,7 +472,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 622,
             "screenY": 159,
@@ -476,7 +496,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 607,
             "screenY": 106,
@@ -499,7 +520,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 661,
             "screenY": 70,
@@ -522,7 +544,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 714,
             "screenY": 89,
@@ -545,7 +568,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 747,
             "screenY": 137,
@@ -568,7 +592,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 769,
             "screenY": 78,
@@ -591,7 +616,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 826,
             "screenY": 88,
@@ -614,7 +640,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 367,
             "screenY": 295,
@@ -637,7 +664,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 312,
             "screenY": 285,
@@ -660,7 +688,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 258,
             "screenY": 300,
@@ -683,7 +712,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 207,
             "screenY": 275,
@@ -706,7 +736,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 220,
             "screenY": 224,
@@ -729,7 +760,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 168,
             "screenY": 214,
@@ -752,7 +784,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 117,
             "screenY": 183,
@@ -775,7 +808,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 62,
             "screenY": 208,
@@ -798,7 +832,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 78,
             "screenY": 129,
@@ -821,7 +856,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 58,
             "screenY": 77,
@@ -844,7 +880,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 530,
             "screenY": 263,
@@ -867,7 +904,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 588,
             "screenY": 238,
@@ -890,7 +928,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 644,
             "screenY": 228,
@@ -913,7 +952,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 693,
             "screenY": 256,
@@ -936,7 +976,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 747,
             "screenY": 262,
@@ -959,7 +1000,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 705,
             "screenY": 207,
@@ -982,7 +1024,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 764,
             "screenY": 204,
@@ -1005,7 +1048,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 821,
             "screenY": 165,
@@ -1028,7 +1072,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 875,
             "screenY": 186,
@@ -1051,7 +1096,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 404,
             "screenY": 353,
@@ -1074,7 +1120,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 349,
             "screenY": 391,
@@ -1097,7 +1144,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 293,
             "screenY": 362,
@@ -1120,7 +1168,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 230,
             "screenY": 370,
@@ -1143,7 +1192,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 164,
             "screenY": 377,
@@ -1166,7 +1216,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 146,
             "screenY": 322,
@@ -1189,7 +1240,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 100,
             "screenY": 276,
@@ -1212,7 +1264,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 48,
             "screenY": 302,
@@ -1235,7 +1288,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 108,
             "screenY": 391,
@@ -1258,7 +1312,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 477,
             "screenY": 374,
@@ -1281,7 +1336,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 534,
             "screenY": 384,
@@ -1304,7 +1360,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 598,
             "screenY": 390,
@@ -1327,7 +1384,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 574,
             "screenY": 322,
@@ -1350,7 +1408,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 630,
             "screenY": 339,
@@ -1373,7 +1432,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 683,
             "screenY": 373,
@@ -1396,7 +1456,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 739,
             "screenY": 385,
@@ -1419,7 +1480,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 795,
             "screenY": 394,
@@ -1442,7 +1504,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 736,
             "screenY": 320,
@@ -1465,7 +1528,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 792,
             "screenY": 312,
@@ -1488,7 +1552,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 834,
             "screenY": 266,
@@ -1511,7 +1576,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 340,
             "screenY": 76,
@@ -1534,7 +1600,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 148,
             "screenY": 109,
@@ -1557,7 +1624,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 678,
             "screenY": 153,
@@ -1580,7 +1648,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 874,
             "screenY": 122,
@@ -1603,7 +1672,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 514,
             "screenY": 327,
@@ -1626,7 +1696,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 680,
             "screenY": 315,
@@ -1649,7 +1720,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 408,
             "screenY": 344,
@@ -1672,7 +1744,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 395,
             "screenY": 392,
@@ -1695,7 +1768,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 349,
             "screenY": 360,
@@ -1718,7 +1792,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 298,
             "screenY": 387,
@@ -1741,7 +1816,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 247,
             "screenY": 369,
@@ -1764,7 +1840,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 198,
             "screenY": 398,
@@ -1787,7 +1864,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 177,
             "screenY": 348,
@@ -1810,7 +1888,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 129,
             "screenY": 384,
@@ -1833,7 +1912,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 109,
             "screenY": 335,
@@ -1856,7 +1936,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 51,
             "screenY": 332,
@@ -1879,7 +1960,8 @@ export const initSummoningUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 48,
             "screenY": 388,

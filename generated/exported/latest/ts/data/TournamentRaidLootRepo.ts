@@ -10,55 +10,55 @@ export const initTournamentRaidLootRepo = () => {
             "difficulty": 0,
             "companion": 45,
             "companionId": "w7a1",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 10,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         }),
         new TournamentRaidLootBase(1, <TournamentRaidLootModel>{
             "difficulty": 1,
             "companion": 45,
             "companionId": "w7a1",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 8,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         }),
         new TournamentRaidLootBase(2, <TournamentRaidLootModel>{
             "difficulty": 1,
             "companion": 37,
             "companionId": "w7e1",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 20,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         }),
         new TournamentRaidLootBase(3, <TournamentRaidLootModel>{
             "difficulty": 2,
             "companion": 45,
             "companionId": "w7a1",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 4,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         }),
         new TournamentRaidLootBase(4, <TournamentRaidLootModel>{
             "difficulty": 2,
             "companion": 37,
             "companionId": "w7e1",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 10,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         }),
         new TournamentRaidLootBase(5, <TournamentRaidLootModel>{
             "difficulty": 2,
             "companion": 178,
             "companionId": "w7c3",
-            "oneIn": 1000000,
-            "raidDay": 123,
-            "shopDay": 246,
-            "taken": "2026-10-22T04:26:51Z"
+            "oneIn": 80,
+            "raidDay": 134,
+            "shopDay": 257,
+            "taken": "2026-11-02T03:02:51Z"
         })    
 ]
 }

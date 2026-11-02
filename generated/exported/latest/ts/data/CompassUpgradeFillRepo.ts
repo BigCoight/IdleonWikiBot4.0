@@ -16,7 +16,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -31,7 +32,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -46,7 +48,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -61,7 +64,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -76,7 +80,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -91,7 +96,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -106,7 +112,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -121,7 +128,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -136,7 +144,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -151,7 +160,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -166,7 +176,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -181,7 +192,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -196,7 +208,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -211,7 +224,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -226,7 +240,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -241,7 +256,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -256,7 +272,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -271,7 +288,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -286,7 +304,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -301,7 +320,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -316,7 +336,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -331,7 +352,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -346,7 +368,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -361,7 +384,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -376,7 +400,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -391,7 +416,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -406,7 +432,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -421,7 +448,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -436,7 +464,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -451,7 +480,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -466,7 +496,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -481,7 +512,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -496,7 +528,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -511,7 +544,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -526,7 +560,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -541,7 +576,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -556,7 +592,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": {
                 "kind": "cheaper",
@@ -565,7 +602,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollarReadsSave": false,
             "shows": undefined
@@ -579,7 +617,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -594,7 +633,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -609,7 +649,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -624,7 +665,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -639,7 +681,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -654,7 +697,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -669,7 +713,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -684,7 +729,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -699,7 +745,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 50,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -714,7 +761,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -729,7 +777,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -744,7 +793,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -759,7 +809,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -774,7 +825,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -789,7 +841,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -804,7 +857,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -819,7 +873,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -834,7 +889,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -849,7 +905,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -864,7 +921,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -879,7 +937,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -894,7 +953,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -909,7 +969,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -924,7 +985,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -939,7 +1001,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -954,7 +1017,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -969,7 +1033,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -984,7 +1049,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -999,7 +1065,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1014,7 +1081,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1029,7 +1097,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1044,7 +1113,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1059,7 +1129,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1074,7 +1145,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1089,7 +1161,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1104,7 +1177,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1119,7 +1193,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1134,7 +1209,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1149,7 +1225,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1164,7 +1241,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1179,7 +1257,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1194,7 +1273,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1209,7 +1289,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1224,7 +1305,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1239,7 +1321,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1254,7 +1337,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1269,7 +1353,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1284,7 +1369,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1299,7 +1385,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1314,7 +1401,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1329,7 +1417,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1344,7 +1433,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1359,7 +1449,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1374,7 +1465,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1389,7 +1481,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1404,7 +1497,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1419,7 +1513,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1434,7 +1529,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1449,7 +1545,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1464,7 +1561,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1479,7 +1577,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1494,7 +1593,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1509,7 +1609,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1524,7 +1625,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1539,7 +1641,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1554,7 +1657,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1569,7 +1673,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1584,7 +1689,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1599,7 +1705,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1614,7 +1721,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1629,7 +1737,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1644,7 +1753,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1659,7 +1769,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1674,7 +1785,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1689,7 +1801,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1704,7 +1817,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1719,7 +1833,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1734,7 +1849,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1749,7 +1865,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1764,7 +1881,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1779,7 +1897,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1794,7 +1913,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1809,7 +1929,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1824,7 +1945,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1839,7 +1961,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": true,
@@ -1854,7 +1977,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1869,7 +1993,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1884,7 +2009,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1899,7 +2025,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1914,7 +2041,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1929,7 +2057,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1944,7 +2073,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1959,7 +2089,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1974,7 +2105,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -1989,7 +2121,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2004,7 +2137,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2019,7 +2153,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2034,7 +2169,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2049,7 +2185,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2064,7 +2201,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2079,7 +2217,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2094,7 +2233,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2109,7 +2249,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2124,7 +2265,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2139,7 +2281,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2154,7 +2297,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2169,7 +2313,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2184,7 +2329,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2199,7 +2345,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2214,7 +2361,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2229,7 +2377,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2244,7 +2393,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2259,7 +2409,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2274,7 +2425,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2289,7 +2441,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2304,7 +2457,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2319,7 +2473,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2334,7 +2489,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2349,7 +2505,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2364,7 +2521,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2379,7 +2537,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2394,7 +2553,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2409,7 +2569,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2424,7 +2585,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2439,7 +2601,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2454,7 +2617,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2469,7 +2633,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2484,7 +2649,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2499,7 +2665,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2514,7 +2681,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2529,7 +2697,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2544,7 +2713,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2559,7 +2729,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2574,7 +2745,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2589,7 +2761,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,
@@ -2604,7 +2777,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "dollar": undefined,
             "dollarReadsSave": false,

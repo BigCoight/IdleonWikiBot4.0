@@ -1579,6 +1579,26 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("EquipmentCape23", <ItemCodeGrantsModel>{
+            "item": "EquipmentCape23",
+            "displayName": "Lovely Balloon",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("EquipmentCape7", <ItemCodeGrantsModel>{
             "item": "EquipmentCape7",
             "displayName": "Molten Cloak",

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "bonuses": {
@@ -41,7 +41,7 @@
   },
   "1st Slice": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!"
   },
@@ -97,13 +97,13 @@
   },
   "2nd Slice": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Produce an extra +{ Meat Slices per second"
   },
   "2X Smoke": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "You now get double Smoked Meat when curing! Not every time, but {% of the time!"
   },
@@ -188,7 +188,7 @@
   },
   "3rd Slice": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Produce and extra +{ Meat Slices per second"
   },
@@ -1249,7 +1249,7 @@
   },
   "Agitagi": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% AGI"
   },
@@ -1385,56 +1385,56 @@
   },
   "All Rounder (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4 All Stats",
    "item": "All Rounder"
   },
   "All Rounder (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4 All Stats",
    "item": "All Rounder"
   },
   "All Rounder (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4 All Stats",
    "item": "All Rounder"
   },
   "All Rounder (Bonus 4)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4 All Stats",
    "item": "All Rounder"
   },
   "All Rounderi (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% All Stat",
    "item": "All Rounderi"
   },
   "All Rounderi (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "i.e. STR/AGI/WIS/LUK",
    "item": "All Rounderi"
   },
   "All Rounderi (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% All Stat",
    "item": "All Rounderi"
   },
   "All Rounderi (Bonus 4)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% All Stat",
    "item": "All Rounderi"
@@ -2016,7 +2016,7 @@
   },
   "Anti-Rodent Power Move I": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Boosts the base damage you deal within the Royal Castle by +{",
    "curve": {
@@ -2028,7 +2028,7 @@
   },
   "Anti-Rodent Power Move II": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Boosts the total damage you deal within the Royal Castle by +{%",
    "curve": {
@@ -2511,20 +2511,6 @@
    "picture": "Gold Ball Shop 71.png",
    "item": "Arcade Bonus"
   },
-  "Arcade Bonus (Bonus 71)": {
-   "system": "Arcade",
-   "family": "World 2",
-   "page": "Arcade",
-   "text": "+{% Marble Drop Rate",
-   "curve": {
-    "kind": "decay",
-    "x1": 3,
-    "x2": 100
-   },
-   "growth": "Diminishing",
-   "picture": "Gold Ball Shop 72.png",
-   "item": "Arcade Bonus"
-  },
   "Arcade Bonus (Bonus 72)": {
    "system": "Arcade",
    "family": "World 2",
@@ -2939,6 +2925,20 @@
    "picture": "Gold Ball Shop 74.png",
    "item": "Arcade Bonus"
   },
+  "Arcade Bonus (Marble Drop Rate)": {
+   "system": "Arcade",
+   "family": "World 2",
+   "page": "Arcade",
+   "text": "+{% Marble Drop Rate",
+   "curve": {
+    "kind": "decay",
+    "x1": 3,
+    "x2": 100
+   },
+   "growth": "Diminishing",
+   "picture": "Gold Ball Shop 72.png",
+   "item": "Arcade Bonus"
+  },
   "Arcade Bonus (Meritocracy Multiplier)": {
    "system": "Arcade",
    "family": "World 2",
@@ -3292,7 +3292,7 @@
   },
   "Arcane Charging": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "Arcane Crystals take $ kills to charge instead of 200",
    "curve": {
@@ -3360,7 +3360,7 @@
   },
   "Arcanist Accuracy": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Accuracy in Arcanist Form",
    "curve": {
@@ -3372,7 +3372,7 @@
   },
   "Arcanist Accuracy II": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Accuracy in Arcanist Form",
    "curve": {
@@ -3384,7 +3384,7 @@
   },
   "Arcanist Accuracy III": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Accuracy in Arcanist Form",
    "curve": {
@@ -3396,7 +3396,7 @@
   },
   "Arcanist Accuracy IV": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Accuracy in Arcanist Form",
    "curve": {
@@ -3408,7 +3408,7 @@
   },
   "Arcanist Accuracy V": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Accuracy in Arcanist Form",
    "curve": {
@@ -3420,7 +3420,7 @@
   },
   "Arcanist Cataclysm": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Total Damage in Arcanist Form",
    "curve": {
@@ -3432,7 +3432,7 @@
   },
   "Arcanist Cataclysm II": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Total Damage in Arcanist Form",
    "curve": {
@@ -3444,7 +3444,7 @@
   },
   "Arcanist Cataclysm III": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Total Damage in Arcanist Form",
    "curve": {
@@ -3456,7 +3456,7 @@
   },
   "Arcanist Cataclysm IV": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Total Damage in Arcanist Form",
    "curve": {
@@ -3468,7 +3468,7 @@
   },
   "Arcanist Cataclysm V": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Total Damage in Arcanist Form",
    "curve": {
@@ -3480,7 +3480,7 @@
   },
   "Arcanist Crits": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Critical Hit chance in Arcanist Form",
    "curve": {
@@ -3506,7 +3506,7 @@
   },
   "Arcanist Damage": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Damage in Arcanist Form",
    "curve": {
@@ -3518,7 +3518,7 @@
   },
   "Arcanist Damage II": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Damage in Arcanist Form",
    "curve": {
@@ -3530,7 +3530,7 @@
   },
   "Arcanist Damage III": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Damage in Arcanist Form",
    "curve": {
@@ -3542,7 +3542,7 @@
   },
   "Arcanist Damage IV": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Damage in Arcanist Form",
    "curve": {
@@ -3554,7 +3554,7 @@
   },
   "Arcanist Damage V": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Damage in Arcanist Form",
    "curve": {
@@ -3566,7 +3566,7 @@
   },
   "Arcanist Defence": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Defence in Arcanist Form",
    "curve": {
@@ -3578,7 +3578,7 @@
   },
   "Arcanist Defence II": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Defence in Arcanist Form",
    "curve": {
@@ -3590,7 +3590,7 @@
   },
   "Arcanist Defence III": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Defence in Arcanist Form",
    "curve": {
@@ -3602,7 +3602,7 @@
   },
   "Arcanist Defence IV": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Base Defence in Arcanist Form",
    "curve": {
@@ -3627,7 +3627,7 @@
   },
   "Arcanist of All Trades": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Defence and Accuracy in Arcanist Form",
    "curve": {
@@ -3639,7 +3639,7 @@
   },
   "Arcanist of All Trades II": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Defence and Accuracy in Arcanist Form",
    "curve": {
@@ -3651,7 +3651,7 @@
   },
   "Arcanist of All Trades III": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Defence and Accuracy in Arcanist Form",
    "curve": {
@@ -3683,7 +3683,7 @@
   },
   "Arcanist Supercharge": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Critical Damage in Arcanist Form",
    "curve": {
@@ -4042,7 +4042,7 @@
   },
   "Artifosho": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Artifact Find"
   },
@@ -4164,7 +4164,7 @@
   },
   "Aurion Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Extra Tachyons per POW 10 Gold Tachyons owned",
    "curve": {
@@ -4846,7 +4846,7 @@
   },
   "BARGAIN": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "All Masterclass upgrades cost +{% less than before",
    "curve": {
@@ -4857,7 +4857,7 @@
   },
   "Bargain": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "All upgrades are $% cheaper"
   },
@@ -5024,7 +5024,7 @@
   },
   "Beanbie Major": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Golden Food"
   },
@@ -5435,7 +5435,7 @@
   },
   "Best Meat": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Boosts Meat Slice production by +{%"
   },
@@ -5581,7 +5581,7 @@
   },
   "Beyond All Limits": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "The max Arcane Crystal bonus is +$x higher",
    "curve": {
@@ -5823,7 +5823,7 @@
   },
   "Big Ol Coin": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "{% chance to find two coins instead of one when finding Spare Coins!"
   },
@@ -6740,7 +6740,7 @@
   },
   "Bludon Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Arcanist DEF per POW 10 Red Tachyons owned",
    "curve": {
@@ -6828,7 +6828,7 @@
   },
   "Blue Hedgehog": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4% Movement Speed"
   },
@@ -6951,7 +6951,7 @@
   },
   "Bob Build Guy": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Speed in Town"
   },
@@ -7179,7 +7179,7 @@
   },
   "Bonus Ballot (14)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Dungeon Credit and Dungeon Flurbo gain by }x",
    "fixed": 50.0,
@@ -7187,7 +7187,7 @@
   },
   "Bonus Ballot (21)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts New Species chance when using DNA in Gaming by }x",
    "fixed": 80.0,
@@ -7195,7 +7195,7 @@
   },
   "Bonus Ballot (32)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Equinox Bar Fill rate by }x",
    "fixed": 40.0,
@@ -7203,7 +7203,7 @@
   },
   "Bonus Ballot (Artifact Chance)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Artifact Find chance in Sailing by }x",
    "fixed": 31.0,
@@ -7211,7 +7211,7 @@
   },
   "Bonus Ballot (Build Speed)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Construction Build Rate and Construction EXP gain by +{%",
    "fixed": 40.0,
@@ -7219,7 +7219,7 @@
   },
   "Bonus Ballot (Catching Efficiency)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts all Catching EXP gain and Catching Efficiency by +{%",
    "fixed": 46.0,
@@ -7227,7 +7227,7 @@
   },
   "Bonus Ballot (Choppin Efficiency)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts all Choppin' EXP gain and Choppin' Efficiency by +{%",
    "fixed": 38.0,
@@ -7235,7 +7235,7 @@
   },
   "Bonus Ballot (Class EXP)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "All your characters gain +{% more Class EXP from monsters",
    "fixed": 60.0,
@@ -7243,7 +7243,7 @@
   },
   "Bonus Ballot (Coins)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases cash earned from monsters by +{%",
    "fixed": 52.0,
@@ -7251,7 +7251,7 @@
   },
   "Bonus Ballot (Cooking Speed)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts all Cooking EXP gain and Cooking Speed by +{%",
    "fixed": 63.0,
@@ -7259,7 +7259,7 @@
   },
   "Bonus Ballot (Crop Evolution)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Crop Value, and Farming EXP gain, AND Next Crop Chance by +{%",
    "fixed": 40.0,
@@ -7267,7 +7267,7 @@
   },
   "Bonus Ballot (Damage)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "All your characters deal }x more damage to enemies",
    "fixed": 25.0,
@@ -7275,7 +7275,7 @@
   },
   "Bonus Ballot (Divinity Gain)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Divinity PTS gain by }x and Divinity EXP Gain by +{%",
    "fixed": 60.0,
@@ -7283,7 +7283,7 @@
   },
   "Bonus Ballot (Drop Rate)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases Drop Rate for all your characters by +{%",
    "fixed": 38.0,
@@ -7291,7 +7291,7 @@
   },
   "Bonus Ballot (Egg Incubation Time)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Speeds up Egg Incubation time and Breeding EXP gain by +{%",
    "fixed": 50.0,
@@ -7299,7 +7299,7 @@
   },
   "Bonus Ballot (Fighting AFK Gains)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "+{% AFK gain for both fighting and skills for all characters",
    "fixed": 15.0,
@@ -7307,7 +7307,7 @@
   },
   "Bonus Ballot (Fishing Efficiency)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts all Fishing EXP gain and Fishing Efficiency by +{%",
    "fixed": 50.0,
@@ -7315,7 +7315,7 @@
   },
   "Bonus Ballot (Golden Food Bonus)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts bonuses from all Golden Food by +{%",
    "fixed": 30.0,
@@ -7323,7 +7323,7 @@
   },
   "Bonus Ballot (Kill Per Kill)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "}x Kill per Kill, making monster kills worth more for portals and Deathnote",
    "fixed": 20.0,
@@ -7331,7 +7331,7 @@
   },
   "Bonus Ballot (Laboratory EXP)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases Lab EXP gain by +{%",
    "fixed": 90.0,
@@ -7339,7 +7339,7 @@
   },
   "Bonus Ballot (Liquid Rate)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts liquid generation rate for all Alchemy liquids by +{%",
    "fixed": 25.0,
@@ -7347,7 +7347,7 @@
   },
   "Bonus Ballot (Mining Efficiency)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts all Mining EXP gain and Mining Efficiency by +{%",
    "fixed": 42.0,
@@ -7355,7 +7355,7 @@
   },
   "Bonus Ballot (Percentage All Stats)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases STR AGI WIS and LUK for all characters by +{%",
    "fixed": 15.0,
@@ -7363,7 +7363,7 @@
   },
   "Bonus Ballot (Printer Output)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases the amount of resources produced by the 3D Printer by }x",
    "fixed": 20.0,
@@ -7371,7 +7371,7 @@
   },
   "Bonus Ballot (Refinery Cycle Time)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Refinery Cycle Speed by +{%",
    "fixed": 50.0,
@@ -7379,7 +7379,7 @@
   },
   "Bonus Ballot (Sailing Speed)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Sailing Captain EXP gain and Sailing Speed by }x",
    "fixed": 50.0,
@@ -7387,7 +7387,7 @@
   },
   "Bonus Ballot (Shrine EXP)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Shrine EXP gain by a staggering }x",
    "fixed": 53.0,
@@ -7395,7 +7395,7 @@
   },
   "Bonus Ballot (Sigil Speed)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Sigil EXP gain by }x, still requires Sigils active in Lab",
    "fixed": 80.0,
@@ -7403,7 +7403,7 @@
   },
   "Bonus Ballot (Stealth)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Sneaking Stealth by }x and EXP Gain by +{% for all your Ninja Twins",
    "fixed": 65.0,
@@ -7411,7 +7411,7 @@
   },
   "Bonus Ballot (Summoning EXP)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Boosts Summoning EXP gain by +{% and all Essence gained by }x",
    "fixed": 40.0,
@@ -7419,7 +7419,7 @@
   },
   "Bonus Ballot (Total Accuracy)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases Defence and Accuracy by +{% for all characters",
    "fixed": 30.0,
@@ -7427,7 +7427,7 @@
   },
   "Bonus Ballot (Trapping EXP)": {
    "system": "Bonus Ballot",
-   "family": "World 6",
+   "family": "World 2",
    "page": "Bonus Ballot",
    "text": "Increases Trapping EXP gain and Worship EXP gain by +{%",
    "fixed": 54.0,
@@ -8074,14 +8074,14 @@
   },
   "Breedabilli (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+35% Breedable Spd",
    "item": "Breedabilli"
   },
   "Breedabilli (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Shiny Mob LV spd",
    "item": "Breedabilli"
@@ -8965,7 +8965,7 @@
   },
   "Buyer Grin": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Bubba gains +$ Happiness for every upgrade you purchase!"
   },
@@ -8991,7 +8991,7 @@
   },
   "C. Shanti Minor": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Sailing SPD"
   },
@@ -9598,6 +9598,12 @@
    "growth": "Diminishing",
    "picture": "Catching Some Zzz's.png"
   },
+  "Catherine": {
+   "system": "Pets",
+   "family": "Account",
+   "page": "Pets",
+   "text": "10% Cape Vine Bonus Multi"
+  },
   "Cattle Core Soothsayer Staff (Damage)": {
    "system": "Items",
    "family": "Equipment",
@@ -9873,7 +9879,7 @@
   },
   "Centaurii": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Accuracy"
   },
@@ -10111,13 +10117,13 @@
   },
   "Charisma": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%"
   },
   "Charismatic Commanders": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Commander Unit now gives $ EXP/hr toward their Outpost's Command Rank.",
    "curve": {
@@ -11164,7 +11170,7 @@
   },
   "Collect Resources Tool": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Adds a new button to the World Map! When enabled, you can click and drag on your Outposts to connect them to Resources!",
    "curve": {
@@ -11242,7 +11248,7 @@
   },
   "Command Rank": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Command Rank of an Outpost adds a permanent stationary unit, and boosts the outpost's Collection Rate by +{%",
    "curve": {
@@ -11280,7 +11286,7 @@
   },
   "Compounding Outposting": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Pick a stat to boost! More outposts built means bigger boost! @ Currently giving $",
    "curve": {
@@ -12017,7 +12023,7 @@
   },
   "Cost Saver": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "All upgrades are $% cheaper"
   },
@@ -12538,7 +12544,7 @@
   },
   "Cropiovo Minor": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% Crop Evo"
   },
@@ -12569,7 +12575,7 @@
   },
   "Crossover": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!"
   },
@@ -12932,7 +12938,7 @@
   },
   "Cullingo": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Total Multikill"
   },
@@ -13279,7 +13285,7 @@
   },
   "Damarian Major": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+25% Total Damage"
   },
@@ -13773,7 +13779,7 @@
    "growth": "Diminishing",
    "item": "Deaths Storage Unit"
   },
-  "Decay surrounds (Bonus 1)": {
+  "Decay Surrounds (Bonus 1)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -13783,9 +13789,9 @@
     "per": 10
    },
    "growth": "Linear",
-   "item": "Decay surrounds"
+   "item": "Decay Surrounds"
   },
-  "Decay surrounds (Bonus 2)": {
+  "Decay Surrounds (Bonus 2)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -13796,9 +13802,9 @@
     "x2": 500
    },
    "growth": "Diminishing",
-   "item": "Decay surrounds"
+   "item": "Decay Surrounds"
   },
-  "Decay surrounds (Bonus 3)": {
+  "Decay Surrounds (Bonus 3)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -13809,9 +13815,9 @@
     "x2": 1000
    },
    "growth": "Diminishing",
-   "item": "Decay surrounds"
+   "item": "Decay Surrounds"
   },
-  "Decay surrounds (Bonus 4)": {
+  "Decay Surrounds (Bonus 4)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -13822,7 +13828,7 @@
     "x2": 1000
    },
    "growth": "Diminishing",
-   "item": "Decay surrounds"
+   "item": "Decay Surrounds"
   },
   "Decaying Crevasse Card": {
    "system": "Cards",
@@ -14659,7 +14665,7 @@
   },
   "Dice Roll": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. @ Price resets in ~"
   },
@@ -14866,7 +14872,7 @@
   },
   "Divividov": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+30% Divinity EXP"
   },
@@ -15187,7 +15193,7 @@
   },
   "Doubulon Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Arcanist Accuracy per POW 10 Brown Tachyons owned",
    "curve": {
@@ -15480,7 +15486,7 @@
   },
   "Drop Rate Crossfire": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "{% of your Drop Rate affects Prisma Bubble drop chance",
    "curve": {
@@ -15559,7 +15565,7 @@
   },
   "Druipi Major": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+12% Drop Rate"
   },
@@ -15825,14 +15831,14 @@
   },
   "Dwarfo Beardus (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Mining Efficency",
    "item": "Dwarfo Beardus"
   },
   "Dwarfo Beardus (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Multi-Ore Chance",
    "item": "Dwarfo Beardus"
@@ -15984,65 +15990,55 @@
    "text": "+17 LUK, +32 Weapon Power",
    "item": "Eclectic Ordeal"
   },
-  "Eclectic Ordeal I (Stats, DungWeaponPunchE1)": {
+  "Eclectic Ordeal I": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+32 Weapon Power",
-   "item": "Eclectic Ordeal I"
+   "text": "+32 Weapon Power"
   },
-  "Eclectic Ordeal I (Stats, DungWeaponPunchF1)": {
+  "Eclectic Ordeal II": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+42 Weapon Power",
-   "item": "Eclectic Ordeal I"
+   "text": "+34 Weapon Power"
   },
-  "Eclectic Ordeal II (Stats, DungWeaponPunchE2)": {
+  "Eclectic Ordeal III": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+34 Weapon Power",
-   "item": "Eclectic Ordeal II"
+   "text": "+36 Weapon Power"
   },
-  "Eclectic Ordeal II (Stats, DungWeaponPunchF2)": {
+  "Eclectic Ordeal IV": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+44 Weapon Power",
-   "item": "Eclectic Ordeal II"
+   "text": "+38 Weapon Power"
   },
-  "Eclectic Ordeal III (Stats, DungWeaponPunchE3)": {
+  "Eclectic Ordeal IX": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+36 Weapon Power",
-   "item": "Eclectic Ordeal III"
+   "text": "+48 Weapon Power"
   },
-  "Eclectic Ordeal III (Stats, DungWeaponPunchF3)": {
+  "Eclectic Ordeal V": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+46 Weapon Power",
-   "item": "Eclectic Ordeal III"
+   "text": "+40 Weapon Power"
   },
-  "Eclectic Ordeal IV (Stats, DungWeaponPunchE4)": {
+  "Eclectic Ordeal VI": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+38 Weapon Power",
-   "item": "Eclectic Ordeal IV"
+   "text": "+42 Weapon Power"
   },
-  "Eclectic Ordeal IV (Stats, DungWeaponPunchF4)": {
+  "Eclectic Ordeal VII": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+48 Weapon Power",
-   "item": "Eclectic Ordeal IV"
+   "text": "+44 Weapon Power"
   },
-  "Eclectic Ordeal V (Stats, DungWeaponPunchE5)": {
+  "Eclectic Ordeal VIII": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+40 Weapon Power",
-   "item": "Eclectic Ordeal V"
+   "text": "+46 Weapon Power"
   },
-  "Eclectic Ordeal V (Stats, DungWeaponPunchF5)": {
+  "Eclectic Ordeal X": {
    "system": "Items",
    "family": "Equipment",
-   "text": "+50 Weapon Power",
-   "item": "Eclectic Ordeal V"
+   "text": "+50 Weapon Power"
   },
   "Eclectic Sigils": {
    "system": "Research",
@@ -16930,7 +16926,7 @@
   },
   "EMULSION": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "{% chance to get 1M statues worth of Statue EXP when a Zenith Cluster is formed!",
    "curve": {
@@ -16992,7 +16988,7 @@
   },
   "Endless Reductions": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% cheaper Summoning upgrades per Endless Mode Victory",
    "curve": {
@@ -17910,7 +17906,7 @@
   },
   "Eternal Stream": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "}x higher Equinox Bar Fill Rate",
    "curve": {
@@ -18246,7 +18242,7 @@
   },
   "Experiential Triumph": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Every 100 Class LVs of your Royal Guardian over 1000 gives all outposts +{% Collection Rate. Total Bonus:+$%",
    "curve": {
@@ -18397,7 +18393,7 @@
   },
   "Fabarmi": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Farming EXP"
   },
@@ -18556,7 +18552,7 @@
   },
   "Farmer Joe": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Joe will tend to your Equinox Valley, giving +{% Equinox Bar Fill rate and spending full bars on the upgrade of your choice!",
    "curve": {
@@ -18708,7 +18704,7 @@
   },
   "Fast Frog": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+8 AGI"
   },
@@ -18794,7 +18790,7 @@
   },
   "Fastcasting": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% faster Attack Speed while in Arcanist Form",
    "curve": {
@@ -18835,21 +18831,21 @@
   },
   "Fatty Doodoo (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-3% Movement Speed",
    "item": "Fatty Doodoo"
   },
   "Fatty Doodoo (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Defence",
    "item": "Fatty Doodoo"
   },
   "Fatty Doodoo (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Total Damage",
    "item": "Fatty Doodoo"
@@ -19398,14 +19394,13 @@
    "icon": "item",
    "text": "3% Movement Speed"
   },
-  "Flap Flops (Stats, DungEquipmentShoes1)": {
+  "Flap Flops (Dungeon)": {
    "system": "Shoes",
    "family": "Equipment",
    "page": "Shoes",
-   "text": "+3 WIS",
-   "item": "Flap Flops"
+   "text": "+3 WIS"
   },
-  "Flap Flops (Stats, EquipmentShoes10)": {
+  "Flap Flops (Stats)": {
    "system": "Shoes",
    "family": "Equipment",
    "page": "Shoes",
@@ -19431,14 +19426,14 @@
   },
   "Flexo Bendo (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Movement Speed",
    "item": "Flexo Bendo"
   },
   "Flexo Bendo (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3 AGI",
    "item": "Flexo Bendo"
@@ -19898,7 +19893,7 @@
   },
   "Fractal Tesseract": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "}x higher bonuses from most Tesseract upgrades",
    "curve": {
@@ -20305,7 +20300,7 @@
   },
   "FULL CLEAR": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "+{% extra kills for Clearing Mobs in order to build new outposts!",
    "curve": {
@@ -20323,7 +20318,7 @@
   },
   "Fun Gifts": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Start each run with a new gift. You can choose from { different options!"
   },
@@ -20598,7 +20593,7 @@
   },
   "Gambit Grandmaster": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "}x higher total PTS in the Gambit Cavern",
    "curve": {
@@ -21510,7 +21505,7 @@
   },
   "Global Decree - OL": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Outpost LV (OL) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
    "curve": {
@@ -21522,7 +21517,7 @@
   },
   "Global Decree - PM": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Purified Map (PM) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
    "curve": {
@@ -21534,7 +21529,7 @@
   },
   "Global Decree - RG": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Resource Grade (RG) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
    "curve": {
@@ -22580,7 +22575,7 @@
   },
   "Good Meat": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Boosts Meat Slice production by +{%"
   },
@@ -22611,13 +22606,13 @@
   },
   "Gor Bowzor": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+12% Boss Damage"
   },
   "Gordonius Major": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Cooking SPD"
   },
@@ -22870,7 +22865,7 @@
   },
   "Great Guards": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Guard Unit now increases the connection range of their Outpost by +$px",
    "curve": {
@@ -22887,13 +22882,13 @@
   },
   "Great Meat": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Boosts Meat Slice production by +{%"
   },
   "Greater Education": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Unlock the 3rd upgrade options for all outposts across all worlds!",
    "curve": {
@@ -23153,7 +23148,7 @@
   },
   "Grim Reaper": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Mob Respawn rate"
   },
@@ -23260,7 +23255,7 @@
   },
   "Guard Profession": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Unlocks the Guard profession, who boost their Outpost's connection range! Swap professions via 'Upgrade Outposts' button.",
    "curve": {
@@ -23357,7 +23352,7 @@
    },
    "growth": "Linear"
   },
-  "Halloween Pumpkin": {
+  "Halloween Pumpkin (Premium Helmet)": {
    "system": "Premium Hats",
    "family": "Equipment",
    "page": "Premium Armor",
@@ -23417,7 +23412,7 @@
   },
   "Happi Boi": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. @ Your next pats come in ~"
   },
@@ -23745,7 +23740,7 @@
   },
   "Heracles the Mighty": {
    "system": "Royal Statues",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Guardian",
    "text": "}千 TOTAL DAMAGE",
    "curve": {
@@ -23894,14 +23889,14 @@
   },
   "Hipster Logger (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Chop Efficiency",
    "item": "Hipster Logger"
   },
   "Hipster Logger (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Multi-Log Chance",
    "item": "Hipster Logger"
@@ -24187,7 +24182,7 @@
   },
   "HYDRATION": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "+{% Resource Collection for all Outposts",
    "curve": {
@@ -24737,7 +24732,7 @@
   },
   "Intel Rank": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Intel Rank of an Outpost boosts the EXP gain of all its Ranks by +{%",
    "curve": {
@@ -24772,13 +24767,13 @@
   },
   "Intellostooge": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+50 WIS"
   },
   "INTERVENE": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "}x higher chance for Regal Intervention to trigger!",
    "curve": {
@@ -24816,7 +24811,7 @@
   },
   "Inviting a Plus One": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% chance for crystals to spawn +1 more Arcane Mob",
    "curve": {
@@ -24979,7 +24974,7 @@
   },
   "Jadaciussi": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Jade Gain"
   },
@@ -25419,7 +25414,7 @@
    "text": "%@Crit Damage",
    "picture": "Kachow Statue.png"
   },
-  "Kaleidoscope (72)": {
+  "Kaleidoscope (Kaleidoscopes, 72)": {
    "system": "Research",
    "family": "World 7",
    "page": "Research",
@@ -25432,7 +25427,7 @@
    "picture": "Kaleidoscope.png",
    "item": "Kaleidoscope"
   },
-  "Kaleidoscope (Kaleidoscope)": {
+  "Kaleidoscope (Kaleidoscopes, Kaleidoscope)": {
    "system": "Event Shop",
    "family": "Account",
    "page": "Event Shop",
@@ -25626,7 +25621,7 @@
   },
   "Killian Maximus": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% Multikill Per Tier"
   },
@@ -25772,7 +25767,7 @@
   },
   "Kingdom Expansion 2": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 2, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25784,7 +25779,7 @@
   },
   "Kingdom Expansion 3": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 3, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25796,7 +25791,7 @@
   },
   "Kingdom Expansion 4": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 4, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25808,7 +25803,7 @@
   },
   "Kingdom Expansion 5": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 5, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25820,7 +25815,7 @@
   },
   "Kingdom Expansion 6": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 6, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25832,7 +25827,7 @@
   },
   "Kingdom Expansion 7": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 7, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25844,7 +25839,7 @@
   },
   "Kingdom Expansion 8": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Allows you to expand the kingdom into World 8, allowing you to build Outposts and collect Resources!",
    "curve": {
@@ -25874,7 +25869,7 @@
   },
   "Kingsman Knights": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Knight Unit now gives $ EXP/hr toward their Outpost's Military Rank.",
    "curve": {
@@ -26803,7 +26798,7 @@
   },
   "Lightspeed Frog": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+50 AGI"
   },
@@ -26975,7 +26970,7 @@
   },
   "Loaded Dice": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!"
   },
@@ -27100,7 +27095,7 @@
   },
   "LONG RANGE": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "All Outposts get +{px longer connection range",
    "curve": {
@@ -27185,7 +27180,7 @@
   },
   "Lotto Larrinald": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+50 LUK"
   },
@@ -27226,6 +27221,20 @@
    "text": "+{ slot unlock to use right here in Jelly Operator",
    "fixed": 1.0,
    "picture": "JellyOp44.png"
+  },
+  "Lovely Balloon": {
+   "system": "Capes",
+   "family": "Equipment",
+   "page": "Capes",
+   "icon": "item",
+   "text": "250% Drop Rate"
+  },
+  "Lovely Balloon (Stats)": {
+   "system": "Capes",
+   "family": "Equipment",
+   "page": "Capes",
+   "text": "+20 Weapon Power",
+   "item": "Lovely Balloon"
   },
   "Lovely Day Nametag (Coins, EquipmentNametag16)": {
    "system": "Nametags",
@@ -27538,7 +27547,7 @@
   },
   "Lucky Larry": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+8 LUK"
   },
@@ -27564,7 +27573,7 @@
   },
   "Lukiris": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% LUK"
   },
@@ -28884,7 +28893,7 @@
   },
   "Massivon Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% cheaper upgrades per POW 10 Silver Tachyons owned",
    "curve": {
@@ -30013,13 +30022,6 @@
    "text": "+{ max Stamina for all characters in Spelunking!",
    "item": "Merit Shop"
   },
-  "Merit Shop (6:3)": {
-   "system": "Merit Shops",
-   "family": "Account",
-   "page": "Tasks",
-   "text": "+{ Research PTS. Save these PTS for an emergency only!",
-   "item": "Merit Shop"
-  },
   "Merit Shop (Class EXP)": {
    "system": "Merit Shops",
    "family": "Account",
@@ -30097,6 +30099,13 @@
    "text": "+0.5% Printer Sample Size per purchase. Make the Federal Reserve jealous!",
    "item": "Merit Shop"
   },
+  "Merit Shop (Research Points)": {
+   "system": "Merit Shops",
+   "family": "Account",
+   "page": "Tasks",
+   "text": "+{ Research PTS. Save these PTS for an emergency only!",
+   "item": "Merit Shop"
+  },
   "Merit Shop (Spelunking POW)": {
    "system": "Merit Shops",
    "family": "Account",
@@ -30127,7 +30136,7 @@
   },
   "Meritocracy (12)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies Feather and Fish production Rate by }x for your friends Orion and Poppy",
    "fixed": 9900.0,
@@ -30135,7 +30144,7 @@
   },
   "Meritocracy (14)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "All material costs for upgrading Stamp Max LV are }x lower",
    "fixed": 100.0,
@@ -30143,7 +30152,7 @@
   },
   "Meritocracy (17)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Stamina Regeneration Rate in Spelunking is }x faster",
    "fixed": 200.0,
@@ -30151,7 +30160,7 @@
   },
   "Meritocracy (19)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "When you claim 48hrs or less of AFK gains on a Masterclass, you get }x more AFK items",
    "fixed": 200.0,
@@ -30159,7 +30168,7 @@
   },
   "Meritocracy (20)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "All of your Vials give }x higher bonuses than normal",
    "fixed": 50.0,
@@ -30167,7 +30176,7 @@
   },
   "Meritocracy (21)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "All of your Sigils give }x higher bonuses than normal",
    "fixed": 40.0,
@@ -30175,7 +30184,7 @@
   },
   "Meritocracy (24)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Your Brain Coral gives }x more daily LVs for your Grind Time bubble",
    "fixed": 200.0,
@@ -30183,7 +30192,7 @@
   },
   "Meritocracy (3)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Kattlekruk gives }x more Bubble LVs than normal each day",
    "fixed": 200.0,
@@ -30191,7 +30200,7 @@
   },
   "Meritocracy (4)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies how many Shiny Critters you get from Trapping by }x",
    "fixed": 400.0,
@@ -30199,7 +30208,7 @@
   },
   "Meritocracy (7)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies your Monument Reward Multi by }x",
    "fixed": 200.0,
@@ -30207,7 +30216,7 @@
   },
   "Meritocracy (8)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies your total Palette Luck in Gaming by }x",
    "fixed": 200.0,
@@ -30215,7 +30224,7 @@
   },
   "Meritocracy (Bonus Ballot Multiplier)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "The Bonus Ballo... ugh, THAT guy... the Bonus Ballot's stuff is like }x more or whatever...",
    "fixed": 100.0,
@@ -30223,7 +30232,7 @@
   },
   "Meritocracy (Class EXP)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies Class EXP gain by }x",
    "fixed": 150.0,
@@ -30231,7 +30240,7 @@
   },
   "Meritocracy (Daily Ribbons)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "You get }x more Ribbons added to your Ribbon Shelf every day",
    "fixed": 100.0,
@@ -30239,7 +30248,7 @@
   },
   "Meritocracy (Damage)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies your Total Damage dealt to monsters by }x",
    "fixed": 200.0,
@@ -30247,7 +30256,7 @@
   },
   "Meritocracy (Gaming Bits)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies all Gaming Bits gained by }x",
    "fixed": 700.0,
@@ -30255,7 +30264,7 @@
   },
   "Meritocracy (Guaranteed Crystal Spawns)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "You're guaranteed }x more Crystal Mobs than normal to start each day",
    "fixed": 100.0,
@@ -30263,7 +30272,7 @@
   },
   "Meritocracy (Jade Coins, 23)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "All of your Slab give }x higher bonuses than normal",
    "fixed": 30.0,
@@ -30271,7 +30280,7 @@
   },
   "Meritocracy (Jade Coins, 6)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies all the Jade your ninja twins find by }x",
    "fixed": 900.0,
@@ -30279,7 +30288,7 @@
   },
   "Meritocracy (Skill EXP Multiplier)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "Multiplies Skill EXP gain by }x",
    "fixed": 125.0,
@@ -30287,7 +30296,7 @@
   },
   "Meritocracy (Tachyon Gain)": {
    "system": "Meritocracy",
-   "family": "World 6",
+   "family": "World 7",
    "page": "Meritocracy",
    "text": "All masterclasses find }x more Bones, Dust, and Tachyons",
    "fixed": 200.0,
@@ -30422,7 +30431,7 @@
   },
   "Mighty Militia": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Militia Unit now clears away $ Monsters/hr in Uncontrolled Maps.",
    "curve": {
@@ -30439,7 +30448,7 @@
   },
   "Military Rank": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Military Rank of an Outpost boosts its connection range by +{px",
    "curve": {
@@ -30553,7 +30562,7 @@
   },
   "Minerva the Resolute": {
    "system": "Royal Statues",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Guardian",
    "text": "}千 CLASS EXP",
    "curve": {
@@ -30601,7 +30610,7 @@
   },
   "Miniature Game": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+30% minigame reward"
   },
@@ -31143,7 +31152,7 @@
   },
   "More Dice": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Increase the number of Dice you roll by +{"
   },
@@ -31185,7 +31194,7 @@
   },
   "More Sides": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!"
   },
@@ -31274,14 +31283,14 @@
   },
   "Mount Eaterest (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% chance to not",
    "item": "Mount Eaterest"
   },
   "Mount Eaterest (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "consume food",
    "item": "Mount Eaterest"
@@ -31325,7 +31334,7 @@
   },
   "Move Units Tool": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Adds a new button to the World Map! When enabled, you can click and drag Movable Units to change which Outpost they're stationed at!",
    "curve": {
@@ -31386,21 +31395,21 @@
   },
   "Mr No Sleep (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-6% AFK Gain",
    "item": "Mr No Sleep"
   },
   "Mr No Sleep (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+30% Carry Cap",
    "item": "Mr No Sleep"
   },
   "Mr No Sleep (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-6% AFK Gain",
    "item": "Mr No Sleep"
@@ -31673,19 +31682,19 @@
   },
   "Murmollio": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Defence"
   },
   "Muscle Magnus": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+50 STR"
   },
   "Muscle Man": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+8 STR"
   },
@@ -31779,7 +31788,7 @@
   },
   "My Talents, and Mine Alone": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{ Talent PTS for the Arcane Cultist class only",
    "curve": {
@@ -31966,14 +31975,14 @@
   },
   "Ned Kelly (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+6% Defence",
    "item": "Ned Kelly"
   },
   "Ned Kelly (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2 Weapon Power",
    "item": "Ned Kelly"
@@ -32229,7 +32238,7 @@
    "text": "Every 24 hours, your 3 lowest level Alchemy Bubbles gets +1 Lv. This only applies to bubbles Lv 5 or higher, so it's more like 'your lowest level bubble that is at least level 5'. ALSO, it only works on the first 15 bubbles of each colour! @ Doesn't trigger on days that you don't login.",
    "picture": "No Bubble Left Behind Lab Bonus.png"
   },
-  "No escape (Bonus 1)": {
+  "No Escape (Bonus 1)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -32240,9 +32249,9 @@
     "x2": 400
    },
    "growth": "Diminishing",
-   "item": "No escape"
+   "item": "No Escape"
   },
-  "No escape (Bonus 2)": {
+  "No Escape (Bonus 2)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -32253,9 +32262,9 @@
     "x2": 600
    },
    "growth": "Diminishing",
-   "item": "No escape"
+   "item": "No Escape"
   },
-  "No escape (Bonus 3)": {
+  "No Escape (Bonus 3)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -32266,9 +32275,9 @@
     "x2": 1000
    },
    "growth": "Diminishing",
-   "item": "No escape"
+   "item": "No Escape"
   },
-  "No escape (Bonus 4)": {
+  "No Escape (Bonus 4)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -32279,7 +32288,7 @@
     "x2": 2000
    },
    "growth": "Diminishing",
-   "item": "No escape"
+   "item": "No Escape"
   },
   "No Krakens? ):": {
    "system": "Achievements",
@@ -32601,7 +32610,7 @@
   },
   "O.G. Signalais": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% OG Chance"
   },
@@ -33183,7 +33192,7 @@
   },
   "Orion Bonus (Class EXP)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{% Class XP",
    "curve": {
@@ -33195,7 +33204,7 @@
   },
   "Orion Bonus (Damage, 1)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{ Base DMG",
    "curve": {
@@ -33207,7 +33216,7 @@
   },
   "Orion Bonus (Damage, 2)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{% Total DMG",
    "curve": {
@@ -33219,7 +33228,7 @@
   },
   "Orion Bonus (Drop Rate)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{% Drop Rate",
    "curve": {
@@ -33231,7 +33240,7 @@
   },
   "Orion Bonus (Skill EXP)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{% Skill XP",
    "curve": {
@@ -33243,7 +33252,7 @@
   },
   "Orion Bonus (STR)": {
    "system": "Orion",
-   "family": "World 7",
+   "family": "World 1",
    "page": "Orion",
    "text": "+{ All Stat",
    "curve": {
@@ -33442,7 +33451,7 @@
   },
   "Pack Mule": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Carry Cap"
   },
@@ -33638,7 +33647,7 @@
   },
   "Parallel Golden Food": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "{% chance for Golden Food to drop with 2x Quantity",
    "curve": {
@@ -33650,7 +33659,7 @@
   },
   "Parallel Statues": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "{% chance for Statues to drop with 2x Quantity",
    "curve": {
@@ -33676,7 +33685,7 @@
   },
   "Parchment Doubleprint": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Whenever you pick up Parchments of Enchantment, there is a $% chance to get DOUBLE! So like, two of them!",
    "curve": {
@@ -33692,7 +33701,7 @@
   },
   "Parchment of Enchantment": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Verminous Rats now have a 1 in $ chance to drop Parchments of Enchantment, which are used to upgrade Royal Statues!",
    "curve": {
@@ -33704,7 +33713,7 @@
   },
   "Parchment Recycling": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "When using Parchments of Enchantment to upgrade Royal Statues, there is a $% chance they are not used up. Free Usage!",
    "curve": {
@@ -33720,7 +33729,7 @@
   },
   "Parchment Surplus": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Boosts the drop rate of Parchments of Enchantment by +{%",
    "curve": {
@@ -33732,7 +33741,7 @@
   },
   "PARCHMORE": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "+{% Parchment of Enchantment Drop Rate from Verminous Rats",
    "curve": {
@@ -33775,7 +33784,7 @@
   },
   "Passionate Priests": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Priest Unit now gives $ EXP/hr toward their Outpost's Purity Rank.",
    "curve": {
@@ -33951,7 +33960,7 @@
   },
   "Perfect Purification": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "All your Purified Maps now get a $x bonus to Collection Rate, instead of the standard 2x bonus.",
    "curve": {
@@ -33980,7 +33989,7 @@
   },
   "Perma Sale": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "All upgrades are $% cheaper"
   },
@@ -34132,14 +34141,14 @@
   },
   "Pie Seas (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Fishin Efficency",
    "item": "Pie Seas"
   },
   "Pie Seas (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Multi-Fish Odds",
    "item": "Pie Seas"
@@ -34251,7 +34260,7 @@
   },
   "Pinnacle of Prisma": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "Prisma Bubbles give $x higher bonuses instead of 2.00x",
    "curve": {
@@ -34297,7 +34306,7 @@
   },
   "Pirate Booty": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Drop Rate"
   },
@@ -34693,7 +34702,7 @@
   },
   "Plutus the Prosperous": {
    "system": "Royal Statues",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Guardian",
    "text": "}千 DROP RATE",
    "curve": {
@@ -34772,7 +34781,7 @@
   },
   "Pokaminni": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Card Drop"
   },
@@ -34921,7 +34930,7 @@
   },
   "Poppy Bonus (Coins)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% Cash",
    "curve": {
@@ -34933,7 +34942,7 @@
   },
   "Poppy Bonus (Damage)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% Total DMG",
    "curve": {
@@ -34945,7 +34954,7 @@
   },
   "Poppy Bonus (Defence)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{ Defence",
    "curve": {
@@ -34957,7 +34966,7 @@
   },
   "Poppy Bonus (Fighting AFK Gains)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% AFK Gains",
    "curve": {
@@ -34969,7 +34978,7 @@
   },
   "Poppy Bonus (Fishing Efficiency)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% Fish Efficiency",
    "curve": {
@@ -34981,7 +34990,7 @@
   },
   "Poppy Bonus (Fishing EXP)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% Fishing XP",
    "curve": {
@@ -34993,7 +35002,7 @@
   },
   "Poppy Bonus (Total Accuracy)": {
    "system": "Poppy",
-   "family": "World 7",
+   "family": "World 2",
    "page": "Poppy",
    "text": "+{% Accuracy",
    "curve": {
@@ -35150,7 +35159,7 @@
   },
   "Power Bowower": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+30% Mob DMG for"
   },
@@ -35578,14 +35587,14 @@
   },
   "Preys Bea (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Worship Efficiency",
    "item": "Preys Bea"
   },
   "Preys Bea (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Worship EXP",
    "item": "Preys Bea"
@@ -36339,19 +36348,17 @@
    "family": "Equipment",
    "text": "+13 Weapon Power"
   },
-  "Quartz Pendant (Stats, DungEquipmentPendant0)": {
+  "Quartz Pendant": {
    "system": "Pendants",
    "family": "Equipment",
    "page": "Pendants",
-   "text": "+5 LUK",
-   "item": "Quartz Pendant"
+   "text": "+2 STR, +2 AGI, +2 WIS, +5 LUK"
   },
-  "Quartz Pendant (Stats, EquipmentPendant13)": {
+  "Quartz Pendant (Dungeon)": {
    "system": "Pendants",
    "family": "Equipment",
    "page": "Pendants",
-   "text": "+2 STR, +2 AGI, +2 WIS, +5 LUK",
-   "item": "Quartz Pendant"
+   "text": "+5 LUK"
   },
   "Quenchie": {
    "system": "Pets",
@@ -36634,7 +36641,7 @@
   },
   "Rat Breeding Protocol I": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Verminous Rats, found in the cellar dungeon of the Royal Castle, respawn +{% faster.",
    "curve": {
@@ -36646,7 +36653,7 @@
   },
   "Rat Breeding Protocol II": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Boosts the respawn rate of Verminous Rats by a further +{%",
    "curve": {
@@ -36717,7 +36724,7 @@
   },
   "Real Love": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "All happiness gained for Bubba from all sources is now }x higher!"
   },
@@ -37185,7 +37192,7 @@
   },
   "Resource Grades": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Whenever an 'Empty' resource gets refilled, it gets +1 Grade! @ Each Grade means +50% Max Resources and +$% Collection Rate!",
    "curve": {
@@ -37197,7 +37204,7 @@
   },
   "Resource Replenish": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "All 'Empty' resources get refilled every day. @ Also, +{% Collection Rate for all Outposts.",
    "curve": {
@@ -37310,7 +37317,7 @@
   },
   "Ribbonic Guardian": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "There's a {% chance for each of the Ribbons you earn each day is +1 Tier higher!",
    "curve": {
@@ -37503,7 +37510,7 @@
   },
   "Ring Drops": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "Mobs can drop Arcanist Rings up to {% Quality",
    "curve": {
@@ -37546,7 +37553,7 @@
   },
   "Ripple in Spacetime": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Extra Tachyons",
    "curve": {
@@ -37644,14 +37651,14 @@
   },
   "Robinhood (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4% Accuracy",
    "item": "Robinhood"
   },
   "Robinhood (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Movement Speed",
    "item": "Robinhood"
@@ -37876,7 +37883,7 @@
   },
   "Royal Marble": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Mobs in maps with outposts have a 1 in $ chance to drop special Marble items, which are used to unlock the Royal Statues!",
    "curve": {
@@ -37888,7 +37895,7 @@
   },
   "Royal Reverence": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "All Royal Statues give }x higher bonuses!",
    "curve": {
@@ -37925,7 +37932,7 @@
   },
   "Royal Talent Points I": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "+{ Talent PTS for the Royal Guardian class.",
    "curve": {
@@ -37937,7 +37944,7 @@
   },
   "Royal Talent Points II": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "+{ Talent PTS for the Royal Guardian class.",
    "curve": {
@@ -37949,7 +37956,7 @@
   },
   "Royal Talent Points III": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "+{ Talent PTS for the Royal Guardian class.",
    "curve": {
@@ -37961,7 +37968,7 @@
   },
   "Royal Talent Points IV": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "+{ Talent PTS for the Royal Guardian class.",
    "curve": {
@@ -38164,7 +38171,7 @@
   },
   "S. Tealio": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+12% Ninja Twin"
   },
@@ -38659,7 +38666,7 @@
   },
   "Savage Strongholds": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "You can now modify { Outpost per World into Savage Strongholds! They remove $x more resources, but you don't keep any!",
    "curve": {
@@ -38701,7 +38708,7 @@
   },
   "Sawsaw Salala": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+25% Construct Exp"
   },
@@ -38859,7 +38866,7 @@
   },
   "Scienscion": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Lab EXP Gain"
   },
@@ -40445,14 +40452,14 @@
   },
   "Shoe Fly (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Catch Efficiency",
    "item": "Shoe Fly"
   },
   "Shoe Fly (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Multi-Bug Chance",
    "item": "Shoe Fly"
@@ -40646,7 +40653,7 @@
   },
   "Silly Snoozer": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Fight AFK Gain"
   },
@@ -40835,7 +40842,7 @@
   },
   "Singulon Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Arcanist Damage per POW 10 Purple Tachyon owned",
    "curve": {
@@ -40895,7 +40902,7 @@
   },
   "Sir Savvy": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% Skill EXP gain"
   },
@@ -40997,47 +41004,103 @@
    "picture": "Skill Ambidexterity.png",
    "item": "Skill Ambidexterity"
   },
-  "Skill Mastery: 1000": {
+  "Skill Mastery: 1000 (Amber Gain)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "1.50X ALL AMBER GAIN"
+   "text": "1.50X ALL AMBER GAIN",
+   "item": "Skill Mastery: 1000"
   },
-  "Skill Mastery: 150": {
+  "Skill Mastery: 1000 (Skill EXP)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "+25% SPELUNKING EXP"
+   "text": "+1 MAX ROLL FOR OBSERVATIONS",
+   "item": "Skill Mastery: 1000"
   },
-  "Skill Mastery: 200": {
+  "Skill Mastery: 150 (Research EXP)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "+30% SPELUNKING EFFICIENCY"
+   "text": "+10% RESEARCH EXP",
+   "item": "Skill Mastery: 150"
   },
-  "Skill Mastery: 300": {
+  "Skill Mastery: 150 (Spelunking EXP)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "ALL SPELUNKING CARDS ARE NOW PASSIVE"
+   "text": "+25% SPELUNKING EXP",
+   "item": "Skill Mastery: 150"
   },
-  "Skill Mastery: 400": {
+  "Skill Mastery: 200 (19:1)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "+15 MAX STAMINA FOR EVERYONE"
+   "text": "+1 MINIMUM ROLL FOR OBSERVATIONS",
+   "item": "Skill Mastery: 200"
   },
-  "Skill Mastery: 500": {
+  "Skill Mastery: 200 (Spelunking Efficiency)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "+3 DAILY PAGE READS"
+   "text": "+30% SPELUNKING EFFICIENCY",
+   "item": "Skill Mastery: 200"
   },
-  "Skill Mastery: 750": {
+  "Skill Mastery: 300 (18:2)": {
    "system": "Skill Mastery",
    "family": "World 4",
    "page": "Skill Mastery",
-   "text": "+10% STAMINA REGEN RATE"
+   "text": "ALL SPELUNKING CARDS ARE NOW PASSIVE",
+   "item": "Skill Mastery: 300"
+  },
+  "Skill Mastery: 300 (Research Points)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+1 RESEARCH PTS",
+   "item": "Skill Mastery: 300"
+  },
+  "Skill Mastery: 400 (18:3)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+15 MAX STAMINA FOR EVERYONE",
+   "item": "Skill Mastery: 400"
+  },
+  "Skill Mastery: 400 (Research EXP)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+15% RESEARCH EXP",
+   "item": "Skill Mastery: 400"
+  },
+  "Skill Mastery: 500 (18:4)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+3 DAILY PAGE READS",
+   "item": "Skill Mastery: 500"
+  },
+  "Skill Mastery: 500 (Research Points)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+1 RESEARCH PTS",
+   "item": "Skill Mastery: 500"
+  },
+  "Skill Mastery: 750 (18:5)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "+10% STAMINA REGEN RATE",
+   "item": "Skill Mastery: 750"
+  },
+  "Skill Mastery: 750 (Research EXP)": {
+   "system": "Skill Mastery",
+   "family": "World 4",
+   "page": "Skill Mastery",
+   "text": "1.10X RESEARCH EXP",
+   "item": "Skill Mastery: 750"
   },
   "Skill Mastery: Alchemy 1000": {
    "system": "Skill Mastery",
@@ -42566,7 +42629,7 @@
   },
   "Smart Stooge": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+8 WIS"
   },
@@ -42642,7 +42705,7 @@
   },
   "Smoker": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! @ Your smoker has been smoking for ~"
   },
@@ -42839,7 +42902,7 @@
   },
   "Sneekee E. X.": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Sneaking EXP"
   },
@@ -43002,7 +43065,7 @@
    "text": "+5 Defence, +2 Weapon Power",
    "item": "Snowflake Nametag"
   },
-  "Snowman": {
+  "Snowman (Premium Helmet)": {
    "system": "Premium Hats",
    "family": "Equipment",
    "page": "Premium Armor",
@@ -43143,7 +43206,7 @@
   },
   "Solo Militia Status": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Active kills now count towards clearing monsters to build outposts! @ Also, each kill has a {% chance to count as extra!",
    "curve": {
@@ -43334,7 +43397,7 @@
   },
   "Spare Coins": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer..."
   },
@@ -43587,7 +43650,7 @@
   },
   "Spheres of Gold": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% extra Gold Balls earned in the Arcade",
    "curve": {
@@ -44734,7 +44797,7 @@
   },
   "Statue Flair": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Unlock the Statue Flair system, letting you spend Marble to boost normal Statues over at the Statue Man in W1 Town!",
    "curve": {
@@ -45147,7 +45210,7 @@
   },
   "Strandissi": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% STR"
   },
@@ -45291,7 +45354,7 @@
   },
   "STRONK RANK": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "All kingdom units generate Rank EXP +{% faster",
    "curve": {
@@ -45676,7 +45739,7 @@
   },
   "Sumo Magno": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Summoning EXP"
   },
@@ -45778,7 +45841,7 @@
   },
   "Super Chart": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!"
   },
@@ -45820,7 +45883,7 @@
   },
   "Super Savagery": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Savage Strongholds remove }x more resources than before!",
    "curve": {
@@ -45843,7 +45906,7 @@
   },
   "Super Surveyors": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Surveyor Unit now gives $ EXP/hr toward their Outpost's Intel Rank.",
    "curve": {
@@ -45872,7 +45935,7 @@
   },
   "Super Talent Unban": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "You can now 'Make Super' your Royal Guardian talents.",
    "curve": {
@@ -45957,7 +46020,7 @@
   },
   "Support Camps": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "You can modify { Outposts per World into Support Camps. Connects to other outposts, givin' $",
    "curve": {
@@ -45996,7 +46059,7 @@
   },
   "Surveyor Profession": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Unlocks the Surveyor profession, who level up their Outpost's Intel Rank! Swap professions via 'Upgrade Outposts' button.",
    "curve": {
@@ -46383,7 +46446,7 @@
   },
   "TALENTED": {
    "system": "Orblet Market",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Orblet",
    "text": "+{ Talent Points for Royal Guardians",
    "curve": {
@@ -47308,7 +47371,7 @@
   },
   "Tenteyecle Nostalgia": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "Tenteyecle now works again, but only has a $% chance",
    "curve": {
@@ -47357,13 +47420,13 @@
   },
   "The Big Brain": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% Class EXP gain"
   },
   "The Big Comatose": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% Skill AFK Gain"
   },
@@ -47381,42 +47444,42 @@
   },
   "The Book Worm (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% Class EXP Gain",
    "item": "The Book Worm"
   },
   "The Book Worm (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3 WIS",
    "item": "The Book Worm"
   },
   "The Buff Guy (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% Total Damage",
    "item": "The Buff Guy"
   },
   "The Buff Guy (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3 STR",
    "item": "The Buff Guy"
   },
   "The Bulwark (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Total Damage",
    "item": "The Bulwark"
   },
   "The Bulwark (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-12% Movement Speed",
    "item": "The Bulwark"
@@ -47454,14 +47517,13 @@
    "icon": "item",
    "text": "1% Damage Multi"
   },
-  "The Crow Perch (Stats, DungEquipmentHats4)": {
+  "The Crow Perch (Dungeon)": {
    "system": "Helmets",
    "family": "Equipment",
    "page": "Helmets",
-   "text": "+1 STR, +3 Defence",
-   "item": "The Crow Perch"
+   "text": "+1 STR, +3 Defence"
   },
-  "The Crow Perch (Stats, EquipmentHats84)": {
+  "The Crow Perch (Stats)": {
    "system": "Premium Hats",
    "family": "Equipment",
    "page": "Premium Armor",
@@ -47514,14 +47576,14 @@
   },
   "The Fallen Titan (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% Boss Damage",
    "item": "The Fallen Titan"
   },
   "The Fallen Titan (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+4% Crit Chance",
    "item": "The Fallen Titan"
@@ -47539,7 +47601,7 @@
    "growth": "Diminishing",
    "picture": "The Family Guy.png"
   },
-  "The fear within (Bonus 1)": {
+  "The Fear Within (Bonus 1)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -47549,9 +47611,9 @@
     "per": 5
    },
    "growth": "Linear",
-   "item": "The fear within"
+   "item": "The Fear Within"
   },
-  "The fear within (Bonus 2)": {
+  "The Fear Within (Bonus 2)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -47562,9 +47624,9 @@
     "x2": 1000
    },
    "growth": "Diminishing",
-   "item": "The fear within"
+   "item": "The Fear Within"
   },
-  "The fear within (Bonus 3)": {
+  "The Fear Within (Bonus 3)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -47575,45 +47637,45 @@
     "x2": 2000
    },
    "growth": "Diminishing",
-   "item": "The fear within"
+   "item": "The Fear Within"
   },
   "The Fiesty": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+6% Total Damage"
   },
   "The Forsaken (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-80% Total HP",
    "item": "The Forsaken"
   },
   "The Forsaken (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-50% Defence",
    "item": "The Forsaken"
   },
   "The Forsaken (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+6% Fight AFK Gain",
    "item": "The Forsaken"
   },
   "The Fuzzy Dice (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3 Talent Points",
    "item": "The Fuzzy Dice"
   },
   "The Fuzzy Dice (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3 LUK",
    "item": "The Fuzzy Dice"
@@ -47692,35 +47754,35 @@
   },
   "The OG Skiller (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+5% Carry Cap",
    "item": "The OG Skiller"
   },
   "The OG Skiller (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+1% Skill AFK gain",
    "item": "The OG Skiller"
   },
   "The OG Skiller (Bonus 3)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+2% All Skill Prowess",
    "item": "The OG Skiller"
   },
   "The Overachiever (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+15% Total Damage",
    "item": "The Overachiever"
   },
   "The Overachiever (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "-7% Fight AFK Gain",
    "item": "The Overachiever"
@@ -47746,7 +47808,7 @@
   },
   "The Prisma Bubble is Real": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "While in Arcanist Form, 1 in $ mobs drop Prisma Bubbles",
    "curve": {
@@ -48028,7 +48090,7 @@
    "text": "+35 STR, +35 AGI, +35 WIS, +35 LUK, +100 Defence, +7 Weapon Power",
    "item": "Thin Veil of The Troll"
   },
-  "This is gospel (Bonus 1)": {
+  "This is Gospel (Bonus 1)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -48039,9 +48101,9 @@
     "x2": 500
    },
    "growth": "Diminishing",
-   "item": "This is gospel"
+   "item": "This is Gospel"
   },
-  "This is gospel (Bonus 2)": {
+  "This is Gospel (Bonus 2)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -48052,9 +48114,9 @@
     "x2": 600
    },
    "growth": "Diminishing",
-   "item": "This is gospel"
+   "item": "This is Gospel"
   },
-  "This is gospel (Bonus 3)": {
+  "This is Gospel (Bonus 3)": {
    "system": "Spelunking Lore",
    "family": "World 7",
    "page": "Spelunking",
@@ -48065,7 +48127,7 @@
     "x2": 1000
    },
    "growth": "Diminishing",
-   "item": "This is gospel"
+   "item": "This is Gospel"
   },
   "This, is, Summoning!": {
    "system": "Achievements",
@@ -48259,7 +48321,7 @@
   },
   "Tip-Top 'sources": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+$%",
    "curve": {
@@ -48947,7 +49009,7 @@
   },
   "Trader Profession": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Unlocks the Trader profession, who level up their Outpost's Trading Rank! Swap professions via 'Upgrade Outposts' button.",
    "curve": {
@@ -48959,7 +49021,7 @@
   },
   "Trading Rank": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Trading Rank of an Outpost gives +1 PTS for Upgrades.$",
    "curve": {
@@ -49009,14 +49071,14 @@
   },
   "Trapezoidburg (Bonus 1)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+20% Critters/Trap",
    "item": "Trapezoidburg"
   },
   "Trapezoidburg (Bonus 2)": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+10% Trap Efficiency",
    "item": "Trapezoidburg"
@@ -49178,7 +49240,7 @@
   },
   "Tremendous Traders": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Trader Unit now gives $ EXP/hr toward their Outpost's Trading Rank.",
    "curve": {
@@ -49735,7 +49797,7 @@
   },
   "Uber Gifts": {
    "system": "Bubba",
-   "family": "World 7",
+   "family": "World 3",
    "page": "Bubba",
    "text": "The passive bonus of your gifts is }x higher!"
   },
@@ -50077,7 +50139,7 @@
   },
   "Upgrade Outposts Tool": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Adds a new button to the World Map! When enabled, you can click on any Outpost and spend its PTS on upgrades!",
    "curve": {
@@ -50374,7 +50436,7 @@
   },
   "Verdon Hoarding": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "+{% Extra Tachyon per POW 10 Green Tachyons owned",
    "curve": {
@@ -50440,7 +50502,7 @@
   },
   "Vicar of the Emperor": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "All bonuses from defeating The Emperor are }x higher",
    "curve": {
@@ -50516,7 +50578,7 @@
   },
   "Villager Indoctrination": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "}x Villager EXP gain in World 5",
    "curve": {
@@ -51010,7 +51072,7 @@
   },
   "Wand Drops": {
    "system": "Tesseract",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Tesseract",
    "text": "Mobs can drop Arcanist Weapons up to {% Quality",
    "curve": {
@@ -51998,7 +52060,7 @@
   },
   "Wispommo": {
    "system": "Star Signs",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Star Signs",
    "text": "+3% WIS"
   },
@@ -52015,30 +52077,28 @@
    },
    "growth": "Linear"
   },
-  "Witch Hat (Choppin Efficiency)": {
+  "Witch Hat": {
    "system": "Helmets",
    "family": "Equipment",
    "page": "Helmets",
    "icon": "item",
-   "text": "10% Chop Efficiency",
-   "item": "Witch Hat"
+   "text": "10% Chop Efficiency"
   },
-  "Witch Hat (Class EXP)": {
+  "Witch Hat (Halloween 2026)": {
    "system": "Premium Hats",
    "family": "Equipment",
    "page": "Premium Armor",
    "icon": "item",
-   "text": "1% Class Exp Multi",
-   "item": "Witch Hat"
+   "text": "1% Class Exp Multi"
   },
-  "Witch Hat (Stats, EquipmentHats145)": {
+  "Witch Hat (Halloween 2026) (Stats)": {
    "system": "Premium Hats",
    "family": "Equipment",
    "page": "Premium Armor",
    "text": "+1 WIS",
-   "item": "Witch Hat"
+   "item": "Witch Hat (Halloween 2026)"
   },
-  "Witch Hat (Stats, EquipmentHats26)": {
+  "Witch Hat (Stats)": {
    "system": "Helmets",
    "family": "Equipment",
    "page": "Helmets",
@@ -52149,7 +52209,7 @@
   },
   "Wonderful Workers": {
    "system": "Royal Armory",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Armory",
    "text": "Each Worker Unit now gives +$% Collection Rate bonus to their outpost, instead of the standard +50% bonus.",
    "curve": {
@@ -53140,6 +53200,18 @@
    "growth": "Linear",
    "picture": "HoleFountainUpg0 0.png"
   },
+  "Yet Another Printer Multi": {
+   "system": "Legend Talents",
+   "family": "World 7",
+   "page": "Legend Talents",
+   "text": "+{% printer output every day for 20 days, resets when taking a new sample!",
+   "curve": {
+    "kind": "add",
+    "per": 5
+   },
+   "growth": "Linear",
+   "picture": "Legend Talent 18.png"
+  },
   "Yeti Walkers": {
    "system": "Shoes",
    "family": "Equipment",
@@ -53148,7 +53220,7 @@
   },
   "Ymir the Frostborne": {
    "system": "Royal Statues",
-   "family": "World 7",
+   "family": "World 6",
    "page": "Royal Guardian",
    "text": "}千 EXTRA KILLS",
    "curve": {
@@ -53404,7 +53476,7 @@
     "Thief Hood",
     "Sleek Coif (Stats)",
     "Conquistador Plume (Stats)",
-    "Witch Hat (Stats, EquipmentHats26)",
+    "Witch Hat (Stats)",
     "Adornment of the High Priest (Stats)",
     "Frozen Impaler",
     "Blood Screamer",
@@ -53494,7 +53566,7 @@
     "Prehistoric Pantaloons (Stats)",
     "Copper Boots",
     "Flip Flops (Stats)",
-    "Flap Flops (Stats, EquipmentShoes10)",
+    "Flap Flops (Stats)",
     "Floop Flops (Stats)",
     "Flux Flops (Stats)",
     "Iron Boots",
@@ -53531,7 +53603,7 @@
     "Little Wooden Katana",
     "Carrot Horror",
     "Tarantulight",
-    "Quartz Pendant (Stats, EquipmentPendant13)",
+    "Quartz Pendant",
     "Lucky Fish Head",
     "Strung Steamy (Stats)",
     "Cedar Pendant (Stats)",
@@ -53679,7 +53751,7 @@
     "Paper Bag (Stats)",
     "Parasite (Stats)",
     "Diamond Horns (Stats)",
-    "Halloween Pumpkin",
+    "Halloween Pumpkin (Premium Helmet)",
     "Pardoned Turkey (Stats)",
     "Hotdog Hero (Stats)",
     "Invisible Hat",
@@ -53688,7 +53760,7 @@
     "Dairy Dunk (Stats)",
     "The Classic (Stats)",
     "Green Beanie (Stats)",
-    "Snowman",
+    "Snowman (Premium Helmet)",
     "Giftmas Tree (Stats)",
     "Big Bunny (Stats)",
     "Fluffy Ramsy (Stats)",
@@ -54381,7 +54453,7 @@
       "Thief Hood",
       "Sleek Coif (Stats)",
       "Conquistador Plume (Stats)",
-      "Witch Hat (Stats, EquipmentHats26)",
+      "Witch Hat (Stats)",
       "Adornment of the High Priest (Stats)",
       "Frozen Impaler",
       "Blood Screamer",
@@ -54471,7 +54543,7 @@
       "Prehistoric Pantaloons (Stats)",
       "Copper Boots",
       "Flip Flops (Stats)",
-      "Flap Flops (Stats, EquipmentShoes10)",
+      "Flap Flops (Stats)",
       "Floop Flops (Stats)",
       "Flux Flops (Stats)",
       "Iron Boots",
@@ -54508,7 +54580,7 @@
       "Little Wooden Katana",
       "Carrot Horror",
       "Tarantulight",
-      "Quartz Pendant (Stats, EquipmentPendant13)",
+      "Quartz Pendant",
       "Lucky Fish Head",
       "Strung Steamy (Stats)",
       "Cedar Pendant (Stats)",
@@ -54656,7 +54728,7 @@
       "Paper Bag (Stats)",
       "Parasite (Stats)",
       "Diamond Horns (Stats)",
-      "Halloween Pumpkin",
+      "Halloween Pumpkin (Premium Helmet)",
       "Pardoned Turkey (Stats)",
       "Hotdog Hero (Stats)",
       "Invisible Hat",
@@ -54665,7 +54737,7 @@
       "Dairy Dunk (Stats)",
       "The Classic (Stats)",
       "Green Beanie (Stats)",
-      "Snowman",
+      "Snowman (Premium Helmet)",
       "Giftmas Tree (Stats)",
       "Big Bunny (Stats)",
       "Fluffy Ramsy (Stats)",
@@ -55150,6 +55222,7 @@
     "Skill Mastery: Farming 500",
     "Skill Mastery: Sneaking 500",
     "Skill Mastery: Summoning 500",
+    "Skill Mastery: 500 (Research Points)",
     "Motherlode Trickledown",
     "Chaotic Troll Card",
     "Molti",
@@ -55185,6 +55258,7 @@
     "%1",
     "%1",
     "cap",
+    "%2",
     "%2",
     "%2",
     "%2",
@@ -55259,6 +55333,7 @@
     "Skill Mastery: Farming 500",
     "Skill Mastery: Sneaking 500",
     "Skill Mastery: Summoning 500",
+    "Skill Mastery: 500 (Research Points)",
     "Motherlode Trickledown",
     "Chaotic Troll Card",
     "Molti",
@@ -55316,7 +55391,8 @@
       "Skill Mastery: Gaming 500",
       "Skill Mastery: Farming 500",
       "Skill Mastery: Sneaking 500",
-      "Skill Mastery: Summoning 500"
+      "Skill Mastery: Summoning 500",
+      "Skill Mastery: 500 (Research Points)"
      ]
     }
    ]
@@ -55353,12 +55429,12 @@
     "The Green Amber Clause of the Contract",
     "The Red Amber Fine Print of the Contract",
     "Overstim Meter",
-    "Skill Mastery: 1000",
+    "Skill Mastery: 1000 (Amber Gain)",
     "Grandiose Amber",
     "Amber on the Brain",
     "Amber-Track",
     "Tome Epilogue 5",
-    "Decay surrounds (Bonus 4)",
+    "Decay Surrounds (Bonus 4)",
     "Kelp Primeval (Bonus 2)",
     "Sunken Plunder (Bonus 2)",
     "Sap Surge",
@@ -55416,7 +55492,7 @@
     "The Green Amber Clause of the Contract",
     "The Red Amber Fine Print of the Contract",
     "Overstim Meter",
-    "Skill Mastery: 1000",
+    "Skill Mastery: 1000 (Amber Gain)",
     "Grandiose Amber",
     "Amber on the Brain",
     "Amber-Track",
@@ -57170,7 +57246,7 @@
     "Wisdom Monument (Choppin Efficiency)",
     "Smart Efficiency",
     "Stump Prop",
-    "Witch Hat (Choppin Efficiency)",
+    "Witch Hat",
     "Furled Robes",
     "Bleached Designer Wode Patch Pants",
     "Logger Heels",
@@ -57242,7 +57318,7 @@
     "Wisdom Monument (Choppin Efficiency)",
     "Smart Efficiency",
     "Stump Prop",
-    "Witch Hat (Choppin Efficiency)",
+    "Witch Hat",
     "Furled Robes",
     "Bleached Designer Wode Patch Pants",
     "Logger Heels",
@@ -57275,7 +57351,7 @@
      "label": "Items: % Chop Efficiency",
      "bonuses": [
       "Stump Prop",
-      "Witch Hat (Choppin Efficiency)",
+      "Witch Hat",
       "Furled Robes",
       "Bleached Designer Wode Patch Pants",
       "Logger Heels",
@@ -57476,7 +57552,7 @@
     "Time Traveler Top Hat (Class EXP)",
     "Blonde Hairpiece",
     "Sun Hat",
-    "Witch Hat (Class EXP)",
+    "Witch Hat (Halloween 2026)",
     "Warlock Hat (Class EXP)",
     "Lucky Charms",
     "Mark of Member",
@@ -57826,7 +57902,7 @@
     "Time Traveler Top Hat (Class EXP)",
     "Blonde Hairpiece",
     "Sun Hat",
-    "Witch Hat (Class EXP)",
+    "Witch Hat (Halloween 2026)",
     "Warlock Hat (Class EXP)",
     "Lucky Charms",
     "Arcane Crystal Bonus",
@@ -57885,7 +57961,7 @@
       "Time Traveler Top Hat (Class EXP)",
       "Blonde Hairpiece",
       "Sun Hat",
-      "Witch Hat (Class EXP)",
+      "Witch Hat (Halloween 2026)",
       "Warlock Hat (Class EXP)"
      ]
     },
@@ -58439,7 +58515,7 @@
     "%4",
     "%4",
     "%4",
-    "%",
+    "floor",
     "%",
     "%",
     "x",
@@ -58477,7 +58553,6 @@
     "Arcade Bonus (Compass Dust)",
     "North Winds Jewel",
     "Bold Teal",
-    "Skull Shop (Tachyon Gain)",
     "Turquoise Hardhat",
     "Paper Pint",
     "Pink Headband",
@@ -60083,6 +60158,7 @@
     "Magician Grub",
     "Crystal Cuttlefish Card",
     "Meritocracy (Damage)",
+    "Eclectoplasmaticism",
     "Arcane Cultist Family Bonus",
     "Santas Little Helper",
     "Wormhole Emperor",
@@ -60399,6 +60475,7 @@
     "x",
     "cap",
     "%",
+    "x",
     "%",
     "x",
     "x",
@@ -60669,6 +60746,7 @@
     "W6 is Donezo",
     "Crystal Cuttlefish Card",
     "Meritocracy (Damage)",
+    "Eclectoplasmaticism",
     "Arcane Cultist Family Bonus",
     "Santas Little Helper",
     "Wormhole Emperor",
@@ -61032,7 +61110,7 @@
     "Crown of the Gods (Stats)",
     "Emperor Kabuto (Stats)",
     "Prehistoric Battlehair (Stats)",
-    "The Crow Perch (Stats, EquipmentHats84)",
+    "The Crow Perch (Stats)",
     "Birthday Hat (Stats)",
     "Farmer Brimer",
     "Bored Beanie",
@@ -61059,7 +61137,7 @@
     "Sleek Coif (Stats)",
     "Conquistador Plume (Stats)",
     "Top Hat",
-    "Witch Hat (Stats, EquipmentHats26)",
+    "Witch Hat (Stats)",
     "Adornment of the High Priest (Stats)",
     "Orange Tee",
     "MCR Tshirt",
@@ -61254,7 +61332,7 @@
     "Grassy Brim",
     "Winter Brim",
     "Maize Brim",
-    "The Crow Perch (Stats, DungEquipmentHats4)",
+    "The Crow Perch (Dungeon)",
     "White Tee",
     "Green Shirt",
     "Blue Stripe Tee",
@@ -61883,7 +61961,7 @@
       "Crown of the Gods (Stats)",
       "Emperor Kabuto (Stats)",
       "Prehistoric Battlehair (Stats)",
-      "The Crow Perch (Stats, EquipmentHats84)",
+      "The Crow Perch (Stats)",
       "Birthday Hat (Stats)",
       "Farmer Brimer",
       "Bored Beanie",
@@ -61910,7 +61988,7 @@
       "Sleek Coif (Stats)",
       "Conquistador Plume (Stats)",
       "Top Hat",
-      "Witch Hat (Stats, EquipmentHats26)",
+      "Witch Hat (Stats)",
       "Adornment of the High Priest (Stats)",
       "Orange Tee",
       "MCR Tshirt",
@@ -62105,7 +62183,7 @@
       "Grassy Brim",
       "Winter Brim",
       "Maize Brim",
-      "The Crow Perch (Stats, DungEquipmentHats4)",
+      "The Crow Perch (Dungeon)",
       "White Tee",
       "Green Shirt",
       "Blue Stripe Tee",
@@ -62396,6 +62474,7 @@
     "Strung Steamy",
     "Molten Cloak",
     "Gilded Emperor Wings (Drop Rate)",
+    "Lovely Balloon",
     "Hyper Obol of Lucky Rolls",
     "Hyper Obol of Rare Drops",
     "Silver Obol of Double Sixes",
@@ -62642,6 +62721,7 @@
     "%1",
     "%1",
     "%1",
+    "%1",
     "%1 x",
     "%1",
     "x",
@@ -62747,6 +62827,7 @@
       "Strung Steamy",
       "Molten Cloak",
       "Gilded Emperor Wings (Drop Rate)",
+      "Lovely Balloon",
       "Hyper Obol of Lucky Rolls",
       "Hyper Obol of Rare Drops",
       "Silver Obol of Double Sixes",
@@ -65170,6 +65251,18 @@
     "Super Slab"
    ]
   },
+  "Kaleidoscopes": {
+   "rule": "ResearchStuff.KaleidoscopeOwned",
+   "bonuses": [
+    "Kaleidoscope (Kaleidoscopes, 72)",
+    "Kaleidoscope (Kaleidoscopes, Kaleidoscope)"
+   ],
+   "includes": [],
+   "stacks": [
+    "+",
+    "+"
+   ]
+  },
   "Kill Per Kill": {
    "rule": "ArbitraryCode.KillPerKill",
    "bonuses": [
@@ -65362,7 +65455,7 @@
     {
      "id": "maps 50-100",
      "kind": "maps",
-     "label": "World 2",
+     "label": "Yum-Yum Desert",
      "replaces": false,
      "bonuses": [
       "Dune Killer Ring"
@@ -65372,7 +65465,7 @@
     {
      "id": "maps 100-150",
      "kind": "maps",
-     "label": "World 3",
+     "label": "Frostbite Tundra",
      "replaces": false,
      "bonuses": [
       "Tundra Killer Ring"
@@ -65382,7 +65475,7 @@
     {
      "id": "maps 150-200",
      "kind": "maps",
-     "label": "World 4",
+     "label": "Hyperion Nebula",
      "replaces": false,
      "bonuses": [
       "Nebula Killer Ring"
@@ -65392,7 +65485,7 @@
     {
      "id": "maps 200-250",
      "kind": "maps",
-     "label": "World 5",
+     "label": "Smolderin' Plateau",
      "replaces": false,
      "bonuses": [
       "Magma Killer Ring"
@@ -65402,7 +65495,7 @@
     {
      "id": "maps 250-300",
      "kind": "maps",
-     "label": "World 6",
+     "label": "Spirited Valley",
      "replaces": false,
      "bonuses": [
       "Spirit Killer Ring",
@@ -65413,7 +65506,7 @@
     {
      "id": "maps 300-350",
      "kind": "maps",
-     "label": "World 7",
+     "label": "Shimmerfin Deep",
      "replaces": false,
      "bonuses": [
       "Advice on Murder One",
@@ -65627,7 +65720,7 @@
     "Emperor Zubon (Stats)",
     "Prehistoric Pantaloons (Stats)",
     "Copper Boots",
-    "Flap Flops (Stats, EquipmentShoes10)",
+    "Flap Flops (Stats)",
     "Floop Flops (Stats)",
     "Flux Flops (Stats)",
     "Gold Boots",
@@ -65658,7 +65751,7 @@
     "Legends Icey (Stats)",
     "Carrot Horror",
     "Tarantulight",
-    "Quartz Pendant (Stats, EquipmentPendant13)",
+    "Quartz Pendant",
     "Lucky Fish Head",
     "Strung Steamy (Stats)",
     "Cedar Pendant (Stats)",
@@ -65723,7 +65816,7 @@
     "Marbiglass Hatchet (Stats)",
     "Annihilator of the Yggdrasil (Stats)",
     "Gold Fishing Rod",
-    "Quartz Pendant (Stats, DungEquipmentPendant0)",
+    "Quartz Pendant (Dungeon)",
     "Shruck Stone Pendant",
     "Skydive Pendant",
     "Maegatia Pendant",
@@ -65776,7 +65869,7 @@
     "Paper Bag (Stats)",
     "Parasite (Stats)",
     "Diamond Horns (Stats)",
-    "Halloween Pumpkin",
+    "Halloween Pumpkin (Premium Helmet)",
     "Pardoned Turkey (Stats)",
     "Hotdog Hero (Stats)",
     "Invisible Hat",
@@ -65785,7 +65878,7 @@
     "Dairy Dunk (Stats)",
     "The Classic (Stats)",
     "Green Beanie (Stats)",
-    "Snowman",
+    "Snowman (Premium Helmet)",
     "Giftmas Tree (Stats)",
     "Big Bunny (Stats)",
     "Fluffy Ramsy (Stats)",
@@ -66382,7 +66475,7 @@
       "Emperor Zubon (Stats)",
       "Prehistoric Pantaloons (Stats)",
       "Copper Boots",
-      "Flap Flops (Stats, EquipmentShoes10)",
+      "Flap Flops (Stats)",
       "Floop Flops (Stats)",
       "Flux Flops (Stats)",
       "Gold Boots",
@@ -66413,7 +66506,7 @@
       "Legends Icey (Stats)",
       "Carrot Horror",
       "Tarantulight",
-      "Quartz Pendant (Stats, EquipmentPendant13)",
+      "Quartz Pendant",
       "Lucky Fish Head",
       "Strung Steamy (Stats)",
       "Cedar Pendant (Stats)",
@@ -66478,7 +66571,7 @@
       "Marbiglass Hatchet (Stats)",
       "Annihilator of the Yggdrasil (Stats)",
       "Gold Fishing Rod",
-      "Quartz Pendant (Stats, DungEquipmentPendant0)",
+      "Quartz Pendant (Dungeon)",
       "Shruck Stone Pendant",
       "Skydive Pendant",
       "Maegatia Pendant",
@@ -66531,7 +66624,7 @@
       "Paper Bag (Stats)",
       "Parasite (Stats)",
       "Diamond Horns (Stats)",
-      "Halloween Pumpkin",
+      "Halloween Pumpkin (Premium Helmet)",
       "Pardoned Turkey (Stats)",
       "Hotdog Hero (Stats)",
       "Invisible Hat",
@@ -66540,7 +66633,7 @@
       "Dairy Dunk (Stats)",
       "The Classic (Stats)",
       "Green Beanie (Stats)",
-      "Snowman",
+      "Snowman (Premium Helmet)",
       "Giftmas Tree (Stats)",
       "Big Bunny (Stats)",
       "Fluffy Ramsy (Stats)",
@@ -67308,6 +67401,56 @@
     "Bigger Better Beans",
     "Largumes I",
     "Largumes Ii"
+   ]
+  },
+  "Magnifiers": {
+   "rule": "ResearchStuff.MagnifiersOwned",
+   "bonuses": [
+    "Yarnhead",
+    "Maizehead",
+    "Brainhead",
+    "Magnifying Glass",
+    "Rift Stalker",
+    "Cucumber Maki"
+   ],
+   "includes": [
+    "Kaleidoscopes",
+    "Optical Monocles"
+   ],
+   "stacks": [
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap"
+   ]
+  },
+  "Marble Drop Rate": {
+   "rule": "RoyalG.MarbleDrop",
+   "bonuses": [
+    "Aesthetic Politics",
+    "Royal Marble",
+    "Octolingo",
+    "Arcade Bonus (Marble Drop Rate)",
+    "Imperial Ogre",
+    "Legion Commander Bicorne"
+   ],
+   "includes": [],
+   "stacks": [
+    "floor",
+    "%1",
+    "%1",
+    "%1",
+    "%1",
+    "%1"
+   ],
+   "percent": [
+    "Royal Marble",
+    "Octolingo",
+    "Arcade Bonus (Marble Drop Rate)",
+    "Imperial Ogre",
+    "Legion Commander Bicorne"
    ]
   },
   "Max Book Level": {
@@ -68778,6 +68921,28 @@
     }
    ]
   },
+  "Optical Monocles": {
+   "rule": "ResearchStuff.OpticalMonocleOwned",
+   "bonuses": [
+    "Optical Monocle"
+   ],
+   "includes": [],
+   "stacks": [
+    "+"
+   ]
+  },
+  "Organic Labels": {
+   "rule": "MenagerieStuff.OrganicLabelOwned",
+   "bonuses": [
+    "Menagerie Boost 7",
+    "Organic Label"
+   ],
+   "includes": [],
+   "stacks": [
+    "+",
+    "+"
+   ]
+  },
   "Overgrowth Chance": {
    "rule": "FarmingStuffs.NextOGchance",
    "bonuses": [
@@ -68844,6 +69009,30 @@
     "Farmtastic Boost",
     "Farmtastic Megaboost",
     "Farmtastic Superboost"
+   ]
+  },
+  "Parchment Drop Rate": {
+   "rule": "RoyalG.ParchmentDrop",
+   "bonuses": [
+    "Parchment of Enchantment",
+    "Parchment Surplus",
+    "PARCHMORE",
+    "Imperial Ogre",
+    "Arcade Ticket"
+   ],
+   "includes": [],
+   "stacks": [
+    "gate",
+    "%1",
+    "%1",
+    "%1",
+    "%1"
+   ],
+   "percent": [
+    "Parchment Surplus",
+    "PARCHMORE",
+    "Imperial Ogre",
+    "Arcade Ticket"
    ]
   },
   "Percentage All Stats": {
@@ -68975,11 +69164,13 @@
     "Skill Mastery: Farming 750",
     "Skill Mastery: Sneaking 750",
     "Skill Mastery: Summoning 750",
+    "Skill Mastery: 750 (Research EXP)",
     "Lolly Flower",
     "Bonus Ballot (Printer Output)",
     "Supreme Wiring",
     "Biggole Mole",
-    "Moon of Print"
+    "Moon of Print",
+    "Yet Another Printer Multi"
    ],
    "includes": [],
    "stacks": [
@@ -69004,7 +69195,9 @@
     "%1",
     "%1",
     "%1",
+    "%1",
     "%",
+    "x",
     "x",
     "x",
     "x"
@@ -69030,11 +69223,13 @@
     "Skill Mastery: Farming 750",
     "Skill Mastery: Sneaking 750",
     "Skill Mastery: Summoning 750",
+    "Skill Mastery: 750 (Research EXP)",
     "Lolly Flower",
     "Bonus Ballot (Printer Output)",
     "Supreme Wiring",
     "Biggole Mole",
-    "Moon of Print"
+    "Moon of Print",
+    "Yet Another Printer Multi"
    ],
    "groups": [
     {
@@ -69057,7 +69252,8 @@
       "Skill Mastery: Gaming 750",
       "Skill Mastery: Farming 750",
       "Skill Mastery: Sneaking 750",
-      "Skill Mastery: Summoning 750"
+      "Skill Mastery: Summoning 750",
+      "Skill Mastery: 750 (Research EXP)"
      ]
     }
    ]
@@ -69258,8 +69454,11 @@
     "Paper Hardhat",
     "Arena Bonus (Research EXP, 18)",
     "Arena Bonus (Research EXP, 24)",
+    "Skill Mastery: 150 (Research EXP)",
+    "Skill Mastery: 400 (Research EXP)",
     "Takin' Notes",
     "Spooky Scary Nametag (Research EXP, EquipmentNametag44)",
+    "Skill Mastery: 750 (Research EXP)",
     "Clamworks 9",
     "Nonstop Studies",
     "Arcade Bonus (Research EXP)",
@@ -69310,6 +69509,9 @@
     "%1",
     "%1",
     "%1",
+    "%1",
+    "%1",
+    "%",
     "%",
     "%",
     "x",
@@ -69361,8 +69563,11 @@
     "Paper Hardhat",
     "Arena Bonus (Research EXP, 18)",
     "Arena Bonus (Research EXP, 24)",
+    "Skill Mastery: 150 (Research EXP)",
+    "Skill Mastery: 400 (Research EXP)",
     "Takin' Notes",
     "Spooky Scary Nametag (Research EXP, EquipmentNametag44)",
+    "Skill Mastery: 750 (Research EXP)",
     "Arcade Bonus (Research EXP)",
     "Fish Eggs",
     "Researchy",
@@ -69382,6 +69587,36 @@
     "Super Slab",
     "Mantaray",
     "Better Button"
+   ]
+  },
+  "Research Points": {
+   "rule": "ResearchStuff.Grid_PTSearned",
+   "bonuses": [
+    "Rift Stalker",
+    "Sashimi",
+    "Beef Tobo Nigiri",
+    "Merit Shop (Research Points)",
+    "Vertebrae",
+    "Barbed Ball",
+    "Alpha Omega Pack",
+    "Graduate Thesis",
+    "Skill Mastery: 300 (Research Points)",
+    "Skill Mastery: 500 (Research Points)",
+    "Pts Every Ten"
+   ],
+   "includes": [],
+   "stacks": [
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "x"
    ]
   },
   "Ribbon Bonus Ranks": {
@@ -69681,7 +69916,7 @@
     "Emperor Zubon (Stats)",
     "Prehistoric Pantaloons (Stats)",
     "Copper Boots",
-    "Flap Flops (Stats, EquipmentShoes10)",
+    "Flap Flops (Stats)",
     "Floop Flops (Stats)",
     "Flux Flops (Stats)",
     "Iron Boots",
@@ -69718,7 +69953,7 @@
     "Legends Icey (Stats)",
     "Little Wooden Katana",
     "Tarantulight",
-    "Quartz Pendant (Stats, EquipmentPendant13)",
+    "Quartz Pendant",
     "Lucky Fish Head",
     "Strung Steamy (Stats)",
     "Cedar Pendant (Stats)",
@@ -69831,7 +70066,7 @@
     "Grassy Brim",
     "Winter Brim",
     "Maize Brim",
-    "The Crow Perch (Stats, DungEquipmentHats4)",
+    "The Crow Perch (Dungeon)",
     "Boring Jeans",
     "Camo Jeans",
     "Sandblasted Jeans",
@@ -69881,7 +70116,7 @@
     "Paper Bag (Stats)",
     "Parasite (Stats)",
     "Diamond Horns (Stats)",
-    "Halloween Pumpkin",
+    "Halloween Pumpkin (Premium Helmet)",
     "Pardoned Turkey (Stats)",
     "Hotdog Hero (Stats)",
     "Invisible Hat",
@@ -69890,7 +70125,7 @@
     "Dairy Dunk (Stats)",
     "The Classic (Stats)",
     "Green Beanie (Stats)",
-    "Snowman",
+    "Snowman (Premium Helmet)",
     "Giftmas Tree (Stats)",
     "Big Bunny (Stats)",
     "Fluffy Ramsy (Stats)",
@@ -70678,7 +70913,7 @@
       "Emperor Zubon (Stats)",
       "Prehistoric Pantaloons (Stats)",
       "Copper Boots",
-      "Flap Flops (Stats, EquipmentShoes10)",
+      "Flap Flops (Stats)",
       "Floop Flops (Stats)",
       "Flux Flops (Stats)",
       "Iron Boots",
@@ -70715,7 +70950,7 @@
       "Legends Icey (Stats)",
       "Little Wooden Katana",
       "Tarantulight",
-      "Quartz Pendant (Stats, EquipmentPendant13)",
+      "Quartz Pendant",
       "Lucky Fish Head",
       "Strung Steamy (Stats)",
       "Cedar Pendant (Stats)",
@@ -70828,7 +71063,7 @@
       "Grassy Brim",
       "Winter Brim",
       "Maize Brim",
-      "The Crow Perch (Stats, DungEquipmentHats4)",
+      "The Crow Perch (Dungeon)",
       "Boring Jeans",
       "Camo Jeans",
       "Sandblasted Jeans",
@@ -70878,7 +71113,7 @@
       "Paper Bag (Stats)",
       "Parasite (Stats)",
       "Diamond Horns (Stats)",
-      "Halloween Pumpkin",
+      "Halloween Pumpkin (Premium Helmet)",
       "Pardoned Turkey (Stats)",
       "Hotdog Hero (Stats)",
       "Invisible Hat",
@@ -70887,7 +71122,7 @@
       "Dairy Dunk (Stats)",
       "The Classic (Stats)",
       "Green Beanie (Stats)",
-      "Snowman",
+      "Snowman (Premium Helmet)",
       "Giftmas Tree (Stats)",
       "Big Bunny (Stats)",
       "Fluffy Ramsy (Stats)",
@@ -71311,6 +71546,7 @@
     "Skill Mastery: Farming 400",
     "Skill Mastery: Sneaking 400",
     "Skill Mastery: Summoning 400",
+    "Skill Mastery: 400 (Research EXP)",
     "Skill Mastery: Mining 1000",
     "Skill Mastery: Smithing 1000",
     "Skill Mastery: Chopping 1000",
@@ -71329,6 +71565,7 @@
     "Skill Mastery: Farming 1000",
     "Skill Mastery: Sneaking 1000",
     "Skill Mastery: Summoning 1000",
+    "Skill Mastery: 1000 (Skill EXP)",
     "Shiny Crabcake",
     "Shiny Thermister",
     "Shiny Clammie",
@@ -71352,6 +71589,8 @@
     "LUK"
    ],
    "stacks": [
+    "+",
+    "+",
     "+",
     "+",
     "+",
@@ -71473,7 +71712,8 @@
       "Skill Mastery: Gaming 400",
       "Skill Mastery: Farming 400",
       "Skill Mastery: Sneaking 400",
-      "Skill Mastery: Summoning 400"
+      "Skill Mastery: Summoning 400",
+      "Skill Mastery: 400 (Research EXP)"
      ]
     },
     {
@@ -71496,7 +71736,8 @@
       "Skill Mastery: Gaming 1000",
       "Skill Mastery: Farming 1000",
       "Skill Mastery: Sneaking 1000",
-      "Skill Mastery: Summoning 1000"
+      "Skill Mastery: Summoning 1000",
+      "Skill Mastery: 1000 (Skill EXP)"
      ]
     },
     {
@@ -71958,16 +72199,16 @@
    "rule": "Spelunk.SpelunkingExpMulti",
    "bonuses": [
     "Gambit Bonus (Spelunking EXP)",
-    "Skill Mastery: 150",
+    "Skill Mastery: 150 (Spelunking EXP)",
     "Studious Spore",
     "Fearful Tunnel Card",
     "One Way Opening Card",
     "Kelp Forest Card",
     "Burned Tunnel Card",
     "Noble Clam Card",
-    "Decay surrounds (Bonus 2)",
+    "Decay Surrounds (Bonus 2)",
     "Burning Crusade (Bonus 1)",
-    "No escape (Bonus 2)",
+    "No Escape (Bonus 2)",
     "Arcade Bonus (Spelunking EXP)",
     "Stamina Trackometer",
     "Skull Shop (Research EXP)",
@@ -72007,16 +72248,16 @@
     "cap"
    ],
    "percent": [
-    "Skill Mastery: 150",
+    "Skill Mastery: 150 (Spelunking EXP)",
     "Studious Spore",
     "Fearful Tunnel Card",
     "One Way Opening Card",
     "Kelp Forest Card",
     "Burned Tunnel Card",
     "Noble Clam Card",
-    "Decay surrounds (Bonus 2)",
+    "Decay Surrounds (Bonus 2)",
     "Burning Crusade (Bonus 1)",
-    "No escape (Bonus 2)",
+    "No Escape (Bonus 2)",
     "Arcade Bonus (Spelunking EXP)",
     "Stamina Trackometer",
     "Grandiose EXP",
@@ -72041,11 +72282,11 @@
   "Spelunking Efficiency": {
    "rule": "Spelunk.SpelunkingEfficiency",
    "bonuses": [
-    "The fear within (Bonus 1)",
-    "Decay surrounds (Bonus 1)",
-    "Skill Mastery: 200",
+    "The Fear Within (Bonus 1)",
+    "Decay Surrounds (Bonus 1)",
+    "Skill Mastery: 200 (Spelunking Efficiency)",
     "Manic Efficiency",
-    "The fear within (Bonus 2)",
+    "The Fear Within (Bonus 2)",
     "Pit O' Pages (Bonus 1)",
     "Little Rock Stamp",
     "Decaying Crevasse Card",
@@ -72070,9 +72311,9 @@
     "%2"
    ],
    "percent": [
-    "Skill Mastery: 200",
+    "Skill Mastery: 200 (Spelunking Efficiency)",
     "Manic Efficiency",
-    "The fear within (Bonus 2)",
+    "The Fear Within (Bonus 2)",
     "Little Rock Stamp",
     "Decaying Crevasse Card",
     "Equinox Broadbass Card",
@@ -72102,7 +72343,7 @@
     "Wiltrose",
     "Merit Shop (Spelunking POW)",
     "Super Auto Mode",
-    "Decay surrounds (Bonus 3)",
+    "Decay Surrounds (Bonus 3)",
     "Kelp Primeval (Bonus 1)",
     "Sunken Plunder (Bonus 3)",
     "Burning Crusade (Bonus 3)",
@@ -72222,7 +72463,7 @@
     "Diamond Honker Chain",
     "Emerald Navette",
     "Sippy Seaweed",
-    "The fear within (Bonus 3)",
+    "The Fear Within (Bonus 3)",
     "Pit O' Pages (Bonus 2)"
    ],
    "includes": [],
@@ -72239,7 +72480,7 @@
     "Diamond Honker Chain",
     "Emerald Navette",
     "Sippy Seaweed",
-    "The fear within (Bonus 3)",
+    "The Fear Within (Bonus 3)",
     "Pit O' Pages (Bonus 2)"
    ]
   },
@@ -72633,7 +72874,7 @@
     "%",
     "%",
     "floor",
-    "%",
+    "floor",
     "%",
     "%",
     "x",
@@ -72662,7 +72903,6 @@
     "Meritocracy (Tachyon Gain)",
     "Tome Epilogue 7",
     "Mystery Fizz",
-    "Skull Shop (Tachyon Gain)",
     "Turquoise Hardhat",
     "Paper Pint",
     "Pink Headband",
@@ -73535,7 +73775,7 @@
     "Viking Cap (Stats)",
     "Murmillo Helm (Stats)",
     "Top Hat",
-    "Witch Hat (Stats, EquipmentHats26)",
+    "Witch Hat (Stats)",
     "Adornment of the High Priest (Stats)",
     "Wooden Spear (Stats, TestObj1)",
     "Steel Axe",
@@ -73644,7 +73884,7 @@
     "Legends Icey (Stats)",
     "Carrot Horror",
     "Tarantulight",
-    "Quartz Pendant (Stats, EquipmentPendant13)",
+    "Quartz Pendant",
     "Fuscismatia",
     "Lucky Fish Head",
     "Chaotic Amarok Pendant (Stats)",
@@ -73727,7 +73967,7 @@
     "Purple Diagonal Striped Shirt",
     "Solar Shirt",
     "Dull Flops",
-    "Flap Flops (Stats, DungEquipmentShoes1)",
+    "Flap Flops (Dungeon)",
     "Floop Floops",
     "Fluppo Wuppos",
     "Flipper Snapper Slipper Floppers",
@@ -73772,7 +74012,7 @@
     "Paper Bag (Stats)",
     "Parasite (Stats)",
     "Diamond Horns (Stats)",
-    "Halloween Pumpkin",
+    "Halloween Pumpkin (Premium Helmet)",
     "Pardoned Turkey (Stats)",
     "Hotdog Hero (Stats)",
     "Invisible Hat",
@@ -73781,7 +74021,7 @@
     "Dairy Dunk (Stats)",
     "The Classic (Stats)",
     "Green Beanie (Stats)",
-    "Snowman",
+    "Snowman (Premium Helmet)",
     "Giftmas Tree (Stats)",
     "Big Bunny (Stats)",
     "Fluffy Ramsy (Stats)",
@@ -73827,7 +74067,7 @@
     "Helper Elf Hat (Stats)",
     "Seal Team Skipper Hat (Stats)",
     "Legion Commander Bicorne (Stats)",
-    "Witch Hat (Stats, EquipmentHats145)",
+    "Witch Hat (Halloween 2026) (Stats)",
     "Stiltmole Mask (Stats)",
     "Warlock Hat (Stats)",
     "The Shim Lantern"
@@ -74421,7 +74661,7 @@
       "Viking Cap (Stats)",
       "Murmillo Helm (Stats)",
       "Top Hat",
-      "Witch Hat (Stats, EquipmentHats26)",
+      "Witch Hat (Stats)",
       "Adornment of the High Priest (Stats)",
       "Wooden Spear (Stats, TestObj1)",
       "Steel Axe",
@@ -74530,7 +74770,7 @@
       "Legends Icey (Stats)",
       "Carrot Horror",
       "Tarantulight",
-      "Quartz Pendant (Stats, EquipmentPendant13)",
+      "Quartz Pendant",
       "Fuscismatia",
       "Lucky Fish Head",
       "Chaotic Amarok Pendant (Stats)",
@@ -74613,7 +74853,7 @@
       "Purple Diagonal Striped Shirt",
       "Solar Shirt",
       "Dull Flops",
-      "Flap Flops (Stats, DungEquipmentShoes1)",
+      "Flap Flops (Dungeon)",
       "Floop Floops",
       "Fluppo Wuppos",
       "Flipper Snapper Slipper Floppers",
@@ -74658,7 +74898,7 @@
       "Paper Bag (Stats)",
       "Parasite (Stats)",
       "Diamond Horns (Stats)",
-      "Halloween Pumpkin",
+      "Halloween Pumpkin (Premium Helmet)",
       "Pardoned Turkey (Stats)",
       "Hotdog Hero (Stats)",
       "Invisible Hat",
@@ -74667,7 +74907,7 @@
       "Dairy Dunk (Stats)",
       "The Classic (Stats)",
       "Green Beanie (Stats)",
-      "Snowman",
+      "Snowman (Premium Helmet)",
       "Giftmas Tree (Stats)",
       "Big Bunny (Stats)",
       "Fluffy Ramsy (Stats)",
@@ -74713,7 +74953,7 @@
       "Helper Elf Hat (Stats)",
       "Seal Team Skipper Hat (Stats)",
       "Legion Commander Bicorne (Stats)",
-      "Witch Hat (Stats, EquipmentHats145)",
+      "Witch Hat (Halloween 2026) (Stats)",
       "Stiltmole Mask (Stats)",
       "Warlock Hat (Stats)"
      ]
@@ -74774,7 +75014,7 @@
     "Crown of the Gods (Stats)",
     "Emperor Kabuto (Stats)",
     "Prehistoric Battlehair (Stats)",
-    "The Crow Perch (Stats, EquipmentHats84)",
+    "The Crow Perch (Stats)",
     "Shiny Bored Beanie (Stats)",
     "Epic Santa Hat (Stats)",
     "3rd Anniversary Ice Cream Topper (Stats)",
@@ -74948,6 +75188,7 @@
     "Beeg Egg (Stats)",
     "Crystal Crescent (Stats)",
     "Bladed Rucksack (Stats)",
+    "Lovely Balloon (Stats)",
     "Flesh Reaper",
     "Pyromancer Robes",
     "Cobalt Robe (Stats)",
@@ -75000,16 +75241,16 @@
     "Uninflated Glove III",
     "Uninflated Glove IV",
     "Uninflated Glove V",
-    "Eclectic Ordeal I (Stats, DungWeaponPunchE1)",
-    "Eclectic Ordeal II (Stats, DungWeaponPunchE2)",
-    "Eclectic Ordeal III (Stats, DungWeaponPunchE3)",
-    "Eclectic Ordeal IV (Stats, DungWeaponPunchE4)",
-    "Eclectic Ordeal V (Stats, DungWeaponPunchE5)",
-    "Eclectic Ordeal I (Stats, DungWeaponPunchF1)",
-    "Eclectic Ordeal II (Stats, DungWeaponPunchF2)",
-    "Eclectic Ordeal III (Stats, DungWeaponPunchF3)",
-    "Eclectic Ordeal IV (Stats, DungWeaponPunchF4)",
-    "Eclectic Ordeal V (Stats, DungWeaponPunchF5)",
+    "Eclectic Ordeal I",
+    "Eclectic Ordeal II",
+    "Eclectic Ordeal III",
+    "Eclectic Ordeal IV",
+    "Eclectic Ordeal V",
+    "Eclectic Ordeal VI",
+    "Eclectic Ordeal VII",
+    "Eclectic Ordeal VIII",
+    "Eclectic Ordeal IX",
+    "Eclectic Ordeal X",
     "Wooden Spear I",
     "Wooden Spear II",
     "Wooden Spear III",
@@ -75566,6 +75807,7 @@
     "x",
     "x",
     "x",
+    "x",
     "x"
    ],
    "percent": [
@@ -75616,7 +75858,7 @@
       "Crown of the Gods (Stats)",
       "Emperor Kabuto (Stats)",
       "Prehistoric Battlehair (Stats)",
-      "The Crow Perch (Stats, EquipmentHats84)",
+      "The Crow Perch (Stats)",
       "Shiny Bored Beanie (Stats)",
       "Epic Santa Hat (Stats)",
       "3rd Anniversary Ice Cream Topper (Stats)",
@@ -75790,6 +76032,7 @@
       "Beeg Egg (Stats)",
       "Crystal Crescent (Stats)",
       "Bladed Rucksack (Stats)",
+      "Lovely Balloon (Stats)",
       "Flesh Reaper",
       "Pyromancer Robes",
       "Cobalt Robe (Stats)",
@@ -75842,16 +76085,16 @@
       "Uninflated Glove III",
       "Uninflated Glove IV",
       "Uninflated Glove V",
-      "Eclectic Ordeal I (Stats, DungWeaponPunchE1)",
-      "Eclectic Ordeal II (Stats, DungWeaponPunchE2)",
-      "Eclectic Ordeal III (Stats, DungWeaponPunchE3)",
-      "Eclectic Ordeal IV (Stats, DungWeaponPunchE4)",
-      "Eclectic Ordeal V (Stats, DungWeaponPunchE5)",
-      "Eclectic Ordeal I (Stats, DungWeaponPunchF1)",
-      "Eclectic Ordeal II (Stats, DungWeaponPunchF2)",
-      "Eclectic Ordeal III (Stats, DungWeaponPunchF3)",
-      "Eclectic Ordeal IV (Stats, DungWeaponPunchF4)",
-      "Eclectic Ordeal V (Stats, DungWeaponPunchF5)",
+      "Eclectic Ordeal I",
+      "Eclectic Ordeal II",
+      "Eclectic Ordeal III",
+      "Eclectic Ordeal IV",
+      "Eclectic Ordeal V",
+      "Eclectic Ordeal VI",
+      "Eclectic Ordeal VII",
+      "Eclectic Ordeal VIII",
+      "Eclectic Ordeal IX",
+      "Eclectic Ordeal X",
       "Wooden Spear I",
       "Wooden Spear II",
       "Wooden Spear III",

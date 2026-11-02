@@ -1,52 +1,63 @@
 # Spelunk
 
-1.23b → 1.24. *1 changed.*
+1.24 → 1.25. *2 changed.*
 
-### `SpelunkingExpMulti`
+### `SpelunkingEfficiency`
 
-- **Moved** RandomEvent("KillroyBonuses", 5, 0), no longer additive; now as a multiplier, floored at 1
-  <br>`+ RandomEvent("KillroyBonuses", 5, 0)  ->  * max(1, RandomEvent("KillroyBonuses", 5, 0))`
+- **Removed** Talent 1, 237 (PIT O' PAGES), as a multiplier, floored at 1
+  <br>`* max(1, Talent(1, 237 = PIT O' PAGES))`
+- **Added** getbonus2(1, 237, -1), as a multiplier, floored at 1
+  <br>`* max(1, getbonus2(1, 237, -1))`
+
+<details><summary>the whole rule</summary>
+
+<pre>
+return (
+    10
+    + Spelunk(&quot;ChapterBonus&quot;, 0, 0)
+    + Spelunk(&quot;ChapterBonus&quot;, 1, 0)
+)
+    * max(1, 1 + (SkillStats(&quot;AllEfficiencies&quot;) - 1) / 20)
+    * (1 + 30 * RiftStuff(&quot;RiftSkillBonus,18&quot;, 1) / 100)
+    * (1 + Spelunk(&quot;ShopUpgBonus&quot;, 56, 0) / 100)
+    * (1 + Spelunk(&quot;ChapterBonus&quot;, 0, 1) / 100)
+    * max(1, <i>getbonus2</i>(1, 237<i>, -1</i>))
+    * (
+        1
+        + (
+            StampBonus(&quot;spelunkeff&quot;)
+            + CardBonus(98 = +{% Spelunking Efficiency)
+            + cache.DNSM.AlchVials[&quot;7spelunkeff&quot;]
+            + cache.DNSM.AlchBubbles.A11
+        ) / 100
+    )
+</pre>
+
+</details>
+
+### `SpelunkingSpeed`
+
+- **Removed** Talent 2, 237 (PIT O' PAGES), additive
+  <br>`+ Talent(2, 237 = PIT O' PAGES)`
+- **Added** getbonus2(2, 237, -1), additive
+  <br>`+ getbonus2(2, 237, -1)`
 
 <details><summary>the whole rule</summary>
 
 <pre>
 return max(
-    1,
-    Holes(&quot;GambitBonuses&quot;, 14, 0) / 100
-    + (
+    2, 40
+    / (
         1
         + (
-            25 * RiftStuff(&quot;RiftSkillBonus,18&quot;, 0)
-            + FarmingStuffs(&quot;ExoticBonusQTY&quot;, 47, 0)
-            + CardBonus(97 = +{% Spelunking EXP)
-            + Spelunk(&quot;ChapterBonus&quot;, 1, 1)
-            + Spelunk(&quot;ChapterBonus&quot;, 6, 0)
-            + Spelunk(&quot;ChapterBonus&quot;, 3, 1)
+            Talent(1, 637 = ACTION FRENZY)
+            + EtcBonus(&quot;61&quot; = % ALL SKILL SPEED)
+            + round(MainframeBonus(112) / 20)
+            + cache.DNSM.AlchVials[&quot;7spelunkspd&quot;]
+            + Spelunk(&quot;ChapterBonus&quot;, 0, 2)
+            + <i>getbonus2</i>(2, 237<i>, -1</i>)
         ) / 100
     )
-    * (
-        1
-        + (
-            <s>RandomEvent(&quot;KillroyBonuses&quot;, 5, 0)</s>
-            <s>+</s>ArcadeBonus(56 = +{% Spelunk XP multi)
-            + Spelunk(&quot;ShopUpgBonus&quot;, 59, 0)
-        ) / 100
-    )
-    <b>* max(1, RandomEvent(&quot;KillroyBonuses&quot;, 5, 0))</b>
-    * SkillStats(&quot;AllSkillxpMULTI&quot;)
-    * (
-        1
-        + (
-            Spelunk(&quot;ShopUpgBonus&quot;, 45, 0)
-            + GoldFoodBonuses(&quot;SpelunkEXPz&quot;)
-            + cache.DNSM.MealBonusesS.SplkExp
-            + StampBonus(&quot;spelunkxp&quot;)
-            + ArbitraryCode(&quot;StatueBonusGiven30&quot;)
-        ) / 100
-    )
-    * (1 + SkillStats(&quot;AllSkillxpz&quot;) / 10 / 100)
-    * max(1, getbonus2(2, 236, -1))
-    * (1 + min(1, GetSetBonus(&quot;PREHISTORIC_SET&quot;, &quot;Bonus&quot;, 0, 0) / 100))
 )
 </pre>
 

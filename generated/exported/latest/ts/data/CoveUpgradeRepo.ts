@@ -16,7 +16,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "page": 0,
@@ -31,7 +32,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(1, <CoveUpgradeModel>{
@@ -42,7 +44,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "page": 0,
@@ -57,7 +60,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(2, <CoveUpgradeModel>{
@@ -68,7 +72,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "page": 0,
@@ -83,7 +88,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(3, <CoveUpgradeModel>{
@@ -94,7 +100,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "page": 0,
@@ -109,7 +116,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(4, <CoveUpgradeModel>{
@@ -120,7 +128,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "page": 0,
@@ -135,7 +144,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(5, <CoveUpgradeModel>{
@@ -146,7 +156,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "page": 0,
@@ -161,7 +172,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(6, <CoveUpgradeModel>{
@@ -172,7 +184,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "page": 0,
@@ -187,7 +200,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(7, <CoveUpgradeModel>{
@@ -198,7 +212,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "page": 0,
@@ -213,7 +228,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(8, <CoveUpgradeModel>{
@@ -224,7 +240,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "page": 0,
@@ -239,7 +256,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(9, <CoveUpgradeModel>{
@@ -250,7 +268,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "page": 0,
@@ -265,7 +284,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(10, <CoveUpgradeModel>{
@@ -276,7 +296,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "page": 0,
@@ -291,7 +312,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(11, <CoveUpgradeModel>{
@@ -302,7 +324,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 11,
             "page": 0,
@@ -317,7 +340,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(12, <CoveUpgradeModel>{
@@ -328,7 +352,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 12,
             "page": 1,
@@ -343,7 +368,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(13, <CoveUpgradeModel>{
@@ -354,7 +380,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 13,
             "page": 1,
@@ -369,7 +396,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(14, <CoveUpgradeModel>{
@@ -380,7 +408,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 14,
             "page": 1,
@@ -395,7 +424,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(15, <CoveUpgradeModel>{
@@ -406,7 +436,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 15,
             "page": 1,
@@ -421,7 +452,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(16, <CoveUpgradeModel>{
@@ -432,7 +464,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 16,
             "page": 1,
@@ -447,7 +480,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(17, <CoveUpgradeModel>{
@@ -458,7 +492,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 17,
             "page": 1,
@@ -473,7 +508,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(18, <CoveUpgradeModel>{
@@ -484,7 +520,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 18,
             "page": 1,
@@ -499,7 +536,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(19, <CoveUpgradeModel>{
@@ -510,7 +548,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 19,
             "page": 1,
@@ -525,7 +564,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(20, <CoveUpgradeModel>{
@@ -536,7 +576,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 20,
             "page": 1,
@@ -551,7 +592,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(21, <CoveUpgradeModel>{
@@ -562,7 +604,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 21,
             "page": 1,
@@ -577,7 +620,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(22, <CoveUpgradeModel>{
@@ -588,7 +632,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 22,
             "page": 1,
@@ -603,7 +648,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoveUpgradeBase(23, <CoveUpgradeModel>{
@@ -614,7 +660,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 23,
             "page": 1,
@@ -629,7 +676,8 @@ export const initCoveUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         })    
 ]

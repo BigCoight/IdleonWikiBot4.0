@@ -16,7 +16,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Damage"),
             "baseCost": 8,
@@ -38,7 +39,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Accuracy"),
             "baseCost": 8,
@@ -60,7 +62,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Defence"),
             "baseCost": 9,
@@ -82,7 +85,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Health"),
             "baseCost": 10,
@@ -104,7 +108,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ribbon_Shelf"),
             "baseCost": 1000,
@@ -126,7 +131,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ribbon_Winning"),
             "baseCost": 50,
@@ -148,7 +154,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Damage_II"),
             "baseCost": 25,
@@ -170,7 +177,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_of_all_Trades"),
             "baseCost": 50,
@@ -192,7 +200,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Destruction"),
             "baseCost": 70,
@@ -214,7 +223,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Land_Rank_Database_Maxim"),
             "baseCost": 100,
@@ -236,7 +246,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Crits"),
             "baseCost": 150,
@@ -258,7 +269,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pure_Opals"),
             "baseCost": 1500,
@@ -280,7 +292,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Accuracy_II"),
             "baseCost": 200,
@@ -302,7 +315,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Knockout!_(#)"),
             "baseCost": 450,
@@ -324,7 +338,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sacrifice_of_Harvest"),
             "baseCost": 300,
@@ -346,7 +361,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Defence_II"),
             "baseCost": 500,
@@ -368,7 +384,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Damage_III"),
             "baseCost": 750,
@@ -390,7 +407,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grey_Tome_Book"),
             "baseCost": 2000,
@@ -412,7 +430,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Femur_Hoarding"),
             "baseCost": 3500,
@@ -434,7 +453,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Health_II"),
             "baseCost": 4000,
@@ -456,7 +476,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Strikeforce"),
             "baseCost": 5800,
@@ -478,7 +499,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Elimination!_(#)"),
             "baseCost": 6250,
@@ -500,7 +522,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Superior_Crop_Research"),
             "baseCost": 7500,
@@ -522,7 +545,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bones_o'_Plenty"),
             "baseCost": 8000,
@@ -544,7 +568,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skull_of_Major_Experience"),
             "baseCost": 8500,
@@ -566,7 +591,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Accuracy_III"),
             "baseCost": 10500,
@@ -588,7 +614,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Supreme_Head_Chef_Status"),
             "baseCost": 11000,
@@ -610,7 +637,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ribcage_Hoarding"),
             "baseCost": 12000,
@@ -632,7 +660,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Destruction_II"),
             "baseCost": 13900,
@@ -654,7 +683,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Villager_Extraciricular"),
             "baseCost": 15000,
@@ -676,7 +706,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Defence_III"),
             "baseCost": 14500,
@@ -698,7 +729,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Annihilation!_(#)"),
             "baseCost": 16500,
@@ -720,7 +752,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Talents_for_Me,_not_for_Thee"),
             "baseCost": 18000,
@@ -742,7 +775,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Damage_IV"),
             "baseCost": 19750,
@@ -764,7 +798,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Health_III"),
             "baseCost": 21500,
@@ -786,7 +821,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skull_of_Major_Damage"),
             "baseCost": 23000,
@@ -808,7 +844,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Writhing_Grimoire"),
             "baseCost": 27000,
@@ -830,7 +867,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Accuracy_IV"),
             "baseCost": 34000,
@@ -852,7 +890,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_of_all_Trades_II"),
             "baseCost": 42000,
@@ -874,7 +913,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skull_of_Major_Talent"),
             "baseCost": 50000,
@@ -896,7 +936,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Defence_IV"),
             "baseCost": 57000,
@@ -918,7 +959,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cranium_Hoarding"),
             "baseCost": 63000,
@@ -940,7 +982,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Health_IV"),
             "baseCost": 75000,
@@ -962,7 +1005,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Destruction_III"),
             "baseCost": 85000,
@@ -984,7 +1028,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skull_of_Major_Droprate"),
             "baseCost": 100000,
@@ -1006,7 +1051,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ok_fine,_Talents_for_Thee_too"),
             "baseCost": 120000,
@@ -1028,7 +1074,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Damage_V"),
             "baseCost": 150000,
@@ -1050,7 +1097,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Accuracy_V"),
             "baseCost": 200000,
@@ -1072,7 +1120,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bovinae_Hoarding"),
             "baseCost": 300000,
@@ -1094,7 +1143,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Defence_V"),
             "baseCost": 500000,
@@ -1116,7 +1166,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wraith_Destruction_IV"),
             "baseCost": 600000,
@@ -1138,7 +1189,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Death_of_the_Atom_Price"),
             "baseCost": 750000,
@@ -1160,7 +1212,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
@@ -1182,7 +1235,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
@@ -1204,7 +1258,8 @@ export const initGrimoireUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,

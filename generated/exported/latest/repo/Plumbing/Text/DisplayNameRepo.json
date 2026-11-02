@@ -3394,6 +3394,13 @@
     "displayName": "Bladed Rucksack",
     "decidedBy": "game"
   },
+  "item:EquipmentCape23": {
+    "key": "item:EquipmentCape23",
+    "namespace": "item",
+    "internalName": "EquipmentCape23",
+    "displayName": "Lovely Balloon",
+    "decidedBy": "game"
+  },
   "item:StampA1": {
     "key": "item:StampA1",
     "namespace": "item",
@@ -17217,6 +17224,13 @@
     "namespace": "monster",
     "internalName": "poppy",
     "displayName": "Poppy",
+    "decidedBy": "game"
+  },
+  "monster:cathie": {
+    "key": "monster:cathie",
+    "namespace": "monster",
+    "internalName": "cathie",
+    "displayName": "Catherine",
     "decidedBy": "game"
   },
   "monster:fm_frog": {

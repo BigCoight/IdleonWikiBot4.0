@@ -1,42 +1,42 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 0,
     "description": "+{% BUCKET FILL RATE",
     "value": 10
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 1,
     "description": "+{% ALL VILLAGER EXP",
     "value": 0.5
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 2,
     "description": "+{% HARP NOTE GAINS",
     "value": 10
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 3,
     "description": "+{% DAILY LAMP WISHES",
     "value": 0.3
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 4,
     "description": "+{% EXTRA RUPIE CHANCE",
     "value": 0.5
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 5,
     "description": "+{% DOUBLE TORCH CHANCE",
     "value": 2
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 6,
     "description": "+{% COINS FROM FOUNTAIN",
     "value": 0.2
