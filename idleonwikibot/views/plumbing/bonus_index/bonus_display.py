@@ -10,9 +10,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.exported_data import exported_dump
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.overrides.wiki.bonus_systems import BonusSystemsFile
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
@@ -25,7 +23,6 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides import maps_per_world
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place, world_names
-from idleonwikibot.repos._core.row_paths import field_at
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.plumbing.bonus_index.stat_list_repo import StatListRepo
 from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
@@ -50,12 +47,11 @@ def _wiki() -> BonusSystemsFile:
 
 def worn_stats(rows: BonusRows, entry: BonusEntry) -> tuple[str, ...]:
     """A worn item's amounts of the stats the game totals over what is worn, as the export writes
-    them (its words are these); none for any other bonus."""
-    found = rows.item_rows.get(entry.key) if entry.worn and not entry.text else None
+    them with its stat (its words are these); none for any other bonus."""
+    found = rows.worn_rows.get(entry.key) if entry.worn and not entry.text else None
     if found is None:
         return ()
-    row = exported_dump(found)
-    return tuple(str(field_at(row, total.field)) for total in equipment_totals())
+    return tuple(f"{stat} {amount}" for stat, amount in found.amounts.items())
 
 
 def shown_at(rows: BonusRows, keys: list[str]) -> list[int]:

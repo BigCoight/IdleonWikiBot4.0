@@ -1,20 +1,16 @@
 """What a stat's formula reads, by the game code it reads it with: a term that reads a repository's rows
-(``source``), a total summed over what is worn (``total``); the terms that are no bonus are `core/bonuses/vocabulary.WORKING`."""
+(``source``); the terms that are no bonus are `core/bonuses/vocabulary.WORKING`."""
 
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import RowParts
-from idleonwikibot.models.overrides.names.bonus_terms import (
-    BonusTermsSource,
-    BonusTermsTotal,
-)
+from idleonwikibot.models.overrides.names.bonus_terms import BonusTermsSource
 
 
 class BonusTerm(Model):
     """One term the stat formulas read: the code (``call``, ``table`` or ``save``, its key arguments) and
-    the repository whose rows it reads, with the evidence in the game's code; a total's field and label;
-    a working term's reason."""
+    the repository whose rows it reads, with the evidence in the game's code; a working term's reason."""
 
     kind: str
     call: str = ""
@@ -43,10 +39,6 @@ class BonusTerm(Model):
     via_value: str = ""
     normalise: str = ""
     where: str = ""
-    #: A total's field, its stat's label and the total it is kept in.
-    field: str = ""
-    label: str = ""
-    total: str = ""
     evidence: str = ""
     #: The game's lists the called branch's code reads (``HolesInfo``); none where the formulas' fact
     #: holds no such branch, or it reads a save or another block.
@@ -56,7 +48,7 @@ class BonusTerm(Model):
     read_from_code: bool = False
 
     @classmethod
-    def entered(cls, kind: str, entry: BonusTermsSource | BonusTermsTotal, lists: frozenset[str] = frozenset(),
+    def entered(cls, kind: str, entry: BonusTermsSource, lists: frozenset[str] = frozenset(),
                 read_from_code: bool = False) -> BonusTerm:
         """The term an entry of the file names, of ``kind``, with the lists its called code reads."""
         given = {"kind": kind, "lists": sorted(lists), "read_from_code": read_from_code}

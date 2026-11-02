@@ -1,5 +1,5 @@
 """Each bonus as the pages list it: `BonusEntryRepo`'s row joined with its told name, system, family and
-page (`BonusRows`), its row's picture (`RowPictures`) and, for a worn item, the item's row.
+page (`BonusRows`), its row's picture (`RowPictures`) and, for a worn item, what it adds (`WornItemRepo`).
 
 Declared as a :class:`~idleonwikibot.repos._core.joined_view.JoinedView`: built for the build being sent,
 never exported, so the wiki's names never reach the changelog.
@@ -9,18 +9,24 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.exported_data import exported_dump
-from idleonwikibot.models.items.item import Item
+from idleonwikibot.models.items.worn_item import WornItem
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.joined_view import JoinedView
-from idleonwikibot.repos._core.row_paths import number_at
-from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
 from idleonwikibot.views.picture_index import RowPictures
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusRows
+
+#: The words after a worn item's amounts where ``TotalStats`` skips its slot once a system's ``Gallery``
+#: switch is on (`WornSlots.gated`), by the switch; a switch a build reads without words fails the page.
+GATE_WORDS = {"GalleryBonusSystemON": "(not once the Gallery is unlocked)",
+              "PremHatBonusesSystemON": "(not once the Hat Rack is unlocked)",
+              "CapevineBonusesSystemON": "(not once the Cape Vine is unlocked)"}
+
+#: The words after a worn item's amounts where it is summed inside a dungeon, as no other item is.
+IN_DUNGEON = "(in a dungeon)"
 
 #: The game's picture of a bit, drawn in its font, and the word a page writes for it.
 BIT_MARK = re.compile(r"\s*₣")
@@ -33,7 +39,7 @@ def bonus_text(entry: BonusEntry) -> str:
     return BIT_MARK.sub(BITS, entry.text).strip()
 
 
-class WornStat(Model):
+class WornAmount(Model):
     """One stat the game totals over what is worn, and the amount a worn item adds to it."""
 
     label: str
@@ -52,8 +58,8 @@ class BonusListingRow(BonusEntry):
     #: The wiki's file of its row's picture, and the item ``{{ItemDisplay}}`` draws it by.
     picture: str | None = None
     picture_item: str | None = None
-    #: The item's row, for a bonus a stat sums over what is worn.
-    worn_item: Item | None = None
+    #: What the item adds where worn, for a bonus a stat sums over what is worn.
+    worn_item: WornItem | None = None
 
     def derived(self) -> dict[str, object]:
         """Beside the curve's growth: ``item``, the name the bonus had before it was told apart, where
@@ -70,18 +76,24 @@ class BonusListingRow(BonusEntry):
         return bonus_text(self)
 
     @property
-    def worn_stats(self) -> list[WornStat]:
+    def worn_stats(self) -> list[WornAmount]:
         """What a worn item with no words of its own adds to the stats the game totals over what is
-        worn, in the order ``bonus_terms.toml`` lists the totals, each label once; none for any other bonus."""
+        worn, in `WornStat`'s order; none for any other bonus."""
         if self.text or not self.worn or self.worn_item is None:
             return []
-        row = exported_dump(self.worn_item)
-        found: dict[str, float] = {}
-        for total in equipment_totals():
-            amount = number_at(row, total.field)
-            if amount:
-                found.setdefault(total.label, amount)
-        return [WornStat(label=label, amount=amount) for label, amount in found.items()]
+        return [WornAmount(label=stat.label, amount=amount) for stat, amount in self.worn_item.amounts.items()]
+
+    @property
+    def worn_when(self) -> list[str]:
+        """When a worn item adds its amounts, where that is not always (`GATE_WORDS`, `IN_DUNGEON`).
+
+        Raises:
+            KeyError: If its slot's switch has no words.
+        """
+        worn = self.worn_item
+        if worn is None:
+            return []
+        return ([GATE_WORDS[worn.gate]] if worn.gate is not None else []) + ([IN_DUNGEON] if worn.in_dungeon else [])
 
 
 class BonusListing(JoinedView[BonusListingRow]):
@@ -91,5 +103,5 @@ class BonusListing(JoinedView[BonusListingRow]):
     joins = (
         Join(BonusRows, rename={"name": "listed_name"}),
         Join(RowPictures, on="{repository}|{key}", rename={"file": "picture", "item": "picture_item"}),
-        Join(ItemRepo, on="key", into="worn_item"),
+        Join(WornItemRepo, on="key", into="worn_item"),
     )

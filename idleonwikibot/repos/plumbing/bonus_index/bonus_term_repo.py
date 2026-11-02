@@ -16,7 +16,7 @@ from idleonwikibot.repos._core.registry import all_repositories, section_readers
 
 
 class BonusTermRepo(Repository[BonusTerm]):
-    """``overrides/names/bonus_terms.toml``'s sources and totals, keyed by kind and place in
+    """``overrides/names/bonus_terms.toml``'s sources, keyed by kind and place in
     the file (``source 0``). One place for what the stat formulas' code reads, exported so a build that
     changes it shows in the changelog; its rows are to be read from the called functions' code where
     a fact can read them, the file keeping only the rest."""
@@ -35,9 +35,6 @@ class BonusTermRepo(Repository[BonusTerm]):
                 # an item) is not shown by its list alone, and stays the file's until its model reads it.
                 read = bool(lists) and source.repository in {name for one in lists for name in readers.get(one, ())}
                 self.add(f"source {at}", BonusTerm.entered("source", source, lists, read))
-        for at, total in enumerate(held.total):
-            if self._shown(f"total {at}", total.evidence):
-                self.add(f"total {at}", BonusTerm.entered("total", total))
 
     def _shown(self, key: str, evidence: str) -> bool:
         """Whether the entry quotes the code that shows it; refused where it does not."""

@@ -15,7 +15,7 @@ from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.field_reads import is_items, is_list
 from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.row_paths import number_at
-from idleonwikibot.views.plumbing.bonus_index.bonus_listing import WornStat
+from idleonwikibot.views.plumbing.bonus_index.bonus_listing import WornAmount
 
 
 def test_a_multiplier_is_written_as_the_game_writes_it() -> None:
@@ -96,7 +96,7 @@ def test_a_number_in_a_row_is_read_and_anything_else_is_none() -> None:
 
 
 def test_amounts_are_signed_and_written_whole_where_whole() -> None:
-    assert signed_amounts([WornStat(label="STR", amount=5.0), WornStat(label="AGI", amount=-1.5)]) == "+5 STR, -1.5 AGI"
+    assert signed_amounts([WornAmount(label="STR", amount=5.0), WornAmount(label="AGI", amount=-1.5)]) == "+5 STR, -1.5 AGI"
     assert signed_amounts([]) == ""
 
 

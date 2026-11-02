@@ -930,7 +930,7 @@
 
 ["override read raw"]
 "core/bonuses/places.py" = 1
-"core/bonuses/resolve.py" = 2
+"core/bonuses/resolve.py" = 1
 "core/bonuses/text_effect.py" = 1
 "core/bonuses/unread_rows.py" = 1
 "core/diff/structure/terms.py" = 1

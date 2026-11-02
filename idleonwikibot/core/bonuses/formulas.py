@@ -6,6 +6,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+from pydantic import BaseModel
+
 from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms, rule_code
 
 
@@ -38,6 +40,12 @@ class Formulas:
         return cls(rules=rules, refused=dict(record.get("refused", {})))
 
     @classmethod
+    def read(cls, *records: BaseModel | None) -> Formulas:
+        """The formulas of a formulas fact's records (`STAT_FORMULAS`, `SCREEN_FORMULAS`), joined in order;
+        a build without one reads the rest."""
+        return cls.joined(*(cls.from_record(one.model_dump()) for one in records if one is not None))
+
+    @classmethod
     def joined(cls, *parts: Formulas) -> Formulas:
         """Several records' formulas as one, a later part's block replacing an earlier one's of its name:
         the stats a screen or an event computes inline, read like the stat blocks' own."""
@@ -48,14 +56,22 @@ class Formulas:
             out.refused |= one.refused
         return out
 
+    def block(self, name: str) -> list[str]:
+        """The rules of the block ``name`` (``TotalStats.STR``, ... for ``TotalStats``)."""
+        return [rule for rule in self.rules if rule.partition(".")[0] == name]
+
+    def code(self, rule: str) -> str:
+        """The rule's code, as one function body (`rule_code`)."""
+        return rule_code(self.rules[rule])
+
     def percent(self, stat: str) -> frozenset[Term]:
         """The stat's terms that only multiply it by a percentage."""
-        return code_percent(rule_code(self.rules[stat]))
+        return code_percent(self.code(stat))
 
     def terms(self, stat: str) -> list[Term]:
         """The stat's own terms, other stats included as calls."""
         if stat not in self._terms:
-            self._terms[stat] = code_terms(rule_code(self.rules[stat]))
+            self._terms[stat] = code_terms(self.code(stat))
         return self._terms[stat]
 
     def reference(self, term: Term) -> str | None:

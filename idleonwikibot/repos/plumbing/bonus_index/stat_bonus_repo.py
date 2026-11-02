@@ -6,6 +6,8 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import TypedDict
 
+from pydantic import BaseModel
+
 from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
@@ -16,16 +18,15 @@ from idleonwikibot.core.bonuses.resolve import (
     POSITION,
     Resolver,
     Source,
-    Total,
     bonus_terms,
-    equipment_totals,
 )
 from idleonwikibot.core.bonuses.row_reads import Rows
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
-from idleonwikibot.core.bonuses.terms import Term, rule_code
+from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
+from idleonwikibot.models.items.worn_stat import WORN_TOTAL, WornStat
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     BonusKey,
     StatBonus,
@@ -40,6 +41,8 @@ from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
+from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.exported_rows import exported_rows
 from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
     StatStore,
@@ -51,6 +54,14 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
 #: enough: Gaming's evolution chance reads one row (a crop scientist bonus)
 #: besides the save's upgrade levels, and is still a stat a player looks up.
 LEAST_SOURCES = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
+
+
+def worn_mismatch(record: BaseModel) -> list[str]:
+    """The ``TotalStats`` rules of the stat formulas' ``record`` that read `WORN_TOTAL` and are no `WornStat`'s,
+    and the `WornStat` rules that are no such rule."""
+    formulas = Formulas.read(record)
+    reads = {rule for rule in formulas.block("TotalStats") if field_stacking(formulas.code(rule), WORN_TOTAL)}
+    return sorted(reads ^ {stat.rule for stat in WornStat})
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,18 +101,20 @@ class StatBonusRepo(Repository[StatBonus]):
     place = Place("Bonus Index")
     #: It reaches other repositories through the loader.
     source = "derived"
+    #: What each worn item adds, and the items, a worn item's grant named by its row there.
+    worn: WornItemRepo
+    item_rows: ItemRepo
 
     def build(self) -> None:
         record = self.fact(STAT_FORMULAS)
         if record is None:
             return
         screens = self.fact(SCREEN_FORMULAS)
-        formulas = Formulas.joined(Formulas.from_record(record.model_dump()),
-                                   *([] if screens is None else [Formulas.from_record(screens.model_dump())]))
+        formulas = Formulas.read(record, screens)
         sources, working = bonus_terms()
-        totals = equipment_totals()
         resolver = self.resolver({one.repository for one in sources} | {one.via_repository for one in sources}
-                                 | {one.repository for one in totals}, sources, working)
+                                 | {ItemRepo.__name__}, sources, working)
+        self._check_worn(record)
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
@@ -109,7 +122,7 @@ class StatBonusRepo(Repository[StatBonus]):
 
         def own(rule: str) -> _Direct:
             if rule not in direct:
-                direct[rule] = self._direct(rule, formulas, resolver, totals)
+                direct[rule] = self._direct(rule, formulas, resolver)
             return direct[rule]
 
         place_names = self._place_names()
@@ -240,8 +253,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 names[("map", one.id)] = one.name
         return names
 
-    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver,
-                totals: tuple[Total, ...] = ()) -> _Direct:
+    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver) -> _Direct:
         """The rule's own grants, the rules it reads, and its unresolved terms.
 
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
@@ -251,8 +263,8 @@ class StatBonusRepo(Repository[StatBonus]):
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
-        found = rule_places(rule_code(formulas.rules[rule]))
-        stacking = {str(term): ways for term, ways in term_stacking(rule_code(formulas.rules[rule])).items()}
+        found = rule_places(formulas.code(rule))
+        stacking = {str(term): ways for term, ways in term_stacking(formulas.code(rule)).items()}
 
         def stacking_of(term: str) -> set[Stacking]:
             return stacking.get(term, set())
@@ -293,26 +305,22 @@ class StatBonusRepo(Repository[StatBonus]):
                 for where in wheres(term):
                     grants.extend(self._grant(term, row, resolver, term in percent).placed(where, aimed, **stacks)
                                   for row in rows)
-        for total in totals:
-            if total.rule == rule:
-                grants.extend(self._carriers(total, resolver, formulas, rule))
+        for stat in WornStat:
+            if stat.rule == rule:
+                grants.extend(self._worn(stat, formulas))
         return _Direct(grants, includes, unresolved, found, stored)
 
-    @staticmethod
-    def _carriers(total: Total, resolver: Resolver, formulas: Formulas, rule: str) -> list[StatBonusGrant]:
-        """One grant per row carrying the field the game sums into the stat's total,
-        stacking as the rule reads the total."""
-        ways = field_stacking(rule_code(formulas.rules[rule]), total.total)
-        stacks = _stacks(ways, rule)
-        held = resolver.repositories.get(total.repository, {})
-        out: list[StatBonusGrant] = []
-        for key, _ in resolver.carriers(total):
-            row = held[key]
-            shown = row.get("displayName") or row.get("name") or key
-            out.append(StatBonusGrant(
-                repository=total.repository, key=key, name=str(shown), term=f"{total.total}[{total.field}]",
-                text="", equipment=total.label, **stacks))
-        return out
+    def _check_worn(self, record: BaseModel) -> None:
+        """A problem for each rule `worn_mismatch` finds."""
+        for rule in worn_mismatch(record):
+            self.version.problem(f"WornStat: {rule} is not both a WornStat and a TotalStats rule reading {WORN_TOTAL}")
+
+    def _worn(self, stat: WornStat, formulas: Formulas) -> list[StatBonusGrant]:
+        """One grant per item adding to ``stat`` where worn (`WornItemRepo`), stacking as the rule reads the total."""
+        stacks = _stacks(field_stacking(formulas.code(stat.rule), WORN_TOTAL), stat.rule)
+        return [StatBonusGrant(repository=ItemRepo.__name__, key=key, name=held.render() if (held := self.item_rows.get(key)) else key,
+                               term=f"{WORN_TOTAL}[{stat}]", text="", equipment=stat.label, **stacks)
+                for key, worn in self.worn.items() if stat in worn.amounts]
 
     @staticmethod
     def _grant(term: Term, row: BonusKey, resolver: Resolver, percent: bool) -> StatBonusGrant:

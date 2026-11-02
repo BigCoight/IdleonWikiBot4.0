@@ -33,6 +33,7 @@ from idleonwikibot.repos._core.registry import by_name
 from idleonwikibot.repos._core.row_paths import cased
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.items.item_repo import ItemRepo
+from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
 from idleonwikibot.repos.plumbing.bonus_index.named_bonus_repo import NamedBonusRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
@@ -67,6 +68,7 @@ class BonusRows(View[BonusName]):
     titles: ItemTitleRepo
     names: DisplayNameRepo
     item_rows: ItemRepo
+    worn_rows: WornItemRepo
     named_bonuses: NamedBonusRepo
     superbit_places: GamingSuperbitPlaceRepo
 

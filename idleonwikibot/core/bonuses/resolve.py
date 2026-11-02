@@ -186,30 +186,7 @@ class Source:
         return found - self.slot_from if isinstance(found, int | float) else found
 
 
-@dataclass(frozen=True, slots=True)
-class Total:
-    """A total the game builds before a stat's rule runs, from the rows that carry
-    a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
-    character wears into ``TotalStatsDN``, and ``TotalStats.STR`` reads the sum
-    back. The rule's own code never reads an item, so no term names the rows;
-    this does, and each row carrying the field is one bonus to the stat."""
-
-    #: The rule that reads the total back (``TotalStats.STR``).
-    rule: str
-    repository: str
-    #: The field the loop adds, as the repository's export writes it.
-    field: str
-    #: The stat's name in the row's words, for the row's text (``STR``).
-    label: str
-    #: The ``DNSM`` field the total is kept in.
-    total: str = "TotalStatsDN"
-    #: Which rows count, in :func:`row_reads.keeps`' grammar.
-    where: str = ""
-    evidence: str = ""
-
-
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
-_TOTAL_FIELDS = frozenset(Total.__dataclass_fields__)
 
 
 def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
@@ -234,25 +211,6 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
             raise ValueError(f"bonus_terms source {entry}: normalise must be one of {sorted(NORMALISE)}")
         sources.append(source)
     return tuple(sources), WORKING
-
-
-def equipment_totals() -> tuple[Total, ...]:
-    """The ``[[total]]`` entries in ``overrides/names/bonus_terms.toml``.
-
-    Raises:
-        ValueError: If an entry names a field the file does not define or has
-            no evidence.
-    """
-    found: list[Total] = []
-    for entry in load("bonus_terms").get("total", []):
-        unknown = set(entry) - _TOTAL_FIELDS
-        if unknown:
-            raise ValueError(f"bonus_terms total {entry}: unknown field(s) {sorted(unknown)}")
-        one = Total(**entry)
-        if not (one.rule and one.repository and one.field and one.label and one.evidence):
-            raise ValueError(f"bonus_terms total {entry}: needs rule, repository, field, label, evidence")
-        found.append(one)
-    return tuple(found)
 
 
 def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any) -> str:
@@ -367,19 +325,6 @@ class Resolver:
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
-
-    def carriers(self, total: Total) -> list[tuple[str, float]]:
-        """The rows of ``total``'s repository that carry its field, each with the
-        amount: a row whose field is a nonzero number and that meets ``where``."""
-        found: list[tuple[str, float]] = []
-        for key, row in self.repositories.get(total.repository, {}).items():
-            if not keeps(total.where, row):
-                continue
-            amount = next((value for value, _ in values_at(row, total.field)
-                           if isinstance(value, int | float) and not isinstance(value, bool)), 0)
-            if amount:
-                found.append((key, float(amount)))
-        return found
 
     def _rows_of(self, source: Source, term: Term) -> list[BonusKey]:
         key = "*" if source.match == "#all" else source.key_of(term)

@@ -112,7 +112,7 @@
 
 ["idleonwikibot/core/bonuses/resolve.py"]
 "explicit-any" = 6
-"misc" = 85
+"misc" = 69
 
 ["idleonwikibot/core/bonuses/row_reads.py"]
 "explicit-any" = 7
@@ -3413,7 +3413,7 @@
 "misc" = 16
 
 ["idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"misc" = 19
+"misc" = 11
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
 "explicit-any" = 1

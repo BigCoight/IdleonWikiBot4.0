@@ -38,18 +38,6 @@ class BonusTermsSource(OverrideRow):
     evidence: str = ""
 
 
-class BonusTermsTotal(OverrideRow):
-    """A row of ``[[total]]``: a total the game sums over what is worn before a stat's rule reads it."""
-
-    rule: str
-    repository: str
-    field: str
-    label: str
-    total: str = "TotalStatsDN"
-    where: str = ""
-    evidence: str = ""
-
-
 class BonusTermsCavern(OverrideRow):
     """A row of ``[[cavern]]``: a cavern's name by its index, which a place of a stat is named by."""
 
@@ -64,5 +52,4 @@ class BonusTermsFile(OverrideFile):
     stem: ClassVar[str] = "bonus_terms"
 
     source: list[BonusTermsSource] = []
-    total: list[BonusTermsTotal] = []
     cavern: list[BonusTermsCavern] = []

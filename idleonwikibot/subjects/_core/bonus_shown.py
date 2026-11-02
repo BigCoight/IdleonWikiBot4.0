@@ -1,7 +1,8 @@
 """A bonus's words as the pages write them: the rows Bonuses, Upgrade Vault, Divinity and the max-level
 pages share (`BonusShown` over a listed bonus, `FeedShown` over a stat's feed, `GroupShown` over a group).
 
-A worn item with no words of its own is written from the amounts it adds, through the number writer.
+A worn item with no words of its own is written from the amounts it adds, through the number writer, and
+when its slot is not always summed.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ HIDDEN = ("repository", "key", "slot", "grant_text", "worn")
 #: The joined columns a page draws from and does not carry.
 JOINED = ("listed_name", "base", "picture_item", "worn_item")
 
+
 class BonusShown(d.Shown[bonus_views.BonusListingRow]):
     """The name a bonus is listed by, its system, family, words, page and picture."""
 
@@ -32,7 +34,7 @@ class BonusShown(d.Shown[bonus_views.BonusListingRow]):
     def of(cls, one: bonus_views.BonusListingRow, source: Source, **given: object) -> BonusShown:
         # A worn item with no words of its own is written from what it adds to the stats worn items total.
         return super().of(one, source, name=one.listed_name,
-                          text=signed_amounts(one.worn_stats) if one.worn_stats else one.words)
+                          text=" ".join([signed_amounts(one.worn_stats), *one.worn_when]) if one.worn_stats else one.words)
 
 
 class FeedShown(d.Shown[bonus_views.BonusListingRow]):
