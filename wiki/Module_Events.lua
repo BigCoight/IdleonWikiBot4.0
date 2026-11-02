@@ -105,13 +105,13 @@ local function counts(band)
     return text:sub(1, 1):upper() .. text:sub(2)
 end
 
---- `add + mul x level^power` as a page writes it, the level being the
+--- `floor(add + mul x level^power)` as a page writes it, the level being the
 --- character's.
 local function formula(stat)
     local text = 'level<sup>' .. stat.power .. '</sup>'
     if stat.mul and stat.mul ~= 1 then text = stat.mul .. ' &times; ' .. text end
     if stat.add and stat.add ~= 0 then text = T.amount(stat.add) .. ' + ' .. text end
-    return text
+    return 'floor(' .. text .. ')'
 end
 
 --- The lines a box states beside its table: where it cannot be opened, a
