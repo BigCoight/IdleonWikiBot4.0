@@ -130,8 +130,6 @@ repository = "ItemRepo"
 match = "specific.misc1|specific.misc2"
 text = "#match"
 via_repository = "EtcBonusRepo"
-via_match = "id"
-via_value = "bonus"
 normalise = "misc"
 evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; TotalStats(\"calcEtcBonuses\") fills that map from each equipped item's misc text (TotalStatsDT2) and its UQ value."
 
@@ -139,11 +137,8 @@ evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; Total
 call = "EtcBonuses"
 key = 0
 repository = "DungeonKeychainBonusRepo"
-match = "bonuses[].bonus"
 text = "#match"
 via_repository = "EtcBonusRepo"
-via_match = "id"
-via_value = "bonus"
 normalise = "misc"
 evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\"): calcEtcBonuses reads the equipped copy's rolled UQ1txt/UQ2txt instead, drawn from the DungKEYCHAINS rows of its tier (DungeonKeychainBonusRepo). EtcBonuses(\"52\") (AGI) counts Dumbphone Chain's \"Agi\"."
 
@@ -151,11 +146,8 @@ evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\")
 call = "CardBonusREAL"
 key = 0
 repository = "CardRepo"
-match = "effect"
-text = "effect"
+reading = "bonus"
 via_repository = "CardBonusRepo"
-via_match = "id"
-via_value = "bonus"
 evidence = "CardBonusREAL(e) returns DNSM.CardBonusS[IDforCardBonus[e]]: the card bonus keyed by the card's effect text."
 
 [[source]]
@@ -237,9 +229,7 @@ evidence = "SaltLick(2) indexes SaltLicks' rows (logic_ids)."
 call = "FlurboShop"
 key = 0
 repository = "DungeonPassiveRepo"
-match = "passives[].position"
-where = "source=Flurbo"
-text = "passives[].effect"
+reading = "Flurbo"
 evidence = "FlurboShop(k) returns DNSM.FlurboStats[k], filled with DungPassiveStats2[k]'s scaling at level DungUpg[5][k]: the Flurbo shop's passive k (7 is AFK Gains)."
 
 [[source]]
@@ -254,8 +244,7 @@ call = "RunCodeOfTypeXforThingY"
 dispatch = "CardLv"
 key = 1
 repository = "CardRepo"
-match = "monster"
-text = "effect"
+reading = "level"
 evidence = "RunCodeOfTypeXforThingY(\"CardLv\", \"Crystal4\") is the level of the card of the monster named by the second argument."
 
 [[source]]
@@ -578,7 +567,6 @@ dispatch = "AtomBonuses"
 key = 1
 repository = "AtomColliderRepo"
 match = "#position"
-text = "desc"
 evidence = "AtomCollider(\"AtomBonuses\", t) reads Atoms[t] and CustomLists.AtomInfo[t]."
 
 [[source]]
@@ -619,9 +607,7 @@ evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0
 [[source]]
 table = "DungeonStats"
 repository = "DungeonPassiveRepo"
-match = "passives[].statKey"
-text = "passives[].effect"
-where = "source=Dungeon"
+reading = "Dungeon"
 evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it statKey."
 
 [[source]]
@@ -930,10 +916,8 @@ dispatch = "NinjaBonus"
 key = 2
 key_min = 0
 repository = "SneakingItemRepo"
+reading = "charm"
 descends = true
-match = "charmNumber"
-where = "kind=charm"
-text = "bonus"
 evidence = "Ninja(\"NinjaBonus\", t, k): the charms ninja t has equipped whose NjEQ[item][1] is k (Silk Veil is NjTr4, k = 4), each ItemStat times the gemstone and symbol multipliers."
 
 [[source]]
@@ -942,10 +926,8 @@ dispatch = "NinjaBonus"
 key = 1
 key_min = 0
 repository = "SneakingItemRepo"
+reading = "charm"
 descends = true
-match = "charmNumber"
-where = "kind=charm"
-text = "bonus"
 evidence = "Ninja(\"NinjaBonus\", k, -1): the best charm k held in the inventory (NJbonusPerms), as Gold Beads (NjTr20) gives every ninja its bonus."
 
 [[source]]
@@ -955,7 +937,6 @@ key = 1
 key_prefix = "NjTrP"
 repository = "SneakingItemRepo"
 match = "#key"
-text = "bonus"
 evidence = "Ninja(\"PristineBon\", t): CustomMaps.NjEQ[\"NjTrP\"+t][3] once Ninja[107][t], pristine charm t is found."
 
 [[source]]
@@ -965,7 +946,6 @@ key = 1
 key_prefix = "NjGem"
 repository = "SneakingItemRepo"
 match = "#key"
-text = "bonus"
 evidence = "Ninja(\"GemstoneBonus\", t): CustomMaps.NjEQ[\"NjGem\"+t][3] by OptionsListAccount[233+t]."
 
 [[source]]
@@ -1148,8 +1128,8 @@ evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Che
 save = "Atoms"
 key = 0
 repository = "AtomColliderRepo"
+reading = "level"
 match = "#position"
-text = "description"
 evidence = "Atoms[a] is atom a's level: WorkbenchStuff(\"TotalGildedSlots\") adds min(Atoms[6], 1), a trimmed slot once Nitrogen (atom 6) is levelled."
 
 [[source]]

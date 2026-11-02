@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermRead, WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class AtomCollider(BonusCurved):
+class AtomReading(StrEnum):
+    """How a stat formula's term reads an atom other than by its bonus: its level in the save."""
+
+    LEVEL = "level"
+
+
+class AtomCollider(BonusCurved, WordsInDesc):
     """One AtomCollider row."""
 
     name: DisplayText = column(0)
@@ -28,3 +36,8 @@ class AtomCollider(BonusCurved):
 
     #: ``Atoms[t] × AtomInfo[t][4]`` (``AtomCollider("AtomBonuses")``).
     level_times: ClassVar[str] = "bonus_per_lv"
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The atom's level, read from the save: a number, with no words of the atom's."""
+        AtomReading(reading)
+        return TermRead(keys=[], words=[""])

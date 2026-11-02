@@ -2,16 +2,25 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, GivesItsValue, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import TermRead, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_6.sneaking.ninja_item_kind import NinjaItemKind
 
 #: How wide a row is when the game omits its last column. Hats and the two
 #: hand-slot kinds ship five columns; charms, gemstones and symbols ship six.
 SHORT_ROW = 5
+
+
+class NinjaReading(StrEnum):
+    """How a stat formula's term reads a Sneaking item other than by its key: as a charm, by its number."""
+
+    CHARM = "charm"
 
 
 class SneakingItem(Model):
@@ -64,6 +73,11 @@ class SneakingItem(Model):
     def render(self) -> str:
         return f"{self.name} ({self.kind.value})"
 
+    def term_read(self, reading: str) -> TermRead | None:
+        """An item as a charm a ninja wears, by its charm number: none but a charm counts."""
+        NinjaReading(reading)
+        return None
+
 
 class SneakingHat(SneakingItem):
     """A hat. The only kind whose column 3 is prose.
@@ -101,7 +115,7 @@ class SneakingHandItem(SneakingItem):
     equipped_value: str = column(4, asked=True)
 
 
-class SneakingCharm(SneakingItem, BonusCurved):
+class SneakingCharm(SneakingItem, BonusCurved, WordsInBonus):
     """A charm: a base value, and a per-level term the stat rule adds to it."""
 
     #: The charm's own number, the one in its key (`NjTr{n}`); bonuses are gathered by
@@ -118,8 +132,13 @@ class SneakingCharm(SneakingItem, BonusCurved):
         (900 + level)`` (``Ninja("ItemStat")`` for a charm)."""
         return LevelCurve(kind="charm", x1=float(self.base_value), x2=float(self.growth))
 
+    def term_read(self, reading: str) -> TermRead | None:
+        """The charm by its charm number."""
+        NinjaReading(reading)
+        return TermRead(keys=[(self.charm_number, None)], words=[str(self.bonus)])
 
-class SneakingPristineCharm(GivesItsValue, SneakingItem):
+
+class SneakingPristineCharm(GivesItsValue, SneakingItem, WordsInBonus):
     """A pristine charm, whose bonus is granted whole once it is collected.
 
     Its rule has no level term at all -- ``if save.Ninja[107][t] == 1 then
@@ -136,7 +155,7 @@ class SneakingPristineCharm(GivesItsValue, SneakingItem):
     bonus: DisplayText = column(5)
 
 
-class SneakingGemstone(SneakingItem, BonusCurved):
+class SneakingGemstone(SneakingItem, BonusCurved, WordsInBonus):
     """A gemstone, whose bonus rises towards a ceiling with the count owned."""
 
     #: The hue of the sparkles drawn when the gemstone is used.

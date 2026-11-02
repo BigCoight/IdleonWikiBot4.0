@@ -98,8 +98,7 @@ class Source:
     #: How a row is found: ``#position``, ``#key``, ``#all``, a field path; left empty, the row's model
     #: finds it by its own keys (`KeyedTerm`), else by its position.
     match: str = ""
-    #: Which of its model's readings (`ReadTerm`) the term reads the row by, where the row is read
-    #: several ways; "" for the row's one.
+    #: The model's reading (`ReadTerm`) the term reads a row read several ways by; "" for its one.
     reading: str = ""
     #: Where the key first finds another repository's row whose ``via_value``
     #: is then matched against ``match``.
@@ -391,12 +390,15 @@ class Resolver:
             key, slot = int(key) // source.key_divisor, int(key) % source.key_divisor
         keys: list[str] = [same_key(key)]
         if source.via_repository:
-            via = self._index(source.via_repository, source.via_match or "#position", "same")
+            via = self._index(source.via_repository, source.via_match, "same")
             via_rows = self.repositories.get(source.via_repository, {})
             keys = []
             for found, _, _ in via.get(same_key(key), []):
-                values = values_at(via_rows[found], source.via_value)
-                keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
+                held = self.models.get(source.via_repository, {}).get(found)
+                if isinstance(held, WordedTerm) and not source.via_value:
+                    keys.append(NORMALISE[source.normalise](held.term_text(None)))
+                else:
+                    keys.extend(NORMALISE[source.normalise](value) for value, _ in values_at(via_rows[found], source.via_value))
         index = self._index(source.repository, source.match, source.normalise, source)
         rows = self.repositories.get(source.repository, {})
         found_rows: list[BonusKey] = []
