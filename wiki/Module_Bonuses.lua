@@ -835,7 +835,7 @@ function p.skilling(frame)
     local function tab(name, text)
         if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = { name = name, body = text } end
     end
-    tab(page .. ' Specific', specific)
+    tab(skill .. ' Specific', specific)
     tab('General Skill Boosts', lists(frame, subpage('General'), flags))
     -- A stat's lists are long and the same on every skill page: drawn once, on the stat's page.
     local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
