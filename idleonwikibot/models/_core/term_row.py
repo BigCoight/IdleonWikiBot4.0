@@ -99,3 +99,31 @@ class WordsInText:
 
     def term_text(self: _HasText, slot: int | None) -> str:
         return str(self.text)
+
+
+class _HasEffect(Protocol):
+    """A row holding ``effect``."""
+
+    @property
+    def effect(self) -> object: ...
+
+
+class WordsInEffect:
+    """A row whose words a term reads are its ``effect``."""
+
+    def term_text(self: _HasEffect, slot: int | None) -> str:
+        return str(self.effect)
+
+
+class _HasPosition(Protocol):
+    """A row holding ``position``."""
+
+    @property
+    def position(self) -> int: ...
+
+
+class KeyedByPosition:
+    """A row a term finds by its ``position``."""
+
+    def term_keys(self: _HasPosition) -> list[tuple[TermKey, int | None]]:
+        return [(self.position, None)]

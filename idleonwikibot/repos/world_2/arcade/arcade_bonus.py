@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import WordsInEffect
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_2.arcade.arcade_bonus import (
     ArcadeBonus as ArcadeBonusModel,
@@ -15,7 +16,7 @@ from idleonwikibot.repos.world_2.arcade.arcade_shop import (
 )
 
 
-class ArcadeBonusRow(ArcadeBonusModel):
+class ArcadeBonusRow(ArcadeBonusModel, WordsInEffect):
     """An arcade bonus with the gold balls it takes to max."""
 
     cost_to_max: Numeric | None = None

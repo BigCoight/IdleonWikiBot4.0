@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.account.guild_bonuses.guild_bonus import (
     GuildBonus as GuildBonusModel,
@@ -14,7 +15,7 @@ from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
 )
 
 
-class GuildBonusRow(GuildBonusModel):
+class GuildBonusRow(GuildBonusModel, WordsInBonus):
     """A guild bonus with how its screen draws it."""
 
     continued: str | None = None

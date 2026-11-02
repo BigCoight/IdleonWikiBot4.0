@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.gaming.gaming_superbits.gaming_superbits import (
     GamingSuperbit as GamingSuperbitModel,
@@ -16,7 +17,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_repo im
 )
 
 
-class GamingSuperbitRow(GamingSuperbitModel):
+class GamingSuperbitRow(GamingSuperbitModel, WordsInDescription):
     """A superbit with its place on the board."""
 
     page: Count | None = None

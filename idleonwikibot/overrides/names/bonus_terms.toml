@@ -199,7 +199,6 @@ call = "GuildBonuses"
 key = 0
 repository = "GuildBonus"
 match = "#position"
-text = "bonus"
 evidence = "GuildBonuses(6) indexes the GuildBonuses section's rows (logic_ids)."
 
 [[source]]
@@ -220,7 +219,6 @@ call = "ArcadeBonus"
 key = 0
 repository = "ArcadeBonus"
 match = "#position"
-text = "effect"
 evidence = "ArcadeBonus(19) indexes ArcadeShopInfo's rows (logic_ids)."
 
 [[source]]
@@ -274,7 +272,6 @@ call = "ArbitraryCode"
 prefix = "StatueBonusGiven"
 repository = "Statue"
 match = "#position"
-text = "effect"
 evidence = "ArbitraryCode(\"StatueBonusGiven2\") is statue 2's bonus; Mining Power reads it, and statue 2 is the Mining Statue."
 
 # --- DNSM tables --------------------------------------------------------------
@@ -337,7 +334,6 @@ dispatch = "CompassBonus"
 key = 1
 repository = "CompassUpgrade"
 match = "#position"
-text = "description"
 evidence = "Windwalker(\"CompassBonus\", t): Compass[0][t]*CustomLists.CompassUpg[t][5]."
 
 [[source]]
@@ -464,7 +460,6 @@ dispatch = "OrbletMarketBonus"
 key = 1
 repository = "OrbletMarketUpgrade"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"OrbletMarketBonus\", t) reads CustomLists.OrbletMarket[t]."
 
 [[source]]
@@ -708,8 +703,6 @@ call = "Holes"
 dispatch = "JarCollectibleBonus"
 key = 1
 repository = "JarCollectible"
-match = "index"
-text = "description"
 evidence = "Holes(\"JarCollectibleBonus\", t): collectible t's bonus."
 
 [[source]]
@@ -760,8 +753,6 @@ call = "SushiStuff"
 dispatch = "RoG_BonusQTY"
 key = 1
 repository = "Sushi"
-match = "index"
-text = "unlockDescription"
 evidence = "SushiStuff(\"RoG_BonusQTY\", t): CustomLists.Research[37][t] once UniqueSushi exceeds t, sushi t's unlock bonus."
 
 [[source]]
@@ -769,8 +760,6 @@ call = "Minehead"
 dispatch = "BonusQTY"
 key = 1
 repository = "MineheadOpponent"
-match = "position"
-text = "bonus"
 evidence = "Minehead(\"BonusQTY\", t): CustomLists.Research[20][t] once Research[7][4], opponents beaten, exceeds t."
 
 [[source]]
@@ -817,7 +806,6 @@ dispatch = "SuperBitType"
 key = 1
 repository = "GamingSuperbit"
 match = "#position"
-text = "description"
 evidence = "GamingStatType(\"SuperBitType\", t): Gaming[12] holds the letter Number2Letter[t], superbit t is owned."
 
 [[source]]
@@ -826,7 +814,6 @@ dispatch = "PaletteBonus"
 key = 1
 repository = "GamingPalette"
 match = "#position"
-text = "bonus"
 evidence = "GamingStatType(\"PaletteBonus\", t) totals CustomLists.GamingPalette[t] by Spelunk[9][t]."
 
 [[source]]
@@ -966,7 +953,6 @@ dispatch = "EmporiumBonus"
 key = 1
 repository = "JadeEmporiumUpgrade"
 match = "#position"
-text = "bonus"
 evidence = "Ninja(\"EmporiumBonus\", t): Ninja[102][9] holds the letter Number2Letter[t], emporium upgrade t is bought."
 
 [[source]]
@@ -1187,7 +1173,6 @@ key_max = 61
 key_offset = 28
 repository = "JadeEmporiumUpgrade"
 match = "#position"
-text = "bonus"
 evidence = "NONdummies[60] counts the first 30 captains whose type (Captains[r][0]) is 6; CaptainPedastalTypeGen rolls type 6 only while Ninja(\"EmporiumBonus\", 32) is bought, Jade Emporium upgrade 32, The Endercaptain. Sailing(\"LootMulti\") and Sailing(\"BoatArtiMulti\") add 25 * min(30, NONdummies[60])."
 
 [[source]]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible import (
     JarCollectible as JarCollectibleModel,
@@ -16,7 +17,7 @@ from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_re
 )
 
 
-class JarCollectibleRow(JarCollectibleModel):
+class JarCollectibleRow(JarCollectibleModel, WordsInDescription, KeyedByIndex):
     """A jar collectible with its page."""
 
     page: Count | None = None

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_6.exotic_market import (
     OrbletMarketUpgrade as OrbletMarketUpgradeModel,
@@ -16,7 +17,7 @@ from idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade_repo import
 )
 
 
-class OrbletMarketUpgradeRow(OrbletMarketUpgradeModel):
+class OrbletMarketUpgradeRow(OrbletMarketUpgradeModel, WordsInDescription):
     """An Orblet Market upgrade with its prices."""
 
     position: int | None = None
