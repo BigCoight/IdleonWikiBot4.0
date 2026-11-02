@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from idleonwikibot.core.extract.rule_reads import LISTS
+
 if TYPE_CHECKING:
     from idleonwikibot.core.bonuses.terms import Term
 
@@ -87,6 +89,26 @@ WORKING: tuple[Working, ...] = (
             reason="runs an away-time computation; its rate is a stat of its own"),
     Working(call="AFKfoodsTimeRedux",
             reason="the away-time food reduction, a stat of its own"),
+    Working(save="Lv0",
+            reason="the character's skill levels"),
+    Working(save="SkillLevelsMAX",
+            reason="the highest level of each skill on the account"),
+    Working(save="CharacterClass",
+            reason="the character's class"),
+    Working(save="CurrentMap",
+            reason="the map the character is on"),
+    Working(save="GetPlayersUsernames",
+            reason="the account's characters"),
+    Working(save="PlayerDATABASE",
+            reason="the other characters' saved data"),
+    Working(save="EquipmentOrder",
+            reason="the character's worn items, read through the worn stats"),
+    Working(save="EquipmentMap",
+            reason="the character's worn items' rolled stats, read through the worn stats"),
+    Working(save="ItemDefinitionsGET",
+            reason="the game's item definitions, looked up by an item's key"),
+    Working(save=LISTS,
+            reason="a game list the formula reads a constant from"),
     Working(table="TotStatSkMAP",
             reason="the game's cache of the skill stat being computed"),
     Working(table="TotStatMAP",

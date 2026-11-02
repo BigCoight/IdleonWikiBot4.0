@@ -37,8 +37,9 @@ def test_lumi_gains_lists_every_source(cut: Callable[..., Version]) -> None:
     # The Crucible's two Lumi bonuses are the game's own rows, not names of the wiki's.
     crucible = [grant for grant in lumi.grants if grant.repository == "BreedingArenaBonusRepo"]
     assert len(crucible) == 2 and all("LUMI" in grant.text.upper() for grant in crucible)
-    # Every term of the game's Lumi formula is listed or is the base rate: none is left unresolved.
-    assert lumi.unresolved == []
+    # Every term of the game's Lumi formula is listed or is the base rate, but the save count the
+    # menagerie boost is multiplied by (``BoostQTY(1) * Menagerie[0][2]``), which no game list names.
+    assert [(one.term, one.reason) for one in lumi.unresolved] == [("save.Menagerie[0, 2]", "no source")]
     assert len({(grant.repository, grant.key) for grant in lumi.grants}) == 20
 
 
@@ -87,7 +88,9 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     def at(term: str, value: float) -> float:
         from idleonwikibot.core.logic.run_rule import run_rule
 
-        return float(run_rule(rate, INPUTS, (0, 0), nothing | {term: value}))
+        found = run_rule(rate, INPUTS, (0, 0), nothing | {term: value})
+        assert isinstance(found, int | float)
+        return float(found)
 
     base = at(next(iter(terms)), 0)
     texts = {one["key"]: one["text"] for one in load("named_bonuses")["bonus"]}

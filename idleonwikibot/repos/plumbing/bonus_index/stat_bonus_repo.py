@@ -290,7 +290,7 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against, argument))
                 if source is None:
                     continue
-            if (term.kind == "save" and resolver.source_of(term, rule) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
+            if term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking_of(str(term)) if one.kind == "stored"}):
