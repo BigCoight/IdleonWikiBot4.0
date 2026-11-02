@@ -115,11 +115,6 @@
 "reportPrivateUsage" = 1
 "reportUnusedFunction" = 7
 
-["idleonwikibot/core/bonuses/row_reads.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 2
-
 ["idleonwikibot/core/bonuses/stacking.py"]
 "reportPrivateUsage" = 12
 

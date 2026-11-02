@@ -112,11 +112,7 @@
 
 ["idleonwikibot/core/bonuses/resolve.py"]
 "explicit-any" = 6
-"misc" = 69
-
-["idleonwikibot/core/bonuses/row_reads.py"]
-"explicit-any" = 7
-"misc" = 25
+"misc" = 44
 
 ["idleonwikibot/core/bonuses/stacking.py"]
 "misc" = 1
@@ -3983,7 +3979,7 @@
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7
-"misc" = 41
+"misc" = 37
 
 ["idleonwikibot/subjects/world_3/bubba/bubba.py"]
 "explicit-any" = 7

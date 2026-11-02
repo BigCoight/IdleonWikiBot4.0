@@ -6,34 +6,36 @@ itself (`KeyedTerm`, `WordedTerm`) is read by its model instead; these leave as 
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Mapping
-from typing import Any
+from collections.abc import Callable, Mapping, Sequence
+
+from idleonwikibot.core.extract.game_values import JsonLike
+from idleonwikibot.models._core.types import spaced
 
 #: How a key is compared with the field it indexes. Numbers are compared as the
 #: game writes them, so 10 and "10" are one key.
 NUMBER = re.compile(r"^-?\d+(\.0+)?$")
 
 
-def same_key(value: Any) -> str:
+def same_key(value: object) -> str:
     text = str(value)
     return str(int(float(text))) if NUMBER.match(text) else text
 
 
-def misc_text(value: Any) -> str:
+def misc_text(value: object) -> str:
     """An item's misc stat as the game keys it: the text without its number.
 
     ``"10% Mining Efficincy"`` is ``"% MINING EFFICINCY"``, the key
     ``IDforETCbonus`` holds for bonus 10.
     """
     text = re.sub(r"^\s*[-+]?\d+(\.\d+)?", "", str(value))
-    return " ".join(text.replace("_", " ").upper().split())
+    return " ".join(spaced(text).upper().split())
 
 
 #: The comparisons a source may ask for, by name.
-NORMALISE: dict[str, Callable[[Any], str]] = {"same": same_key, "misc": misc_text}
+NORMALISE: dict[str, Callable[[object], str]] = {"same": same_key, "misc": misc_text}
 
 
-def keeps(where: str, row: Mapping[str, Any]) -> bool:
+def keeps(where: str, row: Mapping[str, JsonLike]) -> bool:
     """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
     ``path!=a|b`` for all but those, conditions joined with ``&``."""
     for condition in filter(None, (one.strip() for one in where.split("&"))):
@@ -46,18 +48,20 @@ def keeps(where: str, row: Mapping[str, Any]) -> bool:
 
 
 #: A repository's rows, ``key -> the row as its export writes it``.
-Rows = Mapping[str, Mapping[str, Any]]
+Rows = Mapping[str, Mapping[str, JsonLike]]
 
 
-def values_at(row: Any, path: str) -> list[tuple[Any, int | None]]:
+def values_at(row: JsonLike, path: str) -> list[tuple[JsonLike, int | None]]:
     """The values at ``path`` in a row, each with its list index if it is in one."""
     if path == "":
         return [(row, None)]
     head, _, rest = path.partition(".")
     if head.endswith("[]"):
         items = row.get(head[:-2]) if isinstance(row, Mapping) else None
-        found: list[tuple[Any, int | None]] = []
-        for index, item in enumerate(items or []):
+        if not isinstance(items, Sequence) or isinstance(items, str):
+            return []
+        found: list[tuple[JsonLike, int | None]] = []
+        for index, item in enumerate(items):
             found.extend((value, index) for value, _ in values_at(item, rest))
         return found
     if not isinstance(row, Mapping) or head not in row:
