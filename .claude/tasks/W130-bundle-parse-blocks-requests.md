@@ -1,4 +1,4 @@
-# The bundle parse blocks other requests while it runs
+# Task W130 — The bundle parse blocks other requests while it runs
 
 **Touches:** `core/app/preparing.py`, `core/app/capture_view.py`
 

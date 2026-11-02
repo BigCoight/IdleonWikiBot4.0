@@ -1,4 +1,4 @@
-# Build StatBonusRepo, AssetRepo and TalentLibraryVipRepo on builds older than the tables they read
+# Task W133 — Build StatBonusRepo, AssetRepo and TalentLibraryVipRepo on builds older than the tables they read
 
 **Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** S · **Touches:**
 `idleonwikibot/repos/misc/stat_bonus_repo.py`, `repos/misc/asset_repo.py`,

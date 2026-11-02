@@ -1,4 +1,4 @@
-# Task 40: Server tests pin their snapshot, and the event box prize rule checked
+# Task W123 — Server tests pin their snapshot, and the event box prize rule checked
 
 **Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:** `tests/test_server_data.py`,
 `tests/test_friend_bonuses.py`, `tests/test_export.py`, `core/extract/server_pass.py`,

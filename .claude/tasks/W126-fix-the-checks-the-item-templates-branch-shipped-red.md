@@ -1,4 +1,4 @@
-# Task 3 — Fix the checks the item-templates branch shipped red
+# Task W126 — Task 3 — Fix the checks the item-templates branch shipped red
 
 `item-templates-of-our-own` merged with `pytest` green — **3,547 passed** — and
 `ruff` and `mypy` both failing. Step 6 asks for all three.

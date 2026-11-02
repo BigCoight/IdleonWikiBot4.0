@@ -1,4 +1,4 @@
-# Task 18: State the rule, not the task or decision number
+# Task W129 — State the rule, not the task or decision number
 
 **Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** M · **Touches:**
 comments and strings across `idleonwikibot/`, `tests/`, `docs/`, `README.md`,

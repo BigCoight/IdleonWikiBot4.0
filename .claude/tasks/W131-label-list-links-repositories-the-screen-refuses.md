@@ -1,4 +1,4 @@
-# The Label list links repositories its screen refuses
+# Task W131 — The Label list links repositories its screen refuses
 
 **Touches:** `core/app/templates/label_list.html`, `core/app/labelling_view.py`
 

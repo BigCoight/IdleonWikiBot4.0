@@ -1,4 +1,4 @@
-# Settle the label-table rows for O2.28, O2.32 and O2.35, whose bundles no archive holds
+# Task W132 — Settle the label-table rows for O2.28, O2.32 and O2.35, whose bundles no archive holds
 
 **Model:** Sonnet 5.5 · **Effort:** `low` · **Size:** S · **Touches:**
 `idleonwikibot/overrides/archive/versions.toml`

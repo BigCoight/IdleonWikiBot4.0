@@ -1,4 +1,4 @@
-# Task 41: The Pet Mart's daily free gems, recorded and computed
+# Task W122 — The Pet Mart's daily free gems, recorded and computed
 
 **Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:**
 `core/server/record.py`, `facts/` (a new fact), `repos/server/`, `models/server/`,
