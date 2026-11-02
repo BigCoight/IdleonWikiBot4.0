@@ -8,6 +8,7 @@ from idleonwikibot.models.items.carry_capacity_bag import (
     CarryCapacityBag as CarryCapacityBag,
 )
 from idleonwikibot.models.items.det_drops import DetDrops as DetDrops
+from idleonwikibot.models.items.equip_slot import EquipSlot as EquipSlot
 from idleonwikibot.models.items.item import Item as Item
 from idleonwikibot.models.items.item_code_grant import ItemCodeGrants as ItemCodeGrants
 from idleonwikibot.models.items.item_coupon import ItemCoupon as ItemCoupon
@@ -22,6 +23,7 @@ from idleonwikibot.repos.items.carry_capacity_repo import (
     CarryCapacityRepo as CarryCapacityRepo,
 )
 from idleonwikibot.repos.items.det_drops_repo import DetDropsRepo as DetDropsRepo
+from idleonwikibot.repos.items.equip_slot_repo import EquipSlotRepo as EquipSlotRepo
 from idleonwikibot.repos.items.etc_bonus_repo import EtcBonusRepo as EtcBonusRepo
 from idleonwikibot.repos.items.item_code_grant_repo import (
     ItemCodeGrantRepo as ItemCodeGrantRepo,
