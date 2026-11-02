@@ -16,6 +16,9 @@ not listed. The rest are judged in order, the first that applies deciding:
 6. an item's picture: the item's name;
 7. a family the wiki holds none of: no wiki convention, not sent;
 8. anything else: no rule names it, for the maintainer to decide.
+
+The animations ``sprites`` cut from a build's new sheets join them under the export's names, which
+are the wiki's (``<Name> Idle.gif``); a companion's only as its idle one, all the wiki keeps of one.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ from typing import TypedDict
 
 from pydantic import TypeAdapter
 
+from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule
 from idleonwikibot.core.wiki.wiki_file_list import WikiFiles, loose
 from idleonwikibot.models.overrides.wiki.row_pictures import NewArt
@@ -39,14 +43,23 @@ from idleonwikibot.models.plumbing.assets.asset_kind import NamedBy
 #: The list of a build's arrivals, beside its export.
 ARRIVALS = Path("new") / "new.json"
 
+#: The folder the export writes companions' animations to: the wiki holds only a companion's idle one.
+COMPANIONS = "Companion"
+
 
 class _Arrival(TypedDict):
+    key: str
     id: str
     picture: str
 
 
+class _Sheet(TypedDict):
+    key: str
+
+
 class _Arrivals(TypedDict):
     art: list[_Arrival]
+    sheets: list[_Sheet]
 
 
 _ARRIVALS: TypeAdapter[_Arrivals] = TypeAdapter(_Arrivals)
@@ -75,8 +88,31 @@ def arrivals(label: str, exported_root: Path) -> list[str]:
     Raises:
         FileNotFoundError: If the build has no ``new/new.json``.
     """
-    listed = _ARRIVALS.validate_json((exported_root / label / ARRIVALS).read_bytes())
-    return [one["id"] for one in listed["art"] if one["picture"]]
+    return [one["id"] for one in _arrived(label, exported_root)["art"] if one["picture"]]
+
+
+def animations(label: str, exported_root: Path, images: ImageIndex) -> list[tuple[str, Path]]:
+    """The animations ``sprites`` cut from the sheets a build added, each with its sheet's internal
+    path: a monster's every one (``<Name> Idle.gif``, as the wiki names them), a companion's idle one.
+
+    Raises:
+        FileNotFoundError: If the build has no ``new/new.json``.
+    """
+    listed = _arrived(label, exported_root)
+    paths = {one["key"]: one["id"] for one in listed["art"]}
+    found: list[tuple[str, Path]] = []
+    for sheet in listed["sheets"]:
+        source = paths.get(sheet["key"])
+        if source is None or source not in images.written:
+            continue
+        drawn = images.root / images.written[source]
+        cut = sorted(drawn.parent.glob(f"{drawn.stem} *.gif"))
+        found += [(source, one) for one in cut if drawn.parent.name != COMPANIONS or one.stem.endswith(" Idle")]
+    return found
+
+
+def _arrived(label: str, exported_root: Path) -> _Arrivals:
+    return _ARRIVALS.validate_json((exported_root / label / ARRIVALS).read_bytes())
 
 
 def asset_pattern(rule: Rule) -> re.Pattern[str] | None:
