@@ -22,8 +22,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.notes import NoteCall, note_calls
-from idleonwikibot.core.wiki.picture_index import loose
 from idleonwikibot.core.wiki.update_checks import read_in_batches
+from idleonwikibot.core.wiki.wiki_file_list import loose
 
 #: The templates a bonus list is drawn by.
 LIST_TEMPLATES = ("Template:BonusModifiers", "Template:Skillingbonus")

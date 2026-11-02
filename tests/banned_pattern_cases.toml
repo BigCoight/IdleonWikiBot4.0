@@ -22,7 +22,6 @@
 "core/wiki/ledger.py" = 1
 "core/wiki/override_claims.py" = 1
 "core/wiki/part.py" = 2
-"core/wiki/picture_index.py" = 1
 "core/wiki/row_patterns.py" = 1
 "core/wiki/sandbox_write.py" = 1
 "facts/account/friends/friend_bonuses.py" = 1
@@ -725,7 +724,7 @@
 "core/wiki/help_index.py" = 3
 "core/wiki/ledger.py" = 3
 "core/wiki/max_levels.py" = 9
-"core/wiki/module_layout.py" = 5
+"core/wiki/module_layout.py" = 4
 "core/wiki/notes.py" = 3
 "core/wiki/override_claims.py" = 4
 "core/wiki/part.py" = 3

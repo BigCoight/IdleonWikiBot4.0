@@ -26,6 +26,7 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import picture_index, shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
 
@@ -61,7 +62,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
         game = picture_index.game_hashes(args.exported_root / resolved.label / "images")
-        wiki = picture_index.WikiFiles.from_wiki(Wiki(api_for(args.api)))
+        wiki = WikiFiles.from_wiki(Wiki(api_for(args.api)))
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
     unbuilt: list[str] = []

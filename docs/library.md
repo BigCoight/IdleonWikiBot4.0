@@ -77,8 +77,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `MissingIndex` (`core.wiki.picture_index`): A build has no picture index yet
 - class `Rule` (`core.wiki.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
 - `rules` (`core.wiki.picture_index`): Each repository's rule, by class name
-- `loose` (`core.wiki.picture_index`): A file name with case and everything but letters and digits dropped
-- class `WikiFiles` (`core.wiki.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
 - `game_hashes` (`core.wiki.picture_index`): Each internal asset path the images export wrote, to its file's SHA-1
 - class `Built` (`core.wiki.picture_index`): The index of one build: each repository's rows, and what the build contradicted
 - `build` (`core.wiki.picture_index`): The index of every row
