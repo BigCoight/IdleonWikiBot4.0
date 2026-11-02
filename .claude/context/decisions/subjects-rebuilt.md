@@ -149,3 +149,9 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **The same name and the same words, at the same slot, are one bonus**, with one row and one name: a trophy and its replica, identical items. Words are the bonus's text, and for a worn item what it adds and when.
 - **Where a name is still shared**, a qualifier is added in turn, each only where it differs among those sharing the name: the item's type (`Ring`); the system's words (Upgrade Vault against Gem Shop); the row's own words where its model gives them (`LabelledRow.row_label`, e.g. a bubble's cauldron); then a number in the game's order.
 
+
+## A term's key from the code it calls (the maintainer, 2026-11-02)
+
+- **The stat formulas read every block a stat block calls**, to the last call, and follow a block that hands the keys it has no branch for to another (`Holes` to `Holes2`).
+- **The code gives a call term's key; the file names the repository.** The code cannot choose the repository where several read one list (`ResearchStuff.Grid_Bonus`'s list has 25 readers). A `bonus_terms.toml` source leaves `key` out wherever the called branch indexes a list of its repository by one argument set (`core/bonuses/code_keys.py`). A source that still writes it is reported, so the file only shrinks. A source with no key in either is left out and reported, never read as key 0.
+- An argument the branch reassigns, or reads only through another lookup (`GodsInfo[Divinity[t]]`), does not index the list.

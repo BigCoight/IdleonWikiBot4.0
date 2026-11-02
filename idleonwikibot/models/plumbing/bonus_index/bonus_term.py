@@ -18,7 +18,8 @@ class BonusTerm(Model):
     save: str = ""
     dispatch: str = ""
     prefix: str = ""
-    key: int | list[int] = 0
+    #: The file's, or else the one the called code shows; None where neither gives one.
+    key: int | list[int] | None = None
     key_min: int | None = None
     key_max: int | None = None
     key_offset: int = 0
@@ -49,9 +50,12 @@ class BonusTerm(Model):
 
     @classmethod
     def entered(cls, kind: str, entry: BonusTermsSource, lists: frozenset[str] = frozenset(),
-                read_from_code: bool = False) -> BonusTerm:
-        """The term an entry of the file names, of ``kind``, with the lists its called code reads."""
-        given = {"kind": kind, "lists": sorted(lists), "read_from_code": read_from_code}
+                read_from_code: bool = False, code_key: int | list[int] | None = None) -> BonusTerm:
+        """The term an entry of the file names, of ``kind``, with the lists its called code reads and,
+        where the file leaves it out, the key the code shows."""
+        given: dict[str, object] = {"kind": kind, "lists": sorted(lists), "read_from_code": read_from_code}
+        if entry.key is None and code_key is not None:
+            given["key"] = code_key
         return cls.model_validate(RowParts(entry, {*type(entry).model_fields, *given}, _kept, given),
                                   from_attributes=True)
 

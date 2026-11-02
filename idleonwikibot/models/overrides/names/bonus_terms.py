@@ -15,7 +15,8 @@ class BonusTermsSource(OverrideRow):
     save: str = ""
     dispatch: str = ""
     prefix: str = ""
-    key: int | list[int] = 0
+    #: Left out where the called code shows it (`core.bonuses.code_keys`).
+    key: int | list[int] | None = None
     key_min: int | None = None
     key_max: int | None = None
     key_offset: int = 0

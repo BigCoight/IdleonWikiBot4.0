@@ -8,6 +8,7 @@ from typing import TypedDict
 
 from pydantic import BaseModel
 
+from idleonwikibot.core.bonuses.code_keys import keyed_from_code
 from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
@@ -43,6 +44,7 @@ from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
+from idleonwikibot.repos.plumbing.bonus_index.bonus_term_repo import list_readers
 from idleonwikibot.repos.plumbing.bonus_index.exported_rows import exported_rows
 from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
     StatStore,
@@ -112,6 +114,9 @@ class StatBonusRepo(Repository[StatBonus]):
         screens = self.fact(SCREEN_FORMULAS)
         formulas = Formulas.read(record, screens)
         sources, working = bonus_terms()
+        sources, unkeyed = keyed_from_code(sources, record, list_readers())
+        for problem in unkeyed:
+            self.version.problem(problem)
         resolver = self.resolver({one.repository for one in sources} | {one.via_repository for one in sources}
                                  | {ItemRepo.__name__}, sources, working)
         self._check_worn(record)

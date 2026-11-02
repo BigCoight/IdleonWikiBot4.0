@@ -16,3 +16,10 @@ def test_a_list_is_keyed_by_the_inputs_indexing_it_a_number_index_passed_over() 
     held = 'a.engine.getGameAttribute("CustomLists").h'
     code = f"function _(){{return {held}.CosmoUpgrades[0|t][0|i][0]*{held}.Research[58][0|t]+{held}.Plain[3]}}"
     assert code_indexes(code, ["t", "i"]) == {"CosmoUpgrades": (0, 1), "Research": (0,)}
+
+
+def test_an_input_the_code_sets_or_reads_through_a_lookup_indexes_nothing() -> None:
+    held = 'a.engine.getGameAttribute("CustomLists").h'
+    code = (f"function _(){{for(s=0;80>s;)i=s++,x+={held}.Exotic[i][3];"
+            f"return {held}.Gods[0|a.engine.getGameAttribute(\"Divinity\")[t+12]][13]+{held}.Plain[t]}}")
+    assert code_indexes(code, ["t", "i"]) == {"Plain": (0,)}

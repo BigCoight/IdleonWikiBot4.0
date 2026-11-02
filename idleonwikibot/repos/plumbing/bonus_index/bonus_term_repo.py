@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.bonuses.code_keys import code_key
 from idleonwikibot.core.bonuses.code_lists import code_lists
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     STAT_FORMULAS,
@@ -31,7 +32,7 @@ class BonusTermRepo(Repository[BonusTerm]):
 
     def build(self) -> None:
         held = override_file(BonusTermsFile)
-        record, readers = self.fact(STAT_FORMULAS), _readers()
+        record, readers = self.fact(STAT_FORMULAS), list_readers()
         for at, source in enumerate(held.source):
             if self._shown(f"source {at}", source.evidence):
                 rule = _rule(record, source.call, source.dispatch or source.call)
@@ -39,7 +40,8 @@ class BonusTermRepo(Repository[BonusTerm]):
                 # A term reading its rows through another list (a stamp's key in StampBonusIndex, its row
                 # an item) is not shown by its list alone, and stays the file's until its model reads it.
                 read = bool(lists) and source.repository in {name for one in lists for name in readers.get(one, ())}
-                self.add(f"source {at}", BonusTerm.entered("source", source, lists, read))
+                shown = code_key(record, source.call, source.dispatch, source.repository, source.slot, readers)                     if record is not None and source.call and source.key is None else None
+                self.add(f"source {at}", BonusTerm.entered("source", source, lists, read, shown))
 
     def _shown(self, key: str, evidence: str) -> bool:
         """Whether the entry quotes the code that shows it; refused where it does not."""
@@ -53,7 +55,7 @@ def _rule(record: StatFormulasRecord | None, call: str, key: str) -> StatRule | 
     return record.rule(call, key) if record is not None and call else None
 
 
-def _readers() -> dict[str, set[str]]:
+def list_readers() -> dict[str, set[str]]:
     """Each section's reading repositories, and the Combined repositories joining onto one of them."""
     joining: dict[str, set[str]] = {}
     for one in all_repositories():

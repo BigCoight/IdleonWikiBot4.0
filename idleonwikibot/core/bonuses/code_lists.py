@@ -39,10 +39,17 @@ def code_indexes(code: str, inputs: list[str]) -> dict[str, tuple[int, ...]]:
     """Each list the code reads by name, with the inputs indexing it, outermost first, each by its place
     among ``inputs``: ``CosmoUpgrades[0|t][0|i]`` with inputs ``t, i`` is ``(0, 1)``. An index naming no
     input, or several, ends the key there; a list read with no input index is left out. Where a list is
-    read several ways, the longest key."""
+    read several ways, the longest key.
+
+    An input the code assigns is no longer the argument (the minifier reuses its name as a loop
+    variable), and one read only inside another lookup (``GodsInfo[Divinity[t]]``) is a value found by
+    the argument, not the argument: neither indexes the list."""
     source = code.encode()
+    root = parse(source).root_node
+    assigned = _assigned(root, source)
+    inputs = [one if one not in assigned else "" for one in inputs]
     found: dict[str, tuple[int, ...]] = {}
-    for node in walk(parse(source).root_node):
+    for node in walk(root):
         holder = game_attribute(node, source)
         if holder is None or holder in DNSM_NAMES or node.parent is None:
             continue
@@ -69,8 +76,33 @@ def _indexed_by(held: Node, source: bytes, inputs: list[str]) -> tuple[int, ...]
         index = up.child_by_field_name("index")
         if index is None or index.type == "number":
             continue
-        named = {text_of(one, source) for one in walk(index) if one.type == "identifier"} & set(inputs)
+        named = set(_direct_names(index, source)) & set(inputs) - {""}
         if len(named) != 1:
             break
         key.append(inputs.index(named.pop()))
     return tuple(key)
+
+
+#: The nodes that set the name they hold: ``t = …``, ``t += …``, ``t++``, ``var t = …``.
+_SETTERS = {"assignment_expression": "left", "augmented_assignment_expression": "left",
+            "update_expression": "argument", "variable_declarator": "name"}
+
+
+def _assigned(root: Node, source: bytes) -> set[str]:
+    """Every plain name the code sets."""
+    found: set[str] = set()
+    for node in walk(root):
+        field = _SETTERS.get(node.type)
+        target = node.child_by_field_name(field) if field else None
+        if target is not None and target.type == "identifier":
+            found.add(text_of(target, source))
+    return found
+
+
+def _direct_names(node: Node, source: bytes) -> list[str]:
+    """The names in ``node`` outside any lookup inside it."""
+    if node.type == "identifier":
+        return [text_of(node, source)]
+    if node.type == "subscript_expression":
+        return []
+    return [name for one in node.named_children for name in _direct_names(one, source)]

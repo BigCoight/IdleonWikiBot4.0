@@ -62,7 +62,8 @@ class Source:
     #: reads monument 0's reward 1, the repository's key ``0:1``). With
     #: ``prefix``, -1 in the list stands for the rest of the first argument:
     #: ``RiftStuff("RiftSkillBonus,0", 1)`` with ``key = [-1, 1]`` is ``0:1``.
-    key: int | list[int] = 0
+    #: None where the file leaves it to the code (`code_keys`); a source reading no key reads 0.
+    key: int | list[int] | None = None
     #: Only keys from ``key_min`` up to, not including, ``key_max``, less
     #: ``key_offset``: ``MainframeBonus(e)`` is lab bonus ``e`` below 100 and
     #: jewel ``e - 100`` from 100. Unset bounds are open.
@@ -170,7 +171,7 @@ class Source:
             rest = (first[len(self.prefix):] if isinstance(first, str) else "") or None
             if not isinstance(self.key, list):
                 return rest
-        positions = self.key if isinstance(self.key, list) else [self.key]
+        positions = self.key if isinstance(self.key, list) else [self.key or 0]
         parts = [rest if one == -1 else (term.args[one] if one < len(term.args) else None)
                  for one in positions]
         if any(one is None for one in parts):
