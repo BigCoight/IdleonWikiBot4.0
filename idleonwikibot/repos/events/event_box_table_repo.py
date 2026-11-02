@@ -9,6 +9,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.events.event_box_fold import fold
+from idleonwikibot.repos.events.event_box_rules import without_event
 
 
 class EventBoxTableRepo(Repository[EventBoxTable]):
@@ -22,6 +23,8 @@ class EventBoxTableRepo(Repository[EventBoxTable]):
 
     sections = ()
     place = Place("Events")
+    #: Whether the boxes are read as opened with no event running.
+    idle = False
 
     boxes: EventBoxFacts
     monsters: MonsterRepo
@@ -31,4 +34,5 @@ class EventBoxTableRepo(Repository[EventBoxTable]):
         for row in self.boxes.as_list:
             by_box.setdefault(row.box, []).append(row)
         for box, rows in by_box.items():
+            rows = without_event(rows) if self.idle else rows
             self.add(box, fold(box, rows, lambda one: self.monsters.get(one) is not None))

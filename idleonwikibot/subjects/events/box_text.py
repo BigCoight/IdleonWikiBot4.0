@@ -69,7 +69,7 @@ def formula(stat: dict[str, Any]) -> str:
         text = f"{figure(stat['mul'], 14)} &times; {text}"
     if stat.get("add") and stat["add"] != 0:
         text = f"{_amount_text(stat['add'])} + {text}"
-    return f"&lfloor;{text}&rfloor;"
+    return f"floor({text})"
 
 
 def box_lines(box: dict[str, Any]) -> list[str]:

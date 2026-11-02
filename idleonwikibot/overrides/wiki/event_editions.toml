@@ -28,6 +28,9 @@
 #              the code that opens it in this build.
 #   uses       item ids of items whose own use rolls, published from this
 #              build's inventory code (the Skeleton Key).
+#   idle       present, to read the boxes as opened with no event running: the
+#              leaves that need a running event are left out. An edition
+#              of this kind is a build, not an event.
 #   why        the evidence for `build`: the edition's dates and the builds
 #              that hold its state. An entry without one is refused.
 #
@@ -64,6 +67,18 @@ why = """Server key `Winter`, end 2022-01-01 07:00 UTC. Its state is in 2021-12-
 
 [[edition]]
 event = "Easter"
+year = 2021
+key = "Easter2021"
+build = "2021-04-08"
+minigame = false
+shop = false
+boxes = ["Quest42", "Quest44", "Quest43"]
+quests = ["Egggulyte"]
+uses = []
+why = """Ran 2021-04-08 to 2021-04-20. The build names no server key for it, so the key is the edition's own name. 2021-04-08 is the only build published between its start and 2021-05-31. Its `EasterEgg`, `EasterGoldEgg` and `EasterCandyBunny` branches are the 2021 odds."""
+
+[[edition]]
+event = "Easter"
 year = 2022
 key = "Easter"
 build = "2022-04-21"
@@ -72,6 +87,17 @@ shop = false
 boxes = ["Quest42", "Quest44", "Quest43"]
 uses = []
 why = """Server key `Easter`, end 2022-05-01 07:00 UTC. Its state is in 2022-04-21 to 2022-07-12; 2022-04-21 is the only one published before the end."""
+
+[[edition]]
+event = "Spring Splendor"
+year = 2023
+key = "springFR"
+build = "1.83"
+minigame = false
+shop = false
+boxes = ["Quest75"]
+uses = []
+why = """Server key `springFR`, 2023-05-24 to 2023-06-11. Its state is in 1.82c and 1.83; 1.83 (2023-06-02) is the last published before the end."""
 
 [[edition]]
 event = "iOS Release"
@@ -327,3 +353,15 @@ icon = "Prisma Bubble"
 link = "Prisma Bubble"
 evidence = """The Daily Dig raises the slot with \
 `The_treasure_was_Prisma_Bubbles_for_Alchemy!` (1.22)."""
+
+[[edition]]
+event = "Current Build"
+year = 2026
+key = "CurrentBuild"
+build = "1.25"
+minigame = false
+shop = false
+boxes = ["Quest70", "Quest88", "Quest42", "Quest44", "Quest43", "Quest50"]
+uses = []
+idle = true
+why = """Not an event: the boxes of 1.25, the newest build, opened with no event running (the leaves that test the event's state as on are left out). Phone Box, Golden Oyster, Egg Capsule and Beach Oyster are the items whose pages show it."""

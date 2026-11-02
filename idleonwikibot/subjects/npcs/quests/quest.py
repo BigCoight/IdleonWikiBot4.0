@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import TypedDict
 
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
@@ -18,8 +18,26 @@ from idleonwikibot.subjects._core.shared import name_key
 PLACE = Place("Quests")
 
 
-def quest_rows(source: Source) -> list[dict[str, Any]]:
-    """Every quest an NPC offers, rendered as the page's columns.
+class QuestRow(TypedDict):
+    """One quest as the page's columns."""
+
+    npc: str
+    npcKey: str
+    name: str
+    nameKey: str
+    internalName: str
+    order: int
+    text: str
+    difficulty: float
+    requirements: str
+    consumed: str
+    rewards: str
+    accountWide: str
+    reclaimable: str
+
+
+def quest_rows(source: Source, only: str | None = None) -> list[QuestRow]:
+    """Every quest an NPC offers, rendered as the page's columns; ``only`` limits it to the NPC shown by that name.
 
     **The rendering is `core.wiki.npc`'s, not a second copy.** That module
     already turns a quest into the six parameters `Template:Quest` takes, and
@@ -37,29 +55,29 @@ def quest_rows(source: Source) -> list[dict[str, Any]]:
         one.internal_name for one in source.repo(QuestNameRepo).as_list if one.reclaimable
     }
 
-    rows: list[dict[str, Any]] = []
+    rows: list[QuestRow] = []
     for key, one in source.repo(NpcRepo).items():
         npc_name = source.npc_name(str(key))
+        if only is not None and npc_name != only:
+            continue
         for order, quest in enumerate(one.quests, start=1):
             name = str(quest.name)
             rows.append(
-                {
-                    "npc": npc_name,
-                    "npcKey": name_key(npc_name),
-                    "name": name,
-                    "nameKey": name_key(name),
-                    "internalName": str(quest.internal_name),
-                    "order": order,
-                    "text": npc_module._summary(str(quest.text)),
-                    "difficulty": quest.difficulty,
-                    "requirements": npc_module._requirements(quest, source),
-                    "consumed": "Yes" if quest.consume_items else "No",
-                    "rewards": ", ".join(
-                        npc_module.component(part, source) for part in quest.rewards
-                    ),
-                    "accountWide": _yes(str(quest.internal_name) in account_wide),
-                    "reclaimable": _yes(str(quest.internal_name) in reclaimable),
-                }
+                QuestRow(
+                    npc=npc_name,
+                    npcKey=name_key(npc_name),
+                    name=name,
+                    nameKey=name_key(name),
+                    internalName=str(quest.internal_name),
+                    order=order,
+                    text=npc_module._summary(str(quest.text)),
+                    difficulty=quest.difficulty,
+                    requirements=npc_module._requirements(quest, source),
+                    consumed="Yes" if quest.consume_items else "No",
+                    rewards=", ".join(npc_module.component(part, source) for part in quest.rewards),
+                    accountWide=_yes(str(quest.internal_name) in account_wide),
+                    reclaimable=_yes(str(quest.internal_name) in reclaimable),
+                )
             )
     return rows
 

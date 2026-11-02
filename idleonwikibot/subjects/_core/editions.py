@@ -18,6 +18,7 @@ from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRep
 from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
 from idleonwikibot.subjects._core.boxes import box_table
 from idleonwikibot.subjects._core.uses import use_table
+from idleonwikibot.subjects.npcs.quests.quest import quest_rows
 
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.
@@ -48,12 +49,10 @@ def editions() -> list[dict[str, Any]]:
 
 def currencies() -> dict[str, dict[str, Any]]:
     """What a page shows for each account slot a tier raises, by slot."""
-    out: dict[str, dict[str, Any]] = {}
-    for entry in load("event_editions").get("currency", []):
-        out[str(entry["slot"])] = {
-            key: entry[key] for key in ("name", "icon", "item", "link") if key in entry
-        }
-    return out
+    return {
+        str(entry["slot"]): {key: entry[key] for key in ("name", "icon", "item", "link") if key in entry}
+        for entry in load("event_editions").get("currency", [])
+    }
 
 
 def payload(source: Source) -> dict[str, Any]:
@@ -87,12 +86,13 @@ def _edition(
         "build": entry["build"],
         "ends": _ends(edition),
     }
-    if entry.get("minigame"):
+    if entry["minigame"]:
         row["minigame"] = _minigame(key, edition, names, shown, not_drawn)
-    if entry.get("shop"):
+    if entry["shop"]:
         row["shop"] = _shop(key, edition)
-    row["boxes"] = [box_table(edition, names, box) for box in entry.get("boxes", [])]
-    row["uses"] = [use_table(edition, names, item, shown) for item in entry.get("uses", [])]
+    row["boxes"] = [box_table(edition, names, box, "idle" in entry) for box in entry["boxes"]]
+    row["quests"] = [one for npc in entry.get("quests", []) for one in quest_rows(edition, only=npc)]
+    row["uses"] = [use_table(edition, names, item, shown) for item in entry["uses"]]
     return row
 
 

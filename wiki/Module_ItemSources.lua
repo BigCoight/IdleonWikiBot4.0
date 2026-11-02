@@ -582,8 +582,17 @@ function p.bulk(wanted)
         -- An event source says so three ways, and any of them counts: the
         -- category an editor picked, the page it links, and the flag for a
         -- drop that only happens while an event runs.
+        -- An item is limited when every source it has is: one that also has
+        -- a source with no end belongs with the rest.
+        local timely, lasting = 0, 0
         for _, row in ipairs(mine) do
-            if TIMELY[row.Kind] then seasonal[one.internal] = true end
+            if impossible(row) then
+                -- not a source a reader can be shown
+            elseif TIMELY[row.Kind] then
+                timely = timely + 1
+            else
+                lasting = lasting + 1
+            end
         end
         for _, row in ipairs(theirs) do
             -- Limited: here for a while and then not. An event is one way of
@@ -603,13 +612,16 @@ function p.bulk(wanted)
                     or mw.ustring.find(link, '^Events[/|#]')
                     or mw.ustring.find(link, '#Limited')
                     or mw.ustring.find(link, '#Retired') then
-                seasonal[one.internal] = true
+                timely = timely + 1
+            else
+                lasting = lasting + 1
             end
             if mw.ustring.find(mw.ustring.lower((row.Category or '') .. ' ' ..
                                                 (row.Link or '')), 'dungeon') then
                 dungeon[one.internal] = true
             end
         end
+        if timely > 0 and lasting == 0 then seasonal[one.internal] = true end
         local out, seen = {}, {}
         local shown = 0
         for _, row in ipairs(mine) do

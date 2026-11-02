@@ -841,7 +841,7 @@
 "subjects/_core/bonus_entries.py" = 12
 "subjects/_core/bonus_systems.py" = 2
 "subjects/_core/boxes.py" = 8
-"subjects/_core/editions.py" = 15
+"subjects/_core/editions.py" = 14
 "subjects/_core/shared.py" = 5
 "subjects/_core/uses.py" = 5
 "subjects/account/character_slots/mechanics.py" = 8
@@ -886,7 +886,6 @@
 "subjects/items/vendors/vendors.py" = 2
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
-"subjects/npcs/quests/quest.py" = 3
 "subjects/plumbing/text/glyphs.py" = 5
 "subjects/talents/classes/classes.py" = 9
 "subjects/talents/talent.py" = 20

@@ -17,7 +17,9 @@ class EventEditionsEdition(OverrideRow):
     minigame: bool
     shop: bool
     boxes: list[str]
+    quests: list[str] = []
     uses: list[str]
+    idle: bool = False
     why: str
 
 
