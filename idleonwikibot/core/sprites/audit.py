@@ -24,7 +24,7 @@ non-bottom edges touched   0.00 .. 0.24      art running off the side or top of 
 per frame                                    which is what a grid one column out does
 blank frames               0.00              a frame the game says exists with nothing
                                              drawn in it
-frame aspect ratio         0.83 .. 1.75      a cell 5 pixels wide, or 12 times taller
+frame aspect ratio         0.82 .. 1.75      a cell 5 pixels wide, or 12 times taller
                                              than it is wide
 largest frame vs median    1.00 .. 1.60      one frame far bigger than its neighbours,
                                              which is two monsters in one cell
@@ -52,13 +52,22 @@ from enum import StrEnum
 from PIL import Image
 
 from idleonwikibot.core.sprites.grid import Grid, candidates
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: The envelope, measured over the twenty hand-worked grids. Each is the worst
 #: value any of those twenty produced, not a number picked to look round.
 MAX_EDGES = 0.24
 MAX_BLANK = 0.0
-MIN_ASPECT, MAX_ASPECT = 0.83, 1.75
+#: Catherine's 5 x 5 cells (58 x 70) are 0.829: a tall companion, cut right.
+MIN_ASPECT, MAX_ASPECT = 0.82, 1.75
 MAX_SPREAD = 1.60
+
+#: The share of a cell edge the art must cover to count as running off it. A
+#: grid one column out cuts through a body: on 1.25 every such cut of a monster
+#: covered 0.235 of an edge or more, while Catherine's clean companion sheet
+#: touches at most 0.057 -- a hair tip or a paw resting on the line. The
+#: narrowest share that passes her moves no monster's chosen grid.
+RUN_OFF = bot_parameter(0.06, why="the narrowest edge share that passes a clean sheet's tips and moves no grid")
 
 
 class Verdict(StrEnum):
@@ -120,12 +129,9 @@ def audit(sheet: Image.Image, grid: Grid, frames: int) -> Audit:
             blank += 1
             continue
         areas.append((drawn[2] - drawn[0]) * (drawn[3] - drawn[1]))
-        touched += cell.crop((0, 0, frame_width, 1)).getbbox() is not None
-        touched += cell.crop((0, 0, 1, frame_height)).getbbox() is not None
-        touched += (
-            cell.crop((frame_width - 1, 0, frame_width, frame_height)).getbbox()
-            is not None
-        )
+        touched += _runs_off(cell.crop((0, 0, frame_width, 1)))
+        touched += _runs_off(cell.crop((0, 0, 1, frame_height)))
+        touched += _runs_off(cell.crop((frame_width - 1, 0, frame_width, frame_height)))
     edges = touched / frames if frames else 0.0
     empty = blank / frames if frames else 0.0
     aspect = frame_width / frame_height if frame_height else 0.0
@@ -148,6 +154,12 @@ def audit(sheet: Image.Image, grid: Grid, frames: int) -> Audit:
         spread=spread,
         reasons=tuple(reasons),
     )
+
+
+def _runs_off(edge: Image.Image) -> bool:
+    """Whether the art covers more than :data:`RUN_OFF` of one cell edge (an alpha strip)."""
+    area = edge.width * edge.height
+    return area - edge.histogram()[0] > RUN_OFF * area
 
 
 def choose(
