@@ -165,7 +165,7 @@ def test_each_batch_runs_its_own_command() -> None:
         "wiki-upload", "--tree", "changes", "--version", "1.22", "--upload", "--yes"]
     assert publish.command_for("subjects", "1.22", False)[3:] == ["wiki-update", "--version", "1.22"]
     assert publish.command_for("images", "1.22", True, ["P"])[3:] == [
-        "wiki-files", "--version", "1.22", "--red-links-from", "P", "--upload"]
+        "wiki-files", "--version", "1.22", "--new-art", "--red-links-from", "P", "--upload"]
     assert publish.ordered(["images", "changelog"]) == ["changelog", "images"]
 
 

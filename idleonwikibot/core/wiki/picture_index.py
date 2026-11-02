@@ -25,16 +25,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
-from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.wiki.client import Wiki
-from idleonwikibot.core.wiki.row_patterns import cased, filled
+from idleonwikibot.core.wiki.row_patterns import blanks, cased, filled
+from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import wiki_names
@@ -91,9 +89,12 @@ class Rule:
     rows: dict[str, str] = field(default_factory=dict)
 
     def names(self, row: Mapping[str, Any], place: int) -> list[str]:
-        """The wiki files a row's picture could be, in the order the rule prefers them."""
+        """The wiki files a row's picture could be, in the order the rule prefers them;
+        a pattern naming a field the row leaves blank gives none."""
         found = []
         for pattern in self.picture.split("|"):
+            if blanks(pattern, dict(row)):
+                continue
             name = filled(pattern.strip(), dict(row), place, words=self.words)
             stem, dot, suffix = name.rpartition(".")
             if self.case == "title" and dot:
@@ -123,67 +124,6 @@ def rules() -> dict[str, Rule]:
                          none=one.none, owner=one.owner, case=one.case, words=one.words, rows=one.rows)
         for repository, one in override_file(RowPicturesFile).repository.items()
     }
-
-
-def loose(name: str) -> str:
-    """A file name with case and everything but letters and digits dropped."""
-    return re.sub(r"[^a-z0-9]", "", name.lower())
-
-
-@dataclass
-class WikiFiles:
-    """The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects."""
-
-    by_sha1: dict[str, tuple[str, ...]]
-    redirects: frozenset[str] = frozenset()
-    names: frozenset[str] = field(init=False)
-    _loose: dict[str, list[str]] = field(init=False, repr=False)
-    _sha1: dict[str, str] = field(init=False, repr=False)
-
-    def __post_init__(self) -> None:
-        self.names = frozenset(name for held in self.by_sha1.values() for name in held) | self.redirects
-        found: dict[str, list[str]] = defaultdict(list)
-        for name in self.names:
-            found[loose(name)].append(name)
-        self._loose = dict(found)
-        self._sha1 = {name: sha for sha, held in self.by_sha1.items() for name in held}
-
-    @classmethod
-    def from_wiki(cls, wiki: Wiki) -> WikiFiles:
-        """Every file the wiki holds, with its SHA-1, and its file redirects (read-only)."""
-        by_sha1: dict[str, list[str]] = defaultdict(list)
-        redirects: set[str] = set()
-        for params in ({"action": "query", "list": "allimages", "ailimit": "500", "aiprop": "sha1"},
-                       {"action": "query", "list": "allpages", "apnamespace": "6", "apfilterredir": "redirects",
-                        "aplimit": "500"}):
-            listed = str(params["list"])
-            while True:
-                got = wiki._call(params)  # noqa: SLF001
-                for one in got["query"][listed]:
-                    if listed == "allimages":
-                        by_sha1[str(one["sha1"])].append(str(one["name"]).replace("_", " "))
-                    else:
-                        redirects.add(str(one["title"]).partition(":")[2])
-                if "continue" not in got:
-                    break
-                params = {**params, **{key: str(value) for key, value in got["continue"].items()}}
-        return cls({sha: tuple(sorted(held)) for sha, held in by_sha1.items()}, frozenset(redirects))
-
-    def held(self, name: str) -> str:
-        """The file ``name`` stands for on the wiki, or ``""``: itself, or the one
-        file it differs from only in case or punctuation."""
-        if name in self.names:
-            return name
-        matched = self._loose.get(loose(name), [])
-        return matched[0] if len(matched) == 1 else ""
-
-    def sha1_of(self, name: str) -> str:
-        """The SHA-1 of a wiki file, or ``""`` for a redirect or a file whose bytes are unknown."""
-        return self._sha1.get(name, "")
-
-    def with_bytes(self, sha1: str) -> tuple[str, ...]:
-        """The wiki files holding these bytes, by name."""
-        return self.by_sha1.get(sha1, ())
 
 
 def game_hashes(images: Path) -> dict[str, str]:
@@ -269,6 +209,10 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mappi
         held = wiki.held(name)
         if held:
             return {"file": held, "by": "name"}
+    if rule.picture and not wanted:
+        empty = sorted({one for pattern in rule.picture.split("|") for one in blanks(pattern, dict(row))})
+        return {"none": f"its picture is named by {', '.join(empty)}, which the row leaves blank",
+                **({"sprite": sprite} if sprite else {})}
     return {key: value for key, value in (("want", wanted[0] if wanted else ""), ("sprite", sprite)) if value}
 
 
