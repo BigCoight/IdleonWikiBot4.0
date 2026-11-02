@@ -209,7 +209,9 @@ def vault_reads(upgrades: Mapping[int, VaultUpgrade], names: Mapping[str, str]) 
             found.append(Mismatch(PART, *row, values=tuple(scales)))
         summed = [_summed(code, term, names) for code in codes]
         if SAYS_TIMES.search(text) and all(summed):
-            found.append(Mismatch(SUMMED, *row, reaches=tuple({one: None for many in summed for one in many})))
+            named = {one: None for many in summed for one in many if one}
+            unnamed = max(sum(1 for one in many if not one) for many in summed)
+            found.append(Mismatch(SUMMED, *row, reaches=(*named, *[""] * unnamed)))
     return found
 
 

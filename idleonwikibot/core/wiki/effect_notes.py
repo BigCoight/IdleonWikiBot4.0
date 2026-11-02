@@ -21,6 +21,7 @@ from idleonwikibot.core.bonuses.text_effect import (
     SUMMED,
     UNREAD,
     Mismatch,
+    judgements,
     term_names,
     vault_reads,
 )
@@ -148,10 +149,14 @@ def noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
 def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[str | None]:
     """Each vault upgrade's generated note, in the vault's order: what its text says against where the
     code reads it (:func:`core.bonuses.text_effect.vault_reads`); None where they agree, or where the
-    build has no record of the reads. ``stats`` is the bonus flow, which names the bonuses a read is
+    build has no record of the reads, or where a person judged the text to agree
+    (``overrides/names/text_effect.toml``). ``stats`` is the bonus flow, which names the bonuses a read is
     summed with."""
     notes: list[list[str]] = [[] for _ in upgrades]
     vault = {at: one for at, one in enumerate(upgrades) if isinstance(one, VaultUpgrade)}
+    agreed = [one for one in judgements() if one.kind == "agrees"]
     for found in vault_reads(vault, term_names(stats)):
+        if any(one.covers(found) for one in agreed):
+            continue
         notes[int(found.key)].append(mismatch_note(found))
     return [" ".join(held) or None for held in notes]

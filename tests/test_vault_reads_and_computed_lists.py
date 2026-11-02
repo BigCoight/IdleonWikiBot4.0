@@ -129,7 +129,8 @@ def test_no_flow_grant_reads_a_computed_list_past_its_end(newest: Callable[[], V
     lengths = repo.fact(TALENT_COMPUTED_LISTS)
     if lengths is None:
         pytest.skip("no talent_computed_lists record on this build")
-    past = [(stat.id, grant.key, grant.slot) for stat in repo.as_list for grant in stat.grants
-            if grant.term.startswith("DNSM.CalcTalentMAP[") and grant.slot is not None
-            and grant.slot >= lengths.lengths.get(grant.key, grant.slot + 1)]
+    read = [(stat.id, grant.key, grant.term.removeprefix("DNSM.CalcTalentMAP[").rstrip("]").split(", "))
+            for stat in repo.as_list for grant in stat.grants if grant.term.startswith("DNSM.CalcTalentMAP[")]
+    past = [one for one in read if len(one[2]) > 1 and one[1] in lengths.lengths
+            and int(one[2][1]) >= lengths.lengths[one[1]]]
     assert past == []

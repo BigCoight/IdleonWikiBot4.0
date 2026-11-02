@@ -54,3 +54,18 @@ text = "+{ All Skill Efficiency"
 kind = "shown"
 page = "Divinity"
 why = "Divinity(\"BlesssBonus\", 2) multiplies level x GodsInfo[2][14] by min(1.8, max(0.1, 4 * pow(0.01 * (B + 1e4) / max(10B + 10, 1), 2))), B the character's own efficiency"
+
+[[row]]
+repository = "VaultUpgradeRepo"
+key = "60"
+text = "+{% Cooking EXP Gain. This bonus is weird, it"
+kind = "agrees"
+why = "the text's second line says the bonus goes up faster the more it is levelled, which is the code's more a level past levels 25 to 450"
+
+[[row]]
+repository = "VaultUpgradeRepo"
+key = "All Armoured Up"
+text = "All equipment gives }x more DEF stat."
+kind = "shown"
+page = "Upgrade Vault"
+why = "TotalStats Defence adds VaultUpgBonus(46) to the AlchBubbles.DefPct sum with card 15 and companion 21, inside one 1 + (...)/100 factor"

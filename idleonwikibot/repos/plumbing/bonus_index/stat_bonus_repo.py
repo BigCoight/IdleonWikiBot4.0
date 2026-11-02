@@ -325,9 +325,10 @@ class StatBonusRepo(Repository[StatBonus]):
         return _Direct(grants, includes, unresolved, found, stored)
 
     def _past_end(self, term: Term, row: Row) -> bool:
-        """Whether ``term`` reads ``row``'s computed list at a slot past the list's end."""
+        """Whether ``term`` reads ``row``'s computed list at an index past the list's end
+        (``CalcTalentMAP[42][9]`` on a list of 9)."""
         length = self._lengths.get(term.name, {}).get(row.key) if term.kind == "table" else None
-        return length is not None and row.slot is not None and row.slot >= length
+        return length is not None and len(term.args) > 1 and term.args[1] not in range(length)
 
     @staticmethod
     def _carriers(total: Total, resolver: Resolver, formulas: Formulas, rule: str) -> list[StatBonusGrant]:
