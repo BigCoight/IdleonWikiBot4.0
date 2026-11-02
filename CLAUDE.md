@@ -39,7 +39,7 @@ Before writing a helper, search `docs/library.md` (every shared function by need
 
 ## A task
 
-A session told `Do task W<n>, go.` reads `.claude/WORKER.md` (the standing rules for every task) and then its brief, `.claude/tasks/W<n>-*.md`, before anything else.
+A session told `Do task <id>, go.` (an id is a kind letter and a number: `W1`, `C2`, `D1`) reads `.claude/WORKER.md` (the standing rules for every task) and then its brief, `.claude/tasks/<id>-*.md`, before anything else.
 
 ## Where the rest is
 

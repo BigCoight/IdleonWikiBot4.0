@@ -1,4 +1,4 @@
-# Task W106 — Commands reorganised and the long tests split
+# Task C2 — Commands reorganised and the long tests split
 
 **Model:** Opus · **Effort:** high · **Size:** L
 

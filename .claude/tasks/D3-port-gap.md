@@ -1,4 +1,4 @@
-# Task W127 — Task 4 — The coverage loops: port what is missing, name what is unnamed
+# Task D3 — Task 4 — The coverage loops: port what is missing, name what is unnamed
 
 **Absorbs Task A10** (decision 94). Both are proposal loops with the same shape —
 run a round, measure, let the maintainer confirm, re-measure — and both touch

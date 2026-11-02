@@ -1,4 +1,4 @@
-# Task W110 — Every subject module on Module:GameTable, Cargo only where it is queried
+# Task W1 — Every subject module on Module:GameTable, Cargo only where it is queried
 
 **Model:** Opus · **Effort:** high · **Size:** L
 

@@ -1,4 +1,4 @@
-# Task W124 — The app: fast screens and links that open
+# Task T1 — The app: fast screens and links that open
 
 **Model:** Opus · **Effort:** `medium` · **Size:** L
 (the slow views), `core/export/find_index.py`

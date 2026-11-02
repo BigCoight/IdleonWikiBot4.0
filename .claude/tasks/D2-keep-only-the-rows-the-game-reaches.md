@@ -1,4 +1,4 @@
-# Task W128 — Every repository keeps only the rows the game reaches
+# Task D2 — Every repository keeps only the rows the game reaches
 
 **Model:** Opus · **Effort:** `high` · **Size:** L · **Depends on:** Task 11
 merged (its handler export lists each handler's `Section[column]` reads) ·

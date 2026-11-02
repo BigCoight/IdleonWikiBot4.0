@@ -1,4 +1,4 @@
-# Task W134 — New game data on the wiki: cape vines, dungeon multipliers, Pet Mart gems
+# Task D1 — New game data on the wiki: cape vines, dungeon multipliers, Pet Mart gems
 
 **Model:** Opus · **Effort:** `medium` · **Size:** L
 

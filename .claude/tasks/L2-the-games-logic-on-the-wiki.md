@@ -1,4 +1,4 @@
-# Task W94 — The game's logic on the wiki, named, by system, with its changes
+# Task L2 — The game's logic on the wiki, named, by system, with its changes
 
 **Model:** Opus · **Size:** L
 
@@ -35,3 +35,5 @@ The maintainer, 2026-10-23: name the game's logic functions descriptively, categ
 ## Acceptance
 
 Every rule behind a game value is on a logic page, named, with its system and its History; no rule names a hand-typed value; the changelog links to them. Tests check invariants (every published rule has a name and a system; no plumbing rule published). **CHECK, DON'T RECALL.**
+
+This task was W94: its branch `task-W94` and worktree `../wt-W94` keep that name.

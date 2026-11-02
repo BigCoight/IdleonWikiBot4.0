@@ -1,4 +1,4 @@
-# Task W123 — Main's checks green: server tests, old builds, stale citations
+# Task C1 — Main's checks green: server tests, old builds, stale citations
 
 **Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** L
 `tests/test_friend_bonuses.py`, `tests/test_export.py`, `core/extract/server_pass.py`,
