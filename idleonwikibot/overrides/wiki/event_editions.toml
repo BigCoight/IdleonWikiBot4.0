@@ -28,7 +28,7 @@
 #              the code that opens it in this build.
 #   uses       item ids of items whose own use rolls, published from this
 #              build's inventory code (the Skeleton Key).
-#   idle       true to read the boxes as opened with no event running: the
+#   idle       present, to read the boxes as opened with no event running: the
 #              leaves that need a running event are left out. An edition
 #              of this kind is a build, not an event.
 #   why        the evidence for `build`: the edition's dates and the builds
