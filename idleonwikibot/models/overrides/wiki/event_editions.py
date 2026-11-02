@@ -18,6 +18,7 @@ class EventEditionsEdition(OverrideRow):
     shop: bool
     boxes: list[str]
     uses: list[str]
+    idle: bool = False
     why: str
 
 

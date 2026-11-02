@@ -337,3 +337,12 @@ def _rare(rare: BoxRarePrize) -> dict[str, Any]:
         "at": [{"count": n, "chance": chance(n)} for n in at],
         "afterWon": chance(rare.below + rare.adds) / rare.one_in,
     }
+
+
+def without_event(rows: list[EventBoxOutcome]) -> list[EventBoxOutcome]:
+    """The leaves a box gives when no event runs: those that need the event are
+    dropped."""
+    return [
+        row for row in rows
+        if not any(EVENT_ON.match(state) and not state.startswith("!") for state in row.states)
+    ]

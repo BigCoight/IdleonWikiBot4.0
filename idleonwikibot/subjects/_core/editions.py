@@ -91,7 +91,7 @@ def _edition(
         row["minigame"] = _minigame(key, edition, names, shown, not_drawn)
     if entry.get("shop"):
         row["shop"] = _shop(key, edition)
-    row["boxes"] = [box_table(edition, names, box) for box in entry.get("boxes", [])]
+    row["boxes"] = [box_table(edition, names, box, "idle" in entry) for box in entry.get("boxes", [])]
     row["uses"] = [use_table(edition, names, item, shown) for item in entry.get("uses", [])]
     return row
 

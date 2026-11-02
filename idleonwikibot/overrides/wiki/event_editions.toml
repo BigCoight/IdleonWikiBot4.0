@@ -28,6 +28,9 @@
 #              the code that opens it in this build.
 #   uses       item ids of items whose own use rolls, published from this
 #              build's inventory code (the Skeleton Key).
+#   idle       true to read the boxes as opened with no event running: the
+#              leaves that need a running event are left out. An edition
+#              of this kind is a build, not an event.
 #   why        the evidence for `build`: the edition's dates and the builds
 #              that hold its state. An entry without one is refused.
 #
@@ -349,3 +352,15 @@ icon = "Prisma Bubble"
 link = "Prisma Bubble"
 evidence = """The Daily Dig raises the slot with \
 `The_treasure_was_Prisma_Bubbles_for_Alchemy!` (1.22)."""
+
+[[edition]]
+event = "Current Build"
+year = 2026
+key = "CurrentBuild"
+build = "1.25"
+minigame = false
+shop = false
+boxes = ["Quest70", "Quest88", "Quest42", "Quest44", "Quest43", "Quest50"]
+uses = []
+idle = true
+why = """Not an event: the boxes of 1.25, the newest build, opened with no event running (the leaves that test the event's state as on are left out). Phone Box, Golden Oyster, Egg Capsule and Beach Oyster are the items whose pages show it."""
