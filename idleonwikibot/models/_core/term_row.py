@@ -50,6 +50,18 @@ class WordedTerm(Protocol):
 # The common reads, one each: a model inherits the one naming its own field.
 
 
+@runtime_checkable
+class LabelledRow(Protocol):
+    """A row whose own words tell it from another bonus of its name (a bubble's cauldron)."""
+
+    def row_label(self) -> str: ...
+
+
+def label_of(row: object) -> str:
+    """``row``'s own words where its model gives them (`LabelledRow`), else ""."""
+    return row.row_label() if isinstance(row, LabelledRow) else ""
+
+
 class _HasIndex(Protocol):
     """A row holding ``index``."""
 

@@ -88,6 +88,10 @@ class AlchemyBubble(BonusCurved):
         title = "name"
         hide = ("bonus_key", "index")
 
+    def row_label(self) -> str:
+        """The cauldron that brews it: two bubbles of one name are told apart by it."""
+        return self.cauldron
+
     def render(self) -> str:
         return str(self.name)
 

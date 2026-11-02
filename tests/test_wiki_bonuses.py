@@ -57,7 +57,23 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     fed: dict[BonusKey, list[str]] = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
     names = bonus_names(bases, Feeds(fed, set(), set()))
     assert [names[one] for one in box] == ["Dwarven Supplies (Bonus 1)", "Dwarven Supplies (Bonus 3)"]
-    assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
+    assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot"]
+
+
+def test_a_name_is_never_told_apart_by_a_key() -> None:
+    # A trophy and its replica say the same: one bonus, one name. Two rings of one name that say
+    # different things take their item types where those differ, else a number in order.
+    trophy, replica = (BonusKey("ItemRepo", key, None, "") for key in ("Trophy1", "TrophyReplica1"))
+    rings = [BonusKey("ItemRepo", key, None, "") for key in ("Ring1", "Ring2", "Belt1")]
+    bases = {trophy: "King of Food", replica: "King of Food"} | dict.fromkeys(rings, "Stopwatch")
+    words = {trophy: ("+10 STR",), replica: ("+10 STR",), rings[0]: ("+1 STR",), rings[1]: ("+2 STR",),
+             rings[2]: ("+3 STR",)}
+    apart = {trophy: ("Trophy",), replica: ("Replica Trophy",), rings[0]: ("Ring",), rings[1]: ("Ring",),
+             rings[2]: ("Belt",)}
+    fed: dict[BonusKey, list[str]] = dict.fromkeys(bases, [])
+    names = bonus_names(bases, Feeds(fed, set(), set()), words, apart)
+    assert names[trophy] == names[replica] == "King of Food"
+    assert [names[one] for one in rings] == ["Stopwatch (Ring, 1)", "Stopwatch (Ring, 2)", "Stopwatch (Belt)"]
 
 
 def test_a_curve_grows_with_its_counter_and_a_constant_is_no_curve() -> None:

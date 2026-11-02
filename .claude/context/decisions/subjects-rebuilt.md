@@ -142,3 +142,10 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **A condition is words after the worn item's stats** on the Bonuses page ("(not while the Gallery bonus system is on)"); no new data key, no module edit.
 - **Every stat `TotalStats` sums is a `WornStat`** (ruled the same day, after the loop was read whole): the fourteen `TotalStats` rules that read `TotalStatsDN`, i.e. the six above plus `Accuracy` and the seven skill powers (`Mining_Power` ... `Dung_Power`). A power stat sums the `Weapon_Power` column. In row 0 an item counts for the first `PowerSuffixes` word its name holds, or for `Weapon` where it holds none; in row 1, for the word at its slot. So the dungeon weapons give `Dung_Power`, and a skill armour piece gives its skill's power. No item carries `Accuracy` (`EquipBlock` refuses an undeclared key).
 - **A gate's words name the system**: "(not once the Gallery is unlocked)", "(not once the Hat Rack is unlocked)", "(not once the Cape Vine is unlocked)"; a dungeon item's, "(in a dungeon)". The words are kept by switch beside the Bonuses rows (`subjects/_core/bonus_shown.py`), and a switch without words fails the page.
+
+## How the Bonuses page tells apart bonuses of one name (the maintainer, 2026-11-02)
+
+- **Never an internal name.** No listed name carries a key (`EquipmentRings28`, `NjTr2`, `0:5`).
+- **The same name and the same words, at the same slot, are one bonus**, with one row and one name: a trophy and its replica, identical items. Words are the bonus's text, and for a worn item what it adds and when.
+- **Where a name is still shared**, a qualifier is added in turn, each only where it differs among those sharing the name: the item's type (`Ring`); the system's words (Upgrade Vault against Gem Shop); the row's own words where its model gives them (`LabelledRow.row_label`, e.g. a bubble's cauldron); then a number in the game's order.
+

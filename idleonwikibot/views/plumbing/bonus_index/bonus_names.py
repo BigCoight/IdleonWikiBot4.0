@@ -11,10 +11,11 @@ told apart to one name, the later is listed.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import label_of
 from idleonwikibot.models.overrides.wiki.bonus_systems import (
     BonusSystem,
     BonusSystemsFile,
@@ -96,7 +97,26 @@ class BonusRows(View[BonusName]):
     def _told(self, wiki: BonusSystemsFile) -> dict[BonusKey, str]:
         """Each bonus's name on the page: its base name, told apart where several share it."""
         bases = {one.bonus: self._base(wiki, one) for one in self.entries.as_list}
-        return bonus_names(bases, feeds_of(self.stats.as_list))
+        words = {one.bonus: self._words(one) for one in self.entries.as_list}
+        loader = Loader.for_version(self.version)
+        apart = {one.bonus: self._apart(wiki, loader, one) for one in self.entries.as_list}
+        return bonus_names(bases, feeds_of(self.stats.as_list), words, apart)
+
+    def _words(self, entry: BonusEntry) -> tuple[object, ...]:
+        """What a bonus says, at its slot: its text, and what a worn item adds and when. A slot is a bonus of
+        its own, its curve the slot's, though its row's text is shared."""
+        worn = self.worn_rows.get(entry.key) if entry.repository == ItemRepo.__name__ else None
+        if worn is None:
+            return (entry.slot, entry.text)
+        return (entry.slot, entry.text, *worn.amounts.items(), worn.gate, worn.in_dungeon)
+
+    def _apart(self, wiki: BonusSystemsFile, loader: Loader, entry: BonusEntry) -> tuple[str, str, str]:
+        """What tells a bonus from another of its name, in turn: an item's type (``Ring``), its system's words,
+        its row's own words (`label_of`)."""
+        item = self.item_rows.get(entry.key) if entry.repository == ItemRepo.__name__ else None
+        kind = str(item.specific.type) if item is not None and item.specific is not None else ""
+        system = wiki.entry_for(entry.repository).system or place_of(by_name(entry.repository)).name
+        return kind, system, label_of(loader.get(by_name(entry.repository)).get(entry.key))
 
     def _base(self, wiki: BonusSystemsFile, entry: BonusEntry) -> str:
         """The name the page lists the bonus by before it is told apart: an item's title, else the file's pattern."""
@@ -172,47 +192,49 @@ def listed_name(system: BonusSystem, entry: BonusEntry) -> str:
     return cased(name) if system.case == "title" else name
 
 
-def bonus_names(bases: Mapping[BonusKey, str], feeds: Feeds) -> dict[BonusKey, str]:
-    """Each bonus's name, told apart where a base name is shared.
+def bonus_names(bases: Mapping[BonusKey, str], feeds: Feeds, words: Mapping[BonusKey, object] | None = None,
+                apart: Mapping[BonusKey, Sequence[str]] | None = None) -> dict[BonusKey, str]:
+    """Each bonus's name, told apart where a base name is shared; never by a key.
 
-    A bonus the formula reads is named among those it shares a base name with: by its
-    box's bonus number, then the first named stat it feeds, then its key. One only stored
-    (a talent's second effect that raises another's max level) or summed over what is worn
-    (an item's STR) keeps the base name where nothing else has it, and otherwise takes the
-    stat it feeds as its qualifier, so a name an article already uses never moves.
+    Bonuses of one base name that say the same ``words`` are one bonus and share one name. A bonus the
+    formula reads is named among those it shares a base name with: by its box's bonus number, then the first
+    named stat it feeds. One only stored (a talent's second effect that raises another's max level) or summed
+    over what is worn (an item's STR) keeps the base name where nothing else has it, and otherwise takes
+    the stat it feeds as its qualifier, so a name an article already uses never moves. Names still shared take
+    what tells each apart (``apart``, in turn), then a number in order (`_distinct`).
     """
+    said = words or {}
+    first: dict[tuple[str, object], BonusKey] = {}
+    same = {bonus: first.setdefault((base, said[bonus]), bonus) if bonus in said else bonus
+            for bonus, base in bases.items()}
     by_base: dict[str, list[BonusKey]] = defaultdict(list)
     for bonus, base in bases.items():
-        by_base[base].append(bonus)
+        if same[bonus] == bonus:
+            by_base[base].append(bonus)
     names: dict[BonusKey, str] = {}
     for base, group in by_base.items():
         plain = [one for one in group if one not in feeds.secondary]
-        names.update(_told_apart(base, plain, feeds.stats))
+        names.update(_told_apart(base, plain, feeds.stats, apart or {}))
         other = [one for one in group if one in feeds.secondary]
         if not other:
             continue
         if not plain and len(other) == 1:
             names[other[0]] = base
             continue
-        chosen = {bonus: f"{base} ({_qualifier(bonus, feeds)})" for bonus in other}
-        counted: dict[str, int] = defaultdict(int)
-        for name in chosen.values():
-            counted[name] += 1
-        taken = {names[one] for one in plain}
-        for bonus in other:
-            name = chosen[bonus]
-            names[bonus] = f"{name[:-1]}, {bonus.key})" if counted[name] > 1 or name in taken else name
-    return names
+        chosen = {bonus: _qualifier(bonus, feeds) for bonus in other}
+        names.update(_distinct(base, chosen, apart or {}, {names[one] for one in plain}))
+    return {bonus: names[same[bonus]] for bonus in bases}
 
 
 def _qualifier(bonus: BonusKey, feeds: Feeds) -> str:
     if bonus in feeds.worn:
         return "Stats"
     fed = feeds.stats.get(bonus, [])
-    return fed[0] if fed else bonus.key
+    return fed[0] if fed else ""
 
 
-def _told_apart(base: str, group: list[BonusKey], fed: Mapping[BonusKey, list[str]]) -> dict[BonusKey, str]:
+def _told_apart(base: str, group: list[BonusKey], fed: Mapping[BonusKey, list[str]],
+                apart: Mapping[BonusKey, Sequence[str]]) -> dict[BonusKey, str]:
     """The names of the bonuses of one base name, qualified where there are several."""
     if len(group) <= 1:
         return dict.fromkeys(group, base)
@@ -220,20 +242,38 @@ def _told_apart(base: str, group: list[BonusKey], fed: Mapping[BonusKey, list[st
     for bonus in group:
         if bonus.slot is not None and len({one.key for one in group}) < len(group):
             chosen[bonus] = f"Bonus {bonus.slot + 1}"
-        elif fed.get(bonus):
-            chosen[bonus] = fed[bonus][0]
         else:
-            chosen[bonus] = bonus.key
-    counted: dict[str, int] = defaultdict(int)
-    for qualifier in chosen.values():
-        counted[qualifier] += 1
-    names: dict[BonusKey, str] = {}
-    for bonus in group:
-        qualifier = chosen[bonus]
-        if counted[qualifier] > 1 and qualifier != bonus.key:
-            qualifier = f"{qualifier}, {bonus.key}"
-        names[bonus] = f"{base} ({qualifier})"
-    return names
+            chosen[bonus] = fed[bonus][0] if fed.get(bonus) else ""
+    return _distinct(base, chosen, apart, set())
+
+
+def _distinct(base: str, chosen: Mapping[BonusKey, str], apart: Mapping[BonusKey, Sequence[str]],
+              taken: set[str]) -> dict[BonusKey, str]:
+    """``base`` with each bonus's qualifier. Where a name is still shared (or ``taken``), what tells the
+    bonuses apart is added, level by level (``apart``), at a level where it differs among them; then a number
+    in the bonuses' order."""
+    parts = {bonus: [qualifier] if qualifier else [] for bonus, qualifier in chosen.items()}
+
+    def name(bonus: BonusKey) -> str:
+        return f"{base} ({', '.join(parts[bonus])})" if parts[bonus] else base
+
+    def shared() -> list[list[BonusKey]]:
+        """The bonuses that share a name, or take one already ``taken``, by that name."""
+        groups: dict[str, list[BonusKey]] = defaultdict(list)
+        for one in chosen:
+            groups[name(one)].append(one)
+        return [group for named, group in groups.items() if len(group) > 1 or named in taken]
+
+    for level in range(max((len(one) for one in apart.values()), default=0)):
+        for group in shared():
+            said = [apart[one][level] if one in apart and level < len(apart[one]) else "" for one in group]
+            if len(set(said)) > 1:
+                for bonus, words in zip(group, said, strict=True):
+                    parts[bonus] += [words] if words else []
+    for group in shared():
+        for at, bonus in enumerate(group, start=1):
+            parts[bonus].append(str(at))
+    return {bonus: name(bonus) for bonus in chosen}
 
 
 class BonusVials(View[BonusVial]):
