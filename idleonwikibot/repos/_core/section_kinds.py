@@ -34,12 +34,13 @@ DEPTH = bot_parameter(3, why="deep enough to tell rows, groups and rows of rows 
 
 
 #: Each shape's option on `Section`, written after its model and name.
-OPTION_OF = {"Section": "", "GroupedSection": ", grouped=True", "KeyedSection": ", keyed=True", "Value": ", one=True"}
+OPTION_OF = {"rows": "", "grouped": ", grouped=True", "keyed": ", keyed=True", "one": ", one=True"}
 
 
 @dataclass(frozen=True)
 class Fit:
-    """The declaration that reads a section: its kind and the model its rows become."""
+    """The declaration that reads a section: its shape's option on `Section` (a key of :data:`OPTION_OF`) and the model
+    its rows become."""
 
     kind: str
     model: str
@@ -89,26 +90,26 @@ def _groups(values: list[Json]) -> bool:
 def fit_of(value: Json, row: str = "Row") -> Fit | None:
     """The kind that reads ``value``, its rows named ``row``; None where no kind fits."""
     if _leaf(value) is not None:
-        return Fit("Value", "Single")
+        return Fit("one", "Single")
     if isinstance(value, dict):
         return _map_fit(list(value.values()), row)
     if not isinstance(value, list):
         return None
     if _plain(value, "text"):
-        return Fit("Value", "Texts")
+        return Fit("one", "Texts")
     if _plain(value, "number"):
-        return Fit("Value", "Figures")
+        return Fit("one", "Figures")
     if _groups(value):
-        return Fit("GroupedSection", row)
-    return Fit("Section", row) if _rows(value) else None
+        return Fit("grouped", row)
+    return Fit("rows", row) if _rows(value) else None
 
 
 def _map_fit(values: list[Json], row: str) -> Fit:
     """The kind that reads a map: plain values whole, rows by key, a mix as one document."""
     if _plain(values, "text"):
-        return Fit("Value", "TextsByKey")
+        return Fit("one", "TextsByKey")
     if _plain(values, "number"):
-        return Fit("Value", "FiguresByKey")
+        return Fit("one", "FiguresByKey")
     if values and _rows(values):
-        return Fit("KeyedSection", row)
-    return Fit("Value", "Document")
+        return Fit("keyed", row)
+    return Fit("one", "Document")

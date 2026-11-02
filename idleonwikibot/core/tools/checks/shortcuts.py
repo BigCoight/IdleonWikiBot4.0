@@ -6,7 +6,7 @@ Two scans, read from each module's syntax tree (`context/decisions/subject-pipel
 - **subjects** (beyond :mod:`core.tools.checks.subject_shape`): a lookup, a method other than a `Shown`
   row's ``of``, game code in a string, a formula built from strings, rounding or a blank fallback, a
   ``lambda``, a ``pending`` value, an untyped read, and a row model that publishes a row anew;
-- **repositories**: a ``build`` that loops and runs a rule (a declared `Priced`, `Stepped` or
+- **repositories**: a ``build`` that loops and runs a rule (a declared `Rule` or
   `Combined` says it), and a repository of a declared kind that writes its own ``build``;
 - **raw sections**, anywhere but the model layer, the extractor and the rule layer: a read of a
   section's JSON, or a narrowing into it, where a declared section gives the repository models;
@@ -34,13 +34,13 @@ HOMES = {
     "lookup": "a declared Join, or the repository",
     "method": "a declaration; a missing piece goes into the library once, with a test",
     "game code": "the rule fact, run by the rule environment (repos/_core/declared.py)",
-    "formula": "the rule, written by the formula writer, as a Priced column",
+    "formula": "the rule, written by the formula writer, as a Mode.PRICED Rule column",
     "rounding": "shown= on the rule, the writer, or a declared requirement",
     "lambda": "order=\"<field>\", where=\"<field>\", or a named library option",
     "pending": "the rule fact, or the repository that runs the rule",
     "untyped read": "the typed field on the repository's model",
     "copied row": "the repository's row, published as it is (a Shown row for a display column)",
-    "hand rule": "a declared Priced or Stepped repository (repos/_core/declared.py)",
+    "hand rule": "a declared Rule repository (repos/_core/rule_declaration.py)",
     "declared with a build": "the kind's own build: a declared repository is its declaration alone",
     "hand join": "a declared Join (on a repository or an override file); a check on it is the override's per-build claim",
     "re-keyed rows": "a declared section keyed by row_key: a repository that only adds its section's rows writes no build",
@@ -64,7 +64,7 @@ UNTYPED = frozenset({"getattr", "hasattr", "str", "isinstance", "type"})
 #: A model read as a dict instead of through its typed fields.
 DUMPS = frozenset({"model_dump", "dict"})
 #: The kinds a repository is declared as; their build is the library's.
-DECLARED_KINDS = frozenset({"PricedRepo", "SteppedRepo", "Combined"})
+DECLARED_KINDS = frozenset({"PricedRepo", "SteppedRepo", "SummedRepo", "AtRepo", "TestedRepo", "Combined"})
 #: Reads of a section's JSON, and the narrowings into it (`core/extract/game_values.py`).
 RAW_READS = frozenset({"section", "section_map", "section_list", "section_records"})
 NARROWINGS = frozenset({"mapped", "listed", "records", "whole"})

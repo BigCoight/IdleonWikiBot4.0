@@ -15,12 +15,12 @@ from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.declared_sections import Reads, entry_of
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.membership import Always, Lacking, Membership
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
@@ -73,6 +73,6 @@ class Fountain(Combined[FountainRow]):
 
     primary = FountainUpgradeRepo
     joins = (
-        Join(Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, args=("group", "index")), into="cost"),
+        Join(Rule(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, args=("group", "index"), mode=Mode.PRICED), into="cost"),
         Join(FountainUpgradeFillRepo, drop=("water", "index"), rename={"curve": "dollar_curve", "shows": "dollar_shows"}),
     )

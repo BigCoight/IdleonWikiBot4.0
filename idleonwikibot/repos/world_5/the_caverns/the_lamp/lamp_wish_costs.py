@@ -13,9 +13,10 @@ from idleonwikibot.facts.world_5.the_caverns.lamp_wish_costs import (
 )
 from idleonwikibot.models.world_5.the_caverns.the_lamp.lamp_wish_cost import LampWishCost
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.declared import SteppedRepo
 from idleonwikibot.repos._core.fact_groups import FactEntries
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_5.the_caverns.the_lamp.lamp_wishes import LampWishRepo
 
 
@@ -37,4 +38,4 @@ class LampWishCostStepRepo(SteppedRepo):
     the game has not made costs 999999."""
 
     place = Place("The Caverns", "The Lamp")
-    stepped = Stepped(BUFF_CAVERN_RULES, "LampWishCost", over=LampWishRepo, args=("index",), slot_by="index")
+    declared = Rule(BUFF_CAVERN_RULES, "LampWishCost", over=LampWishRepo, args=("index",), slot_by="index", mode=Mode.STEPPED)

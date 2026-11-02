@@ -20,7 +20,7 @@ pytestmark = pytest.mark.guard
 VIEWS = PACKAGE_ROOT / "views"
 #: Declarations that read the game: a repository's work, never a view's.
 GAME_READS = re.compile(r"\b(Section|KeyedSection|GroupedSection|PositionalSection|Entries|Single|FactGroups|FactEntries"
-                        r"|Combined|Priced|Stepped|Sampled|Tested|Summed)\s*[\[(]")
+                        r"|Combined|Sampled)\s*[\[(]|\b(Rule)\(\s*[A-Z][A-Z0-9_]*\s*,")
 #: A view a module of `core/` reads serves the machinery; one reader is then enough.
 MACHINERY = "core/"
 
@@ -60,7 +60,7 @@ def test_every_view_has_several_readers_or_serves_the_machinery() -> None:
 def test_no_view_reads_the_game() -> None:
     reading: dict[str, list[str]] = {}
     for view in _views():
-        found = sorted({str(match.group(1)) for match in GAME_READS.finditer(view.read_text(encoding="utf-8"))})
+        found = sorted({str(match.group(1) or match.group(2)) for match in GAME_READS.finditer(view.read_text(encoding="utf-8"))})
         if found:
             reading[view.relative_to(PACKAGE_ROOT).as_posix()] = found
     assert not reading, f"game data is a repository's (repos/, Combined, sections, rules); a view joins it with the wiki: {reading}"

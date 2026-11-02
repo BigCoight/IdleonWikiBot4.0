@@ -1,0 +1,113 @@
+"""One declaration for a rule a repository runs: :class:`Rule`, with a :class:`Mode` naming what the page input does.
+
+A declared repository names its rule and the repository whose rows it runs on, and nothing else::
+
+    class FountainPriceRepo(PricedRepo):
+        place = Place("The Caverns", "Fountain")
+        declared = Rule(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, mode=Mode.PRICED)
+
+Each mode's repository kind builds it (:mod:`repos._core.declared`, :mod:`repos._core.levelled`); a join names
+the declaration alone and the kind is made for it (:mod:`repos._core.rule_joins`).
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Mapping
+from dataclasses import KW_ONLY, dataclass
+from enum import Enum
+from typing import Literal
+
+from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.facts._core.rules import Rules
+
+#: How a screen draws a rule's figure: the game's own ``Math`` call, by name.
+Shown = Literal["round", "floor", "ceil"]
+
+#: The page input a row's own level or count is written as.
+LEVEL = "L"
+
+
+class Mode(Enum):
+    """What a rule's page input does: the one value of a run not read from the game.
+
+    Reads:
+        Nothing: it is named on a `Rule`.
+    Gives:
+        ``PRICED`` the rule's formula, the input left open; ``AT`` its value at the row's ``field``; ``SUMMED`` its
+        values summed from 0 up to the row's ``field``; ``TESTED`` its value at each input its code tests equal to;
+        ``STEPPED`` its value with a save slot (``field``, by save name) at each step a page samples (`Sampled`).
+    Use when:
+        Declaring a `Rule`: the mode is the one part that differs between a cost formula, a value at a level, a cost
+        to max, the game's tested levels and a table over levels.
+    Not when:
+        The rule answers several inputs of a row at once (`Answered`).
+    Example:
+        ``Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",), mode=Mode.SUMMED,
+        field="max_level")``.
+    """
+
+    PRICED = "priced"
+    AT = "at"
+    SUMMED = "summed"
+    TESTED = "tested"
+    STEPPED = "stepped"
+
+
+#: The modes that run on the rows of ``over``, and the ones that need ``field``.
+_OVER = frozenset({Mode.PRICED, Mode.AT, Mode.SUMMED})
+_FIELD = frozenset({Mode.SUMMED})
+
+
+@dataclass(frozen=True, slots=True)
+class Rule:
+    """A rule a repository runs, on each row of ``over`` or once with ``arguments``, its page input as ``mode`` says.
+
+    ``args`` names the row fields the rule takes, only where its arguments pick no section row (a row's arguments
+    are otherwise its key's positions); ``arguments`` are the literal ones after the row's. ``field`` is the row
+    field the mode reads (``AT``: the level; ``SUMMED``: the bound) or, for ``STEPPED``, the save slot by name, only
+    where the rule reads several by number. ``input`` is the page input, where it is not the row's level ``L``;
+    ``page`` sets the rule's other page inputs (a stamp past its floor). ``offset`` moves a ``TESTED`` row's key;
+    ``slot_by`` is the row field that picks a ``STEPPED`` row's own slot under one read at a worked-out index.
+
+    Reads:
+        A rules fact's rule, and the repository whose rows it runs on (``over``) with the fields ``args`` and
+        ``field`` name.
+    Gives:
+        Per ``mode``: a formula (``RulePrice``), a value per row (``RuleTested``), a total per row (``RuleTotal``),
+        a row per tested level (``RuleTested``) or a step per sampled level (``RuleStep``).
+    Use when:
+        A row's cost, value or table is a rule the game runs; the page shows its formula, a value or a table.
+    Not when:
+        The rule answers several inputs of a row at once (`Answered`), or the game holds the value in data (`Section`).
+    Example:
+        ``Join(Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",), mode=Mode.PRICED),
+        into="cost")``; ``declared = Rule(CAVERN_RULES, "HoundNextOpalScoreReq", shown="round", mode=Mode.STEPPED)``.
+    """
+
+    fact: Fact[Rules]
+    rule: str
+    _: KW_ONLY
+    mode: Mode
+    over: type | None = None
+    args: tuple[str, ...] | None = None
+    arguments: tuple[float | str, ...] = ()
+    shown: Shown | None = None
+    field: str | None = None
+    input: str | None = None
+    page: Mapping[str, float] = dataclasses.field(default_factory=dict[str, float])
+    offset: int = 0
+    slot_by: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.mode in _OVER and self.over is None:
+            raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule runs on the rows of over=")
+        if self.mode is Mode.TESTED and self.over is not None:
+            raise TypeError(f"{self.rule}: a tested rule runs once, on no rows")
+        if self.mode in _FIELD and self.field is None:
+            raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule names the row field it reads (field=)")
+
+    @property
+    def page_input(self) -> str:
+        """The page input the mode sets or leaves open: ``input``, else the row's level."""
+        return self.input or LEVEL

@@ -7,9 +7,10 @@ from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.bolaia_study import BolaiaStudy
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced, PricedRepo
+from idleonwikibot.repos._core.declared import PricedRepo
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     BolaiaStudyRepo,
 )
@@ -28,7 +29,7 @@ class StudyBonusRepo(PricedRepo):
     """Each cavern's study bonus by its study level, its base and cap included."""
 
     place = Place("The Caverns", "Bolaia Studies")
-    priced = Priced(STUDY_RULES, "StudyBolaiaBonuses", over=BolaiaStudyRepo, arguments=(BONUS,))
+    declared = Rule(STUDY_RULES, "StudyBolaiaBonuses", over=BolaiaStudyRepo, arguments=(BONUS,), mode=Mode.PRICED)
 
 
 class Study(Combined[StudyRow]):

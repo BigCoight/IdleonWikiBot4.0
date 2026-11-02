@@ -19,16 +19,10 @@ from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRule
 from idleonwikibot.models._core.rule_price import RuleTested
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared import Answered, AnsweredRepo
-from idleonwikibot.repos._core.levelled import (
-    At,
-    AtRepo,
-    Summed,
-    SummedRepo,
-    Tested,
-    TestedRepo,
-)
+from idleonwikibot.repos._core.levelled import AtRepo, SummedRepo, TestedRepo
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos._core.rule_runs import environment
 from idleonwikibot.repos._core.version import Version
 
@@ -70,17 +64,17 @@ class ShopRows(Repository[RuleTested]):
 
 class ShopTotalRepo(SummedRepo):
     place = Place("Arcade")
-    summed = Summed(SHOP, "Cost", over=ShopRows, upto="value", args=("level",))
+    declared = Rule(SHOP, "Cost", over=ShopRows, field="value", args=("level",), mode=Mode.SUMMED)
 
 
 class ShopStampedTotalRepo(SummedRepo):
     place = Place("Arcade")
-    summed = Summed(SHOP, "Cost", over=ShopRows, upto="value", args=("level",), page={"stamp": 50})
+    declared = Rule(SHOP, "Cost", over=ShopRows, field="value", args=("level",), page={"stamp": 50}, mode=Mode.SUMMED)
 
 
 class ShopAtRepo(AtRepo):
     place = Place("Arcade")
-    at_level = At(SHOP, "Cost", over=ShopRows, at="value", args=("level",), page={"stamp": 50})
+    declared = Rule(SHOP, "Cost", over=ShopRows, field="value", args=("level",), page={"stamp": 50}, mode=Mode.AT)
 
 
 class Wishes(Repository[RuleTested]):
@@ -100,7 +94,7 @@ class WishBonusRepo(AnsweredRepo):
 
 class ShopStepRepo(TestedRepo):
     place = Place("Arcade")
-    tested = Tested(SHOP, "Cost", arguments=(0,), offset=1)
+    declared = Rule(SHOP, "Cost", arguments=(0,), offset=1, mode=Mode.TESTED)
 
 
 def test_a_rule_is_summed_up_to_each_rows_bound_a_fresh_account_holding_no_stamp(tmp_build: MakesBuild) -> None:

@@ -18,8 +18,9 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
-from idleonwikibot.repos._core.levelled import Tested, TestedRepo
+from idleonwikibot.repos._core.levelled import TestedRepo
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 
 #: The bonus the shared levels are read on: the rules test the level alone, alike for every bonus.
 FIRST = bot_parameter(0, why="the bonus row ArcadeBonus's shared level tests run on; they test the level alone, so any row answers alike")
@@ -45,7 +46,7 @@ class ArcadeLevelBonusRepo(TestedRepo):
     """``ArcadeBonus`` at each level it multiplies on its own, on the first bonus."""
 
     place = Place("Arcade")
-    tested = Tested(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,))
+    declared = Rule(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,), mode=Mode.TESTED)
 
 
 class ArcadeLevelCounterRepo(Repository[ArcadeLevelCounter]):
@@ -69,9 +70,9 @@ class ArcadeLevelStepRepo(Combined[ArcadeLevelStepRepoRow]):
 
     primary = ArcadeLevelBonusRepo
     joins = (
-        Join(Tested(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,), page={"companion": OWNED}), drop=("level",),
+        Join(Rule(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,), page={"companion": OWNED}, mode=Mode.TESTED), drop=("level",),
              rename={"value": "with_companion"}, required=True),
-        Join(Tested(ARCADE_COST, "ArcadeCost", arguments=(FIRST,), offset=1), drop=("level",), rename={"value": "price"},
+        Join(Rule(ARCADE_COST, "ArcadeCost", arguments=(FIRST,), offset=1, mode=Mode.TESTED), drop=("level",), rename={"value": "price"},
              required=True),
         Join(ArcadeLevelCounterRepo, drop=("level",), required=True),
         Join(ArcadeCurrenciesFile, table="currency", by="counter", on="counter", take=("currency",)),

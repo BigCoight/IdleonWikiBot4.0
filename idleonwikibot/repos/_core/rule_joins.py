@@ -1,7 +1,7 @@
-"""A rule joined straight onto a combined repository's rows: ``Join(Summed(...), rename={"total": "cost_to_max"})``.
+"""A rule joined straight onto a combined repository's rows: ``Join(Rule(..., mode=Mode.SUMMED), rename={"total": "cost_to_max"})``.
 
-A rule run on each row of the primary (:class:`~idleonwikibot.repos._core.declared.Priced`,
-:class:`~idleonwikibot.repos._core.levelled.Summed`, ``At``, ``Tested``, ``Stepped``, ``Answered``) needs a repository of its own
+A rule run on each row of the primary (a :class:`~idleonwikibot.repos._core.rule_declaration.Rule` in any
+:class:`~idleonwikibot.repos._core.rule_declaration.Mode`, or an ``Answered``) needs a repository of its own
 to be built, exported and joined. Written as a join, the combined repository makes that repository when it is
 made: named for it and the field the rule fills (``ArcadeShop`` + ``cost_to_max`` -> ``ArcadeShopCostToMax``),
 filed at its place, and set in its module, where the registry finds it. Nothing else declares it.
@@ -17,27 +17,18 @@ from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.declared import (
     Answered,
     AnsweredRepo,
-    Priced,
     PricedRepo,
-    Stepped,
     SteppedRepo,
 )
-from idleonwikibot.repos._core.levelled import (
-    At,
-    AtRepo,
-    Summed,
-    SummedRepo,
-    Tested,
-    TestedRepo,
-)
+from idleonwikibot.repos._core.levelled import AtRepo, SummedRepo, TestedRepo
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 
 #: A rule a join may name in place of a repository.
-type RuleDeclaration = Priced | Stepped | Summed | At | Tested | Answered
+type RuleDeclaration = Rule | Answered
 
-#: Each declaration's repository kind, and the attribute the kind reads it from.
-_KINDS: dict[type, tuple[type[AnyRepository], str]] = {
-    Priced: (PricedRepo, "priced"), Stepped: (SteppedRepo, "stepped"), Summed: (SummedRepo, "summed"),
-    At: (AtRepo, "at_level"), Tested: (TestedRepo, "tested"), Answered: (AnsweredRepo, "answered"),
+#: Each mode's repository kind.
+_KINDS: dict[Mode, type[AnyRepository]] = {
+    Mode.PRICED: PricedRepo, Mode.STEPPED: SteppedRepo, Mode.SUMMED: SummedRepo, Mode.AT: AtRepo, Mode.TESTED: TestedRepo,
 }
 
 
@@ -47,7 +38,7 @@ _MADE: set[type[AnyRepository]] = set()
 
 def is_rule(source: object) -> TypeIs[RuleDeclaration]:
     """Whether a join's source is a rule declaration, its repository still to be made."""
-    return isinstance(source, (Priced, Stepped, Summed, At, Tested, Answered))
+    return isinstance(source, (Rule, Answered))
 
 
 def made_by_a_join(repository: type[AnyRepository]) -> bool:
@@ -61,7 +52,7 @@ def rule_repository(owner: type[AnyRepository], field: str, declared: RuleDeclar
     Raises:
         TypeError: If the made class is not a repository (a kind missing from :data:`_KINDS`).
     """
-    kind, attribute = _KINDS[type(declared)]
+    kind, attribute = (AnsweredRepo, "answered") if isinstance(declared, Answered) else (_KINDS[declared.mode], "declared")
     name = owner.__name__.removesuffix("Repo") + "".join(part.capitalize() for part in field.split("_"))
 
     def body(namespace: dict[str, object]) -> None:

@@ -1,6 +1,6 @@
 """A declared stepped rule run over a range the page chose: a grid of steps, declared in the subject.
 
-The game holds a rule and the save slot one step sets (a `Stepped` repository); how far a page lists
+The game holds a rule and the save slot one step sets (a `SteppedRepo`); how far a page lists
 it (opals 1 to 18, villager levels to 199) is the bot's choice, declared beside the subject as a
 ``bot_parameter``. A `Sampled` names the repositories and the steps, and is a table's source as a
 repository is. It is built for the build being sent and never exported.
@@ -56,7 +56,7 @@ class Sampled:
     """Stepped rules run at every step of a range the page chose.
 
     Args:
-        runs: The `Stepped` repositories each step runs, in order; with a source, keyed alike, and
+        runs: The `SteppedRepo` repositories each step runs, in order; with a source, keyed alike, and
             without one, each its one row.
         steps: The steps, as the page numbers them; the first run's own (`SteppedRepo.steps`, a count the
             game caps) where none are given.
@@ -64,7 +64,7 @@ class Sampled:
             save from 0).
 
     Reads:
-        `Stepped` repositories and the range of steps a page lists (`page_rows`, or the rule's own).
+        `SteppedRepo` repositories and the range of steps a page lists (`page_rows`, or the rule's own).
     Gives:
         One row per step and rule (``steps``), or per series (a grid's rows).
     Use when:
@@ -88,7 +88,7 @@ class Sampled:
         repositories = [source.repo(one) for one in self.runs]
         out = []
         for key, _row in repositories[0].items():
-            rows = [(repository, repository.get(key) if repository.stepped.over else next(iter(repository.as_list), None))
+            rows = [(repository, repository.get(key) if repository.declared.over else next(iter(repository.as_list), None))
                     for repository in repositories]
             try:
                 steps = [Sample(at=at, values=[repository.value_at(row, at - self.offset)
@@ -111,5 +111,5 @@ class Sampled:
     def rows(self, source: Source) -> list[Sample] | list[Series]:
         """The steps where the rules run once, else each row's series."""
         found = self.series(source)
-        return found[0].steps if len(found) == 1 and self.runs[0].stepped.over is None else found
+        return found[0].steps if len(found) == 1 and self.runs[0].declared.over is None else found
 

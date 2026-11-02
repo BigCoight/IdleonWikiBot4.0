@@ -4,13 +4,13 @@ A declared repository names its rule and the repository whose rows it runs on, a
 
     class FountainPriceRepo(PricedRepo):
         place = Place("The Caverns", "Fountain")
-        priced = Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo)
+        declared = Rule(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, mode=Mode.PRICED)
 
 The rest is the fact's (:mod:`core.extract.rule_reads`). Where the rule's arguments pick a row of a
 section (``HoleFountUPG[t][i]``), a row's arguments are its key's positions, and the source must read
 that section; where they pick none, the declaration names the row's fields (``args=``). A stepped
 rule's slot is the one save slot it and the rules it calls read by number; where they read several,
-the declaration names it by its save name (``slot=``).
+the declaration names it by its save name (``field=``).
 
 The kind's ``build`` is written once, here. The rule runs in the build's environment
 (:mod:`repos._core.rule_runs`): the page's input is the only value not read from the game. A row the
@@ -22,7 +22,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import partial
-from typing import ClassVar, Literal, Protocol
+from typing import ClassVar, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import Environment
@@ -35,10 +35,8 @@ from idleonwikibot.models._core.rule_price import RuleAnswers, RulePrice, RuleSt
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides.saves import named_slot
+from idleonwikibot.repos._core.rule_declaration import LEVEL, Mode, Rule
 from idleonwikibot.repos._core.rule_runs import environment
-
-#: How a screen draws a rule's figure: the game's own ``Math`` call, by name.
-Shown = Literal["round", "floor", "ceil"]
 
 #: The name the loader wires a declared repository's source under.
 OVER = "over"
@@ -53,34 +51,6 @@ class Rows(Protocol):
     def items(self) -> Sequence[tuple[str, Model]]: ...
 
     def resolved_sections(self) -> tuple[str, ...]: ...
-
-
-@dataclass(frozen=True, slots=True)
-class Priced:
-    """A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row, and
-    ``arguments`` the literal ones after the row's.
-
-    Reads:
-        A rules fact's rule (``ArcadeCost``) and the repository whose rows it prices (``over``), its arguments from
-        each row (``args``).
-    Gives:
-        The rule's price on each row: a formula the writer publishes (``RulePrice``), held whole where joined
-        (``into="cost"``).
-    Use when:
-        A row's cost or value is a rule the game runs on it, and the page shows the rule's formula.
-    Not when:
-        The page shows the rule's value at levels (`Stepped`, `Tested`, `At`, `Summed`).
-    Example:
-        ``Join(Priced(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",)), into="cost")``.
-    """
-
-    fact: Fact[Rules]
-    rule: str
-    over: type
-    args: tuple[str, ...] | None = None
-    #: The page input the formula is written in, as the fact declares it.
-    input: str = "L"
-    arguments: tuple[float | str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,7 +70,7 @@ class Answered:
     Use when:
         A row's bonus is a rule over several of its own inputs (the Lamp's wishes).
     Not when:
-        The rule takes one input (`Stepped`, `Tested`).
+        The rule takes one input (a `Rule`, ``Mode.STEPPED`` or ``Mode.TESTED``).
     Example:
         ``Join(Answered(BUFF_CAVERN_RULES, "LampBonuses", over=LampWishRepo, slot_by="index"), ...)``.
     """
@@ -109,39 +79,6 @@ class Answered:
     rule: str
     over: type
     slot_by: str
-
-
-@dataclass(frozen=True, slots=True)
-class Stepped:
-    """A rule run with one save slot at a step; how far is the page's (``Sampled``).
-
-    With ``over``, the rule runs for each of its rows; without, with ``arguments``. ``slot`` (a save name)
-    only where the rule reads several save slots by number and none at an index it works out; ``input``
-    where a step sets a page input the fact declares (a count the game keeps outside the save).
-
-    Reads:
-        A rules fact's rule and the save slot it reads, set step by step.
-    Gives:
-        The rule's value at each step of a range the page chooses (`Sampled`).
-    Use when:
-        A page tabulates a rule over levels, waves or counts the game sets no end to.
-    Not when:
-        The game tests the input at given values (`Tested`), or a row names the level (`At`).
-    Example:
-        ``stepped = Stepped(CAVERN_RULES, "HoundNextOpalScoreReq", shown="round")`` (`CavernStepRulesRepo`).
-    """
-
-    fact: Fact[Rules]
-    rule: str
-    over: type | None = None
-    args: tuple[str, ...] | None = None
-    slot: str | None = None
-    shown: Shown | None = None
-    arguments: tuple[float | str, ...] = ()
-    input: str | None = None
-    #: The row field that picks each row's own slot under the one the rule reads at a worked-out index
-    #: (an amplifier's level at ``Holes[12][<its index>]``).
-    slot_by: str | None = None
 
 
 def _picked(rule: GameRule) -> tuple[str, list[str]]:
@@ -192,12 +129,24 @@ def _step_slot(rule: GameRule, named: str | None, calls: Mapping[str, RuleBranch
     if len(found) != 1 and len(computed) == 1:
         return computed[0]
     if len(found) != 1:
-        raise RuleRefused(f"{rule.name} reads {len(found)} save slots by number ({sorted(found)}): declare slot=")
+        raise RuleRefused(f"{rule.name} reads {len(found)} save slots by number ({sorted(found)}): declare field=")
     return found.pop()
 
 
 class Declared[T: Model](Repository[T]):
-    """A repository built from one declaration over the rows of another."""
+    """A repository built from one :class:`Rule` over the rows of another; each kind builds one :class:`Mode`."""
+
+    #: The rule, as the repository declares it.
+    declared: ClassVar[Rule]
+    #: The mode this kind builds; None for a kind that runs no `Rule` (`AnsweredRepo`).
+    mode: ClassVar[Mode | None] = None
+
+    def __init_subclass__(cls) -> None:
+        super().__init_subclass__()
+        if cls.mode is not None and Declared not in cls.__bases__:  # a kind's own subclass: it declares the rule
+            if cls.declared.mode is not cls.mode:
+                raise TypeError(f"{cls.__name__} declares a {cls.declared.mode.name.lower()} rule on a {cls.mode.name.lower()} kind")
+            Declared.wire(cls, cls.declared.over)
 
     @staticmethod
     def wire(kind: type, over: type | None) -> None:
@@ -262,56 +211,48 @@ class RuleReader(Repository[RulePrice]):
 
 
 class PricedRepo(Declared[RulePrice]):
-    """A rule priced on each row of another repository (:class:`Priced`)."""
+    """A rule priced on each row of another repository (a :class:`Rule`, ``Mode.PRICED``)."""
 
-    priced: ClassVar[Priced]
-
-    def __init_subclass__(cls) -> None:
-        super().__init_subclass__()
-        Declared.wire(cls, cls.priced.over)
+    mode = Mode.PRICED
 
     def build(self) -> None:
-        declared = self.priced
+        declared = self.declared
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
 
         def add(key: str, arguments: list[float | str]) -> None:
             self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=[*arguments, *declared.arguments],
-                                    input=declared.input))
+                                    input=declared.page_input))
 
         self.each(rule, declared.args, True, add)
 
 
 class SteppedRepo(Declared[RuleStep]):
-    """A rule at each step of a save slot, on each row of another repository (:class:`Stepped`).
+    """A rule at each step of a save slot, on each row of another repository (a :class:`Rule`, ``Mode.STEPPED``).
 
     Reads:
-        A `Stepped` declaration (``stepped``): one rule and the save slot it steps.
+        A `Rule` in ``Mode.STEPPED`` (``declared``): one rule and the save slot it steps.
     Gives:
         The rule at each step, the rows a `Sampled` range on a page reads.
     Use when:
         A page tabulates a stepped rule: the repository its `Sampled` runs.
     Not when:
-        The rule is priced as one formula (`Priced`) or tested at given values (`Tested`).
+        The rule is priced as one formula or tested at given values (another `Mode`).
     Example:
-        ``class HoundOpalScoreRepo(SteppedRepo): stepped = Stepped(CAVERN_RULES, "HoundNextOpalScoreReq",
-        shown="round")``.
+        ``class HoundOpalScoreRepo(SteppedRepo): declared = Rule(CAVERN_RULES, "HoundNextOpalScoreReq",
+        shown="round", mode=Mode.STEPPED)``.
     """
 
-    stepped: ClassVar[Stepped]
+    mode = Mode.STEPPED
     #: The steps a page samples where the game caps the stepped count (a purchase's last count); None
     #: where the page chooses them (``page_rows``).
     steps: ClassVar[range | None] = None
     #: The build's environment, made on the first step a page asks for.
     _built: Environment | None = None
 
-    def __init_subclass__(cls) -> None:
-        super().__init_subclass__()
-        Declared.wire(cls, cls.stepped.over)
-
     def build(self) -> None:
-        declared = self.stepped
+        declared = self.declared
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
@@ -320,7 +261,7 @@ class SteppedRepo(Declared[RuleStep]):
         try:
             if page_input is not None and page_input not in rule.page_inputs:
                 raise RuleRefused(f"{rule.name} declares no page input {page_input!r}")
-            attribute, path = ("", ()) if page_input else _step_slot(rule, declared.slot, self.called())
+            attribute, path = ("", ()) if page_input else _step_slot(rule, declared.field, self.called())
         except RuleRefused as error:
             self.refused(rule.name, error)
             return
@@ -341,20 +282,18 @@ class SteppedRepo(Declared[RuleStep]):
         Raises:
             RuleRefused: If the rule reads a term no kind answers.
         """
-        rule = self.rule(self.stepped.fact, self.stepped.rule)
+        rule = self.rule(self.declared.fact, self.declared.rule)
         if rule is None:
-            raise RuleRefused(f"{self.stepped.fact.name} is missing from this build")
+            raise RuleRefused(f"{self.declared.fact.name} is missing from this build")
         if self._built is None:
             self._built = environment(self)
         if row.input is not None:
             value = rule.at(self._built, *row.arguments, **{row.input: step})
         else:
             value = rule.at(self._built.with_slots({(row.slot_attribute, tuple(row.slot_path)): step}), *row.arguments)
-        return MATH[self.stepped.shown](value) if self.stepped.shown is not None else value
+        return MATH[self.declared.shown](value) if self.declared.shown is not None else value
 
 
-#: The page input a row's own level or count is written as.
-LEVEL = "L"
 #: How many values an argument is counted to before a rule that never refuses is refused.
 MOST_ANSWERS = bot_parameter(100, why="a bound on counting a rule's arguments: one that answers past it never ends")
 

@@ -58,7 +58,7 @@ def Section[M: Model](  # noqa: N802 -- declared as a kind, as the classes it fo
     Use when:
         A repository reads the game's data as it ships: one table or value of the bundle.
     Not when:
-        The input is a code fact's record (`FactGroups`, `FactEntries`), a rule's values (`Priced`, `Stepped`), or
+        The input is a code fact's record (`FactGroups`, `FactEntries`), a rule's values (`Rule`), or
         another repository's rows (`Combined` with `Join`).
     Example:
         ``achievements = Section(Texts, "RegAchieves")``, ``steam_numbers = Section(Wholes, "AchSteam2Reg", one=True)``

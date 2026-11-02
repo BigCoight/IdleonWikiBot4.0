@@ -18,17 +18,17 @@ from idleonwikibot.repos._core.version import Version
 
 #: Each kind's example, trimmed from the newest build, and the declaration that fits it.
 EXAMPLES: list[tuple[str, Json, str, str]] = [
-    ("AtomInfo", [["Hydrogen_-_Stamp_Decreaser", "1", "1.35", "2", "1"]], "Section", "Row"),
+    ("AtomInfo", [["Hydrogen_-_Stamp_Decreaser", "1", "1.35", "2", "1"]], "rows", "Row"),
     ("_assets", [{"id": "assets/data/a.png", "kind": "image", "bytes": 1, "preload": True, "hash": None}],
-     "Section", "Row"),
-    ("CardStuff", [[["mushG", "A0", "5", "+{_Base_HP"]]], "GroupedSection", "Row"),
-    ("AccountWideQuests", {"Obol_Altar1": ["Obol_Altar", "1", "0"]}, "KeyedSection", "Row"),
-    ("ClassNames", ["0", "BEGINNER", "JOURNEYMAN", "MAESTRO"], "Value", "Texts"),
-    ("AlchemyVialQTYreq", [0, 100, 1000, 2500], "Value", "Figures"),
-    ("IDforCardBonus", {"1": "+{_Base_HP", "2": "+{_Base_LUK"}, "Value", "TextsByKey"),
-    ("WorshipMapType", {"3": 0, "50": 1}, "Value", "FiguresByKey"),
-    ("ItemDefinitions", {"common": {"Type": "x"}, "Price": 3}, "Value", "Document"),
-    ("get_platformName", "HTML5", "Value", "Single"),
+     "rows", "Row"),
+    ("CardStuff", [[["mushG", "A0", "5", "+{_Base_HP"]]], "grouped", "Row"),
+    ("AccountWideQuests", {"Obol_Altar1": ["Obol_Altar", "1", "0"]}, "keyed", "Row"),
+    ("ClassNames", ["0", "BEGINNER", "JOURNEYMAN", "MAESTRO"], "one", "Texts"),
+    ("AlchemyVialQTYreq", [0, 100, 1000, 2500], "one", "Figures"),
+    ("IDforCardBonus", {"1": "+{_Base_HP", "2": "+{_Base_LUK"}, "one", "TextsByKey"),
+    ("WorshipMapType", {"3": 0, "50": 1}, "one", "FiguresByKey"),
+    ("ItemDefinitions", {"common": {"Type": "x"}, "Price": 3}, "one", "Document"),
+    ("get_platformName", "HTML5", "one", "Single"),
 ]
 
 
@@ -52,7 +52,7 @@ def test_each_draft_parses_and_declares_the_kind_that_fits(name: str, value: Jso
     drafted = section_draft.draft("Drafted", "misc", name, "Misc", fit, value)
     for text in (drafted.model, drafted.repo, drafted.test):
         ast.parse(text)
-    assert f'rows = {kind}({fit.model}, "{name}")' in drafted.repo
+    assert f"rows = {fit.declaration(name)}" in drafted.repo
     assert f"SECTION = {json.dumps(section_draft.sample(fit, value), ensure_ascii=False)}\n" in drafted.test
 
 
@@ -64,7 +64,7 @@ def test_the_page_lists_each_section_with_its_shape_and_declaration(tmp_path: Pa
     (build / "ClassNames.json").write_text(json.dumps(names), encoding="utf-8")
     (build / "Mixed.json").write_text(json.dumps(mixed), encoding="utf-8")
     page = sections_page.render(Version("1.00", tmp_path))
-    assert '| `ClassNames` | `list[text]` | `Value(Texts, "ClassNames")` |' in page
+    assert '| `ClassNames` | `list[text]` | `Section(Texts, "ClassNames", one=True)` |' in page
     assert "| `Mixed` | `list[list[text]\\|text]` | none: refused |" in page
 
 

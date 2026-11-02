@@ -17,11 +17,10 @@ from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.field_history import FieldHistory
 from idleonwikibot.repos._core.join import Join
-from idleonwikibot.repos._core.levelled import At, Summed
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_2.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.world_2.arcade.arcade_levels import OWNED, ArcadeLevelStepRepo
 
@@ -79,9 +78,9 @@ class ArcadeShopBonusRepo(Repository[ArcadeShopBonus]):
 
 
 #: The gold balls a bonus costs from level 0 to its last gold ball level, without the stamp and with it.
-COST_TO_MAX = Summed(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, upto="max_level", args=("index",))
-COST_TO_MAX_REDUCED = Summed(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, upto="max_level", args=("index",),
-                             page={"stamp": FULL_STAMP})
+COST_TO_MAX = Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, field="max_level", args=("index",), mode=Mode.SUMMED)
+COST_TO_MAX_REDUCED = Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, field="max_level", args=("index",),
+                             page={"stamp": FULL_STAMP}, mode=Mode.SUMMED)
 
 
 class ArcadeShop(Combined[ArcadeShopRow]):
@@ -90,11 +89,11 @@ class ArcadeShop(Combined[ArcadeShopRow]):
 
     primary = ArcadeShopBonusRepo
     joins = (
-        Join(Priced(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",)), into="cost"),
+        Join(Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",), mode=Mode.PRICED), into="cost"),
         Join(COST_TO_MAX, rename={"total": "cost_to_max"}),
         Join(COST_TO_MAX_REDUCED, rename={"total": "cost_to_max_reduced"}),
-        Join(At(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, at="max_level", args=("index",)), drop=("level",),
+        Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, field="max_level", args=("index",), mode=Mode.AT), drop=("level",),
              rename={"value": "max_bonus"}),
-        Join(At(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, at="top_level", args=("index",),
-                page={"companion": OWNED}), drop=("level",), rename={"value": "top_bonus"}),
+        Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, field="top_level", args=("index",),
+                page={"companion": OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "top_bonus"}),
     )

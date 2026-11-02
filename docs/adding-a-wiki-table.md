@@ -184,7 +184,7 @@ A price by level is **never typed**: the game's rule for it is extracted every
 build (a rules fact, `facts/rules`), and `CostRead` (`core/wiki/rule_formula.py`)
 writes it as the calculator gadget's formula for one row.
 
-**A new price is declared on its repository**: `Priced(<rules fact>, "<branch>", over=<repository>)` (`repos/_core/declared.py`), its level term declared once in the fact (`page_inputs`), joined to its thing by a `Combined`'s `Join(<price repository>, into="cost")`; the page writes the column as the formula, checked against the rule. The form below, with bindings, is what the older subjects use.
+**A new price is declared on its repository**: `Rule(<rules fact>, "<branch>", over=<repository>, mode=Mode.PRICED)` (`repos/_core/rule_declaration.py`), its level term declared once in the fact (`page_inputs`), joined to its thing by a `Combined`'s `Join(<price repository>, into="cost")`; the page writes the column as the formula, checked against the rule. The form below, with bindings, is what the older subjects use.
 
 Declare it once at
 module level, naming the rule's branch and the term it reads the level from:

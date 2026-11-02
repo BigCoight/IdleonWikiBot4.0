@@ -132,20 +132,15 @@ What the package already holds, by need. Search this and the other catalogues (`
 ## Declared repositories
 
 - class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
-- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row, and ``arguments`` the literal ones after the row's
 - class `Answered` (`repos._core.declared`): Every pair of arguments a rule answers, each on the row of ``over`` whose own save slot its run reads
-- class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
-- class `Declared` (`repos._core.declared`): A repository built from one declaration over the rows of another
+- class `Declared` (`repos._core.declared`): A repository built from one :class:`Rule` over the rows of another; each kind builds one :class:`Mode`
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
-- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
-- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
+- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (a :class:`Rule`, ``Mode.PRICED``)
+- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (a :class:`Rule`, ``Mode.STEPPED``)
 - class `AnsweredRepo` (`repos._core.declared`): A rule's answers, each on the row of another repository whose save slot its run reads (:class:`Answered`)
-- class `Summed` (`repos._core.levelled`): A rule summed over its page input ``input`` from 0 up to each row's ``upto`` field, on each row of ``over``; ``page`` sets the rule's other page inputs (a stamp past its floor)
-- class `At` (`repos._core.levelled`): A rule on each row of ``over``, with its page input ``input`` at the row's ``at`` field where one is named; ``page`` sets the rule's other page inputs
-- class `Tested` (`repos._core.levelled`): A rule at each value its code tests the page input ``input`` equal to, run with ``arguments``; each row keyed by the value plus ``offset``
-- class `SummedRepo` (`repos._core.levelled`): A rule summed over its page input on each row of another repository (:class:`Summed`)
-- class `TestedRepo` (`repos._core.levelled`): A rule at each value its code tests its page input equal to (:class:`Tested`)
-- class `AtRepo` (`repos._core.levelled`): A rule on each row of another repository at a level the row holds (:class:`At`)
+- class `SummedRepo` (`repos._core.levelled`): A rule summed over its page input on each row of another repository (a :class:`Rule`, ``Mode.SUMMED``)
+- class `TestedRepo` (`repos._core.levelled`): A rule at each value its code tests its page input equal to (a :class:`Rule`, ``Mode.TESTED``)
+- class `AtRepo` (`repos._core.levelled`): A rule on each row of another repository at a level the row holds (a :class:`Rule`, ``Mode.AT``)
 - class `Grouped` (`repos._core.grouped`): ``over``'s rows grouped by their field ``by``, each group's rows held under ``into``
 - class `GroupedRepo` (`repos._core.grouped`): A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order
 - `named_in` (`repos._core.override_joins`): A joined field ``name`` under the combined row's name for it: ``rename``'s, else its own
@@ -156,7 +151,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
-- class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its kind and the model its rows become
+- class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its shape's option on `Section` (a key of :data:`OPTION_OF`) and the model its rows become
 - `shape_of` (`repos._core.section_kinds`): A section's raw shape in words: ``list[list[text]]``, ``map[number|text]``
 - `fit_of` (`repos._core.section_kinds`): The kind that reads ``value``, its rows named ``row``; None where no kind fits
 - class `Reads` (`repos._core.declared_sections`): What reads a declared section: a repository, with the build it reads

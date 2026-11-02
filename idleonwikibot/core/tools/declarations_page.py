@@ -19,12 +19,12 @@ from idleonwikibot.core.wiki.table import Table
 from idleonwikibot.paths import REPO_ROOT
 from idleonwikibot.repos._core.across import Across, Chunks, Split
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Answered, Priced, Stepped, SteppedRepo
+from idleonwikibot.repos._core.declared import Answered, SteppedRepo
 from idleonwikibot.repos._core.fact_groups import FactEntries, FactGroups
 from idleonwikibot.repos._core.grouped import Grouped, GroupedRepo
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.joined_view import JoinedView
-from idleonwikibot.repos._core.levelled import At, Summed, Tested
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos._core.section import Section
 
 
@@ -39,7 +39,7 @@ class Kind(Protocol):
 JOBS: dict[str, tuple[Kind, ...]] = {
     "Read the game's data": (Section, Across, Split, Chunks),
     "Read a code fact": (FactGroups, FactEntries),
-    "Run a rule": (Priced, Stepped, SteppedRepo, Tested, At, Summed, Answered),
+    "Run a rule": (Rule, Mode, SteppedRepo, Answered),
     "Join": (Combined, Join, JoinedView),
     "Group": (Grouped, GroupedRepo),
     "Publish a page": (Table, Keyed, Values, Shown, Sampled, page_rows),

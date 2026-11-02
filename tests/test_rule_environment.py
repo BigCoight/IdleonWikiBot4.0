@@ -36,10 +36,11 @@ from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced, PricedRepo, Stepped, SteppedRepo
+from idleonwikibot.repos._core.declared import PricedRepo, SteppedRepo
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos._core.version import Version
 
 BUNDLE = b"""
@@ -157,10 +158,10 @@ class ShopRowRepo(Repository[CampEntry]):
 
 
 class ShopPriceRepo(PricedRepo):
-    """Priced by the rows its rule's argument picks: no fields named."""
+    """Priced (Mode.PRICED) by the rows its rule's argument picks: no fields named."""
 
     place = Place("The Caverns")
-    priced = Priced(SHOP, "Cost", over=ShopRowRepo)
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, mode=Mode.PRICED)
 
 
 def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_build: Callable[..., Version]) -> None:
@@ -171,17 +172,17 @@ def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_bu
 
 
 class ShopStepRepo(SteppedRepo):
-    """Stepped by the one save slot its rule reads: no slot named."""
+    """Stepped (Mode.STEPPED) by the one save slot its rule reads: no slot named."""
 
     place = Place("The Caverns")
-    stepped = Stepped(SHOP, "Discount", over=ShopRowRepo, args=("index",))
+    declared = Rule(SHOP, "Discount", over=ShopRowRepo, args=("index",), mode=Mode.STEPPED)
 
 
 class ShopCostStepRepo(SteppedRepo):
     """A rule reading two save slots by number, with neither named."""
 
     place = Place("The Caverns")
-    stepped = Stepped(SHOP, "Cost", over=ShopRowRepo, args=("index",))
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, args=("index",), mode=Mode.STEPPED)
 
 
 def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., Version]) -> None:
@@ -194,7 +195,7 @@ def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: Callable[..., V
 def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: Callable[..., Version]) -> None:
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     assert not Loader(version).get(ShopCostStepRepo).as_list
-    assert any("declare slot=" in one for one in version.problems_by_repository()[""])
+    assert any("declare field=" in one for one in version.problems_by_repository()[""])
 
 
 class ShopRowRow(CampEntry):

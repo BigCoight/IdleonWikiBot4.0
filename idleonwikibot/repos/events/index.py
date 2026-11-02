@@ -42,6 +42,9 @@ from idleonwikibot.repos.events.event_box_drop_repo import (
     EventBoxDropRepo as EventBoxDropRepo,
 )
 from idleonwikibot.repos.events.event_box_facts import EventBoxFacts as EventBoxFacts
+from idleonwikibot.repos.events.event_box_idle_table_repo import (
+    EventBoxIdleTableRepo as EventBoxIdleTableRepo,
+)
 from idleonwikibot.repos.events.event_box_table_repo import (
     EventBoxTableRepo as EventBoxTableRepo,
 )

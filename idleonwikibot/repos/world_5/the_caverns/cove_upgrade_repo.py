@@ -12,10 +12,9 @@ from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.join import Join
-from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo import RandoListo2Repo
 
 #: The game's miscellaneous lists the Cove's four sit in, as their repository names them.
@@ -55,7 +54,7 @@ class Cove(Combined[CoveRow]):
 
     primary = CoveUpgradeRepo
     joins = (
-        Join(Priced(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo, args=("index",)), into="cost"),
-        Join(At(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo, args=("index",), arguments=(FIRST,),
-                page={"L": FIRST}, shown="round"), drop=("level",), rename={"value": "cost_times"}),
+        Join(Rule(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo, args=("index",), mode=Mode.PRICED), into="cost"),
+        Join(Rule(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", over=CoveUpgradeRepo, args=("index",), arguments=(FIRST,),
+                page={"L": FIRST}, shown="round", mode=Mode.AT), drop=("level",), rename={"value": "cost_times"}),
     )

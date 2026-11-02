@@ -13,10 +13,10 @@ from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.across import Across
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.declared import SteppedRepo
 from idleonwikibot.repos._core.join import Join
-from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
 
 #: The schematic rules' second argument, which neither reads.
@@ -51,7 +51,7 @@ class SchematicRepo(Combined[SchematicRepoRow]):
     primary = SchematicSlotRepo
     joins = (
         Join(HoleBuildingRepo, on="building", to="position", required=True),
-        Join(At(WORKSHOP_RULES, "BuildCost", over=SchematicSlotRepo, args=("position",), arguments=(UNREAD,), shown="round"),
+        Join(Rule(WORKSHOP_RULES, "BuildCost", over=SchematicSlotRepo, args=("position",), arguments=(UNREAD,), shown="round", mode=Mode.AT),
              drop=("level",), rename={"value": "cost"}),
     )
 
@@ -60,5 +60,5 @@ class SchematicsOfferedRepo(SteppedRepo):
     """How many schematics Kaipu offers, by his level."""
 
     place = Place("The Caverns")
-    stepped = Stepped(WORKSHOP_RULES, "SchematicsAvailable", arguments=(UNREAD, UNREAD))
+    declared = Rule(WORKSHOP_RULES, "SchematicsAvailable", arguments=(UNREAD, UNREAD), mode=Mode.STEPPED)
     steps = KAIPU_LEVELS

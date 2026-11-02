@@ -26,7 +26,7 @@ class Join:
     its claim, each row naming a row and each row named, is checked on every build).
 
     Reads:
-        One source with one row per thing: a repository, a rule declaration (`Priced`, `Tested`, ...), or an
+        One source with one row per thing: a repository, a rule declaration (`Rule`, `Answered`), or an
         override file's ``table``.
     Gives:
         Its fields on the combined row, under ``rename``'s names, or its row whole under ``into``.

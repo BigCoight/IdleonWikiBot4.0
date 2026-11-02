@@ -18,7 +18,7 @@ class Shop(Subject):
 DECLARED_REPOSITORIES = '''
 class ShopPriceRepo(PricedRepo):
     place = Place("The Caverns")
-    priced = Priced(SHOP, "Cost", over=ShopRowRepo)
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, mode=Mode.PRICED)
 
 
 class ShopRow(Combined[ShopModel]):

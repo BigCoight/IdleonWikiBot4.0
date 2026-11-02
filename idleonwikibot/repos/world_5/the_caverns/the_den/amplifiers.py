@@ -8,10 +8,10 @@ from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_5.the_caverns.the_den.den_amplifier import DenAmplifier
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
+from idleonwikibot.repos._core.declared import SteppedRepo
 from idleonwikibot.repos._core.join import Join
-from idleonwikibot.repos._core.levelled import At
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_5.the_caverns.the_den.amp_debuff_facts import (
     AmpDebuffFacts,
 )
@@ -35,7 +35,7 @@ class Amplifier(Combined[AmplifierRow]):
 
     primary = DenAmplifierRepo
     joins = (
-        Join(At(DEN_RULES, "AmpStoneMAX", over=DenAmplifierRepo, args=("index",)), drop=("level",),
+        Join(Rule(DEN_RULES, "AmpStoneMAX", over=DenAmplifierRepo, args=("index",), mode=Mode.AT), drop=("level",),
              rename={"value": "max_level"}),
         Join(AmpDebuffFacts, drop=("amplifier",)),
     )
@@ -45,5 +45,5 @@ class AmpMultiRepo(SteppedRepo):
     """The Den's score multiplier with one amplifier at each level, every other at none."""
 
     place = Place("The Caverns", "The Den")
-    stepped = Stepped(DEN_RULES, "AmpMulti", over=DenAmplifierRepo, args=("index",), slot_by="index")
+    declared = Rule(DEN_RULES, "AmpMulti", over=DenAmplifierRepo, args=("index",), slot_by="index", mode=Mode.STEPPED)
     steps = AMP_LEVELS

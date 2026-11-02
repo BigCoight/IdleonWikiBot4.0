@@ -82,7 +82,7 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         r"\bbindings\s*=|\bextra\s*=\s*\{|\banswer(?:ed|ing)\(",
         ("core/logic/run_rule.py",),
         "a rule reads the build, the save profile and other rules itself; only the page's input is passed "
-        "(a declared Priced / Stepped / Sampled source, context/decisions/subject-pipeline.md)",
+        "(a declared Rule / Sampled source, context/decisions/subject-pipeline.md)",
     ),
     (
         "rounding or blank fallback outside the writer",

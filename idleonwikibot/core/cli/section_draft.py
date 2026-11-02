@@ -1,9 +1,9 @@
 """The first draft of a model, a repository and a test for one section, by the declaration that fits it.
 
 The kind is read from the section's shape (:func:`~idleonwikibot.repos._core.section_kinds.fit_of`), never
-guessed. A row-shaped section (``Section``, ``GroupedSection``, ``KeyedSection``) gets a model with one field
+guessed. A row-shaped section (``Section``, its rows plain, ``grouped`` or ``keyed``) gets a model with one field
 per column or key of its first row, that row's value beside each as a comment; a whole-section value
-(``Value`` of ``Texts``, ``Figures``, ``TextsByKey``, ``FiguresByKey``, ``Document``, ``Single``) gets a
+(``Section(..., one=True)`` of ``Texts``, ``Figures``, ``TextsByKey``, ``FiguresByKey``, ``Document``, ``Single``) gets a
 model of one value and its position or key. **Types are left as a marked decision**: every text field is
 ``DisplayText`` with a ``TODO`` naming what the game had there.
 """
@@ -25,16 +25,16 @@ ELLIPSIS = "…"
 SAMPLE_ROWS = bot_parameter(1, why="a drafted test reads one row of a row-shaped section")
 SAMPLE_VALUES = bot_parameter(3, why="a drafted test reads a few values of a whole-section value")
 #: The kinds whose rows become the model, and the kinds that read the section whole.
-ROW_KINDS = ("Section", "GroupedSection", "KeyedSection")
+ROW_KINDS = ("rows", "grouped", "keyed")
 #: A whole-section value's type in the drafted model, by the plain model that reads it.
 VALUE_TYPES = {"Texts": "DisplayText", "TextsByKey": "DisplayText", "Figures": "float",
                "FiguresByKey": "float", "Document": "Json", "Single": "Plain"}
 #: How each kind's build walks what it read, as the drafted repository writes it.
 BUILDS = {
-    "Section": "        for index, row in self.rows.items():\n            self.add(str(index), row)",
-    "KeyedSection": "        for key, row in self.rows.items():\n            self.add(key, row)",
-    "GroupedSection": "        for group in self.rows:\n            for index, row in group.rows.items():\n"
-                      "                self.add(f\"{group.position}:{index}\", row)",
+    "rows": "        for index, row in self.rows.items():\n            self.add(str(index), row)",
+    "keyed": "        for key, row in self.rows.items():\n            self.add(key, row)",
+    "grouped": "        for group in self.rows:\n            for index, row in group.rows.items():\n"
+               "                self.add(f\"{group.position}:{index}\", row)",
 }
 
 
@@ -57,7 +57,7 @@ def sample(fit: Fit, data: Json) -> Json:
     """The trimmed section a drafted test writes: the first row, group or entry, or the value itself."""
     if isinstance(data, list):
         group = data[0][:SAMPLE_ROWS] if isinstance(data[0], list) else data[0]
-        first = [group] if fit.kind == "GroupedSection" else data[:SAMPLE_ROWS]
+        first = [group] if fit.kind == "grouped" else data[:SAMPLE_ROWS]
         return first if fit.kind in ROW_KINDS else data[:SAMPLE_VALUES]
     if isinstance(data, dict):
         return dict(list(data.items())[: SAMPLE_ROWS if fit.kind in ROW_KINDS else SAMPLE_VALUES])
@@ -69,7 +69,7 @@ def first_row(fit: Fit, data: Json) -> Json:
     if isinstance(data, dict):
         return next(iter(data.values()))
     if isinstance(data, list):
-        return data[0][0] if fit.kind == "GroupedSection" and isinstance(data[0], list) else data[0]
+        return data[0][0] if fit.kind == "grouped" and isinstance(data[0], list) else data[0]
     return data
 
 
@@ -137,8 +137,8 @@ from __future__ import annotations
 
 {plain}from idleonwikibot.models.{area}.{module} import {name}
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import {fit.kind}
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class {name}Repo(Repository[{name}]):

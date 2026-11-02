@@ -9,8 +9,8 @@ from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.world_5.the_caverns.hole_measurement import HoleMeasurement
 from idleonwikibot.repos._core.combined import Combined
-from idleonwikibot.repos._core.declared import Priced
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
     HoleMeasurementRepo,
     MeasurementStatRepo,
@@ -30,5 +30,5 @@ class Measurement(Combined[MeasurementRow]):
     primary = HoleMeasurementRepo
     joins = (
         Join(MeasurementStatRepo, on="stat_index", to="position", rename={"name": "stat"}, drop=("index",)),
-        Join(Priced(MEASUREMENT_COST, "MeasurementCost", over=HoleMeasurementRepo, args=("index",)), into="cost"),
+        Join(Rule(MEASUREMENT_COST, "MeasurementCost", over=HoleMeasurementRepo, args=("index",), mode=Mode.PRICED), into="cost"),
     )

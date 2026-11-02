@@ -244,7 +244,7 @@ python -m idleonwikibot new-repo <name>
 | `name` | **yes** | The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing. |
 | `--rule` | no | Write a declared repository instead: the rules fact's branch it runs, <module>:<FACT>.<Branch> (idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG). |
 | `--over` | no | With --rule: the repository whose rows it runs on, <module>:<Class>. |
-| `--stepped` | no | With --rule: a rule at each step of a save slot (Stepped), not a price (Priced). |
+| `--stepped` | no | With --rule: a rule at each step of a save slot (Mode.STEPPED), not a price (Mode.PRICED). |
 | `--section` | no | Which extracted section it reads, e.g. JadeUpg. Its shape names the declaration that fits (docs/sections.md), and its first row is read so the generated fields carry the game's real values beside them; a section no kind fits is refused with its shape shown. |
 | `--place` | no | Its system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. The places test fails until one is set. |
 | `--area` | no | Which subdirectory of models/ and repos/ to write into. Defaults to misc. Default `misc`. |
