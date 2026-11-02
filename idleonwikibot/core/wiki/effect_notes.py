@@ -7,18 +7,26 @@ is written from data, never by hand, so it follows the game from build to build.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import (
     ALL_CHARACTERS,
     ALL_STATS,
     CAPPED,
+    EXTRA,
     MULTIPLIER,
+    PART,
     SCALED,
+    SUMMED,
+    UNREAD,
     Mismatch,
+    term_names,
+    vault_reads,
 )
 from idleonwikibot.core.wiki.words import listed
+from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
 
@@ -43,7 +51,28 @@ def mismatch_note(found: Mismatch) -> str:
         return (f"The game's table holds {per:g} a level; its code scales it by {low:g} to {high:g} by the "
                 f"character's own skill efficiency, lower as efficiency grows. Shown at {low:g}, the factor "
                 "once efficiency is high.")
+    if found.kind == SUMMED:
+        return (f"The game shows this as a multiplier of its own; its code adds it to one percentage sum with "
+                f"{_others(found.reaches)}, so it raises that sum rather than multiplying on its own.")
+    if found.kind == UNREAD:
+        return "Nothing in the game's code reads this bonus: it has no effect."
+    if found.kind == PART:
+        (part,) = found.values
+        return f"The game's code adds {part:g} × this bonus where it reads it: {part * 100:g}% of the value shown."
+    if found.kind == EXTRA:
+        steps = [f"{more:g} more a level past level {past:g}" for more, past in zip(found.values[::2], found.values[1::2],
+                                                                                   strict=True)]
+        return f"The game's text gives one amount a level; its code also adds {listed(steps)}."
     raise ValueError(f"no note for a {found.kind!r} mismatch")
+
+
+def _others(names: tuple[str, ...]) -> str:
+    """The bonuses a row is summed with: those named, then a count of the rest."""
+    named = [one for one in names if one]
+    rest = len(names) - len(named)
+    if rest:
+        named.append(f"{rest} other bonus{'es' if rest > 1 else ''}")
+    return listed(named)
 
 
 def _names(kind: str) -> list[dict[str, Any]]:
@@ -114,3 +143,15 @@ def noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
     """``row`` with the fill's generated note (:func:`fill_note`) as ``dollarNote`` where it has one."""
     note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
     return {**row, "dollarNote": note} if note else row
+
+
+def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[str | None]:
+    """Each vault upgrade's generated note, in the vault's order: what its text says against where the
+    code reads it (:func:`core.bonuses.text_effect.vault_reads`); None where they agree, or where the
+    build has no record of the reads. ``stats`` is the bonus flow, which names the bonuses a read is
+    summed with."""
+    notes: list[list[str]] = [[] for _ in upgrades]
+    vault = {at: one for at, one in enumerate(upgrades) if isinstance(one, VaultUpgrade)}
+    for found in vault_reads(vault, term_names(stats)):
+        notes[int(found.key)].append(mismatch_note(found))
+    return [" ".join(held) or None for held in notes]

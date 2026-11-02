@@ -20,11 +20,13 @@ from idleonwikibot.core.bonuses.resolve import (
     bonus_terms,
     equipment_totals,
 )
+from idleonwikibot.core.bonuses.scales import term_scales
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
+from idleonwikibot.facts.talents.talent_computed_lists import TALENT_COMPUTED_LISTS
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     StatBonus,
     StatBonusGrant,
@@ -48,6 +50,11 @@ from idleonwikibot.repos.plumbing.bonus_index.stat_lists import (
 #: enough: Gaming's evolution chance reads one row (a crop scientist bonus)
 #: besides the save's upgrade levels, and is still a stat a player looks up.
 LEAST_SOURCES = bot_parameter(1, why="a bound, step or probe of the bot's own search, not a value of the game")
+
+
+#: The tables whose rows hold computed lists, each with the fact that reads every list's length:
+#: a read past a list's end reads a slot the code never fills, and is no source.
+COMPUTED_LISTS = {"CalcTalentMAP": TALENT_COMPUTED_LISTS}
 
 
 @dataclass(frozen=True, slots=True)
@@ -109,6 +116,12 @@ class StatBonusRepo(Repository[StatBonus]):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
         direct: dict[str, _Direct] = {}
+        self._lengths: dict[str, dict[str, int]] = {}
+        for table, fact in COMPUTED_LISTS.items():
+            lists = self.fact(fact)
+            if lists is None:
+                self.version.problem(f"{fact.name} was not read: reads of {table} past a list's end are kept")
+            self._lengths[table] = dict(lists.lengths) if lists is not None else {}
 
         def own(rule: str) -> _Direct:
             if rule not in direct:
@@ -263,11 +276,9 @@ class StatBonusRepo(Repository[StatBonus]):
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
-        found = rule_places(rule_code(formulas.rules[rule]))
-        stacking = {str(term): ways for term, ways in term_stacking(rule_code(formulas.rules[rule])).items()}
-
-        def stacking_of(term: str) -> set[Stacking]:
-            return stacking.get(term, set())
+        found = rule_places(code := rule_code(formulas.rules[rule]))
+        stacking = {str(term): ways for term, ways in term_stacking(code).items()}
+        scales = {str(term): next(iter(read)) for term, read in term_scales(code).items() if len(read) == 1}
 
         def wheres(term: Term) -> list[str]:
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
@@ -288,21 +299,22 @@ class StatBonusRepo(Repository[StatBonus]):
             if (term.kind == "save" and resolver.source_of(term, rule) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
-                for into in sorted({one.into for one in stacking_of(str(term)) if one.kind == "stored"}):
+                for into in sorted({one.into for one in stacking.get(str(term), set()) if one.kind == "stored"}):
                     stored.extend(self._grant(term, row, resolver, False)
                                   .model_copy(update={"into": into, "stacks": ["stored"]})
                                   for row in resolver.rows(term, rule)[1])
                 continue
-            found_source, rows = resolver.rows(term, rule)
+            found_source, read = resolver.rows(term, rule)
+            rows = [one for one in read if not self._past_end(term, one)]
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
                 unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))
             elif not rows:
-                reason = "computed key" if found_source.key_of(term) is None else "no row"
+                reason = "past the list's end" if read else "computed key" if found_source.key_of(term) is None else "no row"
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
             else:
                 aimed = found.targets.get(term, "")
-                stacks = _stacks(stacking.get(str(term), set()), rule)
+                stacks = {**_stacks(stacking.get(str(term), set()), rule), "scale": scales.get(str(term), 1.0)}
                 for where in wheres(term):
                     grants.extend(self._grant(term, row, resolver, term in percent)
                                   .model_copy(update={"where": where, "target": aimed, **stacks})
@@ -311,6 +323,11 @@ class StatBonusRepo(Repository[StatBonus]):
             if total.rule == rule:
                 grants.extend(self._carriers(total, resolver, formulas, rule))
         return _Direct(grants, includes, unresolved, found, stored)
+
+    def _past_end(self, term: Term, row: Row) -> bool:
+        """Whether ``term`` reads ``row``'s computed list at a slot past the list's end."""
+        length = self._lengths.get(term.name, {}).get(row.key) if term.kind == "table" else None
+        return length is not None and row.slot is not None and row.slot >= length
 
     @staticmethod
     def _carriers(total: Total, resolver: Resolver, formulas: Formulas, rule: str) -> list[StatBonusGrant]:

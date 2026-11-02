@@ -158,6 +158,10 @@ class VaultUpgrade(TieredUpgrade):
     #: class where it depends on the player's class (Beginner, Warrior, Archer,
     #: Mage); ``None`` where it writes none (``facts.account.upgrade_vault.upgrade_vault_hints``).
     hints: list[DisplayText] | None = None
+    #: The expressions the game's code reads this upgrade's bonus in, as the bundle writes them
+    #: (``facts.account.upgrade_vault.upgrade_vault_reads``): empty where no code reads it;
+    #: ``None`` on a build without the fact.
+    reads: list[str] | None = None
 
     class Meta:
         width = 11

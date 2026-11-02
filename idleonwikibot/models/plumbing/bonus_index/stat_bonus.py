@@ -58,6 +58,9 @@ class StatBonusGrant(Model):
     group: str = ""
     #: Its factor divides the stat rather than multiplying it.
     divides: bool = False
+    #: The number the formula multiplies the term by where it reads it: 0.4 for
+    #: ``.4 * VaultUpgBonus(10)``. 1 where none, or where its places differ.
+    scale: float = 1.0
     #: The stat this row's amount is part of the equipment total of (``STR``):
     #: the row carries the stat as a field, and the game sums that field over
     #: what the character wears; "" for any other grant.

@@ -326,7 +326,8 @@ table = "CalcTalentMAP"
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
-evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number."
+slot = 1
+evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number; CalcTalentMAP.h[42][9] reads entry 9 of talent 42's computed list."
 
 [[source]]
 table = "StarSigns"
