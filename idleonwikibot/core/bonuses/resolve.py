@@ -37,7 +37,7 @@ from idleonwikibot.core.bonuses.row_reads import (
 )
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
-from idleonwikibot.models._core.term_row import KeyedTerm, WordedTerm
+from idleonwikibot.models._core.term_row import KeyedTerm, WordedTerm, at_slot, read_of
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey
 from idleonwikibot.repos._core.overrides import load
 
@@ -98,6 +98,9 @@ class Source:
     #: How a row is found: ``#position``, ``#key``, ``#all``, a field path; left empty, the row's model
     #: finds it by its own keys (`KeyedTerm`), else by its position.
     match: str = ""
+    #: Which of its model's readings (`ReadTerm`) the term reads the row by, where the row is read
+    #: several ways; "" for the row's one.
+    reading: str = ""
     #: Where the key first finds another repository's row whose ``via_value``
     #: is then matched against ``match``.
     via_repository: str = ""
@@ -321,7 +324,8 @@ class Resolver:
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None
     ) -> dict[str, list[tuple[str, int | None, Any]]]:
-        wanted = (repository, match, normalise, where.where if where else "")
+        reading = where.reading if where else ""
+        wanted = (repository, match, normalise, f"{where.where if where else ''}|{reading}")
         if wanted not in self._indexes:
             rows = self.repositories.get(repository, {})
             compare = NORMALISE[normalise]
@@ -330,8 +334,13 @@ class Resolver:
                 if where is not None and not where.keeps(row):
                     continue
                 model = self.models.get(repository, {}).get(key)
+                read = read_of(model, reading)
+                if reading and read is None:
+                    continue
                 if match == "#all":
                     pairs: list[tuple[Any, int | None]] = [("*", None)]
+                elif match == "" and read is not None:
+                    pairs = list(read.keys)
                 elif match == "" and isinstance(model, KeyedTerm):
                     pairs = list(model.term_keys())
                 elif match in ("#position", ""):
@@ -397,7 +406,10 @@ class Resolver:
                     int(slot) if isinstance(slot, int | float) else None
                 )
                 model = self.models.get(source.repository, {}).get(row_key)
-                if isinstance(model, WordedTerm) and not source.text:
+                read = read_of(model, source.reading)
+                if read is not None:
+                    text = at_slot(read.words, chosen)
+                elif isinstance(model, WordedTerm) and not source.text:
                     text = model.term_text(chosen)
                 else:
                     text = _text(source, rows[row_key], chosen, matched)

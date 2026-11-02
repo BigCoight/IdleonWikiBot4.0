@@ -36,6 +36,7 @@ class BonusTerm(Model):
     repository: str = ""
     #: How the row is read, as the file still writes it; each leaves for a typed read on the row's model.
     match: str = ""
+    reading: str = ""
     text: str = ""
     via_repository: str = ""
     via_match: str = ""

@@ -270,17 +270,13 @@ evidence = "ArbitraryCode(\"StatueBonusGiven2\") is statue 2's bonus; Mining Pow
 [[source]]
 table = "AlchBubbles"
 repository = "AlchemyBubbleRepo"
-match = "bonusKey"
-text = "description"
-where = "cauldron!=Vials"
+reading = "bubbles"
 evidence = "DNSM.AlchBubbles[\"MinEff\"] is the total of the bubbles whose key (AlchemyDescription column 9) is the field; the vials are AlchemyDescription's fifth list and their own table."
 
 [[source]]
 table = "AlchVials"
 repository = "AlchemyBubbleRepo"
-match = "bonusKey"
-text = "description"
-where = "cauldron=Vials"
+reading = "vials"
 evidence = "DNSM.AlchVials[\"MinEff\"] is the vial whose key (AlchemyDescription's vial list, column 9) is the field: Void Vial carries MinEff."
 
 [[source]]
@@ -590,8 +586,8 @@ call = "Divinity"
 dispatch = "BlesssBonus"
 key = 1
 repository = "DivinityGodRepo"
+reading = "blessing"
 match = "#position"
-text = "blessingBonus"
 evidence = "Divinity(\"BlesssBonus\", t) reads CustomLists.GodsInfo[t]."
 
 [[source]]
@@ -599,8 +595,7 @@ call = "Divinity"
 dispatch = "Bonus_Minor"
 key = 2
 repository = "DivinityGodRepo"
-match = "bonusIndex"
-text = "grantedPassive"
+reading = "passive"
 evidence = "Divinity(\"Bonus_Minor\", t, i): the god whose GodsInfo[...][13] minor-bonus kind is i."
 
 [[source]]
@@ -608,8 +603,7 @@ call = "Divinity"
 dispatch = "Bonus_MAJOR"
 key = 2
 repository = "DivinityGodRepo"
-match = "bonusIndex"
-text = "grantedMajor"
+reading = "major"
 evidence = "Divinity(\"Bonus_MAJOR\", t, i): 1 where the linked god's GodsInfo[g][13] is i; the major bonus of row i."
 
 [[source]]
@@ -814,9 +808,7 @@ call = "GamingStatType"
 dispatch = "ImportItemBonus"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=import"
-text = "text"
+reading = "import"
 evidence = "GamingStatType(\"ImportItemBonus\", t) reads GamingSprout[25 + t][0], import t's level; ImportItemCOST prices it from CustomLists.GamingBoxes[t]."
 
 [[source]]
@@ -824,9 +816,7 @@ call = "GamingStatType"
 dispatch = "AcornShopBonus"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=acorn"
-text = "text"
+reading = "acorn"
 evidence = "GamingStatType(\"AcornShopBonus\", t): the Acorn Shop's upgrade t, its level in GamingSprout[27][2 + t] (OptionsListAccount[415] for t 2)."
 
 [[source]]
@@ -834,9 +824,7 @@ call = "GamingStatType"
 dispatch = "RatShopBonuses"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=rat"
-text = "text"
+reading = "rat"
 evidence = "GamingStatType(\"RatShopBonuses\", t): King Rat's upgrade t, its level in GamingSprout[33][t + 1]."
 
 [[source]]
@@ -846,9 +834,7 @@ key_min = 7
 key_max = 8
 key_offset = 7
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=mutate"
-text = "text"
+reading = "mutate"
 evidence = "MutateUpgCosts prices Gaming[7] and the Mutation screen draws it as the upgrade's level (\"LV.\" + Gaming[7]); SproutGrowthCHANCEperMUT reads it."
 
 [[source]]
@@ -1062,9 +1048,7 @@ call = "Breeding"
 dispatch = "PetArenaBonus"
 key = 2
 repository = "BreedingArenaBonusRepo"
-match = "rank"
-where = "crucible=False"
-text = "description"
+reading = "arena"
 evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
 
 [[source]]
@@ -1075,9 +1059,7 @@ key = 2
 # (the first Crucible rank, which a test checks against the repository).
 key_offset = -16
 repository = "BreedingArenaBonusRepo"
-match = "rank"
-where = "crucible=True"
-text = "description"
+reading = "crucible"
 evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", i): 1 once the Crucible's best wave (CalcTalentMAP.arenaCruc) passes i, the Crucible bonus i."
 
 

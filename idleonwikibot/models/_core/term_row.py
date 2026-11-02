@@ -9,6 +9,7 @@ for its row, never a field name written in a file.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
 #: A key a term compares with a row's: the game's number or text, as the row holds it.
@@ -20,6 +21,23 @@ class KeyedTerm(Protocol):
     """A row a term finds by keys of its own, each with the effect of the row it names (None: the row's one)."""
 
     def term_keys(self) -> list[tuple[TermKey, int | None]]: ...
+
+
+@dataclass(frozen=True, slots=True)
+class TermRead:
+    """What one reading of a row gives a term: the keys it is found by, each with the effect it names, and
+    the words of each effect (picked by `at_slot`)."""
+
+    keys: list[tuple[TermKey, int | None]]
+    words: list[str]
+
+
+@runtime_checkable
+class ReadTerm(Protocol):
+    """A row terms read in several ways: a reading, one of its model's own (a `StrEnum` it declares; any
+    other refused), gives the row's keys and words, or None where that reading does not count the row."""
+
+    def term_read(self, reading: str) -> TermRead | None: ...
 
 
 @runtime_checkable
@@ -149,3 +167,18 @@ def at_slot(words: Sequence[object], slot: int | None) -> str:
     if slot is not None and 0 <= slot < len(words):
         return str(words[slot])
     return str(words[0]) if words else ""
+
+
+
+def read_of(model: object, reading: str) -> TermRead | None:
+    """``model``'s row as ``reading`` reads it; None where no reading is named, or it does not count the row.
+
+    Raises:
+        ValueError: For a reading named of a row that has none (a term names a reading its repository's model does not
+            declare).
+    """
+    if not reading:
+        return None
+    if not isinstance(model, ReadTerm):
+        raise ValueError(f"bonus_terms: reading {reading!r} named of {type(model).__name__}, which has no readings")
+    return model.term_read(reading)
